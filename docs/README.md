@@ -18,7 +18,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `note-events.js` | What the hands do for one note, shared by the player and the game |
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `tools/publish_copy.py` | Copy for hosts without binary files |
-| `mesh.html/.js` | 3D body and its resonances (WebGPU) |
+| `body-inside.js` | Looking inside in the live 3D view: koto cut open, bricks, air, single resonances |
 | `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (17 MB, all 691 resonances; the game uses `body-glow`, the 117 strongest, 0.7 MB packed) |
 | `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
 | `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`) |
