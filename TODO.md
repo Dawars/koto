@@ -9,12 +9,13 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 ## 2. Game
 - [ ] First minute: play at once, tune one string after the first phrase
+- [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
 - [ ] Five petals to earn per song, and a suggested order of songs
+- [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [ ] New techniques one at a time: slides, two strings together, pushing before the pluck, harmonics, pull, vibrato
-- [ ] Tuning by ear with the blossoms hidden
 - [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance
 

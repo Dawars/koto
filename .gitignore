@@ -17,3 +17,8 @@ published/
 __pycache__/
 node_modules/
 .DS_Store
+
+# SSH keys never go into this public repository
+*.pub
+id_*
+*.pem
