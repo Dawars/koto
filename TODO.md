@@ -24,6 +24,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] A look that is not pink everywhere: choose one of the four tried looks, notes as round crests, cherry blossoms only for Sakura (plan, section 6)
 - [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 19 seals, and a suggested order of songs
 - [ ] Five petals to earn per song
+- [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks. Gold rim on the seal when done by ear (plan, section 5)
 - [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
 - [ ] Long notes: a tail shows the length. A quarter note is a tap, longer notes are held, letting go early stops the string
 - [ ] Left hand: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. While a harmonic mark shows, only the lower left corner pushes. The right-hand long press no longer pushes, except in a setting for one hand

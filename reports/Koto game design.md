@@ -274,8 +274,31 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **The two strings are the key.** Nobody can judge a single string without something to compare it with. Real players match [string 七 with 二, 八 with 三 and so on, in octaves](https://yuyu-koto.hatenablog.com/entry/2019/12/12/012323) [S]. So the game plucks a string that is already right together with the one to tune. In all our songs, every string has a partner an octave, a fifth or a fourth away, and 10 to 13 of the 13 have an octave [C]. A slightly wrong octave wobbles: at the note A4, 10 cents off gives about 2.5 wobbles a second, 5 cents about 1.3 [calculated]. Words on screen: "Slide until the wobble stops."
 - **If it is wrong:** the first time only "Still too low" or "Still too high". The second time the blossoms stay on for this string. Nobody gets stuck, also because a new scale's tuning cannot be skipped.
 - **Bumped bridges** still flash when they are pushed, but no red dot stays behind. The player has to remember them, or run a finger across the strings at the end and hear which one is wrong.
-- **How exact:** today 10, 7 or 5 cents [C]. By ear that is probably too strict. Start with 20, 15 and 10, then adjust in the test with friends [J]. After "That's it" the bridge still snaps to the exact place, so the song sounds right.
+- **How exact:** today 10, 7 or 5 cents [C]. By ear that is probably too strict. Start with 20, 15 and 10, then adjust in the test with friends [J]. After "That's it" the bridge snaps to the exact place, so the song sounds right. From scale 5 on it may stay where it is (see below).
 - **Setting "Tune with blossoms"** stays for people who hear badly or play without sound. Only petal 4 asks for tuning by ear.
+
+**A new skill with every scale.** In the game today, tuning does not get harder as you go on. Only the level changes it: 3, 4 or 6 strings, and 10, 7 or 5 cents [C]. The stages above take the help away, but they end at the third scale, and there are eight. So each later scale adds one skill that a koto player really uses [J]:
+
+| Scale, song | New skill | What the player does |
+|---|---|---|
+| 1. Hirajōshi, Sakura | Moving a bridge | One slipped string |
+| 2. Nogijōshi, Kagome Kagome | Changing the scale | From the Sakura tuning only four strings change, 4, 6, 9 and 11, each up by one half step [C]. The player moves exactly these four |
+| 3. Miyako-bushi, Usagi | Listening to two strings | Four strings by ear, in octaves |
+| 4. Miyako-bushi from A, Tōryanse | Finding the mistake | Three strings are wrong. Nobody says which. Run a finger across and listen |
+| 5. Do re mi, Furusato | Tuning from string to string | Only one string is right. Each string you tune helps with the next one, so a mistake travels on |
+| 6. Skip four and seven, Mushi no Koe | Changing the scale by ear | Three strings change. Hear the new scale once, then find them |
+| 7. Light and shade, Zui Zui Zukkorobashi | Economy | Four strings with as few plucks as you can. No clock |
+| 8. Castle minor, Kōjō no Tsuki | The whole koto | One tone to start from. The player tunes six strings, the koto does the other seven |
+
+**How skill counts, without locking anybody out**
+
+- **The seal shows it.** Everybody who finishes gets the seal. Tuned by ear, with no help coming back, it gets a gold rim. It can be earned later too. This is the same as petal 4.
+- **You hear what you did** (from scale 5 on, a proposal). The bridge stays where the player put it and does not snap to the exact place. A string that is a little off then wobbles softly in the song. The pause menu has "Tune it exactly". Songs in a challenge link always use the exact tuning, so that duels stay fair.
+- **A result to beat:** "6 cents off on average, 14 plucks. Your best: 4 cents." Explain cents as "hundredths of a half step".
+- **Help comes back after the second miss,** as above. Nobody gets stuck.
+- **Coming back to a known scale** takes two strings, at the stage the player has reached.
+
+**Octaves first.** "Slide until the wobble stops" is only true for octaves and for two strings with the same note. Our tunings make all half steps equal, so a fifth never stands quite still: at A3 and E4 about 0.75 wobbles a second remain, and 10 cents off gives 3.8 [calculated]. So use octave partners, which 10 to 13 strings have in every song. For the few others say: "Slide until the wobble is slowest."
 
 | Transfers to a real koto [J] | Does not |
 |---|---|
@@ -600,8 +623,11 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | The look should be inclusive, not pink and petals everywhere. Which look is still open |
 | 19 December 2026 | Players can record their own song and share it, if possible inside the link. It fits, see section 7 |
 | 19 December 2026 | The game says early that the goal is to make the branch bloom. The wording in section 3 is a proposal |
+| 19 December 2026 | Tuning should get harder as the game goes on and ask for skill. The eight skills in section 5 are a proposal |
 
 **Open**
+
+From the fifth scale on: should the song sound the way the player tuned it, small mistakes included? My proposal is yes, with "Tune it exactly" in the pause menu.
 
 Which look becomes the normal one: A, B, C, D, or a mix? My proposal is A, with cherry blossoms only for Sakura.
 
