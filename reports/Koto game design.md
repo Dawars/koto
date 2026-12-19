@@ -246,7 +246,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 **Mishaps, like on a real koto.** Things go wrong on a real koto, and that is part of the fun. The biggest one is a bridge that falls over with a loud boom (from the user; I found no written source, so ask the teacher).
 
-*Why it booms* [calculated, rough]: the string pushes its bridge down with about 13 to 22 N, the weight of one and a half to two litres of water. When the bridge falls, this push is gone at once, the wood jumps back, and the bridge hits the board. The string is then free from end to end, 1.65 m, and sounds at about 113 Hz. That is an A, nine half steps below the lowest string of our songs.
+*Why it booms* [calculated]: the string pushes its bridge down with about 11 to 17 N on a long string and up to 32 N on the shortest, the weight of one to three litres of water. When the bridge falls, this push is gone at once, and the bridge knocks on the board. That knock is most of the sound. The string is then free from end to end, 1.65 m, and less stretched. It sounds at 103 to 111 Hz, nine to ten half steps below the lowest string of our songs.
 
 | Mishap | How it happens in the game | What the player does |
 |---|---|---|
@@ -264,7 +264,7 @@ Rules [J]:
 - **The first time, a small card:** "Your first fallen bridge. It happens to every koto player." It counts as a memory, not as a mistake.
 - **Challenge links** are played without mishaps.
 
-The sound comes first: the simulated koto has no falling bridge yet [C]. The light version for phones needs a stored recording of it.
+**The sound is built** for the full and the light version, on the branch `claude/tremolo-sound-2e86a0`, not merged yet [C]. It is all calculated: no recording was found to compare it with. One guessed value decides between a dull boom and a hard clack, so somebody has to listen. The boom comes about 18 ms after the bridge starts to tip, so the picture starts first. Until the bridge stands again, a pluck gives the deep string.
 
 **Dropping a pick (爪, tsume).** This really happens: shops sell [glue for the fingers so that picks stay on](https://item.rakuten.co.jp/kawaikoto/c/0000000416/) [S].
 
