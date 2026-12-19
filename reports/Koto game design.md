@@ -25,7 +25,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | Test | Five friends, own phones (section 10) | none | small |
 | 3. Challenge link | Replay in the link, ghost, results side by side, text result, send back | new `replay.js`, `game-core.js`, `game-stage.js`, `play.js`, new pages in `docs/c/` | large |
 | 4. Petals, song order, tuning by ear | Five marks per song, songs ask only for what was taught. Tuning with two strings and no blossoms (section 5) | `game-core.js`, `play.js`, `play.css`, `tuning.js` | medium |
-| 5. Left hand: push and pull | The left half of the phone screen, or the space bar, pushes. Swiping right there pulls | `play.js`, `game-core.js`, `game-stage.js`, `tutorial.js` | medium |
+| 5. Long notes, push and pull | Long notes have a tail and are held. The left half of the phone screen, or the space bar, pushes. Swiping right there pulls | `play.js`, `game-core.js`, `game-stage.js`, `tutorial.js`, `koto-engine.js`, `light-sound.js` | medium |
 | 6. Slides and pairs | Two techniques for the right hand. Slides in both Sakura versions and Kagome Kagome | same as step 5, note lists | medium |
 | 7. Duets | A second koto plays the other part (section 8) | `game-core.js`, `light-sound.js`, `game-stage.js`, `play.js`, new note lists | medium |
 | 8. More left hand | Pushing before the pluck, harmonics, exact depth, vibrato | same as step 5, new note lists | large |
@@ -42,7 +42,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | 3 | Three waiting blossoms, 七 七 八 | String and ring belong together |
 | 4 | First phrase of Sakura, moving | Timing |
 | 5 | One slipped bridge | Bridges set the notes |
-| 6 | Seal 平, whole Sakura on Easy, with one big slide at the end | Scales can be collected |
+| 6 | Seal 平, whole Sakura on Easy, with long notes and one big slide at the end | Scales can be collected. A tail shows how long a note is |
 | 7 | "Can a friend beat this?" | Challenge link |
 | 8 | Kagome Kagome: new scale, and a slide the other way | A scale without half steps |
 | 9 | Hotaru no Hikari: pairs | Two strings, one sound |
@@ -94,24 +94,51 @@ Songs stay open from the start, as now. "Next" only suggests an order. A sense o
 
 - **You make the second note.** In Usagi the pushed note is part of the tune. With the left hand it sounds when you press, so its timing is yours. Press near the moment when the tail rises and hold it to its end for the bonus. Without a push that note is missing, as now.
 - **A thumb that presses always drifts a little.** In songs the blossom decides: a golden tail only pushes, a blue one only pulls. In free play the game waits about 80 ms and looks for a clear swipe before it pushes [J].
-- **The long press of the right hand no longer pushes** once this is built. Two gestures for one sound would confuse people. What it does instead is open (section 12). The proposal is **tremolo**: the right hand keeps plucking the string fast while you hold. Holding then always means "more of what this hand does". Japanese school textbooks name トレモロ among the techniques ([list 2](https://www.pref.hiroshima.lg.jp/uploaded/attachment/34691.pdf)) [S], and a measured tremolo sound for the piece player exists on a branch of its own [C]. It would come late, on blossoms with a beaded tail. On other blossoms holding does nothing, so nobody triggers it by accident.
-- **For one hand:** a setting "Play with one hand" keeps the long press as the push.
+- **The long press of the right hand no longer pushes** once this is built. Two gestures for one sound would confuse people. It now stands for the length of a note, see below.
+- **For one hand:** a setting "Play with one hand" keeps the long press as the push, on blossoms with a golden tail and in free play.
 
 | Order, technique | Phone | PC | Blossom | Words | Judged | First song |
 |---|---|---|---|---|---|---|
 | 1. Pluck | Tap | Number row or click | Pink | Tap when it fills the ring. | Time and string | Sakura |
+| 1b. Long note | Tap and stay down | Hold the key or the mouse button | Pink tail, as long as the note | Long tail? Hold until it ends. | Bonus for holding to the end | Sakura (13 on Easy) |
 | 2. Slide, 流し爪 / 引き連 | Swipe across the strings | Drag, or roll along the keys | Ribbon across the strings | Sweep across, along the ribbon. | Start in time, right direction, most strings touched | Sakura, one added at the end, then Kagome Kagome |
 | 3. Two together, 合せ爪 | Two fingers or thumbs | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | Hotaru no Hikari, Normal |
 | 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then space | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura again (4 pulls) |
 | 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold space, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | Space with ↑ ↓ | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
-| 8. Harmonic | Left thumb touches as the right taps | Space together with the key | White with a ring | Touch lightly with the left. Like a bell. | Both within the window, left lets go at once | Sakura, long (17) |
+| 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Sakura, long (17) |
 | 9. Vibrato, ゆり色 | Left thumb holds and wiggles up and down | Tap space again and again | Wavy tail | Hold, and let it tremble. | Bonus for any clear wobble | Edo Lullaby, long notes |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
-| 11. Tremolo, トレモロ (proposal) | Right thumb taps and stays down | Hold the key | Beaded tail | Hold, and keep it ringing. | Bonus for holding to the end | Edo Lullaby, last long notes |
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
+
+**Long notes.** The length of a note shows on its blossom. A quarter note or anything shorter is a single tap, with no tail. A longer note has a pink tail, drawn like the tail of the push today. Tap when the blossom reaches the ring, stay down while the tail runs through, let go at its end.
+
+| Written note | In the game | In Sakura on Easy [C] |
+|---|---|---|
+| Eighth, quarter | Tap | Quarter: 1.1 seconds |
+| Dotted quarter | Tap on Easy, short tail on the other levels | None |
+| Half | Tail | 2.1 seconds |
+| Dotted half, whole | Longer tail | Only where a song has them |
+
+- **What you hear.** A koto tone fades by itself. In our simulation it is about 19 to 35 dB quieter after 0.8 seconds, higher strings faster [C]. So holding cannot make it longer. Instead, letting go too early stops the string, as if a hand lay on it, and the note ends short. Held to the end, it rings out freely. The sound engine cannot stop a single string yet [C], so this is new work.
+- **Points.** The tap alone counts for the bloom. Holding to the end gives a bonus, like the push. Letting go late costs nothing. The result shows "Held: 9 of 13".
+- **One tail, one hand.** Pink means the right hand holds. Golden means the left hand pushes, and then the right thumb may lift.
+- **Low notes** come while a long note is held. They have no tail, and the other thumb taps them.
+- **Only tails react to letting go.** A short tap never stops the string, in songs or in free play.
+- **The first phrase has no tails yet,** although its third note is a half note. They start with the whole of Sakura, after a ten-second exercise.
+- **Not like a real koto:** there the finger leaves the string at once, and the length is counted, not held. The game uses the hold to teach counting. The lesson should say so.
+
+**Harmonics in more detail.** The player presses the string where the left hand would touch it, exactly halfway between the bridge and the right end ([koto school](https://ameblo.jp/kotoyuinokai/entry-12732650922.html)) [S]. There is no second press at the rings, because fingers would hide the picture. One professional player writes that harmonics are easy [once the place is marked](https://fujisaki.office-isana.jp/blog/20181018watasinari/) [S]. Our blossom is that mark.
+
+- **It does not glide.** The middle is often far to the left, where a gliding blossom would come into sight too late. So it opens at its place about two seconds before, and a white ring closes on it. Press when the ring fits.
+- **The place is different on every string,** because every bridge stands somewhere else. On a computer, people learn this by playing: short strings to the right, long ones to the left.
+- **On a phone** the picture shows about the right 50 cm of the strings. The middle of string 2 lies outside, and those of strings 3 and 4 at the very edge [C]. So songs use harmonics only on strings 1 and 5 to 13. "Sakura, long" has three of its 17 on strings 3 and 4 [C]. They move to other strings.
+- **In the half of the left hand,** a press on a white blossom is a harmonic, everywhere else it is a push.
+- **Beside the mark:** a little off still counts. Further off, the note sounds dull, as on a real string. The engine can touch a string at any place [C].
+- **Already there:** the bell sound, live and with stored notes [C]. The press, the picture and the judging are new.
+- **Say it once:** "On a real koto, the right hand plucks at the same moment."
 
 **The slide in more detail.** Many strings sound one after the other in one movement. In the lesson and in free play this works already. In a song a swipe plucks only the first string, and none of our songs has a slide yet [C].
 
@@ -135,12 +162,12 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Tōryanse without its G string.** Our scale card calls G a guest. In a second version the guest string is gone, and the player gets that note by pushing F. This shows why koto players push: the missing notes live between the strings.
 - **Push until the blossoms stand still.** Row 7 reuses the strobe tuner. Finding the exact depth is the real skill in pushing.
 
-**Where the game differs from a real koto.** The lesson should say the first one out loud.
+**Where the game differs from a real koto.** The lesson should say the first one out loud, and that long notes are counted, not held.
 
 - The player does not choose where to push. On a koto the left hand pushes [about 15 cm left of the bridge](https://kawai-samisen-koto-en.blogspot.com/2024/02/blog-post.html), on the right string, and it takes real force [S].
 - We teach the push after the pluck before the push before it, because the rise is easy to hear. The same teacher's blog calls it advanced [S].
 - The pull is easier here. The left hand [pinches the string and slides it to the right](https://kawai-samisen-koto-en.blogspot.com/2024/05/koto-tips-techniquesukui-zume-and-hiki.html), and modern slippery strings make it hard [S]. Our direction is the same.
-- A harmonic is a light touch that sounds [an octave higher](https://kawai-samisen-koto-en.blogspot.com/2023/12/koto-tips-techniqueshow-many-sounds.html) [S]. We ignore the exact place.
+- A harmonic is a light touch that sounds [an octave higher](https://kawai-samisen-koto-en.blogspot.com/2023/12/koto-tips-techniqueshow-many-sounds.html) [S]. Our place is the real one, but the koto plucks by itself.
 - Picks, hand shape, posture and the back of the pick are missing.
 - Low notes with the left hand are a newer style as far as I know. A teacher should check rows 6 to 10.
 
@@ -221,7 +248,7 @@ Evidence on music games is thin. A nine-month study linked Rock Band play with m
 | Fingerprint of the note list | 3 |
 | Points and bloom, in case the song changes | 4 |
 | One character per blossom: missed, or how early or late | 38 to 160 |
-| Pushes: when and how long. Stray taps: when and which string | a few each |
+| Pushes: when and how long. Long notes: let go early or not. Stray taps: when and which string | a few each |
 | Nickname, optional, at most 12 letters | 0 to 16 |
 | Earlier rounds | 0 to 6 |
 
@@ -347,8 +374,10 @@ On a PC, step 1 says "Click a string, or press a number key." Step 2 says "Hold 
 
 Hints appear only for a player who needs them: "A little later." "A little earlier." "Try one string closer to you."
 
-**Before the song that needs it,** about ten seconds each, with the words from the table in section 4. Two need an extra line:
+**Before the song that needs it,** about ten seconds each, with the words from the table in section 4. Four need an extra line:
 
+- **Harmonic:** "Touch the middle of the string. Like a bell." Then "On a real koto, the right hand plucks at the same moment."
+- **Long note:** "Long tail? Hold until it ends." Then "On a real koto you would count: one, two."
 - **Push after:** "The left side is your left hand." Then "Pluck, then push with the left. Hear it rise."
 - **Push before:** "This time, left hand first. Then pluck."
 
@@ -396,8 +425,9 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Languages after English: Hungarian first, then Japanese before version 1.0, once a fluent speaker has checked it. From step 2 on, all texts stand in one separate list. Japanese names of strings, scales and techniques stay in every language |
 | 19 December 2026 | The left hand pushes: left half of the phone screen, space bar on a PC. It moves forward to step 5. The pull is a swipe to the right with the left hand |
 | 19 December 2026 | Slides, where many strings sound one after the other, are part of the techniques, in Sakura too |
+| 19 December 2026 | The long press of the right hand stands for the length of a note. A quarter note is a single tap, longer notes are held, and a tail shows how long, like the push has today |
+| 19 December 2026 | Harmonics: one press at the place where the left hand touches the string. No second press at the rings, because fingers would hide the screen |
 
 **Open**
 
-1. What does the long press of the right hand do, now that the left hand pushes? Proposed: tremolo (section 4).
-2. Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build step 8?
+Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build step 8?
