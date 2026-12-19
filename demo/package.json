@@ -1,0 +1,1 @@
+{"name": "koto-demo", "private": true, "type": "module", "scripts": {"test": "node test/engine.test.mjs && node test/view.test.mjs"}}

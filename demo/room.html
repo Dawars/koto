@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koto room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Tatami room from a video</h1>
+  <div class="tools"><a class="button" href="index.html">Play it yourself</a><a class="button" href="player.html">Play whole pieces</a><a class="button" href="mesh.html">See the 3D body</a></div>
+</header>
+<main>
+  <section class="stage" aria-label="Room model">
+    <div class="transport">
+      <button id="listen" type="button" class="main">Listen</button>
+      <label class="check"><input type="checkbox" id="on" checked> With the room</label>
+      <label class="inline">Koto <select id="koto-pick"></select></label>
+      <label class="inline">Volume <input id="volume" type="range" min="0" max="2" step="0.01" value="1"></label>
+    </div>
+    <div class="hint" id="state" aria-live="polite"></div>
+    <canvas id="view" tabindex="0" aria-label="3D room with the koto, the camera and the first echoes. Drag to turn, scroll to zoom, arrow keys also turn it."></canvas>
+    <p class="key"><span><i class="seen"></i> visible in the video</span> <span><i class="guess"></i> not visible, assumed</span> <span><i class="ray"></i> first echoes, darker is louder</span></p>
+  </section>
+  <section class="panel" aria-labelledby="h-view">
+    <h2 id="h-view">View</h2>
+    <div class="seg" id="cam" role="radiogroup" aria-labelledby="h-view">
+      <label><input type="radio" name="cam" value="out" checked><span>Outside</span></label>
+      <label><input type="radio" name="cam" value="top"><span>From above</span></label>
+      <label><input type="radio" name="cam" value="video"><span>Video camera</span></label>
+    </div>
+    <label class="check"><input type="checkbox" id="rays" checked> Show the first echoes</label>
+    <h3>First echoes</h3>
+    <table id="list"><thead><tr><th scope="col">From</th><th scope="col">Later by</th><th scope="col">Loudness</th></tr></thead><tbody></tbody></table>
+    <p>Loudness is compared with the sound that comes straight from the koto.</p>
+  </section>
+  <section class="panel" aria-labelledby="h-guess">
+    <h2 id="h-guess">What the video does not show</h2>
+    <div class="sliders">
+      <label>Room width <output id="WOut"></output><input type="range" id="W" min="2.4" max="6" step="0.1"></label>
+      <label>Room depth <output id="DOut"></output><input type="range" id="D" min="2.4" max="8" step="0.1"></label>
+      <label>Ceiling height <output id="HOut"></output><input type="range" id="H" min="2" max="4" step="0.1"></label>
+      <label>Softness of the surfaces <output id="softOut"></output><input type="range" id="soft" min="0.5" max="4" step="0.1"></label>
+    </div>
+    <p id="fade"></p>
+    <div class="tools"><button id="use" type="button">Use this room on the other pages</button><button id="reset" type="button">Reset</button></div>
+  </section>
+  <section class="panel" aria-labelledby="h-check">
+    <h2 id="h-check">How far the picture gets</h2>
+    <p>The corner, the floor and wall materials, and the places of the koto and camera come from one fixed camera view of Temi Ohira’s “Sakura Sakura” video. The known string lengths set the scale. The wall lines match the picture to 0.4 pixels, and the bridges to about 4.</p>
+    <p>Against the sound of 14 clean notes, rooms of 6 mats and larger with this corner came closer than no room: an error of about 7.9 dB instead of 8.4. A 4.5-mat room was no clear improvement. Putting the koto and camera in the middle of the room was worse, by 0.4 dB on average.</p>
+    <p>The sound could not settle the room’s size. Rooms from 6 to 12 mats fit about equally well, so the 6 mats used here are a guess.</p>
+  </section>
+</main>
+<footer>Softness values for wood panelling, carpet and ceiling board are typical published ones, not measured in this room. Furniture and the player’s body are not modelled.</footer>
+<script type="module" src="room.js"></script>
+</body>
+</html>

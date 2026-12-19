@@ -1,0 +1,183 @@
+// Live 3D view of the vibrating koto. The audio thread sends bursts of its real movement, body-worker.js sorts them by frequency; here every frequency is slowed down
+// to a speed the eye can follow and made larger, each range by its own amount. Shapes come from body_fem/export_motion.py.
+import { binary } from './binary.js';
+import { NS, GEOM, inharmonicity, stringY } from './koto-model.js'; import { WAVE } from './koto-engine.js';
+
+export const RANGES = [[75, 200, '#d03b3b'], [200, 450, '#c98500'], [450, 1000, '#0f9a8a'], [1000, 2200, '#3f7fe8'], [2200, 5001, '#d55181']];   // colours checked for colour blindness, neighbour against neighbour
+const NB = RANGES.length, NW = 4 * NS, NH = WAVE / 2 - 8, SEG = 48, PTS = SEG + 1, TAU = 2 * Math.PI, TILES = 1 + NB;
+const REACH = [.034, .028, .021, .015, .011], SWING = .034;                     // metres on screen at exaggeration 1: short patterns get smaller bumps, so they stay readable
+const slow = f => 0.75 * (Math.max(40, f) / 85) ** 0.25;                        // shown cycles per second: higher tones still move faster, but only a little
+const rgb = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2), short = v => { if (!(v > 0)) return '–'; const e = 10 ** (Math.floor(Math.log10(v)) - 1); v = Math.round(v / e) * e; return v >= 1e6 ? `${+(v / 1e6).toPrecision(2)} million` : Math.round(v).toLocaleString('en'); };
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+const TOPY = x => x < 1.1 ? .935 + .065 * x / 1.1 : 1 - .035 * (x - 1.1) / .72;
+function topZ(x, y) { const u = 2 * x / 1.82 - 1, H = .085 - .023 * u * u, v = Math.min(1, Math.abs(8 * y / TOPY(x))), hs = .045 * H / .085; return hs + (H - hs) * (1 - v * v) + .025 * (1 - u * u); }   // same surface as koto_fem.py
+
+const SHADER = `
+struct Tile { mvp: mat4x4f, eye: vec4f, on: array<vec4f, 2>, tint: vec4f, px: vec4f };   // on: which ranges count in this picture; tint: string colour; px: 2/width, 2/height, tile, pixel ratio
+@group(0) @binding(0) var<uniform> t: Tile;
+@group(0) @binding(1) var<storage, read> D: array<vec4f>;                      // range x point: movement, size of the swing 0..1
+@group(0) @binding(2) var<storage, read> S: array<vec4f>;                      // string points: place, closeness to the bridge
+@group(0) @binding(3) var<storage, read> N: array<vec4u>;                      // per string: foot, foot, right end, left end
+@group(0) @binding(4) var<storage, read> A: array<vec4f>;                      // per string and side: brightness
+const COL = array<vec3f, ${NB}>(${RANGES.map(r => `vec3f(${rgb(r[2]).map(v => v.toFixed(4)).join()})`).join()});
+const M = ${NB}u;
+fn on(b: u32) -> f32 { return t.on[b / 4u][b % 4u]; }
+fn pts() -> u32 { return arrayLength(&D) / M; }
+fn shift(v: u32) -> vec3f { var d = vec3f(); for (var b = 0u; b < M; b++) { d += D[b * pts() + v].xyz * on(b); } return d; }
+fn glow(v: u32) -> vec4f { var c = vec3f(); var w = 0.; for (var b = 0u; b < M; b++) { let g = D[b * pts() + v].w * on(b); let q = g * g * g * g; c += COL[b] * q; w += q; } return vec4f(1.25 * c / max(w, 1e-7), 1. - exp(-2.6 * sqrt(sqrt(w)) * smoothstep(0., .12, sqrt(sqrt(w))))); }   // the range that moves this spot most sets the colour
+fn perch(s: u32) -> vec3f { let a = shift(N[s].x); let b = shift(N[s].y); return .5 * (a + b) + vec3f(0., ${(GEOM.jiHeight / GEOM.jiFeet).toFixed(3)} * (a.z - b.z), 0.); }   // top of a bridge rocking on its two feet
+struct O { @builtin(position) p: vec4f, @location(0) w: vec3f, @location(1) c: vec3f, @location(2) g: vec4f };
+@vertex fn body(@location(0) x: vec3f, @builtin(vertex_index) v: u32) -> O { var o: O; o.w = x + shift(v); o.p = t.mvp * vec4f(o.w, 1.); o.c = vec3f(.115, .062, .030); o.g = glow(v); return o; }
+@vertex fn part(@location(0) x: vec3f, @location(1) m: vec2u) -> O {          // bridges and the two end bars
+  var o: O; let s = m.x; var d: vec3f; switch m.y { case 0u: { d = shift(N[s].x); } case 1u: { d = shift(N[s].y); } case 2u: { d = perch(s); } case 3u: { d = shift(N[s].z); } default: { d = shift(N[s].w); } }
+  o.w = x + d; o.p = t.mvp * vec4f(o.w, 1.); o.c = select(vec3f(.20, .13, .08), vec3f(.80, .74, .60), m.y < 3u); o.g = vec4f(0.); return o; }
+@fragment fn solid(i: O) -> @location(0) vec4f {
+  var n = normalize(cross(dpdx(i.w), dpdy(i.w))); let v = normalize(t.eye.xyz - i.w); if (dot(n, v) < 0.) { n = -n; }
+  let l = .34 + .75 * max(dot(n, normalize(vec3f(-.45, .35, .85))), 0.) + .25 * pow(max(dot(n, v), 0.), 3.);
+  let c = mix(i.c * l, i.g.xyz * (.35 + .75 * l), i.g.w * .92); return vec4f(pow(c, vec3f(1. / 2.2)), 1.); }
+struct L { @builtin(position) p: vec4f, @location(0) c: vec4f, @location(1) e: f32 };
+fn place(k: u32, s: u32, side: u32) -> vec4f { let q = S[k]; let end = select(shift(N[s].z), shift(N[s].w), side == 1u); return vec4f(q.xyz + mix(end, perch(s), q.w), 1.); }
+fn ribbon(v: u32, inst: u32, kind: u32, width: f32) -> L {
+  var o: L; let q = v % 6u; let end = u32(q == 1u || q == 2u || q == 4u); let up = f32(q == 2u || q == 4u || q == 5u) * 2. - 1.; let s = inst / 2u; let side = inst % 2u;
+  let base = (u32(t.px.z) * 3u + kind) * ${2 * NS * PTS}u + inst * ${PTS}u + v / 6u; let a = t.mvp * place(base, s, side); let b = t.mvp * place(base + 1u, s, side);
+  let dir = normalize((b.xy / b.w - a.xy / a.w) / t.px.xy + vec2f(1e-6, 0.)); let c = select(a, b, end == 1u); o.p = c + vec4f(vec2f(-dir.y, dir.x) * up * width * t.px.w * t.px.xy * .5 * c.w, 0., 0.); o.e = up; o.p.z -= .0004 * c.w; return o; }
+@vertex fn cord(@builtin(vertex_index) v: u32, @builtin(instance_index) i: u32) -> L { let a = A[i].x; var o = ribbon(v, i, 0u, 1.3 + 1.5 * a); o.c = vec4f(mix(vec3f(.50, .45, .34), t.tint.xyz, a), 1.); return o; }
+@vertex fn half(@builtin(vertex_index) v: u32, @builtin(instance_index) i: u32) -> L { let k = i / ${2 * NS}u; let j = i % ${2 * NS}u; var o = ribbon(v, j, k + 1u, 2.2); o.c = vec4f(select(vec3f(1., .72, .25), vec3f(.45, .78, 1.), k == 1u), .95 * smoothstep(.15, .5, A[j].x)); return o; }
+@fragment fn line(i: L) -> @location(0) vec4f { return vec4f(i.c.xyz * i.c.w, i.c.w); }`;
+const MOVE = `
+struct One { shape: u32, range: u32, re: f32, im: f32 };
+@group(0) @binding(0) var<storage, read> U: array<u32>;                        // shapes: 691 x points, three signed bytes each
+@group(0) @binding(1) var<storage, read> Q: array<One>;
+@group(0) @binding(2) var<storage, read> R: array<vec4f>;                      // per range: first, last + 1, moving 0/1, 1 / reach
+@group(0) @binding(3) var<storage, read_write> D: array<vec4f>;
+@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id: vec3u) {
+  let n = arrayLength(&D) / ${NB}u; let v = id.x; if (v >= n) { return; }
+  for (var b = 0u; b < ${NB}u; b++) { var r = vec3f(); var q = vec3f(); for (var i = u32(R[b].x); i < u32(R[b].y); i++) { let s = unpack4x8snorm(U[Q[i].shape * n + v]).xyz; r += s * Q[i].re; q += s * Q[i].im; }
+    D[b * n + v] = vec4f(r * R[b].z, sqrt(dot(r, r) + dot(q, q)) * R[b].w); } }`;
+
+let shared = null; const load = () => shared ??= binary('body-motion').then(b => {
+  const hl = new Uint32Array(b, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hl))); let o = 4 + hl; const take = (T, n) => { const a = new T(b, o, n); o += a.byteLength; return a; };
+  const X = Float32Array.from(take(Float32Array, 3 * H.n)), quads = take(Uint32Array, 4 * H.quads), f = take(Float32Array, H.K), air = take(Float32Array, H.K), top = take(Float32Array, H.K), s = take(Int8Array, 3 * H.n * H.K), shape = new Uint32Array(H.n * H.K);
+  for (let i = 0; i < shape.length; i++) shape[i] = (s[3 * i] & 255) | (-s[3 * i + 1] & 255) << 8 | (s[3 * i + 2] & 255) << 16;      // the file counts across the koto the other way round: mirrored here, so that the plucking end is on the player's right
+  for (let i = 0; i < H.n; i++) X[3 * i + 1] *= -1; const idx = new Uint32Array(6 * H.quads); for (let q = 0; q < H.quads; q++) [0, 1, 2, 0, 2, 3].forEach((c, j) => { idx[6 * q + j] = quads[4 * q + c]; });
+  return { n: H.n, K: H.K, X, idx, f, air, top, shape };
+});
+
+export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, height = '' }) {
+  root.innerHTML = `<div class="vib-bar"><div class="seg three" role="radiogroup" aria-label="Layout"><label><input type="radio" name="vib-lay" value="all" checked><span>All in one</span></label><label><input type="radio" name="vib-lay" value="split"><span>Side by side</span></label></div>
+    <label class="inline">Exaggeration <input type="range" data-k="amp" min="0" max="3" step="0.05" value="1"></label><label class="inline">Slow motion speed <input type="range" data-k="speed" min="0.1" max="3" step="0.05" value="1"></label><button type="button" class="vib-near" aria-pressed="false">Close-up of the strings</button></div>
+    <div class="vib-stage"><canvas class="vib" tabindex="0" aria-label="The koto in 3D, vibrating with the sound. Drag to turn, scroll to zoom, arrow keys also turn it."></canvas><div class="vib-names" aria-hidden="true"></div><p class="vib-msg" role="status">Loading the 3D koto…</p></div>
+    <div class="vib-ranges" role="group" aria-label="Frequency ranges. Press one to see it alone."></div>
+    <div class="vib-bar"><label class="check"><input type="checkbox" data-k="move" ${calm ? '' : 'checked'}> Movement</label><label class="check"><input type="checkbox" data-k="true"> True proportions</label><label class="check"><input type="checkbox" data-k="halves"> Show the two travelling waves</label></div><p class="vib-note" aria-live="polite"></p>`;
+  const q = s => root.querySelector(s), cv = q('canvas'), msg = q('.vib-msg'), names = q('.vib-names'), note = q('.vib-note'), st = { lay: 'all', solo: -1, amp: 1, speed: 1, move: !calm, true: false, halves: false, yaw: 0.2, pitch: 0.5, dist: 1, cx: .91 }; if (height) cv.style.height = height;
+  const fail = t => { msg.hidden = false; msg.textContent = t; return null; };
+  const adapter = await navigator.gpu?.requestAdapter(); if (!adapter) return fail('The 3D view needs WebGPU, which this browser does not offer. The sound works without it.');
+  let B; try { B = await load(); } catch (e) { return fail(`The 3D koto could not be loaded: ${e.message}`); } const { n, K, X, f } = B;
+  const dev = await adapter.requestDevice(), ctx = cv.getContext('webgpu'), format = navigator.gpu.getPreferredCanvasFormat(); ctx.configure({ device: dev, format, alphaMode: 'premultiplied' }); let broken = false;
+  dev.addEventListener('uncapturederror', e => { if (!broken) { broken = true; fail('The 3D view failed to draw. Details are in the browser console.'); console.error(e.error.message); } }); dev.lost.then(() => { broken = true; fail('The graphics card dropped the 3D view. Reload the page to get it back.'); });
+
+  // ---- graphics memory ----
+  const G = GPUBufferUsage, buf = (data, usage) => { const b = dev.createBuffer({ size: Math.max(16, data.byteLength ?? data), usage: usage | G.COPY_DST }); if (data.byteLength) dev.queue.writeBuffer(b, 0, data); return b; };
+  const KB = NB * K, one = new ArrayBuffer(16 * KB), oneU = new Uint32Array(one), oneF = new Float32Array(one), head = new Float32Array(4 * NB);   // a resonance can move in several ranges at once
+  const bU = buf(B.shape, G.STORAGE), bQ = buf(one, G.STORAGE), bR = buf(head, G.STORAGE), bD = buf(16 * NB * n, G.STORAGE), bX = buf(X, G.VERTEX), bI = buf(B.idx, G.INDEX), cord = new Float32Array(TILES * 3 * 2 * NS * PTS * 4), bS = buf(cord, G.STORAGE), link = new Uint32Array(4 * NS), bN = buf(link, G.STORAGE), lit = new Float32Array(4 * 2 * NS), bA = buf(lit, G.STORAGE), STEP = 256, uni = new Float32Array(STEP / 4 * TILES), bT = buf(uni, G.UNIFORM);
+  const PARTS = NS * 8 + 16, part = new ArrayBuffer(20 * PARTS), partF = new Float32Array(part), partU = new Uint32Array(part), box = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3], partI = new Uint32Array((NS + 2) * 36).map((_, i) => 8 * Math.floor(i / 36) + box[i % 36]), bP = buf(part, G.VERTEX), bJ = buf(partI, G.INDEX);
+  const mod = dev.createShaderModule({ code: SHADER }), V = GPUShaderStage.VERTEX, lay = dev.createBindGroupLayout({ entries: [{ binding: 0, visibility: V | GPUShaderStage.FRAGMENT, buffer: { type: 'uniform', hasDynamicOffset: true } }, ...[1, 2, 3, 4].map(binding => ({ binding, visibility: V, buffer: { type: 'read-only-storage' } }))] }), layout = dev.createPipelineLayout({ bindGroupLayouts: [lay] });
+  const pipe = (vs, fs, buffers = [], soft = false) => dev.createRenderPipeline({ layout, vertex: { module: mod, entryPoint: vs, buffers }, fragment: { module: mod, entryPoint: fs, targets: [{ format, ...(soft ? { blend: { color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' } } } : {}) }] }, primitive: { topology: 'triangle-list' }, depthStencil: { format: 'depth24plus', depthWriteEnabled: !soft, depthCompare: 'less' }, multisample: { count: 4 } });
+  const pBody = pipe('body', 'solid', [{ arrayStride: 12, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] }]), pPart = pipe('part', 'solid', [{ arrayStride: 20, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }, { shaderLocation: 1, offset: 12, format: 'uint32x2' }] }]), pCord = pipe('cord', 'line'), pHalf = pipe('half', 'line', [], true);
+  const res = b => ({ buffer: b }), gDraw = dev.createBindGroup({ layout: lay, entries: [{ binding: 0, resource: { buffer: bT, size: 160 } }, ...[bD, bS, bN, bA].map((b, i) => ({ binding: i + 1, resource: res(b) }))] }), pMove = dev.createComputePipeline({ layout: 'auto', compute: { module: dev.createShaderModule({ code: MOVE }), entryPoint: 'main' } }), gMove = dev.createBindGroup({ layout: pMove.getBindGroupLayout(0), entries: [bU, bQ, bR, bD].map((b, binding) => ({ binding, resource: res(b) })) });
+
+  // ---- bridges and string ends ----
+  const Ls = new Float32Array(NS), ends = []; const nearest = (x, y) => { const z = topZ(x, y); let m = 1e9, k = 0; for (let i = 0; i < n; i++) { const d = (X[3 * i] - x) ** 2 + (X[3 * i + 1] - y) ** 2 + (X[3 * i + 2] - z) ** 2; if (d < m) { m = d; k = i; } } return k; };
+  const Yof = s => -stringY(s), x0 = GEOM.headX, x1 = GEOM.headX + GEOM.total; for (let s = 0; s < NS; s++) { link[4 * s + 2] = nearest(x0, Yof(s)); link[4 * s + 3] = nearest(x1, Yof(s)); ends[s] = [topZ(x0, Yof(s)) + .016, topZ(x1, Yof(s)) + .016]; }
+  const vert = (i, x, y, z, s, m) => { partF.set([x, y, z], 5 * i); partU.set([s, m], 5 * i + 3); };
+  for (const [e, x] of [[0, x0], [1, x1]]) for (let i = 0; i < 8; i++) { const y = i & 1 ? .112 : -.112, hi = i & 2; vert(NS * 8 + 8 * e + i, x + (i & 4 ? .006 : -.006), y, topZ(x, y) + (hi ? .0155 : -.002) - (hi ? 0 : .004), 6, 3 + e); }
+  function seat(s, L) {                                                         // stand bridge s at string length L
+    Ls[s] = L; const x = x0 + L, y = Yof(s), lim = .113, ya = Math.max(-lim, y - .025), yb = Math.min(lim, y + .025); link[4 * s] = nearest(x, yb); link[4 * s + 1] = nearest(x, ya);
+    for (let i = 0; i < 8; i++) { const far = i & 1, hi = i & 2, back = i & 4 ? 1 : -1; vert(8 * s + i, x + back * (hi ? .002 : .005), hi ? y + (far ? .0035 : -.0035) : far ? yb : ya, hi ? topZ(x, y) + GEOM.jiHeight : topZ(x, far ? yb : ya), s, hi ? 2 : far ? 0 : 1); }
+  }
+
+  // ---- the live state ----
+  const queue = [], amp = new Float32Array(KB), goal = new Float32Array(KB), turn = new Float32Array(KB).map(() => Math.random() * TAU), big = new Float32Array(NB), peak = new Float32Array(NB), spec = new Float32Array(WAVE * 2), specTop = new Float32Array(NB); let now_ = null;
+  const mag = new Float32Array(NW * NH), magTo = new Float32Array(NW * NH), ph = new Float32Array(NW * NH), own = new Float32Array(NW * NH), loud = new Float32Array(NW), age = new Float32Array(NW).fill(9), f0 = new Float32Array(NW).fill(200), bend = new Float32Array(NS), strong = new Float32Array(NW); let speak = 0, speakB = new Float32Array(NB), still = true, last = 0, mesh = true, lastT = 0;
+  const worker = new Worker('body-worker.js', { type: 'module' }); let sent = 0; worker.onmessage = ({ data: m }) => { sent--; sound.later({ type: 'spare', a: m.look }); if (document.hidden) queue.length = 0; queue.push(m); wake(); };
+  function take(m) {
+    const dt = Math.min(.1, Math.max(.001, m.t - lastT)); lastT = m.t; still = m.still; mesh = m.mesh && m.size.length === KB; if (mesh) { goal.set(m.size); now_ = m; } else { goal.fill(0); now_ = null; }
+    const L = m.tail; bend.set(L.subarray(NS)); let moved = false; for (let s = 0; s < NS; s++) if (Math.abs(L[s] - Ls[s]) > 2e-4) { seat(s, L[s]); moved = true; } if (moved) { dev.queue.writeBuffer(bP, 0, part); dev.queue.writeBuffer(bN, 0, link); }
+    for (let l = 0; l < NW; l++) { const e = m.loud[l], a = l * NH; f0[l] = sound.ctx.sampleRate / m.per[l]; age[l] += dt; if (e > 1.4 * loud[l] + 1e-5) age[l] = 0; loud[l] = e; for (let h = a; h < a + NH; h++) { magTo[h] = m.mag[h]; if (age[l] < .06) { ph[h] = m.arg[h]; mag[h] = m.mag[h]; } } }   // just after a pluck the shape is copied exactly, then it runs on in slow motion
+  }
+  function ease(dt) { const a = 1 - Math.exp(-dt / .022), b = 1 - Math.exp(-dt / .05); for (let i = 0; i < KB; i++) amp[i] += (goal[i] > amp[i] ? a : b) * (goal[i] - amp[i]); for (let i = 0; i < mag.length; i++) mag[i] += b * (magTo[i] - mag[i]); }
+  // Resonances driven by the same overtone keep their true timing against each other: the strongest one leads.
+  const chief = new Int32Array(WAVE * 2); function lockPhases(dt) {
+    if (!now_) return; const { freq, time, hz } = now_, pull = 1 - Math.exp(-dt / .1); for (let b = 0; b < NB; b++) { chief.fill(-1); const o = b * K, bin = i => Math.round(freq[i] / hz); for (let i = o; i < o + K; i++) if (goal[i]) { const c = chief[bin(i)]; if (c < 0 || goal[i] > goal[c]) chief[bin(i)] = i; }
+      for (let i = o; i < o + K; i++) if (goal[i]) { const c = chief[bin(i)]; if (c === i) continue; let d = time[i] - time[c] + turn[c] - turn[i]; d -= TAU * Math.round(d / TAU); turn[i] += pull * d; } }
+  }
+
+  // ---- one picture ----
+  const gains = new Float32Array(NB), inB = (l, h) => RANGES.findIndex(r => f0[l] * (h + 1) < r[1] && f0[l] * (h + 1) >= r[0]); let cordGain = 0, cordGains = new Float32Array(NB);
+  function bodyState(dt) {
+    big.fill(0); for (let i = 0; i < KB; i++) big[Math.floor(i / K)] += amp[i] * amp[i] * (1 - .7 * B.air[i % K]); let widest = 0;
+    for (let b = 0; b < NB; b++) { big[b] = Math.sqrt(big[b] / 6.6) * 3; peak[b] = Math.max(big[b], 1e-11, peak[b] * Math.exp(-dt / 25)); widest = Math.max(widest, peak[b]); } for (let b = 0; b < NB; b++) gains[b] = st.true ? REACH[0] / widest : REACH[b] / peak[b];   // about three times the average swing counts as the biggest
+    const sp = st.move ? st.speed * dt * TAU : 0; let c = 0; for (let b = 0; b < NB; b++) { head[4 * b] = c; for (let k = 0; k < K; k++) { const i = b * K + k; if (now_) turn[i] = (turn[i] + sp * slow(now_.freq[i] || 100)) % TAU; const v = amp[i] * gains[b] * st.amp * B.top[k]; if (v < 2e-5) continue; oneU[4 * c] = k; oneU[4 * c + 1] = b; oneF[4 * c + 2] = v * Math.cos(turn[i]); oneF[4 * c + 3] = v * Math.sin(turn[i]); c++; } head[4 * b + 1] = c; head[4 * b + 2] = st.move ? 1 : 0; head[4 * b + 3] = 1 / REACH[b]; }
+    dev.queue.writeBuffer(bQ, 0, one, 0, Math.max(16, 16 * c)); dev.queue.writeBuffer(bR, 0, head);
+  }
+  const part2 = new Float32Array(PTS * 2 * 3), eSin = new Float32Array(PTS * NH), eCos = new Float32Array(PTS * NH); for (let i = 0; i < PTS; i++) for (let h = 0; h < NH; h++) { eSin[i * NH + h] = Math.sin(Math.PI * (h + 1) * i / SEG); eCos[i * NH + h] = Math.cos(Math.PI * (h + 1) * i / SEG); }
+  function strings(dt, tiles) {
+    let wide = 0; const wb = new Float32Array(NB), sp = st.move ? st.speed * dt * TAU : 0;
+    for (let l = 0; l < NW; l++) { if (!loud[l]) { strong[l] = 0; continue; } const s = l % NS, side = l >= 2 * NS, In = inharmonicity(side ? GEOM.total - Ls[s] : Ls[s]), g = slow(f0[l]); let e = 0; const eb = new Float32Array(NB); for (let h = 0; h < NH; h++) { const i = l * NH + h, nn = h + 1, m2 = mag[i] * mag[i], b = inB(l, h); ph[i] += sp * g * nn * Math.sqrt((1 + In * nn * nn) / (1 + In)); own[i] += sp * slow(f0[l] * nn); e += m2; if (b >= 0) eb[b] += m2; } strong[l] = 2 * Math.sqrt(e); wide = Math.max(wide, strong[l]); for (let b = 0; b < NB; b++) wb[b] = Math.max(wb[b], 2 * Math.sqrt(eb[b])); }
+    speak = Math.max(wide, 1e-6, speak * Math.exp(-dt / 25)); cordGain = SWING / speak; for (let b = 0; b < NB; b++) { speakB[b] = Math.max(wb[b], 1e-8, speakB[b] * Math.exp(-dt / 25)); cordGains[b] = st.true ? cordGain : .8 * SWING / speakB[b]; }
+    for (const tile of tiles) for (let s = 0; s < NS; s++) for (let side = 0; side < 2; side++) {
+      const inst = 2 * s + side, b = tile - 1, gain = (b < 0 ? cordGain : cordGains[b]) * st.amp, kinds = b < 0 && st.halves ? 3 : 1; part2.fill(0);
+      for (let pol = 0; pol < 2; pol++) { const l = (2 * side + pol) * NS + s; if (!loud[l] || strong[l] * cordGain < 1e-5 && b < 0) continue;
+        for (let h = 0; h < NH; h++) { if (b >= 0 && inB(l, h) !== b) continue; const i = l * NH + h, m = mag[i] * gain, t = b < 0 ? ph[i] : own[i]; if (m < 2e-6) continue; const c = m * Math.cos(t), z = m * Math.sin(t);      // the wave going out minus the wave coming back
+          for (let j = 0; j < PTS; j++) { const S = eSin[j * NH + h], C = eCos[j * NH + h]; part2[6 * j + pol] += 2 * z * S; if (kinds === 3) { part2[6 * j + 2 + pol] += c * C + z * S; part2[6 * j + 4 + pol] += z * S - c * C; } } } }
+      const xB = x0 + Ls[s], y = Yof(s), zB = topZ(xB, y) + GEOM.jiHeight + .001, xE = side ? x1 : x0, zE = ends[s][side], dip = side ? Math.max(0, bend[s]) * .007 : 0;
+      for (let k = 0; k < kinds; k++) { let o = 4 * (((tile * 3 + k) * 2 * NS + inst) * PTS); for (let j = 0; j < PTS; j++) { const u = j / SEG, v = 1 - u; cord[o++] = xB * v + xE * u; cord[o++] = y * 1 - part2[6 * j + 2 * k + 1]; cord[o++] = zB * v + zE * u + part2[6 * j + 2 * k] - dip * Math.max(0, 1 - Math.abs(u - .25) / (u < .25 ? .25 : .75)); cord[o++] = v; } }
+      if (tile === tiles[0]) lit[4 * inst] = Math.min(1, (Math.max(strong[2 * side * NS + s], strong[(2 * side + 1) * NS + s]) / speak) ** .5);
+    }
+    dev.queue.writeBuffer(bS, 0, cord); dev.queue.writeBuffer(bA, 0, lit);
+  }
+  let ms = null, depth = null, rectW = 0, rectH = 0; function size() { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d)); rectW = r.width; rectH = r.height; if (ms && cv.width === w && cv.height === h) return; cv.width = w; cv.height = h; ms?.destroy(); depth?.destroy(); const t = f => dev.createTexture({ size: [w, h], sampleCount: 4, format: f, usage: GPUTextureUsage.RENDER_ATTACHMENT }); ms = t(format); depth = t('depth24plus'); }
+  function camera(aspect) {
+    const d = st.dist * Math.max(1.4, 5.3 / aspect), eye = [d * Math.cos(st.pitch) * Math.sin(st.yaw), d * Math.cos(st.pitch) * Math.cos(st.yaw), d * Math.sin(st.pitch)], z = unit(eye), x = unit(cross([0, 0, 1], z)), y = cross(z, x), F = 1 / Math.tan(.2), N = .05, R = 30, c = [st.cx, 0, .06], e = eye.map((v, i) => v + c[i]), A = F / aspect, P = R / (N - R), C = N * R / (N - R);
+    return { e, m: [0, 1, 2, 3].flatMap(i => { const X = i < 3 ? x[i] : -dot(x, e), Y = i < 3 ? y[i] : -dot(y, e), Z = i < 3 ? z[i] : -dot(z, e); return [A * X, F * Y, P * Z + (i === 3 ? C : 0), -Z]; }) };
+  }
+  let due = 0, shown = '', textAt = 0; const wake = () => { due ||= requestAnimationFrame(frame); };
+  function frame(now) {
+    due = 0; if (broken || !cv.clientWidth) return; const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; size(); const c = sound.ctx, heard = c ? c.currentTime - (c.outputLatency || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
+    const tiles = st.solo >= 0 ? [st.solo + 1] : st.lay === 'split' ? [0, 1, 2, 3, 4, 5] : [0], cols = tiles.length > 1 ? (rectW > 900 ? 3 : 2) : 1, rows = Math.ceil(tiles.length / cols), w = Math.floor(cv.width / cols), h = Math.floor(cv.height / rows); ease(dt); lockPhases(dt); bodyState(dt); strings(dt, tiles); const cam = camera(w / h);
+    tiles.forEach(t => { const o = t * STEP / 4; uni.set(cam.m, o); uni.set([...cam.e, 1], o + 16); uni.fill(0, o + 20, o + 28); if (t) uni[o + 20 + t - 1] = 1; else uni.fill(1, o + 20, o + 20 + NB); uni.set([...(t ? rgb(RANGES[t - 1][2]).map(v => v ** .45) : [1, .96, .82]), 1], o + 28); uni.set([2 / w, 2 / h, t, cv.width / rectW * Math.max(.3, Math.min(1, w / cv.width * rectW / 700))], o + 32); }); dev.queue.writeBuffer(bT, 0, uni);
+    const enc = dev.createCommandEncoder(), k = enc.beginComputePass(); k.setPipeline(pMove); k.setBindGroup(0, gMove); k.dispatchWorkgroups(Math.ceil(n / 64)); k.end();
+    const p = enc.beginRenderPass({ colorAttachments: [{ view: ms.createView(), resolveTarget: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'discard', clearValue: { r: .141, g: .102, b: .075, a: 1 } }], depthStencilAttachment: { view: depth.createView(), depthClearValue: 1, depthLoadOp: 'clear', depthStoreOp: 'discard' } });
+    tiles.forEach((t, i) => { p.setViewport((i % cols) * w, Math.floor(i / cols) * h, w, h, 0, 1); p.setBindGroup(0, gDraw, [t * STEP]); if (mesh) { p.setPipeline(pBody); p.setVertexBuffer(0, bX); p.setIndexBuffer(bI, 'uint32'); p.drawIndexed(B.idx.length); } p.setPipeline(pPart); p.setVertexBuffer(0, bP); p.setIndexBuffer(bJ, 'uint32'); p.drawIndexed(partI.length); p.setPipeline(pCord); p.draw(6 * SEG, 2 * NS); if (!t && st.halves) { p.setPipeline(pHalf); p.draw(6 * SEG, 4 * NS); } }); p.end(); dev.queue.submit([enc.finish()]);
+    const key = `${tiles}${cols}`; if (key !== shown) { shown = key; names.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; names.innerHTML = tiles.length > 1 ? tiles.map(t => `<span>${t ? `${label(t - 1)} Hz` : 'All together'}</span>`).join('') : ''; }
+    meters(now); const busy = !still || queue.length || loud.some(v => v > 0) || big.some((v, b) => v * gains[b] > 1e-4); if (busy) wake(); else last = 0;
+  }
+
+  // ---- the five ranges: button, live meter, how much it is enlarged and slowed ----
+  const label = b => `${RANGES[b][0] === 75 ? 80 : RANGES[b][0].toLocaleString('en')}–${(RANGES[b][1] === 5001 ? 5000 : RANGES[b][1]).toLocaleString('en')}`;
+  const btn = RANGES.map((r, b) => { const e = document.createElement('button'); e.type = 'button'; e.setAttribute('aria-pressed', 'false'); e.innerHTML = `<span class="vib-h"><i style="background:${r[2]}"></i>${label(b)} Hz</span><canvas aria-hidden="true"></canvas><span class="vib-x"></span>`; e.addEventListener('click', () => { st.solo = st.solo === b ? -1 : b; sync(); }); q('.vib-ranges').append(e); return { e, c: e.querySelector('canvas'), x: e.querySelector('.vib-x') }; });
+  function meters(now) {                                                        // live spectrum of the wood's movement: place = frequency, height = size over 50 dB
+    for (let b = 0; b < NB; b++) { const c = btn[b].c, w = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!w) continue; if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.fillStyle = RANGES[b][2]; const [lo, hi] = RANGES[b]; if (now_) { const X = v => Math.log(v / lo) / Math.log(hi / lo) * w; specTop[b] *= .995; for (let i = now_.lim[b]; i < now_.lim[b + 1]; i++) specTop[b] = Math.max(specTop[b], now_.spec[i]); for (let i = now_.lim[b]; i < now_.lim[b + 1]; i++) { const y = 1 + 10 * Math.log10(now_.spec[i] / specTop[b] + 1e-9) / 50, l = Math.max(0, X((i - .5) * now_.hz)), q = Math.min(w, X((i + .5) * now_.hz)); if (y > 0 && !still) g.fillRect(l, h * (1 - y), Math.max(1, q - l - (q - l > 4 ? 2 : 0)), h); } } g.fillRect(0, h - 1, w, 1); }
+    if (now - textAt < 350) return; textAt = now; for (let b = 0; b < NB; b++) { const c = Math.sqrt(RANGES[b][0] * RANGES[b][1]), t = peak[b] > 1.1e-11 && mesh ? `${short(gains[b] * st.amp)}× larger, ${st.move ? `${short(c / slow(c) / st.speed)}× slower` : 'frozen'}` : 'quiet'; if (btn[b].x.textContent !== t) btn[b].x.textContent = t; }
+    const t = !mesh && lastT ? 'The “Simple guess” body has no 3D shape, so only the strings are shown. Choose the 3D koto to see the wood.' : st.true ? 'All ranges are enlarged equally. The high tones nearly vanish because they move the wood hundreds of times less.' : st.halves ? 'Each string is the sum of two travelling waves: orange runs away from the bridge, blue runs back. Where they always cancel, the string seems to stand still.' : `Wood: every range has its own enlargement, shown above. Strings: ${speak > 2e-6 ? `${short((st.solo >= 0 ? cordGains[st.solo] : cordGain) * st.amp)}× larger.` : 'waiting for a pluck.'} Colour shows which range moves the wood most at each spot.`; if (note.textContent !== t) note.textContent = t;
+  }
+  function sync() { btn.forEach((b, i) => b.e.setAttribute('aria-pressed', st.solo === i)); textAt = 0; wake(); }
+  root.querySelectorAll('input[name=vib-lay]').forEach(i => i.addEventListener('change', () => { st.lay = i.value; st.solo = -1; sync(); })); root.querySelectorAll('[data-k]').forEach(i => i.addEventListener('input', () => { st[i.dataset.k] = i.type === 'checkbox' ? i.checked : +i.value; sync(); }));
+
+  const near = q('.vib-near'); near.addEventListener('click', () => { const on = near.getAttribute('aria-pressed') !== 'true'; near.setAttribute('aria-pressed', on); Object.assign(st, on ? { yaw: -.1, pitch: .42, dist: .42, cx: .46 } : { yaw: .2, pitch: .5, dist: 1, cx: .91 }); wake(); });
+
+  // ---- turning and zooming ----
+  const ptr = new Map(); let gap = 0; const spin = (dx, dy) => { st.yaw -= dx; st.pitch = Math.max(-1.5, Math.min(1.5, st.pitch + dy)); wake(); }, zoom = k => { st.dist = Math.max(.15, Math.min(2.5, st.dist * k)); wake(); };
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; }); cv.addEventListener('pointermove', e => { const a = ptr.get(e.pointerId); if (!a) return; const b = [e.clientX, e.clientY]; if (ptr.size === 1) spin((b[0] - a[0]) * .007, (b[1] - a[1]) * .007); ptr.set(e.pointerId, b); if (ptr.size === 2) { const [u, v] = [...ptr.values()], g = Math.hypot(u[0] - v[0], u[1] - v[1]); if (gap) zoom(gap / g); gap = g; } }); for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { ptr.delete(e.pointerId); gap = 0; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .0015)); }, { passive: false }); cv.addEventListener('keydown', e => { const k = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); spin(...k); } else if (e.key === '+' || e.key === '=') zoom(.9); else if (e.key === '-') zoom(1.1); });
+
+  const lengths = L => { L.forEach((v, s) => seat(s, v)); dev.queue.writeBuffer(bP, 0, part); dev.queue.writeBuffer(bN, 0, link); wake(); };
+  const edges = [...RANGES.map(r => r[0]), 5001], hear = m => { if (sent > 3) { sound.later({ type: 'spare', a: m.look }); return; } sent++; worker.postMessage({ ...m, fs: sound.ctx.sampleRate, edges, wave: WAVE, loops: NW, harmonics: NH }, [m.look.buffer]); }; sound.watch(hear); new ResizeObserver(wake).observe(cv); msg.hidden = true;
+  return { st, lengths, wake, sync, on(v) { sound.watch(v ? hear : null); if (v) wake(); }, debug: { frame, device: dev, amp, turn, big, peak, gains, mag, ph, loud, f, queue, head, get now() { return now_; } }, close() { sound.watch(null); worker.terminate(); broken = true; dev.destroy(); root.replaceChildren(); } };
+}
+
+// Puts the view into a foldable section: loaded when first opened, idle while folded.
+export function foldView(sound, start) {
+  const box = document.getElementById('vibFold'), q = { view: null, lengths(L) { q.view?.lengths(L); } }; let begun = false; try { if (localStorage.getItem('vib') === 'shut') box.open = false; } catch { /* private window */ }
+  const go = async () => { try { localStorage.setItem('vib', box.open ? 'open' : 'shut'); } catch { /* private window */ } if (box.open && !begun) { begun = true; q.view = await bodyView(document.getElementById('vib'), { sound }); q.view?.lengths(start()); } q.view?.on(box.open); }; box.addEventListener('toggle', go); if (box.open) go(); return q;
+}

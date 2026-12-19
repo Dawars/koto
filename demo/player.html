@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koto player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Koto player</h1>
+  <div class="tools"><a class="button" href="index.html">Play it yourself</a><a class="button" href="mesh.html">See the 3D body</a><a class="button" href="room.html">See the room</a></div>
+</header>
+<main>
+  <section class="stage" aria-label="Player">
+    <div class="transport">
+      <button id="play" type="button" class="main">Play</button>
+      <label class="inline">Piece <select id="piece"></select></label>
+      <label class="inline">Koto <select id="koto-pick"></select></label>
+      <label class="inline">Speed <input id="speed" type="range" min="0.4" max="1.5" step="0.05" value="1"><output id="speedOut">100%</output></label>
+      <label class="inline">Volume <input id="volume" type="range" min="0" max="2" step="0.01" value="1"></label>
+      <label class="inline">Room <select id="room-pick"></select></label>
+    <label class="inline">Echo <input id="room" type="range" min="0" max="1.2" step="0.01" value="0.55"></label>
+    </div>
+    <div class="hint" id="state" aria-live="polite">Loading…</div>
+    <details class="vib-fold" id="vibFold" open><summary>The koto vibrating, slowed down and enlarged</summary><div id="vib"></div></details>
+    <canvas id="roll" role="img" aria-label="The koto, with the coming notes moving toward the player's end of each string"></canvas>
+    <label class="seek"><span id="clock">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the piece"><span id="total">0:00</span></label>
+    <ul class="legend">
+      <li><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="#f3ecd6"/></svg>Pluck; bigger is louder</li>
+      <li><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="#f3ecd6" stroke-width="2.5"/></svg>Harmonic</li>
+      <li><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="6" cy="12" r="4.5" fill="#f3ecd6"/><path d="M6 12H16Q20 3 25 3H33" fill="none" stroke="#f0a070" stroke-width="2.5"/></svg>Push 押: pitch goes up</li>
+      <li><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#f3ecd6"/><path d="M6 6H16Q20 15 25 15H33" fill="none" stroke="#9dbcf2" stroke-width="2.5"/></svg>Pull ヒ: pitch goes down</li>
+      <li><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="#f0a070"/></svg>Already pushed when plucked</li>
+    </ul>
+    <p id="about"></p>
+  </section>
+  <section class="panel" aria-labelledby="h-open">
+    <h2 id="h-open">Open a recording or score</h2>
+    <p>Choose a koto recording, and the page works out each pluck, push and pull, then replays it. MIDI and MusicXML scores work too. Files stay on this computer.</p>
+    <label class="check"><input type="checkbox" id="careful" checked> Careful fit (slower, fewer wrong notes)</label>
+    <label class="inline">Tuning <select id="hear"><option value="">Work it out</option></select></label>
+    <label class="button file">Choose a file<input id="file" type="file" accept="audio/*,video/mp4,video/webm,.mid,.midi,.xml,.musicxml,.json"></label>
+    <div id="busy" hidden><progress id="bar" max="1" value="0"></progress> <button id="cancel" type="button">Cancel</button></div>
+    <p>Single lines come out best. Dense chords, talking, singing and other instruments cause mistakes.</p>
+    <button id="remove" type="button" hidden>Remove this piece from the list</button>
+  </section>
+  <section class="panel" aria-labelledby="h-tab">
+    <h2 id="h-tab">Type tablature</h2>
+    <p>One word per beat: <b>七</b> pluck, <b>二七</b> together, <b>七/八</b> two in one beat, <b>-</b> hold, <b>〻</b> repeat. After a string, <b>オ</b> pushes a whole tone, <b>ヲ</b> a semitone, <b>ヒ</b> pulls, <b>○</b> is a harmonic. Before a string, オ means already pushed. Numbers work too: 2+7.</p>
+    <textarea id="tab" rows="5" spellcheck="false" aria-label="Tablature">七 七 八 - 七 七 八 - 七 八 九 八 七 八/七 六ヒ -</textarea>
+    <div class="transport"><label class="inline">Tuning <select id="scale"></select></label><label class="inline">Beats per minute <input id="bpm" type="number" min="20" max="300" value="80"></label><label class="check"><input type="checkbox" id="low"> 一 an octave lower</label><button id="useTab" type="button">Add to the list</button></div>
+  </section>
+</main>
+<footer>The sound is calculated live by the simulated koto; no recording is played.</footer>
+<script type="module" src="player.js"></script>
+</body>
+</html>

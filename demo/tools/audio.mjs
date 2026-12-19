@@ -1,0 +1,2 @@
+import { execFileSync } from 'node:child_process'; import { RATE } from '../transcribe.js';
+export const load = (f, from = 0, secs = 0) => { const b = execFileSync('ffmpeg', ['-v', 'error', ...(from ? ['-ss', `${from}`] : []), ...(secs ? ['-t', `${secs}`] : []), '-i', f, '-ac', '1', '-ar', `${RATE}`, '-f', 'f32le', '-'], { maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'inherit'] }); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };

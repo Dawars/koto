@@ -1,0 +1,19 @@
+# Third-party recordings, video pictures and sheet music: local measurement only
+reference/
+*.pdf
+*.wav
+*.webm
+*.mp4
+room/background.npy
+room/background.png
+# Note lists and plots measured from those recordings
+calibration/notes*.json
+calibration/f0.npy
+calibration/overview.png
+calibration/compare.png
+# Generated
+published/
+*.log
+__pycache__/
+node_modules/
+.DS_Store

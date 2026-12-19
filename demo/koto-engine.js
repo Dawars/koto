@@ -1,0 +1,202 @@
+// Real-time koto: 13 strings x 2 directions x 2 segments (digital waveguides) joined to a modal body.
+// The bridge equations are solved exactly on every sample, so the body cannot add energy to the strings.
+import { NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
+import { kernel } from './modal-kernel.js';
+
+const SIZE = 4096, MASK = SIZE - 1, NW = NP * 2;   // waveguides: plucked side 0..25, far side 26..51
+
+export const WAVE = 96, BURST = 256;
+const inc2 = (v, p) => v[p] + v[NP + p];
+
+export class KotoEngine {
+  constructor(fs, { body = sketchBody(), lengths = tuningLengths('hirajoshi') } = {}) {
+    this.fs = fs; this.p = { ...DEFAULTS };
+    this.buf = Array.from({ length: NW }, () => new Float64Array(SIZE)); this.w = 0;
+    for (const n of ['lp', 'la', 'lb', 'd', 'dT', 'in', 'sa', 'x1', 'y1', 'y2', 'per', 'turn']) this[n] = new Float64Array(NW);
+    for (const n of ['inc', 'vb', 'rhs', 'hx', 'hy', 'am', 'as', 'ak', 'al', 'ga', 'Dq', 'hm', 'hs', 'be', 'vn']) this[n] = new Float64Array(NP);
+    this.inv = new Float64Array(NP * NP); this.mat = Array.from({ length: NP }, () => new Float64Array(2 * NP));
+    this.L = Float64Array.from(lengths); this.LT = Float64Array.from(lengths);
+    this.bend = new Float64Array(NS); this.bendT = new Float64Array(NS); this.bendK = new Float64Array(NS).fill(0.025);
+    this.touch = Array.from({ length: NS }, () => ({ n: 0, fade: 1, a: 0, b: 0, rho: 0 }));
+    this.ex = Array.from({ length: NS }, () => ({ on: false, n: 0, up: 0, down: 0, tail: 0, amp: 0, rub: 0, cV: 0, cH: 0, comb: 0, z1: 0, z2: 0, hist: new Float64Array(512) }));
+    this.level = new Float64Array(NS); this.seed = 1; this.quiet = 0; this.asleep = true;
+    this.hpA = Math.exp(-2 * Math.PI * F_HIGH / fs); this.hiL = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4)); this.hiR = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4 + 1.1));
+    this.useBody(body);
+    for (let s = 0; s < NS; s++) this.tune(s, true);
+  }
+  // Each bridge is a mass on a damped spring (the feet on soft wood), one pair up-down and one sideways. Trapezoidal rule, so it
+  // stores and loses energy but never makes any. Seen from the body it is again "force = Dq * (incoming - body velocity)".
+  setBridge() {
+    const { bridgeMass, bridgeUp, bridgeRock, bridgeQ } = this.p, D = 2 * Z0, dt = 1 / this.fs;
+    for (let p = 0; p < NP; p++) {
+      const m = bridgeMass * 1e-3 * (p < NS ? 1 : 0.4), w = 2 * Math.PI * (p < NS ? bridgeUp : bridgeRock), k = m * w * w;   // rocking about the feet moves about 0.4 of the mass
+      const a = dt / (2 * m), s = k * dt / 2 + m * w / bridgeQ, q = 1 / (1 + a * D + a * s);
+      this.am[p] = a; this.as[p] = s; this.ak[p] = k * dt / 2; this.al[p] = q; this.ga[p] = q * a * s; this.Dq[p] = s * (1 - q * a * s);
+    }
+  }
+  // Load a body into the kernel's memory: shapes (K x 28), then 12 rows of K numbers, then the small exchange arrays.
+  useBody(body) {
+    this.body = body; this.modes = body.modes; const K = this.K = body.modes.length, o1 = K * 112, o2 = o1 + 96 * K, k = this.k = kernel(o2 + 8192), m = k.memory.buffer;
+    this.phi = new Float32Array(m, 0, K * 28); const row = i => new Float64Array(m, o1 + 8 * K * i, K);
+    [this.g, this.c1, this.c2, this.s1, this.s2, this.u, this.yp, this.wr, this.aL, this.bL, this.aR, this.bR] = Array.from({ length: 12 }, (_, i) => row(i));
+    this.o = { c: o1, s1: o1 + 24 * K, F: o2, vh: o2 + 128, out: o2 + 256, A: o2 + 1024 };
+    this.F = new Float32Array(m, o2, 28); this.vh = new Float32Array(m, o2 + 128, 28); this.out = new Float64Array(m, o2 + 256, 2); this.A = new Float32Array(m, o2 + 1024, 784);
+    const mesh = body.kind === 'mesh', scale = mesh ? OUT_MESH : OUT_SKETCH;
+    body.modes.forEach((q, i) => { this.wr[i] = Math.PI * q.f / this.fs; this.aL[i] = scale * (mesh ? q.aL : q.radL); this.aR[i] = scale * (mesh ? q.aR : q.radR); this.bL[i] = mesh ? -scale * q.bL : 0; this.bR[i] = mesh ? -scale * q.bR : 0; });
+    this.setBody();
+  }
+  set(params) {
+    const body = ['mobility', 'bodyQ', 'jointLoss', 'bridgeMass', 'bridgeUp', 'bridgeRock', 'bridgeQ'].some(q => q in params), loss = 'tanDelta' in params || 'stringLoss' in params;
+    Object.assign(this.p, params);
+    if (body) this.setBody();
+    if (loss) for (let s = 0; s < NS; s++) this.tune(s);
+  }
+  moveBridge(s, L, now = false) {
+    this.LT[s] = Math.min(GEOM.maxL, Math.max(GEOM.minL, L));
+    if (now || this.asleep) { this.L[s] = this.LT[s]; this.setPort(s); this.solve(); this.tune(s, true); }
+  }
+  press(s, semis, time = 0.025) { this.bendT[s] = Math.min(4, Math.max(-2, semis)); this.bendK[s] = Math.max(0.005, time); if (this.asleep) { this.bend[s] = this.bendT[s]; this.tune(s, true); } }
+  pluck(s, vel = 1, opt = {}) {
+    const { pluckForce, pluckAngle, pluckPos, release, scrape, touch = 0, touchTime = 0.09 } = { ...this.p, ...opt }, e = this.ex[s], fs = this.fs, a = pluckAngle * Math.PI / 180;
+    const pos = Math.min(pluckPos, this.L[s] * 0.5);
+    e.on = true; e.n = 0; e.up = Math.round(0.004 * fs); e.down = Math.max(2, release * 1e-3 * fs * (1.6 - 0.6 * vel));
+    e.amp = vel * pluckForce / (2 * Z0); e.cV = Math.sin(a); e.cH = Math.cos(a);
+    e.comb = Math.min(500, 2 * pos / waveSpeed(this.bend[s]) * fs); e.rub = scrape * e.amp; e.tail = Math.round(0.004 * fs); e.hist.fill(0);
+    // Harmonic: a finger rests lightly `touch` of the way along the plucked side. It drags on the string there, so only partials with a
+    // still point under the finger survive. a and b are where the two passing waves are in the delay line at that spot.
+    const h = this.touch[s], P = 2 * this.L[s] / waveSpeed(this.bend[s]) * fs; h.n = 0;
+    if (touch > 0) { const gap = P * (1 - touch); h.a = Math.max(0, Math.min(P * touch / 2, Math.min(this.d[s], this.d[NS + s]) - gap - 5)); h.b = h.a + gap; h.rho = 0.5; h.fade = Math.round(0.02 * fs); h.n = Math.round((0.004 + touchTime) * fs); }
+    this.asleep = false; this.quiet = 0;
+  }
+  silence() { for (const b of this.buf) b.fill(0); for (const a of [this.lp, this.x1, this.y1, this.y2, this.s1, this.s2, this.u, this.yp, this.hx, this.hy, this.hm, this.hs, this.level]) a.fill(0); for (const e of this.ex) e.on = false; for (const h of this.touch) h.n = 0; }
+
+  // ---- coefficients ----
+  tune(s, now = false) {
+    const c = waveSpeed(this.bend[s]);
+    for (const side of [0, 1]) {
+      const L = side ? GEOM.total - this.L[s] : this.L[s], f = lossFilter(c / (2 * L), this.p.tanDelta, this.fs, this.p.stringLoss), q = stiffFilter(c / (2 * L), L, this.fs, f);
+      for (const pol of [0, 1]) {
+        const i = side * NP + pol * NS + s;
+        this.la[i] = f.a; this.lb[i] = f.b; this.dT[i] = 2 * L / c * this.fs - f.delay - q.delay; this.sa[i] = q.a; this.per[i] = 2 * L / c * this.fs;
+        if (now) this.d[i] = this.dT[i];
+      }
+    }
+  }
+  setPort(s) { for (let k = 0; k < this.K; k++) { const [v, h] = portShape(this.modes[k], s, this.L[s]); this.phi[k * 28 + s] = v; this.phi[k * 28 + NS + s] = h; } }
+  setBody() {
+    const { fs } = this, { mobility } = this.p;
+    for (let k = 0; k < this.K; k++) {
+      const m = this.modes[k], w = 2 * Math.PI * m.f, Q = modeQ(m, this.p), r = Math.exp(-w / (2 * Q * fs)), g = mobility * Q * (1 - r * r) / (2 * w * m.mass);
+      if (this.g[k] > 0) { this.s1[k] *= g / this.g[k]; this.s2[k] *= g / this.g[k]; }
+      this.g[k] = g; this.c1[k] = 2 * r * Math.cos(w / fs); this.c2[k] = r * r;
+    }
+    for (let s = 0; s < NS; s++) this.setPort(s);
+    this.setBridge(); this.solve();
+  }
+  solve() {                                             // inverse of I + Y0*D, D = 2*Z0
+    const A = this.mat, { inv, Dq } = this, q = (1 + this.hpA) / 2 * this.p.mobility;
+    this.k.gram(0, this.o.c, this.o.A, this.K, 1);
+    for (let a = 0; a < NP; a++) { A[a].fill(0); for (let b = 0; b < NP; b++) A[a][b] = this.A[a * 28 + b] * Dq[b]; A[a][a] += 1 + q * Dq[a] * G_HIGH[a < NS ? 0 : 1]; A[a][NP + a] = 1; }
+    for (let i = 0; i < NP; i++) {                      // no pivoting needed: the matrix is I plus a positive one
+      const R = A[i], q = 1 / R[i]; for (let k = i; k < 2 * NP; k++) R[k] *= q;
+      for (let j = 0; j < NP; j++) if (j !== i) { const S = A[j], t = S[i]; if (t) for (let k = i; k < 2 * NP; k++) S[k] -= t * R[k]; }
+    }
+    for (let a = 0; a < NP; a++) for (let b = 0; b < NP; b++) inv[a * NP + b] = A[a][NP + b];
+  }
+  glide(n) {                                            // once per block: move bridges and tension smoothly
+    let moved = false; const kL = 1 - Math.exp(-n / (0.02 * this.fs)), bk = this.bendK;
+    for (let s = 0; s < NS; s++) {
+      const dL = this.LT[s] - this.L[s], dB = this.bendT[s] - this.bend[s]; if (!dL && !dB) continue;
+      if (dL) { this.L[s] = Math.abs(dL) < 1e-5 ? this.LT[s] : this.L[s] + kL * dL; this.setPort(s); moved = true; }
+      if (dB) this.bend[s] = Math.abs(dB) < 1e-4 ? this.bendT[s] : this.bend[s] + (1 - Math.exp(-n / (bk[s] * this.fs))) * dB;
+      this.tune(s);
+    }
+    if (moved) this.solve();
+  }
+
+  // ---- audio ----
+  process(outL, outR, n = outL.length) {
+    if (this.asleep) { outL.fill(0); outR.fill(0); return; }
+    this.glide(n); for (let q = 0; q < NW; q++) this.turn[q] = (this.turn[q] + n / this.per[q]) % 1;
+    const { buf, d, dT, lp, la, lb, sa, x1, y1, y2, inv, inc, vh, vb, F, rhs, K, ex, level, k, o, out, hx, hy, hpA, hiL, hiR, am, as, ak, al, ga, Dq, hm, hs, be, vn, touch } = this, vin = this.in;
+    const D = 2 * Z0, gm = this.p.mobility, hb = (1 + hpA) / 2, hissV = this.p.hiss * OUT_HIGH, path = this.p.path, two = path === 'two', body = path !== 'string';
+    let w = this.w, peak = 0; const lv = 1 - Math.exp(-1 / (0.03 * this.fs));
+    for (let i = 0; i < n; i++) {
+      // 1. waves arriving at each bridge
+      for (let q = 0; q < NW; q++) {
+        if (d[q] !== dT[q]) { const e = dT[q] - d[q]; d[q] = Math.abs(e) < 1e-6 ? dT[q] : d[q] + e * 0.01; }
+        const B = buf[q], j = Math.floor(d[q]) - 1, f = d[q] - j, r = w - j;    // cubic Lagrange, 1 <= f < 2
+        const f1 = f - 1, f2 = f - 2, f3 = f - 3;
+        const x = -f1 * f2 * f3 / 6 * B[r & MASK] + f * f2 * f3 / 2 * B[(r - 1) & MASK] - f * f1 * f3 / 2 * B[(r - 2) & MASK] + f * f1 * f2 / 6 * B[(r - 3) & MASK];
+        const z = lb[q] * x + la[q] * lp[q], a = sa[q]; lp[q] = z;
+        const p1 = a * z + x1[q] - a * y1[q]; x1[q] = z; const p2 = a * p1 + y1[q] - a * y2[q]; y1[q] = p1; y2[q] = p2; vin[q] = -p2;   // stiffness
+      }
+      // 2. plucks: slow pull, quick release, seen directly and after reflecting from the fixed bridge
+      for (let s = 0; s < NS; s++) {
+        const e = ex[s]; if (!e.on) continue;
+        const t = e.n++; let a = 0;
+        if (t < e.up) { a = 0.5 - 0.5 * Math.cos(Math.PI * t / e.up); vin[s] *= 0.75; vin[NS + s] *= 0.75; }  // the pick mutes the old note
+        else if (t < e.up + e.down) a = 0.5 + 0.5 * Math.cos(Math.PI * (t - e.up) / e.down);
+        a *= e.amp;
+        if (e.rub > 0) {                                // the pick scrapes over the string as it slips off
+          this.seed = (this.seed * 48271) % 2147483647; const r = this.seed / 1073741823.5 - 1, rel = t - e.up;
+          const env = rel < 0 ? Math.max(0, 1 + rel / (0.0015 * this.fs)) ** 2 : Math.exp(-rel / (0.0007 * this.fs));
+          a += e.rub * env * (r - e.z1); e.z1 = r;      // difference of neighbours: rising spectrum
+        }
+        e.hist[t & 511] = a;
+        const ci = Math.floor(e.comb), cf = e.comb - ci, h = e.hist;
+        const late = t > ci ? (1 - cf) * h[(t - ci) & 511] + cf * h[(t - ci - 1) & 511] : 0, v = late - a;
+        vin[s] += v * e.cV; vin[NS + s] += v * e.cH;
+        if (t > e.up + Math.max(e.down, e.tail) + e.comb + 2) e.on = false;
+      }
+      // 3. body velocity from past forces, then the exact bridge solution
+      for (let p = 0; p < NP; p++) {                       // string + bridge, seen from the body
+        const x = vin[p] + vin[NP + p], b = al[p] * (am[p] * (D * x - hs[p]) + hm[p]); be[p] = b; vn[p] = x; inc[p] = (as[p] * b + hs[p]) / Dq[p];
+      }
+      if (two) {
+        k.back(0, o.s1, o.vh, K);
+        for (let p = 0; p < NP; p++) rhs[p] = vh[p] + hpA * hy[p] - hb * hx[p] - inc[p];
+        for (let a = 0; a < NP; a++) { let x = inc[a]; const q = a * NP; for (let b = 0; b < NP; b++) x += inv[q + b] * rhs[b]; vb[a] = x; }
+      } else vb.fill(0);
+      let direct = 0, hL = 0, hR = 0;
+      for (let p = 0; p < NP; p++) {
+        const f = Dq[p] * (inc[p] - vb[p]), G = gm * G_HIGH[p < NS ? 0 : 1], u = be[p] + ga[p] * vb[p], net = D * (vn[p] - u) - f, sp = ak[p] * (u - vb[p]);
+        F[p] = f; hm[p] = u + am[p] * net; hs[p] = (f - as[p] * (u - vb[p])) + 2 * sp; vn[p] = two ? u : 0; if (p < NS) direct += path === 'string' ? D * inc2(vin, p) : f;
+        const h = hb * (G * f - hx[p]) + hpA * hy[p]; hx[p] = G * f; hy[p] = h; hL += hiL[p] * h; hR += hiR[p] * h;   // loss to, and sound of, modes above 5 kHz
+        buf[p][w & MASK] = vn[p] - vin[p]; buf[NP + p][w & MASK] = vn[p] - vin[NP + p];
+      }
+      for (let s = 0; s < NS; s++) {                       // fingers resting on a string: y -= rho u (u.y), which can only remove energy
+        const h = touch[s]; if (h.n <= 0) continue;
+        const rho = h.rho * Math.min(1, h.n-- / h.fade), ia = Math.floor(h.a), fa = h.a - ia, ib = Math.floor(h.b), fb = h.b - ib;
+        for (let q = s; q < NP; q += NS) {
+          const B = buf[q], a0 = (w - ia) & MASK, a1 = (w - ia - 1) & MASK, b0 = (w - ib) & MASK, b1 = (w - ib - 1) & MASK;
+          const v = rho * ((1 - fa) * B[a0] + fa * B[a1] - (1 - fb) * B[b0] - fb * B[b1]);
+          B[a0] -= v * (1 - fa); B[a1] -= v * fa; B[b0] += v * (1 - fb); B[b1] += v * fb;
+        }
+      }
+      for (let s = 0; s < NS; s++) { const a = Math.abs(F[s]) + Math.abs(F[NS + s]); level[s] += lv * (a - level[s]); if (a > peak) peak = a; }
+      // 4. body modes and the sound they radiate
+      if (body) { k.fwd(0, o.F, o.c, o.out, K); if (this.burst && (i & 3) === 3) { this.burst.a.set(this.yp, this.burst.n); this.burst.n += K; } outL[i] = out[0] + hL * hissV; outR[i] = out[1] + hR * hissV; }
+      else outL[i] = outR[i] = direct * OUT_STRING;
+      w = (w + 1) & MASK;
+    }
+    this.w = w;
+    this.quiet = peak < 1e-7 ? this.quiet + n : 0;
+    if (this.quiet > this.fs / 4) { this.silence(); this.asleep = true; }
+  }
+
+  // For the 3D view: the speed of every body resonance on every 4th sample of a burst (this.burst, filled in process), then one full trip of
+  // the waves on every string at WAVE evenly spaced points, counted from a fixed point of the cycle, so that pictures taken at different times line up.
+  lookStrings(a, o) {
+    for (let q = 0; q < NW; q++) { const B = this.buf[q], P = this.per[q], t = this.turn[q]; for (let k = 0; k < WAVE; k++) { let r = t - k / WAVE; r -= Math.floor(r); const j = r * P, i = Math.floor(j), f = j - i; a[o++] = (1 - f) * B[(this.w - 1 - i) & MASK] + f * B[(this.w - 2 - i) & MASK]; } }
+    for (let q = 0; q < NW; q++) a[o++] = this.per[q]; for (let s = 0; s < NS; s++) a[o++] = this.L[s]; for (let s = 0; s < NS; s++) a[o++] = this.bend[s]; return o;
+  }
+  lookSize() { return BURST * this.K + NW * WAVE + NW + 2 * NS; }
+
+  stringEnergy() {                                      // joules stored in the waveguides
+    let e = 0; for (let q = 0; q < NW; q++) for (let j = 1; j <= Math.floor(this.d[q]); j++) { const v = this.buf[q][(this.w - j) & MASK]; e += v * v; }
+    return e * Z0 / this.fs;
+  }
+  pitch(s) { return freqFor(this.L[s], this.bend[s]); }
+}
+export const OUT_SKETCH = 450, OUT_MESH = 7.5, OUT_STRING = 0.4, OUT_HIGH = 150;   // loudness only. OUT_MESH = 1 would give pascal at 1.5 m

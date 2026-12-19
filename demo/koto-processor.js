@@ -1,0 +1,55 @@
+// Audio thread: runs the koto engine and plays queued notes on time.
+import { KotoEngine } from './koto-engine.js';
+import { meshBody, sketchBody } from './koto-model.js';
+
+const soft = x => { const a = Math.abs(x); return a < 0.7 ? x : Math.sign(x) * (0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); };
+
+class KotoProcessor extends AudioWorkletProcessor {
+  constructor(o) {
+    super();
+    this.warmUp();
+    const q = o.processorOptions; this.bodies = { sketch: sketchBody(), ...(q.mesh ? { mesh: meshBody(q.mesh) } : {}) };
+    this.e = new KotoEngine(sampleRate, { lengths: q.lengths, body: this.bodies[q.body] });
+    this.queue = []; this.tick = 0; this.volume = 1;
+    this.port.onmessage = ({ data: m }) => {
+      if (m.type === 'song') this.queue = m.notes.map(n => ({ ...n, at: (m.at0 ?? currentTime + 0.1) + n.t })).sort((a, b) => a.at - b.at);
+      else if (m.type === 'stop') this.queue = [];
+      else this.run(m);
+    };
+  }
+  // Play a throwaway koto silently, so the browser has compiled the hot loops before the first real note.
+  warmUp() {
+    const e = new KotoEngine(sampleRate), L = new Float32Array(128), R = new Float32Array(128);
+    for (let i = 0; i < 360; i++) {
+      if (i % 12 === 0) e.pluck(i / 12 % 13, 0.8);
+      if (i % 10 === 0) { e.press(i % 13, i % 3); e.moveBridge(i % 13, 0.4 + (i % 7) * 0.05); }
+      if (i % 120 === 0) e.set({ path: ['string', 'one', 'two'][i / 120] });
+      e.process(L, R, 128);
+    }
+  }
+  run(m) {
+    const e = this.e;
+    if (m.type === 'pluck') e.pluck(m.s, m.vel, m.opt);
+    else if (m.type === 'press') e.press(m.s, m.semis, m.time);
+    else if (m.type === 'move') e.moveBridge(m.s, m.L);
+    else if (m.type === 'set') e.set(m.params);
+    else if (m.type === 'body') { e.silence(); e.burst = null; e.useBody(this.bodies[m.body]); }
+    else if (m.type === 'volume') this.volume = m.value;
+    else if (m.type === 'watch') { this.watch = m.on; this.still = false; }
+    else if (m.type === 'spare') this.spare = m.a;
+    else if (m.type === 'silence') { this.queue = []; e.silence(); }
+  }
+  process(_, [[L, R]]) {
+    while (this.queue.length && this.queue[0].at <= currentTime) { const n = this.queue.shift(); this.run(n); this.port.postMessage({ played: n.s, left: this.queue.length }); }
+    const r = R ?? L, e = this.e, n = L.length;
+    if (this.watch && n === 128) {                                              // 23 times a second: a burst of 8 blocks (21 ms) of the body's movement, then the waves on the strings
+      const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const size = e.lookSize(), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); e.burst = { a, n: 0 }; }
+      const slept = e.asleep; e.process(L, r, n);
+      if (b === 7 && e.burst) { const a = e.burst.a; e.burst = null; if (a.length === e.lookSize()) { this.still = slept; if (slept) a.fill(0); e.lookStrings(a, 256 * e.K); this.port.postMessage({ look: a, K: e.K, mesh: e.body.kind === 'mesh', t: currentTime - 0.008, still: slept }, [a.buffer]); } }
+    } else { e.burst = null; e.process(L, r, n); }
+    for (let i = 0; i < L.length; i++) { L[i] = soft(L[i] * this.volume); if (R) R[i] = soft(R[i] * this.volume); }
+    if (++this.tick % 12 === 0) this.port.postMessage({ level: Float32Array.from(this.e.level), bend: Float32Array.from(this.e.bend) });
+    return true;
+  }
+}
+registerProcessor('koto', KotoProcessor);

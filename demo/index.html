@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koto simulator</title>
+<meta name="claude:search" content="An interactive simulated Japanese koto. Pluck, push, pull and play harmonics on 13 strings, move the bridges to retune, and watch the wood and strings vibrate in slow motion in 3D. Also plays whole pieces and shows the 3D body and the room. Koto simulator, physical modelling instrument.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Koto simulator</h1>
+  <div class="tools">
+    <label class="inline">Tuning <select id="tuning"></select></label>
+    <label class="inline">Koto <select id="koto-pick"></select></label>
+    <button id="song" type="button">Play Sakura</button>
+    <button id="scale" type="button">Play scale</button>
+    <button id="silence" type="button">Silence</button>
+    <a class="button" href="player.html">Play whole pieces</a>
+    <a class="button" href="mesh.html">See the 3D body</a>
+    <a class="button" href="room.html">See the room</a>
+    <label class="inline">Volume <input id="volume" type="range" min="0" max="2" step="0.01" value="1"></label>
+    <label class="inline">Room <select id="room-pick"></select></label>
+    <label class="inline">Echo <input id="room" type="range" min="0" max="1.2" step="0.01" value="0.55"></label>
+  </div>
+</header>
+
+<main>
+  <section aria-label="Koto" class="stage">
+    <div class="hint" id="hint" aria-live="polite">Click a string to the right of its bridge to pluck it.</div>
+    <canvas id="koto" aria-label="Koto seen from above. Use the string buttons below to play from the keyboard."></canvas>
+    <div class="techrow"><span id="h-tech">Play each note</span>
+      <div class="seg tech" id="tech" role="radiogroup" aria-labelledby="h-tech">
+        <label><input type="radio" name="tech" value="plain" checked><span>Plain</span></label>
+        <label><input type="radio" name="tech" value="harmonic"><span>Harmonic ○</span></label>
+        <label><input type="radio" name="tech" value="push"><span>Push 押</span></label>
+        <label><input type="radio" name="tech" value="pull"><span>Pull ヒ</span></label>
+        <label><input type="radio" name="tech" value="all"><span>All together</span></label>
+      </div></div>
+    <p class="allhint" id="allhint" hidden>Click a ring on the middle of a string for a harmonic. While any note rings, hold left of its bridge to push, or drag right to pull. The small buttons below do the same in one click.</p>
+    <div class="strings" id="strings" role="group" aria-label="Strings"></div>
+    <details class="vib-fold" id="vibFold" open><summary>The koto vibrating, slowed down and enlarged</summary><div id="vib"></div></details>
+    <ul class="how">
+      <li><b>Pluck</b> right of a bridge, or drag across strings. Near the right end sounds bright, the middle sounds soft.</li>
+      <li><b>Retune</b> by dragging a white bridge. It settles on nearby notes; hold <kbd>Alt</kbd> for free movement.</li>
+      <li><b>Push and pull</b> by holding left of a bridge. Drag down to push harder (higher), or right, toward the bridge, to pull the string slack (lower).</li>
+      <li><b>Harmonic</b> touches the middle of the string while plucking, so it sounds an octave higher. Choose it above, or hold <kbd>H</kbd>.</li>
+      <li><b>Keys</b> <kbd>1</kbd> to <kbd>⌫</kbd> pluck. Hold <kbd>↑</kbd> to push the last note up a semitone, <kbd>Shift</kbd> <kbd>↑</kbd> a whole tone, <kbd>↓</kbd> to pull it down.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="h-hear">
+    <h2 id="h-hear">What you hear</h2>
+    <div class="seg" id="path" role="radiogroup" aria-labelledby="h-hear">
+      <label><input type="radio" name="path" value="string"><span>String only</span></label>
+      <label><input type="radio" name="path" value="one"><span>One-way body</span></label>
+      <label><input type="radio" name="path" value="two" checked><span>Two-way body</span></label>
+    </div>
+    <p id="pathText"></p>
+    <h3 id="h-body">Body</h3>
+    <div class="seg two" id="body" role="radiogroup" aria-labelledby="h-body">
+      <label><input type="radio" name="body" value="mesh" checked><span>3D koto</span></label>
+      <label><input type="radio" name="body" value="sketch"><span>Simple guess</span></label>
+    </div>
+    <p id="bodyText"></p>
+    <h3>Pluck and string</h3>
+    <div class="sliders" id="pluckSliders"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-plot">
+    <h2 id="h-plot">How easily the body moves under bridge <span id="plotName"></span></h2>
+    <canvas id="plot" role="img" aria-labelledby="h-plot"></canvas>
+    <p>Where a string overtone meets a peak, the body takes its energy faster: louder, but shorter. Drag the bridge to see the peaks change.</p>
+  </section>
+
+  <section class="panel unknown" aria-labelledby="h-unk">
+    <h2 id="h-unk">Unknown for real kotos</h2>
+    <p>No published koto measurement was found for these. Moving them is a guess.</p>
+    <div class="sliders" id="unknownSliders"></div>
+    <button id="reset" type="button">Reset sliders</button>
+  </section>
+</main>
+<footer>Strings use published koto values. The 3D body uses published koto dimensions and paulownia stiffness; brace openings, soundhole positions and where the fittings' weight sits are assumed, and were set so the two lowest resonances match measurements. Pick, bridge and loss settings were fitted to four recorded kotos.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

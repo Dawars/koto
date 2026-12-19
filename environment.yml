@@ -1,0 +1,27 @@
+# Simulation-only koto/violin demo: wood data, modal analysis, sound synthesis.
+# Create: ~/miniconda3/bin/conda env create -f environment.yml
+name: sound-synthesis
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - numba            # fast time-stepping loops
+  - scikit-image     # CT slices: filtering, ring and pith detection
+  - tifffile
+  - pydicom          # medical/industrial CT volumes
+  - h5py
+  - scikit-fem       # small finite-element modal models
+  - pytorch          # Metal (MPS) boundary-element solver
+  - meshio
+  - python-gmsh      # body meshes
+  - pysoundfile      # write WAV
+  - requests
+  - certifi
+  - jupyterlab
+  - ipywidgets       # sliders for early prototypes
+  - pytest

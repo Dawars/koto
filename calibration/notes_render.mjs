@@ -1,0 +1,6 @@
+// Renders many lone plucks at once. stdin: {fs, secs, params, body, notes:[{s, f0, vel, opt}]}; stdout: stereo float32, note after note
+import { KotoEngine } from '../demo/koto-engine.js'; import { lengthFor, meshBody, sketchBody, TUNINGS, D4 } from '../demo/koto-model.js'; import { readFileSync, writeSync } from 'node:fs';
+const q = JSON.parse(readFileSync(0, 'utf8')), N = 128, B = Math.ceil(q.secs * q.fs / N), out = new Float32Array(q.notes.length * B * N * 2), L = new Float32Array(N), R = new Float32Array(N);
+const base = TUNINGS.hirajoshi.steps.map(s => lengthFor(D4 * 2 ** (s / 12))), e = new KotoEngine(q.fs, { lengths: base, body: q.body === 'sketch' ? sketchBody() : meshBody(new Uint8Array(readFileSync(new URL('../demo/body-mesh.bin', import.meta.url))).buffer) }); if (q.params) e.set(q.params);
+let o = 0; for (const n of q.notes) { e.silence(); e.asleep = true; for (let s = 0; s < 13; s++) if (e.L[s] !== base[s]) e.moveBridge(s, base[s], true); e.moveBridge(n.s, lengthFor(n.f0), true); e.pluck(n.s, n.vel ?? 0.8, n.opt); for (let b = 0; b < B; b++) { e.process(L, R, N); for (let k = 0; k < N; k++) { out[o++] = L[k]; out[o++] = R[k]; } } }
+const buf = Buffer.from(out.buffer); let p = 0; while (p < buf.length) p += writeSync(1, buf, p);

@@ -1,0 +1,172 @@
+// Koto physical model: parameters and pure functions shared by the audio engine, the page and the tests.
+// Evidence tags: [P] published for koto or paulownia, [B] borrowed from another instrument, [A] assumed here,
+// [F] fitted to four recorded kotos at once (calibration/fit_multi.py); several settings trade off, so each single value is uncertain.
+
+export const NS = 13;                 // strings
+export const NP = 26;                 // bridge ports: 13 up-down, then 13 sideways
+
+export const GEOM = {
+  length: 1.82, width: 0.25,          // [P] Kita & Seo 2026; Ando drawing
+  headX: 0.09,                        // [A] fixed bridge (ryukaku) to the player's end
+  total: 1.65,                        // [A] string length between the fixed bridges
+  stringPitch: 0.0175,                // [A] spacing between strings
+  jiHeight: 0.055, jiFeet: 0.05,      // [P] about 6 cm (Coaldrake), 3-5 cm elsewhere; feet 5 cm
+  minL: 0.15, maxL: 1.32,             // [P] speaking length about 0.16-1.3 m (Chinen 2011)
+};
+
+export const STRING = {
+  tension: 147, mu: 0.00105,          // [P] N, kg/m: monofilament polyester (Chinen 2011)
+  diameter: 0.0011,                   // [A]
+  E: 10e9,                            // [A] Pa
+};
+
+export const DEFAULTS = {
+  tanDelta: 0.0116,    // [F] loss in bending the string
+  stringLoss: 0.000204,// [F] steady loss factor of the twisted polyester (one koto measured alone gave 0.0006)
+  pluckPos: 0.011,     // [F] m from the fixed bridge
+  pluckAngle: 66.6,    // [F] degrees from the top plate (published approximation: 45)
+  pluckForce: 5.9,     // [P] N (Shimizu 2012)
+  release: 0.642,      // [F] ms, how sharply the pick lets go
+  mobility: 0.681,     // [F] multiplies every body admittance
+  bodyQ: 1,            // [A] multiplies every body Q
+  jointLoss: 0.0206,   // [F] mesh body: loss in glue joints and supports, added to the computed wood and sound losses
+  scrape: 0.00391,     // [F] pick noise on the string, relative to the pull
+  hiss: 9.22,          // [F] loudness of body sound above 5 kHz
+  bridgeMass: 14.9,    // [F] g, kept within 5-15: one bridge (ji)
+  bridgeUp: 2850,      // [F] Hz, bridge bouncing on the soft wood under its feet
+  bridgeRock: 2620,    // [F] Hz, bridge rocking from foot to foot
+  bridgeQ: 0.788,      // [F] how sharp those two resonances are
+  path: 'two',         // 'string' | 'one' | 'two'
+};
+
+export const waveSpeed = (semis = 0) => Math.sqrt(STRING.tension / STRING.mu) * 2 ** (semis / 12);
+export const Z0 = Math.sqrt(STRING.tension * STRING.mu);
+export const lengthFor = f => waveSpeed() / (2 * f);
+export const freqFor = (L, semis = 0) => waveSpeed(semis) / (2 * L);
+
+// [P] intervals in semitones from string 1; string 1 = D4 is a choice that fits the 47.5 cm bridge position of string 7
+export const TUNINGS = {
+  hirajoshi: { label: 'Hirajōshi', steps: [0, -7, -5, -4, 0, 1, 5, 7, 8, 12, 13, 17, 19] },
+  kumoi: { label: 'Kumoijōshi', steps: [0, -7, -6, -2, 0, 1, 5, 6, 10, 12, 13, 17, 18] },
+};
+export const D4 = 293.665;
+export const tuningLengths = key => TUNINGS[key].steps.map(s => lengthFor(D4 * 2 ** (s / 12)));
+
+// Loss factor 1/Q of one partial: air drag plus bending loss in the string material.
+export function stringLoss(f, tanDelta) {
+  const rho = STRING.mu / (Math.PI * STRING.diameter ** 2 / 4);
+  const M = STRING.diameter / 4 * Math.sqrt(2 * Math.PI * f / 1.5e-5);
+  const air = 1.2 / rho * (2 * Math.SQRT2 * M + 1) / (M * M) * (STRING.diameter * 1e3 + 0.2);   // [B] euphonics 5.4.5
+  const k = 2 * Math.PI * f / waveSpeed();
+  const EI = STRING.E * Math.PI * STRING.diameter ** 4 / 64;
+  return air + tanDelta * EI * k * k / (STRING.tension + EI * k * k);
+}
+
+// Stiffness makes high partials sharp: f_n = n f0 sqrt(1 + B n^2). With E = 10 GPa this matches a recorded koto within a few cents.
+export const inharmonicity = L => Math.PI ** 3 * STRING.E * STRING.diameter ** 4 / (64 * STRING.tension * L * L);
+// Two equal first-order allpass filters per round trip, y = a x + x1 - a y1, giving low partials a longer trip than high ones.
+export function stiffFilter(f0, L, fs, loss) {                                  // the loss filter already bends partials a little, so only the rest is added
+  const B = inharmonicity(L), n = Math.max(2, Math.floor(4500 / f0)), trip = k => fs / (f0 * Math.sqrt((1 + B * k * k) / (1 + B)));
+  const pd = (a, f) => { const w = 2 * Math.PI * f / fs; return 2 * (w - 2 * Math.atan2(a * Math.sin(w), 1 + a * Math.cos(w)) * 1) / w; };
+  const fn = fs * n / trip(n), want = trip(1) - trip(n) - (loss.delay - loss.delayAt(fn)); let lo = -0.95, hi = 0;
+  for (let i = 0; i < 45; i++) { const a = (lo + hi) / 2; if (pd(a, f0) - pd(a, fn) > want) lo = a; else hi = a; }
+  const a = (lo + hi) / 2; return { a, delay: pd(a, f0) };
+}
+
+// One-pole loss filter for a round trip of frequency f0: y = b*x + a*y1. Never amplifies.
+export function lossFilter(f0, tanDelta, fs, steady = 0) {
+  const target = f => Math.exp(-Math.PI * (f / f0) * (stringLoss(f, tanDelta) + steady));
+  const fh = Math.min(12 * f0, 7000), g1 = target(f0), gh = target(fh);
+  const c1 = Math.cos(2 * Math.PI * f0 / fs), ch = Math.cos(2 * Math.PI * fh / fs);
+  const mag = (a, c) => (1 - a) / Math.sqrt(1 + a * a - 2 * a * c);
+  let lo = 0, hi = 0.95;
+  for (let i = 0; i < 50; i++) { const a = (lo + hi) / 2; if (mag(a, ch) / mag(a, c1) > gh / g1) lo = a; else hi = a; }
+  const a = (lo + hi) / 2, g = Math.min(0.99999, g1 / mag(a, c1));
+  const delayAt = f => { const w = 2 * Math.PI * f / fs; return Math.atan2(a * Math.sin(w), 1 - a * Math.cos(w)) / w; };   // samples
+  return { a, b: g * (1 - a), delay: delayAt(f0), delayAt, target, mag: f => g * mag(a, Math.cos(2 * Math.PI * f / fs)) };
+}
+
+// ---- body ------------------------------------------------------------------------------------
+// Free-free beam shape with m nodal lines, rms about 1 (m >= 2).
+function beam(m, u) {
+  if (m === 0) return 1;
+  if (m === 1) return Math.sqrt(3) * (2 * u - 1);
+  const b = (m - 0.5) * Math.PI;
+  return Math.exp(-b * u) + Math.SQRT2 * Math.cos(b * u + Math.PI / 4) + (m % 2 ? -1 : 1) * Math.exp(-b * (1 - u));
+}
+
+// Frequencies of the first eight are published. Which shape belongs to which is simplified from Ando's
+// nodal-line drawings [P/A]. All masses, Qs and radiation gains are assumed [A].
+const NAMED = [
+  { f: 85, mass: 3.0, air: true, rad: 1.0, name: 'air in the box' },
+  { f: 100, mass: 6.6, m: 2, n: 0, rad: 0.8, name: 'whole body bending' },
+  { f: 132, mass: 6.6, m: 5, n: 0, rad: 0.5, name: 'body bending, 5 nodal lines' },
+  { f: 181, mass: 6.6, m: 6, n: 0, rad: 0.6, name: 'body bending, 6 nodal lines' },
+  { f: 211, mass: 6.6, m: 3, n: 1, rad: 0.4, name: 'twisting' },
+  { f: 365, mass: 4.5, m: 4, n: 2, rad: 0.8, name: 'shell flexing, 4 nodal lines' },
+  { f: 405, mass: 3.5, m: 0, n: 2, rad: 1.0, name: 'shell flexing across its width' },
+  { f: 451, mass: 3.5, m: 3, n: 2, rad: 0.9, name: 'shell flexing across its width' },
+];
+
+export function sketchBody(count = 64) {
+  let seed = 20261218;
+  const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const modes = NAMED.map(d => ({ ...d, known: true }));
+  // Filler above 451 Hz [A]: the real koto has modes here but none are published.
+  const n = Math.max(0, count - modes.length), step = 3600 / Math.max(1, n);
+  for (let i = 0; i < n; i++) {
+    const f = 500 + (i + 0.2 + 0.6 * rnd()) * step;
+    modes.push({ f, mass: 4, m: 2 + Math.floor(rnd() * 4 + f / 450), n: Math.floor(rnd() * 4), rad: 0.5 + 0.7 * rnd(), known: false });
+  }
+  for (const k of modes) {
+    k.Q = k.air ? 20 : k.f < 100 ? 15 : k.f < 500 ? 30 : 40;                   // [A] from harp and piano ranges [B]
+    const s = rnd() < 0.5 ? -1 : 1, spread = Math.min(1, k.f / 1500) * (rnd() - 0.5) * 1.2;
+    k.rad *= 1 / Math.hypot(1, 700 / k.f);                                      // weak sound below about 700 Hz
+    k.radL = k.rad * (k.f < 300 ? 1 : s) * (1 + spread);
+    k.radR = k.rad * (k.f < 300 ? 1 : s) * (1 - spread);
+  }
+  return { kind: 'sketch', modes };
+}
+
+// Body computed from the 3-D koto mesh (body_fem/): one Float32/Int16 file. Ports are stored at bridge positions along the koto.
+export function meshBody(buffer) {
+  const h = new Float32Array(buffer, 0, 4), K = h[0], NX = h[1], v = new Float32Array(buffer, 16, 9 * K), q = new Int16Array(buffer, 16 + 36 * K, K * NP * NX), modes = [];
+  for (let k = 0; k < K; k++) { const c = i => v[i * K + k]; modes.push({ f: c(0), wood: c(1), rad: c(2), air: c(3), mass: 1, aL: c(4), bL: c(5), aR: c(6), bR: c(7), tab: q.subarray(k * NP * NX, (k + 1) * NP * NX), top: c(8) / 32767, NX, x0: h[2], dx: h[3], known: true }); }
+  return { kind: 'mesh', modes };
+}
+export const modeQ = (k, { bodyQ = 1, jointLoss = DEFAULTS.jointLoss } = {}) => bodyQ * (k.tab ? 1 / (k.wood + k.rad + jointLoss) : k.Q);
+
+export function shapeAt(k, x, y) {                                             // x along the body, y across, metres
+  const u = Math.min(1, Math.max(0, x / GEOM.length)), v = Math.min(1, Math.max(0, y / GEOM.width + 0.5));
+  if (k.air) return 2 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+  return beam(k.m, u) * beam(k.n, v);
+}
+
+export const stringY = s => (6 - s) * GEOM.stringPitch;                        // string 1 is farthest from the player
+
+// How strongly mode k moves the string notch of bridge s, up-down and sideways (bridge treated as rigid).
+export function portShape(k, s, L) {
+  if (k.tab) { const u = Math.min(k.NX - 1.001, Math.max(0, (L - k.x0) / k.dx)), i = Math.floor(u), r = u - i, at = p => { const o = p * k.NX + i; return k.top * ((1 - r) * k.tab[o] + r * k.tab[o + 1]); }; return [at(s), at(NS + s)]; }
+  const x = GEOM.headX + L, y = stringY(s), d = GEOM.jiFeet;
+  const a = shapeAt(k, x, y + d / 2), b = shapeAt(k, x, y - d / 2);
+  return [(a + b) / 2, GEOM.jiHeight / d * (a - b)];
+}
+
+// |bridge admittance| of one port at many frequencies, for the plot (m/s per N).
+export function admittanceCurve(modes, s, L, freqs, p = {}, side = 0) {
+  const m = modes.map(k => { const q = portShape(k, s, L)[side], w = 2 * Math.PI * k.f; return [w * w, w / modeQ(k, p), (p.mobility ?? 1) * q * q / k.mass]; });
+  return freqs.map(f => { const w = 2 * Math.PI * f; let re = 0, im = 0; for (const [w2, b, c] of m) { const A = w2 - w * w, B = w * b, g = c * w / (A * A + B * B); re += g * B; im += g * A; } return Math.hypot(re, im); });
+}
+// One port at one frequency.
+export function admittance(modes, s, L, f, p = {}, side = 0) {
+  const mobility = p.mobility ?? 1;
+  const w = 2 * Math.PI * f; let re = 0, im = 0;
+  for (const k of modes) {
+    const q = portShape(k, s, L)[side], wk = 2 * Math.PI * k.f, A = wk * wk - w * w, B = w * wk / modeQ(k, p);
+    const g = mobility * q * q * w / k.mass / (A * A + B * B);                  // i w / (A + iB)
+    re += g * B; im += g * A;
+  }
+  return Math.hypot(re, im);
+}
+// Loss to the modes left out above 5 kHz, m/s/N up-down and sideways: the mesh body's own average just below 5 kHz
+export const G_HIGH = [6e-4, 5e-3], F_HIGH = 5000;

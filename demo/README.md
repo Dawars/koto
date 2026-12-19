@@ -1,0 +1,64 @@
+# Koto simulator
+
+Run `node demo/serve.mjs` from the project folder, open http://localhost:8123. Physics checks: `cd demo && npm test` (both bodies).
+
+| File | What it does |
+|---|---|
+| `koto-model.js` | Every parameter with an evidence tag: published [P], borrowed [B], assumed [A], fitted [F] |
+| `koto-engine.js` | 13 strings x 2 directions x 2 segments, string stiffness, pick noise, exact two-way bridge solution |
+| `kernel/`, `modal-kernel.js` | Body resonances in WebAssembly SIMD (`node demo/kernel/build.mjs`, needs Apple clang) |
+| `body-mesh.bin` | Precomputed 3-D body: 691 resonances, bridge motion at 62 positions per string, sound to two ears |
+| `koto-processor.js`, `sound.js`, `app.js`, `index.html`, `style.css` | Audio thread, shared sound path (koto, microphone tone, room, soft limit) and main page |
+| `mesh.html/.js` | 3D body and its resonances (WebGPU) |
+| `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (17 MB, all 691 resonances) |
+| `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
+| `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`) |
+| `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `demo/tools/even_loudness.mjs` |
+| `room.html/.js`, `room-sound.js` | Tatami room read from a video picture, echoes by mirror images |
+
+## Two bodies
+1. **3D koto** (`body_fem/`): solid orthotropic paulownia, shell + back + braces + end wood, air cavity, two soundholes, coupled; sound by boundary elements over a floor.
+   - `koto_fem.py` solver and dimensions, `radiate.py` CPU sound solver, `radiate_mps.py` Metal version, `export.py` full run (~2.5 min), `pack.py` writes `body-mesh.bin`.
+   - Checked: solid bar ~0.1%, air box 0.05%, pulsating and shaking sphere within 0.6%, two koto meshes agree to 0.1-4% (one faint mode 7%), Metal = CPU to 1.2e-4.
+   - Metal vs 8 CPU processes: 10.3 s vs 17.8 s for 99 modes. Live audio stays on the CPU: no GPU access from the audio thread.
+   - Set by hand to meet 85 Hz (air) and ~100 Hz (wood): soundhole position, brace opening (50%), extra hole length, share of fittings' weight at the ends (20%). Result 82 and 100 Hz.
+   - NOT reproduced: the published 132 Hz mode has no partner (next ones are 169, 196, 214, 238 Hz). Frequencies in the hundreds of Hz are plausible, not verified.
+   - Not set by hand, and plausible: admittance 5-8e-4 m/s/N (plate theory 6e-4), loudness about 75 dB at 1.5 m before fitting (published 65-80 dB(A)).
+2. **Simple guess**: 8 published frequencies with guessed shapes + 56 invented.
+
+## Calibration (2026-12-19), `calibration/`
+Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not redistribute. One koto, one player, phone-style stereo sound, unknown microphone.
+- `string_loss.py`: 29 clean partials, loss factor ~0.0010-0.0016 at 700-9000 Hz. Gives steady loss 0.0006 + bending tan delta 0.0095 on top of air.
+- Stiffness: partial 16 of string 1 is +24 cents; E = 10 GPa predicts about the same. Not fitted.
+- `fit.py` (pluck, body mobility, joint loss, room): mismatch over 14 bands x 13 moments x 26 notes. First version 10.1 dB, simple body 6.75, 3D body 6.54.
+  The real koto's two plucks of the same string differ by 7.2 dB on a similar measure, so this clip cannot rank models much more finely. The 0.2 dB lead of the 3D body is not evidence that it is better; the fit was also done on the 3D body.
+- Settings trade off against each other; mobility 1.48 hints that the real shell is thinner or softer than modelled.
+
+## Second calibration: several recordings
+- Fitted to four recordings, tested on three held out: 10.29 -> 9.52 dB fitted, 9.99 -> 9.36 held out (one of the three got worse in decay and partials). Added: bridge mass on a damped spring.
+- Real koto against real koto on the same measure: 10.57; simulator against real: 9.62. The simulator is an average, so this does not mean it is better than a real one.
+- Remaining faults: too much bass on low strings (about 11 dB at 110-220 Hz), high shimmer after 0.2 s dies too fast.
+- One koto per video: gains of only 0.1-0.8 dB over the average. Fewer than 12 clean notes = marked "rough". Their true loudness is unknown, so it is evened out.
+
+## Note detector
+- Simulated music: 93-100% of notes found, 97-100% of the written ones real. Real Sakura recording against a printed score (section B only): 83% of written notes heard, 88% of detected ones in the score. Weak at doubled low octaves, at recordings with talking, and at guessing the tuning there (the page lets you set it).
+- Copyrighted pieces from the linked videos are not included as note data; the player can open the user's own files instead.
+
+## Live 3D view
+- The audio thread records 21 ms bursts of the real speed of all 691 resonances, 23 times a second, plus the waves stored on each string. A worker splits them by the frequency actually present (not the resonance's own: a 4600 Hz resonance is also pushed along at 800 Hz). Cost about 1-2% of real time, nothing while folded.
+- Wood moves 10-100 nm (low) to below 1 nm (high) for one pluck, strings about 0.2 mm. Five ranges, each with its own enlargement and slow-down (shown on the page). Timing between resonances driven by the same overtone is kept. "True proportions" uses one enlargement for all.
+- Strings: sum of the two stored travelling waves; both can be shown. After a pluck the shape is copied exactly, then runs on in slow motion while its size follows the sound.
+- Not shown: above 5 kHz, air movement, the inside. Frequency steps are 47 Hz, so neighbouring ranges blur slightly, most in the lowest one.
+- Checks (`test/view.test.mjs`): movement 1.06 x the engine's, peaks on string overtones, string swing 0.17 mm against 0.26 mm for an ideal sharp pluck, harmonics lose overtones 1 and 3. `export_motion.py` matches signs with `modes.npz` (331 of 691 needed flipping; match 0.994 or better).
+
+## Room (`room/`)
+- `background.py`, `camera.py`: camera, corner and koto from one fixed picture of qSYQPFxqDBw (wall lines 0.4 px, bridges 3.9 px). Scale from known string lengths and an assumed string height of 0.27 m +- 0.04, so distances are good to about 5-10%.
+- `ism.py` echoes, `validate.py` and `position.py` checks against 14 notes: no room 8.4 dB, 6 mats and larger about 7.9, 4.5 mats no clear gain. Koto and camera moved to the middle: 0.39 dB worse (0.12-0.66).
+- Room size NOT determined: 6-12 mats are equal within the 0.1-0.7 dB change from merely swapping echo signs. 2.7 x 3.6 m is a guess. Surface softness is textbook, with a factor 1.5 chosen so echoes are not slower than heard.
+- `echo.py` (steepest falls) is mostly limited by the strings, so it only gives an upper limit for the echo time.
+
+## Known gaps
+- Loss filter is up to ~35% too weak at middle partials. No string slap, no nonlinear pitch glide on hard plucks.
+- Press changes wave speed only, not impedance. Not tested in Safari or Firefox.
+
+Next: ear test; step 4 of the report (live wood) could re-run `body_fem` with other wood and thickness, about 2.5 min per body.
