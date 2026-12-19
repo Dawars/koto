@@ -108,7 +108,7 @@ That makes 6 scales and 9 techniques, so 15 seals. Ode to Joy brings nothing new
 
 **What real students learn first.** A Hiroshima comparison of Japanese school textbooks lists the order: parts, bridges, picks, tuning, posture, plucking with the thumb. In one book, exercises and Sakura come next, then pushing (押し手), then "Kōjō no Tsuki" ([list 1](https://www.pref.hiroshima.lg.jp/uploaded/attachment/395150.pdf)). Another list continues with pushing, two strings together (合せ爪), the back of the pick (スクイ爪) and pizzicato ([list 2](https://www.pref.hiroshima.lg.jp/uploaded/attachment/34691.pdf)) [S]. Harmonics, pull and vibrato are not named in those lists, so their place below is my judgement.
 
-**Right hand plucks, left hand bends.** This is the rule on a real koto, and it becomes the rule of the game. The phone lies sideways and the rings are on the right. From the song that first needs it, the left half of the screen stops plucking and becomes the left hand, with a faint tint. On a PC it is the space bar, so somebody with a mouse plucks with the right hand and pushes with the left. The player does not have to find the right string there: the song knows which one is meant, and in free play it is the string plucked last.
+**Right hand plucks, left hand bends.** This is the rule on a real koto, and it becomes the rule of the game. The phone lies sideways and the rings are on the right. From the song that first needs it, the left half of the screen stops plucking and becomes the left hand. Its lower corner, where the thumb rests, has a faint tint. On a PC it is the space bar, so somebody with a mouse plucks with the right hand and pushes with the left. The player does not have to find the right string there: the song knows which one is meant, and in free play it is the string plucked last.
 
 | Left thumb | What happens | PC |
 |---|---|---|
@@ -170,7 +170,8 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
   The marks stay at least about 70 points away from the normal rings. The sound is always the true harmonic, and a press is judged by the place shown.
 - **Only when the song needs it.** No marks on the strings otherwise: not in songs without harmonics, not in the menu, not in free play. In a song with harmonics, each mark appears with its blossom and goes away with it.
 - **An advanced technique.** On Easy the koto plays harmonics by itself. The player gets them on Normal and Every note, after the short exercise.
-- **In the half of the left hand,** a press on a white blossom is a harmonic, everywhere else it is a push.
+- **No clash with the push.** The marks of the far strings, at the top of the screen, lie in the left half, where the left hand pushes. So the two get separate places: **marks at the top, push in the lower left corner.** The marks run from the upper left to the lower right. Beside the four nearest strings (10 to 13), the left 40% of the screen stays free of marks in every song [C, without perspective]. The left thumb rests there anyway when you hold a phone sideways [J]. While a song has no white mark on the screen, the whole left half still pushes. As soon as one shows, only the corner does.
+- **Never both at once.** In our songs, a harmonic and a push or pull stay at least 1.5 seconds apart. In both Sakura versions the closest pair is 1.8 seconds apart [C]. A test should check this for every new song.
 - **Beside the mark:** a little off still counts. Further off, the note sounds dull, as on a real string. The engine can touch a string at any place [C].
 - **Already there:** the bell sound, live and with stored notes [C]. The press, the picture and the judging are new.
 - **Say it once:** "On a real koto, the right hand plucks at the same moment."
@@ -463,6 +464,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | The long press of the right hand stands for the length of a note. A quarter note is a single tap, longer notes are held, and a tail shows how long, like the push has today |
 | 19 December 2026 | Harmonics: one press at the place where the left hand touches the string. No second press at the rings, because fingers would hide the screen |
 | 19 December 2026 | Harmonic marks are interpolated between their real places and the screen, so that all fit. They only show when the song needs them, as an advanced technique |
+| 19 December 2026 | Harmonic marks and the push must not clash. Proposed: marks keep their places, the push moves to the lower left corner while a mark is on the screen |
 | 19 December 2026 | Progression: scales and techniques are both unlocked. The order in section 3 is a proposal |
 
 **Open**
