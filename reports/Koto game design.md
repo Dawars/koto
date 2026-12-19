@@ -89,12 +89,13 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 | 5 | Sakura, Normal | | 引 Pull |
 | 6 | Tōryanse, Normal | 通 Miyako-bushi from A | 先 Push before the pluck |
 | 7 | Furusato, Normal | 洋 Do re mi | 低 Low notes against the tune |
-| 8 | Sakura, long, Normal | | 鈴 Harmonic |
-| 9 | Zui Zui Zukkorobashi, Normal | 明 Light and shade | None. The fast test of what you have |
-| 10 | Tōryanse, Every note | | 擦 Scrape |
-| 11 | Edo Lullaby, Every note | | 揺 Vibrato, the last and hardest one |
+| 8 | Mushi no Koe, Normal | 四 Skip four and seven | 鈴 Harmonic |
+| 9 | Tetsudō Shōka, Normal | | 擦 Scrape |
+| 10 | Zui Zui Zukkorobashi, Normal | 明 Light and shade | None. The fast test of what you have |
+| 11 | Kōjō no Tsuki, Normal | 月 Castle minor | None. Harmonics again, and on Every note the scrape too |
+| 12 | Edo Lullaby, Every note | | 揺 Vibrato, the last and hardest one |
 
-That makes 6 scales and 10 techniques, so 16 seals. Ode to Joy brings nothing new and is there for fun. Duets open along the way (section 8), and Rokudan is the far goal.
+That makes 8 scales and 10 techniques, so 18 seals. "Sakura, long", Sōran Bushi and Ode to Joy bring nothing new and are there for more practice and for fun. Mushi no Koe, Tetsudō Shōka, Sōran Bushi and Kōjō no Tsuki, with two new scales, are built on the branch `claude/technique-songs` and not in the public game yet [C]. Duets open along the way (section 8), and Rokudan is the far goal.
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
 - **Nothing is locked away.** Any song can be picked at any time, as now. Whoever jumps ahead meets the new scale or technique there. "Unlock" means: you met it, tried it, and it is yours. The path only decides what "Next" offers.
@@ -133,10 +134,10 @@ That makes 6 scales and 10 techniques, so 16 seals. Ode to Joy brings nothing ne
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
 | 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold space, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | Space with ↑ ↓ | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
-| 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Sakura, long, from Normal on (17) |
+| 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
 | 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap space again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
-| 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a tail to the left | Swipe left along the string. | Starts in time, goes left. Length and speed are free | Tōryanse, Every note (4 places) |
+| 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a tail to the left | Swipe left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
 
@@ -176,15 +177,15 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **No clash with the push.** The marks of the far strings, at the top of the screen, lie in the left half, where the left hand pushes. So the two get separate places: **marks at the top, push in the lower left corner.** The marks run from the upper left to the lower right. Beside the four nearest strings (10 to 13), the left 40% of the screen stays free of marks in every song [C, without perspective]. The left thumb rests there anyway when you hold a phone sideways [J]. While a song has no white mark on the screen, the whole left half still pushes. As soon as one shows, only the corner does.
 - **Never both at once.** In our songs, a harmonic and a push or pull stay at least 1.5 seconds apart. In both Sakura versions the closest pair is 1.8 seconds apart [C]. A test should check this for every new song.
 - **Beside the mark:** a little off still counts. Further off, the note sounds dull, as on a real string. The engine can touch a string at any place [C].
-- **Already there:** the bell sound, live and with stored notes [C]. The press, the picture and the judging are new.
+- **Built on the branch `claude/technique-songs`:** one press, marks squeezed to fit, from Normal on, with four waiting blossoms before the first song [C]. One difference: a press too far beside the mark does not count there, instead of sounding dull.
 - **Say it once:** "On a real koto, the right hand plucks at the same moment."
-- **To test: both hands.** The left thumb touches the mark and the right thumb taps the ring at the same time, as on a real koto. Compare it with the single press on a real phone: do the fingers hide too much, do people hit both in time, and which one do they like better? Until then the single press is the plan. If both hands win, the sentence above is no longer needed.
+- **To test: both hands.** The left thumb touches the mark and the right thumb taps the ring at the same time, as on a real koto. Compare it with the single press on a real phone: do the fingers hide too much, do people hit both in time, and which one do they like better? On the branch, `play.html?bells=both` asks for both thumbs. Until then the single press is the plan. If both hands win, the sentence above is no longer needed.
 
 **The scrape in more detail.** The side of a pick rubs along the string and makes a rushing sound. Koto players know two kinds ([notation guide](https://jonkara.com/wagaku_manual/instrument/koto/)) [S]: 散爪, one quick rub on one string, usually from right to left, and 擦爪, slower, on two neighbouring strings, to the left and then back.
 
 - **One swipe to the left, no zigzag.** That is the main movement of both kinds. Where a song has a way back, the koto plays it by itself.
 - **Four movements for the right hand, all different:** tap, hold, swipe across the strings (slide), swipe along a string to the left (scrape). The left hand has press and swipe right. So left and right never mean the same thing twice.
-- **Already built on a branch of its own** (`claude/scrape`) [C]: the sound, a lesson, and four places in the rests of Tōryanse. It asks for rubbing back and forth, with a violet zigzag on the string. That gesture and its picture change to the swipe, the sound and the places stay.
+- **On the branch `claude/technique-songs`:** the sound, a lesson and the places in four songs exist. They still ask for rubbing back and forth, with a violet zigzag [C]. The main session is changing that to the swipe. Sound and places stay.
 
 **Zigzag belongs to the left hand, as decoration.** Letting go and pushing again quickly after the pluck is [揺り色](https://mm5musics.com/koto/) [S]. It is very advanced, for the ear and for the fingers. So it comes last, on Every note only, gives a bonus and never costs anything. More free decoration could follow in free play.
 
@@ -217,7 +218,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - The pull is easier here. The left hand [pinches the string and slides it to the right](https://kawai-samisen-koto-en.blogspot.com/2024/05/koto-tips-techniquesukui-zume-and-hiki.html), and modern slippery strings make it hard [S]. Our direction is the same.
 - A harmonic is a light touch that sounds [an octave higher](https://kawai-samisen-koto-en.blogspot.com/2023/12/koto-tips-techniqueshow-many-sounds.html) [S]. Our place is the real one on a computer and a little closer on a phone. The koto plucks by itself.
 - Picks, hand shape, posture and the back of the pick are missing.
-- Low notes with the left hand are a newer style as far as I know. A teacher should check rows 6 to 10.
+- Low notes with the left hand are a newer style as far as I know. A teacher should check rows 6 to 11.
 
 ## 5. Learning without lectures
 
@@ -260,13 +261,13 @@ Evidence on music games is thin. A nine-month study linked Rock Band play with m
 
 ## 6. Keeping people
 
-**Five petals per song** [J]: (1) play it to the end, (2) 85% in bloom, (3) do its special technique yourself, (4) tune it by ear, (5) play it from the string numbers. Five petals make one blossom. Ten songs make a tree. Nothing is lost again.
+**Five petals per song** [J]: (1) play it to the end, (2) 85% in bloom, (3) do its special technique yourself, (4) tune it by ear, (5) play it from the string numbers. Five petals make one blossom. All songs together make a tree. Nothing is lost again.
 
 | Span | Goal |
 |---|---|
 | A session | One petal, or one answer to a friend |
 | A week | One new song or technique, a few daily phrases |
-| Long run | All 16 seals (6 scales, 10 techniques), the tree, a section of Rokudan |
+| Long run | All 18 seals (8 scales, 10 techniques), the tree, a section of Rokudan |
 
 **Daily phrase.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment. No streak count. Duolingo users themselves describe pressure and compulsion from such mechanics ([interviews and forum study](https://arxiv.org/pdf/2203.16175.pdf)) [S].
 
@@ -416,7 +417,7 @@ The present lesson has up to about 25 words per step [C]. This one aims for eigh
 | 5 | You played the start of Sakura! | Two seconds |
 | 6 | Oh! One string slipped. Slide its bridge. | The bridge moves |
 | 7 | Stop when the blossoms stand still. | In tune |
-| 8 | Hirajōshi is yours. 1 of 6 scales. | Button: **Play all of Sakura** |
+| 8 | Hirajōshi is yours. 1 of 8 scales. | Button: **Play all of Sakura** |
 
 On a PC, step 1 says "Click a string, or press a number key." Step 2 says "Hold the mouse button and slide across."
 
@@ -468,7 +469,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | Before this plan | The koto lies horizontally, and the game runs sideways on a phone. All 13 strings can be played. Mainly Japanese songs. Every new scale has a mandatory tuning. The koto body does not move in the game, only a glow |
 | 19 December 2026 | The game gets dual play: a second koto plays in the background while the player plays their own part. Probably in later levels |
 | 19 December 2026 | Duets open song by song: a song's duet opens once the player has 85% in bloom on Normal. Not one late chapter for all duets |
-| 19 December 2026 | Play first, tune second: a new player plays the first phrase of Sakura, then puts one slipped bridge back. This step cannot be skipped. The other five scales keep their card and full mandatory tuning |
+| 19 December 2026 | Play first, tune second: a new player plays the first phrase of Sakura, then puts one slipped bridge back. This step cannot be skipped. All other scales keep their card and full mandatory tuning |
 | 19 December 2026 | Tuning gets harder, with less visual feedback, in the stages of section 5: blossoms and arrow for the first bridge, blossoms only for the second scale, by ear from the third scale on. How exact it must be is settled in the test with friends |
 | 19 December 2026 | Languages after English: Hungarian first, then Japanese before version 1.0, once a fluent speaker has checked it. From step 2 on, all texts stand in one separate list. Japanese names of strings, scales and techniques stay in every language |
 | 19 December 2026 | The left hand pushes: left half of the phone screen, space bar on a PC. It moves forward to step 5. The pull is a swipe to the right with the left hand |
