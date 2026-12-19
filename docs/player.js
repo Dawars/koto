@@ -1,7 +1,8 @@
-import { createSound, meshFile } from './sound.js'; import { GEOM, NS, DEFAULTS, lengthFor } from './koto-model.js'; import { SCALES, RATE } from './transcribe.js'; import { NAMES, readMidi, readMusicXml, readTab } from './score.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js'; import { noteEvents, prepare } from './note-events.js';
+import { createSound, meshFile } from './sound.js'; import { GEOM, NS, DEFAULTS, lengthFor } from './koto-model.js'; import { SCALES, RATE } from './transcribe.js'; import { NAMES, readMidi, readMusicXml, readTab } from './score.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js'; import { noteEvents, prepare } from './note-events.js'; import { secondKoto } from './second-koto.js';
 const $ = id => document.getElementById(id), say = t => { $('state').textContent = t; }, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, time = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
 const st = { piece: null, pos: 0, at: 0, playing: false, speed: 1, L: Array.from({ length: NS }, () => 0.5), params: { ...DEFAULTS }, bend: new Float32Array(NS), level: new Float32Array(NS) };
 const sound = createSound({ start: () => ({ lengths: st.L, body: meshFile ? 'mesh' : 'sketch', params: st.params, volume: +$('volume').value }), onerror: say, onmessage: m => { if (m.level) { st.level = m.level; st.bend = m.bend; } } });
+const second = secondKoto(sound, { params: () => st.params, volume: () => +$('volume').value }), both = m => { sound.later(m); second.later(m); };      // the second koto plays the other part of a duet
 const pieces = new Map(), vib = foldView(sound, () => st.L);
 
 // ---- own pieces are kept in this browser ----
@@ -9,26 +10,28 @@ const db = new Promise((ok, no) => { const q = indexedDB.open('koto-player', 1);
 const store = async (mode, fn) => { const d = await db; return new Promise((ok, no) => { const q = fn(d.transaction('pieces', mode).objectStore('pieces')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); };
 
 // ---- pieces ----
-function addPiece(p, mine) { p.id ??= `my-${Date.now()}`; p.mine = mine; pieces.set(p.id, prepare(p)); const o = new Option(p.title, p.id); (mine ? mineGroup : builtGroup).append(o); if (!o.parentNode.parentNode) $('piece').append(o.parentNode); return p.id; }
-const builtGroup = Object.assign(document.createElement('optgroup'), { label: 'Built in' }), mineGroup = Object.assign(document.createElement('optgroup'), { label: 'Mine' });
+function addPiece(p, mine, group = mine ? mineGroup : builtGroup) { p.id ??= `my-${Date.now()}`; p.mine = mine; pieces.set(p.id, prepare(p)); const o = new Option(p.title, p.id); group.append(o); if (!o.parentNode.parentNode) $('piece').append(o.parentNode); return p.id; }
+const builtGroup = Object.assign(document.createElement('optgroup'), { label: 'Built in' }), mineGroup = Object.assign(document.createElement('optgroup'), { label: 'Mine' }), localGroup = Object.assign(document.createElement('optgroup'), { label: 'Only on this computer' });
+const lengths = p => p.tuning.strings.map(m => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((m + (p.off ?? 0) - 69) / 12))))), partner = p => pieces.get(p?.with), duet = p => $('duet').checked ? partner(p) : undefined;
 function choose(id) {
-  const p = pieces.get(id); if (!p) return; stop(); st.piece = p; $('piece').value = id; st.pos = 0; st.L = p.tuning.strings.map(m => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((m + (p.off ?? 0) - 69) / 12))))); st.L.forEach((L, s) => sound.later({ type: 'move', s, L })); if (!sound.ctx) vib.lengths(st.L);
+  const p = pieces.get(id); if (!p) return; stop(); st.piece = p; $('piece').value = id; st.pos = 0; st.L = lengths(p); $('duet-row').hidden = !partner(p); $('duet-name').textContent = `Also play ${partner(p)?.part ?? 'the other part'}`; st.L.forEach((L, s) => sound.later({ type: 'move', s, L })); if (!sound.ctx) vib.lengths(st.L);
   const c = {}; for (const n of p.notes) c[n.tech] = (c[n.tech] ?? 0) + 1; const bits = [[c.push, 'push', 'pushes'], [c.pushed, 'note already pushed', 'notes already pushed'], [c.pull, 'pull', 'pulls'], [c.harmonic, 'harmonic', 'harmonics']].filter(b => b[0]).map(b => `${b[0]} ${b[0] > 1 ? b[2] : b[1]}`);
   say(`${p.title}: ${p.notes.length} notes${bits.length ? `, with ${bits.join(', ')}` : ''}. Tuning: ${p.tuning.name}.${p.lost ? ` ${p.lost} notes do not fit on a koto and were left out.` : ''}`); $('about').textContent = p.about ?? ''; $('remove').hidden = !p.mine; $('total').textContent = time(p.seconds); moved();
 }
 
 // ---- playing ----
-function schedule() {
-  const { piece: p, speed } = st, ev = [], from = st.pos, at = t => (t - from) / speed;
+function schedule(p = st.piece) {
+  const { speed } = st, ev = [], from = st.pos, at = t => (t - from) / speed;
   for (const n of p.notes) {
     if (n.t >= from - 0.02) ev.push(...noteEvents(n, at));
   } return ev;
 }
 async function play() {
   const p = st.piece; if (!p) return; if (st.pos >= p.seconds - 0.1) st.pos = 0; try { await sound.begin(); } catch { return; } if (sound.ctx.state !== 'running') await sound.ctx.resume();
-  st.L.forEach((L, s) => sound.later({ type: 'move', s, L })); for (let s = 0; s < NS; s++) sound.later({ type: 'press', s, semis: 0 }); st.at = sound.ctx.currentTime + 0.12; st.from = st.pos; sound.later({ type: 'song', notes: schedule(), at0: st.at }); st.playing = true; $('play').textContent = 'Pause'; wake();
+  const o = duet(p); if (o) await second.begin(lengths(o)); if (st.piece !== p || st.playing || duet(p) !== o) return; second.apart(!!o); if (o) lengths(o).forEach((L, s) => second.later({ type: 'move', s, L }));
+  st.L.forEach((L, s) => sound.later({ type: 'move', s, L })); for (let s = 0; s < NS; s++) both({ type: 'press', s, semis: 0 }); st.at = sound.ctx.currentTime + 0.12; st.from = st.pos; sound.later({ type: 'song', notes: schedule(), at0: st.at }); if (o) second.later({ type: 'song', notes: schedule(o), at0: st.at }); st.playing = true; $('play').textContent = 'Pause'; wake();
 }
-function stop(quiet = true) { if (st.playing) { st.pos = now(); st.playing = false; } $('play').textContent = 'Play'; sound.later({ type: 'stop' }); if (quiet) sound.later({ type: 'silence' }); for (let s = 0; s < NS; s++) sound.later({ type: 'press', s, semis: 0 }); moved(); }
+function stop(quiet = true) { if (st.playing) { st.pos = now(); st.playing = false; } $('play').textContent = 'Play'; both({ type: 'stop' }); if (quiet) both({ type: 'silence' }); for (let s = 0; s < NS; s++) both({ type: 'press', s, semis: 0 }); moved(); }
 const now = () => st.playing ? Math.min(st.piece.seconds, Math.max(st.from, st.from + (sound.ctx.currentTime - (sound.ctx.outputLatency || 0) - st.at) * st.speed)) : st.pos;
 function jump(t) { const go = st.playing; stop(); st.pos = Math.max(0, Math.min(st.piece.seconds, t)); if (go) play(); moved(); }
 function moved() { const t = now(); $('clock').textContent = time(t); if (document.activeElement !== $('seek') || !st.drag) $('seek').value = st.piece ? 1000 * t / st.piece.seconds : 0; $('seek').setAttribute('aria-valuetext', time(t)); wake(); }
@@ -88,16 +91,19 @@ $('useTab').addEventListener('click', async () => { try { const n = [...pieces.v
 $('remove').addEventListener('click', async () => { const p = st.piece; if (!p?.mine) return; stop(); pieces.delete(p.id); $('piece').querySelector(`option[value="${CSS.escape(p.id)}"]`)?.remove(); await store('readwrite', s => s.delete(p.id)).catch(() => {}); choose(pieces.keys().next().value); });
 
 // ---- controls ----
-$('play').addEventListener('click', () => st.playing ? stop() : play()); $('piece').addEventListener('change', e => choose(e.target.value)); $('volume').addEventListener('input', e => sound.later({ type: 'volume', value: +e.target.value })); $('room').addEventListener('input', e => sound.setRoom(+e.target.value));
+$('play').addEventListener('click', () => st.playing ? stop() : play()); $('piece').addEventListener('change', e => choose(e.target.value)); $('volume').addEventListener('input', e => both({ type: 'volume', value: +e.target.value })); $('room').addEventListener('input', e => sound.setRoom(+e.target.value));
 $('speed').addEventListener('input', e => { const go = st.playing; if (go) stop(); st.speed = +e.target.value; $('speedOut').textContent = `${Math.round(st.speed * 100)}%`; if (go) play(); });
+$('duet').addEventListener('change', () => { if (st.playing) { stop(); play(); } });
 $('seek').addEventListener('input', () => { st.drag = true; $('clock').textContent = time($('seek').value / 1000 * st.piece.seconds); if (!st.playing) { st.pos = $('seek').value / 1000 * st.piece.seconds; wake(); } }); $('seek').addEventListener('change', () => { st.drag = false; jump($('seek').value / 1000 * st.piece.seconds); });
 let grab = null; cv.addEventListener('pointerdown', e => { if (!st.piece || e.button) return; cv.setPointerCapture(e.pointerId); grab = { x: e.clientX, t: now(), go: st.playing }; stop(); }); cv.addEventListener('pointermove', e => { if (!grab) return; st.pos = Math.max(0, Math.min(st.piece.seconds, grab.t - (e.clientX - grab.x) / PX())); moved(); }); for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => { if (grab?.go) play(); grab = null; });
 addEventListener('keydown', e => { if (e.target.matches('textarea, select, button, input:not([type=range]):not([type=checkbox])') || e.metaKey || e.ctrlKey) return; if (e.code === 'Space') { e.preventDefault(); st.playing ? stop() : play(); } });
 for (const k of Object.keys(SCALES)) { $('scale').append(new Option(k, k)); $('hear').append(new Option(k, k)); } sound.setRoom(+$('room').value);
 const rooms = roomPicker($('room-pick'), sound, $('room'));
-fillJi($('ji-pick'), ji => { st.params.ji = ji; sound.later({ type: 'set', params: { ji } }); });
-fillPicker($('koto-pick'), await loadKotos(), k => { Object.assign(st.params, k.params); sound.later({ type: 'set', params: k.params }); sound.setTone(k.tone); sound.setTrim(k.trim); rooms.koto(k.room); });
-for (const f of await fetch('pieces/index.json').then(r => r.ok ? r.json() : []).catch(() => [])) { try { addPiece({ id: f, ...await fetch(`pieces/${f}.json`).then(r => r.json()) }, false); } catch { /* a missing file only removes that piece */ } }
+fillJi($('ji-pick'), ji => { st.params.ji = ji; both({ type: 'set', params: { ji } }); });
+fillPicker($('koto-pick'), await loadKotos(), k => { Object.assign(st.params, k.params); both({ type: 'set', params: k.params }); sound.setTone(k.tone); sound.setTrim(k.trim); rooms.koto(k.room); });
+const listed = async (index, group) => { for (const f of await fetch(index).then(r => r.ok ? r.json() : []).catch(() => [])) { try { addPiece({ id: f, ...await fetch(`pieces/${f}.json`).then(r => r.json()) }, false, group); } catch { /* a missing file only removes that piece */ } } };
+await listed('pieces/index.json', builtGroup);
+if (['localhost', '127.0.0.1'].includes(location.hostname)) await listed('pieces/private/index.json', localGroup);   // pieces that must not go online: git ignores that folder
 for (const p of await store('readonly', s => s.getAll()).catch(() => [])) addPiece(p, true);
 if (pieces.size) choose(pieces.keys().next().value); else say('No pieces yet. Open a recording or type some tablature.');
-window.player = { vib, st, sound, pieces, choose, play, stop, open, schedule };   // for testing in the console
+window.player = { vib, st, sound, second, pieces, choose, play, stop, open, schedule };   // for testing in the console

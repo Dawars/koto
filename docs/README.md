@@ -16,6 +16,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `concerts.json/.js/.css` | Koto concerts for visitors in Hungary. Detection by time zone in the browser, nothing is sent. On localhost it always shows. Edit `concerts.json` by hand |
 | `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing |
 | `note-events.js` | What the hands do for one note, shared by the player and the game |
+| `second-koto.js` | The other part of a duet in the player: a piece names its partner with `"with": "<piece id>"` and itself with `"part"`. Two kotos need about twice the computing power |
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `tools/publish_copy.py` | Copy for hosts without binary files |
 | `body-inside.js` | Looking inside in the live 3D view: koto cut open, bricks, air, single resonances |
@@ -68,7 +69,7 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 
 ## Note detector
 - Simulated music: 93-100% of notes found, 97-100% of the written ones real. Real Sakura recording against a printed score (section B only): 83% of written notes heard, 88% of detected ones in the score. Weak at doubled low octaves, at recordings with talking, and at guessing the tuning there (the page lets you set it).
-- Copyrighted pieces from the linked videos are not included as note data; the player can open the user's own files instead.
+- Copyrighted pieces from the linked videos are not included as note data; the player can open the user's own files instead. On localhost it also lists `pieces/private/`, which must stay out of git.
 
 ## Live 3D view
 - The audio thread records 21 ms bursts of the real speed of all 691 resonances, 23 times a second, plus the waves stored on each string. A worker splits them by the frequency actually present (not the resonance's own: a 4600 Hz resonance is also pushed along at 800 Hz). Cost about 1-2% of real time, nothing while folded.
