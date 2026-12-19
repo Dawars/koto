@@ -4,6 +4,8 @@
 export const FINGER = { pluckPos: 0.045, times: { pluckForce: 0.58, release: 1.83, scrape: 0.36 } };          // a soft finger, 3.5 to 6 cm from the end of the string, instead of the pick
 export const STROKE = { contact: 23, grip: 0.5, rattle: 0.1, times: { pluckPos: 1.26, release: 1.08, scrape: 1 } };    // the pick lies on the string for 23 ms before it lets go
 const FAST = 0.16, LEAST = 4, UP = 1.6, db = v => 10 ** (v / 20), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+// Plucking without the pick (it fell off): the same soft touch as the left hand, at the usual place of the right one. `bare` tells the light version to take off the high tones.
+export const THUMB = { ...FINGER, pluckPos: 0.025, bare: true };
 // chance between -1 and 1, bell shaped, from a time and a number: not from what was played before, so it does not matter where you start
 export function chance(t, k) { let h = Math.imul(Math.round(t * 1000) + 1, 0x9e3779b1) ^ Math.imul(k + 1, 0x85ebca6b), s = 0; for (let i = 0; i < 3; i++) { h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h = Math.imul(h ^ (h >>> 12), 0x297a2d39); h ^= h >>> 15; s += (h >>> 0) / 4294967296; } return s / 1.5 - 1; }
 

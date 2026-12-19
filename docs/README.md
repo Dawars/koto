@@ -23,6 +23,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `quick.js`, `light-sound.js`, `still-view.js` | The light version of the game, for browsers that cannot calculate the koto live: the check, stored notes, the koto as a still picture (WebGL) |
 | `notes.mp3`, `notes-map.json`, `order.json` | Stored notes (`tools/make_notes.mjs`, needs ffmpeg); resonances in the order they are heard (`tools/order_modes.mjs`). Rerun both when the sound model changes |
+| `fall.mp3` | Stored falling bridges and touches of a dropped pick for the light version (`tools/make_fall.mjs`, needs ffmpeg). Rerun when the sound model changes |
 | `<script>` at the top of each page | Cloudflare and browsers keep scripts for 4 hours. Each page therefore adds its own time of publishing to the address of every module, style and data file, so old and new files never mix. A new module must be added to the list in all four pages (`light.test.mjs` says so). Files of the audio thread keep their plain address, so they can be up to 4 hours old |
 | `settings.js` | The settings panel, from the menu or a pause: one hand, perfect-score demo, volume, sound delay, text size, graphics and sound quality, battery, motion |
 | `alive.js` | Notices that a phone's browser killed the page while it was on screen; the next start is the light version, after a second time also without 3D. The menu says so and offers the full version again |
@@ -92,6 +93,32 @@ Measured on seven recordings: six solo versions of Sakura and the koto version o
 - Left-hand plucks against picked notes of the same pitch (37-51 notes per recording, +-2-3 dB): first overtone +5 dB, second to eighth -4 to -9 dB, hiss -8 to -13 dB, loudness of the passage about the same, no clear difference in decay. A soft finger 3.5-6 cm from the end of the string gives +5, 0 to -11 and -11 dB.
 - Runs without marks (at least 4 strokes less than 0.16 s apart) get the same touch. Where a piece has its own timing and force, as Rokudan does, those stay. Single plucks, the game and the built-in Sakura are unchanged, sample for sample.
 - Not measured: tremolo on the lowest strings, tremolo on two strings at once, the angle of the back stroke.
+
+## A bridge that falls over
+Only calculated: no recording and no written description of the sound was found (searched in English and Japanese, 19 December 2026). Messages: `{ type: 'fall', s, vel }` (vel 0-1: how hard it is knocked, changes little) and `{ type: 'stand', s, L }` (back under the string, at L if given). Both can wait in a list with a time `t`.
+
+- What happens: the string pushes the bridge over in about 18 ms, its top knocks on the board and rattles under the string for a moment, the string snaps 3-4 cm down, slaps, and then rings from end to end until the bridge stands again. Plucking and pushing work on the free string too. The other strings ring along.
+- From the published tension (147 N) and the bridge's real shape: it carries 11-17 N on the long strings, up to 32 N on the shortest (rough first guess: 13-22 N). Without it the string is 5-17% less stretched, so it sounds at 103-111 Hz instead of 113 Hz (depends on the assumed stiffness of the string).
+- Most of the sound is the knock on the board. As calculated, the fall is 13-20 dB(A) louder than a strong pluck. It is turned down by 10 dB, which leaves 3-9 dB(A): clearly louder, less than twice as loud, and 9-14 dB more energy, most of it low. The limiter in the audio thread rounds off the first 3-9 ms.
+- Assumed, not measured: how long the bridge presses on the wood when it knocks (1.5 ms; 0.3 ms gives a hard clack, 2 ms a dull boom, so this decides the character), how it bounces, how high the string runs above the board (16 mm) and how far it can swing before it slaps (3 mm). If the string came to rest on the fallen bridge, it would buzz and stop sooner.
+- Left out: the bridge's own ring, hitting a neighbour string, falling sideways, and the sound of putting it back.
+- Light version: three stored falls (strings 2, 7 and 12), the nearest one is played. The free string is a stored note played slower.
+- Without a fall the koto sounds the same as before, sample for sample.
+
+## A dropped pick, and the bare thumb
+Only calculated; sizes and weights are guesses. Message: `{ type: 'hit', s, speed, t }`, one for each touch of a fall: string 0-12 or 13 for the wood, speed in m/s.
+
+- On a string: a small weight (1.5 g, because a pick of 3 g mostly lands on an edge) on a stiff spring. It stays for 2-3 ms, until the waves coming back from the near end throw it off. At 1 m/s the string gets a soft note, about 4 dB below a normal pluck; at 0.1 m/s 29 dB below.
+- On the wood: one push of 0.5 ms, about 6 dB below a pluck at 1 m/s.
+- Slow touches are made a little louder than calculated (speed to the power of 0.75), or they would hardly be heard.
+- Left out: the pick's own click, the leather ring, and a pick that comes to rest on a string and mutes it.
+- Bare thumb: `{ type: 'pluck', s, vel, opt: THUMB }` (`tremolo.js`). It is the soft finger measured for left-hand plucks, but 2.5 cm from the end of the string; that place is a guess. 4-7 dB softer than the pick, overtones 3 to 10 mostly 5-15 dB weaker. The light version filters the stored note instead, within about 4 dB of that.
+
+## Test scenes and the 3D pick
+"Test scenes" in the game's menu shows each thing by itself: a bridge that falls over, a pick that falls off, the three picks up close, and 15 techniques of the right and the left hand. Each scene plays itself once, then it is your turn; "Play all" shows everything in about two minutes. The button is there on your own computer (localhost) and with `?scenes` in the address; `?scenes=bridge` starts with that scene (`bridge tsume model pluck slide two rake back tremolo scrape thumb harmonic push before dip pull sway lefty`). It works with the mouse, keys 1 to ⌫ and fingers, on phones and in the light version.
+- **Bridge** (`scenes.js`): below 0.45 m/s it glides, above that it wobbles, above 0.95 m/s it falls; one that rams its neighbours faster than 0.4 m/s knocks them down. These limits are chosen by feel, not measured. Tap a fallen bridge to stand it up. The tuning in the game itself is unchanged.
+- **Pick** (`tsume.js`): ivory plate and leather ring for thumb, index and middle finger, square (Ikuta) or pointed (Yamada). Shops give no exact sizes, so the measures (thumb 22 × 36 × 2.2 mm, the pointed one 6 mm longer) are guesses that fit the whole lengths shops give. Every fall is calculated (about 20 ms) with the strings, the wood and friction, and gives the sounds of each touch.
+- **Drawing** (`loose.js`): a small WebGL layer over the koto for what moves, with shadows, hidden behind the strings and the wood where it should be. `loose` in `body-view.js` says which bridges are missing from the still koto and which strings hang down.
 
 ## Game
 - All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.
