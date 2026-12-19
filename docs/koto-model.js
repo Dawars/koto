@@ -31,14 +31,15 @@ export const DEFAULTS = {
   bodyQ: 1,            // [A] multiplies every body Q
   jointLoss: 0.0297,   // [F] mesh body: loss in glue joints and supports, added to the computed wood and sound losses
   scrape: 0.00553,     // [F] pick noise on the string, relative to the pull
-  rubForce: 0.3,       // [F] N, rubbing the side of the pick along a string (surizume), this and the next seven from one recording
-  rubHiss: 0.0025,       // [F] share of even noise
-  rubTone: 820,        // [F] Hz, where the darker part of the noise ends
-  rubRough: 0.5,       // [F] how unevenly the pick catches
-  rubRise: 3,          // [F] ms, how quickly a stroke starts
-  rubFade: 2,          // [F] how much it dies away before the hand turns back
-  rubTug: 0.25,        // [F] N, the tug when the hand turns round
-  rubHold: 0.12,       // [F] how firmly the pick stops the string (1 = completely)
+  rubForce: 0.23,      // [F] N, one ridge of the string against the side of the pick, at 1 m/s (scrape; this and the next seven from two recordings)
+  rubRidge: 0.0012,    // [M] m between two ridges of the twisted string: 1.2 string widths in a close-up photo
+  rubUneven: 0.1,      // [F] how unevenly the ridges follow each other
+  rubEdge: 930,        // [F] Hz, how sharp one click is
+  rubLow: 350,         // [F] Hz, below this the ridges hardly push
+  rubHiss: 0.2,        // [F] share of plain friction noise
+  rubRise: 3,          // [F] ms, how quickly the hand gets going, and leaves
+  rubTug: 0.06,        // [F] N, the tug as the pick leaves: after it the string rings
+  rubHold: 0.25,       // [F] how firmly the pick stops the string (1 = completely)
   hiss: 7.04,          // [F] loudness of body sound above 5 kHz
   ji: 'plastic',       // [P] real outline and weight, 25 g (body_fem/ji.py); or 'ivory', the same shape in the old material [A]
   footStiff: 1.05e7,   // [F] N/m, springiness of the paulownia under one foot (computed from the wood: 2.4 to 5e6)

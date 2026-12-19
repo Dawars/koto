@@ -30,6 +30,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | 6. Slides and pairs | Two techniques for the right hand. Slides in both Sakura versions and Kagome Kagome | same as step 5, note lists | medium |
 | 7. Duets | A second koto plays the other part (section 8) | `game-core.js`, `light-sound.js`, `game-stage.js`, `play.js`, new note lists | medium |
 | 8. Advanced techniques | Pushing before the pluck, harmonics, exact depth, scrape, tremolo, vibrato last | same as step 5, new note lists | large |
+| 8b. Sakura, storm | One very hard song that is fun to watch and to film (section 7). Needs slides, scrape and tremolo, and the replay from step 3 | new note list, `game-core.js`, `game-stage.js`, `play.js` | medium |
 | 9. Hearing check | Two plucks, which is higher? Saved and repeated after some weeks | `play.js` | small |
 | 10. Daily phrase | Same 20 to 30 seconds for everybody each day | `play.js`, new `daily.js` | small |
 | 11. Later | Seasons, class page, short video, MIDI keyboards (end of section 4) | `game-stage.js`, new files | small, medium, large |
@@ -155,7 +156,7 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 | 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
 | 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap space again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
-| 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a tail to the left | Swipe left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
+| 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
@@ -202,7 +203,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 **The scrape in more detail.** The side of a pick rubs along the string and makes a rushing sound. Koto players know two kinds ([notation guide](https://jonkara.com/wagaku_manual/instrument/koto/)) [S]: 散爪, one quick rub on one string, usually from right to left, and 擦爪, slower, on two neighbouring strings, to the left and then back.
 
-- **One swipe to the left, no zigzag.** That is the main movement of both kinds. Where a song has a way back, the koto plays it by itself.
+- **Always short.** The sound lasts about a tenth of a second, because it only exists while the pick races over the ridges of the twisted string. So every violet blossom is one quick swipe to the left and one flick. A song that wants more has more blossoms: the steam engine in Tetsudō Shōka puffs on every beat.
 - **Five movements for the right hand, all different:** tap, hold, swipe across the strings (slide), swipe along a string to the left (scrape), zigzag on one string (tremolo). The left hand has press (push), swipe right (pull) and, much later, its own zigzag (vibrato).
 - **Built** with the swipe to the left, in four songs and with a lesson [C].
 
@@ -290,6 +291,7 @@ Rules [J]:
 - So the strings should sound where it hits them: a few small clicks and soft tones.
 - **No physics while playing.** Calculate five good falls beforehand and store them, three on top of the strings and two between them. At 60 pictures a second one fall needs less than 2 KB. Live physics gives nothing more and costs phones power.
 - A pick between the strings is the funny case: the player has to slide it out to the right.
+- **The sounds are built** for the full and the light version, on the branch `claude/tremolo-sound-2e86a0`, not merged yet [C]: the pick touching a string or the wood, faster is louder, and the pluck with the bare thumb. They are calculated with guessed sizes, and nobody has judged them by ear. Still missing: the rattle of a loose pick (step 2).
 
 **Playing with a MIDI keyboard.** An electronic piano or a small keyboard, plugged into the computer, plays the strings in songs, lessons and free play.
 
@@ -487,6 +489,34 @@ I counted this layout for all songs, without nickname and earlier rounds. Sakura
 2. **The picture** of your own koto. Exists already.
 3. **A 10 to 15 second video** made from the replay. iPhones can record in the browser [since iOS 14.3](https://webkit.org/blog/11353/mediarecorder-api/) [S], but mixing our picture layers is a large job. Later.
 
+**Sakura, storm: one song to show off.** A very hard version of Sakura that people want to watch, film and try. Everybody knows the tune, so everybody can see how far it is from the easy version. The notes are our own arrangement.
+
+How fast is hard? I counted the blossoms on "Every note" [C]. The limit for the storm is my guess and needs a test on a phone:
+
+| Song | On average | Busiest five seconds |
+|---|---|---|
+| Sakura | 1.3 a second | 1.8 a second |
+| Zui Zui Zukkorobashi, the fastest today | 5.0 a second | 6.2 a second |
+| Sakura, storm [J] | about 4 a second | about 8 a second |
+
+It takes about 75 seconds [J]:
+
+| Part | Seconds | What happens |
+|---|---|---|
+| 1. Calm | 10 | The tune as everybody knows it, one string at a time |
+| 2. Wind | 15 | Low notes join in, with pushes and pairs |
+| 3. Gusts | 20 | Faster. Slides across all strings between the lines of the tune |
+| 4. Still | 8 | Nearly silent: three harmonics and one long note |
+| 5. Storm | 17 | Fast runs, tremolo, scrapes, slides both ways |
+| 6. Last petal | 5 | One big slide, then the last note of the tune alone |
+
+- **Big sound from few movements.** One slide sounds up to 13 strings and one tremolo a whole swarm of notes. So it looks and sounds wilder than it is, and two thumbs can do it.
+- **The picture follows the playing.** The longer the run, the more petals blow across the screen. A miss calms the wind. Nothing flashes, and people who have asked their device for less motion get less of it.
+- **Made for filming.** A replay without buttons or numbers, from the same link as the challenge. People record their screen. Our own video export stays a later step.
+- **Open to everybody,** like all songs, with "Watch" beside "Play". It has one level only, and no seal depends on it.
+- **Practise one part** at a slower speed, or nobody gets past the gusts.
+- **Rule before release:** somebody has played it to the end on a phone, at full speed, with at least 85% in bloom. If nobody can, it gets easier.
+
 **Preview cards.** Chat apps read the page, not the part after `#`, so the card cannot show a score. Make one tiny page per song (`docs/c/sakura/index.html`) with its own title and picture, which then opens the game, as `index.html` does today. The score goes in the message text. WhatsApp asks for [title, description and address tags, and a picture under 600 KB](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/) [S]. Keep it under 300 KB, since [larger ones reportedly vanish](https://phabricator.wikimedia.org/T295521) [S].
 
 **Where it could spread** [J]: koto teachers (a link to send before a first lesson), school music lessons, Japanese culture groups and the organisers already in `concerts.json`, cherry blossom festivals. Have the challenge link ready by early March. Show concerts after a finished song, when interest is highest, not only below the game.
@@ -643,6 +673,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 - **Tilting the phone to bend notes.** The game already lies sideways, and it needs a permission on iPhones.
 - **Listening through the microphone to a real koto.** Different audience. The player page already reads recordings.
 - **Modern pieces.** Rights.
+- **Anything physical,** like the plastic guitar of Guitar Hero. Not in the budget, and times have changed since then. The phone or computer people already have is the instrument.
 
 ## 12. Decisions and open questions
 
@@ -672,6 +703,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | The game says early that the goal is to make the branch bloom. The wording in section 3 is a proposal |
 | 19 December 2026 | Tuning should get harder as the game goes on and ask for skill. The eight skills in section 5 are a proposal |
 | 19 December 2026 | Real mishaps belong in the game: a bridge that falls over with a big boom, and dropping a pick. The sounds are simulated in the sound session. The rules in section 4 are a proposal |
+| 19 December 2026 | Nothing physical is made for the game: no budget for it, and times have changed since Guitar Hero |
+| 19 December 2026 | One very hard version of Sakura comes into the game, to show off and to film, some time after the challenge links. The parts and speeds in section 7 are a proposal |
 
 **Open**
 
