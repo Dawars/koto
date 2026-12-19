@@ -13,6 +13,7 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
 
   // ---- camera ---- look: s = pixels per metre, x/y = where the koto's near right point lies on screen, a = the place along the koto that sits at x
   const phone = A.phone = () => A.H < 520 && A.W > A.H;
+  let slidAt = -1e9;
   const looks = {                                                                           // p = how steeply the player looks down
     whole() { const s = Math.min(.95 * A.W / 1.9, 640), room = A.W < 720 ? 74 : 96; return { s, p: PITCH, a: .91, x: A.W / 2, y: A.H - room }; },      // the full instrument under the menu
     // On a phone the thirteen strings fill the whole height, seen almost from above, so that the far ones are not squeezed together: about 27 points from string to string instead of 21.
@@ -30,7 +31,7 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
   // Where a harmonic is pressed: the real middle of the string, or, when the picture does not reach that far, all the middles squeezed together evenly between the nearest one and the left edge.
   let places = null, placeKey = ''; A.mark = s => { const key = `${A.L} ${A.look.s} ${A.look.x} ${A.look.a} ${A.W}`; if (key !== placeKey) { placeKey = key; const real = A.L.map(v => GEOM.headX + v / 2), near = Math.min(...real), far = Math.max(...real), i = real.indexOf(far), edge = Math.max(34, A.W * .05); let x = A.alongAt(edge); for (let k = 0; k < 4; k++) { const [a] = A.at(i, x), [b] = A.at(i, x + .01); x += .01 * (edge - a) / (b - a); } const f = Math.max(.2, Math.min(1, (x - near) / (far - near || 1))); places = real.map(v => near + (v - near) * f); } return places[s]; };
   A.rows = x => Array.from({ length: NS }, (_, s) => A.at(s, x)[1]); A.stringAt = (px, py) => { const y = A.rows(Math.max(GEOM.headX + .01, A.alongAt(px))); let b = 0; y.forEach((v, s) => { if (Math.abs(v - py) < Math.abs(y[b] - py)) b = s; }); const gap = (y[12] - y[0]) / 12; return { s: b, near: Math.abs(y[b] - py) < gap * 1.6 }; };
-  A.show = (name, jump = calm.matches) => { A.name = name; A.want = looks[name](); if (jump || !A.look) A.look = { ...A.want }; }; A.dress = (wood, art, own) => { A.skin = [WOODS[wood], art === 'none' ? null : drawArt(art, own)]; (A.view ?? A.pic)?.skin(...A.skin); painted = ''; }; A.lengths = L => { A.L = L; (A.view ?? A.pic)?.lengths(L); if (!A.view && !A.pic) painted = ''; };
+  A.show = (name, jump = calm.matches) => { A.name = name; A.want = looks[name](); if (jump || !A.look) A.look = { ...A.want }; }; A.dress = (wood, art, own) => { A.skin = [WOODS[wood], art === 'none' ? null : drawArt(art, own)]; (A.view ?? A.pic)?.skin(...A.skin); painted = ''; }; A.lengths = L => { if (A.L && A.name === 'tune' && L.some((v, s) => v !== A.L[s])) slidAt = performance.now(); A.L = L; (A.view ?? A.pic)?.lengths(L); if (!A.view && !A.pic) painted = ''; };
 
   // ---- sky, sun, hills and the cherry branch whose buds open as you play ----
   A.size = () => {
@@ -72,7 +73,7 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
 
   // Counts how fast the pictures come, apart for a still and for a moving koto, so that a short camera move never makes the still picture coarse.
   function count(ms) { const p = A.view.pace.moving ? motion : still; if (lastMs && p.feed(ms - lastMs, A.view.pace.took)) A.view.wake(); lastMs = ms; }
-  A.ratio = moving => Math.min(still.ratio, moving && A.moving ? motion.ratio : 9);
+  A.ratio = moving => Math.min(still.ratio, moving && A.moving || performance.now() - slidAt < 350 ? motion.ratio : 9);      // also while a bridge slides: the whole koto is then drawn anew each time
   const ringPic = document.createElement('canvas'); let ringKey = '';
   // ---- one picture ---- P: { speed, blossoms, t, bloom, rings, labels, still }
   A.draw = (ms, P) => {
