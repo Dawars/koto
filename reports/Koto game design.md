@@ -244,6 +244,28 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - Picks, hand shape, posture and the back of the pick are missing.
 - Low notes with the left hand are a newer style as far as I know. A teacher should check rows 6 to 12.
 
+**Mishaps, like on a real koto.** Things go wrong on a real koto, and that is part of the fun. The biggest one is a bridge that falls over with a loud boom (from the user; I found no written source, so ask the teacher).
+
+*Why it booms* [calculated, rough]: the string pushes its bridge down with about 13 to 22 N, the weight of one and a half to two litres of water. When the bridge falls, this push is gone at once, the wood jumps back, and the bridge hits the board. The string is then free from end to end, 1.65 m, and sounds at about 113 Hz. That is an A, nine half steps below the lowest string of our songs.
+
+| Mishap | How it happens in the game | What the player does |
+|---|---|---|
+| **The bridge falls** | While tuning: ramming a bridge hard into its neighbour. In a song: pushing again and again far too hard, right next to the bridge | Flick it up with the left thumb, then slide it back to its place |
+| A bridge creeps | Many strong pushes on one string. It goes slowly out of tune | Slide it back in the next rest, or after the song |
+| A pick flies off | Free play only: a wild swipe across all strings. A click, then a dull pluck with the bare finger | Tap the pick to put it on again |
+
+Rules [J]:
+
+- **Always the player's doing, never by chance.** The bridge first wobbles and rattles. Whoever stops then is safe.
+- **Not in the first two scales, and not on Easy.** In songs only with the setting "Mishaps", which is off at first. In tuning and free play it is on.
+- **In a song** the string is low and dull until the bridge stands again. Its notes count as missed, the run waits, and the second hand of the koto keeps the tune going. After eight seconds the koto puts the bridge back by itself.
+- **The picture:** the bridge tips over, the string drops onto the board, and the glow runs through the whole koto once. The koto body itself does not move, as decided.
+- **Loud, but not a shock.** At most about twice as loud as a strong pluck, and quieter with headphones if the browser can tell. With "Less motion" nothing shakes.
+- **The first time, a small card:** "Your first fallen bridge. It happens to every koto player." It counts as a memory, not as a mistake.
+- **Challenge links** are played without mishaps.
+
+The sound comes first: the simulated koto has no falling bridge yet [C]. The light version for phones needs a stored recording of it.
+
 **Playing with a MIDI keyboard.** An electronic piano or a small keyboard, plugged into the computer, plays the strings in songs, lessons and free play.
 
 - **Two ways to lay out the strings.** *By note:* each string sits on the piano key with the same note. This suits people who play the piano. *In a row:* 13 white keys side by side, the lowest key for string 一.
@@ -624,6 +646,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Players can record their own song and share it, if possible inside the link. It fits, see section 7 |
 | 19 December 2026 | The game says early that the goal is to make the branch bloom. The wording in section 3 is a proposal |
 | 19 December 2026 | Tuning should get harder as the game goes on and ask for skill. The eight skills in section 5 are a proposal |
+| 19 December 2026 | Real mishaps belong in the game, first of all a bridge that falls over with a big boom. Its sound is simulated in the sound session. The rules in section 4 are a proposal |
 
 **Open**
 
