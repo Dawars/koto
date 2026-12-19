@@ -3,7 +3,6 @@
 The order follows `reports/Koto game design.md`, which has the reasons and details. Finished items move out of this list.
 
 ## 1. Repairs first
-- [ ] Wrong taps must count. Tapping every string all the time gives a branch in full bloom today.
 - [ ] Sound on iPhones with the ring switch set to silent (`navigator.audioSession`), then try it on a real phone
 - [ ] Title, text and picture for shared links (preview cards in chat apps)
 

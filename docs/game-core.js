@@ -112,20 +112,25 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.bell || !x.notes[0].low)).map(x => x.t))); if (L.end / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.end).length <= 2) b.long = L; }
   return { ...q, level, speed: V.speed, blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
+export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
 export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 === 0;
 export class Game {
-  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.kept = 0; this.next = 0; }
+  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.kept = this.strays = 0; this.next = 0; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
   get total() { return this.c.blossoms.length; }
-  get bloom() { return this.total ? (this.perfect + this.good) / this.total : 0; }
+  get caught() { return this.perfect + this.good; }
+  // A tap that catches nothing is a stray. One for every ten blossoms is free, each further one counts like a missed blossom, so tapping everywhere no longer gives a branch in full bloom.
+  get free() { return Math.floor(this.total / FREE); }
+  get extra() { return Math.max(0, this.strays - this.free); }
+  get bloom() { return this.total ? this.caught / (this.total + this.extra) : 0; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
   tap(lane, t, reach = this.V.reach, bells = true) {
     const w = this.V.good * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && Math.abs(b.t - t) <= w && d < far) { best = b; far = d; } }
     return best ? this.take(best, t) : this.miss();
   }
-  miss() { if (this.V.strict) this.streak = 0; return null; }
+  miss() { this.strays++; if (this.V.strict) this.streak = 0; return null; }
   take(best, t) {
     if (best.bell) this.rung++; const exact = Math.abs(best.t - t) <= this.V.perfect * this.c.speed; best.state = exact ? 'perfect' : 'good'; this[best.state]++; this.points += (exact ? 100 : 50) * this.times; this.streak++; this.longest = Math.max(this.longest, this.streak); return best;
   }
