@@ -22,8 +22,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
 - [ ] Record your own song in free play and send it inside the link: listen, play it as a level, answer (plan, section 7)
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
-- [ ] Scenes for single songs, cherry blossoms stay the default: moon night with lanterns first, then castle, fireflies, boats, train, shrine gate, snow. On phones show the scene before the song and behind the result (plan, section 6)
-- [ ] Better colours for the glow on the koto body: "embers" proposed, waits for a choice (plan, section 6)
+- [ ] Scenes for single songs, cherry blossoms stay the default: moon night with lanterns first, then castle, fireflies, boats, train, shrine gate, snow. Show the scene full screen for two or three seconds before the song and again behind the result (plan, section 6)
+- [ ] Glow on the koto body: keep "embers" or switch back to the old colours? On trial since 19 December 2026 (plan, section 6)
 - [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 19 seals, and a suggested order of songs
 - [ ] Five petals to earn per song
 - [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks. Gold rim on the seal when done by ear (plan, section 5)
