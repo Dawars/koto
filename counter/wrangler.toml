@@ -1,0 +1,23 @@
+# Settings for publishing worker.js at Cloudflare: see README.md
+name = "koto-counter"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+# Only below /live/, so the website itself never depends on the counter.
+routes = [{ pattern = "dawars.me/koto/live/*", zone_name = "dawars.me" }]
+workers_dev = false
+preview_urls = false
+
+[vars]
+ORIGINS = "https://dawars.me"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]
+
+# No logs: they would hold visitors' addresses.
+[observability]
+enabled = false
