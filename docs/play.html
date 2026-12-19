@@ -86,6 +86,16 @@
       <div class="go"><button type="button" id="delaySoon">Blossom is early</button><button type="button" id="delayLate">Blossom is late</button></div>
       <div class="go"><button type="button" class="main" id="delayYes">It fits</button><button type="button" id="delayEye"></button><button type="button" id="delayNo">Cancel</button></div>
     </div>
+    <dialog class="toHome" id="toHome" aria-labelledby="toHomeTitle">
+      <h2 id="toHomeTitle">Play in full screen</h2>
+      <p class="lead">On iPhone and iPad this works from the Home Screen:</p>
+      <ol>
+        <li><span>Tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5.5v11h13V10H16M12 15V3M8 7l4-4 4 4"/></svg> in the browser. If you don’t see it, tap <b>⋯</b> first.</span></li>
+        <li><span>Choose <b>Add to Home Screen</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>. You may have to scroll down.</span></li>
+        <li><span>Open <b>Koto</b> from your Home Screen.</span></li>
+      </ol>
+      <div class="go"><button type="button" class="main" id="playHere">Play here</button><button type="button" id="toHomeBack">Back</button></div>
+    </dialog>
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="doneOthers" hidden></p>
       <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry">Play again</button><button type="button" id="shareScore"></button><button type="button" id="other">Choose a song</button></div>
