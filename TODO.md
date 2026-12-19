@@ -1,0 +1,53 @@
+# To do
+
+The order follows `reports/Koto game design.md`, which has the reasons and details. Finished items move out of this list.
+
+## 1. Repairs first
+- [ ] Wrong taps must count. Tapping every string all the time gives a branch in full bloom today.
+- [ ] Sound on iPhones with the ring switch set to silent (`navigator.audioSession`), then try it on a real phone
+- [ ] Title, text and picture for shared links (preview cards in chat apps)
+
+## 2. Game
+- [ ] First minute: play at once, tune one string after the first phrase
+- [ ] Test with five friends on their own phones
+- [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
+- [ ] Five petals to earn per song, and a suggested order of songs
+- [ ] New techniques one at a time: slides, two strings together, pushing before the pluck, harmonics, pull, vibrato
+- [ ] Tuning by ear with the blossoms hidden
+- [ ] Daily phrase, the same for everybody
+- [ ] Seasons, class page, short video of a performance
+
+## 3. Final polish
+
+**One look everywhere**
+- [ ] Write down the visual language: colours, type, spacing, corners, buttons, icons, motion, wording
+- [ ] One shared style file. The lab, player, 3D body and room pages still look like a different product than the game
+- [ ] Favicon and home screen icon, from the red seal or a blossom on strings
+- [ ] Menu: one clear main button, the rest quieter
+
+**Graphics**
+- [ ] Merge the phone work (sharper picture, steadier speed) from its own branch
+- [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
+- [ ] Scenery with more depth, and a scene per season
+- [ ] Better petals, hit effects and end of song
+- [ ] Simple picture without WebGPU that still looks good
+
+**Other features**
+- [ ] Full screen, and a hint to turn the phone
+- [ ] Settings: volume, tap timing for Bluetooth headphones, less motion, larger text, left-handed
+- [ ] Languages (to decide: Hungarian, Japanese)
+
+## 4. Ready to ship
+- [ ] Try it on real phones and in Safari, Firefox, Chrome and Edge
+- [ ] Keyboard only, screen reader, colour contrast, colour-blind check
+- [ ] Faster first load: show the menu before the 3D data, load the rest later, measure on a slow connection
+- [ ] Works offline after the first visit, and can be installed (manifest, service worker with a clear way to update)
+- [ ] Friendly messages when sound, 3D or loading fails, and a 404 page
+- [ ] New versions must not mix with old files in the browser's cache
+- [ ] Saved scores and scales survive updates (version number in the saved data)
+- [ ] Tests run on every push, and one that clicks through the real page
+- [ ] Choose a licence. Without one nobody may reuse the code. List credits and sources
+- [ ] About page: what is simulated, what is simplified, and that nothing is tracked
+- [ ] A koto teacher checks the techniques, names and texts
+- [ ] Rights check of every song and text
+- [ ] Version 1.0: changelog, screenshots, short trailer, release before cherry blossom season (early March)

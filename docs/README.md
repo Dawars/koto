@@ -1,12 +1,12 @@
 # Koto simulator
 
-Run `node demo/serve.mjs` from the project folder, open http://localhost:8123. Physics checks: `cd demo && npm test` (both bodies).
+Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. Physics checks: `cd docs && npm test` (both bodies).
 
 | File | What it does |
 |---|---|
 | `koto-model.js` | Every parameter with an evidence tag: published [P], borrowed [B], assumed [A], fitted [F] |
 | `koto-engine.js` | 13 strings x 2 directions x 2 segments, string stiffness, pick noise, exact two-way bridge solution |
-| `kernel/`, `modal-kernel.js` | Body resonances in WebAssembly SIMD (`node demo/kernel/build.mjs`, needs Apple clang) |
+| `kernel/`, `modal-kernel.js` | Body resonances in WebAssembly SIMD (`node docs/kernel/build.mjs`, needs Apple clang) |
 | `body-mesh.bin` | Precomputed 3-D body: 691 resonances, bridge motion at 62 positions per string, sound to two ears |
 | `koto-processor.js`, `sound.js`, `app.js`, `lab.html`, `style.css` | Audio thread, shared sound path (koto, microphone tone, room, soft limit) and main page |
 | `play.html/.js/.css`, `game-core.js`, `game-stage.js`, `tutorial.js` | The game for everyone: page and modes, rules and songs, picture, lesson |
@@ -22,7 +22,7 @@ Run `node demo/serve.mjs` from the project folder, open http://localhost:8123. P
 | `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (17 MB, all 691 resonances; the game uses `body-glow`, the 117 strongest, 0.7 MB packed) |
 | `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
 | `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`) |
-| `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `demo/tools/even_loudness.mjs` |
+| `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `docs/tools/even_loudness.mjs` |
 | `room.html/.js`, `room-sound.js` | Tatami room read from a video picture, echoes by mirror images |
 
 ## Two bodies

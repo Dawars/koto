@@ -1,4 +1,4 @@
-"""Solver mesh + motion of the lowest resonances -> demo/mesh-view.bin for demo/mesh.html. Same solve as export.py."""
+"""Solver mesh + motion of the lowest resonances -> docs/mesh-view.bin for docs/mesh.html. Same solve as export.py."""
 import json, numpy as np; from pathlib import Path; from koto_fem import *
 NM = 48; r = solve(nev=430, nair=420, hx=.03, ny=8, ncav=2, nsh=2); m, g = r['mesh'], r['g']; ms, ma, bs, ba = r['ms'], r['ma'], r['bs'], r['ba']
 from scipy.spatial import cKDTree
@@ -14,4 +14,4 @@ for f in F:                                                                    #
 su, sp_ = np.abs(U).max((1, 2)), np.maximum(np.abs(P).max(1), 1e-30); q = lambda a: np.round(a * 32767).astype('<i2')
 head = json.dumps(dict(nv=N, ne=m.t.shape[1], nm=NM, faces=[[int(i) for i in f] for f in F], f=[round(float(v), 1) for v in r['f'][:NM]], air=[round(float(v), 2) for v in r['air'][:NM]], wood=round(float(r['wood']), 2), dofs=int(bs.N + ba.N), modes=int((r['f'] < 5000).sum()))).encode(); head += b' ' * (-(len(head) + 4) % 4)
 parts = [np.array([len(head)], '<u4').tobytes(), head, m.p.T.astype('<f4').tobytes(), m.t.T.astype('<u4').tobytes(), q(U / su[:, None, None]).tobytes(), q(P / sp_[:, None]).tobytes(), kind.tobytes()]
-p = Path('../demo/mesh-view.bin'); p.write_bytes(b''.join(parts)); z = np.load('modes.npz'); print(N, 'points', m.t.shape[1], 'bricks', np.bincount(kind), p.stat().st_size / 1e6, 'MB; frequencies match demo body:', np.abs(z['f'][:NM] - r['f'][:NM]).max()); print(F); print([(round(f), round(a, 2)) for f, a in zip(r['f'][:NM], r['air'])])
+p = Path('../docs/mesh-view.bin'); p.write_bytes(b''.join(parts)); z = np.load('modes.npz'); print(N, 'points', m.t.shape[1], 'bricks', np.bincount(kind), p.stat().st_size / 1e6, 'MB; frequencies match demo body:', np.abs(z['f'][:NM] - r['f'][:NM]).max()); print(F); print([(round(f), round(a, 2)) for f, a in zip(r['f'][:NM], r['air'])])
