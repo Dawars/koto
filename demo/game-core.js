@@ -13,7 +13,16 @@ function song({ tune, bass, bar = 4, pickup = 0, bpm, strings, times = 1, ...res
   const beat = 60 / bpm, notes = []; let t = 0; const at = (m, low) => low ? strings.indexOf(m) : strings.lastIndexOf(m);
   for (const w of tune.split(/[,|]/).map(x => x.trim()).filter(Boolean)) { const [q, d = 1] = w.split(/\s+/); if (q !== 'r') notes.push({ t: 0.3 + t * beat, s: at(midi(q), false), g: (t - pickup) % bar === 0 ? 0.62 : 0.5 }); t += +d; }
   bass.split('|').forEach((b, i) => b.trim().split(/\s+/).forEach((q, k) => { if (q !== '-') notes.push({ t: 0.3 + (pickup + i * bar + k * bar / 2) * beat, s: at(midi(q), true), g: 0.3, low: true }); }));
-  if (notes.some(n => n.s < 0)) throw new Error(`${rest.title}: a note has no string`); return { ...rest, tuning: { strings }, notes, seconds: 0.3 + t * beat + 1 };
+  if (notes.some(n => n.s < 0)) throw new Error(`${rest.title}: a note has no string`); pushes(notes, strings); return { ...rest, tuning: { strings }, notes, seconds: 0.3 + t * beat + 1 };
+}
+// Where the tune climbs by one or two half tones, a koto player can pluck once and push the string (押) to reach the second note. About one such place every six seconds becomes a long press; the tune stays the same.
+export const EVERY = 6;
+function pushes(notes, strings) {
+  const tune = notes.filter(n => !n.low); let last = -2;
+  for (let i = 0; i + 2 < tune.length; i++) {
+    const a = tune[i], b = tune[i + 1], c = tune[i + 2], up = strings[b.s] - strings[a.s], d = b.t - a.t, e = c.t - b.t; if (up < 1 || up > 2 || d < .34 || d > 1.3 || e < .34 || a.t - last < EVERY) continue;
+    const end = d + Math.min(e - .12, 1.4); Object.assign(a, { tech: 'push', curve: [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]] }); notes.splice(notes.indexOf(b), 1); tune.splice(i + 1, 1); last = a.t;
+  }
 }
 // Old Japanese melodies after the notations in Japanese Wikipedia (うさぎ, かごめかごめ, 江戸子守唄, 通りゃんせ, ずいずいずっころばし, 故郷), read 2026-12-19. The bass lines are ours.
 const ODE = 'B4,B4,C5,D5|D5,C5,B4,A4|G4,G4,A4,B4|', END = 'A4 1.5,G4 .5,G4 2|';
@@ -47,6 +56,8 @@ export function addSakura(p) {
   SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', by: 'Traditional, arranged for this page', about: 'Two minutes, with chords and bell-like notes.', notes: copy(() => true) });
   SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', by: 'Traditional', about: 'The cherry blossom song. The koto bends some notes by itself.', notes: copy(n => n.t < end), seconds: end - 0.5 });
 }
+// A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.
+export const pushOf = n => { if (n.tech !== 'push' || n.start) return null; const up = Math.max(...n.curve.map(q => q[1])); return up > 0 ? { s: n.s, up, rise: n.curve.filter(q => q[1] === 0 && q[0] < n.curve.find(q => q[1] >= up * .9)[0]).at(-1)?.[0] ?? 0, end: Math.min(n.curve.filter(q => q[1] > 0).at(-1)[0], n.next - n.t - .1) } : null; };
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
 export function chart(p, level) {
   const V = LEVELS[level], q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = []; let last = -9;
@@ -54,13 +65,13 @@ export function chart(p, level) {
   const key = n => q.tuning.strings[n.s];
   for (const g of groups) {
     g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
-    last = g.t; const take = V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '' })));
+    last = g.t; const take = V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: pushOf(n) })));
   }
-  const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) b.notes.push(...m.notes); else blossoms.push(m); }
+  const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; } else blossoms.push(m); }
   return { ...q, level, speed: V.speed, blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
 export class Game {
-  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = 0; this.next = 0; }
+  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = 0; this.next = 0; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
   get total() { return this.c.blossoms.length; }
   get bloom() { return this.total ? (this.perfect + this.good) / this.total : 0; }
@@ -70,5 +81,8 @@ export class Game {
     if (!best) { if (this.V.strict) this.streak = 0; return null; }
     const exact = Math.abs(best.t - t) <= this.V.perfect * this.c.speed; best.state = exact ? 'perfect' : 'good'; this[best.state]++; this.points += (exact ? 100 : 50) * this.times; this.streak++; this.longest = Math.max(this.longest, this.streak); return best;
   }
+  // The push was held long enough: extra points, no penalty for letting go early.
+  held(b) { if (b.held) return 0; b.held = true; this.pushed++; const p = 50 * this.times; this.points += p; return p; }
+  get toPush() { return this.c.blossoms.filter(b => b.push).length; }
   pass(t) { const lost = []; for (const w = this.V.good * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; this.streak = 0; lost.push(b); } } return lost; }
 }

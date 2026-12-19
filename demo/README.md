@@ -59,6 +59,8 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.
 - Songs: Sakura (own arrangement), Usagi, Kagome Kagome, Edo Lullaby, Toryanse, Zui Zui Zukkorobashi, Furusato (Okano, 1914), Hotaru no Hikari, Ode to Joy. Melodies after the notations in Japanese Wikipedia, bass lines our own. Composers died before 1956 or are unknown.
 - Tuning: 3, 4 or 6 bridges of the song start 60-150 cents wrong. The blossoms work like a strobe tuner; in tune means within 10, 7 or 5 cents. The bridge then snaps to the exact place. It is skipped when the koto is already in that tuning, and can be turned off.
+- Bridges collide while tuning. One is 17 mm deep with feet 49 mm apart, strings are 17.5 mm apart, so it meets the bridges up to two strings away (where two correct places are closer than 17 mm, the limit is 90% of that gap). A pushed bridge slides along, goes out of tune and has to be tuned again. Simplified to boxes: real feet can interlock a little.
+- Long press = push (押): holding a string for 0.3 s raises it a whole tone until you let go. In songs, about every six seconds where the tune climbs by one or two half tones, the second note is not plucked but pushed from the first; a tail on the blossom shows how long to hold. The tune stays the same, but that note is missing if you let go early. Holding gives 50 extra points.
 - Touch screens: the game lies sideways. Not tested on a real phone yet.
 - Download: about 2.6 MB for the game, 13.6 MB for the lab or the piece player (full vibration data).
 

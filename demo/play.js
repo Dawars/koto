@@ -34,31 +34,41 @@ function go(c, auto) {
   play(c);
   say(auto ? '' : touch.matches ? 'Tap a string when its blossom reaches the ring' : 'Keys 1 to ⌫, or click the strings', 3800);
 }
-function play(c, lead = LEAD) { st.game = new Game(c); st.nextAuto = 0; st.heardTo = null; tune(c.tuning.strings); mode('play'); stage.show('play'); run(-lead); score(); }
+function play(c, lead = LEAD) { letAllGo(); stage.holding.clear(); stage.push.fill(0); st.game = new Game(c); st.nextAuto = 0; st.heardTo = null; tune(c.tuning.strings); mode('play'); stage.show('play'); run(-lead); score(); }
 function run(pos) {                                                             // (re)start the clock and hand the koto its own notes
   const c = st.game.c; drift = null; st.from = pos; st.at = sound.ctx.currentTime + 0.1; const at = t => (t - pos) / c.speed, ev = []; for (const n of c.auto) if (n.t > pos + 0.02 && n.t >= (st.heardTo ?? -9)) ev.push(...noteEvents(n, at)); sound.later({ type: 'song', notes: ev, at0: st.at }); wake();
 }
 const ring = s => { stage.shake[s] = performance.now(); st.last = s; wake(); };
 const pluck = (notes, speed) => { sound.later({ type: 'add', notes: notes.flatMap(n => noteEvents(n, t => (t - n.t) / speed, 0)) }); notes.forEach(n => ring(n.s)); };
+// ---- long press: the left hand pushes the string (押) ----
+// On any string, holding for HOLD seconds pushes it up a whole tone until the finger lifts. On a blossom with a tail, the push comes when the tune needs it.
+const HOLD = .3, holds = new Map(), push = (s, up, time = .07) => { sound.later({ type: 'press', s, semis: up, time }); stage.push[s] = up ? performance.now() : 0; wake(); };
+function hold(id, s, b) {
+  letGo(id); const h = { s, b, up: 2, on: false, timers: [] }, v = st.game?.c.speed ?? 1; holds.set(id, h); const later = (f, sec) => h.timers.push(setTimeout(f, Math.max(0, sec) * 1000));
+  if (b?.push) { const p = b.push, t = now(); h.s = p.s; h.up = p.up; stage.holding.add(b); const wait = x => st.wait ? x / v : (b.t + x - t) / v; later(() => { h.on = true; push(h.s, h.up); st.lesson?.pushed?.(h.s); }, wait(p.rise)); later(() => { st.game?.held(b); stage.holding.delete(b); stage.burst(h.s, 'good', '押 Pushed'); score(); }, wait(p.end) - .12); }
+  else later(() => { h.on = true; push(h.s, h.up); st.lesson?.pushed?.(h.s); }, HOLD);
+}
+function letGo(id) { const h = holds.get(id); if (!h) return; holds.delete(id); h.timers.forEach(clearTimeout); stage.holding.delete(h.b); if (h.on) push(h.s, 0, .12); }
+const letAllGo = () => [...holds.keys()].forEach(letGo);
 const strum = (s, vel = 0.6) => { sound.later({ type: 'pluck', s, vel, opt: {} }); ring(s); stage.down[s] = performance.now(); st.lesson?.plucked?.(s); };
-function pause() { if (st.mode !== 'play' || st.lesson) return; st.pos = now(); st.heardTo = Math.max(st.heardTo ?? -9, st.pos); mode('pause'); sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); $('resume').focus({ preventScroll: true }); say(''); }
+function pause() { if (st.mode !== 'play' || st.lesson) return; letAllGo(); st.pos = now(); st.heardTo = Math.max(st.heardTo ?? -9, st.pos); mode('pause'); sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); $('resume').focus({ preventScroll: true }); say(''); }
 async function resume() { if (st.mode !== 'pause') return; if (sound.ctx.state !== 'running') await sound.ctx.resume(); mode('play'); run(Math.max(-LEAD, st.pos - 1.5 * st.game.c.speed)); }      // a short run-up; notes already heard stay quiet
-function menu() { sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); st.lesson = null; st.wait = false; say(''); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); preview(); pick(); }
-function preview() { const c = chart(songOf(st.song), st.level); st.game = new Game(c); st.nextAuto = 0; st.auto = true; tune(c.tuning.strings); st.from = calm.matches ? 3 : 0; st.at = performance.now() / 1000; if (st.mode !== 'menu' || !stage.name) mode('menu'); stage.show('whole'); }
+function menu() { letAllGo(); sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); st.lesson = null; st.wait = false; say(''); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); preview(); pick(); }
+function preview() { stage.holding.clear(); stage.push.fill(0); const c = chart(songOf(st.song), st.level); st.game = new Game(c); st.nextAuto = 0; st.auto = true; tune(c.tuning.strings); st.from = calm.matches ? 3 : 0; st.at = performance.now() / 1000; if (st.mode !== 'menu' || !stage.name) mode('menu'); stage.show('whole'); }
 function tap(lane, stamp = performance.now(), reach) {
   if (st.mode !== 'play' || st.auto) return; const g = st.game, late = Math.min(0.1, Math.max(0, (performance.now() - stamp) / 1000)), b = g.tap(lane, now() - late * g.c.speed, reach); stage.down[lane] = performance.now();
-  if (b) { pluck(b.notes, g.c.speed); stage.burst(b.notes[0].s, b.state); st.lesson?.caught?.(b); } else { const s = lane; sound.later({ type: 'press', s, semis: 0, time: 0.006 }); sound.later({ type: 'pluck', s, vel: 0.22, opt: {} }); ring(s); } score();
+  if (b) { pluck(b.push ? b.notes.map(n => n.s === b.push.s ? { ...n, curve: [] } : n) : b.notes, g.c.speed); stage.burst(b.notes[0].s, b.state); st.lesson?.caught?.(b); } else { const s = lane; sound.later({ type: 'press', s, semis: 0, time: 0.006 }); sound.later({ type: 'pluck', s, vel: 0.22, opt: {} }); ring(s); } score(); return b;
 }
 function score() { const g = st.game; $('points').textContent = g.points.toLocaleString('en'); $('streak').textContent = g.streak; $('times').textContent = g.times > 1 ? `in a row, points ×${g.times}` : 'in a row'; }
 function finish() {
   if (st.lesson) { st.pos = now(); st.mode = 'lesson'; $('stage').dataset.mode = 'lesson'; st.lesson.ended?.(st.game); return; } if (st.auto) { menu(); return; } const g = st.game, p = songOf(st.song), pct = Math.round(g.bloom * 100); st.pos = now(); say(''); const id = `game-best13-${st.song}-${st.level}`, best = +keep.get(id, 0); if (g.points > best) keep.set(id, g.points);
   $('result').textContent = pct === 100 ? 'Full bloom!' : `Your branch is ${pct}% in bloom`; $('verdict').textContent = `${p.title}, ${LEVELS[st.level].name.toLowerCase()}. ${g.points > best && best ? 'A new best score.' : pct >= 85 ? 'Beautifully played.' : pct >= 50 ? 'The tune comes through nicely.' : 'Listen to it once, then try again.'}`;
-  $('score').replaceChildren(...[['Points', g.points.toLocaleString('en')], ['Perfect', g.perfect], ['Good', g.good], ['Longest run', g.longest]].map(([k, v]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; d.append(a, b); return d; }));
+  $('score').replaceChildren(...[['Points', g.points.toLocaleString('en')], ['Perfect', g.perfect], ['Good', g.good], ['Longest run', g.longest], ...(g.toPush ? [['押 Pushed', `${g.pushed} of ${g.toPush}`]] : [])].map(([k, v]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; d.append(a, b); return d; }));
   const order = Object.keys(LEVELS), i = SONGS.indexOf(p), up = pct >= 85 && order.indexOf(st.level) < 2 ? { level: order[order.indexOf(st.level) + 1] } : { song: SONGS[(i + 1) % SONGS.length].id }; $('more').textContent = up.level ? `Try ${LEVELS[up.level].name.toLowerCase()}` : `Next: ${songOf(up.song).title}`; $('more').onclick = () => { Object.assign(st, up); pick(); begin(false); }; mode('done'); $('more').focus({ preventScroll: true });
 }
 
 // ---- free play ----
-async function free() { whole(); try { await open(); } catch { return; } st.lesson = null; st.game = null; st.pos = 0; $('watching').hidden = true; tune(FREE[st.tuning][1]); mode('free'); stage.show('free'); say(touch.matches ? 'Tap the strings, or slide across them' : 'Click or slide across the strings, or use the keys 1 to ⌫. Arrow keys bend the last note.', 5000); }
+async function free() { whole(); try { await open(); } catch { return; } st.lesson = null; st.game = null; st.pos = 0; $('watching').hidden = true; tune(FREE[st.tuning][1]); mode('free'); stage.show('free'); say(touch.matches ? 'Tap the strings, slide across them, or hold one to push it (押)' : 'Click or slide across the strings, or use the keys 1 to ⌫. Hold one to push the string (押).', 5000); }
 for (const [k, [name]] of Object.entries(FREE)) $('tuning').append(new Option(name, k)); $('tuning').onchange = () => { st.tuning = $('tuning').value; tune(FREE[st.tuning][1]); $('tuning').blur(); };
 const bend = d => { sound.later({ type: 'press', s: st.last, semis: d, time: d ? 0.09 : 0.12 }); };
 for (const [id, d] of [['up', 2], ['down', -1]]) { const b = $(id); b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); b.classList.add('on'); bend(d); }); for (const t of ['pointerup', 'pointercancel']) b.addEventListener(t, () => { b.classList.remove('on'); bend(0); }); }
@@ -66,17 +76,17 @@ for (const [id, d] of [['up', 2], ['down', -1]]) { const b = $(id); b.addEventLi
 // ---- controls ----
 const local = e => { const r = $('game').getBoundingClientRect(); return $('stage').classList.contains('turned') ? [e.clientY - r.top, r.right - e.clientX] : [e.clientX - r.left, e.clientY - r.top]; }, fingers = new Map(), loose = () => st.mode === 'free' || st.mode === 'lesson';
 $('game').addEventListener('pointerdown', e => {
-  const [x, y] = local(e); if (st.mode === 'tune') { e.preventDefault(); $('game').setPointerCapture(e.pointerId); fingers.set(e.pointerId, { x }); st.tuner.hold(true); return; } if (st.mode === 'play') { e.preventDefault(); const { s } = stage.stringAt(x, y); tap(s, e.timeStamp, e.pointerType === 'mouse' ? undefined : 1 + (st.level === 'easy')); return; }
-  if (!loose()) return; e.preventDefault(); $('game').setPointerCapture(e.pointerId); const { s, near } = stage.stringAt(x, y); fingers.set(e.pointerId, { y, t: e.timeStamp, first: near ? s : -1 }); if (near) strum(s);
+  const [x, y] = local(e); if (st.mode === 'tune') { e.preventDefault(); $('game').setPointerCapture(e.pointerId); fingers.set(e.pointerId, { x }); st.tuner.hold(true); return; } if (st.mode === 'play') { e.preventDefault(); const { s } = stage.stringAt(x, y); const b = tap(s, e.timeStamp, e.pointerType === 'mouse' ? undefined : 1 + (st.level === 'easy')); if (!st.auto) { $('game').setPointerCapture(e.pointerId); hold(e.pointerId, b ? b.notes[0].s : s, b); } return; }
+  if (!loose()) return; e.preventDefault(); $('game').setPointerCapture(e.pointerId); const { s, near } = stage.stringAt(x, y); fingers.set(e.pointerId, { y, t: e.timeStamp, first: near ? s : -1 }); if (near) { strum(s); hold(e.pointerId, s); }
 });
-$('game').addEventListener('pointermove', e => { const f = fingers.get(e.pointerId); if (f && st.mode === 'tune') { const [x] = local(e); st.tuner.shift((x - f.x) / stage.look.s * .4); f.x = x; return; } if (!f || !loose()) return; const [x, y] = local(e), rows = stage.rows(Math.max(GEOM.headX + .01, stage.alongAt(x))), v = Math.abs(y - f.y) / Math.max(1, e.timeStamp - f.t), hit = rows.flatMap((r, s) => (r - f.y) * (r - y) < 0 ? [s] : []); if (y < f.y) hit.reverse(); for (const s of hit) { if (s !== f.first) strum(s, Math.min(.8, .35 + .25 * v)); f.first = -1; } Object.assign(f, { y, t: e.timeStamp }); });
-for (const t of ['pointerup', 'pointercancel']) $('game').addEventListener(t, e => { if (fingers.delete(e.pointerId)) { st.lesson?.lifted?.(); st.tuner?.hold(false); } });
+$('game').addEventListener('pointermove', e => { const f = fingers.get(e.pointerId); if (f && st.mode === 'tune') { const [x] = local(e); st.tuner.shift((x - f.x) / stage.look.s * .4); f.x = x; return; } if (!f || !loose()) return; const [x, y] = local(e), rows = stage.rows(Math.max(GEOM.headX + .01, stage.alongAt(x))), v = Math.abs(y - f.y) / Math.max(1, e.timeStamp - f.t), hit = rows.flatMap((r, s) => (r - f.y) * (r - y) < 0 ? [s] : []); if (y < f.y) hit.reverse(); if (hit.some(s => s !== f.first)) letGo(e.pointerId); for (const s of hit) { if (s !== f.first) strum(s, Math.min(.8, .35 + .25 * v)); f.first = -1; } Object.assign(f, { y, t: e.timeStamp }); });
+for (const t of ['pointerup', 'pointercancel']) $('game').addEventListener(t, e => { letGo(e.pointerId); if (fingers.delete(e.pointerId)) { st.lesson?.lifted?.(); st.tuner?.hold(false); } });
 addEventListener('keydown', e => {
   if (e.code === 'Escape') { if (st.mode === 'play' && !st.lesson) pause(); else if (st.mode === 'pause') resume(); else if (loose() || st.lesson || st.mode === 'tune') menu(); return; } if (e.ctrlKey || e.metaKey || e.altKey || /^(SELECT|INPUT)$/.test(e.target.tagName) && st.mode === 'menu') return;
   if (st.mode === 'tune') { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.code]; if (d) { e.preventDefault(); st.tuner.cents(d * (e.repeat ? 4 : 3)); } else if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); st.tuner.again(); } return; }
-  if (st.mode === 'play') { const l = CODES.indexOf(e.code); if (l >= 0) { e.preventDefault(); if (!e.repeat) tap(l, e.timeStamp); } return; } if (!loose()) return; const s = CODES.indexOf(e.code);
-  if (s >= 0) { e.preventDefault(); if (!e.repeat) strum(s); } else if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { e.preventDefault(); if (!e.repeat) bend(e.code === 'ArrowUp' ? 2 : -1); }
-}); addEventListener('keyup', e => { if (st.mode === 'free' && (e.code === 'ArrowUp' || e.code === 'ArrowDown')) bend(0); });
+  if (st.mode === 'play') { const l = CODES.indexOf(e.code); if (l >= 0) { e.preventDefault(); if (!e.repeat) { const b = tap(l, e.timeStamp); if (!st.auto) hold(e.code, b ? b.notes[0].s : l, b); } } return; } if (!loose()) return; const s = CODES.indexOf(e.code);
+  if (s >= 0) { e.preventDefault(); if (!e.repeat) { strum(s); hold(e.code, s); } } else if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { e.preventDefault(); if (!e.repeat) bend(e.code === 'ArrowUp' ? 2 : -1); }
+}); addEventListener('blur', letAllGo); addEventListener('keyup', e => { letGo(e.code); if (st.mode === 'free' && (e.code === 'ArrowUp' || e.code === 'ArrowDown')) bend(0); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 
 // ---- menu ----
@@ -94,7 +104,8 @@ function draw(ms) {
   due = 0; const G = st.game, t = G ? now() : 0;
   if (G && (st.mode === 'play' || st.mode === 'menu')) {
     const c = G.c; if (st.wait) { const b = c.blossoms.find(b => !b.state); if (b && t > b.t) { st.from = b.t; st.at = heard(); } }                  // the tutorial's blossoms wait at the ring
-    if (st.auto) while (st.nextAuto < c.blossoms.length && c.blossoms[st.nextAuto].t <= t) { const b = c.blossoms[st.nextAuto++]; b.state = 'perfect'; G.perfect++; stage.down[b.lane] = ms; if (st.mode === 'play') { pluck(b.notes, c.speed); stage.burst(b.notes[0].s, 'perfect', ''); } else b.notes.forEach(n => { stage.shake[n.s] = ms; }); }
+    if (st.auto) while (st.nextAuto < c.blossoms.length && c.blossoms[st.nextAuto].t <= t) { const b = c.blossoms[st.nextAuto++]; b.state = 'perfect'; G.perfect++; stage.down[b.lane] = ms; if (b.push) stage.holding.add(b); if (st.mode === 'play') { pluck(b.notes, c.speed); stage.burst(b.notes[0].s, 'perfect', ''); } else b.notes.forEach(n => { stage.shake[n.s] = ms; }); }
+    if (st.auto) for (const b of stage.holding) { const q = t - b.t; stage.push[b.push.s] = q > b.push.rise && q < b.push.end ? stage.push[b.push.s] || ms : 0; if (q > b.push.end) stage.holding.delete(b); }
     else if (!st.wait) { const lost = G.pass(t); if (lost.length) { lost.forEach(b => stage.burst(b.notes[0].s, 'missed')); score(); } }
     if (t > c.seconds + 1.4) { if (st.mode === 'menu') preview(); else finish(); }
   }
