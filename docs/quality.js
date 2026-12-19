@@ -1,9 +1,11 @@
 // "Show graphics and sound details": says whether the high quality or the optimized way is in use, and why. In the menu, or with ?debug=1 in the address. Stays on in this browser until switched off.
-import { stepTime, SLOW } from './quick.js';
+import { stepTime, SLOW, alive } from './quick.js';
 export const ALL = 691, REASONS = {
   asked: () => 'The address asks for the optimized way (light=1).',
   'no WebAssembly': () => 'This browser has no fast WebAssembly (with SIMD), which the live sound needs.',
   'no sound thread': s => s.secure ? 'This browser cannot calculate sound in the background (AudioWorklet).' : 'The address is not secure (https), so the browser blocks live sound and 3D.',
+  stopped: s => `The browser closed the game by itself last time (${s.where}), so it now runs in the optimized way.`,
+  'stopped twice': s => `The browser closed the game by itself twice (last time: ${s.where}), so it now runs without 3D.`,
   'slow JavaScript': s => `JavaScript is slow here: ${s.step.toFixed(0)} ns per step, the limit is ${SLOW}. Its compiler (JIT) is probably off.`,
 };
 // s: what is in use. Gives [level, words] for graphics and sound, and the reasons for anything that is not high quality.
@@ -18,7 +20,7 @@ export function describe(s) {
 export function qualityView({ st, stage, sound, why, few, touch, root, slot, box, keep, wake }) {
   const panel = Object.assign(document.createElement('div'), { className: 'quality', id: 'quality' }), px = document.createElement('dl'); panel.append(px); let timer = 0, seen = 0, from = 0, step = 0;
   const rows = () => {
-    const t = performance.now(), rate = from ? Math.round(1000 * seen / (t - from)) : 0; seen = 0; from = t; const s = { why, few, step, count: sound.count, soft: sound.light, silent: sound.silent, ready: stage.ready, live: !!stage.view, still: !!stage.pic, gpu: !!navigator.gpu, secure: isSecureContext }, d = describe(s), cv = document.querySelector('#koto3d canvas'), took = stage.view?.pace?.took;
+    const t = performance.now(), rate = from ? Math.round(1000 * seen / (t - from)) : 0; seen = 0; from = t; const s = { why, few, step, where: alive?.where, count: sound.count, soft: sound.light, silent: sound.silent, ready: stage.ready, live: !!stage.view, still: !!stage.pic, gpu: !!navigator.gpu, secure: isSecureContext }, d = describe(s), cv = document.querySelector('#koto3d canvas'), took = stage.view?.pace?.took;
     const say = ([a, b]) => a ? `${a}: ${b}` : b, full = Math.min(2, devicePixelRatio || 1) * stage.W, sharp = cv && cv.width && s.live ? Math.min(100, Math.round(100 * cv.width / full)) : 100, out = [['Graphics', say(d.graphics)], ['Picture', `${Math.round(full)} × ${Math.round(full * stage.H / stage.W)} dots, ${sharp < 99 ? `koto at ${sharp}% sharpness to keep up` : 'full sharpness'}, ${rate} pictures a second${took > 0 ? ` (graphics chip ${took.toFixed(1)} ms)` : ''}`], ['Sound', say(d.sound) + (sound.ctx || s.silent ? '' : ' (starts with your first tap)')]];
     if (sound.work !== undefined && !s.soft) out.push(['Sound work', `${Math.round(100 * sound.work)}% of the time available`]); if (d.why.length) out.push(['Why', d.why.join(' ')]); return out;
   };
