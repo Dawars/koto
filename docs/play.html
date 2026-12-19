@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Play the koto</title>
-<meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works and koto concerts.">
+<meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works. Also lists koto concerts nearby.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
 { const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound modal-kernel note-events pace quality quick room-sound scales score second-koto settings skins sound still-view transcribe tuning tutorial'.split(' ');
@@ -31,7 +31,7 @@
         <p class="lead">Tap each blossom as it reaches its ring, and the koto plays the note.</p>
         <div class="go"><button type="button" class="main" id="start">Start</button><button type="button" id="watch">Listen first</button></div>
         <div class="go"><button type="button" id="learn">Learn how</button><button type="button" id="free">Free play</button></div>
-        <div class="go"><button type="button" id="style">Your koto</button><button type="button" id="setOpen">Settings</button></div>
+        <div class="go"><button type="button" id="style">Your koto</button><button type="button" id="setOpen">Settings</button><button type="button" id="concertsOpen" hidden>Concerts nearby</button></div>
         <p class="keys" id="keys">Loading the game…</p>
         <p class="keys" id="fell" hidden>The browser closed the game by itself last time, so it now runs in a lighter way. <button type="button" id="fullAgain">Try high quality again</button></p>
         <div id="detailsHere"></div>
@@ -77,7 +77,9 @@
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl>
       <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry">Play again</button><button type="button" id="shareScore"></button><button type="button" id="other">Choose a song</button></div>
+      <button type="button" id="concertsHint" hidden></button>
     </div>
+    <div class="menu box" id="concerts" role="dialog" aria-labelledby="kc-title" hidden></div>
   </section>
 
   <section class="about" aria-labelledby="how">
@@ -90,8 +92,6 @@
     </div>
     <p class="note">A koto is about 1.8 metres long and made of light paulownia wood. No recordings are used here: every note is calculated from the strings, bridges and wood.</p>
   </section>
-
-  <section id="concerts" hidden></section>
 
   <section class="lab">
     <h2>Curious how it works?</h2>

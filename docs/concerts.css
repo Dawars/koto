@@ -1,19 +1,11 @@
-/* Section made by concerts.js. Sits on the sakura pink page; everything is scoped to kc- names. */
-.kc-section { color: #1d1b3a; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif; max-width: 960px; margin: 32px auto; padding: 0 16px; overflow-wrap: anywhere; }
-.kc-section *, .kc-section { box-sizing: border-box; }
-.kc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
-.kc-section .kc-title { font-size: 1.5rem; line-height: 1.25; font-weight: 700; margin: 0; color: inherit; }
-.kc-section .kc-subtitle { font-size: 1.1rem; font-weight: 700; margin: 24px 0 4px; color: inherit; }
-.kc-tools { display: flex; gap: 8px; }
-.kc-section .kc-button { font: inherit; font-size: 0.95rem; color: #1d1b3a; background: #fff; border: 1px solid #1d1b3a; border-radius: 14px; min-height: 44px; min-width: 44px; padding: 8px 16px; cursor: pointer; }
-.kc-section .kc-button:hover { background: #1d1b3a; color: #fff; }
-.kc-section :focus-visible { outline: 3px solid #1d1b3a; outline-offset: 2px; }
-.kc-section p { margin: 0; max-width: 65ch; color: inherit; font-size: 1rem; }
-.kc-section .kc-none { margin-top: 12px; font-weight: 600; }
-.kc-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; }
-.kc-card { background: #fff; border-radius: 14px; padding: 16px; min-width: 0; }
-.kc-section .kc-name { font-size: 1.05rem; line-height: 1.35; font-weight: 700; margin: 0 0 4px; }
-.kc-section .kc-link { color: #27357c; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
-.kc-section .kc-when { font-weight: 700; }
-.kc-section .kc-card .kc-text { font-size: 0.95rem; }
-.kc-section .kc-why { margin-top: 16px; font-size: 0.875rem; }
+/* The concerts panel made by concerts.js: a card of the game like the result or the pause, so colours and buttons come from play.css. */
+#concerts { width: min(760px, calc(100% - 32px)); text-align: left; gap: 12px; padding-top: 0; overscroll-behavior: contain; overflow-wrap: break-word; -webkit-user-select: text; user-select: text; }
+.kc-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: var(--pale); padding: 20px 0 10px; }
+.kc-head .go { flex-wrap: nowrap; } .kc-head .main { min-width: 0; }
+#concerts h3 { margin-top: 6px; } #concerts h4 { margin: 0; font-size: 1.05rem; line-height: 1.35; } #concerts p { max-width: 65ch; } #concerts .kc-strong { font-weight: 600; }
+.kc-empty { display: grid; gap: 8px; justify-items: start; }
+.kc-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: #f3d3d3; border-radius: 14px; padding: 12px 16px; } .kc-ask p { font-weight: 600; }
+.kc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; } .kc-list li { background: #fff; border-radius: 14px; padding: 12px 16px; } .kc-list p { font-size: .94rem; }
+.kc-link { display: inline-block; padding: 4px 0; text-underline-offset: 3px; } #concerts .kc-why { font-size: .86rem; color: var(--soft); }
+#concertsHint { justify-self: center; background: #fff; border-color: transparent; border-radius: 14px; }
+@media (max-height: 520px) { .kc-head { padding: 12px 0 8px; } } .turned .kc-head { padding: 12px 0 8px; }

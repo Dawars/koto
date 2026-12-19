@@ -1,5 +1,5 @@
-// Checks who sees the concerts section and which events it keeps: node test/concerts.test.mjs
-import { looksHungarian, upcoming, mountConcerts } from '../concerts.js'; import { readFileSync } from 'node:fs';
+// Checks who gets the list of concerts, when the line under the result shows, and which events are kept: node test/concerts.test.mjs
+import { looksHungarian, upcoming, hintNow, concerts } from '../concerts.js'; import { readFileSync } from 'node:fs';
 let bad = 0; const check = (ok, t) => { console.log(ok ? 'ok  ' : 'FAIL', t); if (!ok) bad++; };
 check(looksHungarian({ timeZone: 'Europe/Budapest', languages: ['en-US', 'en'] }), 'Budapest time zone, English browser: shown');
 check(looksHungarian({ timeZone: 'Europe/Budapest', languages: ['hu-HU'] }), 'Budapest time zone, Hungarian browser: shown');
@@ -21,6 +21,10 @@ check(data.events.every(e => upcoming([e], new Date('2000-01-01')).length && e.c
 check(data.follow.length && data.follow.every(f => f.name.hu && f.name.en && f.text.hu && f.text.en && /^https:/.test(f.link) && /^https:/.test(f.source) && real.test(f.checked)), `concerts.json: all ${data.follow.length} organisers complete, in both languages`);
 console.log('    still to come today:', upcoming(data.events).length);
 
-// No document here, and fetch cannot read the file: the section must stay hidden without an error.
-const el = { hidden: false, replaceChildren() {} }, warn = console.warn; console.warn = () => {}; let threw = false; try { await mountConcerts(el); await mountConcerts(null); } catch { threw = true; } console.warn = warn; check(!threw && el.hidden, 'no data and no page: hidden, nothing thrown');
+check(/^(https:\/\/|mailto:)/.test(data.contact), 'concerts.json: a way to contact us');
+check(hintNow({ near: true, pct: 50, shown: false }) && !hintNow({ near: true, pct: 49, shown: false }), 'line under the result: only after a song that went well');
+check(!hintNow({ near: true, pct: 100, shown: true }) && !hintNow({ near: false, pct: 100, shown: false }), 'line under the result: once per visit, and never where nothing is listed');
+
+// Without the list (fetch cannot read files here) nothing may appear, and play.js catches the error.
+const opener = { hidden: true }, hint = { hidden: true }; let failed = false; try { await concerts({ box: {}, opener, hint }); } catch { failed = true; } check(failed && opener.hidden && hint.hidden, 'no data: no button and no line');
 process.exit(bad ? 1 : 0);
