@@ -9,12 +9,13 @@ class KotoProcessor extends AudioWorkletProcessor {
     super();
     this.warmUp();
     const q = o.processorOptions; this.bodies = { sketch: sketchBody(), ...(q.mesh ? { mesh: meshBody(q.mesh) } : {}) };
+    if (q.order && q.few && this.bodies.mesh) { const m = this.bodies.mesh; this.order = q.order.slice(0, q.few); this.bodies.mesh = { ...m, modes: this.order.map(k => m.modes[k]) }; this.busy = 0; this.blocks = 0; this.bad = 0; }      // phones: only the resonances heard most, the loudest first
     this.e = new KotoEngine(sampleRate, { lengths: q.lengths, body: this.bodies[q.body] });
     this.queue = []; this.hits = []; this.tick = 0; this.volume = 1;
     this.port.onmessage = ({ data: m }) => {
       if (m.type === 'song') this.queue = m.notes.map(n => ({ ...n, at: (m.at0 ?? currentTime + 0.1) + n.t })).sort((a, b) => a.at - b.at);
       else if (m.type === 'add') { const t0 = Math.max(currentTime, m.at0 ?? 0); this.queue = this.queue.concat(m.notes.map(n => ({ ...n, at: t0 + n.t }))).sort((a, b) => a.at - b.at); }      // more notes while others are waiting
-      else if (m.type === 'stop') this.queue = [];
+      else if (m.type === 'stop') this.queue = []; else if (m.type === 'quit') this.over = true;
       else this.run(m);
     };
   }
@@ -36,20 +37,28 @@ class KotoProcessor extends AudioWorkletProcessor {
     else if (m.type === 'set') e.set(m.params);
     else if (m.type === 'body') { e.silence(); e.burst = null; e.useBody(this.bodies[m.body]); }
     else if (m.type === 'volume') this.volume = m.value;
-    else if (m.type === 'watch') { this.watch = m.on; this.still = false; }
+    else if (m.type === 'watch') { this.watch = m.on; this.keep = m.keep ?? null; this.map = null; this.still = false; }
     else if (m.type === 'spare') this.spare = m.a;
     else if (m.type === 'silence') { this.queue = []; e.silence(); }
   }
+  // Phones: measures how long the work takes (the clock here counts whole milliseconds, so over two seconds) and drops the quietest resonances when it is too much. Says so when even that does not help.
+  balance() {
+    const load = this.busy / (this.blocks * 128 / sampleRate * 1000); this.busy = this.blocks = 0; if (load < .6) { this.bad = 0; return; } const K = this.e.K; if (K > 60) { const n = Math.max(60, Math.round(K * Math.min(.7, .5 / load))); this.e.burst = null; this.e.shrink(n); this.map = null; } else if (load > .85 && ++this.bad > 1) { this.bad = -1e9; this.port.postMessage({ slow: load }); }
+  }
+  // Where each calculated resonance goes in the list that the picture wants: all of them in their usual order, or only those in `keep`.
+  places() { if (!this.order && !this.keep) return null; return this.map ??= Int32Array.from({ length: this.e.K }, (_, j) => { const k = this.order ? this.order[j] : j; return this.keep ? this.keep.indexOf(k) : k; }); }
   process(_, [[L, R]]) {
+    if (this.over) return false; const t0 = this.order ? Date.now() : 0;
     while (this.queue.length && this.queue[0].at <= currentTime) { const n = this.queue.shift(); this.run(n); this.port.postMessage({ played: n.s, left: this.queue.length }); }
     const r = R ?? L, e = this.e, n = L.length;
     if (this.watch && n === 128) {                                              // 23 times a second: a burst of 8 blocks (21 ms) of the body's movement, then the waves on the strings
-      const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const size = e.lookSize(), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); e.burst = { a, n: 0 }; }
+      const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const K = this.keep?.length ?? (this.order ? 691 : e.K), size = e.lookSize(K), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); if (this.keep || this.order) a.fill(0); e.burst = { a, n: 0, K, at: this.places() }; }
       const slept = e.asleep; e.process(L, r, n);
-      if (b === 7 && e.burst) { const a = e.burst.a; e.burst = null; if (a.length === e.lookSize()) { this.still = slept; if (slept) a.fill(0); e.lookStrings(a, 256 * e.K); this.port.postMessage({ look: a, K: e.K, mesh: e.body.kind === 'mesh', t: currentTime - 0.008, still: slept, hits: this.hits.splice(0) }, [a.buffer]); } }
+      if (b === 7 && e.burst) { const { a, K } = e.burst; e.burst = null; if (a.length === e.lookSize(K)) { this.still = slept; if (slept) a.fill(0); e.lookStrings(a, 256 * K); this.port.postMessage({ look: a, K, mesh: e.body.kind === 'mesh', t: currentTime - 0.008, still: slept, hits: this.hits.splice(0) }, [a.buffer]); } }
     } else { e.burst = null; e.process(L, r, n); }
     for (let i = 0; i < L.length; i++) { L[i] = soft(L[i] * this.volume); if (R) R[i] = soft(R[i] * this.volume); }
     if (++this.tick % 12 === 0) this.port.postMessage({ level: Float32Array.from(this.e.level), bend: Float32Array.from(this.e.bend) });
+    if (t0 && !e.asleep) { this.busy += Date.now() - t0; if (++this.blocks >= 750) this.balance(); }
     return true;
   }
 }

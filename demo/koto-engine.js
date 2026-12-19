@@ -45,6 +45,8 @@ export class KotoEngine {
     body.modes.forEach((q, i) => { this.wr[i] = Math.PI * q.f / this.fs; this.aL[i] = scale * (mesh ? q.aL : q.radL); this.aR[i] = scale * (mesh ? q.aR : q.radR); this.bL[i] = mesh ? -scale * q.bL : 0; this.bR[i] = mesh ? -scale * q.bR : 0; });
     this.setBody();
   }
+  // Goes on with only the first K resonances of the list, without a click: for a device that cannot keep up.
+  shrink(K) { const was = ['s1', 's2', 'u', 'yp'].map(n => this[n].slice(0, K)), body = { ...this.body, modes: this.modes.slice(0, K) }; this.useBody(body); ['s1', 's2', 'u', 'yp'].forEach((n, i) => this[n].set(was[i])); }
   set(params) {
     const body = ['mobility', 'bodyQ', 'jointLoss', 'ji', 'footStiff', 'bridgeQ'].some(q => q in params), loss = 'tanDelta' in params || 'stringLoss' in params;
     Object.assign(this.p, params);
@@ -176,7 +178,7 @@ export class KotoEngine {
       }
       for (let s = 0; s < NS; s++) { const a = Math.abs(F[s]) + Math.abs(F[NS + s]); level[s] += lv * (a - level[s]); if (a > peak) peak = a; }
       // 4. body modes and the sound they radiate
-      if (body) { k.fwd(0, o.F, o.c, o.out, K); if (this.burst && (i & 3) === 3) { this.burst.a.set(this.yp, this.burst.n); this.burst.n += K; } outL[i] = out[0] + hL * hissV; outR[i] = out[1] + hR * hissV; }
+      if (body) { k.fwd(0, o.F, o.c, o.out, K); if (this.burst && (i & 3) === 3) { const q = this.burst; if (q.at) { for (let j = 0; j < K; j++) if (q.at[j] >= 0) q.a[q.n + q.at[j]] = this.yp[j]; q.n += q.K; } else { q.a.set(this.yp, q.n); q.n += K; } } outL[i] = out[0] + hL * hissV; outR[i] = out[1] + hR * hissV; }
       else outL[i] = outR[i] = direct * OUT_STRING;
       w = (w + 1) & MASK;
     }
@@ -191,7 +193,7 @@ export class KotoEngine {
     for (let q = 0; q < NW; q++) { const B = this.buf[q], P = this.per[q], t = this.turn[q]; for (let k = 0; k < WAVE; k++) { let r = t - k / WAVE; r -= Math.floor(r); const j = r * P, i = Math.floor(j), f = j - i; a[o++] = (1 - f) * B[(this.w - 1 - i) & MASK] + f * B[(this.w - 2 - i) & MASK]; } }
     for (let q = 0; q < NW; q++) a[o++] = this.per[q]; for (let s = 0; s < NS; s++) a[o++] = this.L[s]; for (let s = 0; s < NS; s++) a[o++] = this.bend[s]; return o;
   }
-  lookSize() { return BURST * this.K + NW * WAVE + NW + 2 * NS; }
+  lookSize(K = this.K) { return BURST * K + NW * WAVE + NW + 2 * NS; }
 
   stringEnergy() {                                      // joules stored in the waveguides
     let e = 0; for (let q = 0; q < NW; q++) for (let j = 1; j <= Math.floor(this.d[q]); j++) { const v = this.buf[q][(this.w - j) & MASK]; e += v * v; }

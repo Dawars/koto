@@ -1,6 +1,6 @@
-// Starts the audio thread and builds the signal path: koto -> microphone tone (optional) -> straight out + room. Shared by both pages.
+// Starts the audio thread and builds the signal path: koto -> microphone tone (optional) -> straight out + room. Shared by all pages.
 import { binary } from './binary.js';
-export const meshFile = await binary('body-mesh').catch(() => null);
+export let meshFile = null; let mesh; export const loadMesh = () => mesh ??= binary('body-mesh').then(b => meshFile = b, () => null);      // the 3D body, 1.7 MB: pages ask for it when they need it
 // A small, dry room like the one in the first calibration recording: a few early echoes, then noise fading in about 0.35 s (faster for high tones).
 function smallRoom(c) {
   const fs = c.sampleRate, n = Math.round(0.5 * fs), b = c.createBuffer(2, n, fs); let seed = 11; const r = () => (seed = seed * 48271 % 2147483647) / 1073741823.5 - 1;
@@ -18,22 +18,31 @@ function toneFilter(c, [slope, curve]) {
   for (let i = 0; i < n; i++) { let v = 1 * 10 ** (db(1) / 20) / 2; for (let k = 1; k < n / 2; k++) v += 10 ** (db(k * fs / n) / 20) * Math.cos(2 * Math.PI * k * (i - n / 2) / n); h[i] = 2 * v / n * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / n)); }
   const b = c.createBuffer(1, n, fs); b.copyToChannel(h, 0); return b;
 }
-export function createSound({ start: first, onmessage, onerror }) {
-  const q = { ctx: null, node: null, tone: null, room: 0.55, ready: null }; let wet, conv, filter, flat, gainFilter, trim, watcher = null;
+// light: play notes worked out beforehand (light-sound.js). few: on phones, calculate only the resonances that are heard most (order.json).
+export function createSound({ start: first, onmessage, onerror, light = false, few = 0 }) {
+  const q = { ctx: null, node: null, tone: null, room: 0.55, ready: null }; let wet, conv, filter, flat, gainFilter, trim, watcher = null, keep = null, soft = null, loud = 1; const lengths = [];
   const route = () => { if (!q.ctx) return; const on = q.tone && (Math.abs(q.tone[0]) + Math.abs(q.tone[1]) > 0.05); if (on) filter.buffer = null, filter.buffer = toneFilter(q.ctx, q.tone); const t = q.ctx.currentTime; gainFilter.gain.setTargetAtTime(on ? 1 : 0, t, 0.02); flat.gain.setTargetAtTime(on ? 0 : 1, t, 0.02); };
   q.begin = () => q.ready ??= (async () => {
     try {
-      const c = q.ctx = new AudioContext({ latencyHint: 'interactive' }), o = first(); await c.audioWorklet.addModule('koto-processor.js');
-      q.node = new AudioWorkletNode(c, 'koto', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { lengths: o.lengths, body: o.body, mesh: meshFile } }); q.node.port.onmessage = ({ data }) => data.look ? watcher?.(data) : onmessage?.(data); if (watcher) q.node.port.postMessage({ type: 'watch', on: true }); q.node.onprocessorerror = () => onerror?.('The sound engine stopped. Reload the page to restart it.');
+      const Ctx = globalThis.AudioContext; if (!Ctx) { q.silent = true; q.ctx = { get currentTime() { return performance.now() / 1000; }, state: 'running', sampleRate: 48000, resume: async () => {} }; return; }      // no sound at all here: the game still runs, by the computer's clock
+      if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch { /* older iPhones */ }      // otherwise the iPhone's silent switch also silences the koto
+      const c = q.ctx = new Ctx({ latencyHint: 'interactive' }), going = c.resume().catch(() => {}); let o, order = null;
+      if (!light) { await loadMesh(); if (few) order = await fetch('order.json').then(r => r.json()).catch(() => null); await c.audioWorklet.addModule('koto-processor.js'); } o = first(); o.lengths.forEach((v, s) => { lengths[s] = v; }); loud = o.volume;
+      if (!light) { q.node = new AudioWorkletNode(c, 'koto', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { lengths: o.lengths, body: o.body, mesh: meshFile, order, few } }); q.node.port.onmessage = ({ data }) => data.look ? watcher?.(data) : data.slow ? toLight() : onmessage?.(data); if (watcher) q.node.port.postMessage({ type: 'watch', on: true, keep }); q.node.onprocessorerror = () => onerror?.('The sound engine stopped. Reload the page to restart it.'); }
       flat = new GainNode(c); gainFilter = new GainNode(c, { gain: 0 }); filter = new ConvolverNode(c, { disableNormalization: true }); conv = new ConvolverNode(c, { buffer: q.roomBuffer?.(c) ?? smallRoom(c), disableNormalization: true }); wet = new GainNode(c, { gain: q.room });
       const out = new GainNode(c, { gain: 0.25 }), curve = Float32Array.from({ length: 4097 }, (_, i) => { const x = (i / 2048 - 1) * 4, a = Math.abs(x); return a < 0.7 ? x : Math.sign(x) * (0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); }); out.connect(new WaveShaperNode(c, { curve })).connect(c.destination);   // koto and room together never clip
-      trim = new GainNode(c, { gain: q.trim ?? 1 }); q.node.connect(trim); trim.connect(flat); trim.connect(filter).connect(gainFilter); for (const s of [flat, gainFilter]) { s.connect(out); s.connect(conv); } conv.connect(wet).connect(out); route();
-      q.node.port.postMessage({ type: 'set', params: o.params }); q.node.port.postMessage({ type: 'volume', value: o.volume });
+      trim = new GainNode(c, { gain: q.trim ?? 1 }); q.node?.connect(trim); trim.connect(flat); trim.connect(filter).connect(gainFilter); for (const s of [flat, gainFilter]) { s.connect(out); s.connect(conv); } conv.connect(wet).connect(out); route();
+      if (light) await toLight(); else { q.node.port.postMessage({ type: 'set', params: o.params }); q.node.port.postMessage({ type: 'volume', value: o.volume }); } await Promise.race([going, new Promise(r => setTimeout(r, 400))]);
     } catch (e) { q.ready = null; onerror?.(`Sound could not start: ${e.message}`); throw e; }
   })();
-  q.send = async m => { await q.begin(); if (q.ctx.state !== 'running') await q.ctx.resume(); q.node.port.postMessage(m); };
-  q.later = m => { if (q.node) q.node.port.postMessage(m); };                     // changes before the first note are picked up at start
-  q.watch = f => { watcher = f; q.later({ type: 'watch', on: !!f }); };           // live pictures of the vibration for body-view.js
+  // Plays calculated notes instead: from the start, or when the audio thread says that it cannot keep up.
+  async function toLight() { if (soft) return; const { loadNotes, lightKoto } = await import('./light-sound.js'), k = lightKoto(q.ctx, await loadNotes(q.ctx), trim, lengths, onmessage); q.node?.disconnect(); q.node?.port.postMessage({ type: 'quit' }); soft = k; soft.post({ type: 'volume', value: loud }); q.light = true; }
+  const post = m => { if (m.type === 'move') lengths[m.s] = m.L; else if (m.type === 'volume') loud = m.value; if (soft) soft.post(m); else q.node?.port.postMessage(m); };
+  // After a phone call or a change of app the sound may say that it runs while it stands still.
+  q.wake = async () => { const c = q.ctx; if (!c || q.silent) return; const within = p => Promise.race([p.catch(() => {}), new Promise(r => setTimeout(r, 500))]); if (c.state !== 'running') await within(c.resume()); const t = c.currentTime; await new Promise(r => setTimeout(r, 60)); if (c.currentTime === t) { await within(c.suspend()); await within(c.resume()); } };
+  q.send = async m => { await q.begin(); if (q.ctx.state !== 'running') await q.ctx.resume(); post(m); };
+  q.later = m => { post(m); };                     // changes before the first note are picked up at start
+  q.watch = (f, only = null) => { watcher = f; keep = only; q.node?.port.postMessage({ type: 'watch', on: !!f, keep }); };           // live pictures of the vibration for body-view.js
   q.setRoom = v => { q.room = v; if (wet) wet.gain.setTargetAtTime(v, q.ctx.currentTime, 0.02); };
   q.setRoomShape = make => { q.roomBuffer = make; if (conv) { conv.buffer = make?.(q.ctx) ?? smallRoom(q.ctx); } };
   q.setTrim = v => { q.trim = v ?? 1; if (trim) trim.gain.setTargetAtTime(q.trim, q.ctx.currentTime, 0.02); };   // evens out the loudness of the fitted kotos

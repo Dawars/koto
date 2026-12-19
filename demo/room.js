@@ -1,5 +1,6 @@
 // The tatami room: drawing, first echoes and listening. Geometry from room/camera.py, sound from room-sound.js.
-import { createSound, meshFile } from './sound.js'; import { NS, DEFAULTS, tuningLengths } from './koto-model.js'; import { loadKotos, fillPicker } from './kotos.js'; import { TATAMI, roomEcho, bounces } from './room-sound.js';
+import { createSound, meshFile, loadMesh } from './sound.js'; import { NS, DEFAULTS, tuningLengths } from './koto-model.js'; import { loadKotos, fillPicker } from './kotos.js'; import { TATAMI, roomEcho, bounces } from './room-sound.js';
+await loadMesh();
 const $ = id => document.getElementById(id), room = { ...TATAMI }, L = tuningLengths('hirajoshi'), params = { ...DEFAULTS }, say = t => { $('state').textContent = t; };
 const sound = createSound({ start: () => ({ lengths: L, body: meshFile ? 'mesh' : 'sketch', params, volume: +$('volume').value }), onerror: say });
 

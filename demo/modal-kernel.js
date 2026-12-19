@@ -3,4 +3,5 @@ const B = 'AGFzbQEAAAABGANgBH9/f38AYAV/f39/fwBgBX9/f399AAIYAQNlbnYPX19saW5lYXJfb
 const T = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 // Decoded by hand: the audio thread has no atob.
 const bytes = new Uint8Array(1466); for (let i = 0, o = 0; i < B.length; i += 4) { const n = [0, 1, 2, 3].reduce((a, j) => a * 64 + Math.max(0, T.indexOf(B[i + j])), 0); bytes[o++] = n >> 16; bytes[o++] = n >> 8; bytes[o++] = n; }
+export const fits = () => typeof WebAssembly !== 'undefined' && WebAssembly.validate(bytes);      // false on iPhones before iOS 16.4: no SIMD
 export function kernel(bytesNeeded) { const memory = new WebAssembly.Memory({ initial: Math.ceil(bytesNeeded / 65536) }); return { memory, ...new WebAssembly.Instance(new WebAssembly.Module(bytes), { env: { __linear_memory: memory } }).exports }; }

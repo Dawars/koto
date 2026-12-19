@@ -1,5 +1,5 @@
 // The koto game page: modes, controls and menus. Rules are in game-core.js, the picture in game-stage.js, the tutorial in tutorial.js, and the sound is the same simulated koto as in the lab.
-import { createSound, meshFile } from './sound.js'; import { GEOM, NS, DEFAULTS, TUNINGS, lengthFor } from './koto-model.js'; import { SONGS, LEVELS, addSakura, chart, Game } from './game-core.js'; import { noteEvents } from './note-events.js'; import { createStage } from './game-stage.js'; import { tutorial } from './tutorial.js'; import { tuning } from './tuning.js'; import { jiCurve } from './ji-shape.js'; import { JI } from './ji.js'; import { WOODS, PICTURES, drawArt } from './skins.js';
+import { light, why } from './quick.js'; import { createSound, meshFile, loadMesh } from './sound.js'; import { GEOM, NS, DEFAULTS, TUNINGS, lengthFor } from './koto-model.js'; import { SONGS, LEVELS, addSakura, chart, Game } from './game-core.js'; import { noteEvents } from './note-events.js'; import { createStage } from './game-stage.js'; import { tutorial } from './tutorial.js'; import { tuning } from './tuning.js'; import { jiCurve } from './ji-shape.js'; import { JI } from './ji.js'; import { WOODS, PICTURES, drawArt } from './skins.js';
 const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(pointer: coarse)'), LEAD = 2.4, KANJI = [...'一二三四五六七八九十斗為巾'];
 const CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal', 'Backspace'], labels = touch.matches ? KANJI : [...'1234567890-=⌫'];
 const keep = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
@@ -8,15 +8,16 @@ try { addSakura(await fetch('pieces/sakura.json').then(r => r.json())); } catch 
 // ---- modes: 'menu' (a silent preview runs behind it), 'play', 'pause', 'done', 'free', 'lesson' (free strings with a task) ----
 const st = { mode: 'menu', auto: true, song: keep.get('game-song', SONGS[0].id), level: keep.get('game-level', 'easy'), from: 0, at: 0, pos: 0, game: null, L: null, mute: false, last: 6, tuning: 'hirajoshi', lesson: null, wait: false, tuner: null, tuned: '' }; if (!SONGS.some(s => s.id === st.song)) st.song = SONGS[0].id; if (!LEVELS[st.level]) st.level = 'easy';
 const songOf = id => SONGS.find(s => s.id === id), lengths = strings => strings.map(m => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((m - 69) / 12)))));
-const sound = createSound({ start: () => ({ lengths: st.L, body: meshFile ? 'mesh' : 'sketch', params: { ...DEFAULTS }, volume: st.mute ? 0 : 1 }), onerror: t => say(t) });
+const sound = createSound({ start: () => ({ lengths: st.L, body: meshFile ? 'mesh' : 'sketch', params: { ...DEFAULTS }, volume: st.mute ? 0 : 1 }), onerror: t => say(t), light, few: touch.matches ? 284 : 0, onmessage: m => { if (m.played !== undefined && !stage.view) { stage.shake[m.played] = performance.now(); wake(); } } });
+(light ? import('./light-sound.js').then(m => m.fetchNotes()) : loadMesh()).catch(() => { /* tried again at the first tap */ });      // while the menu is already there
 const say = (t, ms = 0) => { clearTimeout(say.due); $('say').replaceChildren(t); if (ms) say.due = setTimeout(() => $('say').replaceChildren(), ms); };
 const FREE = { hirajoshi: ['Hirajōshi, the classic', TUNINGS.hirajoshi.steps.map(s => 62 + s)], kumoi: ['Kumoijōshi, darker', TUNINGS.kumoi.steps.map(s => 62 + s)], bright: ['Bright, five notes', SONGS.find(s => s.id === 'hotaru').tuning.strings] };
-st.L = lengths(FREE.hirajoshi[1]); const stage = await createStage({ sky: $('sky'), koto: $('koto3d'), top: $('game'), sound, calm });
+st.L = lengths(FREE.hirajoshi[1]); const stage = await createStage({ sky: $('sky'), koto: $('koto3d'), top: $('game'), sound, calm, light });
 const mode = m => { st.mode = m; $('stage').dataset.mode = m; const on = !['menu', 'done', 'dress'].includes(m); $('dress').hidden = m !== 'dress'; $('hud').hidden = !on; $('menu').hidden = m !== 'menu'; $('rest').hidden = m !== 'pause'; $('done').hidden = m !== 'done'; $('pause').hidden = m !== 'play' || !!st.lesson; $('leave').hidden = !(m === 'free' || m === 'tune' || st.lesson); $('skip').hidden = m !== 'tune'; if (m !== 'tune') { st.tuner?.stop(); st.tuner = null; } $('bend').hidden = m !== 'free'; $('stage').classList.toggle('playing', m !== 'menu' && m !== 'dress'); $('stage').classList.toggle('learning', !!st.lesson); fit(); };
 const tune = strings => { st.L = lengths(strings); stage.lengths(st.L); st.L.forEach((L, s) => { sound.later({ type: 'press', s, semis: 0 }); sound.later({ type: 'move', s, L }); }); };
 // On a phone the game fills the screen and lies sideways.
 function fit() { $('stage').classList.toggle('turned', touch.matches && $('stage').classList.contains('playing') && innerHeight > innerWidth); stage.size(); wake(); }
-async function open() { $('start').disabled = $('watch').disabled = true; try { await sound.begin(); if (sound.ctx.state !== 'running') await sound.ctx.resume(); sound.later({ type: 'silence' }); } catch { say('The sound could not start. Reload the page to try again.'); throw new Error('no sound'); } finally { $('start').disabled = $('watch').disabled = false; } }
+async function open() { const go = ['start', 'watch', 'free', 'learn'].map($), slow = setTimeout(() => say('Getting the koto ready…'), 350); go.forEach(b => { b.disabled = true; }); try { await sound.begin(); if (sound.ctx.state !== 'running') await sound.wake(); sound.later({ type: 'silence' }); say(''); if (sound.silent) setTimeout(() => say('No sound here: this browser blocks it, as Lockdown Mode does on iPhones.', 5000), 4200); else sound.ctx.onstatechange ??= () => { if (sound.ctx.state === 'interrupted') pause(); }; } catch { say('The sound could not start. Reload the page to try again.'); throw new Error('no sound'); } finally { clearTimeout(slow); go.forEach(b => { b.disabled = false; }); } }
 const whole = () => { if (!touch.matches || document.fullscreenElement) return; document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => { /* the page turns the game by itself */ }); };
 
 // ---- clock: song time as heard, smooth between the audio thread's steps ----
@@ -52,7 +53,7 @@ function letGo(id) { const h = holds.get(id); if (!h) return; holds.delete(id); 
 const letAllGo = () => [...holds.keys()].forEach(letGo);
 const strum = (s, vel = 0.6) => { sound.later({ type: 'pluck', s, vel, opt: {} }); ring(s); stage.down[s] = performance.now(); st.lesson?.plucked?.(s); };
 function pause() { if (st.mode !== 'play' || st.lesson) return; letAllGo(); st.pos = now(); st.heardTo = Math.max(st.heardTo ?? -9, st.pos); mode('pause'); sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); $('resume').focus({ preventScroll: true }); say(''); }
-async function resume() { if (st.mode !== 'pause') return; if (sound.ctx.state !== 'running') await sound.ctx.resume(); mode('play'); run(Math.max(-LEAD, st.pos - 1.5 * st.game.c.speed)); }      // a short run-up; notes already heard stay quiet
+async function resume() { if (st.mode !== 'pause') return; $('resume').disabled = true; await sound.wake(); $('resume').disabled = false; if (st.mode !== 'pause') return; mode('play'); run(Math.max(-LEAD, st.pos - 1.5 * st.game.c.speed)); }      // a short run-up; notes already heard stay quiet
 function menu() { letAllGo(); sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); st.lesson = null; st.wait = false; say(''); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); preview(); pick(); }
 function preview() { stage.holding.clear(); stage.push.fill(0); const c = chart(songOf(st.song), st.level); st.game = new Game(c); st.nextAuto = 0; st.auto = true; tune(c.tuning.strings); st.from = calm.matches ? 3 : 0; st.at = performance.now() / 1000; if (st.mode !== 'menu' || !stage.name) mode('menu'); stage.show('whole'); }
 function tap(lane, stamp = performance.now(), reach) {
@@ -99,9 +100,10 @@ $('learn').onclick = async () => { whole(); try { await open(); } catch { return
 $('mute').onclick = () => { st.mute = !st.mute; $('mute').textContent = st.mute ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', st.mute); sound.later({ type: 'volume', value: st.mute ? 0 : 1 }); };
 
 // ---- every picture ----
-let due = 0, onScreen = true; const wake = () => { due ||= requestAnimationFrame(draw); };
+// Phones: at most about 60 pictures a second, also on screens that could show 120, and half of that behind the menu. Twice the pictures would be twice the work and heat.
+let due = 0, onScreen = true, shownAt = 0; const wake = () => { due ||= requestAnimationFrame(tick); }, tick = ms => { due = 0; if (touch.matches && ms - shownAt < (st.mode === 'menu' ? 28 : 10)) return wake(); shownAt = ms; draw(ms); };
 function draw(ms) {
-  due = 0; const G = st.game, t = G ? now() : 0;
+  const G = st.game, t = G ? now() : 0;
   if (G && (st.mode === 'play' || st.mode === 'menu')) {
     const c = G.c; if (st.wait) { const b = c.blossoms.find(b => !b.state); if (b && t > b.t) { st.from = b.t; st.at = heard(); } }                  // the tutorial's blossoms wait at the ring
     if (st.auto) while (st.nextAuto < c.blossoms.length && c.blossoms[st.nextAuto].t <= t) { const b = c.blossoms[st.nextAuto++]; b.state = 'perfect'; G.perfect++; stage.down[b.lane] = ms; if (b.push) stage.holding.add(b); if (st.mode === 'play') { pluck(b.notes, c.speed); stage.burst(b.notes[0].s, 'perfect', ''); } else b.notes.forEach(n => { stage.shake[n.s] = ms; }); }
@@ -131,6 +133,6 @@ $('shot').onclick = () => picture('My koto'); $('shareScore').onclick = () => pi
 { const at = lengths(FREE.hirajoshi[1]), NS2 = 'http://www.w3.org/2000/svg', add = (n, a) => { const e = document.createElementNS(NS2, n); for (const k in a) e.setAttribute(k, a[k]); $('picture').append(e); }; add('path', { d: 'M14 30 Q8 125 14 220 L1186 236 Q1196 125 1186 14 Z', fill: '#b98b5e' }); add('path', { d: 'M14 220 L1186 236 L1186 246 L14 229 Z', fill: '#6f4527' }); for (const x of [70, 1120]) add('rect', { x, y: 26, width: 9, height: 198, rx: 4, fill: '#4a2a1a' });
   for (let s = 0; s < NS; s++) { const y = 38 + s * 14.3, x = 1120 - 1041 * at[s] / GEOM.total, k = 780; add('path', { d: `M74 ${y}H1124`, stroke: '#f6ecca', 'stroke-width': 1.6 }); add('path', { d: `M${jiCurve(JI.kindOf[s], 3).map(([u, w]) => `${(x + u * k).toFixed(1)} ${(y + (JI.stand[JI.kindOf[s]][1] - w) * k * .62).toFixed(1)}`).join('L')}Z`, fill: '#fffaf0', stroke: '#c9b99c' }); } }
 
-window.kotoGame = { st, sound, stage, tap, now, draw, begin, menu };
+window.kotoGame = { light: why, st, sound, stage, tap, now, draw, begin, menu };
 addEventListener('resize', fit); new ResizeObserver(() => { stage.size(); wake(); }).observe($('stage')); stage.size(); preview(); pick(); stage.start3d().then(wake);
 import('./concerts.js').then(m => m.mountConcerts($('concerts'))).catch(() => { /* the game works without it */ });
