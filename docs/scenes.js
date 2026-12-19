@@ -3,7 +3,7 @@
 import { GEOM, NS } from './koto-model.js'; import { loose as hidden, onString, stringAcross } from './body-view.js'; import { createLoose, jiPose } from './loose.js'; import { PICKS, dropTsume, poseAt } from './tsume.js'; import { JI } from './ji.js'; import { noteEvents } from './note-events.js'; import { FINGER, THUMB, roll } from './tremolo.js'; import { sharing } from './tuning.js';
 const PLACE = .05, ear = [0, 1, 2], unit = v => { const l = Math.hypot(...v); return v.map(q => q / l); }, cross = (a, b) => ear.map(i => a[(i + 1) % 3] * b[(i + 2) % 3] - a[(i + 2) % 3] * b[(i + 1) % 3]), ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 const yuri = Array.from({ length: 90 }, (_, i) => { const t = .3 + i * .02, u = (t - .3) / 1.8; return [t, .9 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4) * (.5 - .5 * Math.cos(2 * Math.PI * 5 * (t - .3)))]; });
-// notes(s): what one touch plays. hand: how the pick moves. left: the sign of the left hand. part: which part of the koto is shown. may: what else the fingers can do, as in free play: rub (swipe left), zig (zigzag), hold (push).
+// notes(s): what one touch plays. hand: how the pick moves. left: the sign of the left hand. part: which part of the koto is shown. may: what else the fingers can do, as in free play: rub (swipe left), zig (zigzag), hold (push: me.hold).
 const RIGHT = [-.02, .42, 1.1], WHOLE = [0, 1.32];
 export const TECHNIQUES = [
   { id: 'pluck', name: 'Pluck', kanji: '弾く', group: 'Right hand', part: RIGHT, demo: [4, 6, 7, 9, 7], text: 'The pick on the thumb pushes a string away from the player and lets it go.', turn: 'tap any string.', hand: 'pluck' },
@@ -52,7 +52,7 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
   const ended = turn => { if (me.tour) { const i = SCENES.findIndex(s => s.id === me.id); later(() => { if (i + 1 < SCENES.length) open(SCENES[i + 1].id); else { me.tour = false; open(SCENES[0].id, false); } }, .9); } else your(turn); };
 
   // ---- opening and closing ----
-  function reset() { clear(); send({ type: 'silence' }); for (const s of fallen.keys()) send({ type: 'stand', s, L: st.L[s] }); fallen.clear(); wobble.clear(); hidden.gone.clear(); hidden.down.clear(); hands = []; marks = []; drag = pick = aim = null; tune(strings); L = right(); place = sharing(L, right()); }
+  function reset() { clear(); release(); send({ type: 'silence' }); for (const s of fallen.keys()) send({ type: 'stand', s, L: st.L[s] }); fallen.clear(); wobble.clear(); hidden.gone.clear(); hidden.down.clear(); hands = []; marks = []; drag = pick = aim = null; tune(strings); L = right(); place = sharing(L, right()); }
   function open(id, play = true) {
     const was = me.id; T = SCENES.find(s => s.id === id) ?? SCENES[0]; id = me.id = T.id; reset(); stage.part = T.part; if (was === null || stage.name !== 'part') { box.hidden = false; show(); } say('');
     for (const k in B) B[k].setAttribute('aria-pressed', k === id); choose.value = id; title.replaceChildren(T.name, ' ', Object.assign(el('small', T.kanji), { lang: 'ja' })); about.textContent = T.text ?? TEXT[id]; buttons(); me.may = T.may ?? ''; clear_(was === null || calm());
@@ -72,7 +72,7 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
     if (T.left && !(me.may === 'hold' && !lead)) marks = [{ s, t0, glyph: T.left, curve: T.notes(s)[0].curve ?? [], start: T.notes(s)[0].start ?? 0, kind: T.id }]; wake();
   }
   function demo() { T.demo.forEach((s, i) => later(() => perform(s, .7, .16), i * (T.gap ?? .62))); later(() => ended(T.turn), T.demo.length * (T.gap ?? .62) + .5); }
-  me.strum = (s, vel) => { if (me.id === 'tsume') { send({ type: 'pluck', s, vel: .7, opt: pick.at === 'hand' ? {} : THUMB }); ring(s); return true; } if (me.id === 'bridge' || me.id === 'model') { send({ type: 'pluck', s, vel: .6, opt: {} }); ring(s); return true; } halt(); if (T.once) { hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; return false; } if (T.may) { if (T.hand === 'pluck') { hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; marks = []; } return false; } perform(s, vel); return true; };
+  me.strum = (s, vel) => { release(); if (me.id === 'tsume') { send({ type: 'pluck', s, vel: .7, opt: pick.at === 'hand' ? {} : THUMB }); ring(s); return true; } if (me.id === 'bridge' || me.id === 'model') { send({ type: 'pluck', s, vel: .6, opt: {} }); ring(s); return true; } halt(); if (T.once) { hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; return false; } if (T.may) { if (T.hand === 'pluck') { hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; marks = []; } return false; } perform(s, vel); return true; };
   const ring = s => { stage.shake[s] = performance.now(); wake(); };
 
   // ---- a bridge that falls over ----
@@ -128,6 +128,9 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
     if (T?.may === 'zig' || T?.may === 'rub') { if (what === 'up') hands = []; else { halt(); const { s } = stage.stringAt(x, y), along = Math.max(GEOM.headX + .01, stage.alongAt(x)), rows = stage.rows(along), q = onString(s, L[s], along), gap = (rows[12] - rows[0]) / 12; hands = [{ kind: 'follow', x: along, y: q[1] + Math.max(-.02, Math.min(.02, (y - rows[s]) / gap * GEOM.stringPitch)), z: q[2] + .0005, t0: performance.now() }]; wake(); } } return false;
   };
   const fingersAway = () => false;
+  // holding a string pushes it, only where that is the technique; any finger or key that goes up lets go
+  let held = null; const release = () => { if (!held) return; clearTimeout(held.id); if (held.on) press(held.s, 0); held = null; }, press = (s, semis) => { send({ type: 'press', s, semis, time: .07 }); stage.push[s] = semis ? performance.now() : 0; wake(); };
+  me.hold = s => { release(); if (me.id !== 'push') return; const h = held = { s, on: false }; h.id = setTimeout(() => { h.on = true; press(s, 2); }, 300); }; for (const t of ['pointerup', 'pointercancel', 'keyup', 'blur']) addEventListener(t, release, true);
   me.perform = perform; me.allows = k => me.id !== null && (me.may ?? '').includes(k);
   me.across = () => !!T && T.id !== 'model';
 

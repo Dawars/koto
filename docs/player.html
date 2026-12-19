@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koto player</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
 { const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick room-sound rub-lesson rub-sound scales scenes score second-koto settings skins sound still-view transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
@@ -39,6 +40,7 @@
       <li><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="6" cy="12" r="4.5" fill="#f3ecd6"/><path d="M6 12H16Q20 3 25 3H33" fill="none" stroke="#f0a070" stroke-width="2.5"/></svg>Push 押: pitch goes up</li>
       <li><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#f3ecd6"/><path d="M6 6H16Q20 15 25 15H33" fill="none" stroke="#9dbcf2" stroke-width="2.5"/></svg>Pull ヒ: pitch goes down</li>
       <li><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="#f0a070"/></svg>Already pushed when plucked</li>
+      <li><svg viewBox="0 0 34 18" aria-hidden="true"><path d="M9 2l5 14" fill="none" stroke="#b7a0ee" stroke-width="3" stroke-linecap="round"/></svg>Scrape 散らし爪 on two strings</li>
     </ul>
     <p id="about"></p>
   </section>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Play the koto</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Koto"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works. Also lists koto concerts in Hungary.">
 <script>
@@ -86,6 +87,16 @@
       <div class="go"><button type="button" id="delaySoon">Blossom is early</button><button type="button" id="delayLate">Blossom is late</button></div>
       <div class="go"><button type="button" class="main" id="delayYes">It fits</button><button type="button" id="delayEye"></button><button type="button" id="delayNo">Cancel</button></div>
     </div>
+    <dialog class="toHome" id="toHome" aria-labelledby="toHomeTitle">
+      <h2 id="toHomeTitle">Play in full screen</h2>
+      <p class="lead">On iPhone and iPad this works from the Home Screen:</p>
+      <ol>
+        <li><span>Tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5.5v11h13V10H16M12 15V3M8 7l4-4 4 4"/></svg> in the browser. If you don’t see it, tap <b>⋯</b> first.</span></li>
+        <li><span>Choose <b>Add to Home Screen</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>. You may have to scroll down.</span></li>
+        <li><span>Open <b>Koto</b> from your Home Screen.</span></li>
+      </ol>
+      <div class="go"><button type="button" class="main" id="playHere">Play here</button><button type="button" id="toHomeBack">Back</button></div>
+    </dialog>
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="doneOthers" hidden></p>
       <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry">Play again</button><button type="button" id="shareScore"></button><button type="button" id="other">Choose a song</button></div>

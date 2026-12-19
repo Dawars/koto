@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64">
+  <!-- Koto favicon: a cherry blossom, bolder than icon.png so that it reads at 16 x 16. Source of docs/favicon.png (96 x 96) -->
+  <defs><path id="p" d="M32 33C19 25 19 9 26 3L32 9L38 3C45 9 45 25 32 33Z"/></defs>
+  <g fill="#f78fab" stroke="#a81f45" stroke-width="3.4" stroke-linejoin="round"><use href="#p" transform="rotate(0 32 33)"/><use href="#p" transform="rotate(72 32 33)"/><use href="#p" transform="rotate(144 32 33)"/><use href="#p" transform="rotate(216 32 33)"/><use href="#p" transform="rotate(288 32 33)"/></g>
+  <circle cx="32" cy="33" r="7.5" fill="#a81f45"/><circle cx="32" cy="33" r="3.4" fill="#ffe08a"/>
+</svg>

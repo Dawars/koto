@@ -164,6 +164,7 @@ Only calculated; sizes and weights are guesses. Message: `{ type: 'hit', s, spee
 
 ## Known gaps
 - Loss filter is up to ~35% too weak at middle partials. No string slap, no nonlinear pitch glide on hard plucks.
+- iPhone and iPad: the game doesn't use the browser's full screen, because Safari takes quick taps there for typing and warns. The first press of a start button shows how to open the game from the Home Screen, which has no bars (`#toHome` in play.html).
 - Press changes wave speed only, not impedance. Safari's engine (on a Mac) runs the game; not tested on a real iPhone or in Firefox.
 
 Next: ear test; step 4 of the report (live wood) could re-run `body_fem` with other wood and thickness, about 2.5 min per body.
