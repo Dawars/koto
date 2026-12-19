@@ -7,8 +7,8 @@
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works. Also lists koto concerts in Hungary.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound modal-kernel note-events pace players quality quick room-sound rub-lesson rub-sound scales score second-koto settings skins sound still-view transcribe tremolo tuning tutorial warm-up'.split(' ');
-  const page = { css: 'play concerts', main: 'play', first: 'play quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings tutorial rub-lesson warm-up tremolo tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound modal-kernel note-events pace players quality quick room-sound rub-lesson rub-sound scales score second-koto settings skins sound still-view transcribe tremolo tuning tutorial warm-up'.split(' ');
+  const page = { css: 'play concerts', main: 'play', first: 'play quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings delay tutorial rub-lesson warm-up tremolo tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
 </head>
@@ -65,6 +65,7 @@
         <label class="check" data-menu><input type="checkbox" id="perfectDemo"><span>Perfect-score demo<small>“Listen first” then shows points and effects, as if nobody could miss. Nothing is saved.</small></span></label>
         <label class="slide"><span>Volume</span><output id="volumeText" for="volume"></output><input type="range" id="volume" min="0" max="100" step="5"></label>
         <label class="slide"><span>Sound delay</span><output id="lagText" for="lag"></output><input type="range" id="lag" min="0" max="400" step="10"><small>For Bluetooth headphones: raise it if blossoms reach the rings before you hear the note.</small></label>
+        <button type="button" id="lagEar">Find my delay</button>
       </div>
       <div class="col">
         <fieldset class="levels" id="graphics" style="--n: 4" data-menu><legend>Graphics</legend></fieldset>
@@ -75,6 +76,13 @@
         <label class="check"><input type="checkbox" id="details"><span>Show graphics and sound details</span></label><div id="detailsIn" data-menu></div>
       </div>
       <div class="go"><button type="button" class="main" id="setDone">Done</button><button type="button" id="usual">Usual settings</button></div>
+    </div>
+    <div class="menu box delay" id="delay" role="dialog" aria-labelledby="delayTitle" hidden>
+      <h2 id="delayTitle">Find your sound delay</h2>
+      <p class="lead" id="delayText" aria-live="polite"></p>
+      <button type="button" id="delayPad"><canvas id="delayPic" aria-hidden="true"></canvas><span id="delayNow"></span></button>
+      <div class="go"><button type="button" id="delaySoon">Blossom is early</button><button type="button" id="delayLate">Blossom is late</button></div>
+      <div class="go"><button type="button" class="main" id="delayYes">It fits</button><button type="button" id="delayEye"></button><button type="button" id="delayNo">Cancel</button></div>
     </div>
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="doneOthers" hidden></p>
