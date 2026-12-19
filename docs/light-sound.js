@@ -1,31 +1,52 @@
 // The koto for browsers that are too slow to calculate it live: notes worked out beforehand by the same simulation (tools/make_notes.mjs), played by the browser's own sound player. It takes the same messages as the audio thread (koto-processor.js).
 // What is missing compared with the live koto: strings ringing along with each other, and the touch of the pick changing with strength.
-import { NS, freqFor } from './koto-model.js'; import { rubSound, flickSound } from './rub-sound.js';
-const hz = m => 440 * 2 ** ((m - 69) / 12), AHEAD = .16, EVEN = 1.18;      // EVEN: 1.5 dB, measured against the live koto
+import { NS, GEOM, PICK, bridgeLoad, freqFor, tuningLengths } from './koto-model.js'; import { rubSound, flickSound } from './rub-sound.js';
+const hz = m => 440 * 2 ** ((m - 69) / 12), AHEAD = .16, EVEN = 1.18, THUMB_TONE = [3, -3, .9];      // EVEN: 1.5 dB, measured against the live koto. THUMB_TONE: plucking without the pick, a low-pass filter (times the pitch; dB) and the loudness, set to match the live koto
 const ver = globalThis.VERSION ?? '';      // a new address with every publish, see play.html
+// on hosts that only take text files the sounds are stored as text
+const packed = async n => new Blob((await fetch(`${n}.json${ver}`).then(r => r.json())).map(v => Uint8Array.from(atob(v), q => q.charCodeAt(0)))).arrayBuffer();
+// Falling bridges: fall.mp3 holds one of a low, a middle and a high string, one after the other (seconds; tools/make_fall.mjs).
+export const FALLS = { strings: [1, 6, 11], every: 3.2, before: .05, lasts: 3 };
+// After them, a dropped pick hitting the same three strings and then the wood (number 13) at 1 m/s. up: stored that much louder than they are.
+export const HITS = { on: [1, 6, 11, 13], from: 9.7, every: 1.3, lasts: 1.2, up: [4, 4, 4, 1] };
+const fetchFall = c => fetch('fall.mp3' + ver).then(r => r.ok ? r.arrayBuffer() : packed('fall.mp3')).then(z => c.decodeAudioData(z));
 let files; export const fetchNotes = () => files ??= (async () => {                // can start before the first tap
   const map = await fetch('notes-map.json' + ver).then(r => r.json()); let z = await fetch('notes.mp3' + ver).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
-  if (!z) { const s = (await fetch('notes.mp3.json' + ver).then(r => r.json())).map(v => Uint8Array.from(atob(v), q => q.charCodeAt(0))); z = await new Blob(s).arrayBuffer(); } return { map, z };
+  return { map, z: z ?? await packed('notes.mp3') };
 })().catch(e => { files = null; throw e; });
 export async function loadNotes(c) {
-  const { map, z } = await fetchNotes(), buffer = await c.decodeAudioData(z.slice(0)), x = buffer.getChannelData(0), from = Math.round((map.first - .08) * buffer.sampleRate); let i = from; while (i < from + 9000 && Math.abs(x[i]) < .01) i++; return { ...map, buffer, shift: i / buffer.sampleRate - map.first };      // decoders add different amounts of silence in front
+  const falls = fetchFall(c).catch(() => null), { map, z } = await fetchNotes(), buffer = await c.decodeAudioData(z.slice(0)), x = buffer.getChannelData(0), from = Math.round((map.first - .08) * buffer.sampleRate); let i = from; while (i < from + 9000 && Math.abs(x[i]) < .01) i++; const ready = { ...map, buffer, shift: i / buffer.sampleRate - map.first }; falls.then(b => { ready.fall = b; }); return ready;      // decoders add different amounts of silence in front. Nobody has to wait for the falling bridge
 }
 export function lightKoto(c, notes, out, lengths, said) {
-  const rubbed = new Array(NS).fill(null), pieces = new Map(), L = [...lengths], bend = new Float64Array(NS), live = new Array(NS).fill(null), all = new Set(), master = new GainNode(c, { gain: 1 }); master.connect(out); let queue = [], timer = 0;
+  const rubbed = new Array(NS).fill(null), pieces = new Map(), L = [...lengths], bend = new Float64Array(NS), live = new Array(NS).fill(null), down = new Array(NS).fill(null), all = new Set(), master = new GainNode(c, { gain: 1 }); master.connect(out); let queue = [], timer = 0;
   const stop = (v, t, fade = .012) => { v.gain.gain.setTargetAtTime(0, t, fade / 3); try { v.src.stop(t + 2 * fade); } catch { /* it has ended */ } };
-  const glide = (s, t, time) => { const v = live[s]; if (v) v.src.playbackRate.setTargetAtTime(freqFor(L[s], bend[s]) * v.up / v.base, Math.max(t, v.t), Math.max(.004, time)); };
+  const pitch = s => down[s] ? freqFor(GEOM.total, down[s].slack + bend[s]) : freqFor(L[s], bend[s]);      // without its bridge the string is free from end to end
+  const glide = (s, t, time) => { const v = live[s]; if (v) v.src.playbackRate.setTargetAtTime(pitch(s) * v.up / v.base, Math.max(t, v.t), Math.max(.004, time)); };
   function pluck(s, vel, opt, t) {
-    const up = opt?.touch ? Math.round(1 / opt.touch) : 1, f = freqFor(L[s], bend[s]) * up, n = notes.notes.reduce((a, b) => Math.abs(Math.log(hz(b[0]) / f)) < Math.abs(Math.log(hz(a[0]) / f)) ? b : a), base = hz(n[0]); t += Math.max(0, (opt?.contact ?? 4) - 4) / 1000; if (live[s]) stop(live[s], t); if (rubbed[s]) stop(rubbed[s], t);      // a stored note starts when the pick lets go
-    const src = new AudioBufferSourceNode(c, { buffer: notes.buffer, playbackRate: f / base }), gain = new GainNode(c, { gain: EVEN * notes.scale * vel / notes.vel * (up > 1 ? .5 : 1) }), v = { src, gain, base, up, t }; src.connect(gain).connect(master); src.start(t, n[1] + notes.shift, n[2]); src.onended = () => { all.delete(v); gain.disconnect(); if (live[s] === v) live[s] = null; }; live[s] = v; all.add(v);
+    const up = opt?.touch ? Math.round(1 / opt.touch) : 1, f = pitch(s) * up, n = notes.notes.reduce((a, b) => Math.abs(Math.log(hz(b[0]) / f)) < Math.abs(Math.log(hz(a[0]) / f)) ? b : a), base = hz(n[0]); t += Math.max(0, (opt?.contact ?? 4) - 4) / 1000; if (live[s]) stop(live[s], t); if (rubbed[s]) stop(rubbed[s], t);      // a stored note starts when the pick lets go
+    const src = new AudioBufferSourceNode(c, { buffer: notes.buffer, playbackRate: f / base }), gain = new GainNode(c, { gain: EVEN * notes.scale * vel / notes.vel * (up > 1 ? .5 : 1) * (opt?.bare ? THUMB_TONE[2] : 1) }), v = { src, gain, base, up, t }; src.connect(gain); if (opt?.bare) gain.connect(new BiquadFilterNode(c, { type: 'lowpass', frequency: THUMB_TONE[0] * f, Q: THUMB_TONE[1] })).connect(master); else gain.connect(master); src.start(t, n[1] + notes.shift, n[2]); src.onended = () => { all.delete(v); gain.disconnect(); if (live[s] === v) live[s] = null; }; live[s] = v; all.add(v);
   }
+  // A bridge falls over: one stored sound for every string, the nearest of three.
+  function fall(s, vel, t) {
+    if (down[s]) return; if (live[s]) stop(live[s], t); live[s] = null; const v = down[s] = { slack: bridgeLoad(s, L[s]).slack, t }; if (!notes.fall) return;
+    const k = FALLS.strings.reduce((b, q, i) => Math.abs(q - s) < Math.abs(FALLS.strings[b] - s) ? i : b, 0); v.src = new AudioBufferSourceNode(c, { buffer: notes.fall }); v.gain = new GainNode(c, { gain: 1 / .9 }); v.src.connect(v.gain).connect(master); v.src.start(t, k * FALLS.every + FALLS.before - .02, FALLS.lasts); v.src.onended = () => { all.delete(v); v.gain.disconnect(); }; all.add(v);
+  }
+  // A dropped pick touches a string (0-12) or the wood (13).
+  const rest = tuningLengths('hirajoshi');
+  function hit(s, speed = .5, t) {
+    if (!notes.fall) return; const f = s < NS ? pitch(s) : 0, near = i => s < NS ? (HITS.on[i] < NS ? Math.abs(Math.log(freqFor(rest[HITS.on[i]]) / f)) : 99) : -HITS.on[i], k = HITS.on.reduce((b, _, i) => near(i) < near(b) ? i : b, 0);
+    const src = new AudioBufferSourceNode(c, { buffer: notes.fall, playbackRate: s < NS ? f / freqFor(rest[HITS.on[k]]) : 1 }), gain = new GainNode(c, { gain: PICK.even(speed) / PICK.even(1) / .9 / HITS.up[k] }), v = { src, gain, t }; src.connect(gain).connect(master); src.start(t, HITS.from + k * HITS.every, HITS.lasts); src.onended = () => { all.delete(v); gain.disconnect(); }; all.add(v);
+  }
+  function stand(s, to, t) { const v = down[s]; if (to) L[s] = to; if (!v) { glide(s, t, .02); return; } if (all.has(v)) stop(v, t, .03); if (live[s]) stop(live[s], t, .03); live[s] = down[s] = null; bend[s] = 0; }
   // Scraping: a flick is made once for every pitch. A hand that keeps moving (free play) is one endless piece, played as fast as the hand goes. A new stroke takes over from the last one.
   function rub(s, vel, opt, t) {
-    const v0 = opt?.speed, f = freqFor(L[s], bend[s]), key = v0 === undefined ? Math.round(12 * Math.log2(f / 440)) : 'hand', time = opt?.time ?? .09, was = rubbed[s]; let x = pieces.get(key); if (!x) { const d = v0 === undefined ? flickSound(f, c.sampleRate) : rubSound(c.sampleRate); x = new AudioBuffer({ length: d.length, sampleRate: c.sampleRate }); x.copyToChannel(d, 0); pieces.set(key, x); }
+    const v0 = opt?.speed, f = pitch(s), key = v0 === undefined ? Math.round(12 * Math.log2(f / 440)) : 'hand', time = opt?.time ?? .09, was = rubbed[s]; let x = pieces.get(key); if (!x) { const d = v0 === undefined ? flickSound(f, c.sampleRate) : rubSound(c.sampleRate); x = new AudioBuffer({ length: d.length, sampleRate: c.sampleRate }); x.copyToChannel(d, 0); pieces.set(key, x); }
     if (was) stop(was, t, .02); if (live[s]) stop(live[s], t, .05); const steady = v0 !== undefined, src = new AudioBufferSourceNode(c, { buffer: x, loop: steady, playbackRate: steady ? Math.max(.05, v0) : 1 }), gain = new GainNode(c, { gain: steady ? 0 : vel }), v = { src, gain, t }; src.connect(gain).connect(master);
     if (steady) { gain.gain.setTargetAtTime(vel * v0, t, .003); gain.gain.setTargetAtTime(0, t + time, .012); src.start(t, Math.random() * .5); src.stop(t + time + .1); } else src.start(t);
     src.onended = () => { all.delete(v); gain.disconnect(); if (rubbed[s] === v) rubbed[s] = null; }; rubbed[s] = v; all.add(v);
   }
   function run(m, t) {
+    if (m.type === 'fall') { fall(m.s, m.vel, t); return; } if (m.type === 'hit') { hit(m.s, m.speed, t); return; } if (m.type === 'stand') { stand(m.s, m.L, t); return; }
     if (m.type === 'rub') { rub(m.s, m.vel, m.opt, t); return; } if (m.type === 'still') { if (live[m.s]) stop(live[m.s], t, .09); live[m.s] = null; return; }
     if (m.type === 'pluck') pluck(m.s, m.vel, m.opt, t); else if (m.type === 'press') { bend[m.s] = Math.min(4, Math.max(-2, m.semis)); glide(m.s, t, m.time ?? .025); } else if (m.type === 'move') { L[m.s] = m.L; glide(m.s, t, .02); }
   }

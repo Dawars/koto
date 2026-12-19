@@ -157,6 +157,31 @@ export function jiBody(s, { ji = DEFAULTS.ji, footStiff = DEFAULTS.footStiff } =
   return Object.fromEntries(['up', 'side'].map(c => { const [k, m] = t[c].map(a => a[i] * (a[i + 1] / a[i]) ** r); return [c, { k, m }]; }));
 }
 
+// A bridge that falls over [calculated, no recording found]. height: how far it lifts the string above the straight line between the string's ends; push: how hard the string
+// presses it down (N); slack: half tones the string drops when the bridge is gone, because it is then less stretched.
+export function bridgeLoad(s, L) {
+  const H = jiStand(s)[1], height = H - FALL.line, k = 1 / L + 1 / (GEOM.total - L), EA = STRING.E * Math.PI * STRING.diameter ** 2 / 4;
+  return { H, height, push: STRING.tension * height * k, slack: 6 * Math.log2(1 - EA * height * height * k / (2 * GEOM.total * STRING.tension)) };
+}
+export const FALL = {
+  mass: 0.025,         // [P] kg, plastic bridge
+  line: 0.016,         // [A] m, how high the straight string runs above the board
+  room: 0.003,         // [A] m, how far the free string can swing down before it slaps on the fallen bridge or the board
+  hit: 0.0015,         // [A] s, how long the bridge presses on the wood in one knock. Shorter: a hard clack, longer: a dull boom
+  bounce: 0.3,         // [A] part of its speed the bridge keeps when it bounces
+  loud: 0.3,           // [A] turned down by 10 dB: as calculated, it would be 13 to 20 dB louder than a strong pluck
+};
+
+// A dropped pick (tsume) that hits a string or the board [guessed sizes, no recording].
+export const PICK = {
+  mass: 0.0015,        // [A] kg, what string or wood feels of a pick of 3 g, which mostly lands on an edge or corner
+  hard: 2e5,           // [A] N/m, springiness where pick and string touch
+  at: 0.055,           // [A] m from the fixed bridge: where it falls in the picture
+  knock: 0.0005,       // [A] s, how long it touches the wood
+  bounce: 0.35,        // [A]
+  even: v => 0.9 * Math.max(0, v) ** 0.75,      // [A] the speed that is calculated with. With the real one (v) the slow touches, under 0.3 m/s, would hardly be heard
+};
+
 export const stringY = s => (6 - s) * GEOM.stringPitch;                        // string 1 is farthest from the player
 
 // How strongly mode k moves the string notch of bridge s, up-down and sideways (bridge treated as rigid).

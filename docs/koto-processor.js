@@ -23,7 +23,7 @@ class KotoProcessor extends AudioWorkletProcessor {
   warmUp() {
     const e = new KotoEngine(sampleRate), L = new Float32Array(128), R = new Float32Array(128);
     for (let i = 0; i < 360; i++) {
-      if (i % 12 === 0) e.pluck(i / 12 % 13, 0.8);
+      if (i % 12 === 0) e.pluck(i / 12 % 13, 0.8); if (i === 60) e.fall(3); if (i === 100) e.stand(3);
       if (i % 10 === 0) { e.press(i % 13, i % 3); e.moveBridge(i % 13, 0.4 + (i % 7) * 0.05); }
       if (i % 120 === 0) e.set({ path: ['string', 'one', 'two'][i / 120] });
       e.process(L, R, 128);
@@ -36,6 +36,9 @@ class KotoProcessor extends AudioWorkletProcessor {
     else if (m.type === 'press') e.press(m.s, m.semis, m.time);
     else if (m.type === 'still') e.still(m.s);
     else if (m.type === 'move') e.moveBridge(m.s, m.L);
+    else if (m.type === 'fall') e.fall(m.s, m.vel);                              // a bridge falls over, and is put back
+    else if (m.type === 'stand') e.stand(m.s, m.L);
+    else if (m.type === 'hit') e.hit(m.s, m.speed, m.opt);                       // a dropped pick touches a string (0-12) or the wood (13)
     else if (m.type === 'set') e.set(m.params);
     else if (m.type === 'body') { e.silence(); e.burst = null; e.useBody(this.bodies[m.body]); }
     else if (m.type === 'volume') this.volume = m.value;

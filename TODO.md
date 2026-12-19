@@ -22,7 +22,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
 - [ ] Record your own song in free play and send it inside the link: listen, play it as a level, answer (plan, section 7)
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
-- [ ] A look that is not pink everywhere: choose one of the four tried looks, notes as round crests, cherry blossoms only for Sakura (plan, section 6)
+- [ ] Scenes for single songs, cherry blossoms stay the default: moon night with lanterns first, then castle, fireflies, boats, train, shrine gate, snow. Show the scene full screen for two or three seconds before the song and again behind the result (plan, section 6)
+- [ ] Glow on the koto body: keep "embers" or switch back to the old colours? On trial since 19 December 2026 (plan, section 6)
 - [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 19 seals, and a suggested order of songs
 - [ ] Five petals to earn per song
 - [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks. Gold rim on the seal when done by ear (plan, section 5)
@@ -33,10 +34,10 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
 - [ ] Test on a phone: harmonics with one press, or with both hands (left touches the middle, right taps the ring): `play.html?bells=both`
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
-- [ ] Listen to the falling bridge and the dropped pick (`koto-tabs/out/fall/`): boom or clack? Is the bare thumb different enough? Then merge them from `claude/tremolo-sound-2e86a0`
+- [x] Listen to the falling bridge and the dropped pick: liked. Still to do: merge them from `claude/tremolo-sound-2e86a0`, with the 3D pick and the test scenes (README, "Test scenes and the 3D pick")
 - [ ] Sound of a loose pick: a little rattle on every pluck
 - [ ] Mishaps in the game: a bridge falls when it is rammed or pushed far too hard, and the player stands it up again (plan, section 4)
-- [ ] Show and explain the three picks (tsume), then let one fall off after wild playing: 3D model, five stored falls from a physics simulation, clicks on the strings, bare-finger sound until it is back (plan, section 4)
+- [ ] Show and explain the three picks (tsume), then let one fall off after wild playing: the 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`); the game itself does not use them yet (plan, section 4)
 - [ ] MIDI keyboard support: play the strings on an electronic keyboard, by note or on 13 white keys in a row, with the bend wheel for push and pull. Not possible on iPhones (plan, end of section 4)
 - [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance

@@ -116,9 +116,11 @@ export function jiShape(kind) {
 export const BAR = [[-.0065, -.004], [-.006, .008], [-.0042, .0132], [0, .0155], [.0042, .0132], [.006, .008], [.0065, -.004]];
 // Where a bridge stands at string length L, and where its groove holds the string: square on the curved wood, so the outer ones lean outward.
 export const stringAcross = s => -stringY(s);
+// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end.
+export const loose = { gone: new Set(), down: new Set() };
 const seats = [];
 export function seatOf(s, L) {                                                  // asked many times a picture: the last answer for every string is kept
-  if (seats[s]?.L === L) return seats[s]; const x = GEOM.headX + L, [D, H] = jiStand(s), lim = .113 - D / 2, y = Math.max(-lim, Math.min(lim, stringAcross(s))), za = topZ(x, y - D / 2), zb = topZ(x, y + D / 2), q = Math.hypot(D, zb - za), c = D / q, n = (zb - za) / q, place = (u, w) => [y + u * c - w * n, (za + zb) / 2 - .0006 + u * n + w * c]; return seats[s] = { L, x, y, D, place, tip: place(0, H + .0006) };
+  const gone = loose.gone.has(s), down = loose.down.has(s); if (seats[s]?.L === L && seats[s].gone === gone && seats[s].down === down) return seats[s]; const x = GEOM.headX + L, [D, H] = jiStand(s), lim = .113 - D / 2, y = Math.max(-lim, Math.min(lim, stringAcross(s))), za = topZ(x, y - D / 2), zb = topZ(x, y + D / 2), q = Math.hypot(D, zb - za), c = D / q, n = (zb - za) / q, place = (u, w, own) => [(y + u * c - w * n) * (gone && !own ? .5 : 1), (za + zb) / 2 - .0006 + u * n + w * c - (gone && !own ? H + .006 : 0)], Y = stringAcross(s), u = L / GEOM.total, straight = (1 - u) * topZ(GEOM.headX, Y) + u * topZ(GEOM.headX + GEOM.total, Y) + .016; return seats[s] = { L, x, y, D, place, gone, down, tip: down ? [Y, Math.max(straight, topZ(x, Y) + .018)] : place(0, H + .0006, true) };
 }
 // A point of a resting string: x along the koto, [x, across, up].
 export function onString(s, L, x) {

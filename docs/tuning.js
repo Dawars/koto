@@ -4,17 +4,18 @@
 import { GEOM } from './koto-model.js';
 const DEPTH = .017, REACH = 2;
 const OFF = { easy: 10, normal: 7, full: 5 }, COUNT = { easy: 3, normal: 4, full: 6 };      // cents that still count as in tune; strings to tune
+// How bridges share the board: gives place(j, x), which moves bridge j to length x, and everything in its way with it, and returns how far it got: the ends of the koto stop the whole row. L changes; right: their usual places, which tell who stands on which side.
+export const sharing = (L, right) => function place(j, x, way = Math.sign(x - L[j])) {
+  x = Math.min(GEOM.maxL, Math.max(GEOM.minL, x)); if (!way) return x;
+  for (let k = Math.max(0, j - REACH); k <= Math.min(12, j + REACH); k++) { const far = (right[k] - right[j]) * way; if (k === j || far <= 0) continue; const room = Math.min(DEPTH, .9 * far), to = x + way * room; if ((to - L[k]) * way > 1e-9) x = place(k, to, way) - way * room; }
+  L[j] = x; return x;
+};
 export function tuning({ c, level, right, stage, sound, say, pluck, done, calm, touch, name = '', prize = '' }) {
   const used = new Map(); for (const b of c.blossoms) used.set(b.lane, (used.get(b.lane) ?? 0) + 1);
   const favourites = [...used].filter(([s]) => right[s] > GEOM.minL + .03 && right[s] < GEOM.maxL - .06).sort((a, b) => b[1] - a[1]).slice(0, COUNT[level] + 3).map(([s]) => s).sort(() => Math.random() - .5);
   const L = [...right], tol = OFF[level]; let s = -1, tuned = 0, bumps = 0, cents = 0, phase = 0, shown = 0, calmFor = 0, held = false, next = 0, last = performance.now(), over = false, solved = 0;
   const hit = new Map(), off = j => 1200 * Math.log2(right[j] / L[j]), todo = () => right.map((_, j) => j).filter(j => Math.abs(off(j)) > tol), measure = () => { cents = off(s); };
-  // Moves bridge j to length x, and everything in its way with it. Returns how far it got: the ends of the koto stop the whole row.
-  const place = (j, x, way = Math.sign(x - L[j])) => {
-    x = Math.min(GEOM.maxL, Math.max(GEOM.minL, x)); if (!way) return x;
-    for (let k = Math.max(0, j - REACH); k <= Math.min(12, j + REACH); k++) { const far = (right[k] - right[j]) * way; if (k === j || far <= 0) continue; const room = Math.min(DEPTH, .9 * far), to = x + way * room; if ((to - L[k]) * way > 1e-9) x = place(k, to, way) - way * room; }
-    L[j] = x; return x;
-  };
+  const place = sharing(L, right);
   const move = x => { const before = [...L]; place(s, x); stage.lengths([...L]); L.forEach((v, j) => { if (v === before[j]) return; sound.later({ type: 'move', s: j, L: v }); if (j !== s) knock(j, before[j]); }); };
   const knock = (j, was) => { const now = performance.now(), h = hit.get(j); if (!h || now - h.t > 400) { pluck(j, .2); } hit.set(j, { t: now }); if (Math.abs(1200 * Math.log2(right[j] / was)) <= tol && Math.abs(off(j)) > tol) { bumps++; say(`You bumped string ${j + 1}. It needs tuning again.`, 2200); } };
   for (const j of favourites) {      // out of tune by 60 to 150 cents, also when that pushes neighbours; on Easy rather where there is room

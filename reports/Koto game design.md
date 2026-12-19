@@ -420,17 +420,45 @@ What I learned:
 - **A round crest works as a note.** It is a disc with three swirls, like on old drums and family crests. The number is easy to read. A maple leaf does not work: the number covers it.
 - **Technique colours stay the same in every look:** gold, violet, white and green. In C and D the red notes and the green tremolo could be hard to tell apart for colour-blind players. The zigzag tail helps, but this is not tested.
 
-Proposal [J]:
+**Decided:** the cherry blossom look of Sakura stays the normal one. Some songs get their own scene, like the moon night with its lanterns, which the user likes.
 
-1. **Indigo print becomes the normal look,** for the menu and most songs.
-2. **Songs bring their own scenery.** Sakura keeps the cherry blossoms, because it is the cherry blossom song. Usagi and Kōjō no Tsuki get the moon night. The seasons below fit in here too.
-3. **Every look can be chosen** in "Your koto", from the start. Looks are named after places and seasons, never after who they are for.
-4. **Words:** "note" instead of "blossom" in the rules, because not every look has flowers.
-5. **People:** where the game shows or names players, it shows women and men.
+**A scene for a song.** A scene has five parts: sky and hills, one thing that tells the story of the song, what opens on the branch, what flies off, and the colour of the notes. I tried seven in a private copy of the game [C]:
+
+| Song | Scene | What opens on the branch | What flies off |
+|---|---|---|---|
+| Sakura, and every song without its own scene | Cherry blossoms, as now | Blossoms | Petals |
+| Usagi | Full moon, stars, pampas grass | Lanterns | Sparks |
+| Kōjō no Tsuki | The castle under the same moon | Lanterns | Sparks |
+| Hotaru no Hikari | Reeds at a dark river | Fireflies | Small lights |
+| Sōran Bushi | Sea with two fishing boats | Glass net floats | Spray |
+| Tetsudō Shōka | Steam train at dusk | Signal lamps | Steam |
+| Tōryanse | Shrine gate between lamps | Lanterns | Paper strips |
+| Ode to Joy | Village in the snow | Snow | Snowflakes |
+
+- **On a computer a scene works very well. On a phone it can hardly be seen,** because the koto fills the screen. There only the notes, what flies off and the edge change. So the scene fills the whole screen for two or three seconds before the song starts, and again behind the result (decided). A tap skips it, and "Play again" goes straight to the song.
+- **Kōjō no Tsuki** is about a ruined castle. My picture shows a whole one, so it needs broken walls.
+- **The branch overlaps the number of the run,** as today. The fix in "On a phone" above is needed for computers too.
+- **Technique colours stay the same in every scene:** gold, violet, white and green. Hotaru has green notes, too close to the green of the tremolo. It has no tremolo today, but another colour is safer.
+- **Every scene can be chosen** for any song in "Your koto", from the start. Scenes are named after places and seasons, never after who they are for.
+- **Words:** "note" instead of "blossom" in the rules, because not every scene has flowers.
+- **People:** where the game shows or names players, it shows women and men.
+
+**The glow on the wood.** The koto shows its vibration as colour: five colours for five ranges from low to high tones. Today they are red, orange, pink, violet and pale yellow, in no order, and the violet patches look foreign on wood [J]. I compared other sets at the same loud moment, on the Sakura look and the moon night [C]:
+
+| Set | Low to high | Result |
+|---|---|---|
+| **Embers, in the game on trial** | `#c8321e` `#ee5a26` `#ff8a3c` `#ffbe66` `#ffeec4` | The wood itself seems to glow. Fits every scene, and pink notes stand out |
+| Rose | `#b3243f` `#e0506e` `#ff8096` `#ffb3b8` `#ffeae4` | Fits Sakura, but pink notes on pink wood stand out less |
+| Peach | `#c8321e` `#ee5a3c` `#ff8a70` `#ffb79a` `#ffeed6` | Between the two |
+| Dusk | `#5a3fc0` `#b8439a` `#f0604e` `#ffa64a` `#ffedb8` | Lively, but very red |
+| Moonlight | blues | Turns the wood grey |
+| Gold | browns and yellows | Hardly visible |
+
+Embers is in the game now, for the live koto and the light version [C]. To switch back, change `GLOWS.embers` to `GLOWS.candy` in `game-stage.js`. In all of the new sets low tones are dark and high tones are light, so the colour says something about the sound, also to colour-blind players.
 
 **Earned looks.** Woods and pictures that are free now stay free. New ones are earned by petals: bridge and string colours, picks, a lacquer picture for each scale. No shop, no chance boxes, no countdowns, no notifications. In one class study, badges and a leaderboard lowered motivation over a semester (71 students, [Hanus and Fox, 2015](https://www.smhp.psych.ucla.edu/pdfdocs/gamil.pdf)) [S]. So marks should describe skill and stay optional.
 
-**Seasons** follow the calendar and change sky and branch, as one more set of the looks above. All can be chosen at any time, so nobody misses out. The songs are already here:
+**Seasons** follow the calendar and change sky and branch, with the same scenes as above. All can be chosen at any time, so nobody misses out. The songs are already here:
 
 | Time | Scene | Song |
 |---|---|---|
@@ -698,18 +726,21 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Progression: scales and techniques are both unlocked. The order in section 3 is a proposal |
 | 19 December 2026 | The scrape is one swipe to the left, not a zigzag. A zigzag is only for decoration with the left hand, as a very advanced technique |
 | 19 December 2026 | A zigzag with the right hand plays a tremolo, and the koto picks a random variant each time (decided in the main session). The left-hand zigzag stays the very advanced decoration |
-| 19 December 2026 | The look should be inclusive, not pink and petals everywhere. Which look is still open |
+| 19 December 2026 | The look should be inclusive, not pink and petals everywhere. Which look: see the later row |
 | 19 December 2026 | Players can record their own song and share it, if possible inside the link. It fits, see section 7 |
 | 19 December 2026 | The game says early that the goal is to make the branch bloom. The wording in section 3 is a proposal |
 | 19 December 2026 | Tuning should get harder as the game goes on and ask for skill. The eight skills in section 5 are a proposal |
 | 19 December 2026 | Real mishaps belong in the game: a bridge that falls over with a big boom, and dropping a pick. The sounds are simulated in the sound session. The rules in section 4 are a proposal |
 | 19 December 2026 | Nothing physical is made for the game: no budget for it, and times have changed since Guitar Hero |
 | 19 December 2026 | One very hard version of Sakura comes into the game, to show off and to film, some time after the challenge links. The parts and speeds in section 7 are a proposal |
+| 19 December 2026 | The cherry blossom look stays the default. Some songs get their own background and particles, like the moon night with lanterns. The list of scenes is a proposal |
+| 19 December 2026 | The glow on the koto body gets the "embers" colours on trial. Switching back stays possible |
+| 19 December 2026 | The scene of a song fills the screen for two or three seconds before the song, and shows again behind the result |
 
 **Open**
 
 From the fifth scale on: should the song sound the way the player tuned it, small mistakes included? My proposal is yes, with "Tune it exactly" in the pause menu.
 
-Which look becomes the normal one: A, B, C, D, or a mix? My proposal is A, with cherry blossoms only for Sakura.
+Does "embers" stay as the glow on the wood, or do we switch back? On trial since 19 December 2026 (section 6).
 
 Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build step 8?
