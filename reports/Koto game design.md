@@ -11,7 +11,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 **Five decisions**
 
 1. **Let a newcomer play first and tune second.** The first visit starts with a string to tap, not a menu. Tuning comes after the first phrase, with one bridge instead of three. Every later scale keeps its card and mandatory tuning.
-2. **One new technique per song.** Until a technique is taught, the koto plays it by itself. The left half of the phone screen (the space bar on a PC) becomes the left hand.
+2. **Collect scales and techniques, at most one or two new things per song.** Until a technique is taught, the koto plays it by itself. The left half of the phone screen (the space bar on a PC) becomes the left hand.
 3. **Compete by link, not by leaderboard.** The link holds the whole performance. The friend plays against its ghost and sends a link back. No server, no accounts.
 4. **Make the score honest before anyone competes.** Today, tapping everywhere gives a branch in full bloom.
 5. **Bring people back with mastery and a daily phrase, not with guilt.** Each song has five petals to earn. Missing a day costs nothing.
@@ -25,7 +25,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | Test | Five friends, own phones (section 10) | none | small |
 | 3. Challenge link | Replay in the link, ghost, results side by side, text result, send back | new `replay.js`, `game-core.js`, `game-stage.js`, `play.js`, new pages in `docs/c/` | large |
 | 4. Petals, song order, tuning by ear | Five marks per song, songs ask only for what was taught. Tuning with two strings and no blossoms (section 5) | `game-core.js`, `play.js`, `play.css`, `tuning.js` | medium |
-| 5. Long notes, push and pull | Long notes have a tail and are held. The left half of the phone screen, or the space bar, pushes. Swiping right there pulls | `play.js`, `game-core.js`, `game-stage.js`, `tutorial.js`, `koto-engine.js`, `light-sound.js` | medium |
+| 5. Long notes, push and pull | Seals, cards and exercises for techniques. Long notes have a tail and are held. The left half of the phone screen, or the space bar, pushes. Swiping right there pulls | `play.js`, `game-core.js`, `game-stage.js`, `tutorial.js`, `koto-engine.js`, `light-sound.js` | medium |
 | 6. Slides and pairs | Two techniques for the right hand. Slides in both Sakura versions and Kagome Kagome | same as step 5, note lists | medium |
 | 7. Duets | A second koto plays the other part (section 8) | `game-core.js`, `light-sound.js`, `game-stage.js`, `play.js`, new note lists | medium |
 | 8. More left hand | Pushing before the pluck, harmonics, exact depth, vibrato | same as step 5, new note lists | large |
@@ -78,7 +78,31 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 - **Session 3:** Usagi, a new scale and the push. Then Sakura again, where the player now does the push the koto did alone before. Seeing an old song open up is the best proof of progress [J].
 - **After that:** the first duet, as soon as a song goes well on Normal (section 8).
 
-Songs stay open from the start, as now. "Next" only suggests an order. A sense of choice, of getting better and of contact with others each predicted enjoyment and wish to play on ([Ryan, Rigby and Przybylski, 2006](https://www.doi.org/10.1007/S11031-006-9051-8)) [S].
+**The path: collect scales and techniques.** This is the progression of the whole game. Scales are unlocked today, with a seal, a card and a tuning. Techniques get the same: a seal, a card with one sentence and the Japanese name, and an exercise of about ten seconds in place of the tuning. Then the song starts and uses it at once.
+
+| Stop | Song | New scale | New technique |
+|---|---|---|---|
+| 1 | Sakura, Easy | 平 Hirajōshi | 長 Long note, 流 Slide (tried in the first minute) |
+| 2 | Kagome Kagome | 乃 Nogijōshi | None, but a slide the other way |
+| 3 | Hotaru no Hikari, Normal | | 合 Two together |
+| 4 | Usagi | 都 Miyako-bushi | 押 Push |
+| 5 | Sakura, Normal | | 引 Pull |
+| 6 | Edo Lullaby, Normal | | 揺 Vibrato |
+| 7 | Tōryanse, Normal | 通 Miyako-bushi from A | 先 Push before the pluck |
+| 8 | Furusato, Normal | 洋 Do re mi | 低 Low notes against the tune |
+| 9 | Sakura, long, Normal | | 鈴 Harmonic |
+| 10 | Zui Zui Zukkorobashi, Normal | 明 Light and shade | None. The fast test of what you have |
+
+That makes 6 scales and 9 techniques, so 15 seals. Ode to Joy brings nothing new and is there for fun. Duets open along the way (section 8), and Rokudan is the far goal.
+
+- **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
+- **Nothing is locked away.** Any song can be picked at any time, as now. Whoever jumps ahead meets the new scale or technique there. "Unlock" means: you met it, tried it, and it is yours. The path only decides what "Next" offers.
+- **Easy stays easy.** It asks for taps, long notes, slides and pushes. All other techniques start on Normal. On Easy the koto plays them.
+- **Scale and technique in one song:** first the scale with its tuning, then the exercise. The second one is short, so that the music starts soon.
+- **"Let the koto do it"** is a button in every exercise, for hands or devices that cannot do it. The song then plays that technique by itself, and the seal stays open.
+- **Free play grows too:** the left half of the screen becomes the left hand there once 押 is yours.
+
+"Next" only suggests an order. A sense of choice, of getting better and of contact with others each predicted enjoyment and wish to play on ([Ryan, Rigby and Przybylski, 2006](https://www.doi.org/10.1007/S11031-006-9051-8)) [S].
 
 ## 4. Techniques
 
@@ -104,7 +128,7 @@ Songs stay open from the start, as now. "Next" only suggests an order. A sense o
 | 2. Slide, 流し爪 / 引き連 | Swipe across the strings | Drag, or roll along the keys | Ribbon across the strings | Sweep across, along the ribbon. | Start in time, right direction, most strings touched | Sakura, one added at the end, then Kagome Kagome |
 | 3. Two together, 合せ爪 | Two fingers or thumbs | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | Hotaru no Hikari, Normal |
 | 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then space | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
-| 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura again (4 pulls) |
+| 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
 | 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold space, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | Space with ↑ ↓ | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
 | 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Sakura, long, from Normal on (17) |
@@ -229,7 +253,7 @@ Evidence on music games is thin. A nine-month study linked Rock Band play with m
 |---|---|
 | A session | One petal, or one answer to a friend |
 | A week | One new song or technique, a few daily phrases |
-| Long run | Six scales, all techniques, the tree, a section of Rokudan |
+| Long run | All 15 seals (6 scales, 9 techniques), the tree, a section of Rokudan |
 
 **Daily phrase.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment. No streak count. Duolingo users themselves describe pressure and compulsion from such mechanics ([interviews and forum study](https://arxiv.org/pdf/2203.16175.pdf)) [S].
 
@@ -439,6 +463,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | The long press of the right hand stands for the length of a note. A quarter note is a single tap, longer notes are held, and a tail shows how long, like the push has today |
 | 19 December 2026 | Harmonics: one press at the place where the left hand touches the string. No second press at the rings, because fingers would hide the screen |
 | 19 December 2026 | Harmonic marks are interpolated between their real places and the screen, so that all fit. They only show when the song needs them, as an advanced technique |
+| 19 December 2026 | Progression: scales and techniques are both unlocked. The order in section 3 is a proposal |
 
 **Open**
 

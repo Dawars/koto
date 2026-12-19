@@ -13,7 +13,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
-- [ ] Five petals to earn per song, and a suggested order of songs
+- [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 15 seals, and a suggested order of songs
+- [ ] Five petals to earn per song
 - [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
 - [ ] Long notes: a tail shows the length. A quarter note is a tap, longer notes are held, letting go early stops the string
 - [ ] Left hand: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. The right-hand long press no longer pushes, except in a setting for one hand
