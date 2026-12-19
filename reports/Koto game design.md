@@ -435,7 +435,7 @@ What I learned:
 | Tōryanse | Shrine gate between lamps | Lanterns | Paper strips |
 | Ode to Joy | Village in the snow | Snow | Snowflakes |
 
-- **On a computer a scene works very well. On a phone it can hardly be seen,** because the koto fills the screen. There only the notes, what flies off and the edge change. So on phones the scene fills the whole screen for two or three seconds before the song starts, and again behind the result.
+- **On a computer a scene works very well. On a phone it can hardly be seen,** because the koto fills the screen. There only the notes, what flies off and the edge change. So the scene fills the whole screen for two or three seconds before the song starts, and again behind the result (decided). A tap skips it, and "Play again" goes straight to the song.
 - **Kōjō no Tsuki** is about a ruined castle. My picture shows a whole one, so it needs broken walls.
 - **The branch overlaps the number of the run,** as today. The fix in "On a phone" above is needed for computers too.
 - **Technique colours stay the same in every scene:** gold, violet, white and green. Hotaru has green notes, too close to the green of the tremolo. It has no tremolo today, but another colour is safer.
@@ -447,14 +447,14 @@ What I learned:
 
 | Set | Low to high | Result |
 |---|---|---|
-| **Embers, my choice** | `#c8321e` `#ee5a26` `#ff8a3c` `#ffbe66` `#ffeec4` | The wood itself seems to glow. Fits every scene, and pink notes stand out |
+| **Embers, in the game on trial** | `#c8321e` `#ee5a26` `#ff8a3c` `#ffbe66` `#ffeec4` | The wood itself seems to glow. Fits every scene, and pink notes stand out |
 | Rose | `#b3243f` `#e0506e` `#ff8096` `#ffb3b8` `#ffeae4` | Fits Sakura, but pink notes on pink wood stand out less |
 | Peach | `#c8321e` `#ee5a3c` `#ff8a70` `#ffb79a` `#ffeed6` | Between the two |
 | Dusk | `#5a3fc0` `#b8439a` `#f0604e` `#ffa64a` `#ffedb8` | Lively, but very red |
 | Moonlight | blues | Turns the wood grey |
 | Gold | browns and yellows | Hardly visible |
 
-In all of them low tones are dark and high tones are light, so the colour says something about the sound, also to colour-blind players.
+Embers is in the game now, for the live koto and the light version [C]. To switch back, change `GLOWS.embers` to `GLOWS.candy` in `game-stage.js`. In all of the new sets low tones are dark and high tones are light, so the colour says something about the sound, also to colour-blind players.
 
 **Earned looks.** Woods and pictures that are free now stay free. New ones are earned by petals: bridge and string colours, picks, a lacquer picture for each scale. No shop, no chance boxes, no countdowns, no notifications. In one class study, badges and a leaderboard lowered motivation over a semester (71 students, [Hanus and Fox, 2015](https://www.smhp.psych.ucla.edu/pdfdocs/gamil.pdf)) [S]. So marks should describe skill and stay optional.
 
@@ -734,12 +734,13 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Nothing physical is made for the game: no budget for it, and times have changed since Guitar Hero |
 | 19 December 2026 | One very hard version of Sakura comes into the game, to show off and to film, some time after the challenge links. The parts and speeds in section 7 are a proposal |
 | 19 December 2026 | The cherry blossom look stays the default. Some songs get their own background and particles, like the moon night with lanterns. The list of scenes is a proposal |
-| 19 December 2026 | The glow on the koto body needs colours that fit better. Embers is a proposal |
+| 19 December 2026 | The glow on the koto body gets the "embers" colours on trial. Switching back stays possible |
+| 19 December 2026 | The scene of a song fills the screen for two or three seconds before the song, and shows again behind the result |
 
 **Open**
 
 From the fifth scale on: should the song sound the way the player tuned it, small mistakes included? My proposal is yes, with "Tune it exactly" in the pause menu.
 
-Which colours for the glow on the wood? My proposal is "embers" (section 6).
+Does "embers" stay as the glow on the wood, or do we switch back? On trial since 19 December 2026 (section 6).
 
 Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build step 8?
