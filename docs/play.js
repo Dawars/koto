@@ -150,7 +150,7 @@ $('shot').onclick = () => picture('My koto'); $('shareScore').onclick = () => pi
 { const at = lengths(FREE.hirajoshi[1]), NS2 = 'http://www.w3.org/2000/svg', add = (n, a) => { const e = document.createElementNS(NS2, n); for (const k in a) e.setAttribute(k, a[k]); $('picture').append(e); }; add('path', { d: 'M14 30 Q8 125 14 220 L1186 236 Q1196 125 1186 14 Z', fill: '#b98b5e' }); add('path', { d: 'M14 220 L1186 236 L1186 246 L14 229 Z', fill: '#6f4527' }); for (const x of [70, 1120]) add('rect', { x, y: 26, width: 9, height: 198, rx: 4, fill: '#4a2a1a' });
   for (let s = 0; s < NS; s++) { const y = 38 + s * 14.3, x = 1120 - 1041 * at[s] / GEOM.total, k = 780; add('path', { d: `M74 ${y}H1124`, stroke: '#f6ecca', 'stroke-width': 1.6 }); add('path', { d: `M${jiCurve(JI.kindOf[s], 3).map(([u, w]) => `${(x + u * k).toFixed(1)} ${(y + (JI.stand[JI.kindOf[s]][1] - w) * k * .62).toFixed(1)}`).join('L')}Z`, fill: '#fffaf0', stroke: '#c9b99c' }); } }
 
-$('fell').hidden = !why.startsWith('stopped'); $('again').onclick = () => { alive.again(); location.reload(); };      // after the browser killed the page: say so, and offer the full version again
+$('fell').hidden = !why.startsWith('stopped'); $('fullAgain').onclick = () => { alive.again(); location.reload(); };      // after the browser killed the page: say so, and offer the full version again
 window.kotoGame = { light: why, st, sound, stage, tap, now, draw, begin, menu };
 addEventListener('resize', fit); new ResizeObserver(fit).observe($('stage')); stage.size(); preview(); pick(); stage.start3d().then(wake);
 import('./concerts.js').then(m => m.mountConcerts($('concerts'))).catch(() => { /* the game works without it */ });
