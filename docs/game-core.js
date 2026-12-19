@@ -10,7 +10,7 @@ const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0
 // Surizume (すり爪): strokes away from the fixed bridge and back along two strings. Going out takes a little longer than coming back.
 export function rubNote(t, s, seconds, strokes = 2) { const w = Array.from({ length: strokes }, (_, k) => k % 2 ? .42 : .58), sum = w.reduce((a, b) => a + b, 0); let at = 0; return { t, s, g: .4, low: true, tech: 'rub', strokes: w.map(v => { const len = v / sum * seconds, q = [at, len]; at += len; return q; }) }; }
 // A song from words like "B4 1" (note, beats; r is a rest; ~G3 1 2 rubs that string and the next one for a beat with two strokes) a bass line with one or two notes a bar, and `more`, a third voice written like the tune. low marks the bass, which Easy leaves to the koto.
-// "B4° 1" is a harmonic: a touch in the middle of the string, and it sounds an octave higher. 
+// "B4° 1" is a harmonic: a touch in the middle of the string, and it sounds an octave higher.
 function song({ tune, bass, more, bar = 4, pickup = 0, bpm, strings, times = 1, ...rest }) {
   const words = t => t.split(/[,|]/).map(x => x.trim()).filter(Boolean); tune = Array(times).fill(tune).join(','); bass = Array(times).fill(bass).join('|');
   const beat = 60 / bpm, notes = []; let t = 0; const at = (m, low) => low ? strings.indexOf(m) : strings.lastIndexOf(m);
@@ -88,7 +88,8 @@ export function addSakura(p) {
 export const rubOf = n => n.tech === 'rub' ? { s: n.s, strokes: n.strokes, need: n.strokes.length, end: n.strokes.at(-1)[0] + n.strokes.at(-1)[1] } : null;      // how many strokes, and when the last one ends
 export const pushOf = n => { if (n.tech !== 'push' || n.start) return null; const up = Math.max(...n.curve.map(q => q[1])); return up > 0 ? { s: n.s, up, rise: n.curve.filter(q => q[1] === 0 && q[0] < n.curve.find(q => q[1] >= up * .9)[0]).at(-1)?.[0] ?? 0, end: Math.min(n.curve.filter(q => q[1] > 0).at(-1)[0], n.next - n.t - .1) } : null; };
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
-export function chart(p, level, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more) {      // rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics (from Normal on), otherwise the koto does
+// one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest.
+export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more) {      // rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics (from Normal on), otherwise the koto does
   const V = LEVELS[level], q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = [], rubs = q.notes.filter(n => n.tech === 'rub'); let last = -9;
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
   const busy = t => rubbing && rubs.some(n => t > n.t - V.gap * V.speed && t < n.t + rubOf(n).end + .05);      // one hand cannot pluck while it rubs
@@ -96,9 +97,10 @@ export function chart(p, level, rubbing = LEVELS[level].rub || p.rub && LEVELS[l
   const key = n => q.tuning.strings[n.s];
   for (const g of groups) {
     g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (busy(g.t) || g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
-    last = g.t; const take = V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: pushOf(n), bell: n.tech === 'harmonic' })));
+    last = g.t; const take = one && g.notes.length ? [tune[0] ?? g.notes[0]] : V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: pushOf(n), bell: n.tech === 'harmonic' })));
   }
   const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; b.bell ||= m.bell; } else blossoms.push(m); }
+  if (one) for (const b of blossoms.filter(b => b.push)) { const during = blossoms.filter(x => x.t > b.t && x.t < b.t + b.push.end); if (during.some(x => x.notes.some(n => !n.low))) b.push = null; else for (const x of during) { auto.push(...x.notes); blossoms.splice(blossoms.indexOf(x), 1); } } if (one) auto.sort((a, b) => a.t - b.t);
   return { ...q, level, speed: V.speed, blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
 export class Game {
