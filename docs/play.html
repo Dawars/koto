@@ -7,8 +7,8 @@
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works and koto concerts.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound modal-kernel note-events pace quality quick room-sound scales score second-koto skins sound still-view transcribe tuning tutorial'.split(' ');
-  const page = { css: 'play concerts', main: 'play', first: 'play quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins tutorial tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound modal-kernel note-events pace quality quick room-sound scales score second-koto settings skins sound still-view transcribe tuning tutorial'.split(' ');
+  const page = { css: 'play concerts', main: 'play', first: 'play quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings tutorial tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
 </head>
@@ -31,11 +31,10 @@
         <p class="lead">Tap each blossom as it reaches its ring, and the koto plays the note.</p>
         <div class="go"><button type="button" class="main" id="start">Start</button><button type="button" id="watch">Listen first</button></div>
         <div class="go"><button type="button" id="learn">Learn how</button><button type="button" id="free">Free play</button></div>
-        <div class="go"><button type="button" id="style">Your koto</button></div>
-        <label class="check"><input type="checkbox" id="tuneFirst"> Tune the koto before a song</label>
+        <div class="go"><button type="button" id="style">Your koto</button><button type="button" id="setOpen">Settings</button></div>
         <p class="keys" id="keys">Loading the game…</p>
-        <p class="keys" id="fell" hidden>The browser closed the game by itself last time, so it now runs in a lighter way. <button type="button" id="better">Try high quality again</button></p>
-        <label class="check"><input type="checkbox" id="details"> Show graphics and sound details</label><div id="detailsHere"></div>
+        <p class="keys" id="fell" hidden>The browser closed the game by itself last time, so it now runs in a lighter way. <button type="button" id="fullAgain">Try high quality again</button></p>
+        <div id="detailsHere"></div>
         <div class="scales"><p id="scaleText"></p><div id="seals"></div></div>
       </div>
       <div class="col"><fieldset class="songs" id="songs"><legend>Song</legend></fieldset><fieldset class="levels" id="levels"><legend>Level</legend></fieldset></div>
@@ -55,7 +54,25 @@
     </div>
     <div class="menu box" id="rest" hidden>
       <h2>Paused</h2>
-      <div class="go"><button type="button" class="main" id="resume">Continue</button><button type="button" id="again">Start over</button><button type="button" id="quit">Choose a song</button></div>
+      <div class="go"><button type="button" class="main" id="resume">Continue</button><button type="button" id="again">Start over</button><button type="button" id="quit">Choose a song</button><button type="button" id="setPause">Settings</button></div>
+    </div>
+    <div class="menu settings" id="settings" role="dialog" aria-labelledby="setTitle" hidden>
+      <h2 id="setTitle">Settings</h2>
+      <div class="col">
+        <label class="check"><input type="checkbox" id="oneHand"><span>Play with one hand<small id="oneText"></small></span></label>
+        <label class="check" data-menu><input type="checkbox" id="tuneFirst"><span>Tune the koto before a song</span></label>
+        <label class="slide"><span>Volume</span><output id="volumeText" for="volume"></output><input type="range" id="volume" min="0" max="100" step="5"></label>
+        <label class="slide"><span>Sound delay</span><output id="lagText" for="lag"></output><input type="range" id="lag" min="0" max="400" step="10"><small>For Bluetooth headphones: raise it if blossoms reach the rings before you hear the note.</small></label>
+      </div>
+      <div class="col">
+        <fieldset class="levels" id="graphics" style="--n: 4" data-menu><legend>Graphics</legend></fieldset>
+        <fieldset class="levels" id="sound" data-menu><legend>Sound</legend></fieldset>
+        <label class="check"><input type="checkbox" id="battery"><span>Save battery<small>At most 30 pictures a second.</small></span></label>
+        <label class="check"><input type="checkbox" id="lessMotion"><span>Less motion</span></label>
+        <label class="check"><input type="checkbox" id="largeText"><span>Larger text</span></label>
+        <label class="check"><input type="checkbox" id="details"><span>Show graphics and sound details</span></label><div id="detailsIn" data-menu></div>
+      </div>
+      <div class="go"><button type="button" class="main" id="setDone">Done</button><button type="button" id="usual">Usual settings</button></div>
     </div>
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl>

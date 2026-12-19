@@ -59,15 +59,17 @@ export function addSakura(p) {
 // A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.
 export const pushOf = n => { if (n.tech !== 'push' || n.start) return null; const up = Math.max(...n.curve.map(q => q[1])); return up > 0 ? { s: n.s, up, rise: n.curve.filter(q => q[1] === 0 && q[0] < n.curve.find(q => q[1] >= up * .9)[0]).at(-1)?.[0] ?? 0, end: Math.min(n.curve.filter(q => q[1] > 0).at(-1)[0], n.next - n.t - .1) } : null; };
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
-export function chart(p, level) {
+// one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest.
+export function chart(p, level, one = false) {
   const V = LEVELS[level], q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = []; let last = -9;
   for (const n of q.notes) { const g = groups.at(-1); if (g && n.t - g.t < 0.03) g.notes.push(n); else groups.push({ t: n.t, notes: [n] }); }
   const key = n => q.tuning.strings[n.s];
   for (const g of groups) {
     g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
-    last = g.t; const take = V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: pushOf(n) })));
+    last = g.t; const take = one && g.notes.length ? [tune[0] ?? g.notes[0]] : V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: pushOf(n) })));
   }
   const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; } else blossoms.push(m); }
+  if (one) for (const b of blossoms.filter(b => b.push)) { const during = blossoms.filter(x => x.t > b.t && x.t < b.t + b.push.end); if (during.some(x => x.notes.some(n => !n.low))) b.push = null; else for (const x of during) { auto.push(...x.notes); blossoms.splice(blossoms.indexOf(x), 1); } } if (one) auto.sort((a, b) => a.t - b.t);
   return { ...q, level, speed: V.speed, blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
 export class Game {

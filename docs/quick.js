@@ -1,5 +1,5 @@
 // Can this browser calculate the koto live? Some cannot: GrapheneOS's Vanadium and the iPhone's Lockdown Mode switch the JavaScript compiler off, which makes calculations 20 to 50 times slower, and may lack WebAssembly or sound threads.
-// ?light=1 in the address forces the light way, ?light=0 the full one.
+// The player can also choose in the settings. ?light=1 in the address forces the light way, ?light=0 the full one.
 import { fits } from './modal-kernel.js'; import { watchAlive } from './alive.js';
 export const SLOW = 20;
 export function stepTime() {                                                    // nanoseconds for one simple step, the best of a few short runs; stops as soon as it is clearly fast
@@ -7,5 +7,10 @@ export function stepTime() {                                                    
 }
 const ask = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('light');
 export const alive = typeof window === 'undefined' ? null : watchAlive({ getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v), removeItem: k => localStorage.removeItem(k) }, window, matchMedia('(pointer: coarse)').matches);
-export const why = ask === '1' ? 'asked' : ask === '0' ? '' : alive?.why ? alive.why : !fits() ? 'no WebAssembly' : typeof AudioWorkletNode === 'undefined' ? 'no sound thread' : stepTime() > SLOW ? 'slow JavaScript' : '';
-export const light = !!why;
+// What to use, and why not the full way: graphics and sound are '' (full) or a reason. The glow is drawn from the live sound, so stored notes always come with the simple glow.
+export function decide({ ask = null, fell = '', cannot = '', slow = () => false, graphics = 'auto', sound = 'auto' }) {
+  const flat = fell === 'stopped twice' || ask !== '0' && graphics === 'flat', both = w => ({ graphics: w, sound: w, flat }); if (ask === '1') return both('asked'); if (ask === '0') return { ...both(''), flat: false }; if (fell || cannot) return both(fell || cannot);
+  const s = sound === 'stored' ? 'chosen' : sound === 'live' || !slow() ? '' : 'slow JavaScript', g = graphics === 'light' || graphics === 'flat' ? 'chosen' : s === 'chosen' ? 'stored notes' : s || (graphics === 'auto' && slow() ? 'slow JavaScript' : ''); return { graphics: g, sound: s, flat };
+}
+const kept = k => { try { return localStorage.getItem(k) || 'auto'; } catch { return 'auto'; } }; let pace = 0;
+export const way = typeof window === 'undefined' ? decide({}) : decide({ ask, fell: alive.why, cannot: !fits() ? 'no WebAssembly' : typeof AudioWorkletNode === 'undefined' ? 'no sound thread' : '', slow: () => (pace ||= stepTime()) > SLOW, graphics: kept('game-graphics'), sound: kept('game-sound') });
