@@ -25,6 +25,8 @@ check(/^(https:\/\/|mailto:)/.test(data.contact), 'concerts.json: a way to conta
 check(hintNow({ near: true, pct: 50, shown: false }) && !hintNow({ near: true, pct: 49, shown: false }), 'line under the result: only after a song that went well');
 check(!hintNow({ near: true, pct: 100, shown: true }) && !hintNow({ near: false, pct: 100, shown: false }), 'line under the result: once per visit, and never where nothing is listed');
 
-// Without the list (fetch cannot read files here) nothing may appear, and play.js catches the error.
-const opener = { hidden: true }, hint = { hidden: true }; let failed = false; try { await concerts({ box: {}, opener, hint }); } catch { failed = true; } check(failed && opener.hidden && hint.hidden, 'no data: no button and no line');
+// Without the list (fetch cannot read files here) nothing may appear, and play.js catches the error. Elsewhere nothing is even fetched.
+const zone = Intl.DateTimeFormat.prototype.resolvedOptions, at = z => { Intl.DateTimeFormat.prototype.resolvedOptions = function () { return { ...zone.call(this), timeZone: z }; }; }, hint = { hidden: true };
+at('Europe/Budapest'); let failed = false; try { await concerts({ box: {}, hint }); } catch { failed = true; } check(failed && hint.hidden, 'no data: no line');
+at('Europe/Berlin'); const after = await concerts({ box: {}, hint }); after(100); check(hint.hidden, 'elsewhere: nothing is loaded and no line shows, however good the song');
 process.exit(bad ? 1 : 0);

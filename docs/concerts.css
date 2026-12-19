@@ -3,7 +3,6 @@
 .kc-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: var(--pale); padding: 20px 0 10px; }
 .kc-head .go { flex-wrap: nowrap; } .kc-head .main { min-width: 0; }
 #concerts h3 { margin-top: 6px; } #concerts h4 { margin: 0; font-size: 1.05rem; line-height: 1.35; } #concerts p { max-width: 65ch; } #concerts .kc-strong { font-weight: 600; }
-.kc-empty { display: grid; gap: 8px; justify-items: start; }
 .kc-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: #f3d3d3; border-radius: 14px; padding: 12px 16px; } .kc-ask p { font-weight: 600; }
 .kc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; } .kc-list li { background: #fff; border-radius: 14px; padding: 12px 16px; } .kc-list p { font-size: .94rem; }
 .kc-link { display: inline-block; padding: 4px 0; text-underline-offset: 3px; } #concerts .kc-why { font-size: .86rem; color: var(--soft); }

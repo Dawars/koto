@@ -13,7 +13,8 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `skins.js` | "Your koto": woods, pictures for the right end, drawn in code. A player's own picture stays in their browser |
 | `tuning.js` | Tuning before a song: slide the bridges until a row of blossoms stands still |
 | `scales.js` | The six scales a player collects, with their texts and songs |
-| `concerts.json/.js/.css` | "Concerts nearby": a panel in the game, opened from the menu or from one line under a good result (50% or more, once per visit, only where something is listed). The list is for Hungary, guessed from the time zone in the browser, nothing is sent or stored. Other places get an empty panel. On localhost the list always shows, `?concerts=empty` shows the empty one. Edit `concerts.json` by hand; its `contact` is where tips go |
+| `players.js` | Visits, songs played and "3 others are playing now", from the small counter in [`../counter`](../counter/README.md). Only on dawars.me, or on localhost with `?counter`; elsewhere nothing is sent and nothing shows |
+| `concerts.json/.js/.css` | Koto concerts in Hungary: a panel in the game, opened from one line under a good result (50% or more, once per visit). Only for players in Hungary, guessed from the time zone in the browser; the guess is not sent or stored. On localhost the line always shows, `?concerts=no` hides it. Edit `concerts.json` by hand; its `contact` is where tips go |
 | `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing |
 | `note-events.js` | What the hands do for one note, shared by the player and the game |
 | `rub-lesson.js`, `rub-sound.js` | Scraping the strings (すり爪): the advanced lesson, and the sound for the light version |
