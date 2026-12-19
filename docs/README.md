@@ -26,7 +26,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `body-inside.js` | Looking inside in the live 3D view: koto cut open, bricks, air, single resonances |
 | `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (17 MB, all 691 resonances; the game uses `body-glow`, the 117 strongest and only the sides that are seen, 0.36 MB packed) |
 | `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
-| `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`) |
+| `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`), Maritsuki (Michio Miyagi, died 1956: free in Japan since 2007, elsewhere 70 years after death from 2027; first page only) |
 | `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `docs/tools/even_loudness.mjs` |
 | `room.html/.js`, `room-sound.js` | Tatami room read from a video picture, echoes by mirror images |
 
