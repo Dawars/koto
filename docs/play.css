@@ -32,7 +32,9 @@ dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; 
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .three h3 { margin-bottom: 4px; } .three p { max-width: 36ch; color: #ecd3da; } .note { color: #ecd3da; } .note, .lab p { max-width: 1180px; } .lab { display: grid; gap: 12px; background: var(--pale); }
 @media (max-width: 720px) { .three { grid-template-columns: minmax(0, 1fr); gap: 16px; } .menu:not(.box) { grid-template-columns: minmax(0, 1fr); margin: 76px auto 150px; padding: 18px; } .menu.dress:not(.box) { margin: 12px auto 350px; } .num { min-width: 58px; } }
 @media (max-height: 520px) { .menu { padding: 14px 18px; gap: 10px 24px; } .say { top: 8px; font-size: 1rem; line-height: 1.35; padding: 7px 16px; } .learning .say, [data-mode=free] .say { left: max(16px, env(safe-area-inset-left)); translate: none; text-align: left; max-width: calc(100% - 325px); } [data-mode=free] .say { top: 66px; } .num b { font-size: 1.3rem; } .hudbtns button, .chip { min-height: 44px; } .box h2 { font-size: 1.3rem; } }
-.auto .num, .learning .num { display: none; }
+.auto .num:not(.time), .learning .num { display: none; }
+/* how far the song is: a line along the top edge, and the time left */
+.past { display: none; position: absolute; z-index: 2; top: 3px; left: 28px; right: 28px; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(253, 235, 230, .85); box-shadow: 0 0 0 1px #3a21401f; pointer-events: none; } .past i { display: block; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; } .stage:is([data-mode=play], [data-mode=pause]):not(.learning) .past { display: block; }
 /* tuning on a phone: the words go below the tuner */
 .turned[data-mode=tune] .say { top: auto; bottom: 10px; font-size: 1rem; padding: 7px 16px; }
 @media (max-height: 520px) { .stage[data-mode=tune] .say { top: auto; bottom: 10px; left: 50%; translate: -50% 0; } }
@@ -61,7 +63,7 @@ dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; 
 /* playing on a phone, upright or sideways: the strings fill the height, so buttons and points stand at the right end, beyond the plucking place */
 .narrow { --end: max(12px, env(safe-area-inset-right)); } .narrow.turned { --end: max(12px, env(safe-area-inset-bottom)); }
 .narrow:is([data-mode=play], [data-mode=pause], [data-mode=free]):not(.learning) .hud { inset: 0 0 0 auto; width: calc(126px + var(--end)); padding: 12px var(--end) 12px 0; flex-direction: column; align-items: stretch; gap: 6px; }
-.narrow:is([data-mode=play], [data-mode=pause], [data-mode=free]):not(.learning) .hudbtns { order: -1; margin: 0 0 auto; flex-direction: column; } .narrow:not(.learning) .num { background: rgba(253, 235, 230, .93); border-radius: 14px; padding: 5px 12px; } .narrow .num b { font-size: 1.3rem; } .narrow .num span { white-space: normal; }
+.narrow:is([data-mode=play], [data-mode=pause], [data-mode=free]):not(.learning) .hudbtns { order: -1; margin: 0 0 auto; flex-direction: column; } .narrow:not(.learning) .num { background: rgba(253, 235, 230, .93); border-radius: 14px; padding: 5px 12px; } .narrow .num b { font-size: 1.3rem; } .narrow .num span { white-space: normal; } .narrow .num.time { grid-template-columns: auto 1fr; align-items: baseline; gap: 6px; } .narrow .num.time b { font-size: 1.1rem; }
 .narrow:not(.learning) .hud .chip { line-height: 1.3; border-radius: 18px; } .narrow:not(.learning) .chip select { width: 100%; }
 .narrow[data-mode=free] .say { top: 8px; } .narrow.turned.learning .say { top: 8px; font-size: 1rem; line-height: 1.35; padding: 7px 16px; left: max(16px, env(safe-area-inset-top)); translate: none; text-align: left; max-width: calc(100% - 325px); }
 
