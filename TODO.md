@@ -3,7 +3,7 @@
 The order follows `reports/Koto game design.md`, which has the reasons and details. Finished items move out of this list.
 
 ## 1. Repairs first
-- [ ] Sound on iPhones with the ring switch set to silent (`navigator.audioSession`), then try it on a real phone
+- [ ] Try the sound on a real iPhone with the ring switch set to silent. The game asks for it already (`navigator.audioSession` in `sound.js`); nobody has heard it yet
 - [ ] Title, text and picture for shared links (preview cards in chat apps)
 
 ## 2. Game
@@ -46,11 +46,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 **One look everywhere**
 - [ ] Write down the visual language: colours, type, spacing, corners, buttons, icons, motion, wording
 - [ ] One shared style file. The lab, player, 3D body and room pages still look like a different product than the game
-- [ ] Favicon and home screen icon, from the red seal or a blossom on strings
 - [ ] Menu: one clear main button, the rest quieter
 
 **Graphics**
-- [ ] Merge the phone work (sharper picture, steadier speed) from its own branch
 - [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
 - [ ] Scenery with more depth, and a scene per season
 - [ ] Better petals, hit effects and end of song
@@ -60,7 +58,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Simple picture without WebGPU that still looks good
 
 **Other features**
-- [ ] Full screen, and a hint to turn the phone
 - [ ] Settings: a left-handed layout
 - [ ] Languages: Hungarian first, then Japanese, checked by a fluent speaker before version 1.0
 
@@ -70,7 +67,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Faster first load: show the menu before the 3D data, load the rest later, measure on a slow connection
 - [ ] Works offline after the first visit, and can be installed (manifest, service worker with a clear way to update)
 - [ ] Friendly messages when sound, 3D or loading fails, and a 404 page
-- [ ] New versions must not mix with old files in the browser's cache
 - [ ] Saved scores and scales survive updates (version number in the saved data)
 - [ ] Tests run on every push, and one that clicks through the real page
 - [ ] Choose a licence. Without one nobody may reuse the code. List credits and sources
