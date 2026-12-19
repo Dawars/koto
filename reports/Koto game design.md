@@ -175,6 +175,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Beside the mark:** a little off still counts. Further off, the note sounds dull, as on a real string. The engine can touch a string at any place [C].
 - **Already there:** the bell sound, live and with stored notes [C]. The press, the picture and the judging are new.
 - **Say it once:** "On a real koto, the right hand plucks at the same moment."
+- **To test: both hands.** The left thumb touches the mark and the right thumb taps the ring at the same time, as on a real koto. Compare it with the single press on a real phone: do the fingers hide too much, do people hit both in time, and which one do they like better? Until then the single press is the plan. If both hands win, the sentence above is no longer needed.
 
 **The slide in more detail.** Many strings sound one after the other in one movement. In the lesson and in free play this works already. In a song a swipe plucks only the first string, and none of our songs has a slide yet [C].
 
@@ -463,6 +464,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Slides, where many strings sound one after the other, are part of the techniques, in Sakura too |
 | 19 December 2026 | The long press of the right hand stands for the length of a note. A quarter note is a single tap, longer notes are held, and a tail shows how long, like the push has today |
 | 19 December 2026 | Harmonics: one press at the place where the left hand touches the string. No second press at the rings, because fingers would hide the screen |
+| 19 December 2026 | Harmonics with both hands stay possible. To be tested on a phone against the single press |
 | 19 December 2026 | Harmonic marks are interpolated between their real places and the screen, so that all fit. They only show when the song needs them, as an advanced technique |
 | 19 December 2026 | Harmonic marks and the push must not clash. Proposed: marks keep their places, the push moves to the lower left corner while a mark is on the screen |
 | 19 December 2026 | Progression: scales and techniques are both unlocked. The order in section 3 is a proposal |
