@@ -10,6 +10,12 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 ## 2. Game
 - [ ] Say the goal, "make your branch bloom": start screen, first seconds of a song, lesson, result page. On a phone show the bloom next to the points (texts in the plan, section 3)
 - [ ] First minute: play at once, tune one string after the first phrase
+- [ ] Clear up the words, so that people who know neither music nor games understand them. Do it together with the separate text list:
+  - One word for each thing, the same everywhere. Today "bells" and "harmonics" are the same thing
+  - Music and koto words: harmonics or bells, scrape (すり爪), tremolo, push (押), scale, tuning, bridge. Explain each in a few words the first time, and keep the Japanese name next to it
+  - Game words: "in a row, points ×3", "in bloom", "Perfect" and "Good", "Every note", seals, rings
+  - Example: "The koto does the bells" becomes "The koto plays the high bell notes (harmonics) for you. From Normal on, you play them"
+  - Test: somebody who plays no music and no games reads the screens and says what each word means
 - [ ] All texts in one separate list, ready for translation
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
