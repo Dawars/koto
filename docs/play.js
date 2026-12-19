@@ -25,7 +25,7 @@ const corners = () => { $('full').hidden = !(touch.matches && document.fullscree
 // ---- clock: song time as heard, smooth between the audio thread's steps ----
 let drift = null;
 const heard = () => { const c = sound.ctx; if (!c) return 0; const a = c.currentTime - (c.outputLatency || c.baseLatency || 0) - st.lag, w = performance.now() / 1000, d = a - w; drift = drift === null || Math.abs(d - drift) > 0.08 ? d : drift + (d - drift) * 0.05; return w + drift; };
-const now = () => st.mode === 'play' ? st.from + (heard() - st.at) * st.game.c.speed : st.mode === 'menu' ? st.from + (performance.now() / 1000 - st.at) * st.game.c.speed : st.pos;
+const now = () => st.mode === 'play' ? st.from + (heard() - st.at) * st.game.c.speed : st.mode === 'menu' ? st.from + (calm.matches ? 0 : (performance.now() / 1000 - st.at) * st.game.c.speed) : st.pos;      // with less motion the picture behind the menu stands still, however often it is drawn
 
 // ---- playing ----
 async function begin(auto) {
@@ -183,7 +183,7 @@ $('mute').onclick = () => { st.mute = !st.mute; $('mute').textContent = st.mute 
 
 // ---- settings ----
 const panel = settings({ st, keep, radio, el, system, shut() { st.set = false; mode(st.mode); details?.show(); (st.mode === 'pause' ? $('resume') : $('setOpen')).focus({ preventScroll: true }); }, restart(want) { if (want.graphics === 'high' || want.sound === 'live') alive?.again(); location.reload(); },
-  change(k) { if (k === 'volume') sound.later({ type: 'volume', value: loud() }); else if (k === 'lag') { sound.lag = st.lag; drift = null; } else if (k === 'large') fit(); else if (k === 'one' && st.mode === 'menu') { preview(); pick(); } wake(); } });
+  change(k) { if (k === 'volume') sound.later({ type: 'volume', value: loud() }); else if (k === 'lag') { sound.lag = st.lag; drift = null; } else if (k === 'large') fit(); else if (k === 'one' && st.mode === 'menu') { preview(); pick(); } else if (k === 'calm' && st.mode === 'menu') preview(); wake(); } });
 const setUp = () => { st.set = true; panel.open(st.mode); mode(st.mode); details?.show(); $('setDone').focus({ preventScroll: true }); if (st.mode === 'menu') $('stage').scrollIntoView({ block: 'start' }); }; $('setOpen').onclick = $('setPause').onclick = setUp;
 
 // ---- every picture ----
