@@ -34,6 +34,7 @@ class KotoProcessor extends AudioWorkletProcessor {
     if (m.type === 'pluck') { e.pluck(m.s, m.vel, m.opt); if (this.watch) this.hits.push({ s: m.s, x: Math.min(m.opt?.pluckPos ?? e.p.pluckPos, e.L[m.s] / 2), touch: m.opt?.touch ?? 0, t: currentTime }); }      // where the hands are, for the 3D view
     else if (m.type === 'rub') e.rub(m.s, m.vel, m.opt);
     else if (m.type === 'press') e.press(m.s, m.semis, m.time);
+    else if (m.type === 'still') e.still(m.s);
     else if (m.type === 'move') e.moveBridge(m.s, m.L);
     else if (m.type === 'set') e.set(m.params);
     else if (m.type === 'body') { e.silence(); e.burst = null; e.useBody(this.bodies[m.body]); }

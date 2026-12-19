@@ -75,6 +75,11 @@ export class KotoEngine {
     if (touch > 0) { const gap = P * (1 - touch); h.a = Math.max(0, Math.min(P * touch / 2, Math.min(this.d[s], this.d[NS + s]) - gap - 5)); h.b = h.a + gap; h.rho = 0.5; h.fade = Math.round(0.02 * fs); h.n = Math.round((0.004 + touchTime) * fs); }
     this.asleep = false; this.quiet = 0;
   }
+  // A hand rests on string s and stops it, like the finger of a harmonic, but at a spot where none of the strong partials stands still.
+  still(s, time = 0.4) {
+    const h = this.touch[s], P = 2 * this.L[s] / waveSpeed(this.bend[s]) * this.fs, gap = P * 0.62; if (this.asleep) return;
+    h.a = Math.max(0, Math.min(P * 0.19, Math.min(this.d[s], this.d[NS + s]) - gap - 5)); h.b = h.a + gap; h.rho = 0.5; h.fade = Math.round(0.05 * this.fs); h.n = Math.round(time * this.fs);
+  }
   // A scrape: the side of the pick runs along the string, `from` to `to` (metres from the fixed bridge) in `time` seconds. The string is a rope of
   // four strands, so the pick clicks over one ridge every rubRidge metres: speed / spacing is the pitch of the whoosh, and it glides with the hand.
   // Meanwhile the pick keeps the string still where it lies. Only when it leaves does the string ring.

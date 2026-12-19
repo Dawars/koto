@@ -26,7 +26,7 @@ export function lightKoto(c, notes, out, lengths, said) {
     src.onended = () => { all.delete(v); gain.disconnect(); if (rubbed[s] === v) rubbed[s] = null; }; rubbed[s] = v; all.add(v);
   }
   function run(m, t) {
-    if (m.type === 'rub') { rub(m.s, m.vel, m.opt, t); return; }
+    if (m.type === 'rub') { rub(m.s, m.vel, m.opt, t); return; } if (m.type === 'still') { if (live[m.s]) stop(live[m.s], t, .09); live[m.s] = null; return; }
     if (m.type === 'pluck') pluck(m.s, m.vel, m.opt, t); else if (m.type === 'press') { bend[m.s] = Math.min(4, Math.max(-2, m.semis)); glide(m.s, t, m.time ?? .025); } else if (m.type === 'move') { L[m.s] = m.L; glide(m.s, t, .02); }
   }
   // notes of a song wait here and are handed over a little before their time
