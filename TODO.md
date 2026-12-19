@@ -12,6 +12,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
 - [ ] Five petals to earn per song, and a suggested order of songs
+- [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [ ] New techniques one at a time: slides, two strings together, pushing before the pluck, harmonics, pull, vibrato
 - [ ] Tuning by ear with the blossoms hidden
 - [ ] Daily phrase, the same for everybody
