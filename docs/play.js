@@ -18,7 +18,9 @@ const tune = strings => { st.L = lengths(strings); stage.lengths(st.L); st.L.for
 // On a phone the game fills the screen and lies sideways.
 function fit() { $('stage').classList.toggle('turned', touch.matches && $('stage').classList.contains('playing') && innerHeight > innerWidth); stage.size(); $('stage').classList.toggle('narrow', stage.phone()); soon(); }
 async function open() { alive?.at('while starting'); const go = ['start', 'watch', 'free', 'learn'].map($), slow = setTimeout(() => say('Getting the koto ready…'), 350); go.forEach(b => { b.disabled = true; }); try { await sound.begin(); if (sound.ctx.state !== 'running') await sound.wake(); sound.later({ type: 'silence' }); say(''); if (sound.silent) setTimeout(() => say('No sound here: this browser blocks it, as Lockdown Mode does on iPhones.', 5000), 4200); else sound.ctx.onstatechange ??= () => { if (sound.ctx.state === 'interrupted') pause(); }; } catch { say('The sound could not start. Reload the page to try again.'); throw new Error('no sound'); } finally { clearTimeout(slow); go.forEach(b => { b.disabled = false; }); } }
-const whole = () => { if (!touch.matches || document.fullscreenElement || /iPhone/.test(navigator.userAgent)) return; document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => { /* the page turns the game by itself */ }); };
+const whole = () => { if (!touch.matches || document.fullscreenElement) return; document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => { /* the page turns the game by itself */ }); };
+// A swipe, another app or turning the phone can end full screen, and only a tap may start it again: a song pauses, and Continue or the button with four corners brings it back.
+const corners = () => { $('full').hidden = !(touch.matches && document.fullscreenEnabled && !document.fullscreenElement); }; corners(); $('full').onclick = whole; document.addEventListener('fullscreenchange', () => { corners(); if (!document.fullscreenElement) pause(); });
 
 // ---- clock: song time as heard, smooth between the audio thread's steps ----
 let drift = null;
@@ -36,7 +38,7 @@ async function begin(auto) {
 const known = new Set(keep.get('game-scales', '').split(',').filter(k => SCALES[k])), ALL = Object.keys(SCALES).length;
 function sweep(strings) { clearTimeout(st.sweep); tune(strings); sound.later({ type: 'silence' }); let k = 0; const next = () => { if (st.mode !== 'unlock' || k > 12) return; const s = strings.map((m, i) => [m, i]).sort((a, b) => a[0] - b[0])[k++][1]; sound.later({ type: 'pluck', s, vel: .5, opt: {} }); ring(s); st.sweep = setTimeout(next, 150); }; st.sweep = setTimeout(next, 350); }
 function scaleCard(id, strings, go) {      // go: what the main button does; without it the card is only to read
-  const S = SCALES[id]; st.game = null; st.pos = 0; say(''); $('news').textContent = go ? 'New scale unlocked!' : 'Your scales'; $('seal').textContent = S.seal; $('scaleName').textContent = S.name; $('scaleKanji').textContent = S.kanji; $('scaleAbout').textContent = S.about; $('tuneIt').hidden = !go; $('tuneIt').textContent = 'Tune it'; $('tuneIt').onclick = go; $('hear').onclick = () => sweep(strings);
+  const S = SCALES[id]; st.game = null; st.pos = 0; say(''); $('news').textContent = go ? 'New scale unlocked!' : 'Your scales'; $('seal').textContent = S.seal; $('scaleName').textContent = S.name; $('scaleKanji').textContent = S.kanji; $('scaleAbout').textContent = S.about; $('tuneIt').hidden = !go; $('tuneIt').textContent = 'Tune it'; $('tuneIt').onclick = () => { whole(); go(); }; $('hear').onclick = () => sweep(strings);
   mode('unlock'); stage.show('whole'); if (go) for (const s of [2, 6, 10]) stage.burst(s, 'perfect', '', .5 + s * .05); sweep(strings); (go ? $('tuneIt') : $('hear')).focus({ preventScroll: true });
 }
 function seals() {
@@ -68,7 +70,7 @@ function letGo(id) { const h = holds.get(id); if (!h) return; holds.delete(id); 
 const letAllGo = () => [...holds.keys()].forEach(letGo);
 const strum = (s, vel = 0.6) => { sound.later({ type: 'pluck', s, vel, opt: {} }); ring(s); stage.down[s] = performance.now(); st.lesson?.plucked?.(s); };
 function pause() { if (st.mode !== 'play' || st.lesson) return; letAllGo(); st.pos = now(); st.heardTo = Math.max(st.heardTo ?? -9, st.pos); mode('pause'); sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); $('resume').focus({ preventScroll: true }); say(''); }
-async function resume() { if (st.mode !== 'pause') return; $('resume').disabled = true; await sound.wake(); $('resume').disabled = false; if (st.mode !== 'pause') return; mode('play'); run(Math.max(-LEAD, st.pos - 1.5 * st.game.c.speed)); }      // a short run-up; notes already heard stay quiet
+async function resume() { if (st.mode !== 'pause') return; whole(); $('resume').disabled = true; await sound.wake(); $('resume').disabled = false; if (st.mode !== 'pause') return; mode('play'); run(Math.max(-LEAD, st.pos - 1.5 * st.game.c.speed)); }      // a short run-up; notes already heard stay quiet
 function menu() { letAllGo(); clearTimeout(st.sweep); sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); st.lesson = null; st.wait = false; say(''); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); preview(); pick(); }
 function preview() { stage.holding.clear(); stage.push.fill(0); const c = chart(songOf(st.song), st.level); st.game = new Game(c); st.nextAuto = 0; st.auto = true; tune(c.tuning.strings); st.from = calm.matches ? 3 : 0; st.at = performance.now() / 1000; if (st.mode !== 'menu' || !stage.name) mode('menu'); stage.show('whole'); }
 function tap(lane, stamp = performance.now(), reach) {
@@ -150,7 +152,7 @@ $('shot').onclick = () => picture('My koto'); $('shareScore').onclick = () => pi
 { const at = lengths(FREE.hirajoshi[1]), NS2 = 'http://www.w3.org/2000/svg', add = (n, a) => { const e = document.createElementNS(NS2, n); for (const k in a) e.setAttribute(k, a[k]); $('picture').append(e); }; add('path', { d: 'M14 30 Q8 125 14 220 L1186 236 Q1196 125 1186 14 Z', fill: '#b98b5e' }); add('path', { d: 'M14 220 L1186 236 L1186 246 L14 229 Z', fill: '#6f4527' }); for (const x of [70, 1120]) add('rect', { x, y: 26, width: 9, height: 198, rx: 4, fill: '#4a2a1a' });
   for (let s = 0; s < NS; s++) { const y = 38 + s * 14.3, x = 1120 - 1041 * at[s] / GEOM.total, k = 780; add('path', { d: `M74 ${y}H1124`, stroke: '#f6ecca', 'stroke-width': 1.6 }); add('path', { d: `M${jiCurve(JI.kindOf[s], 3).map(([u, w]) => `${(x + u * k).toFixed(1)} ${(y + (JI.stand[JI.kindOf[s]][1] - w) * k * .62).toFixed(1)}`).join('L')}Z`, fill: '#fffaf0', stroke: '#c9b99c' }); } }
 
-$('fell').hidden = !why.startsWith('stopped'); $('again').onclick = () => { alive.again(); location.reload(); };      // after the browser killed the page: say so, and offer the full version again
+$('fell').hidden = !why.startsWith('stopped'); $('better').onclick = () => { alive.again(); location.reload(); };      // after the browser killed the page: say so, and offer the full version again
 window.kotoGame = { light: why, st, sound, stage, tap, now, draw, begin, menu };
 addEventListener('resize', fit); new ResizeObserver(fit).observe($('stage')); stage.size(); preview(); pick(); stage.start3d().then(wake);
 import('./concerts.js').then(m => m.mountConcerts($('concerts'))).catch(() => { /* the game works without it */ });
