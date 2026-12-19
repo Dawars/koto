@@ -7,13 +7,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 ## 2. Game
 - [ ] First minute: play at once, tune one string after the first phrase
-- [ ] Clear up the words, so that people who know neither music nor games understand them. Do it together with the separate text list:
-  - One word for each thing, the same everywhere. Today "bells" and "harmonics" are the same thing
-  - Music and koto words: harmonics or bells, scrape (すり爪), tremolo, push (押), scale, tuning, bridge. Explain each in a few words the first time, and keep the Japanese name next to it
-  - Game words: "in a row, points ×3", "in bloom", "Perfect" and "Good", "Every note", seals, rings
-  - Example: "The koto does the bells" becomes "The koto plays the high bell notes (harmonics) for you. From Normal on, you play them"
-  - Test: somebody who plays no music and no games reads the screens and says what each word means
-- [ ] All texts in one separate list, ready for translation
+- [ ] Words test: somebody who plays no music and no games reads the screens and says what each word means. The word rules stand at the top of `docs/texts.js`
+- [ ] Ask the koto teacher: the game calls the quick flick along the string 散らし爪 (chirashizume) and uses 擦 on its marks; this list once said すり爪, the slow kind
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
@@ -57,6 +52,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 **Other features**
 - [ ] Settings: a left-handed layout
+- [ ] Into the text list too: the details view (`quality.js`), the test scenes, and the lab, player and room pages
 - [ ] Languages: Hungarian first, then Japanese, checked by a fluent speaker before version 1.0
 
 ## 4. Ready to ship

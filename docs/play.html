@@ -14,125 +14,125 @@
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works. Also lists koto concerts in Hungary.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick room-sound rub-lesson rub-sound saver scales scenes score second-koto settings skins sound still-view transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
-  const page = { css: 'play concerts', main: 'play', first: 'play quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings saver delay tutorial rub-lesson warm-up tremolo tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick room-sound rub-lesson rub-sound saver scales scenes score second-koto settings skins sound still-view texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+  const page = { css: 'play concerts', main: 'play', first: 'play texts quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings saver delay tutorial rub-lesson warm-up tremolo tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
 </head>
 <body>
 <main>
-  <section class="stage" id="stage" aria-label="Koto game">
+  <section class="stage" id="stage" data-t-aria-label="stage.label" aria-label="Koto game">
     <canvas id="sky" aria-hidden="true"></canvas><div id="koto3d" aria-hidden="true"></div>
-    <canvas id="game" aria-label="A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right."></canvas>
+    <canvas id="game" data-t-aria-label="stage.canvas" aria-label="A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right."></canvas>
     <div class="past" aria-hidden="true"><i id="pastBar"></i></div>
     <div class="hud" id="hud" hidden>
-      <div class="num" data-in="play"><b id="points">0</b><span>points</span></div><div class="num" data-in="play"><b id="bloomPct">0%</b><span>in bloom</span></div><div class="num" data-in="play"><b id="streak">0</b><span id="times">in a row</span></div><div class="num time" data-in="play"><b id="left">0:00</b><span>left</span></div>
-      <p class="chip" id="watching" hidden>The koto plays by itself</p>
-      <label class="chip" data-in="free">Tuning <select id="tuning"></select></label>
-      <div class="hudbtns"><button type="button" id="mute" aria-pressed="false">Sound on</button><button type="button" id="full" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pause">Pause</button><button type="button" id="skip" hidden>Skip tuning</button><button type="button" id="leave">Back</button></div>
+      <div class="num" data-in="play"><b id="points">0</b><span data-t="hud.points">points</span></div><div class="num" data-in="play"><b id="bloomPct">0%</b><span data-t="hud.bloom">in bloom</span></div><div class="num" data-in="play"><b id="streak">0</b><span id="times" data-t="hud.row">in a row</span></div><div class="num time" data-in="play"><b id="left">0:00</b><span data-t="hud.left">left</span></div>
+      <p class="chip" id="watching" hidden data-t="hud.byItself">The koto plays by itself</p>
+      <label class="chip" data-in="free"><span data-t="hud.tuning">Tuning</span> <select id="tuning"></select></label>
+      <div class="hudbtns"><button type="button" id="mute" aria-pressed="false" data-t="hud.soundOn">Sound on</button><button type="button" id="full" data-t-aria-label="hud.full" aria-label="Full screen" data-t-title="hud.full" title="Full screen" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pause" data-t="hud.pause">Pause</button><button type="button" id="skip" hidden data-t="tune.skip">Skip tuning</button><button type="button" id="leave" data-t="hud.back">Back</button></div>
     </div>
     <div class="say" id="say" role="status"></div>
-    <div class="bend" id="bend" hidden><button type="button" id="up">Push: higher</button><button type="button" id="down">Pull: lower</button></div>
+    <div class="bend" id="bend" hidden><button type="button" id="up" data-t="hud.push">Push: higher</button><button type="button" id="down" data-t="hud.pull">Pull: lower</button></div>
     <div class="menu" id="menu">
       <div class="col">
-        <h1>Play the koto</h1>
-        <p class="lead">Tap each blossom as it reaches its ring. Every one you catch helps your branch bloom.</p>
-        <div class="go"><button type="button" class="main" id="start">Start</button><button type="button" id="watch">Listen first</button></div>
-        <div class="go"><button type="button" id="learn">Learn how</button><button type="button" id="free">Free play</button></div>
-        <div class="go"><button type="button" id="learnRub">Advanced: scrape (散らし爪)</button><button type="button" id="style">Your koto</button><button type="button" id="setOpen">Settings</button><button type="button" id="scenesOpen" hidden>Test scenes</button></div>
-        <p class="keys" id="keys">Loading the game…</p>
-        <p class="keys" id="home" hidden>For a full screen, open the game from your Home Screen: tap Share, then “Add to Home Screen”.</p>
-        <p class="keys" id="fell" hidden>The browser closed the game by itself last time, so it now runs in a lighter way. <button type="button" id="fullAgain">Try high quality again</button></p>
+        <h1 data-t="menu.title">Play the koto</h1>
+        <p class="lead" data-t="menu.lead">Tap each blossom as it reaches its ring. Every one you catch helps your branch bloom.</p>
+        <div class="go"><button type="button" class="main" id="start" data-t="menu.start">Start</button><button type="button" id="watch" data-t="menu.watch">Listen first</button></div>
+        <div class="go"><button type="button" id="learn" data-t="menu.learn">Learn how</button><button type="button" id="free" data-t="menu.free">Free play</button></div>
+        <div class="go"><button type="button" id="learnRub" data-t="menu.learnRub">Advanced: the scrape (散らし爪)</button><button type="button" id="style" data-t="menu.style">Your koto</button><button type="button" id="setOpen" data-t="menu.settings">Settings</button><button type="button" id="scenesOpen" hidden data-t="menu.scenes">Test scenes</button></div>
+        <p class="keys" id="keys" data-t="menu.loading">Loading the game…</p>
+        <p class="keys" id="home" hidden data-t="menu.home">For a full screen, open the game from your Home Screen: tap Share, then “Add to Home Screen”.</p>
+        <p class="keys" id="fell" hidden><span data-t="menu.fell">The browser closed the game by itself last time, so it now runs in a lighter way.</span> <button type="button" id="fullAgain" data-t="menu.fullAgain">Try high quality again</button></p>
         <div id="detailsHere"></div>
         <div class="scales"><p id="scaleText"></p><div id="seals"></div></div>
         <p class="keys" id="total" hidden></p><p class="keys" id="menuOthers" hidden></p>
       </div>
-      <div class="col"><fieldset class="songs" id="songs"><legend>Song</legend></fieldset><fieldset class="levels" id="levels"><legend>Level</legend></fieldset></div>
+      <div class="col"><fieldset class="songs" id="songs"><legend data-t="menu.song">Song</legend></fieldset><fieldset class="levels" id="levels"><legend data-t="menu.level">Level</legend></fieldset></div>
     </div>
     <div class="menu dress" id="dress" hidden>
-      <h2>Your koto</h2>
-      <fieldset class="swatches" id="woods"><legend>Wood</legend></fieldset>
-      <fieldset class="swatches" id="arts"><legend>Picture at the right end</legend></fieldset>
-      <p class="keys" id="ownText" hidden><button type="button" id="pickOwn">Choose a picture</button> It stays on this device.</p><input type="file" id="file" accept="image/*" hidden>
-      <div class="go"><button type="button" class="main" id="dressed">Done</button><button type="button" id="shot"></button></div>
+      <h2 data-t="dress.title">Your koto</h2>
+      <fieldset class="swatches" id="woods"><legend data-t="dress.wood">Wood</legend></fieldset>
+      <fieldset class="swatches" id="arts"><legend data-t="dress.art">Picture at the right end</legend></fieldset>
+      <p class="keys" id="ownText" hidden><button type="button" id="pickOwn" data-t="dress.pick">Choose a picture</button> <span data-t="dress.stays">It stays on this device.</span></p><input type="file" id="file" accept="image/*" hidden>
+      <div class="go"><button type="button" class="main" id="dressed" data-t="dress.done">Done</button><button type="button" id="shot"></button></div>
     </div>
     <div class="menu box unlock" id="unlock" role="dialog" aria-labelledby="scaleName" hidden>
       <p class="news" id="news"></p>
       <div class="title"><span class="seal" id="seal" aria-hidden="true"></span><h2><span id="scaleName"></span> <small id="scaleKanji" lang="ja"></small></h2></div>
       <p class="lead" id="scaleAbout"></p>
-      <div class="go"><button type="button" class="main" id="tuneIt"></button><button type="button" id="hear">Hear it</button><button type="button" id="notNow">Back</button></div>
+      <div class="go"><button type="button" class="main" id="tuneIt"></button><button type="button" id="hear" data-t="scale.hear">Hear it</button><button type="button" id="notNow" data-t="scale.back">Back</button></div>
     </div>
     <div class="menu box" id="rest" hidden>
-      <h2>Paused</h2>
-      <div class="go"><button type="button" class="main" id="resume">Continue</button><button type="button" id="again">Start over</button><button type="button" id="quit">Choose a song</button><button type="button" id="setPause">Settings</button></div>
+      <h2 data-t="pause.title">Paused</h2>
+      <div class="go"><button type="button" class="main" id="resume" data-t="pause.resume">Continue</button><button type="button" id="again" data-t="pause.again">Start over</button><button type="button" id="quit" data-t="pause.quit">Choose a song</button><button type="button" id="setPause" data-t="menu.settings">Settings</button></div>
     </div>
     <div class="menu settings" id="settings" role="dialog" aria-labelledby="setTitle" hidden>
-      <h2 id="setTitle">Settings</h2>
+      <h2 id="setTitle" data-t="set.title">Settings</h2>
       <div class="col">
-        <label class="check"><input type="checkbox" id="oneHand"><span>Play with one hand<small id="oneText"></small></span></label>
-        <label class="check" data-menu><input type="checkbox" id="tuneFirst"><span>Tune the koto before a song</span></label>
-        <label class="check" data-menu><input type="checkbox" id="perfectDemo"><span>Perfect-score demo<small>“Listen first” then shows points and effects, as if nobody could miss. Nothing is saved.</small></span></label>
-        <label class="slide"><span>Volume</span><output id="volumeText" for="volume"></output><input type="range" id="volume" min="0" max="100" step="5"></label>
-        <label class="slide"><span>Sound delay</span><output id="lagText" for="lag"></output><input type="range" id="lag" min="0" max="400" step="10"><small>For Bluetooth headphones: raise it if blossoms reach the rings before you hear the note.</small></label>
-        <button type="button" id="lagEar">Find my delay</button>
+        <label class="check"><input type="checkbox" id="oneHand"><span><span data-t="set.one">Play with one hand</span><small id="oneText"></small></span></label>
+        <label class="check" data-menu><input type="checkbox" id="tuneFirst"><span data-t="set.tune">Tune the koto before a song</span></label>
+        <label class="check" data-menu><input type="checkbox" id="perfectDemo"><span><span data-t="set.demo">Perfect-score demo</span><small data-t="set.demoText">“Listen first” then shows points and effects, as if nobody could miss. Nothing is saved.</small></span></label>
+        <label class="slide"><span data-t="set.volume">Volume</span><output id="volumeText" for="volume"></output><input type="range" id="volume" min="0" max="100" step="5"></label>
+        <label class="slide"><span data-t="set.lag">Sound delay</span><output id="lagText" for="lag"></output><input type="range" id="lag" min="0" max="400" step="10"><small data-t="set.lagText">For Bluetooth headphones: raise it if blossoms reach the rings before you hear the note.</small></label>
+        <button type="button" id="lagEar" data-t="set.lagFind">Find my delay</button>
       </div>
       <div class="col">
-        <fieldset class="levels" id="graphics" style="--n: 4" data-menu><legend>Graphics</legend></fieldset>
-        <fieldset class="levels" id="sound" data-menu><legend>Sound</legend></fieldset>
-        <label class="check"><input type="checkbox" id="battery"><span>Save battery<small id="batteryText"></small></span></label>
-        <label class="check"><input type="checkbox" id="lessMotion"><span>Less motion</span></label>
-        <label class="check"><input type="checkbox" id="largeText"><span>Larger text</span></label>
-        <label class="check"><input type="checkbox" id="details"><span>Show graphics and sound details</span></label><div id="detailsIn" data-menu></div>
+        <fieldset class="levels" id="graphics" style="--n: 4" data-menu><legend data-t="set.graphics">Graphics</legend></fieldset>
+        <fieldset class="levels" id="sound" data-menu><legend data-t="set.sound">Sound</legend></fieldset>
+        <label class="check"><input type="checkbox" id="battery"><span><span data-t="set.battery">Save battery</span><small id="batteryText"></small></span></label>
+        <label class="check"><input type="checkbox" id="lessMotion"><span data-t="set.calm">Less motion</span></label>
+        <label class="check"><input type="checkbox" id="largeText"><span data-t="set.large">Larger text</span></label>
+        <label class="check"><input type="checkbox" id="details"><span data-t="set.details">Show graphics and sound details</span></label><div id="detailsIn" data-menu></div>
       </div>
-      <div class="go"><button type="button" class="main" id="setDone">Done</button><button type="button" id="usual">Usual settings</button></div>
+      <div class="go"><button type="button" class="main" id="setDone" data-t="set.done">Done</button><button type="button" id="usual" data-t="set.usual">Usual settings</button></div>
     </div>
     <div class="menu box delay" id="delay" role="dialog" aria-labelledby="delayTitle" hidden>
-      <h2 id="delayTitle">Find your sound delay</h2>
+      <h2 id="delayTitle" data-t="delay.title">Find your sound delay</h2>
       <p class="lead" id="delayText" aria-live="polite"></p>
       <button type="button" id="delayPad"><canvas id="delayPic" aria-hidden="true"></canvas><span id="delayNow"></span></button>
-      <div class="go"><button type="button" id="delaySoon">Blossom is early</button><button type="button" id="delayLate">Blossom is late</button></div>
-      <div class="go"><button type="button" class="main" id="delayYes">It fits</button><button type="button" id="delayEye"></button><button type="button" id="delayNo">Cancel</button></div>
+      <div class="go"><button type="button" id="delaySoon" data-t="delay.early">Blossom is early</button><button type="button" id="delayLate" data-t="delay.late">Blossom is late</button></div>
+      <div class="go"><button type="button" class="main" id="delayYes" data-t="delay.fits">It fits</button><button type="button" id="delayEye"></button><button type="button" id="delayNo" data-t="delay.cancel">Cancel</button></div>
     </div>
     <dialog class="toHome" id="toHome" aria-labelledby="toHomeTitle">
-      <h2 id="toHomeTitle">Play in full screen</h2>
-      <p class="lead">On iPhone and iPad this works from the Home Screen:</p>
+      <h2 id="toHomeTitle" data-t="home.title">Play in full screen</h2>
+      <p class="lead" data-t="home.lead">On iPhone and iPad this works from the Home Screen:</p>
       <ol>
-        <li><span>Tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5.5v11h13V10H16M12 15V3M8 7l4-4 4 4"/></svg> in the browser. If you don’t see it, tap <b>⋯</b> first.</span></li>
-        <li><span>Choose <b>Add to Home Screen</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>. You may have to scroll down.</span></li>
-        <li><span>Open <b>Koto</b> from your Home Screen.</span></li>
+        <li><span data-t="home.step1">Tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5.5v11h13V10H16M12 15V3M8 7l4-4 4 4"/></svg> in the browser. If you don’t see it, tap <b>⋯</b> first.</span></li>
+        <li><span data-t="home.step2">Choose <b>Add to Home Screen</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>. You may have to scroll down.</span></li>
+        <li><span data-t="home.step3">Open <b>Koto</b> from your Home Screen.</span></li>
       </ol>
-      <div class="go"><button type="button" class="main" id="playHere">Play here</button><button type="button" id="toHomeBack">Back</button></div>
+      <div class="go"><button type="button" class="main" id="playHere" data-t="home.here">Play here</button><button type="button" id="toHomeBack" data-t="home.back">Back</button></div>
     </dialog>
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="doneOthers" hidden></p>
-      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry">Play again</button><button type="button" id="shareScore"></button><button type="button" id="other">Choose a song</button></div>
+      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry" data-t="done.retry">Play again</button><button type="button" id="shareScore"></button><button type="button" id="other" data-t="done.other">Choose a song</button></div>
       <button type="button" id="concertsHint" hidden></button>
     </div>
     <div class="menu box" id="concerts" role="dialog" aria-labelledby="kc-title" hidden></div>
   </section>
 
   <section class="about" aria-labelledby="how">
-    <h2 id="how">What you are playing</h2>
-    <svg id="picture" viewBox="0 0 1200 250" role="img" aria-label="A koto seen from above: thirteen strings, each over its own white bridge"></svg>
+    <h2 id="how" data-t="about.title">What you are playing</h2>
+    <svg id="picture" viewBox="0 0 1200 250" role="img" data-t-aria-label="about.picture" aria-label="A koto seen from above: thirteen strings, each over its own white bridge"></svg>
     <div class="three">
-      <div><h3>Left hand: bend and touch</h3><p>Pushing a string (押) makes the note rise, and pulling makes it sink. The game does both for you: those are the golden blossoms. In the settings, “Play with one hand” gives you the push, as a long press. Otherwise a long press is a long note: hold until the pink tail ends. In free play you push and pull with the left side of the koto. A light touch in the middle of the string makes it ring like a bell, an octave higher: those are the white blossoms.</p></div>
-      <div><h3>Bridges: tune</h3><p>Each of the 13 strings stands on its own bridge, called a ji. Players slide them to set the notes before every piece.</p></div>
-      <div><h3>Right hand: pluck</h3><p>Thumb, index and middle finger wear small picks called tsume. They pluck close to the right end. For a hissing, windy sound, the side of a pick flicks along the string to the left, over the ridges of the twisted strands (散らし爪, chirashizume). A violet blossom with a tail shows when. For a tremolo the pick runs to and fro on one string, again and again: a green zigzag.</p></div>
+      <div><h3 data-t="about.left.title">Left hand: bend and touch</h3><p data-t="about.left">Pushing a string (押) makes the note rise, and pulling makes it sink. The game does both for you: those are the golden blossoms. In the settings, “Play with one hand” gives you the push, as a long press. Otherwise a long press is a long note: hold until the pink tail ends. In free play you push and pull with the left side of the koto. A light touch in the middle of the string gives a harmonic, a high note like a bell, an octave higher: those are the white blossoms.</p></div>
+      <div><h3 data-t="about.bridges.title">Bridges: tune</h3><p data-t="about.bridges">Each of the 13 strings stands on its own bridge, called a ji (柱). Players slide them to set the notes before every piece.</p></div>
+      <div><h3 data-t="about.right.title">Right hand: pluck</h3><p data-t="about.right">Thumb, index and middle finger wear small picks called tsume. They pluck close to the right end. For the scrape, a hissing, windy sound, the side of a pick flicks along the string to the left, over the ridges of the twisted strands (散らし爪, chirashizume). A violet blossom with a tail shows when. For a tremolo the pick runs to and fro on one string, again and again: a green zigzag.</p></div>
     </div>
-    <p class="note">A koto is about 1.8 metres long and made of light paulownia wood. No recordings are used here: every note is calculated from the strings, bridges and wood.</p>
-    <p class="note">The game counts visits, finished songs and how many people are playing at the moment. Only these numbers are kept: no cookies, no names, no addresses.</p>
+    <p class="note" data-t="about.wood">A koto is about 1.8 metres long and made of light paulownia wood. No recordings are used here: every note is calculated from the strings, bridges and wood.</p>
+    <p class="note" data-t="about.counted">The game counts visits, finished songs and how many people are playing at the moment. Only these numbers are kept: no cookies, no names, no addresses.</p>
   </section>
 
   <section class="lab">
-    <h2>Curious how it works?</h2>
-    <p>The koto lab shows the wood vibrating in 3D and lets you move bridges, change the wood and try the playing techniques.</p>
-    <p class="go"><a class="button" href="lab.html">Open the koto lab</a><a class="button" href="player.html">Hear whole pieces</a></p>
+    <h2 data-t="lab.title">Curious how it works?</h2>
+    <p data-t="lab.text">The koto lab shows the wood vibrating in 3D and lets you move bridges, change the wood and try the playing techniques.</p>
+    <p class="go"><a class="button" href="lab.html" data-t="lab.open">Open the koto lab</a><a class="button" href="player.html" data-t="lab.pieces">Hear whole pieces</a></p>
   </section>
 </main>
 <script>
-  // If the game cannot start, say so instead of leaving buttons that do nothing.
-  { const tell = t => { const k = document.getElementById('keys'); if (!window.kotoGame) k.textContent = `The game could not start: ${t}. Please reload the page or try another browser.`; };
-    addEventListener('error', e => { if (e.message) tell(e.message); else if (e.target.src) tell('a file is missing'); }, true); addEventListener('unhandledrejection', e => tell(e.reason?.message ?? e.reason)); setTimeout(() => tell('loading takes too long'), 25000); }
+  // If the game cannot start, say so instead of leaving buttons that do nothing. The words are those of texts.js (menu.stopped), repeated here because that file may be what is missing.
+  { const words = k => window.kotoTexts?.[k] ?? { 'menu.stopped': 'The game could not start: {why}. Please reload the page or try another browser.', 'menu.stopped.file': 'a file is missing', 'menu.stopped.slow': 'loading takes too long' }[k], tell = t => { const k = document.getElementById('keys'); if (!window.kotoGame) k.textContent = words('menu.stopped').replace('{why}', t); };
+    addEventListener('error', e => { if (e.message) tell(e.message); else if (e.target.src) tell(words('menu.stopped.file')); }, true); addEventListener('unhandledrejection', e => tell(e.reason?.message ?? e.reason)); setTimeout(() => tell(words('menu.stopped.slow')), 25000); }
 </script>
 </body>
 </html>

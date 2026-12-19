@@ -1,10 +1,11 @@
 // Rules of the koto game: songs, which notes the player gets, timing and points. No drawing or sound here, so node can test it.
 import { prepare } from './note-events.js';
+// Names of levels and songs are repeated in texts.js, where the words about them are too (level.easy.about, song.usagi.by, song.usagi.about).
 // Every level uses all 13 strings: string 1 is farthest away, string 13 nearest to the player. reach: how many strings a tap may be off. long: from how many beats on a note is held (a quarter note is one beat, and always a single tap).
 export const LEVELS = {
-  easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, long: 2, perfect: 0.085, good: 0.2, reach: 1, strict: false, about: 'Tune only, a little slower. The string next to it counts too.' },
-  normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, reach: 0, strict: true, more: true, about: 'Two notes at once' },
-  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, reach: 0, strict: true, more: true, rub: true, about: 'Nothing is left out, and it goes a little faster. Where strings are scraped (散らし爪), you do it' },
+  easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, long: 2, perfect: 0.085, good: 0.2, reach: 1, strict: false },
+  normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, reach: 0, strict: true, more: true },
+  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, reach: 0, strict: true, more: true, rub: true },
 };
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1);
 // A scrape (散らし爪, chirashizume): one short flick along two strings. busy: seconds in which the hand has nothing else to do.
@@ -37,37 +38,37 @@ const MOON = 'F#4 .5,F#4 .5,B4 .5,C#5 .5,D5 .5,C#5 .5,B4|', NOW = 'G4 .5,E4 .5,F
 const MUSHI = 'G4 .5,E4 .5,A4 .5,A4 .5,G4 .5,G4 .5,E4|C5 .5,C5 .5,A4 .5,A4 .5,G4,r|', CHIN = 'G4° .5,A4° .5,G4° .5,A4° .5,G4° .5,G4° .5,G4°|';
 const ODE = 'B4,B4,C5,D5|D5,C5,B4,A4|G4,G4,A4,B4|', END = 'A4 1.5,G4 .5,G4 2|';
 export const SONGS = [
-  song({ id: 'usagi', title: 'Usagi', by: 'Traditional', about: 'A rabbit hops as it looks at the full moon.', bpm: 72, bar: 2, times: 2, strings: [64, 57, 59, 60, 62, 64, 65, 69, 71, 72, 76, 77, 81],
+  song({ id: 'usagi', title: 'Usagi', bpm: 72, bar: 2, times: 2, strings: [64, 57, 59, 60, 62, 64, 65, 69, 71, 72, 76, 77, 81],
     tune: 'F4,F4 .5,A4 .5,B4 .5,A4 .5,B4 .5,r .5,F4 .5,F4 .5,F4 .5,A4 .5,B4 .5,A4 .5,B4 .5,r .5,A4 .5,B4 .5,C5 .5,C5 .5,B4 .5,A4 .25,A4 .25,F4 .5,E4 .5,A4 .5,F4 .5,E4,F4 .5,E4 .5,D4,E4 2',
     bass: 'A3|B3|A3|B3|A3|A3|A3|D4|B3' }),
-  song({ id: 'kagome', title: 'Kagome Kagome', by: 'Traditional', about: 'A circle game: guess who stands behind you.', bpm: 66, bar: 2, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
+  song({ id: 'kagome', title: 'Kagome Kagome', bpm: 66, bar: 2, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
     tune: 'A4,A4 .5,B4 .5,A4 .5,A4 .5,A4 .5,r .5,A4 .5,A4 .25,A4 .25,A4 .5,G4 .25,G4 .25,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .5,G4 .5,A4 .5,G4 .5,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .5,A4 .5,A4 .5,B4 .5,A4 .5,A4 .5,A4 .5,r .5,A4 .5,G4 .25,G4 .25,A4 .5,G4 .25,G4 .25,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .25,A4 .25,A4 .25,A4 .25,A4 .5,B4 .5,A4 .75,G4 .25,A4 .5,r .5',
     bass: 'A3|A3|D4|E4|D4|E4|A3|A3|D4|E4|D4|A3' }),
-  song({ id: 'edo', title: 'Edo Lullaby', by: 'Traditional', about: 'An old cradle song from Edo, today Tokyo.', bpm: 70, times: 2, strings: [64, 55, 57, 59, 60, 64, 65, 69, 71, 72, 76, 77, 81],
+  song({ id: 'edo', title: 'Edo Lullaby', bpm: 70, times: 2, strings: [64, 55, 57, 59, 60, 64, 65, 69, 71, 72, 76, 77, 81],
     tune: 'F4 1.5,F4 .5,F4,E4,r .5,F4 .5,A4,F4,E4,r .5,C4 .5,E4 .5,F4 .5,A4,F4 .5,A4 .5,E4 3,r,A3 1.5,A3 .5,B3,A3 .5,B3 .5,r .5,C4 .5,E4,F4,E4,r .5,A3 .5,B3,C4,A3,B3 3,r',
     bass: 'A3|A3|A3|B3|-|A3|-|-' }),
-  song({ id: 'toryanse', title: 'Tōryanse', by: 'Traditional', about: 'A gate game, once heard at many pedestrian crossings.', bpm: 112, strings: [62, 55, 57, 58, 62, 64, 65, 67, 69, 70, 74, 76, 81],
+  song({ id: 'toryanse', title: 'Tōryanse', bpm: 112, strings: [62, 55, 57, 58, 62, 64, 65, 67, 69, 70, 74, 76, 81],
     tune: 'A4 2,A4,G4,A4,A4 .5,G4 .5,E4,~G3 1,A#4,A#4 .5,A#4 .5,D5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4,r,A#4,A#4 1.5,D5 .5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4,~G3 1,F4 1.5,F4 .5,A4,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4,~A3 1,F4 .5,F4,F4 .5,A4 .5,A4 .5,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4,~G3 1,A#4 .5,A#4 .5,A#4 .5,A#4 .5,D5 .5,D5 .5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4 1.5,r .5,F4 .5,F4 .5,F4 .5,F4 .5,F4 .5,A4 .5,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4 2,r .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,G4 .5,A4 .5,A4 .5,A4 .5,G4 .5,D4 .5,D4 .5,E4,r .5,D4 .5,E4 .5,F4 .5,G4 .5,A4 .5,A#4 .5,A4 .5,A#4,D5,E5 .5,D5 .5,A#4,A4,A4 .5,G4 .5,A4 2',
     bass: 'A3 D4|A3 A3|G3 G3|G3 D4|G3 G3|G3 D4|D4 A3|A3 A3|D4 A3|A3 A3|G3 G3|G3 D4|D4 A3|A3 A3|D4 A3|D4 A3|A3 D4|G3 G3|D4 A3' }),
-  song({ id: 'zuizui', title: 'Zui Zui Zukkorobashi', by: 'Traditional', about: 'A quick finger game, and the fastest song here.', bpm: 132, bar: 2, strings: [64, 57, 59, 60, 64, 65, 66, 69, 71, 72, 73, 76, 81],
+  song({ id: 'zuizui', title: 'Zui Zui Zukkorobashi', bpm: 132, bar: 2, strings: [64, 57, 59, 60, 64, 65, 66, 69, 71, 72, 73, 76, 81],
     tune: 'A4 .75,B4 .25,C5 .75,C5 .25,B4 .5,B4 .25,B4 .25,A4 .75,A4 .25,A4 .75,B4 .25,C5 .75,C5 .25,B4,r,A4 .75,A4 .25,F4 .75,E4 .25,A4 .75,A4 .25,B4 .75,B4 .25,E4,C5,B4,A4 .75,A4 .25,B4 1.5,A4 .5,B4 .75,A4 .25,F#4 .75,F#4 .25,F#4,r,B4 .5,B4 .5,B4 .5,B4 .5,B4 .5,B4 .5,C#5 .5,C#5 .5,B4 .5,B4 .5,A4 .5,A4 .5,B4,r,B4 .75,A4 .25,B4 .75,A4 .25,B4,r,A4 .75,B4 .25,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .75,B4 .25,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,B4 .5,C5 .5,C5 .5,B4,C5 .5,B4 .5,A4 2,B4 .5,r 1.5,r .5,B4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,B4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,B4 1.5,A4 .5,B4,r',
     bass: 'A3|E4|A3|E4|A3|A3|A3|E4|E4|B3|B3|E4|E4|E4|E4|E4|E4|A3|A3|A3|A3|A3|E4|A3|E4|E4|A3|A3|A3|E4|E4' }),
-  song({ id: 'furusato', title: 'Furusato', by: 'Teiichi Okano, 1914', about: 'Homesick for the hills and rivers of childhood.', bpm: 84, bar: 3, strings: [62, 55, 57, 59, 62, 66, 67, 69, 71, 72, 74, 76, 79],
+  song({ id: 'furusato', title: 'Furusato', bpm: 84, bar: 3, strings: [62, 55, 57, 59, 62, 66, 67, 69, 71, 72, 74, 76, 79],
     tune: 'G4,G4,G4,A4 1.5,B4 .5,A4,B4,B4,C5,D5 2,r,C5,D5,E5,B4 1.5,C5 .5,B4,A4,A4,F#4,G4 2,r,A4 .5,G4 .5,A4,D4,G4 .5,A4 .5,B4,B4,C5 .5,B4 .5,C5 1.5,E5 .5,D5 .5,C5 .5,B4,r,D5,D5,D5,G4 1.5,A4 .5,B4,C5,C5,A4,G4 2,r',
     bass: 'G3|D4|G3|G3|A3|G3|D4|G3|D4|G3|A3|G3|B3|G3|D4|G3' }),
-  song({ id: 'hotaru', title: 'Hotaru no Hikari', by: 'Auld Lang Syne', about: 'In Japan it is sung at graduations and played when shops close.', bpm: 88, pickup: 1, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
+  song({ id: 'hotaru', title: 'Hotaru no Hikari', bpm: 88, pickup: 1, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
     tune: 'D4|G4 1.5,G4 .5,G4,B4|A4 1.5,G4 .5,A4,B4|G4 1.5,G4 .5,B4,D5|E5 3,E5|D5 1.5,B4 .5,B4,G4|A4 1.5,G4 .5,A4,B4|G4 1.5,E4 .5,E4,D4|G4 3,E5|D5 1.5,B4 .5,B4,G4|A4 1.5,G4 .5,A4,E5|D5 1.5,B4 .5,B4,D5|E5 3,G5|D5 1.5,B4 .5,B4,G4|A4 1.5,G4 .5,A4,B4|G4 1.5,E4 .5,E4,D4|G4 3', bass: 'G3 D4|A3 D4|G3 D4|G3 G3|G3 D4|A3 D4|G3 G3|G3 D4|G3 D4|A3 D4|G3 D4|G3 G3|G3 D4|A3 D4|G3 G3|G3 D4' }),
   // Notations in Japanese Wikipedia (蟲のこゑ, 鉄道唱歌, ソーラン節), read 2026-12-19. The bells in the rests, the rubbing and the bass lines are ours. Mushi no Koe: school songbook of 1910, no author named. Tetsudō Shōka: Ōno Umewaka, died 1920.
-  song({ id: 'mushi', title: 'Mushi no Koe', by: 'School song, 1910', about: 'Crickets sing on an autumn night. Their voices are bells: harmonics.', bpm: 88, times: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
+  song({ id: 'mushi', title: 'Mushi no Koe', bpm: 88, times: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
     tune: `${MUSHI}${CHIN}${MUSHI}${CHIN}G4,E4 .5,A4 .5,G4 .5,G4 .5,E4 .5,E4 .5|C5 .5,C5 .5,B4 .5,A4 .5,G4,C5° .5,E5° .5|C5,B4 .5,A4 .5,G4 .5,G4 .5,E4|A4 .5,A4 .5,G4 .5,G4 .5,C4,E5° .5,C5° .5`, bass: 'C4 G3|A3 C4|-|C4 G3|A3 C4|-|C4 A3|A3 G3|A3 G3|G3 C4' }),
-  song({ id: 'tetsudo', title: 'Tetsudō Shōka', rub: true, by: 'Umewaka Ōno, 1900', about: 'The railway song. You are the steam engine: scrape the strings.', bpm: 100, bar: 2, times: 2, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
+  song({ id: 'tetsudo', title: 'Tetsudō Shōka', rub: true, bpm: 100, bar: 2, times: 2, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
     tune: '~G3 4 4|G4 .75,G4 .25,G4 .75,A4 .25|B4 .75,B4 .25,B4 .75,A4 .25|G4 .75,G4 .25,G4 .75,E4 .25|D4 1.5,r .5|E4 .75,E4 .25,D4 .75,E4 .25|G4 .75,G4 .25,B4 .75,B4 .25|A4 .75,A4 .25,G4 .75,A4 .25|B4 1.5,r .5|~G3 4 4|D5 .75,D5 .25,D5 .75,D5 .25|D5 .75,D5 .25,E5 .75,D5 .25|B4 .75,G4 .25,A4 .75,B4 .25|A4 1.5,r .5|G4 .75,A4 .25,B4 .75,B4 .25|A4 .75,A4 .25,D5 .75,D5 .25|B4 .75,B4 .25,A4 .75,A4 .25|G4 1.5,r .5',
     bass: '-|-|G3 D4|G3 D4|G3 D4|D4 G3|G3 D4|G3 D4|D4 A3|G3 D4|-|-|G3 D4|G3 D4|G3 D4|D4 A3|G3 D4|A3 D4|G3 D4|G3' }),
-  song({ id: 'soran', title: 'Sōran Bushi', rub: true, by: 'Traditional, Hokkaidō', about: 'Herring fishers haul in the net. Each scrape is a pull on the rope, each tremolo a shout.', bpm: 104, bar: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
+  song({ id: 'soran', title: 'Sōran Bushi', rub: true, bpm: 104, bar: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
     tune: '~G3 4 2|G4,A4 .5,C5 .5|E5,D5 .5,C5 .5|E5,D5 .5,C5 .5|D5,C5 .5,G4 .5|A4,C5 .5,G4 .5|*A4 4|~G3 4 2|r .5,D5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,D5 .5,C5 .5,A4 .5|r .5,E4 .5,G4 .5,E4 .5|G4 .5,A4 .5,D5 .5,C5 1.5|D5 .5,E5 .5|C5 .5,D5 .25,C5 .25,A4 .5,G4 .5|~G3 4 2|A4,G4 .5,G4 .5|A4 .5,C5 .5,E5|E5 1.5,G5 .5|D5 .5,C5,G4 .5|*A4 4|~G3 4 2|A4 .5,A4 .5,A4 .75,A4 .25|A4 .5,A4 .5,*A4 4',
     bass: '-|-|C4 G3|A3 E4|A3 E4|G3 C4|A3 E4|A3 A3|A3 A3|-|-|A3 E4|A3 E4|A3 E4|D4 A3|A3 E4|G3 A3|A3 E4|D4 G3|-|-|A3 E4|A3 E4|A3 E4|G3 C4|A3 A3|A3 A3|-|-|A3 E4|A3 A3' }),
   // The tune of the first print of 1901, with its E sharp and its short notes: 中学唱歌, page 75, seen at ne.jp/asahi/sayuri/home/doyobook/doyo00taki.htm on 2026-12-19. Taki died in 1903. Everything around the tune is ours: the moon rises, a plain verse, wind in the empty castle (rubbing), a verse with running notes and bells, and the moon sets.
-  song({ id: 'kojo', title: 'Kōjō no Tsuki', by: 'Rentarō Taki, 1901', about: 'The moon over a ruined castle. The old tune, with our koto part around it.', bpm: 66, strings: [59, 54, 55, 59, 61, 62, 64, 65, 66, 67, 71, 73, 74],
+  song({ id: 'kojo', title: 'Kōjō no Tsuki', bpm: 66, strings: [59, 54, 55, 59, 61, 62, 64, 65, 66, 67, 71, 73, 74],
     tune: `B3 .5,D4 .5,F#4 .5,B4 .5,D5 2|G4 .5,F4 .5,F#4 3|${CASTLE}|r 4|D5 .5,C#5 .5,B4 .5,G4 .5,F#4 .5,F4 .5,F#4|${CASTLE}|B4 .5,F#4 .5,D4 .5,C#4 .5,B3 2|B3 .25,F#4 .25,B4 .25,D5 3.25`,
     more: [
       'r 3,B4 .5,F#4 .5|r 2,B4° .5,F#4° .5,r 1',
@@ -77,15 +78,15 @@ export const SONGS = [
       'r 2.5,F#4 .5,B4° .5,D5° .5|r 2,B4° 2',
     ].join('|'),
     bass: 'B3 F#3|G3 F#3|B3 F#3|G3 F#3|B3 F#3|G3 B3|B3 G3|G3 F#3|B3 F#3|G3 B3|-|G3 F#3|B3 F#3|G3 F#3|B3 F#3|G3 B3|B3 G3|G3 F#3|B3 F#3|G3 B3|G3 F#3|B3 -' }),
-  song({ id: 'ode', title: 'Ode to Joy', by: 'Beethoven, 1824', about: 'Not Japanese, though choirs in Japan sing it every December.', bpm: 104, strings: [62, 55, 57, 59, 62, 66, 67, 69, 71, 72, 74, 76, 79],
+  song({ id: 'ode', title: 'Ode to Joy', bpm: 104, strings: [62, 55, 57, 59, 62, 66, 67, 69, 71, 72, 74, 76, 79],
     tune: `${ODE}B4 1.5,A4 .5,A4 2|${ODE}${END}A4,A4,B4,G4|A4,B4 .5,C5 .5,B4,G4|A4,B4 .5,C5 .5,B4,A4|G4,A4,D4 2|${ODE}${END}`, bass: 'G3|D4|G3|A3|G3|D4|G3|A3 G3|D4|D4|D4|A3|G3|D4|G3|A3 G3' }),
 ];
 // Sakura comes from the demo's own arrangement and opens the list; the short version stops where the sung melody ends.
 export function addSakura(p) {
   const quarter = 60 / 66, times = [...new Set(p.notes.map(n => n.t))].sort((a, b) => a - b); for (const n of p.notes) n.beats = Math.round(((times[times.indexOf(n.t) + 1] ?? n.t + 4 * quarter) - n.t) / quarter * 2) / 2; p.quarter = quarter;      // the arrangement only says when notes start
   const end = p.notes.find(n => n.t > 20 && n.tech === 'harmonic').t, copy = f => p.notes.filter(f).map(n => ({ ...n })), ode = SONGS.findIndex(s => s.id === 'ode');
-  SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', by: 'Traditional, arranged for this page', about: 'Two minutes, with chords and bell-like notes.', notes: copy(() => true) });
-  SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', by: 'Traditional', about: 'The cherry blossom song. The koto bends some notes by itself.', notes: copy(n => n.t < end), seconds: end - 0.5 });
+  SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', notes: copy(() => true) });
+  SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', notes: copy(n => n.t < end), seconds: end - 0.5 });
 }
 // A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.
 export const rubOf = n => n.tech === 'rub' ? { s: n.s, end: .3 } : null;      // end: how long its blossom is. The scrape itself is over in a tenth of a second

@@ -1,4 +1,5 @@
 // Helps to set the sound delay: tap along with the sound, then see whether a blossom and its note come together. Opened from the settings.
+import { t as tr } from './texts.js';
 export const BEAT = .8, MOST = 400; const WARM = 2, NEED = 8, NEAR = .06;
 // How long after its note a tap came, in seconds. t: the tap, counted from the first note. A tap up to .2 s too early still belongs to the coming note.
 export const behind = t => ((t + .2) % BEAT + BEAT) % BEAT - .2;
@@ -12,9 +13,9 @@ export function delayWizard({ st, sound, heard, set, open, shut, volume, stamps,
   const $ = i => document.getElementById(i), box = $('delay'), pad = $('delayPad'), cv = $('delayPic'), g = cv.getContext('2d'), NOTES = 60, NOTE = 6; let step = '', from = 0, start = 0, taps = [], tapped = -1e9, due = 0;
   const beats = () => { start = sound.ctx.currentTime + .7; sound.later({ type: 'song', at0: start, notes: Array.from({ length: NOTES }, (_, k) => ({ type: 'pluck', s: NOTE, vel: .75, opt: {}, t: k * BEAT })) }); };
   const show = s => { step = s; taps = []; box.dataset.step = s; pad.disabled = s !== 'tap';
-    $('delayText').textContent = s === 'tap' ? 'Tap each time you hear the note. Use only your ears. Your taps leave blossoms, and these gather at your delay.' : 'Does the blossom reach the ring just when you hear the note?';
-    $('delayYes').hidden = $('delaySoon').hidden = $('delayLate').hidden = s === 'tap'; $('delayEye').textContent = s === 'tap' ? 'Skip tapping' : 'Tap again'; words(); (s === 'tap' ? pad : $('delayYes')).focus({ preventScroll: true }); beats(); };
-  const words = () => { const ms = Math.round(st.lag * 1000); $('delayNow').textContent = step === 'tap' ? 'Tap here' : `Sound delay: ${ms} ms`; $('delaySoon').disabled = ms >= MOST; $('delayLate').disabled = ms <= 0; };
+    $('delayText').textContent = tr(s === 'tap' ? 'delay.tap' : 'delay.look');
+    $('delayYes').hidden = $('delaySoon').hidden = $('delayLate').hidden = s === 'tap'; $('delayEye').textContent = tr(s === 'tap' ? 'delay.skip' : 'delay.again'); words(); (s === 'tap' ? pad : $('delayYes')).focus({ preventScroll: true }); beats(); };
+  const words = () => { const ms = Math.round(st.lag * 1000); $('delayNow').textContent = step === 'tap' ? tr('delay.tapHere') : tr('delay.now', { ms }); $('delaySoon').disabled = ms >= MOST; $('delayLate').disabled = ms <= 0; };
   const leave = keep => { if (!step) return; step = ''; cancelAnimationFrame(due); sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); sound.later({ type: 'volume', value: volume() }); if (!keep) set(from); shut(); };
   const tap = stamp => { if (step !== 'tap') return; const ago = Math.min(.1, Math.max(0, (performance.now() - stamp) / 1000)), t = heard() + st.lag - ago - start; if (t < -.2) return; taps.push(behind(t)); tapped = performance.now(); const r = measure(taps); if (r.lag !== null) { set(r.lag); show('look'); } };
   const nudge = d => { set(Math.min(MOST, Math.max(0, Math.round(st.lag * 1000) + d))); words(); };
@@ -24,7 +25,7 @@ export function delayWizard({ st, sound, heard, set, open, shut, volume, stamps,
     due = requestAnimationFrame(draw); const D = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W) return; if (cv.width !== Math.round(W * D) || cv.height !== Math.round(H * D)) { cv.width = Math.round(W * D); cv.height = Math.round(H * D); } g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
     if (heard() - start > (NOTES - 1) * BEAT) beats(); const y = H * .5, line = (x0, x1, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); }; g.font = `600 13px ${getComputedStyle(box).fontFamily}`; g.textBaseline = 'middle';
     if (step === 'tap') {
-      const r = measure(taps), x0 = 34, x1 = W - 34, X = v => x0 + (x1 - x0) * Math.min(1, Math.max(0, (v + .1) / .6)); line(x0, x1, 2, '#f3dfba'); g.fillStyle = '#fff1e4'; for (const v of [0, 200, 400]) { g.fillRect(X(v / 1000) - 1, y - 7, 2, 14); text(v ? `${v} ms` : 'No delay', X(v / 1000), y + 34, 'center'); }
+      const r = measure(taps), x0 = 34, x1 = W - 34, X = v => x0 + (x1 - x0) * Math.min(1, Math.max(0, (v + .1) / .6)); line(x0, x1, 2, '#f3dfba'); g.fillStyle = '#fff1e4'; for (const v of [0, 200, 400]) { g.fillRect(X(v / 1000) - 1, y - 7, 2, 14); text(v ? tr('delay.ms', { ms: v }) : tr('delay.none'), X(v / 1000), y + 34, 'center'); }
       taps.slice(-WARM - NEED).forEach((v, i, all) => { const new_ = i === all.length - 1 ? Math.max(0, 1 - (ms - tapped) / 260) : 0; flower(stamps.pink, X(v), y, calm.matches ? 13 : 13 + 9 * new_, .35 + .6 * (i + 1) / all.length); });
       if (r.mid !== null) { g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(X(r.mid), y, 20, 0, 7); g.stroke(); }
       for (let i = 0; i < NEED; i++) { const x = W / 2 + (i - (NEED - 1) / 2) * 24; if (i < r.close) flower(stamps.gold, x, 20, 11); else { g.fillStyle = '#e9a3af'; g.beginPath(); g.ellipse(x, 20, 3.4, 4.6, .3, 0, 7); g.fill(); } }
