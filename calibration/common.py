@@ -18,7 +18,7 @@ def render(f0, params=None, notes=NOTES, secs=11.13, body='mesh', vel=.8, lead=.
 def bands(x, t, T, edges):
     a, n = int(t * FS), int(T * FS); s = x[a:a + n] * np.hanning(n); P = np.abs(np.fft.rfft(s, 8192)) ** 2; f = np.fft.rfftfreq(8192, 1 / FS); return np.array([P[(f >= lo) & (f < hi)].sum() for lo, hi in zip(edges[:-1], edges[1:])])
 _r = np.random.default_rng(11); _n = int(.5*FS); _t = np.arange(_n)/FS
-def _room():                                                                  # same recipe as smallRoom() in demo/app.js
+def _room():                                                                  # same recipe as smallRoom() in docs/app.js
     out = np.zeros((_n, 2))
     for ch in range(2):
         a = np.exp(-2*np.pi*(9000*np.exp(-_t/.12)+700)/FS); r = _r.uniform(-1, 1, _n); y = 0; i0 = int(.006*FS)

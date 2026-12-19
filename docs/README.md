@@ -1,30 +1,32 @@
 # Koto simulator
 
-Run `node demo/serve.mjs` from the project folder, open http://localhost:8123. Physics checks: `cd demo && npm test` (both bodies).
+Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. Physics checks: `cd docs && npm test` (both bodies).
 
 | File | What it does |
 |---|---|
 | `koto-model.js` | Every parameter with an evidence tag: published [P], borrowed [B], assumed [A], fitted [F] |
 | `koto-engine.js` | 13 strings x 2 directions x 2 segments, string stiffness, pick noise, exact two-way bridge solution |
-| `kernel/`, `modal-kernel.js` | Body resonances in WebAssembly SIMD (`node demo/kernel/build.mjs`, needs Apple clang) |
+| `kernel/`, `modal-kernel.js` | Body resonances in WebAssembly SIMD (`node docs/kernel/build.mjs`, needs Apple clang) |
 | `body-mesh.bin` | Precomputed 3-D body: 691 resonances, bridge motion at 62 positions per string, sound to two ears |
 | `koto-processor.js`, `sound.js`, `app.js`, `lab.html`, `style.css` | Audio thread, shared sound path (koto, microphone tone, room, soft limit) and main page |
 | `play.html/.js/.css`, `game-core.js`, `game-stage.js`, `tutorial.js` | The game for everyone: page and modes, rules and songs, picture, lesson |
 | `skins.js` | "Your koto": woods, pictures for the right end, drawn in code. A player's own picture stays in their browser |
 | `tuning.js` | Tuning before a song: slide the bridges until a row of blossoms stands still |
+| `scales.js` | The six scales a player collects, with their texts and songs |
 | `concerts.json/.js/.css` | Koto concerts for visitors in Hungary. Detection by time zone in the browser, nothing is sent. On localhost it always shows. Edit `concerts.json` by hand |
 | `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing |
 | `note-events.js` | What the hands do for one note, shared by the player and the game |
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `quick.js`, `light-sound.js`, `still-view.js` | The light version of the game, for browsers that cannot calculate the koto live: the check, stored notes, the koto as a still picture (WebGL) |
 | `notes.mp3`, `notes-map.json`, `order.json` | Stored notes (`tools/make_notes.mjs`, needs ffmpeg); resonances in the order they are heard (`tools/order_modes.mjs`). Rerun both when the sound model changes |
+| `quality.js` | "Show graphics and sound details" in the menu, or `?debug=1`: high quality or optimized, why, pictures a second, how busy the sound is |
 | `pace.js` | Fewer pixels while the graphics chip is too slow, all of them again later |
 | `tools/publish_copy.py` | Copy for hosts without binary files |
-| `mesh.html/.js` | 3D body and its resonances (WebGPU) |
+| `body-inside.js` | Looking inside in the live 3D view: koto cut open, bricks, air, single resonances |
 | `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (17 MB, all 691 resonances; the game uses `body-glow`, the 117 strongest and only the sides that are seen, 0.36 MB packed) |
 | `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
 | `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`) |
-| `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `demo/tools/even_loudness.mjs` |
+| `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `docs/tools/even_loudness.mjs` |
 | `room.html/.js`, `room-sound.js` | Tatami room read from a video picture, echoes by mirror images |
 
 ## Two bodies
@@ -62,6 +64,7 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.
 - Songs: Sakura (own arrangement), Usagi, Kagome Kagome, Edo Lullaby, Toryanse, Zui Zui Zukkorobashi, Furusato (Okano, 1914), Hotaru no Hikari, Ode to Joy. Melodies after the notations in Japanese Wikipedia, bass lines our own. Composers died before 1956 or are unknown.
 - Tuning: 3, 4 or 6 bridges of the song start 60-150 cents wrong. The blossoms work like a strobe tuner; in tune means within 10, 7 or 5 cents. The bridge then snaps to the exact place. It is skipped when the koto is already in that tuning, and can be turned off.
+- New scales: the first song in a scale opens a card about it, and its tuning cannot be skipped. Finished scales are kept in the browser (`game-scales`). Hirajōshi and Nogijōshi are standard tunings. The others were set for these songs, and their names describe the notes, they are not traditional names of tunings. Background: NDL, japanese-music.com, Koizumi in MTO 30.4. No source was found for how Nogijōshi got its name, so the card says nothing about it.
 - Bridges collide while tuning. One is 17 mm deep with feet 49 mm apart, strings are 17.5 mm apart, so it meets the bridges up to two strings away (where two correct places are closer than 17 mm, the limit is 90% of that gap). A pushed bridge slides along, goes out of tune and has to be tuned again. Simplified to boxes: real feet can interlock a little.
 - Long press = push (押): holding a string for 0.3 s raises it a whole tone until you let go. In songs, about every six seconds where the tune climbs by one or two half tones, the second note is not plucked but pushed from the first; a tail on the blossom shows how long to hold. The tune stays the same, but that note is missing if you let go early. Holding gives 50 extra points.
 - Touch screens: the game lies sideways. The first try on a Pixel 8a with GrapheneOS stuttered without sound; the fix below is not confirmed on a real phone yet.
@@ -70,7 +73,7 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 ## The game on phones
 - The koto stands still, so it is drawn once and kept. Each picture adds only the glow, the strings and the blossoms; nothing is drawn while nothing changes. At most 60 pictures a second on touch screens. The picture equals the old one (under 0.2% of the pixels differ clearly).
 - Phones calculate the 284 resonances heard most (98% of the heard energy, loudness 0.4 dB off) instead of 691. The audio thread measures its own load, drops more when needed and at last changes to the stored notes.
-- Light version: chosen by itself when the browser has no WebAssembly (SIMD), no audio thread, or runs JavaScript without its compiler (more than 20 ns per simple step). GrapheneOS's Vanadium switches the compiler off unless the user allows it for a site, and the iPhone's Lockdown Mode also blocks sound and 3D. `?light=1` and `?light=0` force the choice; `kotoGame.light` in the console says why.
+- Light version: chosen by itself when the browser has no WebAssembly (SIMD), no audio thread, or runs JavaScript without its compiler (more than 20 ns per simple step). GrapheneOS's Vanadium switches the compiler off unless the user allows it for a site, and the iPhone's Lockdown Mode also blocks sound and 3D. `?light=1` and `?light=0` force the choice. The details view (menu, or `?debug=1`) says which way is in use and why.
 - Light sound: 14 stored notes, the nearest one played a little faster or slower. Within about 2.3 dB per third-octave of the live koto. Missing: strings ringing along with each other, and the tone changing with the strength of the pluck. The glow on the wood is simplified too.
 - `still-view.js` repeats the wood and light of `body-view.js` in another shader language: change both together.
 

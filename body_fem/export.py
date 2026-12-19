@@ -1,4 +1,4 @@
-"""Solve, radiate and write what the live demo needs: demo/body-mesh.json + demo/body-mesh.bin"""
+"""Solve, radiate and write what the live demo needs: docs/body-mesh.json + docs/body-mesh.bin"""
 import os; os.environ.setdefault("VECLIB_MAXIMUM_THREADS","1" if __name__!="__main__" else "8"); os.environ.setdefault("OPENBLAS_NUM_THREADS",os.environ["VECLIB_MAXIMUM_THREADS"])
 import json, sys, time, numpy as np; from pathlib import Path; from koto_fem import *; from radiate import surface; from radiate_mps import radiate; from ports import ports
 def main():

@@ -1,4 +1,4 @@
-"""The movable bridge (ji): real outline, its weight, and how it bends and rocks on the koto. Writes demo/ji.js.
+"""The movable bridge (ji): real outline, its weight, and how it bends and rocks on the koto. Writes docs/ji.js.
 Outline: traced from a face-on shop photo of a modern plastic set (normal, small, 13th-string), scaled to the published 57 mm height and 49 mm foot span.
 Depth: published 17 mm at the feet; the narrowing toward the top is set so that the weight matches published weights.
 In-plane motion only (up-down and sideways); flat elements of varying depth; feet stand on springs = the soft wood."""
@@ -54,4 +54,4 @@ if __name__ == '__main__':
                 for c, n in ((1, 'up'), (0, 'side')):
                     L = lump(s, 3e6)[0][n]; a = np.abs(exact(s, 3e6, fr, c)); b = np.abs(1/(L['k']*(1+.05j)-L['m']*(2*np.pi*fr)**2)); print('   one weight on one spring vs full shape,', n, 'dB at', fr.astype(int), np.round(20*np.log10(b/a), 1))
     out = dict(foot=[float(f'{v:.5g}') for v in kfs], table=tab, stand=STAND, outline={k: np.round(outline(k), 5).tolist() for k in KINDS}, depth=FOOT, kindOf=KIND_OF, mass={m: {k: KINDS[k]['g']*MAT[m]['rho']/MAT['plastic']['rho'] for k in KINDS} for m in MAT})
-    Path('../demo/ji.js').write_text('// The real bridge (ji): outline, weight, and its give and moving weight at the string groove against foot stiffness. Written by body_fem/ji.py\nexport const JI = '+json.dumps(out)+';\n'); print('written', STAND)
+    Path('../docs/ji.js').write_text('// The real bridge (ji): outline, weight, and its give and moving weight at the string groove against foot stiffness. Written by body_fem/ji.py\nexport const JI = '+json.dumps(out)+';\n'); print('written', STAND)
