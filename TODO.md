@@ -13,7 +13,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
-- [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 18 seals, and a suggested order of songs
+- [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 19 seals, and a suggested order of songs
 - [ ] Five petals to earn per song
 - [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
 - [ ] Long notes: a tail shows the length. A quarter note is a tap, longer notes are held, letting go early stops the string
@@ -39,6 +39,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
 - [ ] Scenery with more depth, and a scene per season
 - [ ] Better petals, hit effects and end of song
+- [ ] Runs you can see: petals and light grow at ×2, ×3 and ×4, and calm down gently when the run ends
+- [ ] Phone: show the blooming branch while playing. The koto covers it today
+- [ ] Computer: the text "in a row, points ×3" lies on top of the branch
 - [ ] Simple picture without WebGPU that still looks good
 
 **Other features**
