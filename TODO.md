@@ -6,7 +6,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Try the sound on a real iPhone with the ring switch set to silent. The game asks for it already (`navigator.audioSession` in `sound.js`); nobody has heard it yet
 
 ## 2. Game
-- [ ] Say the goal, "make your branch bloom": start screen, first seconds of a song, lesson, result page. On a phone show the bloom next to the points (texts in the plan, section 3)
 - [ ] First minute: play at once, tune one string after the first phrase
 - [ ] Clear up the words, so that people who know neither music nor games understand them. Do it together with the separate text list:
   - One word for each thing, the same everywhere. Today "bells" and "harmonics" are the same thing

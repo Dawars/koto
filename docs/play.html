@@ -26,7 +26,7 @@
     <canvas id="game" aria-label="A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right."></canvas>
     <div class="past" aria-hidden="true"><i id="pastBar"></i></div>
     <div class="hud" id="hud" hidden>
-      <div class="num" data-in="play"><b id="points">0</b><span>points</span></div><div class="num" data-in="play"><b id="streak">0</b><span id="times">in a row</span></div><div class="num time" data-in="play"><b id="left">0:00</b><span>left</span></div>
+      <div class="num" data-in="play"><b id="points">0</b><span>points</span></div><div class="num" data-in="play"><b id="bloomPct">0%</b><span>in bloom</span></div><div class="num" data-in="play"><b id="streak">0</b><span id="times">in a row</span></div><div class="num time" data-in="play"><b id="left">0:00</b><span>left</span></div>
       <p class="chip" id="watching" hidden>The koto plays by itself</p>
       <label class="chip" data-in="free">Tuning <select id="tuning"></select></label>
       <div class="hudbtns"><button type="button" id="mute" aria-pressed="false">Sound on</button><button type="button" id="full" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pause">Pause</button><button type="button" id="skip" hidden>Skip tuning</button><button type="button" id="leave">Back</button></div>
@@ -36,7 +36,7 @@
     <div class="menu" id="menu">
       <div class="col">
         <h1>Play the koto</h1>
-        <p class="lead">Tap each blossom as it reaches its ring, and the koto plays the note.</p>
+        <p class="lead">Tap each blossom as it reaches its ring. Every one you catch helps your branch bloom.</p>
         <div class="go"><button type="button" class="main" id="start">Start</button><button type="button" id="watch">Listen first</button></div>
         <div class="go"><button type="button" id="learn">Learn how</button><button type="button" id="free">Free play</button></div>
         <div class="go"><button type="button" id="learnRub">Advanced: scrape (散らし爪)</button><button type="button" id="style">Your koto</button><button type="button" id="setOpen">Settings</button><button type="button" id="scenesOpen" hidden>Test scenes</button></div>
