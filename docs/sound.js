@@ -18,9 +18,10 @@ function toneFilter(c, [slope, curve]) {
   for (let i = 0; i < n; i++) { let v = 1 * 10 ** (db(1) / 20) / 2; for (let k = 1; k < n / 2; k++) v += 10 ** (db(k * fs / n) / 20) * Math.cos(2 * Math.PI * k * (i - n / 2) / n); h[i] = 2 * v / n * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / n)); }
   const b = c.createBuffer(1, n, fs); b.copyToChannel(h, 0); return b;
 }
+export const EASY = 180;      // to save battery, phones calculate this many resonances: about 15% less work, and the tone is hardly less exact (0.63 instead of 0.54 dB off on average)
 // light: play notes worked out beforehand (light-sound.js). few: on phones, calculate only the resonances that are heard most (order.json).
 export function createSound({ start: first, onmessage, onerror, light = false, few = 0 }) {
-  const q = { ctx: null, node: null, tone: null, room: 0.55, ready: null }; let wet, conv, filter, flat, gainFilter, trim, watcher = null, keep = null, telling = false, soft = null, loud = 1; const lengths = [];
+  const q = { ctx: null, node: null, tone: null, room: 0.55, ready: null }; let wet, conv, filter, flat, gainFilter, trim, watcher = null, keep = null, telling = false, soft = null, loud = 1, easy = false; const lengths = [];
   const route = () => { if (!q.ctx) return; const on = q.tone && (Math.abs(q.tone[0]) + Math.abs(q.tone[1]) > 0.05); if (on) filter.buffer = null, filter.buffer = toneFilter(q.ctx, q.tone); const t = q.ctx.currentTime; gainFilter.gain.setTargetAtTime(on ? 1 : 0, t, 0.02); flat.gain.setTargetAtTime(on ? 0 : 1, t, 0.02); };
   q.begin = () => q.ready ??= (async () => {
     try {
@@ -32,7 +33,7 @@ export function createSound({ start: first, onmessage, onerror, light = false, f
       flat = new GainNode(c); gainFilter = new GainNode(c, { gain: 0 }); filter = new ConvolverNode(c, { disableNormalization: true }); conv = new ConvolverNode(c, { buffer: q.roomBuffer?.(c) ?? smallRoom(c), disableNormalization: true }); wet = new GainNode(c, { gain: q.room });
       const out = new GainNode(c, { gain: 0.25 }), curve = Float32Array.from({ length: 4097 }, (_, i) => { const x = (i / 2048 - 1) * 4, a = Math.abs(x); return a < 0.7 ? x : Math.sign(x) * (0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); }); out.connect(new WaveShaperNode(c, { curve })).connect(c.destination);   // koto and room together never clip
       trim = q.bus = new GainNode(c, { gain: q.trim ?? 1 }); q.node?.connect(trim); trim.connect(flat); trim.connect(filter).connect(gainFilter); for (const s of [flat, gainFilter]) { s.connect(out); s.connect(conv); } conv.connect(wet).connect(out); route();
-      if (light) await toLight(); else { q.node.port.postMessage({ type: 'set', params: o.params }); q.node.port.postMessage({ type: 'volume', value: o.volume }); } await Promise.race([going, new Promise(r => setTimeout(r, 400))]);
+      if (light) await toLight(); else { q.node.port.postMessage({ type: 'set', params: o.params }); q.node.port.postMessage({ type: 'volume', value: o.volume }); if (easy) q.thrift(true); } await Promise.race([going, new Promise(r => setTimeout(r, 400))]);
     } catch (e) { q.ready = null; onerror?.(`Sound could not start: ${e.message}`); throw e; }
   })();
   // Plays calculated notes instead: from the start, or when the audio thread says that it cannot keep up.
@@ -44,6 +45,7 @@ export function createSound({ start: first, onmessage, onerror, light = false, f
   q.later = m => { post(m); };                     // changes before the first note are picked up at start
   q.watch = (f, only = null) => { watcher = f; keep = only; q.node?.port.postMessage({ type: 'watch', on: !!f, keep }); };           // live pictures of the vibration for body-view.js
   q.report = on => { telling = on; q.node?.port.postMessage({ type: 'report', on }); };      // how busy the audio thread is: q.work (1 = all the time it has) and q.count (resonances), every two seconds of sound
+  q.thrift = on => { easy = on; q.node?.port.postMessage({ type: 'few', n: on ? EASY : 0 }); };
   q.setRoom = v => { q.room = v; if (wet) wet.gain.setTargetAtTime(v, q.ctx.currentTime, 0.02); };
   q.setRoomShape = make => { q.roomBuffer = make; if (conv) { conv.buffer = make?.(q.ctx) ?? smallRoom(q.ctx); } };
   q.setTrim = v => { q.trim = v ?? 1; if (trim) trim.gain.setTargetAtTime(q.trim, q.ctx.currentTime, 0.02); };   // evens out the loudness of the fitted kotos

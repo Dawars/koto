@@ -40,16 +40,20 @@ class KotoProcessor extends AudioWorkletProcessor {
     else if (m.type === 'volume') this.volume = m.value;
     else if (m.type === 'watch') { this.watch = m.on; this.keep = m.keep ?? null; this.map = null; this.still = false; }
     else if (m.type === 'spare') this.spare = m.a;
+    else if (m.type === 'few') { this.want = m.n; this.fit(); }
     else if (m.type === 'silence') { this.queue = []; e.silence(); }
   }
+  // Phones: as many resonances as wanted (saving battery) and as the device can do. Fewer at once, more only while no string sounds.
+  fit() { if (!this.order || this.e.body.kind !== 'mesh') return; const K = Math.min(this.order.length, this.want || 1e9, this.most || 1e9), e = this.e; this.wider = K > e.K; if (K === e.K || this.wider && !e.asleep) return; e.burst = null; if (this.wider) e.useBody({ ...this.bodies.mesh, modes: this.bodies.mesh.modes.slice(0, K) }); else e.shrink(K); this.map = null; this.wider = false; }
   // Phones: measures how long the work takes (the clock here counts whole milliseconds, so over two seconds) and drops the quietest resonances when it is too much. Says so when even that does not help.
   balance() {
-    const load = this.busy / (this.blocks * 128 / sampleRate * 1000); this.busy = this.blocks = 0; if (this.report) this.port.postMessage({ work: load, K: this.e.K }); if (!this.order) return; if (load < .6) { this.bad = 0; return; } const K = this.e.K; if (K > 60) { const n = Math.max(60, Math.round(K * Math.min(.7, .5 / load))); this.e.burst = null; this.e.shrink(n); this.map = null; } else if (load > .85 && ++this.bad > 1) { this.bad = -1e9; this.port.postMessage({ slow: load }); }
+    const load = this.busy / (this.blocks * 128 / sampleRate * 1000); this.busy = this.blocks = 0; if (this.report) this.port.postMessage({ work: load, K: this.e.K }); if (!this.order) return; if (load < .6) { this.bad = 0; return; } const K = this.e.K; if (K > 60) { const n = Math.max(60, Math.round(K * Math.min(.7, .5 / load))); this.most = n; this.fit(); } else if (load > .85 && ++this.bad > 1) { this.bad = -1e9; this.port.postMessage({ slow: load }); }
   }
   // Where each calculated resonance goes in the list that the picture wants: all of them in their usual order, or only those in `keep`.
   places() { if (!this.order && !this.keep) return null; return this.map ??= Int32Array.from({ length: this.e.K }, (_, j) => { const k = this.order ? this.order[j] : j; return this.keep ? this.keep.indexOf(k) : k; }); }
   process(_, [[L, R]]) {
     if (this.over) return false; const t0 = this.order || this.report ? Date.now() : 0;
+    if (this.wider && this.e.asleep) this.fit();
     while (this.queue.length && this.queue[0].at <= currentTime) { const n = this.queue.shift(); this.run(n); this.port.postMessage({ played: n.s, left: this.queue.length }); }
     const r = R ?? L, e = this.e, n = L.length;
     if (this.watch && n === 128) {                                              // 23 times a second: a burst of 8 blocks (21 ms) of the body's movement, then the waves on the strings

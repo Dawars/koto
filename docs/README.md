@@ -27,6 +27,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `settings.js` | The settings panel, from the menu or a pause: one hand, perfect-score demo, volume, sound delay, text size, graphics and sound quality, battery, motion |
 | `alive.js` | Notices that a phone's browser killed the page while it was on screen; the next start is the light version, after a second time also without 3D. The menu says so and offers the full version again |
 | `quality.js` | "Show graphics and sound details" in the settings, or `?debug=1`: high quality or optimized, why, pictures a second, how busy the sound is |
+| `saver.js` | Notices that the device saves battery: 30 pictures a second with little work (Low Power Mode in Safari), or a battery below 20% where the browser tells. The game then draws 30 pictures a second, 1.5 instead of 2 dots per point, keeps the menu still and, on phones, calculates 180 instead of 284 resonances. The switch in the settings overrules it; on GrapheneOS it is the only way |
 | `pace.js` | Fewer pixels while the graphics chip is too slow, all of them again later |
 | `tools/publish_copy.py` | Copy for hosts without binary files |
 | `body-inside.js` | Looking inside in the live 3D view: koto cut open, bricks, air, single resonances |

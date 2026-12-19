@@ -34,8 +34,9 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
   A.show = (name, jump = calm.matches) => { A.name = name; A.want = looks[name](); if (jump || !A.look) A.look = { ...A.want }; }; A.dress = (wood, art, own) => { A.skin = [WOODS[wood], art === 'none' ? null : drawArt(art, own)]; (A.view ?? A.pic)?.skin(...A.skin); painted = ''; }; A.lengths = L => { if (A.L && A.name === 'tune' && L.some((v, s) => v !== A.L[s])) slidAt = performance.now(); A.L = L; (A.view ?? A.pic)?.lengths(L); if (!A.view && !A.pic) painted = ''; };
 
   // ---- sky, sun, hills and the cherry branch whose buds open as you play ----
+  let easy = false; const sharp = () => Math.min(easy ? 1.5 : 2, devicePixelRatio || 1); A.thrift = on => { easy = on; A.size(); };      // a little softer to save battery: 1.5 instead of 2 dots per point
   A.size = () => {
-    const r = { width: sky.clientWidth, height: sky.clientHeight }; if (!r.width || (back && r.width === A.W && r.height === A.H)) return; A.D = Math.min(2, devicePixelRatio || 1); A.W = r.width; A.H = r.height; for (const c of [sky, top]) { c.width = Math.round(A.W * A.D); c.height = Math.round(A.H * A.D); } back = document.createElement('canvas'); back.width = sky.width; back.height = sky.height; scene(back.getContext('2d')); painted = ''; if (top3 !== A.D) { top3 = A.D; still = createPace(A.D); motion = createPace(A.D); } if (A.name) A.show(A.name, true);
+    const r = { width: sky.clientWidth, height: sky.clientHeight }; if (!r.width || (back && r.width === A.W && r.height === A.H && sharp() === A.D)) return; A.D = sharp(); A.W = r.width; A.H = r.height; for (const c of [sky, top]) { c.width = Math.round(A.W * A.D); c.height = Math.round(A.H * A.D); } back = document.createElement('canvas'); back.width = sky.width; back.height = sky.height; scene(back.getContext('2d')); painted = ''; if (top3 !== A.D) { top3 = A.D; still = createPace(A.D); motion = createPace(A.D); } if (A.name) A.show(A.name, true);
   };
   function scene(c) {
     const { W, H } = A, u = Math.max(W, 700); c.scale(A.D, A.D); const f = c.createLinearGradient(0, 0, 0, H * .5); f.addColorStop(0, '#f2b3c0'); f.addColorStop(1, '#fde6dc'); c.fillStyle = f; c.fillRect(0, 0, W, H); c.fillStyle = '#e8574a'; c.beginPath(); c.arc(W * .7, H * .2, Math.min(W, H) * .11, 0, 7); c.fill();
@@ -89,8 +90,8 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
       if (P.labels) { c.fillStyle = hit > .3 ? '#1d1b3a' : '#fff7ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `600 ${Math.max(11, Math.min(18, h * .72))}px ${FONT}`; c.fillText(P.labels[l], rx, y0 + h / 2 + 1); }
     };
     if (P.rings) {      // the thirteen rings stay the same most of the time: kept as one small picture
-      const key = `${A.look.s} ${A.look.x} ${A.look.y} ${A.look.p} ${P.labels?.length} ${A.D}`, x = Math.floor(rx - 50), y = Math.floor(rows[0] - 24), w = 100, h = Math.ceil(rows[12] - rows[0] + 48);
-      if (A.moving || !Number.isInteger(A.D) || A.down.some(d => ms - d < 180)) for (let l = 0; l < NS; l++) disc(o, l);
+      const key = `${A.look.s} ${A.look.x} ${A.look.y} ${A.look.p} ${P.labels?.length} ${A.D}`, even = v => 2 * Math.floor(v / 2), x = even(rx - 50), y = even(rows[0] - 24), w = 102, h = even(rows[12] - rows[0] + 52);
+      if (A.moving || !Number.isInteger(2 * A.D) || A.down.some(d => ms - d < 180)) for (let l = 0; l < NS; l++) disc(o, l);
       else { if (key !== ringKey) { ringKey = key; ringPic.width = w * A.D; ringPic.height = h * A.D; const c = ringPic.getContext('2d'); c.setTransform(A.D, 0, 0, A.D, -x * A.D, -y * A.D); for (let l = 0; l < NS; l++) disc(c, l); } o.drawImage(ringPic, x, y, w, h); }
     }
     P.extra?.(o, A, ms); if (cheered) cheer(ms, left, rx, rows); const size = Math.min(34, gap * .92), small = A.look.s < 900 ? Math.max(.55, A.look.s / 900) : 1, seen = []; for (const b of P.blossoms ?? []) { const z = (b.t - P.t) / P.speed; if (z > SPAN + .3) break; if (z < -.3 || b.state === 'perfect' || b.state === 'good') continue; seen.push([b, z]); }
