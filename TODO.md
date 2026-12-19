@@ -4,7 +4,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 ## 1. Repairs first
 - [ ] Try the sound on a real iPhone with the ring switch set to silent. The game asks for it already (`navigator.audioSession` in `sound.js`); nobody has heard it yet
-- [ ] Title, text and picture for shared links (preview cards in chat apps)
 
 ## 2. Game
 - [ ] Say the goal, "make your branch bloom": start screen, first seconds of a song, lesson, result page. On a phone show the bloom next to the points (texts in the plan, section 3)
