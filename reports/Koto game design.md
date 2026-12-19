@@ -22,15 +22,16 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 |---|---|---|---|
 | 1. Repairs | Stray taps count. Sound on an iPhone set to silent. Preview cards in chat apps | `game-core.js`, `sound.js`, `index.html`, `play.html`, tests | small |
 | 2. First minute | Play at once, then tune one string | `play.html/.js`, `tutorial.js`, `tuning.js` | medium |
-| Test | Five friends, own phones (section 9) | none | small |
+| Test | Five friends, own phones (section 10) | none | small |
 | 3. Challenge link | Replay in the link, ghost, results side by side, text result, send back | new `replay.js`, `game-core.js`, `game-stage.js`, `play.js`, new pages in `docs/c/` | large |
 | 4. Petals and song order | Five marks per song, songs ask only for what was taught | `game-core.js`, `play.js`, `play.css` | medium |
 | 5. Slides and pairs | First two new techniques | `game-core.js`, `game-stage.js`, `play.js`, `tutorial.js` | medium |
-| 6. Left hand | Pushing before the pluck, harmonics | same as step 5, new note lists | large |
-| 7. Pull and vibrato | The remaining left-hand sounds | same as step 5 | medium |
-| 8. By ear | Tuning with the blossoms hidden, hearing check | `tuning.js`, `play.js` | medium |
-| 9. Daily phrase | Same 20 to 30 seconds for everybody each day | `play.js`, new `daily.js` | small |
-| 10. Later | Seasons, class page, short video | `game-stage.js`, new files | small, medium, large |
+| 6. Duets | A second koto plays the other part (section 8) | `game-core.js`, `light-sound.js`, `game-stage.js`, `play.js`, new note lists | medium |
+| 7. Left hand | Pushing before the pluck, harmonics | same as step 5, new note lists | large |
+| 8. Pull and vibrato | The remaining left-hand sounds | same as step 5 | medium |
+| 9. By ear | Tuning with the blossoms hidden, hearing check | `tuning.js`, `play.js` | medium |
+| 10. Daily phrase | Same 20 to 30 seconds for everybody each day | `play.js`, new `daily.js` | small |
+| 11. Later | Seasons, class page, short video | `game-stage.js`, new files | small, medium, large |
 
 **The first ten things a player meets**
 
@@ -75,6 +76,7 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 - **Session 1, about five minutes:** the first minute, one bridge, whole Sakura on Easy, challenge button.
 - **Session 2:** one question from last time ("Tap string 七"), then Kagome Kagome with a new scale and one slide. Afterwards Hotaru no Hikari in the same scale, with pairs.
 - **Session 3:** Usagi, a new scale and the push. Then Sakura again, where the player now does the push the koto did alone before. Seeing an old song open up is the best proof of progress [J].
+- **After that:** the first duet, as soon as a song goes well on Normal (section 8).
 
 Songs stay open from the start, as now. "Next" only suggests an order. A sense of choice, of getting better and of contact with others each predicted enjoyment and wish to play on ([Ryan, Rigby and Przybylski, 2006](https://www.doi.org/10.1007/S11031-006-9051-8)) [S].
 
@@ -216,7 +218,74 @@ I counted this layout for all songs, without nickname and earlier rounds. Sakura
 
 **Where it could spread** [J]: koto teachers (a link to send before a first lesson), school music lessons, Japanese culture groups and the organisers already in `concerts.json`, cherry blossom festivals. Have the challenge link ready by early March. Show concerts after a finished song, when interest is highest, not only below the game.
 
-## 8. The tutorial, word for word
+## 8. Dual play: a second koto
+
+You play one part, and a second koto plays the other in the background. When duets open is decided (section 12), the rest is a proposal. Nothing is built. Koto music has its own words for this: the main part is 本手 (honte), and a second part written to go with it is 替手 ([kaede](https://kotobank.jp/word/%E6%9B%BF%E6%89%8B-43206)) [S].
+
+**How it differs from today.** On Easy the koto already plays the low notes you leave out. They come from your own strings, so they feel like your own left hand [J].
+
+| | Today | Duet |
+|---|---|---|
+| Who plays the rest | Your koto, by itself | Another koto, beside you |
+| What it plays | Notes left out of your part | A part of its own, with its own tune |
+| Harder level | It plays less, on Every note nothing | It always plays its whole part |
+| Same string in both parts | One note cuts off the other | Both ring |
+| What you learn | Your notes | Keeping your part while somebody plays another |
+
+One rule keeps this clear: **in a duet, your own koto never plays by itself.** Every sound from it is yours.
+
+**When it comes.** Duet is a fourth choice next to Easy, Normal and Every note. It opens for a song once you have 85% in bloom on Normal, so you know your part before somebody joins. The songs themselves stay open for everybody. "Watch" plays any duet from the start, so people can hear what waits for them. A duet link from a friend also opens it. Timing is judged as on Normal.
+
+**Three kinds, from easy to hard**
+
+1. **Echo.** Both play the same tune, one a little later. Nothing new to learn. First you lead, then you follow, which is harder.
+2. **Tune and second voice.** You have the tune, the other koto weaves around it. Then you swap.
+3. **Two sections at once.** The sections of old pieces like Rokudan have the same length, so players could [combine different ones](https://www.ndl.go.jp/kaleido/entry/24/1.html). The word is 段合せ [S].
+
+**First songs**
+
+| Order | Song | Why | Work |
+|---|---|---|---|
+| 1 | Hotaru no Hikari, echo | No half steps in its scale. With the second koto two bars (5.5 seconds) later, 2 of 53 moments have neighbouring notes together, none a half step apart [C]. Not listened to yet | Small, the same notes again |
+| 2 | Sakura, second voice | Everybody's first song comes back as something new. Japanese textbooks have it [for two kotos](https://www.pref.hiroshima.lg.jp/uploaded/attachment/34691.pdf) [S] | New second voice, written by us |
+| 3 | Edo Lullaby, answers | Its tune rests three times for over three seconds [C]. The second koto answers there | A few new phrases |
+| 4 | Furusato, second voice | Slow, and its scale has all seven notes, so there is room for a real second tune [J] | New second voice, written by us |
+| Far goal | Rokudan, two sections at once | The real tradition | A clean note list. Ours comes from recordings and has gaps |
+
+Only free tunes, and only second voices we write ourselves. A teacher should hear them before release.
+
+**Sound.** The player's koto stays in the middle. The second sits to one side, at about half the loudness, a little darker and with more room sound, as if a few steps away. One setting: soft, equal, off. On a phone speaker the two sides hardly differ, so loudness and tone must do the work [J].
+
+**Picture.** A second, dimmer koto lies behind yours, at the top edge. Its strings glow when they are plucked, and a few pale petals drift off. No blossoms, rings or numbers on it, so nothing there looks like something to tap. If a phone has no room, the second koto becomes a thin strip with 13 lines. The koto bodies stay still, as decided.
+
+**When the player misses**
+
+- The second koto plays on. It does not wait, get quieter or sound annoyed. The gap is audible, and that is the lesson.
+- After four misses in a row it plays the next bar a little louder, and one blossom shines: "Come back in here."
+- Points and bloom count as in every song. One extra line shows the ensemble: "Together: 18 of 24", the moments where both kotos play and your tap was perfect.
+
+**Before the first duet,** about ten seconds: the second koto plays three notes, you play them back, and it waits for you. Words: "Listen." "Now you." "Now both."
+
+**Swapping.** In a Japanese lesson plan, pairs play Sakura together and [swap tune and second voice halfway](https://www.zen-on.co.jp/pdf/bkc0201.pdf) [S]. Koto players also swap sections and play again, called [段返し](https://kotobank.jp/word/%E6%AE%B5%E8%BF%94%E3%81%97-94899) [S]. So the result page offers "Swap parts". The best version [J]: the second koto then plays **your own first take**, with its small delays. You play a duet with yourself. Whoever has played both parts gets two birds on that song's branch.
+
+**With a friend.** The challenge link already holds every tap. Add one character for the part, and the friend's koto becomes the second koto. The button says "Play with me" instead of "Beat me". Your friend hears you, missed notes included, plays the other part and sends it back. Then both of you can listen to the whole duet. Competing stays possible: same part, same second koto, compare points. Playing at the same moment over the internet would need a server and suffers from delay, so no.
+
+**Cost on phones.** I ran Hotaru no Hikari through the sound engine on a computer, with all resonances. Only the ratio matters.
+
+| Way | Work for the sound | Good | Bad |
+|---|---|---|---|
+| Second simulated koto, as in the piece player | 61% instead of 31% of one processor core, so double [C] | Best sound | Too much for many phones |
+| **Stored notes** (`light-sound.js`) | Hardly any [J] | Exists already, with pushes. Same on every device. Can play a friend's part | 0.4 MB more to load, only for a duet. Strings do not ring along, and the tone does not change with strength |
+| Second part on the same koto | None, 31% [C] | Nothing to load | Sounds like one koto. In the echo, both parts meet on one string within 1.2 seconds in 15 of 53 moments and cut each other off [C] |
+| One finished sound file per song | Hardly any | Simple | One file per song and speed, and no friend's part |
+
+My choice is **stored notes everywhere, computers included.** One way to build and test, and what is missing is hard to hear in a quiet koto in the background [J, needs a listening test]. A simulated second koto can come later as an extra for fast computers.
+
+**Build.** Step 6 needs the 85% mark from step 4. It comes before the left hand, because that step should wait for a teacher and this one does not. First part: Hotaru no Hikari as an echo, with sound and picture. Second part: Sakura with swapping. Third: a friend's part, which needs the link from step 3.
+
+**Check with players:** can they hear which koto is theirs? Do they lose their part when the second koto enters? Do they ask to play it again?
+
+## 9. The tutorial, word for word
 
 The present lesson has up to about 25 words per step [C]. This one aims for eight. Each step ends when the player has done it. Nobody has to press "Next", and "Skip" is always there.
 
@@ -241,7 +310,7 @@ Hints appear only for a player who needs them: "A little later." "A little earli
 - **Push after:** "Tap, hold, and hear it rise." Then "On a real koto, your left hand does this."
 - **Push before:** "This side is your left hand." Then "Left hand first. Then pluck."
 
-## 9. What to measure, and tests with five friends
+## 10. What to measure, and tests with five friends
 
 **No tracking.** The browser keeps a small local list: steps finished, songs played, petals, ear results. A page "What this browser remembers" shows it, with "Copy" and "Delete". Friends who want to help paste it into a message.
 
@@ -259,7 +328,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 
 **After step 3:** each friend sends one challenge to somebody you do not know. Count the links that come back. **A week later:** ask for string 七, and which of two recordings is Hirajōshi.
 
-## 10. Ideas rejected, and why
+## 11. Ideas rejected, and why
 
 - **World leaderboard.** Needs a server, invites cheating, and tells most people that they are bad.
 - **Daily streaks, lives, energy, reminders.** They work through fear of loss.
@@ -271,8 +340,18 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 - **Listening through the microphone to a real koto.** Different audience. The player page already reads recordings.
 - **Modern pieces.** Rights.
 
-## 11. Questions for you
+## 12. Decisions and open questions
+
+**Decided**
+
+| Date | Decision |
+|---|---|
+| Before this plan | The koto lies horizontally, and the game runs sideways on a phone. All 13 strings can be played. Mainly Japanese songs. Every new scale has a mandatory tuning. The koto body does not move in the game, only a glow |
+| 19 December 2026 | The game gets dual play: a second koto plays in the background while the player plays their own part. Probably in later levels |
+| 19 December 2026 | Duets open song by song: a song's duet opens once the player has 85% in bloom on Normal. Not one late chapter for all duets |
+
+**Open**
 
 1. May the very first tuning move from before Sakura to after its first phrase, with one bridge? All later scales would stay mandatory, as you asked.
-2. Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build steps 6 and 7?
+2. Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build steps 7 and 8?
 3. Which languages after English: Hungarian, Japanese, both, or none? Short on-screen words make this cheap now and dearer later.
