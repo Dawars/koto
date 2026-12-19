@@ -30,6 +30,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | 6. Slides and pairs | Two techniques for the right hand. Slides in both Sakura versions and Kagome Kagome | same as step 5, note lists | medium |
 | 7. Duets | A second koto plays the other part (section 8) | `game-core.js`, `light-sound.js`, `game-stage.js`, `play.js`, new note lists | medium |
 | 8. Advanced techniques | Pushing before the pluck, harmonics, exact depth, scrape, tremolo, vibrato last | same as step 5, new note lists | large |
+| 8b. Sakura, storm | One very hard song that is fun to watch and to film (section 7). Needs slides, scrape and tremolo, and the replay from step 3 | new note list, `game-core.js`, `game-stage.js`, `play.js` | medium |
 | 9. Hearing check | Two plucks, which is higher? Saved and repeated after some weeks | `play.js` | small |
 | 10. Daily phrase | Same 20 to 30 seconds for everybody each day | `play.js`, new `daily.js` | small |
 | 11. Later | Seasons, class page, short video, MIDI keyboards (end of section 4) | `game-stage.js`, new files | small, medium, large |
@@ -488,6 +489,34 @@ I counted this layout for all songs, without nickname and earlier rounds. Sakura
 2. **The picture** of your own koto. Exists already.
 3. **A 10 to 15 second video** made from the replay. iPhones can record in the browser [since iOS 14.3](https://webkit.org/blog/11353/mediarecorder-api/) [S], but mixing our picture layers is a large job. Later.
 
+**Sakura, storm: one song to show off.** A very hard version of Sakura that people want to watch, film and try. Everybody knows the tune, so everybody can see how far it is from the easy version. The notes are our own arrangement.
+
+How fast is hard? I counted the blossoms on "Every note" [C]. The limit for the storm is my guess and needs a test on a phone:
+
+| Song | On average | Busiest five seconds |
+|---|---|---|
+| Sakura | 1.3 a second | 1.8 a second |
+| Zui Zui Zukkorobashi, the fastest today | 5.0 a second | 6.2 a second |
+| Sakura, storm [J] | about 4 a second | about 8 a second |
+
+It takes about 75 seconds [J]:
+
+| Part | Seconds | What happens |
+|---|---|---|
+| 1. Calm | 10 | The tune as everybody knows it, one string at a time |
+| 2. Wind | 15 | Low notes join in, with pushes and pairs |
+| 3. Gusts | 20 | Faster. Slides across all strings between the lines of the tune |
+| 4. Still | 8 | Nearly silent: three harmonics and one long note |
+| 5. Storm | 17 | Fast runs, tremolo, scrapes, slides both ways |
+| 6. Last petal | 5 | One big slide, then the last note of the tune alone |
+
+- **Big sound from few movements.** One slide sounds up to 13 strings and one tremolo a whole swarm of notes. So it looks and sounds wilder than it is, and two thumbs can do it.
+- **The picture follows the playing.** The longer the run, the more petals blow across the screen. A miss calms the wind. Nothing flashes, and people who have asked their device for less motion get less of it.
+- **Made for filming.** A replay without buttons or numbers, from the same link as the challenge. People record their screen. Our own video export stays a later step.
+- **Open to everybody,** like all songs, with "Watch" beside "Play". It has one level only, and no seal depends on it.
+- **Practise one part** at a slower speed, or nobody gets past the gusts.
+- **Rule before release:** somebody has played it to the end on a phone, at full speed, with at least 85% in bloom. If nobody can, it gets easier.
+
 **Preview cards.** Chat apps read the page, not the part after `#`, so the card cannot show a score. Make one tiny page per song (`docs/c/sakura/index.html`) with its own title and picture, which then opens the game, as `index.html` does today. The score goes in the message text. WhatsApp asks for [title, description and address tags, and a picture under 600 KB](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/) [S]. Keep it under 300 KB, since [larger ones reportedly vanish](https://phabricator.wikimedia.org/T295521) [S].
 
 **Where it could spread** [J]: koto teachers (a link to send before a first lesson), school music lessons, Japanese culture groups and the organisers already in `concerts.json`, cherry blossom festivals. Have the challenge link ready by early March. Show concerts after a finished song, when interest is highest, not only below the game.
@@ -675,6 +704,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Tuning should get harder as the game goes on and ask for skill. The eight skills in section 5 are a proposal |
 | 19 December 2026 | Real mishaps belong in the game: a bridge that falls over with a big boom, and dropping a pick. The sounds are simulated in the sound session. The rules in section 4 are a proposal |
 | 19 December 2026 | Nothing physical is made for the game: no budget for it, and times have changed since Guitar Hero |
+| 19 December 2026 | One very hard version of Sakura comes into the game, to show off and to film, some time after the challenge links. The parts and speeds in section 7 are a proposal |
 
 **Open**
 

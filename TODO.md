@@ -21,6 +21,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
 - [ ] Record your own song in free play and send it inside the link: listen, play it as a level, answer (plan, section 7)
+- [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
 - [ ] A look that is not pink everywhere: choose one of the four tried looks, notes as round crests, cherry blossoms only for Sakura (plan, section 6)
 - [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 19 seals, and a suggested order of songs
 - [ ] Five petals to earn per song
