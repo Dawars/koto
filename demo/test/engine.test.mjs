@@ -1,7 +1,7 @@
 // Physics checks for the koto engine. Run: npm test
 import { readFileSync } from 'node:fs';
 import { KotoEngine as Engine } from '../koto-engine.js';
-import { NS, TUNINGS, D4, lossFilter, lengthFor, inharmonicity, meshBody, sketchBody } from '../koto-model.js';
+import { NS, TUNINGS, D4, lossFilter, lengthFor, inharmonicity, jiBody, meshBody, sketchBody } from '../koto-model.js'; import { JI } from '../ji.js';
 const file = readFileSync(new URL('../body-mesh.bin', import.meta.url)), bodies = { mesh: meshBody(file.buffer.slice(file.byteOffset, file.byteOffset + file.length)), sketch: sketchBody() };
 let current = 'mesh'; class KotoEngine extends Engine { constructor(fs, o = {}) { super(fs, { body: bodies[current], ...o }); } }
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
@@ -31,6 +31,9 @@ const fs = 48000;
 }
 { const e = new KotoEngine(fs); for (const s of [1, 6, 10]) e.pluck(s); render(e, 0.05); let prev = e.stringEnergy(), up = 0; const E0 = prev; for (let i = 0; i < 400; i++) { render(e, 0.01); const x = e.stringEnergy(); if (x > prev * (1 + 1e-9)) up++; prev = x; }
   console.log('string energy J', E0.toExponential(2), '->', prev.toExponential(2), 'rises', up); ok(prev < E0 * 0.05, 'energy dies away'); }
+{ // the real bridge: published weight 25 g, small one 17 g; most of it moves up-down, less when rocking; softer wood gives more
+  const a = jiBody(5), b = jiBody(1), c = jiBody(5, { footStiff: 1e6 }), v = jiBody(5, { ji: 'ivory' }); ok(JI.mass.plastic.normal === 25 && JI.mass.plastic.small === 17, 'bridge weights');
+  ok(a.up.m > .015 && a.up.m < .025 && a.side.m < .6 * a.up.m && b.up.m < a.up.m && c.up.k < a.up.k && v.up.m > 1.15 * a.up.m, `bridge: ${(a.up.m * 1e3).toFixed(1)} g up-down, ${(a.side.m * 1e3).toFixed(1)} g sideways, bounce ${(Math.sqrt(a.up.k / a.up.m) / 6.283).toFixed(0)} Hz, rock ${(Math.sqrt(a.side.k / a.side.m) / 6.283).toFixed(0)} Hz`); }
 { // abuse: fast random plucks, bridge moves, presses, extreme settings
   const e = new KotoEngine(fs); e.set({ mobility: 8, bodyQ: 3, tanDelta: 0.005 }); let seed = 1; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const x = render(e, 10, b => { if (b % 8 === 0) { const s = Math.floor(r() * NS); e.pluck(s, r()); e.moveBridge(s, 0.1 + 1.3 * r()); e.press(s, 5 * r() - 2); } });

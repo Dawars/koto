@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play the koto</title>
+<meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works and koto concerts.">
+<link rel="stylesheet" href="play.css"><link rel="stylesheet" href="concerts.css">
+</head>
+<body>
+<main>
+  <section class="stage" id="stage" aria-label="Koto game">
+    <canvas id="sky" aria-hidden="true"></canvas><div id="koto3d" aria-hidden="true"></div>
+    <canvas id="game" aria-label="A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right."></canvas>
+    <div class="hud" id="hud" hidden>
+      <div class="num" data-in="play"><b id="points">0</b><span>points</span></div><div class="num" data-in="play"><b id="streak">0</b><span id="times">in a row</span></div>
+      <p class="chip" id="watching" hidden>The koto plays by itself</p>
+      <label class="chip" data-in="free">Tuning <select id="tuning"></select></label>
+      <div class="hudbtns"><button type="button" id="mute" aria-pressed="false">Sound on</button><button type="button" id="pause">Pause</button><button type="button" id="leave">Back</button></div>
+    </div>
+    <div class="say" id="say" role="status"></div>
+    <div class="bend" id="bend" hidden><button type="button" id="up">Press: higher</button><button type="button" id="down">Pull: lower</button></div>
+    <div class="menu" id="menu">
+      <div class="col">
+        <h1>Play the koto</h1>
+        <p class="lead">Tap each blossom as it reaches its ring, and the koto plays the note.</p>
+        <div class="go"><button type="button" class="main" id="start">Start</button><button type="button" id="watch">Listen first</button></div>
+        <div class="go"><button type="button" id="learn">Learn how</button><button type="button" id="free">Free play</button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+      <div class="col"><fieldset class="songs" id="songs"><legend>Song</legend></fieldset><fieldset class="levels" id="levels"><legend>Level</legend></fieldset></div>
+    </div>
+    <div class="menu box" id="rest" hidden>
+      <h2>Paused</h2>
+      <div class="go"><button type="button" class="main" id="resume">Continue</button><button type="button" id="again">Start over</button><button type="button" id="quit">Choose a song</button></div>
+    </div>
+    <div class="menu box" id="done" hidden>
+      <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl>
+      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry">Play again</button><button type="button" id="other">Choose a song</button></div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="how">
+    <h2 id="how">What you are playing</h2>
+    <svg id="picture" viewBox="0 0 1200 250" role="img" aria-label="A koto seen from above: thirteen strings, each over its own white bridge"></svg>
+    <div class="three">
+      <div><h3>Left hand: bend</h3><p>Pressing a string makes the note rise, and pulling it makes the note sink. In Sakura the game does this for you.</p></div>
+      <div><h3>Bridges: tune</h3><p>Each of the 13 strings stands on its own bridge, called a ji. Players slide them to set the notes before every piece.</p></div>
+      <div><h3>Right hand: pluck</h3><p>Thumb, index and middle finger wear small picks called tsume. They pluck close to the right end.</p></div>
+    </div>
+    <p class="note">A koto is about 1.8 metres long and made of light paulownia wood. No recordings are used here: every note is calculated from the strings, bridges and wood.</p>
+  </section>
+
+  <section id="concerts" hidden></section>
+
+  <section class="lab">
+    <h2>Curious how it works?</h2>
+    <p>The koto lab shows the wood vibrating in 3D and lets you move bridges, change the wood and try the playing techniques.</p>
+    <p class="go"><a class="button" href="index.html">Open the koto lab</a><a class="button" href="player.html">Hear whole pieces</a></p>
+  </section>
+</main>
+<script type="module" src="play.js"></script>
+</body>
+</html>

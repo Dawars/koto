@@ -2,6 +2,7 @@
 // Evidence tags: [P] published for koto or paulownia, [B] borrowed from another instrument, [A] assumed here,
 // [F] fitted to four recorded kotos at once (calibration/fit_multi.py); several settings trade off, so each single value is uncertain.
 
+import { JI } from './ji.js';
 export const NS = 13;                 // strings
 export const NP = 26;                 // bridge ports: 13 up-down, then 13 sideways
 
@@ -10,7 +11,6 @@ export const GEOM = {
   headX: 0.09,                        // [A] fixed bridge (ryukaku) to the player's end
   total: 1.65,                        // [A] string length between the fixed bridges
   stringPitch: 0.0175,                // [A] spacing between strings
-  jiHeight: 0.055, jiFeet: 0.05,      // [P] about 6 cm (Coaldrake), 3-5 cm elsewhere; feet 5 cm
   minL: 0.15, maxL: 1.32,             // [P] speaking length about 0.16-1.3 m (Chinen 2011)
 };
 
@@ -21,21 +21,20 @@ export const STRING = {
 };
 
 export const DEFAULTS = {
-  tanDelta: 0.0116,    // [F] loss in bending the string
-  stringLoss: 0.000204,// [F] steady loss factor of the twisted polyester (one koto measured alone gave 0.0006)
-  pluckPos: 0.011,     // [F] m from the fixed bridge
-  pluckAngle: 66.6,    // [F] degrees from the top plate (published approximation: 45)
+  tanDelta: 0.00767,   // [F] loss in bending the string
+  stringLoss: 0.000251,// [F] steady loss factor of the twisted polyester (one koto measured alone gave 0.0006)
+  pluckPos: 0.0115,    // [F] m from the fixed bridge
+  pluckAngle: 71.9,    // [F] degrees from the top plate (published approximation: 45)
   pluckForce: 5.9,     // [P] N (Shimizu 2012)
-  release: 0.642,      // [F] ms, how sharply the pick lets go
+  release: 0.464,      // [F] ms, how sharply the pick lets go
   mobility: 0.681,     // [F] multiplies every body admittance
   bodyQ: 1,            // [A] multiplies every body Q
-  jointLoss: 0.0206,   // [F] mesh body: loss in glue joints and supports, added to the computed wood and sound losses
-  scrape: 0.00391,     // [F] pick noise on the string, relative to the pull
-  hiss: 9.22,          // [F] loudness of body sound above 5 kHz
-  bridgeMass: 14.9,    // [F] g, kept within 5-15: one bridge (ji)
-  bridgeUp: 2850,      // [F] Hz, bridge bouncing on the soft wood under its feet
-  bridgeRock: 2620,    // [F] Hz, bridge rocking from foot to foot
-  bridgeQ: 0.788,      // [F] how sharp those two resonances are
+  jointLoss: 0.0297,   // [F] mesh body: loss in glue joints and supports, added to the computed wood and sound losses
+  scrape: 0.00553,     // [F] pick noise on the string, relative to the pull
+  hiss: 7.04,          // [F] loudness of body sound above 5 kHz
+  ji: 'plastic',       // [P] real outline and weight, 25 g (body_fem/ji.py); or 'ivory', the same shape in the old material [A]
+  footStiff: 1.05e7,   // [F] N/m, springiness of the paulownia under one foot (computed from the wood: 2.4 to 5e6)
+  bridgeQ: 0.723,      // [F] how sharp those two resonances are
   path: 'two',         // 'string' | 'one' | 'two'
 };
 
@@ -142,14 +141,21 @@ export function shapeAt(k, x, y) {                                             /
   return beam(k.m, u) * beam(k.n, v);
 }
 
+// The bridge under string s: distance between its feet and height of its string groove (m), and its moving weight (kg) and give (N/m) at the groove, up-down and sideways.
+export const jiStand = s => JI.stand[JI.kindOf[s]];
+export function jiBody(s, { ji = DEFAULTS.ji, footStiff = DEFAULTS.footStiff } = {}) {
+  const F = JI.foot, n = F.length, u = Math.min(n - 1.001, Math.max(0, Math.log(footStiff / F[0]) / Math.log(F[n - 1] / F[0]) * (n - 1))), i = Math.floor(u), r = u - i, t = (JI.table[ji] ?? JI.table.plastic)[JI.kindOf[s]];
+  return Object.fromEntries(['up', 'side'].map(c => { const [k, m] = t[c].map(a => a[i] * (a[i + 1] / a[i]) ** r); return [c, { k, m }]; }));
+}
+
 export const stringY = s => (6 - s) * GEOM.stringPitch;                        // string 1 is farthest from the player
 
 // How strongly mode k moves the string notch of bridge s, up-down and sideways (bridge treated as rigid).
 export function portShape(k, s, L) {
   if (k.tab) { const u = Math.min(k.NX - 1.001, Math.max(0, (L - k.x0) / k.dx)), i = Math.floor(u), r = u - i, at = p => { const o = p * k.NX + i; return k.top * ((1 - r) * k.tab[o] + r * k.tab[o + 1]); }; return [at(s), at(NS + s)]; }
-  const x = GEOM.headX + L, y = stringY(s), d = GEOM.jiFeet;
+  const x = GEOM.headX + L, y = stringY(s), [d, h] = jiStand(s);
   const a = shapeAt(k, x, y + d / 2), b = shapeAt(k, x, y - d / 2);
-  return [(a + b) / 2, GEOM.jiHeight / d * (a - b)];
+  return [(a + b) / 2, h / d * (a - b)];
 }
 
 // |bridge admittance| of one port at many frequencies, for the plot (m/s per N).

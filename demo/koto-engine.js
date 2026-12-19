@@ -1,6 +1,6 @@
 // Real-time koto: 13 strings x 2 directions x 2 segments (digital waveguides) joined to a modal body.
 // The bridge equations are solved exactly on every sample, so the body cannot add energy to the strings.
-import { NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
+import { jiBody, NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
 import { kernel } from './modal-kernel.js';
 
 const SIZE = 4096, MASK = SIZE - 1, NW = NP * 2;   // waveguides: plucked side 0..25, far side 26..51
@@ -27,9 +27,9 @@ export class KotoEngine {
   // Each bridge is a mass on a damped spring (the feet on soft wood), one pair up-down and one sideways. Trapezoidal rule, so it
   // stores and loses energy but never makes any. Seen from the body it is again "force = Dq * (incoming - body velocity)".
   setBridge() {
-    const { bridgeMass, bridgeUp, bridgeRock, bridgeQ } = this.p, D = 2 * Z0, dt = 1 / this.fs;
+    const { bridgeQ } = this.p, D = 2 * Z0, dt = 1 / this.fs, ji = Array.from({ length: NS }, (_, s) => jiBody(s, this.p));
     for (let p = 0; p < NP; p++) {
-      const m = bridgeMass * 1e-3 * (p < NS ? 1 : 0.4), w = 2 * Math.PI * (p < NS ? bridgeUp : bridgeRock), k = m * w * w;   // rocking about the feet moves about 0.4 of the mass
+      const { k, m } = ji[p % NS][p < NS ? 'up' : 'side'], w = Math.sqrt(k / m);   // weight and give of the real bridge shape
       const a = dt / (2 * m), s = k * dt / 2 + m * w / bridgeQ, q = 1 / (1 + a * D + a * s);
       this.am[p] = a; this.as[p] = s; this.ak[p] = k * dt / 2; this.al[p] = q; this.ga[p] = q * a * s; this.Dq[p] = s * (1 - q * a * s);
     }
@@ -46,7 +46,7 @@ export class KotoEngine {
     this.setBody();
   }
   set(params) {
-    const body = ['mobility', 'bodyQ', 'jointLoss', 'bridgeMass', 'bridgeUp', 'bridgeRock', 'bridgeQ'].some(q => q in params), loss = 'tanDelta' in params || 'stringLoss' in params;
+    const body = ['mobility', 'bodyQ', 'jointLoss', 'ji', 'footStiff', 'bridgeQ'].some(q => q in params), loss = 'tanDelta' in params || 'stringLoss' in params;
     Object.assign(this.p, params);
     if (body) this.setBody();
     if (loss) for (let s = 0; s < NS; s++) this.tune(s);

@@ -1,1 +1,1 @@
-{"name": "koto-demo", "private": true, "type": "module", "scripts": {"test": "node test/engine.test.mjs && node test/view.test.mjs"}}
+{"name": "koto-demo", "private": true, "type": "module", "scripts": {"test": "node test/engine.test.mjs && node test/view.test.mjs && node test/game.test.mjs && node test/concerts.test.mjs"}}

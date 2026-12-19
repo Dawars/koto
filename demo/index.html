@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Koto simulator</title>
+<title>Koto lab</title>
 <meta name="claude:search" content="An interactive simulated Japanese koto. Pluck, push, pull and play harmonics on 13 strings, move the bridges to retune, and watch the wood and strings vibrate in slow motion in 3D. Also plays whole pieces and shows the 3D body and the room. Koto simulator, physical modelling instrument.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Koto simulator</h1>
+  <h1>Koto lab</h1>
   <div class="tools">
     <label class="inline">Tuning <select id="tuning"></select></label>
     <label class="inline">Koto <select id="koto-pick"></select></label>
+    <label class="inline">Bridges <select id="ji-pick"></select></label>
     <button id="song" type="button">Play Sakura</button>
     <button id="scale" type="button">Play scale</button>
     <button id="silence" type="button">Silence</button>
+    <a class="button" href="play.html">Play the game</a>
     <a class="button" href="player.html">Play whole pieces</a>
     <a class="button" href="mesh.html">See the 3D body</a>
     <a class="button" href="room.html">See the room</a>

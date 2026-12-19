@@ -1,4 +1,4 @@
-import { createSound, meshFile } from './sound.js'; import { GEOM, NS, DEFAULTS, lengthFor } from './koto-model.js'; import { SCALES, RATE } from './transcribe.js'; import { NAMES, readMidi, readMusicXml, readTab } from './score.js'; import { loadKotos, fillPicker } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js';
+import { createSound, meshFile } from './sound.js'; import { GEOM, NS, DEFAULTS, lengthFor } from './koto-model.js'; import { SCALES, RATE } from './transcribe.js'; import { NAMES, readMidi, readMusicXml, readTab } from './score.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js'; import { noteEvents, prepare } from './note-events.js';
 const $ = id => document.getElementById(id), say = t => { $('state').textContent = t; }, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, time = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
 const st = { piece: null, pos: 0, at: 0, playing: false, speed: 1, L: Array.from({ length: NS }, () => 0.5), params: { ...DEFAULTS }, bend: new Float32Array(NS), level: new Float32Array(NS) };
 const sound = createSound({ start: () => ({ lengths: st.L, body: meshFile ? 'mesh' : 'sketch', params: st.params, volume: +$('volume').value }), onerror: say, onmessage: m => { if (m.level) { st.level = m.level; st.bend = m.bend; } } });
@@ -9,10 +9,6 @@ const db = new Promise((ok, no) => { const q = indexedDB.open('koto-player', 1);
 const store = async (mode, fn) => { const d = await db; return new Promise((ok, no) => { const q = fn(d.transaction('pieces', mode).objectStore('pieces')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); };
 
 // ---- pieces ----
-function prepare(p) {                                                            // fill in what the drawing and the sound need
-  const g = p.notes.map(n => n.g ?? 0.5).sort((a, b) => a - b), ref = g[Math.floor(g.length * 0.6)] || 0.5; p.notes.sort((a, b) => a.t - b.t);
-  for (const n of p.notes) { n.vel = n.v ?? Math.min(1, Math.max(0.2, 0.62 * ((n.g ?? 0.5) / ref) ** 0.5)); n.curve ??= []; n.start ??= 0; n.tech ??= 'plain'; } const last = new Array(NS).fill(null); for (const n of p.notes) { if (last[n.s]) last[n.s].next = n.t; last[n.s] = n; n.next = Infinity; } return p;
-}
 function addPiece(p, mine) { p.id ??= `my-${Date.now()}`; p.mine = mine; pieces.set(p.id, prepare(p)); const o = new Option(p.title, p.id); (mine ? mineGroup : builtGroup).append(o); if (!o.parentNode.parentNode) $('piece').append(o.parentNode); return p.id; }
 const builtGroup = Object.assign(document.createElement('optgroup'), { label: 'Built in' }), mineGroup = Object.assign(document.createElement('optgroup'), { label: 'Mine' });
 function choose(id) {
@@ -25,8 +21,7 @@ function choose(id) {
 function schedule() {
   const { piece: p, speed } = st, ev = [], from = st.pos, at = t => (t - from) / speed;
   for (const n of p.notes) {
-    if (n.t < from - 0.02) continue; ev.push({ type: 'press', s: n.s, semis: n.start, time: 0.006, t: Math.max(0, at(n.t) - 0.035) }); const opt = n.tech === 'harmonic' ? { touch: 0.5 } : {}; ev.push({ type: 'pluck', s: n.s, vel: n.vel, opt, t: Math.max(0.03, at(n.t) - 0.004) });
-    const c = n.curve.filter(q => n.t + q[0] < n.next - 0.06); for (const [dt, d] of c) ev.push({ type: 'press', s: n.s, semis: n.start + d, time: 0.02, t: at(n.t + dt) }); if (c.length || n.start) { const end = n.t + Math.max(0.5, (c.at(-1)?.[0] ?? 0.4) + 0.1); if (end < n.next - 0.15 && (c.at(-1)?.[1] ?? 0) !== 0) ev.push({ type: 'press', s: n.s, semis: n.start, time: 0.06, t: at(end) }); }
+    if (n.t >= from - 0.02) ev.push(...noteEvents(n, at));
   } return ev;
 }
 async function play() {
@@ -58,7 +53,7 @@ function draw() {
     if (bent) { g.fillStyle = b > 0 ? RUST : BLUE; g.beginPath(); g.arc(fx, fy - 1, 7, 0, 7); g.fill(); g.fillStyle = CREAM; g.font = '600 13px "Hiragino Sans", system-ui'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(b > 0 ? `押 +${b.toFixed(1)}` : `ヒ −${(-b).toFixed(1)}`, fx, y - 9); }
     if (n?.tech === 'harmonic' && dt < 0.5) { g.strokeStyle = CREAM; g.lineWidth = 2.5; g.beginPath(); g.arc((xj + xr) / 2, y, 7, 0, 7); g.stroke(); }
     if (hot > 0) { g.fillStyle = `rgba(255,248,220,${hot})`; g.beginPath(); g.arc(X(0.02) - 2, y, 4 + 7 * hot * n.vel, 0, 7); g.fill(); }
-    const h = Math.min(11, step * 0.36); g.fillStyle = '#f7f2e4'; g.beginPath(); g.moveTo(xj - 4, y + h); g.lineTo(xj - 1.6, y - h); g.lineTo(xj + 1.6, y - h); g.lineTo(xj + 4, y + h); g.closePath(); g.fill();
+    const h = Math.min(11, step * 0.36); g.fillStyle = '#f7f2e4'; g.save(); g.translate(xj, y); g.fill(jiPath(s, 1.9 * h)); g.restore();
     g.fillStyle = '#e8dcc0'; g.font = '13px "Hiragino Sans", system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(NAMES[s], split() + 8, y);
   }
   g.fillStyle = 'rgba(243,236,214,.55)'; g.fillRect(x0 - 1, 0, 2, H); g.save(); g.beginPath(); g.rect(split() + 18, 0, W, H); g.clip(); const seen = t + (W - x0) / px + 0.5; g.font = '12px system-ui'; g.textAlign = 'left'; g.textBaseline = 'top'; for (let q = Math.ceil(t / 2) * 2; q < seen; q += 2) { const x = x0 + (q - t) * px; g.fillStyle = 'rgba(243,236,214,.13)'; g.fillRect(x, 0, 1, H); }
@@ -100,6 +95,7 @@ let grab = null; cv.addEventListener('pointerdown', e => { if (!st.piece || e.bu
 addEventListener('keydown', e => { if (e.target.matches('textarea, select, button, input:not([type=range]):not([type=checkbox])') || e.metaKey || e.ctrlKey) return; if (e.code === 'Space') { e.preventDefault(); st.playing ? stop() : play(); } });
 for (const k of Object.keys(SCALES)) { $('scale').append(new Option(k, k)); $('hear').append(new Option(k, k)); } sound.setRoom(+$('room').value);
 const rooms = roomPicker($('room-pick'), sound, $('room'));
+fillJi($('ji-pick'), ji => { st.params.ji = ji; sound.later({ type: 'set', params: { ji } }); });
 fillPicker($('koto-pick'), await loadKotos(), k => { Object.assign(st.params, k.params); sound.later({ type: 'set', params: k.params }); sound.setTone(k.tone); sound.setTrim(k.trim); rooms.koto(k.room); });
 for (const f of await fetch('pieces/index.json').then(r => r.ok ? r.json() : []).catch(() => [])) { try { addPiece({ id: f, ...await fetch(`pieces/${f}.json`).then(r => r.json()) }, false); } catch { /* a missing file only removes that piece */ } }
 for (const p of await store('readonly', s => s.getAll()).catch(() => [])) addPiece(p, true);

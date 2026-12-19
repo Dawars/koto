@@ -2,7 +2,7 @@
 (slope + curve only, so it cannot hide a narrow fault in the koto). python fit_multi.py GENERATIONS | python fit_multi.py score FILE.json"""
 import os; os.environ['OPENBLAS_NUM_THREADS']='1'; os.environ['VECLIB_MAXIMUM_THREADS']='1'
 import sys; from simnotes import *; from multiprocessing import Pool; from scipy.optimize import differential_evolution
-PAR = [('pluckPos',.008,.09,1),('pluckAngle',10,85,0),('release',.03,.8,1),('scrape',.003,1.5,1),('hiss',.1,10,1),('jointLoss',.002,.03,1),('mobility',.5,2.5,1),('stringLoss',.0002,.0025,1),('tanDelta',.003,.015,1),('bridgeMass',5,15,1),('bridgeUp',600,6000,1),('bridgeRock',400,6000,1),('bridgeQ',.7,12,1)]
+PAR = [('pluckPos',.008,.09,1),('pluckAngle',10,85,0),('release',.03,.8,1),('scrape',.003,1.5,1),('hiss',.1,10,1),('jointLoss',.002,.03,1),('mobility',.5,2.5,1),('stringLoss',.0002,.0025,1),('tanDelta',.003,.015,1),('footStiff',4e5,4e7,1),('bridgeQ',.7,12,1)]
 LO = np.array([np.log(a) if l else a for _,a,b,l in PAR]); HI = np.array([np.log(b) if l else b for _,a,b,l in PAR]); STEP = sorted(STRING); ROOMS = (0, .3, .7, 1.2)
 X = np.log2(np.sqrt(EDGE[:-1]*EDGE[1:])/1000); BASIS = np.stack([np.ones(len(X)), X, X**2-np.mean(X**2)], 1); PRIOR = np.diag([0, (1/3)**2, (1/1.0)**2])*25.   # tone: about 3 dB/octave slope, 1 dB curve allowed cheaply
 def prep(recs):
@@ -42,7 +42,7 @@ def cost(v):
     c = compare(DATA, *simulate(dec(v))); return c if np.isfinite(c) else 99.
 DATA = None
 def share(d): global DATA; DATA = d
-OLD = dict(pluckPos=.049, pluckAngle=74, release=.16, scrape=.056, hiss=3.35, jointLoss=.004, mobility=1.48, stringLoss=.0006, tanDelta=.0095, bridgeMass=.3, bridgeUp=20000, bridgeRock=20000, bridgeQ=3)   # a nearly weightless, stiff bridge = the model before this change
+OLD = dict(pluckPos=.049, pluckAngle=74, release=.16, scrape=.056, hiss=3.35, jointLoss=.004, mobility=1.48, stringLoss=.0006, tanDelta=.0095, footStiff=3e6, bridgeQ=1)
 def show(name, p, recs):
     c, r = compare(prep(recs), *simulate(p), detail=True); print(f'{name}: total {c:.3f}'); [print(f'  {k}: bands {v[0]:.2f} dB | decay off by x{2**v[1]:.2f} | partials {v[2]:.1f} dB | room {v[3]} | mic tone {v[4][1]:.1f} dB/oct, {v[4][2]:.1f}') for k, v in r.items()]; return r
 if __name__ == '__main__':
@@ -50,7 +50,8 @@ if __name__ == '__main__':
         p = {**OLD, **json.load(open(sys.argv[2]))['params']}; [show(a, b, r) for r in (FIT, TEST) for a, b in (('before', OLD), ('after', p))]; sys.exit()
     DATA = prep(FIT); print(len(DATA), 'notes', flush=True); import time; t = time.time(); print('before', round(compare(DATA, *simulate(OLD)), 3), 'one try takes', round(time.time()-t, 1), 's', flush=True)
     if sys.argv[1] == '0': sys.exit()
-    c = {**OLD, 'bridgeMass': 10, 'bridgeUp': 2500, 'bridgeRock': 2000}; c = np.array([np.log(c[n]) if l else c[n] for n,_,_,l in PAR]); rng = np.random.default_rng(5)
+    c = {**OLD, **{k: v for k, v in json.load(open('fit_multi.json'))['params'].items() if k in OLD}}   # start from the last fit
+    c; c = np.array([np.log(c[n]) if l else c[n] for n,_,_,l in PAR]); rng = np.random.default_rng(5)
     init = np.clip(c+rng.normal(0, .3, (40, len(PAR)))*(HI-LO)*np.r_[[0], np.ones(39)][:, None], LO, HI)
     with Pool(8, share, (DATA,)) as pool: r = differential_evolution(cost, list(zip(LO, HI)), init=init, maxiter=int(sys.argv[1]), tol=0, seed=2, workers=pool.map, updating='deferred', polish=False, mutation=(.4, .9), recombination=.8, callback=lambda intermediate_result: print(round(intermediate_result.fun, 3), json.dumps({k: float(f'{v:.3g}') for k, v in dec(intermediate_result.x).items()}), flush=True))
     json.dump(dict(params=dec(r.x), cost=r.fun), open('fit_multi.json', 'w')); print('best', r.fun)

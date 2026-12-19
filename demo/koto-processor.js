@@ -10,9 +10,10 @@ class KotoProcessor extends AudioWorkletProcessor {
     this.warmUp();
     const q = o.processorOptions; this.bodies = { sketch: sketchBody(), ...(q.mesh ? { mesh: meshBody(q.mesh) } : {}) };
     this.e = new KotoEngine(sampleRate, { lengths: q.lengths, body: this.bodies[q.body] });
-    this.queue = []; this.tick = 0; this.volume = 1;
+    this.queue = []; this.hits = []; this.tick = 0; this.volume = 1;
     this.port.onmessage = ({ data: m }) => {
       if (m.type === 'song') this.queue = m.notes.map(n => ({ ...n, at: (m.at0 ?? currentTime + 0.1) + n.t })).sort((a, b) => a.at - b.at);
+      else if (m.type === 'add') { const t0 = Math.max(currentTime, m.at0 ?? 0); this.queue = this.queue.concat(m.notes.map(n => ({ ...n, at: t0 + n.t }))).sort((a, b) => a.at - b.at); }      // more notes while others are waiting
       else if (m.type === 'stop') this.queue = [];
       else this.run(m);
     };
@@ -29,7 +30,7 @@ class KotoProcessor extends AudioWorkletProcessor {
   }
   run(m) {
     const e = this.e;
-    if (m.type === 'pluck') e.pluck(m.s, m.vel, m.opt);
+    if (m.type === 'pluck') { e.pluck(m.s, m.vel, m.opt); if (this.watch) this.hits.push({ s: m.s, x: Math.min(m.opt?.pluckPos ?? e.p.pluckPos, e.L[m.s] / 2), touch: m.opt?.touch ?? 0, t: currentTime }); }      // where the hands are, for the 3D view
     else if (m.type === 'press') e.press(m.s, m.semis, m.time);
     else if (m.type === 'move') e.moveBridge(m.s, m.L);
     else if (m.type === 'set') e.set(m.params);
@@ -45,7 +46,7 @@ class KotoProcessor extends AudioWorkletProcessor {
     if (this.watch && n === 128) {                                              // 23 times a second: a burst of 8 blocks (21 ms) of the body's movement, then the waves on the strings
       const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const size = e.lookSize(), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); e.burst = { a, n: 0 }; }
       const slept = e.asleep; e.process(L, r, n);
-      if (b === 7 && e.burst) { const a = e.burst.a; e.burst = null; if (a.length === e.lookSize()) { this.still = slept; if (slept) a.fill(0); e.lookStrings(a, 256 * e.K); this.port.postMessage({ look: a, K: e.K, mesh: e.body.kind === 'mesh', t: currentTime - 0.008, still: slept }, [a.buffer]); } }
+      if (b === 7 && e.burst) { const a = e.burst.a; e.burst = null; if (a.length === e.lookSize()) { this.still = slept; if (slept) a.fill(0); e.lookStrings(a, 256 * e.K); this.port.postMessage({ look: a, K: e.K, mesh: e.body.kind === 'mesh', t: currentTime - 0.008, still: slept, hits: this.hits.splice(0) }, [a.buffer]); } }
     } else { e.burst = null; e.process(L, r, n); }
     for (let i = 0; i < L.length; i++) { L[i] = soft(L[i] * this.volume); if (R) R[i] = soft(R[i] * this.volume); }
     if (++this.tick % 12 === 0) this.port.postMessage({ level: Float32Array.from(this.e.level), bend: Float32Array.from(this.e.bend) });

@@ -1,0 +1,86 @@
+{
+  "note": "Every entry was read on its own page on the date in 'checked'. 'start' is Hungarian local time, with the offset. Add an event only with a page that confirms it; past ones disappear from the section by themselves.",
+  "checked": "2026-12-19",
+  "events": [
+    {
+      "title": "Doppelmond Sogetsusha",
+      "start": "2026-11-27T19:00+01:00",
+      "city": "Budapest",
+      "venue": "Magyar Zene Háza",
+      "performer": "Naoko Kikuchi (koto), Reison Kuroda (shakuhachi)",
+      "link": "https://japanalapitvany.hu/hu/doppelmond-sogetsusha-koncert-budapest-0",
+      "checked": "2026-12-19"
+    },
+    {
+      "title": "Doppelmond Sogetsusha",
+      "start": "2026-12-01T19:00+01:00",
+      "city": "Szombathely",
+      "venue": "Bartók Terem",
+      "performer": "Mieko Miyazaki (koto, shamisen), Reison Kuroda (shakuhachi)",
+      "link": "https://japanalapitvany.hu/hu/doppelmond-sogetsusha-koncert-szombathely-0",
+      "checked": "2026-12-19"
+    }
+  ],
+  "follow": [
+    {
+      "name": { "hu": "KOTO Hungary, Budapest", "en": "KOTO Hungary, Budapest" },
+      "text": {
+        "hu": "Kotós együttes, amely kifejezetten kotóra írt műveket mutat be Magyarországon; legutóbb 2026. november 8-ra hirdetett budapesti koncertet.",
+        "en": "A koto group that presents music written for the koto in Hungary; its latest announced concert was in Budapest on 8 November 2026."
+      },
+      "link": "https://kotohungary.com/",
+      "source": "https://kotohungary.com/",
+      "checked": "2026-12-19"
+    },
+    {
+      "name": { "hu": "Japán Alapítvány Budapesti Iroda", "en": "Japan Foundation, Budapest" },
+      "text": {
+        "hu": "2026 végén Budapesten és Szombathelyen is hirdetett kotós koncertet; itt teszi közzé az új eseményeit.",
+        "en": "It announced koto concerts in Budapest and Szombathely in late 2026, and lists its new events here."
+      },
+      "link": "https://japanalapitvany.hu/hu/esemenyek",
+      "source": "https://japanalapitvany.hu/hu/doppelmond-sogetsusha-koncert-szombathely-0",
+      "checked": "2026-12-19"
+    },
+    {
+      "name": { "hu": "Magyar Zene Háza, Budapest", "en": "House of Music Hungary, Budapest" },
+      "text": {
+        "hu": "2026. november 27-i koto–shakuhachi koncertjére minden jegy elkelt.",
+        "en": "Its koto and shakuhachi concert on 27 November 2026 sold out."
+      },
+      "link": "https://zenehaza.hu/naptar",
+      "source": "https://zenehaza.hu/en/occasion/doppelmond-sogetsusha",
+      "checked": "2026-12-19"
+    },
+    {
+      "name": { "hu": "Sakura Ensemble, Budapest", "en": "Sakura Ensemble, Budapest" },
+      "text": {
+        "hu": "Budapesti együttes, amely hagyományos japán hangszereken játszik, köztük kotón; a link a 2026. májusi koncertjükről szól.",
+        "en": "A Budapest group playing traditional Japanese instruments, koto among them; the link is about their May 2026 concert."
+      },
+      "link": "https://fszek.hu/en/News/zgy-japan-dallamok-2026",
+      "source": "https://fszek.hu/en/News/zgy-japan-dallamok-2026",
+      "checked": "2026-12-19"
+    },
+    {
+      "name": { "hu": "Magyar-Japán Baráti Társaság – Szombathely", "en": "Hungarian-Japanese Friendship Society, Szombathely" },
+      "text": {
+        "hu": "A 2026. december 1-jére hirdetett szombathelyi kotós koncert társszervezője; a link a társaság országos honlapja.",
+        "en": "Named as co-organiser of the koto concert announced in Szombathely for 1 December 2026; the link is the society's national website."
+      },
+      "link": "https://mjbt.hu/",
+      "source": "https://japanalapitvany.hu/hu/doppelmond-sogetsusha-koncert-szombathely-0",
+      "checked": "2026-12-19"
+    },
+    {
+      "name": { "hu": "Doppelmond Sogetsusha", "en": "Doppelmond Sogetsusha" },
+      "text": {
+        "hu": "Európában turnézó japán kamarazenei formáció, a 2026 végére hirdetett budapesti és szombathelyi kotós koncert előadója.",
+        "en": "A Japanese chamber music ensemble that tours Europe, billed for the late 2026 koto concerts in Budapest and Szombathely."
+      },
+      "link": "https://doppelmond.com/",
+      "source": "https://japanalapitvany.hu/hu/doppelmond-sogetsusha-koncert-budapest-0",
+      "checked": "2026-12-19"
+    }
+  ]
+}

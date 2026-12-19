@@ -1,4 +1,4 @@
-import { createSound, meshFile } from './sound.js'; import { loadKotos, fillPicker } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js';
+import { createSound, meshFile } from './sound.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js';
 import { NS, GEOM, DEFAULTS, TUNINGS, tuningLengths, lengthFor, freqFor, sketchBody, meshBody, admittanceCurve } from './koto-model.js';
 
 const $ = id => document.getElementById(id);
@@ -102,9 +102,9 @@ function draw() {
     if (p) { g.fillStyle = '#f2c9a8'; g.beginPath(); g.arc(fx, fy - 2, 8, 0, 7); g.fill(); }
     const tch = 1 - (now - state.touched[s]) / 450; if (tch > 0) { g.fillStyle = `rgba(242,201,168,${Math.min(1, tch * 2)})`; g.beginPath(); g.arc((xj + xr) / 2, y - 2, 8, 0, 7); g.fill(); }
     if (state.tech === 'all') { g.strokeStyle = 'rgba(242,201,168,.8)'; g.lineWidth = 1.5; g.beginPath(); g.arc((xj + xr) / 2, y, 5, 0, 7); g.stroke(); }
-    const h = Math.min(13, H * 0.034); g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(xj - 3, y + 3, 7, h, 0, 0, 7); g.fill();
+    const h = Math.min(13, H * 0.034); g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(xj - 2, y + 1.75 * h, 1.1 * h, 0.35 * h, 0, 0, 7); g.fill();
     g.fillStyle = '#f7f2e4'; g.strokeStyle = s === state.sel ? '#27457c' : '#8d7f62'; g.lineWidth = s === state.sel ? 2 : 1;
-    g.beginPath(); g.moveTo(xj - 5.5, y + h); g.lineTo(xj - 2, y - h); g.lineTo(xj + 2, y - h); g.lineTo(xj + 5.5, y + h); g.lineTo(xj + 1.5, y + h * 0.45); g.lineTo(xj - 1.5, y + h * 0.45); g.closePath(); g.fill(); g.stroke();
+    { const ji = jiPath(s, 1.8 * h); g.save(); g.translate(xj, y); g.fill(ji); g.stroke(ji); g.restore(); }
     g.fillStyle = '#e8dcc0'; g.font = '12px system-ui, "Hiragino Sans"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(NAMES[s], W - 11, y);
   }
   requestAnimationFrame(draw);
@@ -230,6 +230,7 @@ function paintPlot() {
 }
 
 const rooms = roomPicker($('room-pick'), sound, $('room'));
+fillJi($('ji-pick'), ji => { state.params.ji = ji; later({ type: 'set', params: { ji } }); });
 fillPicker($('koto-pick'), await loadKotos(), k => { base = { ...DEFAULTS, ...k.params }; Object.assign(state.params, k.params); later({ type: 'set', params: k.params }); resets.forEach(f => f()); sound.setTone(k.tone); sound.setTrim(k.trim); rooms.koto(k.room); drawPlot(); });
 function layout() { [W, H] = fit(cv, g); paintWood(); drawPlot(); }
 for (let s = 0; s < NS; s++) label(s); select(6); new ResizeObserver(layout).observe(cv); layout(); draw();
