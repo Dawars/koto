@@ -24,6 +24,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | 2. First minute | Play at once, then tune one string. Less visual help from the second scale on. All texts in one list, ready for translation | `play.html/.js`, `tutorial.js`, `tuning.js`, new `texts.js` | medium |
 | Test | Five friends, own phones (section 10) | none | small |
 | 3. Challenge link | Replay in the link, ghost, results side by side, text result, send back | new `replay.js`, `game-core.js`, `game-stage.js`, `play.js`, new pages in `docs/c/` | large |
+| 3b. Your own song | Record in free play, play it back, name it, send it as a link. The friend can listen or play it (section 7) | `replay.js` from step 3, `play.js`, `game-core.js` | medium |
 | 4. Petals, song order, tuning by ear | Five marks per song, songs ask only for what was taught. Tuning with two strings and no blossoms (section 5) | `game-core.js`, `play.js`, `play.css`, `tuning.js` | medium |
 | 5. Long notes, push and pull | Seals, cards and exercises for techniques. Long notes have a tail and are held. The left half of the phone screen, or the space bar, pushes. Swiping right there pulls | `play.js`, `game-core.js`, `game-stage.js`, `tutorial.js`, `koto-engine.js`, `light-sound.js` | medium |
 | 6. Slides and pairs | Two techniques for the right hand. Slides in both Sakura versions and Kagome Kagome | same as step 5, note lists | medium |
@@ -285,7 +286,9 @@ What the game shows now [C, seen in the running game]:
 - The branch opens one bud after another. It shows the whole song, not the run. **On a phone the koto fills the screen, so almost all of the branch is cut off.** Phone players miss the game's main reward.
 - On a computer, the text with the multiplier lies on top of the branch.
 
-Proposal [J]: **the wind rises while you play well.** In Japanese a storm of cherry petals is 花吹雪 (hanafubuki).
+Since then the main session has built a celebration at 10, 20, 30, 50 and then every 25 notes: light runs along the strings, petals fly and the number shows [C, from the code notes, not watched yet]. What flies must follow the look.
+
+First proposal, for comparison [J]: **the wind rises while you play well.** In Japanese a storm of cherry petals is 花吹雪 (hanafubuki).
 
 | Run | What you see |
 |---|---|
@@ -302,9 +305,34 @@ Proposal [J]: **the wind rises while you play well.** In Japanese a storm of che
 
 **Daily phrase.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment. No streak count. Duolingo users themselves describe pressure and compulsion from such mechanics ([interviews and forum study](https://arxiv.org/pdf/2203.16175.pdf)) [S].
 
+**A look for everybody.** The game is pink from edge to edge today, with petals everywhere. That can tell people that it is not meant for them. The history does not ask for it either: in the Edo period koto music was composed, played and taught [mostly by blind men](https://www.ndl.go.jp/kaleido/e/entry/24/2.html), in [a guild that took only men](https://en.wikipedia.org/wiki/T%C5%8Dd%C5%8Dza). Lessons were popular with women too [S].
+
+I tried four other looks in a private copy of the game, on a computer and in phone size [C]:
+
+| Look | Scenery | Notes | What opens on the branch | What flies off |
+|---|---|---|---|---|
+| A. Indigo print | Blue like old woodblock prints, red sun, wave pattern on the koto | Indigo crest | Pine needles | Drops |
+| B. Ink on paper | Cream paper, grey hills, red sun, plain wood | Black crest | Bamboo leaves | Ink spots |
+| C. Moon night | Dark blue, stars, full moon, pampas grass on the koto | Red crest | Lanterns light up | Sparks |
+| D. Autumn | Teal sky, green hills, maple on the koto | Rust crest | Maple leaves | Leaves |
+
+What I learned:
+
+- **The notes matter most.** On a phone the koto covers almost all scenery. There the look is the notes, the buttons and the picture on the koto.
+- **A round crest works as a note.** It is a disc with three swirls, like on old drums and family crests. The number is easy to read. A maple leaf does not work: the number covers it.
+- **Technique colours stay the same in every look:** gold, violet, white and green. In C and D the red notes and the green tremolo could be hard to tell apart for colour-blind players. The zigzag tail helps, but this is not tested.
+
+Proposal [J]:
+
+1. **Indigo print becomes the normal look,** for the menu and most songs.
+2. **Songs bring their own scenery.** Sakura keeps the cherry blossoms, because it is the cherry blossom song. Usagi and Kōjō no Tsuki get the moon night. The seasons below fit in here too.
+3. **Every look can be chosen** in "Your koto", from the start. Looks are named after places and seasons, never after who they are for.
+4. **Words:** "note" instead of "blossom" in the rules, because not every look has flowers.
+5. **People:** where the game shows or names players, it shows women and men.
+
 **Earned looks.** Woods and pictures that are free now stay free. New ones are earned by petals: bridge and string colours, picks, a lacquer picture for each scale. No shop, no chance boxes, no countdowns, no notifications. In one class study, badges and a leaderboard lowered motivation over a semester (71 students, [Hanus and Fox, 2015](https://www.smhp.psych.ucla.edu/pdfdocs/gamil.pdf)) [S]. So marks should describe skill and stay optional.
 
-**Seasons** follow the calendar and change sky and branch. All can be chosen at any time, so nobody misses out. The songs are already here:
+**Seasons** follow the calendar and change sky and branch, as one more set of the looks above. All can be chosen at any time, so nobody misses out. The songs are already here:
 
 | Time | Scene | Song |
 |---|---|---|
@@ -347,7 +375,7 @@ I counted this layout for all songs, without nickname and earlier rounds. Sakura
 
 **Cheating.** Anybody can write a fake link or a perfect robot. Between friends it does not matter, and a replay can be watched, so a false claim looks odd. It would matter on a public board. That is one more reason not to have one.
 
-**Classes.** First "Pass the phone": two to four names on one device, same song. Then a class link: the teacher's own performance is the ghost, pupils paste their answer links into a page that makes a table in the teacher's browser. Japanese schools already use Sakura on the koto, and one lesson plan has pupils [compose an introduction to it](https://www.center.ibk.ed.jp/wysiwyg/file/download/1/2421) [S]. Free play that can be sent as a link would fit that.
+**Classes.** First "Pass the phone": two to four names on one device, same song. Then a class link: the teacher's own performance is the ghost, pupils paste their answer links into a page that makes a table in the teacher's browser. Japanese schools already use Sakura on the koto, and one lesson plan has pupils [compose an introduction to it](https://www.center.ibk.ed.jp/wysiwyg/file/download/1/2421) [S]. Your own song as a link (below) fits that.
 
 **Only a server could add:** a world ranking, "better than 70% today", live duels, short links, and a preview card with the real score. The cheapest is one Cloudflare Worker with a small database. Its free plan allows [100,000 requests](https://developers.cloudflare.com/workers/platform/pricing/index.md) and [100,000 written rows](https://developers.cloudflare.com/d1/platform/pricing/) a day [S]. It could replay each link with `game-core.js`, which has no picture or sound. It would also need name checks and a privacy text. Not now.
 
@@ -366,6 +394,35 @@ I counted this layout for all songs, without nickname and earlier rounds. Sakura
 **Preview cards.** Chat apps read the page, not the part after `#`, so the card cannot show a score. Make one tiny page per song (`docs/c/sakura/index.html`) with its own title and picture, which then opens the game, as `index.html` does today. The score goes in the message text. WhatsApp asks for [title, description and address tags, and a picture under 600 KB](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/) [S]. Keep it under 300 KB, since [larger ones reportedly vanish](https://phabricator.wikimedia.org/T295521) [S].
 
 **Where it could spread** [J]: koto teachers (a link to send before a first lesson), school music lessons, Japanese culture groups and the organisers already in `concerts.json`, cherry blossom festivals. Have the challenge link ready by early March. Show concerts after a finished song, when interest is highest, not only below the game.
+
+**Your own song.** The player records something in free play and sends it. The whole song is in the link, so there is no server and no account.
+
+1. **Record.** Free play gets a round red button. Recording starts with the first pluck, so there is no silence at the start. Press again to stop.
+2. **Check.** "Play it back", "Again", "Keep". Kept songs stay in this browser under "My songs".
+3. **Send.** Give it a name if you like, then share. The message says: "I made a song on the koto."
+4. **The friend** sees the name and one button: **Listen**. Then "Play it yourself", which makes a level out of it, and "Answer with your own".
+
+**It fits.** The link stores which string, when (in steps of 10 ms), and for bends, slides and other techniques how long and how far. It stores no sound: the koto plays it again on the other side. I wrote a test packer and ran it on all 14 songs of the game, with uneven timing like a hand and a technique on every seventh note [C]:
+
+| What | Characters |
+|---|---|
+| One note | about 2.2 |
+| Sakura, 50 seconds | 149 |
+| Kōjō no Tsuki, 71 seconds, 251 notes | 537 |
+| One minute of steady playing (150 notes) | about 390 |
+| Three minutes | about 1,100 |
+| Own tuning of all 13 strings | 16 |
+
+Unpacking gave back exactly the same notes every time. Chat apps set the limit, not browsers: a Discord message holds [2,000 characters](https://support.discord.com/hc/en-us/articles/33694251638295) [S]. So the limit is **1,500 characters, about four minutes**. A thin line shows how much room is left, only near the end.
+
+- **As a level:** the rules that thin out our own songs for Easy and Normal work on a recording too, because both are lists of notes. Not tried yet.
+- **Tremolo** is drawn anew each time. One extra character keeps the same variant, so the friend hears what you heard.
+- **With a beat:** later, a soft click and "tidy up the timing" for people who want it.
+- **Second part:** later, the friend adds a second koto on top and sends it back. This uses the duets of section 8.
+- **Names are shown as plain text,** at most 24 letters, so a link cannot smuggle anything into the page.
+- **Preview card:** one general card, "Somebody made a koto song for you". Chat apps cannot see the name in the link.
+- **A code to scan** (QR) for short songs, for a class or a concert table.
+- **Rights:** people can record a tune that is protected. We store and list nothing, so there is no public song list without somebody who looks after it.
 
 ## 8. Dual play: a second koto
 
@@ -514,7 +571,11 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Progression: scales and techniques are both unlocked. The order in section 3 is a proposal |
 | 19 December 2026 | The scrape is one swipe to the left, not a zigzag. A zigzag is only for decoration with the left hand, as a very advanced technique |
 | 19 December 2026 | A zigzag with the right hand plays a tremolo, and the koto picks a random variant each time (decided in the main session). The left-hand zigzag stays the very advanced decoration |
+| 19 December 2026 | The look should be inclusive, not pink and petals everywhere. Which look is still open |
+| 19 December 2026 | Players can record their own song and share it, if possible inside the link. It fits, see section 7 |
 
 **Open**
+
+Which look becomes the normal one: A, B, C, D, or a mix? My proposal is A, with cherry blossoms only for Sakura.
 
 Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build step 8?
