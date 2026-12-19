@@ -114,7 +114,7 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 | 12 | Kōjō no Tsuki, Normal | 月 Castle minor | None. Harmonics again, and on Every note the scrape too |
 | 13 | Edo Lullaby, Every note | | 揺 Vibrato, the last and hardest one |
 
-That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Joy bring nothing new and are there for more practice and for fun. Mushi no Koe, Tetsudō Shōka, Sōran Bushi and Kōjō no Tsuki, with two new scales, are built on the branch `claude/technique-songs` and not in the public game yet [C]. Duets open along the way (section 8), and Rokudan is the far goal.
+That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Joy bring nothing new and are there for more practice and for fun. Mushi no Koe, Tetsudō Shōka, Sōran Bushi and Kōjō no Tsuki, with two new scales, are built and in the game [C]. Duets open along the way (section 8), and Rokudan is the far goal.
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
 - **Nothing is locked away.** Any song can be picked at any time, as now. Whoever jumps ahead meets the new scale or technique there. "Unlock" means: you met it, tried it, and it is yours. The path only decides what "Next" offers.
@@ -197,7 +197,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **No clash with the push.** The marks of the far strings, at the top of the screen, lie in the left half, where the left hand pushes. So the two get separate places: **marks at the top, push in the lower left corner.** The marks run from the upper left to the lower right. Beside the four nearest strings (10 to 13), the left 40% of the screen stays free of marks in every song [C, without perspective]. The left thumb rests there anyway when you hold a phone sideways [J]. While a song has no white mark on the screen, the whole left half still pushes. As soon as one shows, only the corner does.
 - **Never both at once.** In our songs, a harmonic and a push or pull stay at least 1.5 seconds apart. In both Sakura versions the closest pair is 1.8 seconds apart [C]. A test should check this for every new song.
 - **Beside the mark:** a little off still counts. Further off, the note sounds dull, as on a real string. The engine can touch a string at any place [C].
-- **Built on the branch `claude/technique-songs`:** one press, marks squeezed to fit, from Normal on, with four waiting blossoms before the first song [C]. One difference: a press too far beside the mark does not count there, instead of sounding dull.
+- **Built and in the game:** one press, marks squeezed to fit, from Normal on, with four waiting blossoms before the first song [C]. One difference: a press too far beside the mark does not count there, instead of sounding dull.
 - **Say it once:** "On a real koto, the right hand plucks at the same moment."
 - **To test: both hands.** The left thumb touches the mark and the right thumb taps the ring at the same time, as on a real koto. Compare it with the single press on a real phone: do the fingers hide too much, do people hit both in time, and which one do they like better? On the branch, `play.html?bells=both` asks for both thumbs. Until then the single press is the plan. If both hands win, the sentence above is no longer needed.
 
@@ -207,7 +207,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Five movements for the right hand, all different:** tap, hold, swipe across the strings (slide), swipe along a string to the left (scrape), zigzag on one string (tremolo). The left hand has press (push), swipe right (pull) and, much later, its own zigzag (vibrato).
 - **Built** with the swipe to the left, in four songs and with a lesson [C].
 
-**Zigzag: tremolo with the right hand.** The right hand moves back and forth, and the koto plays the fast strokes. They sound as long as the hand keeps moving. Every time the koto draws another variant (how it swells, its pace and colour), so no two tremolos are alike. Built on `claude/tremolo-zigzag`, with three places in Sōran Bushi and a short exercise. On Easy the koto plays them [C].
+**Zigzag: tremolo with the right hand.** The right hand moves back and forth, and the koto plays the fast strokes. They sound as long as the hand keeps moving. Every time the koto draws another variant (how it swells, its pace and colour), so no two tremolos are alike. Built and in the game, with three places in Sōran Bushi and a short exercise. On Easy the koto plays them [C].
 
 - **Telling it apart.** In songs the green blossom decides. In free play, one way to the left is a scrape, and turning back within 0.6 seconds starts a tremolo. Across the strings, two quick turns over at most about two strings are a tremolo, anything wider is a slide [C].
 - **On a keyboard,** → is planned for the pull and ← → by turns is the tremolo. In songs the blossom decides. For free play this needs an answer when the pull is built.
@@ -265,7 +265,7 @@ Rules [J]:
 - **The first time, a small card:** "Your first fallen bridge. It happens to every koto player." It counts as a memory, not as a mistake.
 - **Challenge links** are played without mishaps.
 
-**The sound is built** for the full and the light version, on the branch `claude/tremolo-sound-2e86a0`, not merged yet [C]. It is all calculated: no recording was found to compare it with. One guessed value decides between a dull boom and a hard clack, so somebody has to listen. The boom comes about 18 ms after the bridge starts to tip, so the picture starts first. Until the bridge stands again, a pluck gives the deep string.
+**The sound is built** for the full and the light version, and merged into `main` [C]. The user listened and likes it. "Test scenes" in the menu shows it, with a 3D bridge that falls; the songs and the tuning do not use it yet. It is all calculated: no recording was found to compare it with. One guessed value decides between a dull boom and a hard clack. The boom comes about 18 ms after the bridge starts to tip, so the picture starts first. Until the bridge stands again, a pluck gives the deep string.
 
 **Dropping a pick (爪, tsume).** This really happens: shops sell [glue for the fingers so that picks stay on](https://item.rakuten.co.jp/kawaikoto/c/0000000416/) [S].
 
@@ -289,9 +289,9 @@ Rules [J]:
 - 40% stay on top of the strings, 36% slip down between two strings, 24% fall off the koto.
 - It lies still after about 0.65 s, at most 1.6 s. On the way it usually touches three strings, five hits in all.
 - So the strings should sound where it hits them: a few small clicks and soft tones.
-- **No physics while playing.** Calculate five good falls beforehand and store them, three on top of the strings and two between them. At 60 pictures a second one fall needs less than 2 KB. Live physics gives nothing more and costs phones power.
+- **Each fall is calculated anew** in about 20 ms [C, from the code notes], so no stored falls are needed, as I had first proposed. Not measured on a phone.
 - A pick between the strings is the funny case: the player has to slide it out to the right.
-- **The sounds are built** for the full and the light version, on the branch `claude/tremolo-sound-2e86a0`, not merged yet [C]: the pick touching a string or the wood, faster is louder, and the pluck with the bare thumb. They are calculated with guessed sizes, and nobody has judged them by ear. Still missing: the rattle of a loose pick (step 2).
+- **The sounds are built** for the full and the light version, and merged into `main` [C]: the pick touching a string or the wood, faster is louder, and the pluck with the bare thumb. They are calculated with guessed sizes. The user listened and likes them. The 3D pick is there too, in "Test scenes"; the songs do not use it yet. Still missing: the rattle of a loose pick (step 2).
 
 **Playing with a MIDI keyboard.** An electronic piano or a small keyboard, plugged into the computer, plays the strings in songs, lessons and free play.
 

@@ -35,7 +35,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
 - [ ] Test on a phone: harmonics with one press, or with both hands (left touches the middle, right taps the ring): `play.html?bells=both`
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
-- [x] Listen to the falling bridge and the dropped pick: liked. Still to do: merge them from `claude/tremolo-sound-2e86a0`, with the 3D pick and the test scenes (README, "Test scenes and the 3D pick")
+- [x] Listen to the falling bridge and the dropped pick: liked, and merged with the 3D pick and the test scenes (README, "Test scenes and the 3D pick")
 - [ ] Sound of a loose pick: a little rattle on every pluck
 - [ ] Mishaps in the game: a bridge falls when it is rammed or pushed far too hard, and the player stands it up again (plan, section 4)
 - [ ] Show and explain the three picks (tsume), then let one fall off after wild playing: the 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`); the game itself does not use them yet (plan, section 4)
