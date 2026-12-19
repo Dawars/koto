@@ -1,5 +1,5 @@
 // Checks of the game rules. node test/game.test.mjs
-import { readFileSync } from 'node:fs'; import { SONGS, LEVELS, addSakura, chart, Game } from '../game-core.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { noteEvents } from '../note-events.js';
+import { readFileSync } from 'node:fs'; import { SONGS, LEVELS, addSakura, chart, Game, runAt } from '../game-core.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { noteEvents } from '../note-events.js';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 addSakura(JSON.parse(readFileSync(new URL('../pieces/sakura.json', import.meta.url)))); ok(SONGS.length === 14 && SONGS[0].id === 'sakura', 'fourteen songs, Sakura first');
 for (const p of SONGS) {
@@ -15,6 +15,10 @@ for (const p of SONGS) {
 { const g = new Game(chart(SONGS[0], 'normal')), b = g.c.blossoms[0]; ok(g.tap((b.lane + 5) % 13, b.t) === null || g.c.blossoms[1].t === b.t, 'a wrong string does not count'); ok(g.tap(b.lane, b.t - 0.3) === null, 'much too early does not count'); ok(g.tap(b.lane, b.t + 0.1) === b && b.state === 'good', 'a little late is good'); ok(g.tap(b.lane, b.t) !== b, 'one blossom counts once'); }
 { const g = new Game(chart(SONGS[0], 'easy')), b = g.c.blossoms[0]; ok(g.tap(b.lane + 2, b.t) === null && g.tap(b.lane + 1, b.t) === b, 'Easy takes the string next to it, but not two away'); }
 { const c = chart(SONGS.find(s => s.id === 'sakura'), 'easy'), n = c.blossoms.flatMap(b => b.notes).find(n => n.tech === 'pull'), e = noteEvents(n, t => t - n.t, 0); ok(e[1].type === 'pluck' && e[1].t === 0 && e.some(x => x.semis < -0.9) && e.every(x => x.t >= 0 && Number.isFinite(x.t)), 'a bent note is plucked at once, then bent by itself'); }
+ok([...Array(130).keys()].filter(runAt).join() === '10,20,30,50,75,100,125', 'long runs are celebrated when the points multiply, then every 25');
+for (const p of SONGS) for (const one of [false, true]) {      // the demo taps every blossom at its own moment: all perfect, whatever the level
+  const bad = Object.keys(LEVELS).filter(level => { const g = new Game(chart(p, level, one)); for (const b of g.c.blossoms) { g.take(b, b.t); if (b.push || b.rub || b.roll) g.held(b); } g.pass(1e9); return g.pushed !== g.toPush || g.rung !== g.toRing || g.rubbed !== g.toRub || g.rolled !== g.toRoll || g.perfect !== g.total || g.longest !== g.total || g.missed; }); ok(!bad.length, `${p.title}${one ? ', one hand' : ''}: the demo plays every blossom perfectly ${bad}`);
+}
 for (const p of SONGS) {      // one hand: never two at once, nothing else to catch while a string is held, and no note gets lost
   const bad = Object.keys(LEVELS).filter(level => { const c = chart(p, level, true), B = c.blossoms, t = B.map(b => b.t); return new Set(t).size !== B.length || B.reduce((a, b) => a + b.notes.length, 0) + c.auto.length !== p.notes.length || B.some(b => b.push && B.some(x => x.t > b.t && x.t < b.t + b.push.end)) || B.length < 20; }), n = k => Object.keys(LEVELS).map(l => chart(p, l, k).blossoms.length).join(', '); ok(!bad.length, `${p.title}, one hand: ${n(true)} blossoms instead of ${n(false)} ${bad}`);
 }

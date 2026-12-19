@@ -105,6 +105,8 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   if (one) for (const b of blossoms.filter(b => b.push)) { const during = blossoms.filter(x => x.t > b.t && x.t < b.t + b.push.end); if (during.some(x => x.notes.some(n => !n.low))) b.push = null; else for (const x of during) { auto.push(...x.notes); blossoms.splice(blossoms.indexOf(x), 1); } } if (one) auto.sort((a, b) => a.t - b.t);
   return { ...q, level, speed: V.speed, blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
+// Long runs without a miss are celebrated: each time the points multiply, then at every 25.
+export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 === 0;
 export class Game {
   constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = 0; this.next = 0; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
