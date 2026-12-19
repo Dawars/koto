@@ -13,13 +13,15 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
-- [ ] Five petals to earn per song, and a suggested order of songs
+- [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 15 seals, and a suggested order of songs
+- [ ] Five petals to earn per song
 - [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
 - [ ] Long notes: a tail shows the length. A quarter note is a tap, longer notes are held, letting go early stops the string
-- [ ] Left hand: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. The right-hand long press no longer pushes, except in a setting for one hand
+- [ ] Left hand: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. While a harmonic mark shows, only the lower left corner pushes. The right-hand long press no longer pushes, except in a setting for one hand
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
-- [ ] More techniques, one at a time: pushing before the pluck, harmonics (one press in the middle of the string), exact depth, vibrato
+- [ ] More techniques, one at a time: pushing before the pluck, harmonics (one press in the middle of the string, marks only in songs that need them, from Normal on), exact depth, vibrato
+- [ ] Test on a phone: harmonics with one press, or with both hands (left touches the middle, right taps the ring)
 - [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance
 
@@ -40,7 +42,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 **Other features**
 - [ ] Full screen, and a hint to turn the phone
-- [ ] Settings: volume, tap timing for Bluetooth headphones, less motion, larger text, left-handed
+- [ ] Settings: a left-handed layout
 - [ ] Languages: Hungarian first, then Japanese, checked by a fluent speaker before version 1.0
 
 ## 4. Ready to ship
