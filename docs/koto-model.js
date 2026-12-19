@@ -171,6 +171,16 @@ export const FALL = {
   loud: 0.3,           // [A] turned down by 10 dB: as calculated, it would be 13 to 20 dB louder than a strong pluck
 };
 
+// A dropped pick (tsume) that hits a string or the board [guessed sizes, no recording].
+export const PICK = {
+  mass: 0.0015,        // [A] kg, what string or wood feels of a pick of 3 g, which mostly lands on an edge or corner
+  hard: 2e5,           // [A] N/m, springiness where pick and string touch
+  at: 0.055,           // [A] m from the fixed bridge: where it falls in the picture
+  knock: 0.0005,       // [A] s, how long it touches the wood
+  bounce: 0.35,        // [A]
+  even: v => 0.9 * Math.max(0, v) ** 0.75,      // [A] the speed that is calculated with. With the real one (v) the slow touches, under 0.3 m/s, would hardly be heard
+};
+
 export const stringY = s => (6 - s) * GEOM.stringPitch;                        // string 1 is farthest from the player
 
 // How strongly mode k moves the string notch of bridge s, up-down and sideways (bridge treated as rigid).

@@ -1,6 +1,6 @@
 // Real-time koto: 13 strings x 2 directions x 2 segments (digital waveguides) joined to a modal body.
 // The bridge equations are solved exactly on every sample, so the body cannot add energy to the strings.
-import { FALL, bridgeLoad, jiBody, NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
+import { FALL, PICK, bridgeLoad, jiBody, NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
 import { kernel } from './modal-kernel.js';
 
 const SIZE = 4096, MASK = SIZE - 1, NW = NP * 2;   // waveguides: plucked side 0..25, far side 26..51
@@ -20,7 +20,7 @@ export class KotoEngine {
     this.touch = Array.from({ length: NS }, () => ({ n: 0, fade: 1, a: 0, b: 0, rho: 0 }));
     this.ex = Array.from({ length: NS }, () => ({ on: false, n: 0, up: 0, down: 0, tail: 0, amp: 0, rub: 0, grip: 0, rattle: 0, cV: 0, cH: 0, comb: 0, z1: 0, z2: 0, hist: new Float64Array(512) }));
     this.rubs = Array.from({ length: NS }, () => ({ on: false, n: 0, len: 1, amp: 0, tug: 1, env: 0, x: 0, from: 0, to: 0, rho: 0, lo: 0, f1: 0, f2: 0, f3: 0, rough: 0, l2: 0, lift: 0 })); this.rubbing = 0;
-    this.down = new Array(NS).fill(null); this.fallen = 0; this.slack = new Float64Array(NS); this.fallHiss = [0, 0];
+    this.down = new Array(NS).fill(null); this.fallen = 0; this.slack = new Float64Array(NS); this.fallHiss = [0, 0]; this.hits = []; this.clacks = []; this.clackF = 0; this.clackHp = new Float64Array(4);
     this.level = new Float64Array(NS); this.seed = 1; this.quiet = 0; this.asleep = true;
     this.hpA = Math.exp(-2 * Math.PI * F_HIGH / fs); this.hiL = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4)); this.hiR = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4 + 1.1));
     this.useBody(body);
@@ -100,7 +100,13 @@ export class KotoEngine {
     for (const q of [s, NS + s, NP + s, NP + NS + s]) { this.buf[q].fill(0); for (const a of [this.lp, this.x1, this.y1, this.y2]) a[q] = 0; } this.setPort(s); this.setBridge(); this.solve(); this.tune(s, true); if (!this.fallen) this.F.fill(0, NP);
   }
   hold(s) { for (const p of [s, NS + s]) for (const a of [this.hx, this.hy, this.hm, this.hs]) a[p] = 0; }
-  silence() { for (const d of this.down) if (d) { d.tips = false; d.still = true; d.head = d.tail = d.knock = d.hx = d.hy = d.gx = d.gy = 0; } for (const b of this.buf) b.fill(0); for (const a of [this.lp, this.x1, this.y1, this.y2, this.s1, this.s2, this.u, this.yp, this.hx, this.hy, this.hm, this.hs, this.level]) a.fill(0); for (const e of this.ex) e.on = false; for (const h of this.touch) h.n = 0; for (const r of this.rubs) r.on = false; }
+  // A dropped pick hits string s (0-12) or the wood (13) at `speed` m/s. at: metres from the fixed bridge.
+  hit(s, speed = 0.5, { at = PICK.at } = {}) {
+    if (s >= NS) this.clacks.push({ n: 0, f: PICK.mass * PICK.even(speed) * (1 + PICK.bounce) * Math.PI / (2 * PICK.knock) });
+    else this.hits.push({ s, at: Math.min(at, 0.45 * this.L[s]), v: PICK.even(speed), deep: 0, n: 0 });
+    this.asleep = false; this.quiet = 0;
+  }
+  silence() { this.hits = []; this.clacks = []; this.clackF = 0; this.clackHp.fill(0); this.F.fill(0, NP); for (const d of this.down) if (d) { d.tips = false; d.still = true; d.head = d.tail = d.knock = d.hx = d.hy = d.gx = d.gy = 0; } for (const b of this.buf) b.fill(0); for (const a of [this.lp, this.x1, this.y1, this.y2, this.s1, this.s2, this.u, this.yp, this.hx, this.hy, this.hm, this.hs, this.level]) a.fill(0); for (const e of this.ex) e.on = false; for (const h of this.touch) h.n = 0; for (const r of this.rubs) r.on = false; }
 
   // ---- coefficients ----
   tune(s, now = false) {
@@ -115,9 +121,9 @@ export class KotoEngine {
     }
   }
   setPort(s) {
-    if (this.down[s]) {      // forces of a fallen bridge: where it stood, where its top lands, and (shared by all strings) the two ends of the string
-      const at = (k, x) => portShape(this.modes[k], s, x)[0], mid = (k, x) => portShape(this.modes[k], 6, x)[0];
-      for (let k = 0; k < this.K; k++) { const o = k * 28; this.phi[o + s] = at(k, this.L[s]); this.phi[o + NS + s] = at(k, this.L[s] + this.down[s].H); this.phi[o + NP] = mid(k, 0); this.phi[o + NP + 1] = mid(k, GEOM.total); } return;
+    if (this.down[s]) {      // forces of a fallen bridge: where it stood and where its top lands
+      const at = (k, x) => portShape(this.modes[k], s, x)[0];
+      for (let k = 0; k < this.K; k++) { const o = k * 28; this.phi[o + s] = at(k, this.L[s]); this.phi[o + NS + s] = at(k, this.L[s] + this.down[s].H); } return;
     }
     for (let k = 0; k < this.K; k++) { const [v, h] = portShape(this.modes[k], s, this.L[s]); this.phi[k * 28 + s] = v; this.phi[k * 28 + NS + s] = h; } }
   setBody() {
@@ -128,6 +134,7 @@ export class KotoEngine {
       this.g[k] = g; this.c1[k] = 2 * r * Math.cos(w / fs); this.c2[k] = r * r;
     }
     for (let s = 0; s < NS; s++) this.setPort(s);
+    for (let k = 0; k < this.K; k++) { this.phi[k * 28 + NP] = portShape(this.modes[k], 6, 0)[0]; this.phi[k * 28 + NP + 1] = portShape(this.modes[k], 6, GEOM.total)[0]; }      // the board at the two ends of the strings: only for a string without a bridge and a dropped pick
     this.setBridge(); this.solve();
   }
   solve() {                                             // inverse of I + Y0*D, D = 2*Z0
@@ -208,6 +215,8 @@ export class KotoEngine {
         const h = hb * (G * f - hx[p]) + hpA * hy[p]; hx[p] = G * f; hy[p] = h; hL += hiL[p] * h; hR += hiR[p] * h;   // loss to, and sound of, modes above 5 kHz
         buf[p][w & MASK] = vn[p] - vin[p]; buf[NP + p][w & MASK] = vn[p] - vin[NP + p];
       }
+      if (this.clacks.length || this.clackHp[3]) { const h = this.clackStep(hb, hpA); hL += 0.8 * h; hR += 0.6 * h; }
+      if (this.hits.length) this.hitStep(w);
       if (this.fallen) { this.fallStep(w, hb, hpA); hL += this.fallHiss[0]; hR += this.fallHiss[1]; }
       for (let s = 0; s < NS; s++) {                       // fingers resting on a string: y -= rho u (u.y), which can only remove energy
         const h = touch[s]; if (h.n <= 0) continue;
@@ -228,6 +237,24 @@ export class KotoEngine {
     this.w = w;
     this.quiet = peak < 1e-7 ? this.quiet + n : 0;
     if (this.quiet > this.fs / 4) { this.silence(); this.asleep = true; }
+  }
+
+  // One sample of every pick that touches a string: a small weight on a stiff spring. The string gives way, its waves come back from the ends and throw the pick off again.
+  hitStep(w) {
+    const { buf, fs, L, bend } = this, dt = 1 / fs, D = 2 * Z0, { mass, hard } = PICK;
+    for (let i = this.hits.length - 1; i >= 0; i--) {
+      const h = this.hits[i], c = waveSpeed(bend[h.s]), mid = L[h.s] / c * fs, off = h.at / c * fs, a = mid - off, b = mid + off, ia = Math.floor(a), fa = a - ia, ib = Math.floor(b), fb = b - ib, B = buf[h.s];
+      const a0 = (w - ia) & MASK, a1 = (w - ia - 1) & MASK, b0 = (w - ib) & MASK, b1 = (w - ib - 1) & MASK, down = (1 - fb) * B[b0] + fb * B[b1] - (1 - fa) * B[a0] - fa * B[a1];      // how fast the string goes down there
+      const f = Math.max(0, hard * (h.deep + dt * (h.v - down)) / (1 + hard * dt / D + hard * dt * dt / mass)), g = f / D;
+      h.deep += dt * (h.v - f * dt / mass - down - g); h.v += dt * (9.81 - f / mass);
+      B[a0] -= g * (1 - fa); B[a1] -= g * fa; B[b0] += g * (1 - fb); B[b1] += g * fb;
+      if (++h.n > 0.03 * fs || h.deep < -0.0005) this.hits.splice(i, 1);      // gone: the next touch comes with its own message
+    }
+  }
+  // One sample of every pick that knocks on the wood; gives the sound above 5 kHz.
+  clackStep(hb, hpA) {
+    const len = PICK.knock * this.fs, q = this.clackHp; let f = 0; for (let i = this.clacks.length - 1; i >= 0; i--) { const c = this.clacks[i]; f -= c.f * Math.sin(Math.PI * c.n / len); if (++c.n >= len) this.clacks.splice(i, 1); } this.F[NP] = this.clackF = f;
+    const x = f * G_HIGH[0] * this.p.mobility, g = hb * (x - q[0]) + hpA * q[1], h = hb * (g - q[2]) + hpA * q[3]; q[0] = x; q[1] = g; q[2] = g; q[3] = Math.abs(h) < 1e-12 ? 0 : h; return h;
   }
 
   // One sample of every string without a bridge. While the bridge tips, its top goes down with the string pressing on it; then it knocks on the board and bounces,
@@ -254,7 +281,7 @@ export class KotoEngine {
       F[s] = loud * foot; F[NS + s] = loud * top; const f = loud * (foot + top) * G_HIGH[0] * this.p.mobility, g = hb * (f - d.hx) + hpA * d.hy, h = hb * (g - d.gx) + hpA * d.gy; d.hx = f; d.hy = g; d.gx = g; d.gy = h; this.fallHiss[0] += this.hiL[s] * h; this.fallHiss[1] += this.hiR[s] * h;      // above 5 kHz; filtered twice, because these forces are mostly low
       if (d.lift * dt > 0.025) this.up(s);
     }
-    if (this.fallen) { F[NP] = ends; F[NP + 1] = tails; }
+    if (this.fallen) { F[NP] = this.clackF + ends; F[NP + 1] = tails; }
   }
 
   // One sample of every pick that is being rubbed along a string: friction noise pushes the string at the pick, and the pick holds the string there.

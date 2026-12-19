@@ -23,7 +23,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `quick.js`, `light-sound.js`, `still-view.js` | The light version of the game, for browsers that cannot calculate the koto live: the check, stored notes, the koto as a still picture (WebGL) |
 | `notes.mp3`, `notes-map.json`, `order.json` | Stored notes (`tools/make_notes.mjs`, needs ffmpeg); resonances in the order they are heard (`tools/order_modes.mjs`). Rerun both when the sound model changes |
-| `fall.mp3` | Stored falling bridges for the light version (`tools/make_fall.mjs`, needs ffmpeg). Rerun when the sound model changes |
+| `fall.mp3` | Stored falling bridges and touches of a dropped pick for the light version (`tools/make_fall.mjs`, needs ffmpeg). Rerun when the sound model changes |
 | `<script>` at the top of each page | Cloudflare and browsers keep scripts for 4 hours. Each page therefore adds its own time of publishing to the address of every module, style and data file, so old and new files never mix. A new module must be added to the list in all four pages (`light.test.mjs` says so). Files of the audio thread keep their plain address, so they can be up to 4 hours old |
 | `settings.js` | The settings panel, from the menu or a pause: one hand, perfect-score demo, volume, sound delay, text size, graphics and sound quality, battery, motion |
 | `alive.js` | Notices that a phone's browser killed the page while it was on screen; the next start is the light version, after a second time also without 3D. The menu says so and offers the full version again |
@@ -103,6 +103,15 @@ Only calculated: no recording and no written description of the sound was found 
 - Left out: the bridge's own ring, hitting a neighbour string, falling sideways, and the sound of putting it back.
 - Light version: three stored falls (strings 2, 7 and 12), the nearest one is played. The free string is a stored note played slower.
 - Without a fall the koto sounds the same as before, sample for sample.
+
+## A dropped pick, and the bare thumb
+Only calculated; sizes and weights are guesses. Message: `{ type: 'hit', s, speed, t }`, one for each touch of a fall: string 0-12 or 13 for the wood, speed in m/s.
+
+- On a string: a small weight (1.5 g, because a pick of 3 g mostly lands on an edge) on a stiff spring. It stays for 2-3 ms, until the waves coming back from the near end throw it off. At 1 m/s the string gets a soft note, about 4 dB below a normal pluck; at 0.1 m/s 29 dB below.
+- On the wood: one push of 0.5 ms, about 6 dB below a pluck at 1 m/s.
+- Slow touches are made a little louder than calculated (speed to the power of 0.75), or they would hardly be heard.
+- Left out: the pick's own click, the leather ring, and a pick that comes to rest on a string and mutes it.
+- Bare thumb: `{ type: 'pluck', s, vel, opt: THUMB }` (`tremolo.js`). It is the soft finger measured for left-hand plucks, but 2.5 cm from the end of the string; that place is a guess. 4-7 dB softer than the pick, overtones 3 to 10 mostly 5-15 dB weaker. The light version filters the stored note instead, within about 4 dB of that.
 
 ## Game
 - All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.

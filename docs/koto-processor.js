@@ -37,6 +37,7 @@ class KotoProcessor extends AudioWorkletProcessor {
     else if (m.type === 'move') e.moveBridge(m.s, m.L);
     else if (m.type === 'fall') e.fall(m.s, m.vel);                              // a bridge falls over, and is put back
     else if (m.type === 'stand') e.stand(m.s, m.L);
+    else if (m.type === 'hit') e.hit(m.s, m.speed, m.opt);                       // a dropped pick touches a string (0-12) or the wood (13)
     else if (m.type === 'set') e.set(m.params);
     else if (m.type === 'body') { e.silence(); e.burst = null; e.useBody(this.bodies[m.body]); }
     else if (m.type === 'volume') this.volume = m.value;
