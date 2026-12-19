@@ -9,13 +9,17 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 ## 2. Game
 - [ ] First minute: play at once, tune one string after the first phrase
+- [ ] All texts in one separate list, ready for translation
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
 - [ ] Five petals to earn per song, and a suggested order of songs
 - [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
+- [ ] Long notes: a tail shows the length. A quarter note is a tap, longer notes are held, letting go early stops the string
+- [ ] Left hand: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. The right-hand long press no longer pushes, except in a setting for one hand
+- [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
-- [ ] New techniques one at a time: slides, two strings together, pushing before the pluck, harmonics, pull, vibrato
+- [ ] More techniques, one at a time: pushing before the pluck, harmonics, exact depth, vibrato
 - [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance
 
@@ -37,7 +41,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 **Other features**
 - [ ] Full screen, and a hint to turn the phone
 - [ ] Settings: volume, tap timing for Bluetooth headphones, less motion, larger text, left-handed
-- [ ] Languages (to decide: Hungarian, Japanese)
+- [ ] Languages: Hungarian first, then Japanese, checked by a fluent speaker before version 1.0
 
 ## 4. Ready to ship
 - [ ] Try it on real phones and in Safari, Firefox, Chrome and Edge

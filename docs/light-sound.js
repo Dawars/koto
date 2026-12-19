@@ -2,9 +2,10 @@
 // What is missing compared with the live koto: strings ringing along with each other, and the touch of the pick changing with strength.
 import { NS, freqFor } from './koto-model.js'; import { rubSound } from './rub-sound.js';
 const hz = m => 440 * 2 ** ((m - 69) / 12), AHEAD = .16, EVEN = 1.18;      // EVEN: 1.5 dB, measured against the live koto
+const ver = globalThis.VERSION ?? '';      // a new address with every publish, see play.html
 let files; export const fetchNotes = () => files ??= (async () => {                // can start before the first tap
-  const map = await fetch('notes-map.json').then(r => r.json()); let z = await fetch('notes.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
-  if (!z) { const s = (await fetch('notes.mp3.json').then(r => r.json())).map(v => Uint8Array.from(atob(v), q => q.charCodeAt(0))); z = await new Blob(s).arrayBuffer(); } return { map, z };
+  const map = await fetch('notes-map.json' + ver).then(r => r.json()); let z = await fetch('notes.mp3' + ver).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+  if (!z) { const s = (await fetch('notes.mp3.json' + ver).then(r => r.json())).map(v => Uint8Array.from(atob(v), q => q.charCodeAt(0))); z = await new Blob(s).arrayBuffer(); } return { map, z };
 })().catch(e => { files = null; throw e; });
 export async function loadNotes(c) {
   const { map, z } = await fetchNotes(), buffer = await c.decodeAudioData(z.slice(0)), x = buffer.getChannelData(0), from = Math.round((map.first - .08) * buffer.sampleRate); let i = from; while (i < from + 9000 && Math.abs(x[i]) < .01) i++; return { ...map, buffer, shift: i / buffer.sampleRate - map.first };      // decoders add different amounts of silence in front

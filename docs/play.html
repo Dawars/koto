@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Play the koto</title>
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works and koto concerts.">
-<link rel="stylesheet" href="play.css"><link rel="stylesheet" href="concerts.css">
-<link rel="modulepreload" href="play.js"><link rel="modulepreload" href="quick.js"><link rel="modulepreload" href="quality.js"><link rel="modulepreload" href="scales.js"><link rel="modulepreload" href="body-inside.js"><link rel="modulepreload" href="sound.js"><link rel="modulepreload" href="binary.js"><link rel="modulepreload" href="koto-model.js"><link rel="modulepreload" href="game-core.js"><link rel="modulepreload" href="note-events.js"><link rel="modulepreload" href="game-stage.js"><link rel="modulepreload" href="body-view.js"><link rel="modulepreload" href="still-view.js"><link rel="modulepreload" href="pace.js"><link rel="modulepreload" href="koto-engine.js"><link rel="modulepreload" href="modal-kernel.js"><link rel="modulepreload" href="ji.js"><link rel="modulepreload" href="ji-shape.js"><link rel="modulepreload" href="skins.js"><link rel="modulepreload" href="tutorial.js"><link rel="modulepreload" href="rub-lesson.js"><link rel="modulepreload" href="tuning.js">
+<script>
+// Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound modal-kernel note-events pace quality quick room-sound rub-lesson rub-sound scales score second-koto skins sound still-view transcribe tuning tutorial'.split(' ');
+  const page = { css: 'play concerts', main: 'play', first: 'play quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins tutorial rub-lesson tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+  document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
+</script>
 </head>
 <body>
 <main>
@@ -30,6 +34,7 @@
         <div class="go"><button type="button" id="learnRub">Advanced: rub (すり爪)</button><button type="button" id="style">Your koto</button></div>
         <label class="check"><input type="checkbox" id="tuneFirst"> Tune the koto before a song</label>
         <p class="keys" id="keys">Loading the game…</p>
+        <p class="keys" id="fell" hidden>The browser closed the game by itself last time, so it now runs in a lighter way. <button type="button" id="again">Try high quality again</button></p>
         <label class="check"><input type="checkbox" id="details"> Show graphics and sound details</label><div id="detailsHere"></div>
         <div class="scales"><p id="scaleText"></p><div id="seals"></div></div>
       </div>
@@ -82,6 +87,5 @@
   { const tell = t => { const k = document.getElementById('keys'); if (!window.kotoGame) k.textContent = `The game could not start: ${t}. Please reload the page or try another browser.`; };
     addEventListener('error', e => { if (e.message) tell(e.message); else if (e.target.src) tell('a file is missing'); }, true); addEventListener('unhandledrejection', e => tell(e.reason?.message ?? e.reason)); setTimeout(() => tell('loading takes too long'), 25000); }
 </script>
-<script type="module" src="play.js"></script>
 </body>
 </html>
