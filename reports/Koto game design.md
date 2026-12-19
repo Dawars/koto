@@ -21,15 +21,15 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | Step | What it adds | Files | Size |
 |---|---|---|---|
 | 1. Repairs | Stray taps count. Sound on an iPhone set to silent. Preview cards in chat apps | `game-core.js`, `sound.js`, `index.html`, `play.html`, tests | small |
-| 2. First minute | Play at once, then tune one string | `play.html/.js`, `tutorial.js`, `tuning.js` | medium |
+| 2. First minute | Play at once, then tune one string. Less visual help from the second scale on | `play.html/.js`, `tutorial.js`, `tuning.js` | medium |
 | Test | Five friends, own phones (section 10) | none | small |
 | 3. Challenge link | Replay in the link, ghost, results side by side, text result, send back | new `replay.js`, `game-core.js`, `game-stage.js`, `play.js`, new pages in `docs/c/` | large |
-| 4. Petals and song order | Five marks per song, songs ask only for what was taught | `game-core.js`, `play.js`, `play.css` | medium |
+| 4. Petals, song order, tuning by ear | Five marks per song, songs ask only for what was taught. Tuning with two strings and no blossoms (section 5) | `game-core.js`, `play.js`, `play.css`, `tuning.js` | medium |
 | 5. Slides and pairs | First two new techniques | `game-core.js`, `game-stage.js`, `play.js`, `tutorial.js` | medium |
 | 6. Duets | A second koto plays the other part (section 8) | `game-core.js`, `light-sound.js`, `game-stage.js`, `play.js`, new note lists | medium |
 | 7. Left hand | Pushing before the pluck, harmonics | same as step 5, new note lists | large |
 | 8. Pull and vibrato | The remaining left-hand sounds | same as step 5 | medium |
-| 9. By ear | Tuning with the blossoms hidden, hearing check | `tuning.js`, `play.js` | medium |
+| 9. Hearing check | Two plucks, which is higher? Saved and repeated after some weeks | `play.js` | small |
 | 10. Daily phrase | Same 20 to 30 seconds for everybody each day | `play.js`, new `daily.js` | small |
 | 11. Later | Seasons, class page, short video | `game-stage.js`, new files | small, medium, large |
 
@@ -123,7 +123,22 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 **Ask back.** Recalling something helps memory more than reading it again ([Roediger and Karpicke, 2006](https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf)) [S]. So each result shows one fact, and the next visit opens with one playable question: "Tap string 斗", "Which of these two scales has the sigh?", "Which is in tune, first or second?" A wrong answer just shows the right one.
 
-**The tuner now trains the eyes.** Standing blossoms, arrows and, on Easy, a target ring all show the answer [C]. To train ears, let the blossoms fade after the first scales, and show them only when the player says "That's it" [J].
+**The tuner now trains the eyes.** Standing blossoms, arrows and, on Easy, a target ring all show the answer [C]. To train ears, the help fades.
+
+**Seven signs give the answer away now** [C]: the drifting blossoms, the arrow at the bridge, the "too low, too high" bar, the gold colour, the target ring on Easy, the red dots on wrong bridges, and the game itself, which ends the string as soon as it is right. With the last one nobody has to listen: slide slowly until it says "In tune".
+
+| Stage | What the player sees | What the player hears |
+|---|---|---|
+| First scale, first bridge | Drifting blossoms and the arrow. The game says when it is right | The slipped string |
+| Second scale | Blossoms only. No arrow, bar, gold, ring or red dots. The player decides: "That's it" | The string, again and again |
+| From the third scale on, also when going back to an earlier scale | Nothing but the koto | Two strings together: a right one and the one to tune |
+| After "That's it" | The blossoms appear and show how close it was | Both strings again |
+
+- **The two strings are the key.** Nobody can judge a single string without something to compare it with. Real players match [string 七 with 二, 八 with 三 and so on, in octaves](https://yuyu-koto.hatenablog.com/entry/2019/12/12/012323) [S]. So the game plucks a string that is already right together with the one to tune. In all our songs, every string has a partner an octave, a fifth or a fourth away, and 10 to 13 of the 13 have an octave [C]. A slightly wrong octave wobbles: at the note A4, 10 cents off gives about 2.5 wobbles a second, 5 cents about 1.3 [calculated]. Words on screen: "Slide until the wobble stops."
+- **If it is wrong:** the first time only "Still too low" or "Still too high". The second time the blossoms stay on for this string. Nobody gets stuck, also because a new scale's tuning cannot be skipped.
+- **Bumped bridges** still flash when they are pushed, but no red dot stays behind. The player has to remember them, or run a finger across the strings at the end and hear which one is wrong.
+- **How exact:** today 10, 7 or 5 cents [C]. By ear that is probably too strict. Start with 20, 15 and 10, then adjust in the test with friends [J]. After "That's it" the bridge still snaps to the exact place, so the song sounds right.
+- **Setting "Tune with blossoms"** stays for people who hear badly or play without sound. Only petal 4 asks for tuning by ear.
 
 | Transfers to a real koto [J] | Does not |
 |---|---|
@@ -287,7 +302,7 @@ My choice is **stored notes everywhere, computers included.** One way to build a
 
 ## 9. The tutorial, word for word
 
-The present lesson has up to about 25 words per step [C]. This one aims for eight. Each step ends when the player has done it. Nobody has to press "Next", and "Skip" is always there.
+The present lesson has up to about 25 words per step [C]. This one aims for eight. Each step ends when the player has done it. Nobody has to press "Next". "Skip" is there for steps 1 to 5 and jumps to the bridge (steps 6 and 7), which everybody does once.
 
 | Step | On screen | Goes on when |
 |---|---|---|
@@ -349,9 +364,10 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | Before this plan | The koto lies horizontally, and the game runs sideways on a phone. All 13 strings can be played. Mainly Japanese songs. Every new scale has a mandatory tuning. The koto body does not move in the game, only a glow |
 | 19 December 2026 | The game gets dual play: a second koto plays in the background while the player plays their own part. Probably in later levels |
 | 19 December 2026 | Duets open song by song: a song's duet opens once the player has 85% in bloom on Normal. Not one late chapter for all duets |
+| 19 December 2026 | Play first, tune second: a new player plays the first phrase of Sakura, then puts one slipped bridge back. This step cannot be skipped. The other five scales keep their card and full mandatory tuning |
+| 19 December 2026 | Tuning gets harder, with less visual feedback, in the stages of section 5: blossoms and arrow for the first bridge, blossoms only for the second scale, by ear from the third scale on. How exact it must be is settled in the test with friends |
 
 **Open**
 
-1. May the very first tuning move from before Sakura to after its first phrase, with one bridge? All later scales would stay mandatory, as you asked.
-2. Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build steps 7 and 8?
-3. Which languages after English: Hungarian, Japanese, both, or none? Short on-screen words make this cheap now and dearer later.
+1. Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build steps 7 and 8?
+2. Which languages after English: Hungarian, Japanese, both, or none? Short on-screen words make this cheap now and dearer later.
