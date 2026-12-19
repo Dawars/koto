@@ -120,6 +120,7 @@ That makes 6 scales and 9 techniques, so 15 seals. Ode to Joy brings nothing new
 - **A thumb that presses always drifts a little.** In songs the blossom decides: a golden tail only pushes, a blue one only pulls. In free play the game waits about 80 ms and looks for a clear swipe before it pushes [J].
 - **The long press of the right hand no longer pushes** once this is built. Two gestures for one sound would confuse people. It now stands for the length of a note, see below.
 - **For one hand:** a setting "Play with one hand" keeps the long press as the push, on blossoms with a golden tail and in free play.
+- **Which strings get pushed.** On a real koto, pushing the high strings is very hard (from the user, no source found yet, ask the teacher). Today our songs push only strings 3 to 10 [C], and it stays like that: no pushes on strings 11 to 13 in our own songs. Old pieces do have them: our note list of Rokudan has 20 [C], though it comes from recordings and may contain errors. There they count as the hard part. The card for 押 says: "On a real koto, the high strings are the hardest to push."
 
 | Order, technique | Phone | PC | Blossom | Words | Judged | First song |
 |---|---|---|---|---|---|---|
@@ -465,6 +466,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | The long press of the right hand stands for the length of a note. A quarter note is a single tap, longer notes are held, and a tail shows how long, like the push has today |
 | 19 December 2026 | Harmonics: one press at the place where the left hand touches the string. No second press at the rings, because fingers would hide the screen |
 | 19 December 2026 | Harmonics with both hands stay possible. To be tested on a phone against the single press |
+| 19 December 2026 | Pushing high strings is very hard on a real koto, so our own songs do not ask for it. Proposed limit: strings 11 to 13 |
 | 19 December 2026 | Harmonic marks are interpolated between their real places and the screen, so that all fit. They only show when the song needs them, as an advanced technique |
 | 19 December 2026 | Harmonic marks and the push must not clash. Proposed: marks keep their places, the push moves to the lower left corner while a mark is on the screen |
 | 19 December 2026 | Progression: scales and techniques are both unlocked. The order in section 3 is a proposal |
