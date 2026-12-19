@@ -20,6 +20,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `quick.js`, `light-sound.js`, `still-view.js` | The light version of the game, for browsers that cannot calculate the koto live: the check, stored notes, the koto as a still picture (WebGL) |
 | `notes.mp3`, `notes-map.json`, `order.json` | Stored notes (`tools/make_notes.mjs`, needs ffmpeg); resonances in the order they are heard (`tools/order_modes.mjs`). Rerun both when the sound model changes |
+| `<script>` at the top of each page | Cloudflare and browsers keep scripts for 4 hours. Each page therefore adds its own time of publishing to the address of every module, style and data file, so old and new files never mix. A new module must be added to the list in all four pages (`light.test.mjs` says so). Files of the audio thread keep their plain address, so they can be up to 4 hours old |
 | `alive.js` | Notices that a phone's browser killed the page while it was on screen; the next start is the light version, after a second time also without 3D. The menu says so and offers the full version again |
 | `quality.js` | "Show graphics and sound details" in the menu, or `?debug=1`: high quality or optimized, why, pictures a second, how busy the sound is |
 | `pace.js` | Fewer pixels while the graphics chip is too slow, all of them again later |
