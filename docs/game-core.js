@@ -8,10 +8,14 @@ export const LEVELS = {
 };
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1);
 // A song from words like "B4 1" (note, beats; r is a rest) and a bass line with one or two notes a bar. low marks the bass, which Easy leaves to the koto.
-function song({ tune, bass, bar = 4, pickup = 0, bpm, strings, times = 1, ...rest }) {
+// "B4° 1" is a harmonic: the left hand touches the middle of the string, and it sounds an octave higher. "~4 2" is four scraping strokes in two beats, to and fro, on the two neighbouring strings `rub`.
+function song({ tune, bass, bar = 4, pickup = 0, bpm, strings, times = 1, rub = [1, 2], ...rest }) {
   tune = Array(times).fill(tune).join(','); bass = Array(times).fill(bass).join('|');
   const beat = 60 / bpm, notes = []; let t = 0; const at = (m, low) => low ? strings.indexOf(m) : strings.lastIndexOf(m);
-  for (const w of tune.split(/[,|]/).map(x => x.trim()).filter(Boolean)) { const [q, d = 1] = w.split(/\s+/); if (q !== 'r') notes.push({ t: 0.3 + t * beat, s: at(midi(q), false), g: (t - pickup) % bar === 0 ? 0.62 : 0.5 }); t += +d; }
+  for (const w of tune.split(/[,|]/).map(x => x.trim()).filter(Boolean)) {
+    const [q, d = 1] = w.split(/\s+/), n = q[0] === '~' ? +q.slice(1) : 0; for (let k = 0; k < n; k++) notes.push({ t: 0.3 + (t + k * d / n) * beat, s: rub[0], s2: rub[1], g: 0.5, tech: 'scrape', dur: d / n * beat * 0.94, dir: k % 2 ? 1 : -1 });
+    if (!n && q !== 'r') notes.push({ t: 0.3 + t * beat, s: at(midi(q.replace('°', '')), false), g: (t - pickup) % bar === 0 ? 0.62 : 0.5, ...(q.endsWith('°') ? { tech: 'harmonic' } : {}) }); t += +d;
+  }
   bass.split('|').forEach((b, i) => b.trim().split(/\s+/).forEach((q, k) => { if (q !== '-') notes.push({ t: 0.3 + (pickup + i * bar + k * bar / 2) * beat, s: at(midi(q), true), g: 0.3, low: true }); }));
   if (notes.some(n => n.s < 0)) throw new Error(`${rest.title}: a note has no string`); pushes(notes, strings); return { ...rest, tuning: { strings }, notes, seconds: 0.3 + t * beat + 1 };
 }
@@ -20,11 +24,12 @@ export const EVERY = 6;
 function pushes(notes, strings) {
   const tune = notes.filter(n => !n.low); let last = -2;
   for (let i = 0; i + 2 < tune.length; i++) {
-    const a = tune[i], b = tune[i + 1], c = tune[i + 2], up = strings[b.s] - strings[a.s], d = b.t - a.t, e = c.t - b.t; if (up < 1 || up > 2 || d < .34 || d > 1.3 || e < .34 || a.t - last < EVERY) continue;
+    const a = tune[i], b = tune[i + 1], c = tune[i + 2]; if (a.tech || b.tech) continue; const up = strings[b.s] - strings[a.s], d = b.t - a.t, e = c.t - b.t; if (up < 1 || up > 2 || d < .34 || d > 1.3 || e < .34 || a.t - last < EVERY) continue;
     const end = d + Math.min(e - .12, 1.4); Object.assign(a, { tech: 'push', curve: [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]] }); notes.splice(notes.indexOf(b), 1); tune.splice(i + 1, 1); last = a.t;
   }
 }
 // Old Japanese melodies after the notations in Japanese Wikipedia (うさぎ, かごめかごめ, 江戸子守唄, 通りゃんせ, ずいずいずっころばし, 故郷), read 2026-12-19. The bass lines are ours.
+const KOJO = 'F#4 .5,F#4 .5,B4 .5,C#5 .5,D5 .5,C#5 .5,B4|', IMA = 'G4 .5,E4 .5,F#4 .75,F#4 .25,B3,r|', MUSHI = 'G4 .5,E4 .5,A4 .5,A4 .5,G4 .5,G4 .5,E4|C5 .5,C5 .5,A4 .5,A4 .5,G4,r|', CHIN = 'G4° .5,A4° .5,G4° .5,A4° .5,G4° .5,G4° .5,G4°|';
 const ODE = 'B4,B4,C5,D5|D5,C5,B4,A4|G4,G4,A4,B4|', END = 'A4 1.5,G4 .5,G4 2|';
 export const SONGS = [
   song({ id: 'usagi', title: 'Usagi', by: 'Traditional', about: 'A rabbit hops as it looks at the full moon.', bpm: 72, bar: 2, times: 2, strings: [64, 57, 59, 60, 62, 64, 65, 69, 71, 72, 76, 77, 81],
@@ -47,6 +52,18 @@ export const SONGS = [
     bass: 'G3|D4|G3|G3|A3|G3|D4|G3|D4|G3|A3|G3|B3|G3|D4|G3' }),
   song({ id: 'hotaru', title: 'Hotaru no Hikari', by: 'Auld Lang Syne', about: 'In Japan it is sung at graduations and played when shops close.', bpm: 88, pickup: 1, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
     tune: 'D4|G4 1.5,G4 .5,G4,B4|A4 1.5,G4 .5,A4,B4|G4 1.5,G4 .5,B4,D5|E5 3,E5|D5 1.5,B4 .5,B4,G4|A4 1.5,G4 .5,A4,B4|G4 1.5,E4 .5,E4,D4|G4 3,E5|D5 1.5,B4 .5,B4,G4|A4 1.5,G4 .5,A4,E5|D5 1.5,B4 .5,B4,D5|E5 3,G5|D5 1.5,B4 .5,B4,G4|A4 1.5,G4 .5,A4,B4|G4 1.5,E4 .5,E4,D4|G4 3', bass: 'G3 D4|A3 D4|G3 D4|G3 G3|G3 D4|A3 D4|G3 G3|G3 D4|G3 D4|A3 D4|G3 D4|G3 G3|G3 D4|A3 D4|G3 G3|G3 D4' }),
+  // The first print of 1901, with its E sharp and its short notes: 中学唱歌, page 75, seen at ne.jp/asahi/sayuri/home/doyobook/doyo00taki.htm on 2026-12-19. Taki died in 1903.
+  song({ id: 'kojo', title: 'Kōjō no Tsuki', by: 'Rentarō Taki, 1901', about: 'The moon over a ruined castle, as it was first printed.', bpm: 72, times: 2, strings: [59, 54, 55, 59, 61, 62, 64, 65, 66, 67, 71, 73, 74],
+    tune: `${KOJO}G4 .5,G4 .5,F#4 .5,F4 .5,F#4,r|${KOJO}${IMA}D4 .5,D4 .5,C#4 .5,B3 .5,G4 .75,G4 .25,F#4|E4 .5,F#4 .5,G4 .75,G4 .25,F#4,r|${KOJO}${IMA}`, bass: 'B3 F#3|G3 F#3|B3 F#3|G3 B3|B3 G3|G3 F#3|B3 F#3|G3 B3' }),
+  // Notations in Japanese Wikipedia (蟲のこゑ, 鉄道唱歌, ソーラン節), read 2026-12-19. The bells in the rests, the scrapes and the bass lines are ours. Mushi no Koe: school songbook of 1910, no author named. Tetsudō Shōka: Ōno Umewaka, died 1920.
+  song({ id: 'mushi', title: 'Mushi no Koe', by: 'School song, 1910', about: 'Crickets sing on an autumn night. Their voices are bells: harmonics.', bpm: 88, times: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
+    tune: `${MUSHI}${CHIN}${MUSHI}${CHIN}G4,E4 .5,A4 .5,G4 .5,G4 .5,E4 .5,E4 .5|C5 .5,C5 .5,B4 .5,A4 .5,G4,C5° .5,E5° .5|C5,B4 .5,A4 .5,G4 .5,G4 .5,E4|A4 .5,A4 .5,G4 .5,G4 .5,C4,E5° .5,C5° .5`, bass: 'C4 G3|A3 C4|C4 G3|C4 G3|A3 C4|C4 G3|C4 A3|A3 G3|A3 G3|G3 C4' }),
+  song({ id: 'tetsudo', title: 'Tetsudō Shōka', by: 'Umewaka Ōno, 1900', about: 'The railway song. You are the steam engine: scrape the strings.', bpm: 100, bar: 2, times: 2, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
+    tune: '~4 4|G4 .75,G4 .25,G4 .75,A4 .25|B4 .75,B4 .25,B4 .75,A4 .25|G4 .75,G4 .25,G4 .75,E4 .25|D4 1.5,r .5|E4 .75,E4 .25,D4 .75,E4 .25|G4 .75,G4 .25,B4 .75,B4 .25|A4 .75,A4 .25,G4 .75,A4 .25|B4 1.5,r .5|~4 4|D5 .75,D5 .25,D5 .75,D5 .25|D5 .75,D5 .25,E5 .75,D5 .25|B4 .75,G4 .25,A4 .75,B4 .25|A4 1.5,r .5|G4 .75,A4 .25,B4 .75,B4 .25|A4 .75,A4 .25,D5 .75,D5 .25|B4 .75,B4 .25,A4 .75,A4 .25|G4 1.5,r .5',
+    bass: '-|-|G3 D4|G3 D4|G3 D4|D4 G3|G3 D4|G3 D4|D4 A3|G3 D4|-|-|G3 D4|G3 D4|G3 D4|D4 A3|G3 D4|A3 D4|G3 D4|G3' }),
+  song({ id: 'soran', title: 'Sōran Bushi', by: 'Traditional, Hokkaidō', about: 'Herring fishers haul in the net. Each scrape is a pull on the rope.', bpm: 104, bar: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
+    tune: '~2 2|~2 2|G4,A4 .5,C5 .5|E5,D5 .5,C5 .5|E5,D5 .5,C5 .5|D5,C5 .5,G4 .5|A4,C5 .5,G4 .5|A4,A4|A4,A4|~4 4|r .5,D5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,D5 .5,C5 .5,A4 .5|r .5,E4 .5,G4 .5,E4 .5|G4 .5,A4 .5,D5 .5,C5 1.5|D5 .5,E5 .5|C5 .5,D5 .25,C5 .25,A4 .5,G4 .5|~4 4|A4,G4 .5,G4 .5|A4 .5,C5 .5,E5|E5 1.5,G5 .5|D5 .5,C5,G4 .5|A4,A4|A4,A4|~4 4|A4 .5,A4 .5,A4 .75,A4 .25|A4 .5,A4 .5,A4',
+    bass: '-|-|C4 G3|A3 E4|A3 E4|G3 C4|A3 E4|A3 A3|A3 A3|-|-|A3 E4|A3 E4|A3 E4|D4 A3|A3 E4|G3 A3|A3 E4|D4 G3|-|-|A3 E4|A3 E4|A3 E4|G3 C4|A3 A3|A3 A3|-|-|A3 E4|A3 A3' }),
   song({ id: 'ode', title: 'Ode to Joy', by: 'Beethoven, 1824', about: 'Not Japanese, though choirs in Japan sing it every December.', bpm: 104, strings: [62, 55, 57, 59, 62, 66, 67, 69, 71, 72, 74, 76, 79],
     tune: `${ODE}B4 1.5,A4 .5,A4 2|${ODE}${END}A4,A4,B4,G4|A4,B4 .5,C5 .5,B4,G4|A4,B4 .5,C5 .5,B4,A4|G4,A4,D4 2|${ODE}${END}`, bass: 'G3|D4|G3|A3|G3|D4|G3|A3 G3|D4|D4|D4|A3|G3|D4|G3|A3 G3' }),
 ];
@@ -61,17 +78,19 @@ export const pushOf = n => { if (n.tech !== 'push' || n.start) return null; cons
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
 export function chart(p, level) {
   const V = LEVELS[level], q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = []; let last = -9;
-  for (const n of q.notes) { const g = groups.at(-1); if (g && n.t - g.t < 0.03) g.notes.push(n); else groups.push({ t: n.t, notes: [n] }); }
+  // Strokes of a scrape that follow each other are one blossom with a ribbon: the player rubs to and fro until it ends. Tune notes meanwhile are left to the koto.
+  const rubs = []; for (const n of q.notes.filter(n => n.tech === 'scrape')) { const r = rubs.at(-1); if (r && n.t - r.t - r.rub.end < .15) { r.notes.push(n); r.rub.end = n.t + n.dur - r.t; } else rubs.push({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: { end: n.dur } }); }
+  for (const n of q.notes) if (n.tech !== 'scrape') { const g = groups.at(-1); if (g && n.t - g.t < 0.03) g.notes.push(n); else groups.push({ t: n.t, notes: [n] }); }
   const key = n => q.tuning.strings[n.s];
   for (const g of groups) {
-    g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
-    last = g.t; const take = V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: pushOf(n) })));
+    g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length) || rubs.some(r => g.t > r.t - V.gap * V.speed && g.t < r.t + r.rub.end + V.gap * V.speed)) { auto.push(...g.notes); continue; }
+    last = g.t; const take = V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: pushOf(n), bell: n.tech === 'harmonic' })));
   }
-  const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; } else blossoms.push(m); }
+  const blossoms = [...rubs]; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; b.bell ||= m.bell; } else blossoms.push(m); }
   return { ...q, level, speed: V.speed, blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
 export class Game {
-  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = 0; this.next = 0; }
+  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = 0; this.next = 0; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
   get total() { return this.c.blossoms.length; }
   get bloom() { return this.total ? (this.perfect + this.good) / this.total : 0; }
@@ -81,8 +100,8 @@ export class Game {
     if (!best) { if (this.V.strict) this.streak = 0; return null; }
     const exact = Math.abs(best.t - t) <= this.V.perfect * this.c.speed; best.state = exact ? 'perfect' : 'good'; this[best.state]++; this.points += (exact ? 100 : 50) * this.times; this.streak++; this.longest = Math.max(this.longest, this.streak); return best;
   }
-  // The push was held long enough: extra points, no penalty for letting go early.
-  held(b) { if (b.held) return 0; b.held = true; this.pushed++; const p = 50 * this.times; this.points += p; return p; }
-  get toPush() { return this.c.blossoms.filter(b => b.push).length; }
+  // The technique was done too: a push held long enough, a harmonic touched, a scrape rubbed to its end. Extra points, no penalty without it.
+  held(b) { if (b.held) return 0; b.held = true; this[b.push ? 'pushed' : b.rub ? 'rubbed' : 'rung']++; const p = 50 * this.times; this.points += p; return p; }
+  get toPush() { return this.c.blossoms.filter(b => b.push).length; } get toRing() { return this.c.blossoms.filter(b => b.bell).length; } get toRub() { return this.c.blossoms.filter(b => b.rub).length; }
   pass(t) { const lost = []; for (const w = this.V.good * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; this.streak = 0; lost.push(b); } } return lost; }
 }
