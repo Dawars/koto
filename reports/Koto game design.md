@@ -290,6 +290,7 @@ Rules [J]:
 - So the strings should sound where it hits them: a few small clicks and soft tones.
 - **No physics while playing.** Calculate five good falls beforehand and store them, three on top of the strings and two between them. At 60 pictures a second one fall needs less than 2 KB. Live physics gives nothing more and costs phones power.
 - A pick between the strings is the funny case: the player has to slide it out to the right.
+- **The sounds are built** for the full and the light version, on the branch `claude/tremolo-sound-2e86a0`, not merged yet [C]: the pick touching a string or the wood, faster is louder, and the pluck with the bare thumb. They are calculated with guessed sizes, and nobody has judged them by ear. Still missing: the rattle of a loose pick (step 2).
 
 **Playing with a MIDI keyboard.** An electronic piano or a small keyboard, plugged into the computer, plays the strings in songs, lessons and free play.
 
