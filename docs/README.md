@@ -72,6 +72,7 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - Download: about 2.2 MB for the game (0.5 MB in the light version), 13.6 MB for the lab or the piece player (full vibration data).
 
 ## The game on phones
+- While playing, the koto is seen almost from above and fills the phone's height, so the strings are 24 to 30 points apart on a 375-point screen (before: 15 to 24). Buttons and points stand at the right end, beyond the plucking place. Larger screens keep the old view.
 - The koto stands still, so it is drawn once and kept. Each picture adds only the glow, the strings and the blossoms; nothing is drawn while nothing changes. At most 60 pictures a second on touch screens. The picture equals the old one (under 0.2% of the pixels differ clearly).
 - Phones calculate the 284 resonances heard most (98% of the heard energy, loudness 0.4 dB off) instead of 691. The audio thread measures its own load, drops more when needed and at last changes to the stored notes.
 - Light version: chosen by itself when the browser has no WebAssembly (SIMD), no audio thread, or runs JavaScript without its compiler (more than 20 ns per simple step). GrapheneOS's Vanadium switches the compiler off unless the user allows it for a site, and the iPhone's Lockdown Mode also blocks sound and 3D. `?light=1` and `?light=0` force the choice. The details view (menu, or `?debug=1`) says which way is in use and why.
