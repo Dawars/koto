@@ -1,12 +1,14 @@
-// Before the first song with a new technique: a few blossoms that wait at the ring, in the tuning of that song. Nobody gets stuck: after the third round the song starts anyway.
-export function warmUp({ st, trick, say, play, chart, strings, touch, done }) {
-  const me = {}, after = (f, ms) => setTimeout(() => { if (st.lesson === me) f(); }, ms), left = touch ? 'put a left finger on the tinted side' : 'hold Space'; let round = 0;
-  const bell = t => ({ tech: 'harmonic', g: .5, ...t }), T = {
-    bell: { notes: [[1, 7], [2.6, 8], [4.2, 9]].map(([t, s]) => bell({ t, s })), seconds: 5, did: g => g.rung, enough: 2, text: `New: harmonics. Touch the string lightly with the left hand, and it rings like a bell. ${left[0].toUpperCase() + left.slice(1)}, then pluck.`, again: `That was the plain note. First ${left}, then pluck while you touch.` },
+// Before the first song with a new technique: a few blossoms that wait, in the tuning of that song. Nobody gets stuck: after the third round the song starts anyway.
+import { rubNote } from './game-core.js';
+export function warmUp({ st, both, trick, say, play, chart, strings, touch, done }) {
+  const me = {}, after = (f, ms) => setTimeout(() => { if (st.lesson === me) f(); }, ms), rub = touch ? 'rub your finger left and right' : 'rub left and right with the mouse, or press ← and →'; let round = 0;
+  const T = {
+    bell: { notes: [[1.6, 7], [3.4, 9], [5.2, 5], [6.4, 8]].map(([t, s]) => ({ t, s, g: .5, tech: 'harmonic' })), seconds: 7, did: g => g.rung, enough: 1, text: both ? 'New: harmonics. When the ring has closed, touch the white blossom with the left thumb and tap the ring of that string with the right, together.' : `New: harmonics. ${touch ? 'Touch' : 'Click'} the white blossom in the middle of the string when its ring has closed${touch ? '' : ', or press its key'}.`, next: both ? 'Like a bell! That is how it is done on a real koto.' : 'Like a bell! On a real koto, the right hand plucks at the same moment.' },
+    rub: { notes: [rubNote(1, 1, 1.4, 2), rubNote(4, 1, 2.2, 4)], seconds: 7, did: g => g.rubbed, enough: 1, text: `New: rubbing (すり爪). Catch the violet blossom, then ${rub}, one stroke for each line of the zigzag.`, again: `Once more: catch it, hold on, and ${rub}.` },
   }[trick];
-  function go() { st.lesson = me; st.wait = true; st.auto = false; play(chart({ title: 'warm-up', tuning: { strings }, notes: T.notes.map(n => ({ ...n })), seconds: T.seconds }, 'easy'), 1.6); say(round ? T.again : T.text); }
+  function go() { st.lesson = me; st.wait = true; st.auto = false; play(chart({ title: 'warm-up', tuning: { strings }, notes: T.notes.map(n => ({ ...n })), seconds: T.seconds }, 'easy', true, true), 1.6); say(round ? T.again : T.text); }
   Object.assign(me, {
-    caught(b, high) { if (trick === 'bell') say(high ? 'A bell! Catch the next one the same way.' : T.again); },
+    caught() { if (T.next) say(T.next); },
     ended(g) { if (T.did(g) >= T.enough || ++round > 2) { say('Ready. Here comes the song.'); after(done, 1200); } else go(); },
   }); go();
 }
