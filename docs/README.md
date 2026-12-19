@@ -22,6 +22,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `quick.js`, `light-sound.js`, `still-view.js` | The light version of the game, for browsers that cannot calculate the koto live: the check, stored notes, the koto as a still picture (WebGL) |
 | `notes.mp3`, `notes-map.json`, `order.json` | Stored notes (`tools/make_notes.mjs`, needs ffmpeg); resonances in the order they are heard (`tools/order_modes.mjs`). Rerun both when the sound model changes |
+| `fall.mp3` | Stored falling bridges for the light version (`tools/make_fall.mjs`, needs ffmpeg). Rerun when the sound model changes |
 | `<script>` at the top of each page | Cloudflare and browsers keep scripts for 4 hours. Each page therefore adds its own time of publishing to the address of every module, style and data file, so old and new files never mix. A new module must be added to the list in all four pages (`light.test.mjs` says so). Files of the audio thread keep their plain address, so they can be up to 4 hours old |
 | `settings.js` | The settings panel, from the menu or a pause: one hand, perfect-score demo, volume, sound delay, text size, graphics and sound quality, battery, motion |
 | `alive.js` | Notices that a phone's browser killed the page while it was on screen; the next start is the light version, after a second time also without 3D. The menu says so and offers the full version again |
@@ -90,6 +91,17 @@ Measured on seven recordings: six solo versions of Sakura and the koto version o
 - Left-hand plucks against picked notes of the same pitch (37-51 notes per recording, +-2-3 dB): first overtone +5 dB, second to eighth -4 to -9 dB, hiss -8 to -13 dB, loudness of the passage about the same, no clear difference in decay. A soft finger 3.5-6 cm from the end of the string gives +5, 0 to -11 and -11 dB.
 - Runs without marks (at least 4 strokes less than 0.16 s apart) get the same touch. Where a piece has its own timing and force, as Rokudan does, those stay. Single plucks, the game and the built-in Sakura are unchanged, sample for sample.
 - Not measured: tremolo on the lowest strings, tremolo on two strings at once, the angle of the back stroke.
+
+## A bridge that falls over
+Only calculated: no recording and no written description of the sound was found (searched in English and Japanese, 19 December 2026). Messages: `{ type: 'fall', s, vel }` (vel 0-1: how hard it is knocked, changes little) and `{ type: 'stand', s, L }` (back under the string, at L if given). Both can wait in a list with a time `t`.
+
+- What happens: the string pushes the bridge over in about 18 ms, its top knocks on the board and rattles under the string for a moment, the string snaps 3-4 cm down, slaps, and then rings from end to end until the bridge stands again. Plucking and pushing work on the free string too. The other strings ring along.
+- From the published tension (147 N) and the bridge's real shape: it carries 11-17 N on the long strings, up to 32 N on the shortest (rough first guess: 13-22 N). Without it the string is 5-17% less stretched, so it sounds at 103-111 Hz instead of 113 Hz (depends on the assumed stiffness of the string).
+- Most of the sound is the knock on the board. As calculated, the fall is 13-20 dB(A) louder than a strong pluck. It is turned down by 10 dB, which leaves 3-9 dB(A): clearly louder, less than twice as loud, and 9-14 dB more energy, most of it low. The limiter in the audio thread rounds off the first 3-9 ms.
+- Assumed, not measured: how long the bridge presses on the wood when it knocks (1.5 ms; 0.3 ms gives a hard clack, 2 ms a dull boom, so this decides the character), how it bounces, how high the string runs above the board (16 mm) and how far it can swing before it slaps (3 mm). If the string came to rest on the fallen bridge, it would buzz and stop sooner.
+- Left out: the bridge's own ring, hitting a neighbour string, falling sideways, and the sound of putting it back.
+- Light version: three stored falls (strings 2, 7 and 12), the nearest one is played. The free string is a stored note played slower.
+- Without a fall the koto sounds the same as before, sample for sample.
 
 ## Game
 - All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.
