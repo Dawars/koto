@@ -644,6 +644,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 - **Tilting the phone to bend notes.** The game already lies sideways, and it needs a permission on iPhones.
 - **Listening through the microphone to a real koto.** Different audience. The player page already reads recordings.
 - **Modern pieces.** Rights.
+- **Anything physical,** like the plastic guitar of Guitar Hero. Not in the budget, and times have changed since then. The phone or computer people already have is the instrument.
 
 ## 12. Decisions and open questions
 
@@ -673,6 +674,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | The game says early that the goal is to make the branch bloom. The wording in section 3 is a proposal |
 | 19 December 2026 | Tuning should get harder as the game goes on and ask for skill. The eight skills in section 5 are a proposal |
 | 19 December 2026 | Real mishaps belong in the game: a bridge that falls over with a big boom, and dropping a pick. The sounds are simulated in the sound session. The rules in section 4 are a proposal |
+| 19 December 2026 | Nothing physical is made for the game: no budget for it, and times have changed since Guitar Hero |
 
 **Open**
 
