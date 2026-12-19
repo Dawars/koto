@@ -15,7 +15,7 @@ export function lightKoto(c, notes, out, lengths, said) {
   const stop = (v, t, fade = .012) => { v.gain.gain.setTargetAtTime(0, t, fade / 3); try { v.src.stop(t + 2 * fade); } catch { /* it has ended */ } };
   const glide = (s, t, time) => { const v = live[s]; if (v) v.src.playbackRate.setTargetAtTime(freqFor(L[s], bend[s]) * v.up / v.base, Math.max(t, v.t), Math.max(.004, time)); };
   function pluck(s, vel, opt, t) {
-    const up = opt?.touch ? Math.round(1 / opt.touch) : 1, f = freqFor(L[s], bend[s]) * up, n = notes.notes.reduce((a, b) => Math.abs(Math.log(hz(b[0]) / f)) < Math.abs(Math.log(hz(a[0]) / f)) ? b : a), base = hz(n[0]); if (live[s]) stop(live[s], t);
+    const up = opt?.touch ? Math.round(1 / opt.touch) : 1, f = freqFor(L[s], bend[s]) * up, n = notes.notes.reduce((a, b) => Math.abs(Math.log(hz(b[0]) / f)) < Math.abs(Math.log(hz(a[0]) / f)) ? b : a), base = hz(n[0]); t += Math.max(0, (opt?.contact ?? 4) - 4) / 1000; if (live[s]) stop(live[s], t);      // a stored note starts when the pick lets go
     const src = new AudioBufferSourceNode(c, { buffer: notes.buffer, playbackRate: f / base }), gain = new GainNode(c, { gain: EVEN * notes.scale * vel / notes.vel * (up > 1 ? .5 : 1) }), v = { src, gain, base, up, t }; src.connect(gain).connect(master); src.start(t, n[1] + notes.shift, n[2]); src.onended = () => { all.delete(v); gain.disconnect(); if (live[s] === v) live[s] = null; }; live[s] = v; all.add(v);
   }
   // Rubbing: noise that rings through the string, made once for every pitch. A new stroke takes over from the last one.

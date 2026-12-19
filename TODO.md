@@ -22,7 +22,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
 - [ ] Test on a phone: harmonics with one press, or with both hands (left touches the middle, right taps the ring): `play.html?bells=both`
-- [ ] Listen to the four new songs and the scrape, and test the swipe on a phone
+- [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
 - [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance
 

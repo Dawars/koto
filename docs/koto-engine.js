@@ -18,7 +18,7 @@ export class KotoEngine {
     this.L = Float64Array.from(lengths); this.LT = Float64Array.from(lengths);
     this.bend = new Float64Array(NS); this.bendT = new Float64Array(NS); this.bendK = new Float64Array(NS).fill(0.025);
     this.touch = Array.from({ length: NS }, () => ({ n: 0, fade: 1, a: 0, b: 0, rho: 0 }));
-    this.ex = Array.from({ length: NS }, () => ({ on: false, n: 0, up: 0, down: 0, tail: 0, amp: 0, rub: 0, cV: 0, cH: 0, comb: 0, z1: 0, z2: 0, hist: new Float64Array(512) }));
+    this.ex = Array.from({ length: NS }, () => ({ on: false, n: 0, up: 0, down: 0, tail: 0, amp: 0, rub: 0, grip: 0, rattle: 0, cV: 0, cH: 0, comb: 0, z1: 0, z2: 0, hist: new Float64Array(512) }));
     this.rubs = Array.from({ length: NS }, () => ({ on: false, n: 0, len: 1, amp: 0, tug: 1, env: 0, x: 0, from: 0, to: 0, rho: 0, lo: 0, f1: 0, f2: 0, f3: 0, rough: 0, l2: 0, lift: 0 })); this.rubbing = 0;
     this.level = new Float64Array(NS); this.seed = 1; this.quiet = 0; this.asleep = true;
     this.hpA = Math.exp(-2 * Math.PI * F_HIGH / fs); this.hiL = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4)); this.hiR = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4 + 1.1));
@@ -59,12 +59,16 @@ export class KotoEngine {
     if (now || this.asleep) { this.L[s] = this.LT[s]; this.setPort(s); this.solve(); this.tune(s, true); }
   }
   press(s, semis, time = 0.025) { this.bendT[s] = Math.min(4, Math.max(-2, semis)); this.bendK[s] = Math.max(0.005, time); if (this.asleep) { this.bend[s] = this.bendT[s]; this.tune(s, true); } }
-  pluck(s, vel = 1, opt = {}) {
-    const { pluckForce, pluckAngle, pluckPos, release, scrape, touch = 0, touchTime = 0.09 } = { ...this.p, ...opt }, e = this.ex[s], fs = this.fs, a = pluckAngle * Math.PI / 180;
+  pluck(s, vel = 1, opt = {}) {                          // opt: other settings for this pluck only; opt.times: factors on the koto's own settings
+    const own = { ...this.p, ...opt }; for (const k in opt.times) own[k] *= opt.times[k];
+    const { pluckForce, pluckAngle, pluckPos, release, scrape, touch = 0, touchTime = 0.09, contact = 4, grip = 0, rattle = 0 } = own, e = this.ex[s], fs = this.fs, a = pluckAngle * Math.PI / 180;
     const pos = Math.min(pluckPos, this.L[s] * 0.5);
-    e.on = true; e.n = 0; e.up = Math.round(0.004 * fs); e.down = Math.max(2, release * 1e-3 * fs * (1.6 - 0.6 * vel));
+    e.on = true; e.n = 0; e.up = Math.max(1, Math.round(contact * 1e-3 * fs)); e.down = Math.max(2, release * 1e-3 * fs * (1.6 - 0.6 * vel));
     e.amp = vel * pluckForce / (2 * Z0); e.cV = Math.sin(a); e.cH = Math.cos(a);
     e.comb = Math.min(500, 2 * pos / waveSpeed(this.bend[s]) * fs); e.rub = scrape * e.amp; e.tail = Math.round(0.004 * fs); e.hist.fill(0);
+    // Fast repeated strokes: the pick lies on the string for `contact` ms before it lets go. grip 0-1: how hard it drags there. That takes the high
+    // tones out of the old note and lets the low ones live on (without grip the old note is muted altogether). rattle: noise of pick and string meanwhile.
+    e.grip = grip; e.rattle = rattle * e.amp; e.z2 = 0; if (e.rattle) e.tail = Math.round(0.008 * fs);
     // Harmonic: a finger rests lightly `touch` of the way along the plucked side. It drags on the string there, so only partials with a
     // still point under the finger survive. a and b are where the two passing waves are in the delay line at that spot.
     const h = this.touch[s], P = 2 * this.L[s] / waveSpeed(this.bend[s]) * fs; h.n = 0;
@@ -132,7 +136,7 @@ export class KotoEngine {
     this.glide(n); for (let q = 0; q < NW; q++) this.turn[q] = (this.turn[q] + n / this.per[q]) % 1;
     const { buf, d, dT, lp, la, lb, sa, x1, y1, y2, inv, inc, vh, vb, F, rhs, K, ex, level, k, o, out, hx, hy, hpA, hiL, hiR, am, as, ak, al, ga, Dq, hm, hs, be, vn, touch } = this, vin = this.in;
     const D = 2 * Z0, gm = this.p.mobility, hb = (1 + hpA) / 2, hissV = this.p.hiss * OUT_HIGH, path = this.p.path, two = path === 'two', body = path !== 'string';
-    let w = this.w, peak = 0; const lv = 1 - Math.exp(-1 / (0.03 * this.fs));
+    let w = this.w, peak = 0; const lv = 1 - Math.exp(-1 / (0.03 * this.fs)), rattleK = 1 - Math.exp(-2 * Math.PI * (1000) / this.fs);
     for (let i = 0; i < n; i++) {
       // 1. waves arriving at each bridge
       for (let q = 0; q < NW; q++) {
@@ -147,13 +151,18 @@ export class KotoEngine {
       for (let s = 0; s < NS; s++) {
         const e = ex[s]; if (!e.on) continue;
         const t = e.n++; let a = 0;
-        if (t < e.up) { a = 0.5 - 0.5 * Math.cos(Math.PI * t / e.up); vin[s] *= 0.75; vin[NS + s] *= 0.75; }  // the pick mutes the old note
+        if (t < e.up) {
+          a = 0.5 - 0.5 * Math.cos(Math.PI * t / e.up);
+          if (e.grip) for (let q = s; q < NP; q += NS) { const D = this.per[q] - e.comb, j = Math.floor(D), f = D - j, B = buf[q]; vin[q] -= e.grip * (vin[q] + (1 - f) * B[(w - j) & MASK] + f * B[(w - j - 1) & MASK]); }   // drag at the pick: the two passing waves there are pulled together
+          else { vin[s] *= 0.75; vin[NS + s] *= 0.75; }  // the pick mutes the old note
+        }
         else if (t < e.up + e.down) a = 0.5 + 0.5 * Math.cos(Math.PI * (t - e.up) / e.down);
         a *= e.amp;
         if (e.rub > 0) {                                // the pick scrapes over the string as it slips off
           this.seed = (this.seed * 48271) % 2147483647; const r = this.seed / 1073741823.5 - 1, rel = t - e.up;
           const env = rel < 0 ? Math.max(0, 1 + rel / (0.0015 * this.fs)) ** 2 : Math.exp(-rel / (0.0007 * this.fs));
           a += e.rub * env * (r - e.z1); e.z1 = r;      // difference of neighbours: rising spectrum
+          if (e.rattle) { e.z2 += rattleK * (r - e.z2); a += e.rattle * e.z2 * (rel < 0 ? 0.6 + Math.exp(-t / (0.003 * this.fs)) : 0.6 * Math.exp(-rel / (0.002 * this.fs))); }   // strongest when the pick lands
         }
         e.hist[t & 511] = a;
         const ci = Math.floor(e.comb), cf = e.comb - ci, h = e.hist;
