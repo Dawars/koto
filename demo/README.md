@@ -12,6 +12,7 @@ Run `node demo/serve.mjs` from the project folder, open http://localhost:8123. P
 | `play.html/.js/.css`, `game-core.js`, `game-stage.js`, `tutorial.js` | The game for everyone: page and modes, rules and songs, picture, lesson |
 | `skins.js` | "Your koto": woods, pictures for the right end, drawn in code. A player's own picture stays in their browser |
 | `tuning.js` | Tuning before a song: slide the bridges until a row of blossoms stands still |
+| `scales.js` | The six scales a player collects, with their texts and songs |
 | `concerts.json/.js/.css` | Koto concerts for visitors in Hungary. Detection by time zone in the browser, nothing is sent. On localhost it always shows. Edit `concerts.json` by hand |
 | `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing |
 | `note-events.js` | What the hands do for one note, shared by the player and the game |
@@ -59,6 +60,7 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.
 - Songs: Sakura (own arrangement), Usagi, Kagome Kagome, Edo Lullaby, Toryanse, Zui Zui Zukkorobashi, Furusato (Okano, 1914), Hotaru no Hikari, Ode to Joy. Melodies after the notations in Japanese Wikipedia, bass lines our own. Composers died before 1956 or are unknown.
 - Tuning: 3, 4 or 6 bridges of the song start 60-150 cents wrong. The blossoms work like a strobe tuner; in tune means within 10, 7 or 5 cents. The bridge then snaps to the exact place. It is skipped when the koto is already in that tuning, and can be turned off.
+- New scales: the first song in a scale opens a card about it, and its tuning cannot be skipped. Finished scales are kept in the browser (`game-scales`). Hirajōshi and Nogijōshi are standard tunings. The others were set for these songs, and their names describe the notes, they are not traditional names of tunings. Background: NDL, japanese-music.com, Koizumi in MTO 30.4. No source was found for how Nogijōshi got its name, so the card says nothing about it.
 - Bridges collide while tuning. One is 17 mm deep with feet 49 mm apart, strings are 17.5 mm apart, so it meets the bridges up to two strings away (where two correct places are closer than 17 mm, the limit is 90% of that gap). A pushed bridge slides along, goes out of tune and has to be tuned again. Simplified to boxes: real feet can interlock a little.
 - Long press = push (押): holding a string for 0.3 s raises it a whole tone until you let go. In songs, about every six seconds where the tune climbs by one or two half tones, the second note is not plucked but pushed from the first; a tail on the blossom shows how long to hold. The tune stays the same, but that note is missing if you let go early. Holding gives 50 extra points.
 - Touch screens: the game lies sideways. Not tested on a real phone yet.

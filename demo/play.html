@@ -29,6 +29,7 @@
         <div class="go"><button type="button" id="style">Your koto</button></div>
         <label class="check"><input type="checkbox" id="tuneFirst"> Tune the koto before a song</label>
         <p class="keys" id="keys"></p>
+        <div class="scales"><p id="scaleText"></p><div id="seals"></div></div>
       </div>
       <div class="col"><fieldset class="songs" id="songs"><legend>Song</legend></fieldset><fieldset class="levels" id="levels"><legend>Level</legend></fieldset></div>
     </div>
@@ -38,6 +39,12 @@
       <fieldset class="swatches" id="arts"><legend>Picture at the right end</legend></fieldset>
       <p class="keys" id="ownText" hidden><button type="button" id="pickOwn">Choose a picture</button> It stays on this device.</p><input type="file" id="file" accept="image/*" hidden>
       <div class="go"><button type="button" class="main" id="dressed">Done</button><button type="button" id="shot"></button></div>
+    </div>
+    <div class="menu box unlock" id="unlock" role="dialog" aria-labelledby="scaleName" hidden>
+      <p class="news" id="news"></p>
+      <div class="title"><span class="seal" id="seal" aria-hidden="true"></span><h2><span id="scaleName"></span> <small id="scaleKanji" lang="ja"></small></h2></div>
+      <p class="lead" id="scaleAbout"></p>
+      <div class="go"><button type="button" class="main" id="tuneIt"></button><button type="button" id="hear">Hear it</button><button type="button" id="notNow">Back</button></div>
     </div>
     <div class="menu box" id="rest" hidden>
       <h2>Paused</h2>

@@ -4,7 +4,7 @@
 import { GEOM } from './koto-model.js';
 const DEPTH = .017, REACH = 2;
 const OFF = { easy: 10, normal: 7, full: 5 }, COUNT = { easy: 3, normal: 4, full: 6 };      // cents that still count as in tune; strings to tune
-export function tuning({ c, level, right, stage, sound, say, pluck, done, calm, touch }) {
+export function tuning({ c, level, right, stage, sound, say, pluck, done, calm, touch, name = '', prize = '' }) {
   const used = new Map(); for (const b of c.blossoms) used.set(b.lane, (used.get(b.lane) ?? 0) + 1);
   const favourites = [...used].filter(([s]) => right[s] > GEOM.minL + .03 && right[s] < GEOM.maxL - .06).sort((a, b) => b[1] - a[1]).slice(0, COUNT[level] + 3).map(([s]) => s).sort(() => Math.random() - .5);
   const L = [...right], tol = OFF[level]; let s = -1, tuned = 0, bumps = 0, cents = 0, phase = 0, shown = 0, calmFor = 0, held = false, next = 0, last = performance.now(), over = false, solved = 0;
@@ -22,8 +22,8 @@ export function tuning({ c, level, right, stage, sound, say, pluck, done, calm, 
     for (let k = 0; k < 24; k++) { place(j, right[j] * 2 ** (-(60 + 90 * Math.random()) * (Math.random() < .5 ? -1 : 1) / 1200)); if (Math.abs(off(j)) > 25 && (level !== 'easy' || k > 15 || L.every((v, m) => m === j || v === before[m]))) break; before.forEach((v, m) => { L[m] = v; }); }
   }
   const first = todo(); L.forEach((v, j) => sound.later({ type: 'move', s: j, L: v })); stage.lengths([...L]);
-  const step = () => { const left = todo(); if (!left.length) return end(false); s = left[0]; measure(); shown = cents; calmFor = 0; solved = 0; next = performance.now() + 500; stage.focus = GEOM.headX + right[s]; stage.show('tune'); if (tuned) say(`Good. ${left.length} more.`, 1300); else say(touch ? 'Slide left or right until the blossoms stand still' : 'Tuning: drag left or right, or use the arrow keys, until the blossoms stand still'); };
-  function end(skipped) { if (over) return; over = true; right.forEach((v, s) => { L[s] = v; sound.later({ type: 'move', s, L: v }); }); stage.lengths([...right]); say(skipped ? '' : bumps ? 'Your koto is in tune.' : 'In tune, without a single bump!', 1700); if (skipped) return done(); stage.show('whole'); for (let k = 0; k < 13; k++) setTimeout(() => me.live && pluck(12 - k, .34), 250 + 62 * k); setTimeout(() => me.live && done(), 1900); }
+  const step = () => { const left = todo(); if (!left.length) return end(false); s = left[0]; measure(); shown = cents; calmFor = 0; solved = 0; next = performance.now() + 500; stage.focus = GEOM.headX + right[s]; stage.show('tune'); if (tuned) say(`Good. ${left.length} more.`, 1300); else say(touch ? `${name ? name + ': s' : 'S'}lide until the blossoms stand still` : `Tuning${name && ' ' + name}: drag left or right, or use the arrow keys, until the blossoms stand still`); };
+  function end(skipped) { if (over) return; over = true; right.forEach((v, s) => { L[s] = v; sound.later({ type: 'move', s, L: v }); }); stage.lengths([...right]); say(skipped ? '' : prize ? `${bumps ? '' : 'Not a single bump! '}${prize}` : bumps ? 'Your koto is in tune.' : 'In tune, without a single bump!', prize ? 2500 : 1700); if (skipped) return done(); stage.show('whole'); for (let k = 0; k < 13; k++) setTimeout(() => me.live && pluck(12 - k, .34), 250 + 62 * k); setTimeout(() => me.live && done(), prize ? 2600 : 1900); }
   const me = {
     live: true, skip: () => end(true), stop() { over = true; me.live = false; },
     shift(metres) { if (over || solved) return; const was = cents; move(L[s] - metres); measure(); if (Math.abs(cents - was) > 2.5) calmFor = 0; },      // to the right = toward the plucking end = shorter = higher
