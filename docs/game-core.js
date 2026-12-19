@@ -4,23 +4,25 @@ import { prepare } from './note-events.js';
 export const LEVELS = {
   easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, perfect: 0.085, good: 0.2, reach: 1, strict: false, about: 'Tune only, a little slower. The string next to it counts too.' },
   normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, perfect: 0.065, good: 0.15, reach: 0, strict: true, about: 'Two notes at once' },
-  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, perfect: 0.06, good: 0.13, reach: 0, strict: true, about: 'Nothing is left out, and it goes a little faster' },
+  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, perfect: 0.06, good: 0.13, reach: 0, strict: true, rub: true, about: 'Nothing is left out, it goes a little faster, and in Tōryanse you rub the strings (すり爪)' },
 };
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1);
-// A song from words like "B4 1" (note, beats; r is a rest) and a bass line with one or two notes a bar. low marks the bass, which Easy leaves to the koto.
+// Surizume (すり爪): strokes away from the fixed bridge and back along two strings. Going out takes a little longer than coming back.
+export function rubNote(t, s, seconds, strokes = 2) { const w = Array.from({ length: strokes }, (_, k) => k % 2 ? .42 : .58), sum = w.reduce((a, b) => a + b, 0); let at = 0; return { t, s, g: .4, low: true, tech: 'rub', strokes: w.map(v => { const len = v / sum * seconds, q = [at, len]; at += len; return q; }) }; }
+// A song from words like "B4 1" (note, beats; r is a rest; ~G3 1 2 rubs that string and the next one for a beat with two strokes) and a bass line with one or two notes a bar. low marks the bass, which Easy leaves to the koto.
 function song({ tune, bass, bar = 4, pickup = 0, bpm, strings, times = 1, ...rest }) {
   tune = Array(times).fill(tune).join(','); bass = Array(times).fill(bass).join('|');
   const beat = 60 / bpm, notes = []; let t = 0; const at = (m, low) => low ? strings.indexOf(m) : strings.lastIndexOf(m);
-  for (const w of tune.split(/[,|]/).map(x => x.trim()).filter(Boolean)) { const [q, d = 1] = w.split(/\s+/); if (q !== 'r') notes.push({ t: 0.3 + t * beat, s: at(midi(q), false), g: (t - pickup) % bar === 0 ? 0.62 : 0.5 }); t += +d; }
+  for (const w of tune.split(/[,|]/).map(x => x.trim()).filter(Boolean)) { const [q, d = 1, k = 2] = w.split(/\s+/); if (q[0] === '~') notes.push(rubNote(0.3 + t * beat, at(midi(q.slice(1)), false), d * beat * .9, +k)); else if (q !== 'r') notes.push({ t: 0.3 + t * beat, s: at(midi(q), false), g: (t - pickup) % bar === 0 ? 0.62 : 0.5 }); t += +d; }
   bass.split('|').forEach((b, i) => b.trim().split(/\s+/).forEach((q, k) => { if (q !== '-') notes.push({ t: 0.3 + (pickup + i * bar + k * bar / 2) * beat, s: at(midi(q), true), g: 0.3, low: true }); }));
   if (notes.some(n => n.s < 0)) throw new Error(`${rest.title}: a note has no string`); pushes(notes, strings); return { ...rest, tuning: { strings }, notes, seconds: 0.3 + t * beat + 1 };
 }
 // Where the tune climbs by one or two half tones, a koto player can pluck once and push the string (押) to reach the second note. About one such place every six seconds becomes a long press; the tune stays the same.
 export const EVERY = 6;
 function pushes(notes, strings) {
-  const tune = notes.filter(n => !n.low); let last = -2;
+  const tune = notes.filter(n => !n.low), rubs = notes.filter(n => n.tech === 'rub'); let last = -2;
   for (let i = 0; i + 2 < tune.length; i++) {
-    const a = tune[i], b = tune[i + 1], c = tune[i + 2], up = strings[b.s] - strings[a.s], d = b.t - a.t, e = c.t - b.t; if (up < 1 || up > 2 || d < .34 || d > 1.3 || e < .34 || a.t - last < EVERY) continue;
+    const a = tune[i], b = tune[i + 1], c = tune[i + 2], up = strings[b.s] - strings[a.s], d = b.t - a.t, e = c.t - b.t; if (up < 1 || up > 2 || d < .34 || d > 1.3 || e < .34 || a.t - last < EVERY || rubs.some(r => r.t > a.t && r.t < c.t)) continue;
     const end = d + Math.min(e - .12, 1.4); Object.assign(a, { tech: 'push', curve: [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]] }); notes.splice(notes.indexOf(b), 1); tune.splice(i + 1, 1); last = a.t;
   }
 }
@@ -37,7 +39,7 @@ export const SONGS = [
     tune: 'F4 1.5,F4 .5,F4,E4,r .5,F4 .5,A4,F4,E4,r .5,C4 .5,E4 .5,F4 .5,A4,F4 .5,A4 .5,E4 3,r,A3 1.5,A3 .5,B3,A3 .5,B3 .5,r .5,C4 .5,E4,F4,E4,r .5,A3 .5,B3,C4,A3,B3 3,r',
     bass: 'A3|A3|A3|B3|-|A3|-|-' }),
   song({ id: 'toryanse', title: 'Tōryanse', by: 'Traditional', about: 'A gate game, once heard at many pedestrian crossings.', bpm: 112, strings: [62, 55, 57, 58, 62, 64, 65, 67, 69, 70, 74, 76, 81],
-    tune: 'A4 2,A4,G4,A4,A4 .5,G4 .5,E4,r,A#4,A#4 .5,A#4 .5,D5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4,r,A#4,A#4 1.5,D5 .5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4,r,F4 1.5,F4 .5,A4,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4,r,F4 .5,F4,F4 .5,A4 .5,A4 .5,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4,r,A#4 .5,A#4 .5,A#4 .5,A#4 .5,D5 .5,D5 .5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4 1.5,r .5,F4 .5,F4 .5,F4 .5,F4 .5,F4 .5,A4 .5,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4 2,r .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,G4 .5,A4 .5,A4 .5,A4 .5,G4 .5,D4 .5,D4 .5,E4,r .5,D4 .5,E4 .5,F4 .5,G4 .5,A4 .5,A#4 .5,A4 .5,A#4,D5,E5 .5,D5 .5,A#4,A4,A4 .5,G4 .5,A4 2',
+    tune: 'A4 2,A4,G4,A4,A4 .5,G4 .5,E4,~G3 1 2,A#4,A#4 .5,A#4 .5,D5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4,r,A#4,A#4 1.5,D5 .5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4,~G3 1 2,F4 1.5,F4 .5,A4,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4,~A3 1 2,F4 .5,F4,F4 .5,A4 .5,A4 .5,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4,~G3 1 2,A#4 .5,A#4 .5,A#4 .5,A#4 .5,D5 .5,D5 .5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4 1.5,r .5,F4 .5,F4 .5,F4 .5,F4 .5,F4 .5,A4 .5,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4 2,r .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,G4 .5,A4 .5,A4 .5,A4 .5,G4 .5,D4 .5,D4 .5,E4,r .5,D4 .5,E4 .5,F4 .5,G4 .5,A4 .5,A#4 .5,A4 .5,A#4,D5,E5 .5,D5 .5,A#4,A4,A4 .5,G4 .5,A4 2',
     bass: 'A3 D4|A3 A3|G3 G3|G3 D4|G3 G3|G3 D4|D4 A3|A3 A3|D4 A3|A3 A3|G3 G3|G3 D4|D4 A3|A3 A3|D4 A3|D4 A3|A3 D4|G3 G3|D4 A3' }),
   song({ id: 'zuizui', title: 'Zui Zui Zukkorobashi', by: 'Traditional', about: 'A quick finger game, and the fastest song here.', bpm: 132, bar: 2, strings: [64, 57, 59, 60, 64, 65, 66, 69, 71, 72, 73, 76, 81],
     tune: 'A4 .75,B4 .25,C5 .75,C5 .25,B4 .5,B4 .25,B4 .25,A4 .75,A4 .25,A4 .75,B4 .25,C5 .75,C5 .25,B4,r,A4 .75,A4 .25,F4 .75,E4 .25,A4 .75,A4 .25,B4 .75,B4 .25,E4,C5,B4,A4 .75,A4 .25,B4 1.5,A4 .5,B4 .75,A4 .25,F#4 .75,F#4 .25,F#4,r,B4 .5,B4 .5,B4 .5,B4 .5,B4 .5,B4 .5,C#5 .5,C#5 .5,B4 .5,B4 .5,A4 .5,A4 .5,B4,r,B4 .75,A4 .25,B4 .75,A4 .25,B4,r,A4 .75,B4 .25,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .75,B4 .25,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,B4 .5,C5 .5,C5 .5,B4,C5 .5,B4 .5,A4 2,B4 .5,r 1.5,r .5,B4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,B4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,B4 1.5,A4 .5,B4,r',
@@ -57,32 +59,36 @@ export function addSakura(p) {
   SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', by: 'Traditional', about: 'The cherry blossom song. The koto bends some notes by itself.', notes: copy(n => n.t < end), seconds: end - 0.5 });
 }
 // A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.
+export const rubOf = n => n.tech === 'rub' ? { s: n.s, strokes: n.strokes, need: n.strokes.length, end: n.strokes.at(-1)[0] + n.strokes.at(-1)[1] } : null;      // how many strokes, and when the last one ends
 export const pushOf = n => { if (n.tech !== 'push' || n.start) return null; const up = Math.max(...n.curve.map(q => q[1])); return up > 0 ? { s: n.s, up, rise: n.curve.filter(q => q[1] === 0 && q[0] < n.curve.find(q => q[1] >= up * .9)[0]).at(-1)?.[0] ?? 0, end: Math.min(n.curve.filter(q => q[1] > 0).at(-1)[0], n.next - n.t - .1) } : null; };
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
-export function chart(p, level) {
-  const V = LEVELS[level], q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = []; let last = -9;
-  for (const n of q.notes) { const g = groups.at(-1); if (g && n.t - g.t < 0.03) g.notes.push(n); else groups.push({ t: n.t, notes: [n] }); }
+export function chart(p, level, rubbing = LEVELS[level].rub) {      // rubbing: the player rubs the strings, otherwise the koto does
+  const V = LEVELS[level], q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = [], rubs = q.notes.filter(n => n.tech === 'rub'); let last = -9;
+  if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
+  const busy = t => rubbing && rubs.some(n => t > n.t - V.gap * V.speed && t < n.t + rubOf(n).end + .05);      // one hand cannot pluck while it rubs
+  for (const n of q.notes) { if (n.tech === 'rub') continue; const g = groups.at(-1); if (g && n.t - g.t < 0.03) g.notes.push(n); else groups.push({ t: n.t, notes: [n] }); }
   const key = n => q.tuning.strings[n.s];
   for (const g of groups) {
-    g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
+    g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (busy(g.t) || g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
     last = g.t; const take = V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: pushOf(n) })));
   }
   const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; } else blossoms.push(m); }
   return { ...q, level, speed: V.speed, blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
 export class Game {
-  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = 0; this.next = 0; }
+  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = this.rubbed = 0; this.next = 0; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
   get total() { return this.c.blossoms.length; }
   get bloom() { return this.total ? (this.perfect + this.good) / this.total : 0; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   tap(lane, t, reach = this.V.reach) {
-    const w = this.V.good * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && off <= reach && Math.abs(b.t - t) <= w && d < far) { best = b; far = d; } }
+    const w = this.V.good * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && off <= reach && Math.abs(b.t - t) <= w && d < far) { best = b; far = d; } }
     if (!best) { if (this.V.strict) this.streak = 0; return null; }
     const exact = Math.abs(best.t - t) <= this.V.perfect * this.c.speed; best.state = exact ? 'perfect' : 'good'; this[best.state]++; this.points += (exact ? 100 : 50) * this.times; this.streak++; this.longest = Math.max(this.longest, this.streak); return best;
   }
-  // The push was held long enough: extra points, no penalty for letting go early.
-  held(b) { if (b.held) return 0; b.held = true; this.pushed++; const p = 50 * this.times; this.points += p; return p; }
+  // The push was held long enough, or the string was rubbed often enough: extra points, no penalty for letting go early.
+  held(b) { if (b.held) return 0; b.held = true; this[b.rub ? 'rubbed' : 'pushed']++; const p = 50 * this.times; this.points += p; return p; }
+  get toRub() { return this.c.blossoms.filter(b => b.rub).length; }
   get toPush() { return this.c.blossoms.filter(b => b.push).length; }
   pass(t) { const lost = []; for (const w = this.V.good * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; this.streak = 0; lost.push(b); } } return lost; }
 }

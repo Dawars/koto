@@ -6,7 +6,7 @@
 <title>Play the koto</title>
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works and koto concerts.">
 <link rel="stylesheet" href="play.css"><link rel="stylesheet" href="concerts.css">
-<link rel="modulepreload" href="play.js"><link rel="modulepreload" href="quick.js"><link rel="modulepreload" href="quality.js"><link rel="modulepreload" href="scales.js"><link rel="modulepreload" href="body-inside.js"><link rel="modulepreload" href="sound.js"><link rel="modulepreload" href="binary.js"><link rel="modulepreload" href="koto-model.js"><link rel="modulepreload" href="game-core.js"><link rel="modulepreload" href="note-events.js"><link rel="modulepreload" href="game-stage.js"><link rel="modulepreload" href="body-view.js"><link rel="modulepreload" href="still-view.js"><link rel="modulepreload" href="pace.js"><link rel="modulepreload" href="koto-engine.js"><link rel="modulepreload" href="modal-kernel.js"><link rel="modulepreload" href="ji.js"><link rel="modulepreload" href="ji-shape.js"><link rel="modulepreload" href="skins.js"><link rel="modulepreload" href="tutorial.js"><link rel="modulepreload" href="tuning.js">
+<link rel="modulepreload" href="play.js"><link rel="modulepreload" href="quick.js"><link rel="modulepreload" href="quality.js"><link rel="modulepreload" href="scales.js"><link rel="modulepreload" href="body-inside.js"><link rel="modulepreload" href="sound.js"><link rel="modulepreload" href="binary.js"><link rel="modulepreload" href="koto-model.js"><link rel="modulepreload" href="game-core.js"><link rel="modulepreload" href="note-events.js"><link rel="modulepreload" href="game-stage.js"><link rel="modulepreload" href="body-view.js"><link rel="modulepreload" href="still-view.js"><link rel="modulepreload" href="pace.js"><link rel="modulepreload" href="koto-engine.js"><link rel="modulepreload" href="modal-kernel.js"><link rel="modulepreload" href="ji.js"><link rel="modulepreload" href="ji-shape.js"><link rel="modulepreload" href="skins.js"><link rel="modulepreload" href="tutorial.js"><link rel="modulepreload" href="rub-lesson.js"><link rel="modulepreload" href="tuning.js">
 </head>
 <body>
 <main>
@@ -27,7 +27,7 @@
         <p class="lead">Tap each blossom as it reaches its ring, and the koto plays the note.</p>
         <div class="go"><button type="button" class="main" id="start">Start</button><button type="button" id="watch">Listen first</button></div>
         <div class="go"><button type="button" id="learn">Learn how</button><button type="button" id="free">Free play</button></div>
-        <div class="go"><button type="button" id="style">Your koto</button></div>
+        <div class="go"><button type="button" id="learnRub">Advanced: rub (すり爪)</button><button type="button" id="style">Your koto</button></div>
         <label class="check"><input type="checkbox" id="tuneFirst"> Tune the koto before a song</label>
         <p class="keys" id="keys">Loading the game…</p>
         <label class="check"><input type="checkbox" id="details"> Show graphics and sound details</label><div id="detailsHere"></div>
@@ -64,7 +64,7 @@
     <div class="three">
       <div><h3>Left hand: bend</h3><p>Pushing a string (押) makes the note rise: hold your key or finger down after the pluck. A blossom with a golden tail shows when, and for how long. Pulling makes a note sink, and the game does that for you.</p></div>
       <div><h3>Bridges: tune</h3><p>Each of the 13 strings stands on its own bridge, called a ji. Players slide them to set the notes before every piece.</p></div>
-      <div><h3>Right hand: pluck</h3><p>Thumb, index and middle finger wear small picks called tsume. They pluck close to the right end.</p></div>
+      <div><h3>Right hand: pluck</h3><p>Thumb, index and middle finger wear small picks called tsume. They pluck close to the right end. For a hissing, windy sound, the sides of two picks rub back and forth along two strings (すり爪, surizume). A violet zigzag shows when.</p></div>
     </div>
     <p class="note">A koto is about 1.8 metres long and made of light paulownia wood. No recordings are used here: every note is calculated from the strings, bridges and wood.</p>
   </section>
