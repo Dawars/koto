@@ -1,5 +1,6 @@
 {
-  "note": "Every entry was read on its own page on the date in 'checked'. 'start' is Hungarian local time, with the offset. Add an event only with a page that confirms it; past ones disappear from the section by themselves.",
+  "note": "Every entry was read on its own page on the date in 'checked'. 'start' is Hungarian local time, with the offset. Add an event only with a page that confirms it; past ones disappear from the list by themselves. 'contact' is where people send tips: a web address or mailto:.",
+  "contact": "https://github.com/dawars/koto/issues/new?title=Koto%20concert",
   "checked": "2026-12-19",
   "events": [
     {
