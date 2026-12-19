@@ -15,7 +15,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
 - [ ] Five petals to earn per song, and a suggested order of songs
 - [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
-- [ ] Left hand: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. The right-hand long press no longer pushes (to decide: tremolo?), except in a setting for one hand
+- [ ] Long notes: a tail shows the length. A quarter note is a tap, longer notes are held, letting go early stops the string
+- [ ] Left hand: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. The right-hand long press no longer pushes, except in a setting for one hand
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [ ] More techniques, one at a time: pushing before the pluck, harmonics, exact depth, vibrato
