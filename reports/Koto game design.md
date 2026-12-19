@@ -269,6 +269,30 @@ Evidence on music games is thin. A nine-month study linked Rock Band play with m
 | A week | One new song or technique, a few daily phrases |
 | Long run | All 18 seals (8 scales, 10 techniques), the tree, a section of Rokudan |
 
+**Showing a run inside a song.** A run is the number of blossoms caught in a row. It multiplies the points: ×2 from 10, ×3 from 20, ×4 from 30.
+
+What the game shows now [C, seen in the running game]:
+
+- Every hit throws a handful of petals, 14 for "Perfect" and 8 for "Good". They are the same in a run of 2 and a run of 40.
+- The run itself is only a number and small text, "in a row, points ×3". Reaching ×2 or losing the run shows nothing else.
+- The branch opens one bud after another. It shows the whole song, not the run. **On a phone the koto fills the screen, so almost all of the branch is cut off.** Phone players miss the game's main reward.
+- On a computer, the text with the multiplier lies on top of the branch.
+
+Proposal [J]: **the wind rises while you play well.** In Japanese a storm of cherry petals is 花吹雪 (hanafubuki).
+
+| Run | What you see |
+|---|---|
+| 0 to 9 | Calm, as now |
+| 10, ×2 | A few petals drift across behind the strings. The rings get a thin gold edge |
+| 20, ×3 | More petals, a bit faster. The blossoms get a gold centre |
+| 30, ×4 | Petal storm in the background, and the evening light turns golden |
+
+- **The step up** is a short moment: a wave of light runs along the 13 strings, and "×2" shows large for one second, away from the rings.
+- **Losing a run is gentle.** The wind drops and the petals sink down. No red, no shaking, no sound.
+- **How far to the next step:** ten small petals around the number fill one by one.
+- **On a phone** the right end of the koto is the free place. A small branch grows there, next to points and run, and shows the bloom of the song.
+- **Never in the way:** petals pass behind strings, blossoms and rings, and are paler. With "less motion" only the gold edges and the number change. On slow phones there are fewer petals.
+
 **Daily phrase.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment. No streak count. Duolingo users themselves describe pressure and compulsion from such mechanics ([interviews and forum study](https://arxiv.org/pdf/2203.16175.pdf)) [S].
 
 **Earned looks.** Woods and pictures that are free now stay free. New ones are earned by petals: bridge and string colours, picks, a lacquer picture for each scale. No shop, no chance boxes, no countdowns, no notifications. In one class study, badges and a leaderboard lowered motivation over a semester (71 students, [Hanus and Fox, 2015](https://www.smhp.psych.ucla.edu/pdfdocs/gamil.pdf)) [S]. So marks should describe skill and stay optional.
