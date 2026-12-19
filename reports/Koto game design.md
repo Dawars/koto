@@ -107,7 +107,7 @@ Songs stay open from the start, as now. "Next" only suggests an order. A sense o
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura again (4 pulls) |
 | 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold space, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | Space with ↑ ↓ | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
-| 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Sakura, long (17) |
+| 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Sakura, long, from Normal on (17) |
 | 9. Vibrato, ゆり色 | Left thumb holds and wiggles up and down | Tap space again and again | Wavy tail | Hold, and let it tremble. | Bonus for any clear wobble | Edo Lullaby, long notes |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
 
@@ -134,7 +134,18 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 - **It does not glide.** The middle is often far to the left, where a gliding blossom would come into sight too late. So it opens at its place about two seconds before, and a white ring closes on it. Press when the ring fits.
 - **The place is different on every string,** because every bridge stands somewhere else. On a computer, people learn this by playing: short strings to the right, long ones to the left.
-- **On a phone** the picture shows about the right 50 cm of the strings. The middle of string 2 lies outside, and those of strings 3 and 4 at the very edge [C]. So songs use harmonics only on strings 1 and 5 to 13. "Sakura, long" has three of its 17 on strings 3 and 4 [C]. They move to other strings.
+- **All 13 places fit on every screen.** A phone shows only about the right 50 cm of the strings, so the real middle of string 2 would lie outside and those of strings 3 and 4 at the very edge [C]. So the places are squeezed together evenly. The nearest one, on the shortest string, stays where it really is. The farthest one moves to just inside the left edge, and the others keep their order in between. In numbers: shown = nearest + (real − nearest) × factor, where the factor is what makes the farthest one fit, at most 1.
+
+  | Screen | Factor | Largest shift [C, without perspective] |
+  |---|---|---|
+  | Computer, 1400 × 800 | 1 | None, real places |
+  | Phone, 915 × 412 | 0.79 | 7 cm |
+  | Phone, 844 × 390 | 0.76 | 9 cm |
+  | Small phone, 667 × 375 | 0.57 | 16 cm |
+
+  The marks stay at least about 70 points away from the normal rings. The sound is always the true harmonic, and a press is judged by the place shown.
+- **Only when the song needs it.** No marks on the strings otherwise: not in songs without harmonics, not in the menu, not in free play. In a song with harmonics, each mark appears with its blossom and goes away with it.
+- **An advanced technique.** On Easy the koto plays harmonics by itself. The player gets them on Normal and Every note, after the short exercise.
 - **In the half of the left hand,** a press on a white blossom is a harmonic, everywhere else it is a push.
 - **Beside the mark:** a little off still counts. Further off, the note sounds dull, as on a real string. The engine can touch a string at any place [C].
 - **Already there:** the bell sound, live and with stored notes [C]. The press, the picture and the judging are new.
@@ -167,7 +178,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - The player does not choose where to push. On a koto the left hand pushes [about 15 cm left of the bridge](https://kawai-samisen-koto-en.blogspot.com/2024/02/blog-post.html), on the right string, and it takes real force [S].
 - We teach the push after the pluck before the push before it, because the rise is easy to hear. The same teacher's blog calls it advanced [S].
 - The pull is easier here. The left hand [pinches the string and slides it to the right](https://kawai-samisen-koto-en.blogspot.com/2024/05/koto-tips-techniquesukui-zume-and-hiki.html), and modern slippery strings make it hard [S]. Our direction is the same.
-- A harmonic is a light touch that sounds [an octave higher](https://kawai-samisen-koto-en.blogspot.com/2023/12/koto-tips-techniqueshow-many-sounds.html) [S]. Our place is the real one, but the koto plucks by itself.
+- A harmonic is a light touch that sounds [an octave higher](https://kawai-samisen-koto-en.blogspot.com/2023/12/koto-tips-techniqueshow-many-sounds.html) [S]. Our place is the real one on a computer and a little closer on a phone. The koto plucks by itself.
 - Picks, hand shape, posture and the back of the pick are missing.
 - Low notes with the left hand are a newer style as far as I know. A teacher should check rows 6 to 10.
 
@@ -427,6 +438,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Slides, where many strings sound one after the other, are part of the techniques, in Sakura too |
 | 19 December 2026 | The long press of the right hand stands for the length of a note. A quarter note is a single tap, longer notes are held, and a tail shows how long, like the push has today |
 | 19 December 2026 | Harmonics: one press at the place where the left hand touches the string. No second press at the rings, because fingers would hide the screen |
+| 19 December 2026 | Harmonic marks are interpolated between their real places and the screen, so that all fit. They only show when the song needs them, as an advanced technique |
 
 **Open**
 
