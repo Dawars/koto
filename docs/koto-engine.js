@@ -19,7 +19,7 @@ export class KotoEngine {
     this.bend = new Float64Array(NS); this.bendT = new Float64Array(NS); this.bendK = new Float64Array(NS).fill(0.025);
     this.touch = Array.from({ length: NS }, () => ({ n: 0, fade: 1, a: 0, b: 0, rho: 0 }));
     this.ex = Array.from({ length: NS }, () => ({ on: false, n: 0, up: 0, down: 0, tail: 0, amp: 0, rub: 0, grip: 0, rattle: 0, cV: 0, cH: 0, comb: 0, z1: 0, z2: 0, hist: new Float64Array(512) }));
-    this.rubs = Array.from({ length: NS }, () => ({ on: false, n: 0, len: 1, amp: 0, tug: 1, env: 0, x: 0, from: 0, to: 0, rho: 0, lo: 0, f1: 0, f2: 0, f3: 0, rough: 0, l2: 0, lift: 0 })); this.rubbing = 0;
+    this.rubs = Array.from({ length: NS }, () => ({ on: false, n: 0, len: 1, amp: 0, steady: 0, way: 0, v: 0, x: 0, from: 0, to: 0, rho: 0, ridge: 0, next: 1, click: 0, c0: 0, c1: 0, c2: 0, lift: 0 })); this.rubbing = 0;
     this.level = new Float64Array(NS); this.seed = 1; this.quiet = 0; this.asleep = true;
     this.hpA = Math.exp(-2 * Math.PI * F_HIGH / fs); this.hiL = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4)); this.hiR = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4 + 1.1));
     this.useBody(body);
@@ -75,12 +75,13 @@ export class KotoEngine {
     if (touch > 0) { const gap = P * (1 - touch); h.a = Math.max(0, Math.min(P * touch / 2, Math.min(this.d[s], this.d[NS + s]) - gap - 5)); h.b = h.a + gap; h.rho = 0.5; h.fade = Math.round(0.02 * fs); h.n = Math.round((0.004 + touchTime) * fs); }
     this.asleep = false; this.quiet = 0;
   }
-  // Surizume: the side of the pick stays on the string and is rubbed along it, from `from` to `to` (metres from the fixed bridge) in `time` seconds.
-  // The pick almost stops the string where it lies, so the few centimetres behind it ring with the noise: that is the whistling part of the sound.
-  // A new stroke while the pick is still down goes on from where the pick is. tug: 0 = the hand just keeps moving, it has not turned round.
-  rub(s, vel = 1, { time = 0.1, from = 0.045, to = 0.075, tug = 1 } = {}) {
-    const r = this.rubs[s], old = r.on, inside = x => Math.min(0.3 * this.L[s], Math.max(0.02, x)); if (!old) { r.env = r.rho = r.lo = r.l2 = r.f1 = r.f2 = r.f3 = r.rough = 0; r.x = inside(from); }
-    Object.assign(r, { on: true, n: 0, len: Math.max(1, Math.round(time * this.fs)), amp: vel, tug, from: r.x, to: inside(to), lift: Math.round(0.03 * this.fs) });
+  // A scrape: the side of the pick runs along the string, `from` to `to` (metres from the fixed bridge) in `time` seconds. The string is a rope of
+  // four strands, so the pick clicks over one ridge every rubRidge metres: speed / spacing is the pitch of the whoosh, and it glides with the hand.
+  // Meanwhile the pick keeps the string still where it lies. Only when it leaves does the string ring.
+  // speed (m/s): the hand keeps moving that fast (free play, where the next piece follows). Without it the hand starts, races and leaves by itself.
+  rub(s, vel = 1, { time = 0.09, from = 0.03, to = 0.15, speed = 0 } = {}) {
+    const r = this.rubs[s], old = r.on, inside = x => Math.min(0.3 * this.L[s], Math.max(0.02, x)); if (!old) { r.v = r.rho = r.click = r.c0 = r.c1 = r.c2 = r.ridge = 0; r.next = 1; r.x = inside(from); }
+    Object.assign(r, { on: true, n: 0, len: Math.max(1, Math.round(time * this.fs)), amp: vel, steady: speed, way: Math.abs(to - from) / time, from: r.x, to: inside(to), lift: Math.round(0.02 * this.fs) });
     this.rubbing = NS; this.asleep = false; this.quiet = 0;
   }
   silence() { for (const b of this.buf) b.fill(0); for (const a of [this.lp, this.x1, this.y1, this.y2, this.s1, this.s2, this.u, this.yp, this.hx, this.hy, this.hm, this.hs, this.level]) a.fill(0); for (const e of this.ex) e.on = false; for (const h of this.touch) h.n = 0; for (const r of this.rubs) r.on = false; }
@@ -132,7 +133,7 @@ export class KotoEngine {
   // ---- audio ----
   process(outL, outR, n = outL.length) {
     if (this.asleep) { outL.fill(0); outR.fill(0); return; }
-    if (this.rubbing) { const { fs, p } = this, RISE = 1 - Math.exp(-1 / (p.rubRise * 1e-3 * fs)), ROUGH = 1 - Math.exp(-2 * Math.PI * 250 / fs), DARK = 1 - Math.exp(-2 * Math.PI * p.rubTone / fs), LOW = 1 - Math.exp(-Math.PI * p.rubTone / fs), TUG = 0.0025 * fs; this.rubK = { RISE, ROUGH, DARK, LOW, TUG }; }
+    if (this.rubbing) { const { fs, p } = this, pole = hz => 1 - Math.exp(-2 * Math.PI * hz / fs); this.rubK = { RISE: 1 - Math.exp(-1 / (p.rubRise * 1e-3 * fs)), EDGE: pole(p.rubEdge), LOW: pole(p.rubLow), STEP: 1 / (p.rubRidge * fs), TUG: 0.001 * fs }; }
     this.glide(n); for (let q = 0; q < NW; q++) this.turn[q] = (this.turn[q] + n / this.per[q]) % 1;
     const { buf, d, dT, lp, la, lb, sa, x1, y1, y2, inv, inc, vh, vb, F, rhs, K, ex, level, k, o, out, hx, hy, hpA, hiL, hiR, am, as, ak, al, ga, Dq, hm, hs, be, vn, touch } = this, vin = this.in;
     const D = 2 * Z0, gm = this.p.mobility, hb = (1 + hpA) / 2, hissV = this.p.hiss * OUT_HIGH, path = this.p.path, two = path === 'two', body = path !== 'string';
@@ -207,17 +208,17 @@ export class KotoEngine {
     if (this.quiet > this.fs / 4) { this.silence(); this.asleep = true; }
   }
 
-  // One sample of every pick that is being rubbed along a string: friction noise pushes the string at the pick, and the pick holds the string there.
+  // One sample of every pick that is being rubbed along a string: each ridge kicks the string at the pick, and the pick holds the string there.
   rubStep(w) {
-    const { buf, fs, p, L, bend } = this, { RISE, ROUGH, DARK, LOW, TUG } = this.rubK; let on = 0;
+    const { buf, fs, p, L, bend } = this, { RISE, EDGE, LOW, STEP, TUG } = this.rubK; let on = 0; const rnd = () => (this.seed = (this.seed * 48271) % 2147483647) / 1073741823.5 - 1;
     for (let s = 0; s < NS; s++) {
       const r = this.rubs[s]; if (!r.on) continue; on++;
       const u = Math.min(1, r.n++ / r.len), moving = r.n <= r.len; r.x = r.from + (r.to - r.from) * u * u * (3 - 2 * u);
-      r.env += ((moving ? r.amp * Math.exp(-u * p.rubFade) : 0) - r.env) * RISE; r.rho += ((moving ? p.rubHold : 0) - r.rho) * RISE * 0.5;   // the hand is fastest just after it turns
+      r.v += ((moving ? r.steady || r.way * 6 * u * (1 - u) : 0) - r.v) * RISE; r.rho += ((moving ? p.rubHold : 0) - r.rho) * RISE;
       if (!moving && r.n > r.len + r.lift) { r.on = false; continue; }
-      this.seed = (this.seed * 48271) % 2147483647; const n = this.seed / 1073741823.5 - 1; this.seed = (this.seed * 48271) % 2147483647; const m = this.seed / 1073741823.5 - 1;
-      r.rough += ROUGH * (m - r.rough); r.f1 += DARK * (n - r.f1); r.f2 += DARK * (r.f1 - r.f2); r.f3 += DARK * (r.f2 - r.f3); r.lo += LOW * (r.f3 - r.lo); r.l2 += LOW * (r.f3 - r.lo - r.l2);      // the pick catches and slips: uneven noise
-      const k = r.env * Math.max(0, 1 + p.rubRough * r.rough * 8) * p.rubForce / (2 * Z0), q = k * (p.rubHiss * n + r.f3 - r.lo - r.l2) + (r.n < TUG ? p.rubTug * r.tug * r.amp * Math.sin(Math.PI * r.n / TUG) / (2 * Z0) : 0);   // as the hand turns, the pick tugs at the string: a soft note under the noise
+      r.ridge += r.v * STEP; r.click = 0; if (r.ridge >= r.next) { r.ridge -= r.next; r.next = 1 + p.rubUneven * rnd(); r.click = r.amp * Math.sqrt(r.v) * (1 + 0.6 * rnd()) * fs / 1e4; }      // no two ridges are quite alike
+      const k = r.click + p.rubHiss * r.amp * r.v * rnd(); r.c0 += EDGE * (k - r.c0); r.c1 += EDGE * (r.c0 - r.c1); r.c2 += LOW * (r.c1 - r.c2); const left = r.n - r.len;      // up one side of the ridge and down the other: no lasting push, so little bass
+      const q = ((r.c1 - r.c2) * p.rubForce + (!r.steady && left > 0 && left < TUG ? p.rubTug * r.amp * Math.sin(Math.PI * left / TUG) : 0)) / (2 * Z0);      // as the pick leaves, it tugs at the string
       const c = waveSpeed(bend[s]), mid = L[s] / c * fs, off = r.x / c * fs, a = mid - off, b = mid + off, ia = Math.floor(a), fa = a - ia, ib = Math.floor(b), fb = b - ib;
       const a0 = (w - ia) & MASK, a1 = (w - ia - 1) & MASK, b0 = (w - ib) & MASK, b1 = (w - ib - 1) & MASK;
       for (let pol = 0; pol < 2; pol++) {

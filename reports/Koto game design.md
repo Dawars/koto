@@ -155,7 +155,7 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 | 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
 | 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap space again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
-| 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a tail to the left | Swipe left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
+| 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
@@ -202,7 +202,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 **The scrape in more detail.** The side of a pick rubs along the string and makes a rushing sound. Koto players know two kinds ([notation guide](https://jonkara.com/wagaku_manual/instrument/koto/)) [S]: 散爪, one quick rub on one string, usually from right to left, and 擦爪, slower, on two neighbouring strings, to the left and then back.
 
-- **One swipe to the left, no zigzag.** That is the main movement of both kinds. Where a song has a way back, the koto plays it by itself.
+- **Always short.** The sound lasts about a tenth of a second, because it only exists while the pick races over the ridges of the twisted string. So every violet blossom is one quick swipe to the left and one flick. A song that wants more has more blossoms: the steam engine in Tetsudō Shōka puffs on every beat.
 - **Five movements for the right hand, all different:** tap, hold, swipe across the strings (slide), swipe along a string to the left (scrape), zigzag on one string (tremolo). The left hand has press (push), swipe right (pull) and, much later, its own zigzag (vibrato).
 - **Built** with the swipe to the left, in four songs and with a lesson [C].
 
