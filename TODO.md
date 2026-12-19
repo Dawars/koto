@@ -8,6 +8,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Title, text and picture for shared links (preview cards in chat apps)
 
 ## 2. Game
+- [ ] Say the goal, "make your branch bloom": start screen, first seconds of a song, lesson, result page. On a phone show the bloom next to the points (texts in the plan, section 3)
 - [ ] First minute: play at once, tune one string after the first phrase
 - [ ] All texts in one separate list, ready for translation
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right

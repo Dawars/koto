@@ -20,7 +20,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 
 | Step | What it adds | Files | Size |
 |---|---|---|---|
-| 1. Repairs | Stray taps count. Sound on an iPhone set to silent. Preview cards in chat apps | `game-core.js`, `sound.js`, `index.html`, `play.html`, tests | small |
+| 1. Repairs | Say that the goal is a branch in full bloom (section 3). Stray taps count. Sound on an iPhone set to silent. Preview cards in chat apps | `game-core.js`, `sound.js`, `index.html`, `play.html`, tests | small |
 | 2. First minute | Play at once, then tune one string. Less visual help from the second scale on. All texts in one list, ready for translation | `play.html/.js`, `tutorial.js`, `tuning.js`, new `texts.js` | medium |
 | Test | Five friends, own phones (section 10) | none | small |
 | 3. Challenge link | Replay in the link, ghost, results side by side, text result, send back | new `replay.js`, `game-core.js`, `game-stage.js`, `play.js`, new pages in `docs/c/` | large |
@@ -54,6 +54,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 - **Tuning before the very first song is wrong for a stranger.** Start leads to a card of about 40 words, then three bridges that can knock each other out of tune, then the song [C]. Tuning is a good mini game, but only for someone who already cares about the instrument [J]. Textbooks do show bridges and tuning before playing [S, section 4]. One Australian koto school, however, lets the teacher tune for early tests, and the student does it only at Grade 8 ([syllabus](https://satsukikoto.com.au/?p=171); I saw only a search excerpt, the page did not open) [S].
 - **Mashing wins.** I simulated taps all over the strings ten times a second, on Sakura, Usagi and Ode to Joy, at all levels, with touch rules. The branch reached 100% every time. Points were about half the maximum on Easy and about a fifth on the other levels [C]. Wrong taps cost nothing on Easy and only break the streak elsewhere.
 - **A silent iPhone probably plays a silent game.** Safari mutes this kind of sound when the ring switch is off, unless the page asks for "playback" ([WebKit bug](https://bugs.webkit.org/show_bug.cgi?id=237322)) [S]. The code does not ask [C]. Not tried on a phone.
+- **Nobody says what the goal is.** The start screen, the lesson and the first seconds of a song never mention the branch. It comes up for the first time on the result page: "Your branch is 72% in bloom". On a phone it can hardly be seen while playing either [C].
 - **Links look bare.** Neither `index.html` nor `play.html` has a preview picture or preview tags [C].
 - **The lesson sits behind a button** next to three other buttons. In a study of three games with over 45,000 players, a help button made people play 15% less in one simple game. Tutorials helped only in the most complex one, up to 29% more play time, and worked better when shown at the moment of need ([Andersen and others, 2012](https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf)) [S].
 
@@ -78,6 +79,21 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 - **Session 2:** one question from last time ("Tap string 七"), then Kagome Kagome with a new scale and one slide towards you. Afterwards Hotaru no Hikari in the same scale, with pairs.
 - **Session 3:** Usagi, a new scale and the push. Then Sakura again, where the player now does the push the koto did alone before. Seeing an old song open up is the best proof of progress [J].
 - **After that:** the first duet, as soon as a song goes well on Normal (section 8).
+
+**Say the goal: make the branch bloom.** This goes into the present game at once, with the repairs of step 1. It does not wait for the new first minute.
+
+| Where | Text |
+|---|---|
+| Start screen, under the title | Tap each blossom as it reaches its ring. Every one you catch helps your branch bloom. |
+| While the first blossoms glide in, in a player's first three songs | Make your branch bloom! |
+| "Learn how", when the blossoms keep moving | Catch them in time, and your branch blooms. |
+| "Learn how", last step | You are ready to play. Can you bring the whole branch into bloom? |
+| Result page, after "Your branch is 72% in bloom" | You caught 30 of 41 blossoms. |
+
+- The first bud that opens in a song glows for a second, so that the eye finds the branch. With "less motion" it only gets a light edge.
+- On a phone the branch is cut off. Until the small branch at the right end of the koto is there (section 6), "in bloom" stands next to the points as a percentage.
+- A text must not promise one bud for each blossom. The branch has a fixed number of buds, and they open by percentage [C].
+- The other looks of section 6 need their own word for the goal, for example "Light all the lanterns" on the moon night.
 
 **The path: collect scales and techniques.** This is the progression of the whole game. Scales are unlocked today, with a seal, a card and a tuning. Techniques get the same: a seal, a card with one sentence and the Japanese name, and an exercise of about ten seconds in place of the tuning. Then the song starts and uses it at once.
 
@@ -500,7 +516,7 @@ The present lesson has up to about 25 words per step [C]. This one aims for eigh
 | 1 | Tap a string. | One pluck |
 | 2 | Now slide across them all. | Seven strings |
 | 3 | Tap when the blossom fills the ring. | Three caught, they wait |
-| 4 | Now they keep moving. | The phrase ends |
+| 4 | Catch them, and your branch blooms. | The phrase ends |
 | 4b, if half were missed | Once more, slower. | The phrase ends |
 | 5 | You played the start of Sakura! | Two seconds |
 | 6 | Oh! One string slipped. Slide its bridge. | The bridge moves |
@@ -573,6 +589,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | A zigzag with the right hand plays a tremolo, and the koto picks a random variant each time (decided in the main session). The left-hand zigzag stays the very advanced decoration |
 | 19 December 2026 | The look should be inclusive, not pink and petals everywhere. Which look is still open |
 | 19 December 2026 | Players can record their own song and share it, if possible inside the link. It fits, see section 7 |
+| 19 December 2026 | The game says early that the goal is to make the branch bloom. The wording in section 3 is a proposal |
 
 **Open**
 
