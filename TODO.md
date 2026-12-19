@@ -32,6 +32,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
 - [ ] Test on a phone: harmonics with one press, or with both hands (left touches the middle, right taps the ring): `play.html?bells=both`
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
+- [ ] MIDI keyboard support: play the strings on an electronic keyboard, by note or on 13 white keys in a row, with the bend wheel for push and pull. Not possible on iPhones (plan, end of section 4)
 - [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance
 

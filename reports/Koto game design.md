@@ -32,7 +32,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | 8. Advanced techniques | Pushing before the pluck, harmonics, exact depth, scrape, tremolo, vibrato last | same as step 5, new note lists | large |
 | 9. Hearing check | Two plucks, which is higher? Saved and repeated after some weeks | `play.js` | small |
 | 10. Daily phrase | Same 20 to 30 seconds for everybody each day | `play.js`, new `daily.js` | small |
-| 11. Later | Seasons, class page, short video | `game-stage.js`, new files | small, medium, large |
+| 11. Later | Seasons, class page, short video, MIDI keyboards (end of section 4) | `game-stage.js`, new files | small, medium, large |
 
 **The first ten things a player meets**
 
@@ -243,6 +243,16 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - A harmonic is a light touch that sounds [an octave higher](https://kawai-samisen-koto-en.blogspot.com/2023/12/koto-tips-techniqueshow-many-sounds.html) [S]. Our place is the real one on a computer and a little closer on a phone. The koto plucks by itself.
 - Picks, hand shape, posture and the back of the pick are missing.
 - Low notes with the left hand are a newer style as far as I know. A teacher should check rows 6 to 12.
+
+**Playing with a MIDI keyboard.** An electronic piano or a small keyboard, plugged into the computer, plays the strings in songs, lessons and free play.
+
+- **Two ways to lay out the strings.** *By note:* each string sits on the piano key with the same note. This suits people who play the piano. *In a row:* 13 white keys side by side, the lowest key for string 一.
+- **Size.** Our songs span 21 to 27 piano keys, black ones included [C]. So "by note" needs a keyboard with 37 keys or more. "In a row" fits on 25 keys.
+- **Two strings, one note.** In every song, string 一 sounds the same as one other string [C]. "By note" accepts that key for both.
+- **Left hand.** The wheel for bending pushes and pulls the string. How hard a key is hit sets how loud the pluck is, but gives no points.
+- **Where it works:** Chrome and Edge, also on Android, and Firefox on a computer. Safari cannot do it, so no iPhone or iPad ([browser table](https://developer.mozilla.org/docs/Web/API/MIDIAccess)) [S]. There the setting explains why instead of doing nothing.
+- **Asking first.** The browser asks for permission, so the game only starts this from a button "Connect a keyboard" in the settings.
+- **Challenge links** say "with a MIDI keyboard", as they do for phone and computer.
 
 ## 5. Learning without lectures
 
