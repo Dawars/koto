@@ -40,7 +40,7 @@ done and what to do next. A strand is finished only when STATUS says `COMPLETE`.
 
 **Progress (2026-12-18):** all strands COMPLETE; 12 key claims checked in `claim_checks.md`, which overrides the other
 notes where they disagree. Report written and read through.
-Demo steps 1-3 done, plus a full 3-D koto body (part of step 5) and calibration against a real recording: see `../../demo/README.md`. Added 2026-12-19: multi-recording fit, harmonics/push/pull, piece player with note detector, per-video kotos, room from a video picture. Next: step 4 (change the wood) by re-running `body_fem/`.
+Demo steps 1-3 done, plus a full 3-D koto body (part of step 5) and calibration against a real recording: see `../../demo/README.md`. Added 2026-12-19: multi-recording fit, harmonics/push/pull, piece player with note detector, per-video kotos, room from a video picture. Also 2026-12-19: real bridge shape and refit, live 3D view, game page with koto skins, concert tips. Next: step 4 (change the wood) by re-running `body_fem/`.
 Data downloads are not needed before step 8; none have been made.
 
 **After all strands are COMPLETE:** write the report to `../../reports/Violin and koto physical modelling.md`.

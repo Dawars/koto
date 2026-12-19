@@ -1,7 +1,7 @@
 // Live 3D view of the vibrating koto. The audio thread sends bursts of its real movement, body-worker.js sorts them by frequency; here every frequency is slowed down
 // to a speed the eye can follow and made larger, each range by its own amount. Shapes come from body_fem/export_motion.py.
 import { binary } from './binary.js';
-import { NS, GEOM, inharmonicity, jiStand, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { jiCurve } from './ji-shape.js'; import { WAVE } from './koto-engine.js';
+import { NS, GEOM, inharmonicity, jiStand, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { ART } from './skins.js'; import { jiCurve } from './ji-shape.js'; import { WAVE } from './koto-engine.js';
 
 export const RANGES = [[75, 200, '#d03b3b'], [200, 450, '#c98500'], [450, 1000, '#0f9a8a'], [1000, 2200, '#3f7fe8'], [2200, 5001, '#d55181']];   // colours checked for colour blindness, neighbour against neighbour
 const NB = RANGES.length, NW = 4 * NS, NH = WAVE / 2 - 8, SEG = 48, PTS = SEG + 1, TAU = 2 * Math.PI, TILES = 1 + NB;
@@ -12,31 +12,51 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) =>
 const TOPY = x => x < 1.1 ? .935 + .065 * x / 1.1 : 1 - .035 * (x - 1.1) / .72;
 function topZ(x, y) { const u = 2 * x / 1.82 - 1, H = .085 - .023 * u * u, v = Math.min(1, Math.abs(8 * y / TOPY(x))), hs = .045 * H / .085; return hs + (H - hs) * (1 - v * v) + .025 * (1 - u * u); }   // same surface as koto_fem.py
 
-const shader = (wood, cord, thick, rigid) => `
+const shader = (wood, cord, thick, rigid, tints) => `
 struct Tile { mvp: mat4x4f, eye: vec4f, on: array<vec4f, 2>, tint: vec4f, px: vec4f };   // on: which ranges count in this picture; tint: string colour; px: 2/width, 2/height, tile, pixel ratio
 @group(0) @binding(0) var<uniform> t: Tile;
 @group(0) @binding(1) var<storage, read> D: array<vec4f>;                      // range x point: movement, size of the swing 0..1
 @group(0) @binding(2) var<storage, read> S: array<vec4f>;                      // string points: place, closeness to the bridge
 @group(0) @binding(3) var<storage, read> N: array<vec4u>;                      // per string: foot, foot, right end, left end
 @group(0) @binding(4) var<storage, read> A: array<vec4f>;                      // per string and side: brightness
-const COL = array<vec3f, ${NB}>(${RANGES.map(r => `vec3f(${rgb(r[2]).map(v => v.toFixed(4)).join()})`).join()});
+@group(0) @binding(5) var<uniform> skin: array<vec4f, 3>;                     // wood colour, cut; grain, shine, picture 0/1; where the picture lies: x from, x to, half width
+@group(0) @binding(6) var art: texture_2d<f32>;
+@group(0) @binding(7) var smooth_: sampler;
+const COL = array<vec3f, ${NB}>(${tints.map(c => `vec3f(${rgb(c).map(v => v.toFixed(4)).join()})`).join()});
 const M = ${NB}u;
 fn on(b: u32) -> f32 { return t.on[b / 4u][b % 4u]; }
 fn pts() -> u32 { return arrayLength(&D) / M; }
-fn shift(v: u32) -> vec3f { var d = vec3f(); ${rigid ? 'return d;' : ''} for (var b = 0u; b < M; b++) { d += D[b * pts() + v].xyz * on(b); } return d; }
-fn glow(v: u32) -> vec4f { var c = vec3f(); var w = 0.; for (var b = 0u; b < M; b++) { let g = D[b * pts() + v].w * on(b); let q = g * g * g * g; c += COL[b] * q; w += q; } return vec4f(1.25 * c / max(w, 1e-7), 1. - exp(-2.6 * sqrt(sqrt(w)) * smoothstep(0., .12, sqrt(sqrt(w))))); }   // the range that moves this spot most sets the colour
+fn shift(v: u32) -> vec3f { var d = vec3f(); ${rigid ? '' : 'for (var b = 0u; b < M; b++) { d += D[b * pts() + v].xyz * on(b); } '}return d; }
+fn glow(v: u32) -> vec4f { var c = vec3f(); var w = 0.; for (var b = 0u; b < M; b++) { let g = D[b * pts() + v].w * on(b); let h = g * g * g; let q = h * h; c += COL[b] * q; w += q; } return vec4f(1.25 * c / max(w, 1e-7), 1. - exp(-2.6 * pow(w, .1667) * smoothstep(0., .12, pow(w, .1667)))); }   // the range that moves this spot most sets the colour
 const STAND = array<vec2f, ${NS}>(${Array.from({ length: NS }, (_, s) => `vec2f(${jiStand(s).map(v => v.toFixed(5))})`).join()});
 fn rock(s: u32, u: f32, w: f32) -> vec3f { let a = shift(N[s].x); let b = shift(N[s].y); let D = STAND[s].x; return mix(b, a, u / D + .5) - vec3f(0., w / D * (a.z - b.z), 0.); }   // a stiff bridge on two moving feet: u across, w up
 fn perch(s: u32) -> vec3f { return rock(s, 0., STAND[s].y); }
-struct O { @builtin(position) p: vec4f, @location(0) w: vec3f, @location(1) c: vec3f, @location(2) g: vec4f };
-@vertex fn body(@location(0) x: vec3f, @builtin(vertex_index) v: u32) -> O { var o: O; o.w = x + shift(v); o.p = t.mvp * vec4f(o.w, 1.); o.c = vec3f(${wood}); o.g = glow(v); return o; }
-@vertex fn part(@location(0) x: vec3f, @location(1) m: vec2u) -> O {          // bridges and the two end bars
-  var o: O; let s = m.x; var d: vec3f; switch m.y & 7u { case 2u: { d = rock(s, f32((m.y >> 3u) & 1023u) * .00006 - .03, f32((m.y >> 13u) & 1023u) * .00006); } case 3u: { d = shift(N[s].z); } default: { d = shift(N[s].w); } }
-  o.w = x + d; o.p = t.mvp * vec4f(o.w, 1.); o.c = select(vec3f(.20, .13, .08), vec3f(.82, .75, .60), (m.y & 7u) == 2u); o.g = vec4f(0.); return o; }
+struct O { @builtin(position) p: vec4f, @location(0) w: vec3f, @location(1) c: vec3f, @location(2) g: vec4f, @location(3) r: vec4f, @location(4) n: vec3f };
+@vertex fn body(@location(0) x: vec3f, @builtin(vertex_index) v: u32) -> O { var o: O; o.w = x + shift(v); o.p = t.mvp * vec4f(o.w, 1.); o.c = vec3f(${wood}); o.g = glow(v); o.r = vec4f(x, 1.); return o; }
+// One bridge shape drawn once per string. x: along the koto, across and up the shape; q: where it stands and the slope of the wood there.
+@vertex fn ji(@location(0) x: vec3f, @location(1) m: vec3f, @location(2) q: vec4f, @location(3) s: u32) -> O {
+  var o: O; let c = 1. / sqrt(1. + q.w * q.w); let n = q.w * c; o.w = vec3f(q.x + x.x, q.y + x.y * c - x.z * n, q.z + x.y * n + x.z * c) + rock(s, x.y, x.z); o.p = t.mvp * vec4f(o.w, 1.);
+  o.n = vec3f(m.x, m.y * c - m.z * n, m.y * n + m.z * c); o.c = vec3f(.86, .82, .73) * (.62 + .38 * smoothstep(0., .022, x.z)); o.g = vec4f(0.); o.r = vec4f(0.); return o; }
+@vertex fn part(@location(0) x: vec3f, @location(1) m: vec2u) -> O {          // the two end bridges
+  var o: O; let s = m.x; let u = f32(m.y >> 3u) / 255.; var d: vec3f; if ((m.y & 7u) == 3u) { d = mix(shift(N[s].z), shift(N[min(s + 1u, 12u)].z), u); } else { d = mix(shift(N[s].w), shift(N[min(s + 1u, 12u)].w), u); }
+  o.w = x + d; o.p = t.mvp * vec4f(o.w, 1.); o.c = vec3f(.105, .045, .026); o.g = vec4f(0.); o.r = vec4f(0.); return o; }
+// Paulownia grain. The body is cut from a log whose growth rings are slightly tapering, wavy cylinders round a pith below the koto: the cut itself then draws long arches along the middle and close lines at the sides. Each ring starts with a dark band of wide pores.
+fn rnd(p: vec2f) -> f32 { let q = fract(p * vec2f(.1031, .1130) + .07); let s = q + dot(q, q.yx + 33.33); return fract((s.x + s.y) * s.x); }
+fn soft(p: vec2f) -> f32 { let i = floor(p); let f = p - i; let u = f * f * (3. - 2. * f); return mix(mix(rnd(i), rnd(i + vec2f(1., 0.)), u.x), mix(rnd(i + vec2f(0., 1.)), rnd(i + vec2f(1., 1.)), u.x), u.y); }
+fn grain(p: vec3f) -> f32 {
+  if (skin[0].w == 2.) { let a = p.xy * vec2f(9., 21.) + vec2f(3., 40.); let k = 15. * soft(a + 1.3 * vec2f(soft(a * 1.7 + 9.), soft(a * 1.7 + 31.))) + 2.2 * soft(a * 3.); let w = fwidth(k); let f = fract(k); return 1.06 - .40 * mix(max(exp(-5. * f), smoothstep(1. - max(1.5 * w, .12), 1., f)), .24, smoothstep(.4, .9, w)) + .22 * (soft(a * .7 + 70.) - .5); }      // contours of a wavy field: the figure of a burl
+  let pith = select(vec2f(0., -.9), vec2f(.012 + .020 * (soft(vec2f(p.x * 1.5, 9.5)) - .5), -.015 + .020 * (soft(vec2f(p.x * 1.9, 21.5)) - .5)), skin[0].w == 0.);      // straight grain: the pith is far to the side, so the rings cross the board upright
+  let r = select(p.y * 1.02 + .12 * p.z + .004 * soft(vec2f(p.x * 1.3, 7.)), length(p.yz - pith) + .012 * p.x, skin[0].w == 0.) + .0011 * (soft(vec2f(p.x * 4., p.y * 26. + 50.)) - .5); let k = r / .0052 + 1.2 * soft(vec2f(r * 60., 4.5));
+  let w = fwidth(k); let f = fract(k); let thin = max(exp(-7. * f), smoothstep(1. - max(1.5 * w, .10), 1., f)); let ring = mix(thin, .2, smoothstep(.4, .9, w));
+  let q = (p.y * .9 + p.z * .7) * 700.; let seen = 1. - smoothstep(.35, 1., fwidth(q)); let fibre = (soft(vec2f(p.x * 7., q)) - .5) * seen;
+  return 1.08 - .46 * ring + .13 * fibre + .20 * (soft(vec2f(p.x * 2.2, p.y * 9. + 80.)) - .5); }
 @fragment fn solid(i: O) -> @location(0) vec4f {
-  var n = normalize(cross(dpdx(i.w), dpdy(i.w))); let v = normalize(t.eye.xyz - i.w); if (dot(n, v) < 0.) { n = -n; }
-  let l = .34 + .75 * max(dot(n, normalize(vec3f(-.45, .35, .85))), 0.) + .25 * pow(max(dot(n, v), 0.), 3.);
-  let c = mix(i.c * l, i.g.xyz * (.35 + .75 * l), i.g.w * .92 * t.tint.w); return vec4f(pow(c, vec3f(1. / 2.2)), 1.); }
+  let flat_ = cross(dpdx(i.w), dpdy(i.w)); let round = dot(i.n, i.n) > .01; var n = normalize(select(flat_, i.n, round)); let v = normalize(t.eye.xyz - i.w); if (dot(n, v) < 0.) { n = -n; }${rigid ? ' if (i.r.w > .5 && n.z > .6) { n = normalize(vec3f(0., 4.6 * i.r.y, 1.)); }      // the still koto: the true arch instead of flat tiles' : ''}
+  let sun = normalize(vec3f(-.45, .35, .85)); let l = .34 + .75 * max(dot(n, sun), 0.) + .25 * pow(max(dot(n, v), 0.), 3.); let lit = select(l, mix(l, 1.05, .4), round); let shine = pow(max(dot(n, normalize(sun + v)), 0.), 36.) * select(skin[1].y * i.r.w, .14, round);
+  let figure = mix(1., max(1. + (grain(i.r.xyz) - 1.) * skin[1].x, .2), i.r.w);
+  let at = vec2f((skin[2].y - i.r.x) / (skin[2].y - skin[2].x), .5 + .5 * i.r.y / skin[2].z); let edge = fwidth(at) + .004; let inside = smoothstep(vec2f(0.), edge, at) * smoothstep(vec2f(0.), edge, 1. - at);
+  let pic = textureSample(art, smooth_, at) * inside.x * inside.y * step(.03, i.r.z) * step(.5, abs(n.z)) * i.r.w * skin[1].z; let own = mix(i.c, skin[0].xyz, i.r.w) * figure * (1. - pic.a) + pic.rgb * mix(1., figure, .2); let a = ${rigid ? 'i.g.w * i.g.w' : 'i.g.w'} * t.tint.w;                                  // the colours are light on the wood, so the grain stays visible in them
+  let c = own * lit * (1. - .45 * a) + i.g.xyz * a * (.16 + .62 * l) * figure + shine; return vec4f(pow(c, vec3f(1. / 2.2)), 1.); }
 struct L { @builtin(position) p: vec4f, @location(0) c: vec4f, @location(1) e: f32 };
 fn place(k: u32, s: u32, side: u32) -> vec4f { let q = S[k]; let end = select(shift(N[s].z), shift(N[s].w), side == 1u); return vec4f(q.xyz + mix(end, perch(s), q.w), 1.); }
 fn ribbon(v: u32, inst: u32, kind: u32, width: f32) -> L {
@@ -57,12 +77,12 @@ struct One { shape: u32, range: u32, re: f32, im: f32 };
   for (var b = 0u; b < ${NB}u; b++) { var r = vec3f(); var q = vec3f(); for (var i = u32(R[b].x); i < u32(R[b].y); i++) { let s = unpack4x8snorm(U[Q[i].shape * n + v]).xyz; r += s * Q[i].re; q += s * Q[i].im; }
     D[b * n + v] = vec4f(r * R[b].z, sqrt(dot(r, r) + dot(q, q)) * R[b].w); } }`;
 
-let shared = null; const load = () => shared ??= binary('body-motion').then(b => {
+const shared = {}, load = (name = 'body-motion') => shared[name] ??= binary(name).then(b => {
   const hl = new Uint32Array(b, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hl))); let o = 4 + hl; const take = (T, n) => { const a = new T(b, o, n); o += a.byteLength; return a; };
   const X = Float32Array.from(take(Float32Array, 3 * H.n)), quads = take(Uint32Array, 4 * H.quads), f = take(Float32Array, H.K), air = take(Float32Array, H.K), top = take(Float32Array, H.K), s = take(Int8Array, 3 * H.n * H.K), shape = new Uint32Array(H.n * H.K);
   for (let i = 0; i < shape.length; i++) shape[i] = (s[3 * i] & 255) | (-s[3 * i + 1] & 255) << 8 | (s[3 * i + 2] & 255) << 16;      // the file counts across the koto the other way round: mirrored here, so that the plucking end is on the player's right
   for (let i = 0; i < H.n; i++) X[3 * i + 1] *= -1; const idx = new Uint32Array(6 * H.quads); for (let q = 0; q < H.quads; q++) [0, 1, 2, 0, 2, 3].forEach((c, j) => { idx[6 * q + j] = quads[4 * q + c]; });
-  return { n: H.n, K: H.K, X, idx, f, air, top, shape };
+  return { n: H.n, K: H.K, of: H.of ?? H.K, keep: H.keep, X, idx, f, air, top, shape };
 });
 
 // The real bridge as a solid: its smooth outline cut into triangles front and back, with rounded edges, softer round the top. The last string's bridge has a hook that holds on to the edge of the koto.
@@ -76,7 +96,8 @@ function jiShape(kind) {
   const face = at.slice(0, n), left = face.map((_, i) => i), ears = []; for (let guard = 0; left.length > 3 && guard < 40000; guard++) { const m = left.length, i = guard % m, [a, b, c] = [left[(i + m - 1) % m], left[i], left[(i + 1) % m]], A = face[a], P = face[b], C = face[c]; if (area(A, P, C) <= 1e-13) { if (Math.abs(area(A, P, C)) < 1e-13) left.splice(i, 1); continue; } if (left.some(k => k !== a && k !== b && k !== c && area(A, P, face[k]) >= 0 && area(P, C, face[k]) >= 0 && area(C, A, face[k]) >= 0)) continue; ears.push(a, b, c); left.splice(i, 1); } ears.push(...left);
   tri.push(...ears, ...ears.map(i => i + (rings - 1) * n));
   if (kind === 'last') { const b = at.length; for (let i = 0; i < 8; i++) at.push([i & 1 ? .0155 : .0095, i & 2 ? .0105 : i & 1 ? .004 : .0065, i & 4 ? d : 0]); tri.push(...[0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3].map(i => b + i)); }
-  const q = { at, tri }; solids.set(kind, q); return q;
+  const sum = at.map(() => [0, 0, 0]); for (let i = 0; i < tri.length; i += 3) { const [a, b, c] = [at[tri[i]], at[tri[i + 1]], at[tri[i + 2]]], m = cross(b.map((v, k) => v - a[k]), c.map((v, k) => v - a[k])); for (let k = 0; k < 3; k++) for (let h = 0; h < 3; h++) sum[tri[i + k]][h] += m[h]; }      // soft shading: each corner takes the mean direction of the faces round it
+  const q = { at, tri, dir: sum.map(m => unit(m)) }; solids.set(kind, q); return q;
 }
 
 // Where a bridge stands at string length L, and where its groove holds the string: square on the curved wood, so the outer ones lean outward.
@@ -90,8 +111,8 @@ export function onString(s, L, x) {
 }
 export const woodTop = topZ;
 
-// drive: the page calls frame() itself with its own camera(width, height) and no controls; wood and glow set the look; rigid: the wood only glows and stays in place.
-export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, height = '', drive = null, wood = '.115, .062, .030', cord: cordCol = '.50, .45, .34', thick = '1.3', glow = 1, rigid = false }) {
+// drive: the page calls frame() itself with its own camera(width, height) and no controls; wood and glow set the look; rigid: the wood only glows and stays in place; tints: one colour per range; motion: the file with the wood's movement.
+export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, height = '', drive = null, wood = '.115, .062, .030', cord: cordCol = '.50, .45, .34', thick = '1.3', glow = 1, rigid = false, tints = RANGES.map(r => r[2]), motion }) {
   root.innerHTML = `<div class="vib-bar"><div class="seg three" role="radiogroup" aria-label="Layout"><label><input type="radio" name="vib-lay" value="all" checked><span>All in one</span></label><label><input type="radio" name="vib-lay" value="split"><span>Side by side</span></label></div>
     <label class="inline">Exaggeration <input type="range" data-k="amp" min="0" max="3" step="0.05" value="1"></label><label class="inline">Slow motion speed <input type="range" data-k="speed" min="0.1" max="3" step="0.05" value="1"></label><button type="button" class="vib-near" aria-pressed="false">Close-up of the strings</button></div>
     <div class="vib-stage"><canvas class="vib" tabindex="0" aria-label="The koto in 3D, vibrating with the sound. Drag up or down to tip it, pinch or press plus and minus to zoom, arrow keys also work."></canvas><canvas class="vib-marks" aria-hidden="true"></canvas><div class="vib-names" aria-hidden="true"></div><p class="vib-msg" role="status">Loading the 3D koto…</p></div>
@@ -100,7 +121,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   const q = s => root.querySelector(s), cv = q('canvas'), msg = q('.vib-msg'), names = q('.vib-names'), note = q('.vib-note'), st = { lay: 'all', solo: -1, amp: 1, swing: 1, speed: 1, move: !calm, true: false, halves: false, yaw: -.36, pitch: .5, roll: 0, dist: 1, cx: .82 }; if (height) cv.style.height = height;
   const fail = t => { msg.hidden = false; msg.textContent = t; return null; };
   const adapter = await navigator.gpu?.requestAdapter(); if (!adapter) return fail('The 3D view needs WebGPU, which this browser does not offer. The sound works without it.');
-  let B; try { B = await load(); } catch (e) { return fail(`The 3D koto could not be loaded: ${e.message}`); } const { n, K, X, f } = B;
+  let B; try { B = await load(motion); } catch (e) { return fail(`The 3D koto could not be loaded: ${e.message}`); } const { n, K, X, f } = B;
   const dev = await adapter.requestDevice(), ctx = cv.getContext('webgpu'), format = navigator.gpu.getPreferredCanvasFormat(); ctx.configure({ device: dev, format, alphaMode: 'premultiplied' }); let broken = false;
   dev.addEventListener('uncapturederror', e => { if (!broken) { broken = true; fail('The 3D view failed to draw. Details are in the browser console.'); console.error(e.error.message); } }); dev.lost.then(() => { broken = true; fail('The graphics card dropped the 3D view. Reload the page to get it back.'); });
 
@@ -108,30 +129,37 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   const G = GPUBufferUsage, buf = (data, usage) => { const b = dev.createBuffer({ size: Math.max(16, data.byteLength ?? data), usage: usage | G.COPY_DST }); if (data.byteLength) dev.queue.writeBuffer(b, 0, data); return b; };
   const KB = NB * K, one = new ArrayBuffer(16 * KB), oneU = new Uint32Array(one), oneF = new Float32Array(one), head = new Float32Array(4 * NB);   // a resonance can move in several ranges at once
   const bU = buf(B.shape, G.STORAGE), bQ = buf(one, G.STORAGE), bR = buf(head, G.STORAGE), bD = buf(16 * NB * n, G.STORAGE), bX = buf(X, G.VERTEX), bI = buf(B.idx, G.INDEX), cord = new Float32Array(TILES * 3 * 2 * NS * PTS * 4), bS = buf(cord, G.STORAGE), link = new Uint32Array(4 * NS), bN = buf(link, G.STORAGE), lit = new Float32Array(4 * 2 * NS), bA = buf(lit, G.STORAGE), STEP = 256, uni = new Float32Array(STEP / 4 * TILES), bT = buf(uni, G.UNIFORM);
-  const jis = Array.from({ length: NS }, (_, s) => jiShape(JI.kindOf[s])), JV = []; let PARTS = 0; for (const j of jis) { JV.push(PARTS); PARTS += j.at.length; } const EV = PARTS; PARTS += 16;
-  const part = new ArrayBuffer(20 * PARTS), partF = new Float32Array(part), partU = new Uint32Array(part), box = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3], partI = Uint32Array.from([...jis.flatMap((j, s) => j.tri.map(i => JV[s] + i)), ...[0, 8].flatMap(o => box.map(i => EV + o + i))]), bP = buf(part, G.VERTEX), bJ = buf(partI, G.INDEX);
-  const mod = dev.createShaderModule({ code: shader(wood, cordCol, thick, rigid) }), V = GPUShaderStage.VERTEX, lay = dev.createBindGroupLayout({ entries: [{ binding: 0, visibility: V | GPUShaderStage.FRAGMENT, buffer: { type: 'uniform', hasDynamicOffset: true } }, ...[1, 2, 3, 4].map(binding => ({ binding, visibility: V, buffer: { type: 'read-only-storage' } }))] }), layout = dev.createPipelineLayout({ bindGroupLayouts: [lay] });
+  const kinds = [...new Set(JI.kindOf)].map(kind => { const { at, tri, dir } = jiShape(kind), of = Array.from({ length: NS }, (_, s) => s).filter(s => JI.kindOf[s] === kind); return { of, count: tri.length, v: buf(Float32Array.from(at.flatMap(([u, w, back], i) => [back, u, w, dir[i][2], dir[i][0], dir[i][1]])), G.VERTEX), i: buf(Uint32Array.from(tri), G.INDEX) }; }), order = kinds.flatMap(k => k.of), stand = new ArrayBuffer(20 * NS), standF = new Float32Array(stand), standU = new Uint32Array(stand), bZ = buf(stand, G.VERTEX);      // bridges: one shape per kind, one small record per string
+  const ACROSS = 40, SHAPE = [[-.0065, -.004], [-.006, .008], [-.0042, .0132], [0, .0155], [.0042, .0132], [.006, .008], [.0065, -.004]], RIM = SHAPE.length, PARTS = 2 * RIM * (ACROSS + 1);      // the two end bridges: a rounded bar bent to the arch of the wood
+  const part = new ArrayBuffer(20 * PARTS), partF = new Float32Array(part), partU = new Uint32Array(part), bar = []; for (let a = 0; a < ACROSS; a++) for (let i = 0; i + 1 < RIM; i++) { const v = a * RIM + i; bar.push(v, v + 1, v + RIM + 1, v, v + RIM + 1, v + RIM); } for (let i = 1; i + 1 < RIM; i++) bar.push(0, i, i + 1, ACROSS * RIM, ACROSS * RIM + i, ACROSS * RIM + i + 1);
+  const partI = Uint32Array.from([0, RIM * (ACROSS + 1)].flatMap(o => bar.map(i => o + i))), bP = buf(part, G.VERTEX), bJ = buf(partI, G.INDEX);
+  const mod = dev.createShaderModule({ code: shader(wood, cordCol, thick, rigid, tints) }), V = GPUShaderStage.VERTEX, lay = dev.createBindGroupLayout({ entries: [{ binding: 0, visibility: V | GPUShaderStage.FRAGMENT, buffer: { type: 'uniform', hasDynamicOffset: true } }, ...[1, 2, 3, 4].map(binding => ({ binding, visibility: V, buffer: { type: 'read-only-storage' } })), { binding: 5, visibility: GPUShaderStage.FRAGMENT, buffer: { type: 'uniform' } }, { binding: 6, visibility: GPUShaderStage.FRAGMENT, texture: {} }, { binding: 7, visibility: GPUShaderStage.FRAGMENT, sampler: {} }] }), layout = dev.createPipelineLayout({ bindGroupLayouts: [lay] });
   const pipe = (vs, fs, buffers = [], soft = false) => dev.createRenderPipeline({ layout, vertex: { module: mod, entryPoint: vs, buffers }, fragment: { module: mod, entryPoint: fs, targets: [{ format, ...(soft ? { blend: { color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' } } } : {}) }] }, primitive: { topology: 'triangle-list' }, depthStencil: { format: 'depth24plus', depthWriteEnabled: !soft, depthCompare: 'less' }, multisample: { count: 4 } });
-  const pBody = pipe('body', 'solid', [{ arrayStride: 12, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] }]), pPart = pipe('part', 'solid', [{ arrayStride: 20, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }, { shaderLocation: 1, offset: 12, format: 'uint32x2' }] }]), pCord = pipe('cord', 'line'), pHalf = pipe('half', 'line', [], true);
-  const res = b => ({ buffer: b }), gDraw = dev.createBindGroup({ layout: lay, entries: [{ binding: 0, resource: { buffer: bT, size: 160 } }, ...[bD, bS, bN, bA].map((b, i) => ({ binding: i + 1, resource: res(b) }))] }), pMove = dev.createComputePipeline({ layout: 'auto', compute: { module: dev.createShaderModule({ code: MOVE }), entryPoint: 'main' } }), gMove = dev.createBindGroup({ layout: pMove.getBindGroupLayout(0), entries: [bU, bQ, bR, bD].map((b, binding) => ({ binding, resource: res(b) })) });
+  const pBody = pipe('body', 'solid', [{ arrayStride: 12, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] }]), pPart = pipe('part', 'solid', [{ arrayStride: 20, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }, { shaderLocation: 1, offset: 12, format: 'uint32x2' }] }]), pJi = pipe('ji', 'solid', [{ arrayStride: 24, attributes: [0, 12].map((offset, shaderLocation) => ({ shaderLocation, offset, format: 'float32x3' })) }, { arrayStride: 20, stepMode: 'instance', attributes: [{ shaderLocation: 2, offset: 0, format: 'float32x4' }, { shaderLocation: 3, offset: 16, format: 'uint32' }] }]), pCord = pipe('cord', 'line'), pHalf = pipe('half', 'line', [], true);
+  const LEVELS = 7, tex = dev.createTexture({ size: [ART.W, ART.H], mipLevelCount: LEVELS, format: 'rgba8unorm-srgb', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT }), bK = buf(48, G.UNIFORM);
+  const skin = ({ kind = 0, rgb: c = wood.split(',').map(Number), grain = 1, shine = .04 }, art = null) => {                 // the look of the wood, and a canvas for the picture at the right end
+    dev.queue.writeBuffer(bK, 0, new Float32Array([...c, kind, grain, shine, art ? 1 : 0, 0, ...ART.x, ART.y, 0])); if (art) for (let l = 0; l < LEVELS; l++) { const w = ART.W >> l, h = ART.H >> l, s = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = s.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(art, 0, 0, w, h); dev.queue.copyExternalImageToTexture({ source: s }, { texture: tex, mipLevel: l, premultipliedAlpha: true }, [w, h]); } wake();
+  };
+  const res = b => ({ buffer: b }), gDraw = dev.createBindGroup({ layout: lay, entries: [{ binding: 0, resource: { buffer: bT, size: 160 } }, ...[bD, bS, bN, bA].map((b, i) => ({ binding: i + 1, resource: res(b) })), { binding: 5, resource: res(bK) }, { binding: 6, resource: tex.createView() }, { binding: 7, resource: dev.createSampler({ magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear' }) }] }), pMove = dev.createComputePipeline({ layout: 'auto', compute: { module: dev.createShaderModule({ code: MOVE }), entryPoint: 'main' } }), gMove = dev.createBindGroup({ layout: pMove.getBindGroupLayout(0), entries: [bU, bQ, bR, bD].map((b, binding) => ({ binding, resource: res(b) })) });
 
   // ---- bridges and string ends ----
   const Ls = new Float32Array(NS), ends = [], tip = []; const nearest = (x, y) => { const z = topZ(x, y); let m = 1e9, k = 0; for (let i = 0; i < n; i++) { const d = (X[3 * i] - x) ** 2 + (X[3 * i + 1] - y) ** 2 + (X[3 * i + 2] - z) ** 2; if (d < m) { m = d; k = i; } } return k; };
   const Yof = stringAcross, x0 = GEOM.headX, x1 = GEOM.headX + GEOM.total; for (let s = 0; s < NS; s++) { link[4 * s + 2] = nearest(x0, Yof(s)); link[4 * s + 3] = nearest(x1, Yof(s)); ends[s] = [topZ(x0, Yof(s)) + .016, topZ(x1, Yof(s)) + .016]; }
   const vert = (i, x, y, z, s, m) => { partF.set([x, y, z], 5 * i); partU.set([s, m], 5 * i + 3); };
-  for (const [e, x] of [[0, x0], [1, x1]]) for (let i = 0; i < 8; i++) { const y = i & 1 ? .112 : -.112, hi = i & 2; vert(EV + 8 * e + i, x + (i & 4 ? .006 : -.006), y, topZ(x, y) + (hi ? .0155 : -.002) - (hi ? 0 : .004), 6, 3 + e); }
+  for (const [e, x] of [[0, x0], [1, x1]]) for (let a = 0; a <= ACROSS; a++) { const y = -.112 + .224 * a / ACROSS; let s = 0; while (s < 11 && Yof(s + 1) < y === Yof(0) < Yof(12)) s++; const u = Math.max(0, Math.min(1, (y - Yof(s)) / (Yof(s + 1) - Yof(s)))); SHAPE.forEach(([dx, h], i) => vert(e * RIM * (ACROSS + 1) + a * RIM + i, x + dx, y, topZ(x, y) + h, s, 3 + e | Math.round(255 * u) << 3)); } dev.queue.writeBuffer(bP, 0, part);
   function seat(s, L) {                                                         // stand bridge s at string length L
     Ls[s] = L; const { x, y, D, place, tip: t } = seatOf(s, L); link[4 * s] = nearest(x, y + D / 2); link[4 * s + 1] = nearest(x, y - D / 2); tip[s] = t;
-    jis[s].at.forEach(([u, w, back], i) => { const [Y, Z] = place(u, w); vert(JV[s] + i, x + back, Y, Z, s, 2 | Math.round((u + .03) / .00006) << 3 | Math.round(w / .00006) << 13); });
+    const [Y, Z] = place(0, 0), [Y1, Z1] = place(1, 0), i = 5 * order.indexOf(s); standF.set([x, Y, Z, (Z1 - Z) / (Y1 - Y)], i); standU[i + 4] = s;
   }
 
   // ---- the live state ----
   const queue = [], amp = new Float32Array(KB), goal = new Float32Array(KB), turn = new Float32Array(KB).map(() => Math.random() * TAU), big = new Float32Array(NB), peak = new Float32Array(NB), spec = new Float32Array(WAVE * 2), specTop = new Float32Array(NB); let now_ = null;
   const mag = new Float32Array(NW * NH), magTo = new Float32Array(NW * NH), ph = new Float32Array(NW * NH), own = new Float32Array(NW * NH), loud = new Float32Array(NW), age = new Float32Array(NW).fill(9), f0 = new Float32Array(NW).fill(200), bend = new Float32Array(NS), strong = new Float32Array(NW); let speak = 0, speakB = new Float32Array(NB), still = true, last = 0, mesh = true, lastT = 0;
   const worker = new Worker('body-worker.js', { type: 'module' }); let sent = 0; worker.onmessage = ({ data: m }) => { sent--; sound.later({ type: 'spare', a: m.look }); if (document.hidden) queue.length = 0; queue.push(m); wake(); };
+  const some = a => { const o = new Float32Array(KB); for (let b = 0; b < NB; b++) for (let k = 0; k < K; k++) o[b * K + k] = a[b * B.of + B.keep[k]]; return o; };      // a small file holds only some of the resonances that the sound reports
   function take(m) {
-    const dt = Math.min(.1, Math.max(.001, m.t - lastT)); lastT = m.t; still = m.still; mesh = m.mesh && m.size.length === KB; if (mesh) { goal.set(m.size); now_ = m; } else { goal.fill(0); now_ = null; }
-    const L = m.tail; bend.set(L.subarray(NS)); let moved = false; for (let s = 0; s < NS; s++) if (Math.abs(L[s] - Ls[s]) > 2e-4) { seat(s, L[s]); moved = true; } if (moved) { dev.queue.writeBuffer(bP, 0, part); dev.queue.writeBuffer(bN, 0, link); }
+    const dt = Math.min(.1, Math.max(.001, m.t - lastT)); lastT = m.t; still = m.still; mesh = m.mesh && m.size.length === NB * B.of; if (mesh) { now_ = B.keep ? { ...m, size: some(m.size), freq: some(m.freq), time: some(m.time) } : m; goal.set(now_.size); } else { goal.fill(0); now_ = null; }
+    const L = m.tail; bend.set(L.subarray(NS)); let moved = false; for (let s = 0; s < NS; s++) if (Math.abs(L[s] - Ls[s]) > 2e-4) { seat(s, L[s]); moved = true; } if (moved) { dev.queue.writeBuffer(bZ, 0, stand); dev.queue.writeBuffer(bN, 0, link); }
     for (let l = 0; l < NW; l++) { const e = m.loud[l], a = l * NH; f0[l] = sound.ctx.sampleRate / m.per[l]; age[l] += dt; if (e > 1.4 * loud[l] + 1e-5) age[l] = 0; loud[l] = e; for (let h = a; h < a + NH; h++) { magTo[h] = m.mag[h]; if (age[l] < .06) { ph[h] = m.arg[h]; mag[h] = m.mag[h]; } } }   // just after a pluck the shape is copied exactly, then it runs on in slow motion
   }
   function ease(dt) { const a = 1 - Math.exp(-dt / .022), b = 1 - Math.exp(-dt / .05); for (let i = 0; i < KB; i++) amp[i] += (goal[i] > amp[i] ? a : b) * (goal[i] - amp[i]); for (let i = 0; i < mag.length; i++) mag[i] += b * (magTo[i] - mag[i]); }
@@ -177,7 +205,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
     tiles.forEach(t => { const o = t * STEP / 4; uni.set(cam.m, o); uni.set([...cam.e, 1], o + 16); uni.fill(0, o + 20, o + 28); if (t) uni[o + 20 + t - 1] = 1; else uni.fill(1, o + 20, o + 20 + NB); uni.set([...(t ? rgb(RANGES[t - 1][2]).map(v => v ** .45) : [1, .96, .82]), glow], o + 28); uni.set([2 / w, 2 / h, t, cv.width / rectW * Math.max(.3, Math.min(1, w / cv.width * rectW / 700))], o + 32); }); dev.queue.writeBuffer(bT, 0, uni);
     const enc = dev.createCommandEncoder(), k = enc.beginComputePass(); k.setPipeline(pMove); k.setBindGroup(0, gMove); k.dispatchWorkgroups(Math.ceil(n / 64)); k.end();
     const p = enc.beginRenderPass({ colorAttachments: [{ view: ms.createView(), resolveTarget: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'discard', clearValue: drive ? { r: 0, g: 0, b: 0, a: 0 } : { r: .141, g: .102, b: .075, a: 1 } }], depthStencilAttachment: { view: depth.createView(), depthClearValue: 1, depthLoadOp: 'clear', depthStoreOp: 'discard' } });
-    tiles.forEach((t, i) => { p.setViewport((i % cols) * w, Math.floor(i / cols) * h, w, h, 0, 1); p.setBindGroup(0, gDraw, [t * STEP]); if (mesh) { p.setPipeline(pBody); p.setVertexBuffer(0, bX); p.setIndexBuffer(bI, 'uint32'); p.drawIndexed(B.idx.length); } p.setPipeline(pPart); p.setVertexBuffer(0, bP); p.setIndexBuffer(bJ, 'uint32'); p.drawIndexed(partI.length); p.setPipeline(pCord); p.draw(6 * SEG, 2 * NS); if (!t && st.halves) { p.setPipeline(pHalf); p.draw(6 * SEG, 4 * NS); } }); p.end(); dev.queue.submit([enc.finish()]);
+    tiles.forEach((t, i) => { p.setViewport((i % cols) * w, Math.floor(i / cols) * h, w, h, 0, 1); p.setBindGroup(0, gDraw, [t * STEP]); if (mesh) { p.setPipeline(pBody); p.setVertexBuffer(0, bX); p.setIndexBuffer(bI, 'uint32'); p.drawIndexed(B.idx.length); } p.setPipeline(pPart); p.setVertexBuffer(0, bP); p.setIndexBuffer(bJ, 'uint32'); p.drawIndexed(partI.length); p.setPipeline(pJi); p.setVertexBuffer(1, bZ); let first = 0; for (const k of kinds) { p.setVertexBuffer(0, k.v); p.setIndexBuffer(k.i, 'uint32'); p.drawIndexed(k.count, k.of.length, 0, 0, first); first += k.of.length; } p.setPipeline(pCord); p.draw(6 * SEG, 2 * NS); if (!t && st.halves) { p.setPipeline(pHalf); p.draw(6 * SEG, 4 * NS); } }); p.end(); dev.queue.submit([enc.finish()]);
     const key = `${tiles}${cols}`; if (key !== shown) { shown = key; names.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; names.innerHTML = tiles.length > 1 ? tiles.map(t => `<span>${t ? `${label(t - 1)} Hz` : 'All together'}</span>`).join('') : ''; }
     meters(now); const busy = (!drive && hands(cam.m, rectW / cols, rectH / rows, heard)) || !still || queue.length || loud.some(v => v > 0) || big.some((v, b) => v * gains[b] > 1e-4); if (busy) wake(); else last = 0;
   }
@@ -215,9 +243,9 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY * .008)); }, { passive: false });      // a pinch on the trackpad zooms; plain scrolling moves the page
   cv.addEventListener('keydown', e => { const k = { ArrowLeft: () => slide(-.06), ArrowRight: () => slide(.06), ArrowUp: () => tip(.1), ArrowDown: () => tip(-.1), '+': () => zoom(.9), '=': () => zoom(.9), '-': () => zoom(1.1) }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); k(); } }); }
 
-  const lengths = L => { L.forEach((v, s) => seat(s, v)); dev.queue.writeBuffer(bP, 0, part); dev.queue.writeBuffer(bN, 0, link); wake(); };
+  const lengths = L => { L.forEach((v, s) => seat(s, v)); dev.queue.writeBuffer(bZ, 0, stand); dev.queue.writeBuffer(bN, 0, link); wake(); };
   const edges = [...RANGES.map(r => r[0]), 5001], hear = m => { if (m.hits?.length) hits.push(...m.hits); if (sent > 3) { sound.later({ type: 'spare', a: m.look }); return; } sent++; worker.postMessage({ ...m, fs: sound.ctx.sampleRate, edges, wave: WAVE, loops: NW, harmonics: NH }, [m.look.buffer]); }; sound.watch(hear); new ResizeObserver(wake).observe(cv); msg.hidden = true;
-  return { st, lengths, wake, sync, frame, on(v) { sound.watch(v ? hear : null); if (v) wake(); }, debug: { frame, device: dev, amp, turn, big, peak, gains, mag, ph, loud, f, queue, head, get now() { return now_; } }, close() { sound.watch(null); worker.terminate(); broken = true; dev.destroy(); root.replaceChildren(); } };
+  skin({}); return { st, lengths, skin, wake, sync, frame, on(v) { sound.watch(v ? hear : null); if (v) wake(); }, debug: { frame, device: dev, amp, turn, big, peak, gains, mag, ph, loud, f, queue, head, get now() { return now_; } }, close() { sound.watch(null); worker.terminate(); broken = true; dev.destroy(); root.replaceChildren(); } };
 }
 
 // Puts the view into a foldable section: loaded when first opened, idle while folded.

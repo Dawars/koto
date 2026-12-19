@@ -1,0 +1,10 @@
+// Makes the files that visitors download smaller. node tools/pack.mjs   (run it after body-mesh.bin or body-motion.bin changed)
+// body-glow: for the game, where the koto only glows. The same layout as body-motion.bin with the strongest resonances of every range, and only their up-and-down part.
+import { readFileSync, writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { RANGES } from '../body-view.js';
+const at = n => new URL(`../${n}`, import.meta.url), file = readFileSync(at('body-motion.bin')), b = file.buffer.slice(file.byteOffset, file.byteOffset + file.length), hl = new Uint32Array(b, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hl))); let o = 4 + hl;
+const take = (T, n) => { const a = new T(b.slice(o, o + n * T.BYTES_PER_ELEMENT)); o += a.byteLength; return a; }, X = take(Float32Array, 3 * H.n), quads = take(Uint32Array, 4 * H.quads), f = take(Float32Array, H.K), air = take(Float32Array, H.K), top = take(Float32Array, H.K), s = take(Int8Array, 3 * H.n * H.K);
+const EACH = 34, keep = RANGES.flatMap(([lo, hi]) => [...f.keys()].filter(i => f[i] >= lo && f[i] < hi).sort((a, b) => Math.abs(top[b]) - Math.abs(top[a])).slice(0, EACH)).sort((a, b) => f[a] - f[b]), K = keep.length, small = new Int8Array(3 * H.n * K);
+keep.forEach((m, k) => { for (let i = 0; i < H.n; i++) small[3 * (k * H.n + i) + 2] = s[3 * (m * H.n + i) + 2]; });
+let head = JSON.stringify({ ...H, K, of: H.K, keep }); while ((4 + head.length) % 4) head += ' '; const pick = a => Float32Array.from(keep, i => a[i]), out = Buffer.concat([new Uint32Array([head.length]), new TextEncoder().encode(head), X, quads, pick(f), pick(air), pick(top), small].map(a => Buffer.from(a.buffer, a.byteOffset, a.byteLength)));
+console.log(`body-glow: ${K} of ${H.K} resonances, ${H.n} points`);
+for (const [n, raw] of [['body-glow', out], ...['body-mesh', 'body-motion', 'mesh-view'].map(n => [n, readFileSync(at(`${n}.bin`))])]) { const z = gzipSync(raw, { level: 9 }); writeFileSync(at(`${n}.bin.gz`), z); console.log(`${n}: ${(raw.length / 1e6).toFixed(2)} -> ${(z.length / 1e6).toFixed(2)} MB`); }

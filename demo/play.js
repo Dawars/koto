@@ -1,18 +1,18 @@
 // The koto game page: modes, controls and menus. Rules are in game-core.js, the picture in game-stage.js, the tutorial in tutorial.js, and the sound is the same simulated koto as in the lab.
-import { createSound, meshFile } from './sound.js'; import { GEOM, NS, DEFAULTS, TUNINGS, lengthFor } from './koto-model.js'; import { SONGS, LEVELS, addSakura, chart, Game } from './game-core.js'; import { noteEvents } from './note-events.js'; import { createStage } from './game-stage.js'; import { tutorial } from './tutorial.js'; import { jiCurve } from './ji-shape.js'; import { JI } from './ji.js';
+import { createSound, meshFile } from './sound.js'; import { GEOM, NS, DEFAULTS, TUNINGS, lengthFor } from './koto-model.js'; import { SONGS, LEVELS, addSakura, chart, Game } from './game-core.js'; import { noteEvents } from './note-events.js'; import { createStage } from './game-stage.js'; import { tutorial } from './tutorial.js'; import { tuning } from './tuning.js'; import { jiCurve } from './ji-shape.js'; import { JI } from './ji.js'; import { WOODS, PICTURES, drawArt } from './skins.js';
 const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(pointer: coarse)'), LEAD = 2.4, KANJI = [...'一二三四五六七八九十斗為巾'];
 const CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal', 'Backspace'], labels = touch.matches ? KANJI : [...'1234567890-=⌫'];
 const keep = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 try { addSakura(await fetch('pieces/sakura.json').then(r => r.json())); } catch { /* the other songs still work */ }
 
 // ---- modes: 'menu' (a silent preview runs behind it), 'play', 'pause', 'done', 'free', 'lesson' (free strings with a task) ----
-const st = { mode: 'menu', auto: true, song: keep.get('game-song', SONGS[0].id), level: keep.get('game-level', 'easy'), from: 0, at: 0, pos: 0, game: null, L: null, mute: false, last: 6, tuning: 'hirajoshi', lesson: null, wait: false }; if (!SONGS.some(s => s.id === st.song)) st.song = SONGS[0].id; if (!LEVELS[st.level]) st.level = 'easy';
+const st = { mode: 'menu', auto: true, song: keep.get('game-song', SONGS[0].id), level: keep.get('game-level', 'easy'), from: 0, at: 0, pos: 0, game: null, L: null, mute: false, last: 6, tuning: 'hirajoshi', lesson: null, wait: false, tuner: null, tuned: '' }; if (!SONGS.some(s => s.id === st.song)) st.song = SONGS[0].id; if (!LEVELS[st.level]) st.level = 'easy';
 const songOf = id => SONGS.find(s => s.id === id), lengths = strings => strings.map(m => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((m - 69) / 12)))));
 const sound = createSound({ start: () => ({ lengths: st.L, body: meshFile ? 'mesh' : 'sketch', params: { ...DEFAULTS }, volume: st.mute ? 0 : 1 }), onerror: t => say(t) });
 const say = (t, ms = 0) => { clearTimeout(say.due); $('say').replaceChildren(t); if (ms) say.due = setTimeout(() => $('say').replaceChildren(), ms); };
 const FREE = { hirajoshi: ['Hirajōshi, the classic', TUNINGS.hirajoshi.steps.map(s => 62 + s)], kumoi: ['Kumoijōshi, darker', TUNINGS.kumoi.steps.map(s => 62 + s)], bright: ['Bright, five notes', SONGS.find(s => s.id === 'hotaru').tuning.strings] };
 st.L = lengths(FREE.hirajoshi[1]); const stage = await createStage({ sky: $('sky'), koto: $('koto3d'), top: $('game'), sound, calm });
-const mode = m => { st.mode = m; $('stage').dataset.mode = m; const on = m !== 'menu' && m !== 'done'; $('hud').hidden = !on; $('menu').hidden = m !== 'menu'; $('rest').hidden = m !== 'pause'; $('done').hidden = m !== 'done'; $('pause').hidden = m !== 'play' || !!st.lesson; $('leave').hidden = !(m === 'free' || st.lesson); $('bend').hidden = m !== 'free'; $('stage').classList.toggle('playing', m !== 'menu'); $('stage').classList.toggle('learning', !!st.lesson); fit(); };
+const mode = m => { st.mode = m; $('stage').dataset.mode = m; const on = !['menu', 'done', 'dress'].includes(m); $('dress').hidden = m !== 'dress'; $('hud').hidden = !on; $('menu').hidden = m !== 'menu'; $('rest').hidden = m !== 'pause'; $('done').hidden = m !== 'done'; $('pause').hidden = m !== 'play' || !!st.lesson; $('leave').hidden = !(m === 'free' || m === 'tune' || st.lesson); $('skip').hidden = m !== 'tune'; if (m !== 'tune') { st.tuner?.stop(); st.tuner = null; } $('bend').hidden = m !== 'free'; $('stage').classList.toggle('playing', m !== 'menu' && m !== 'dress'); $('stage').classList.toggle('learning', !!st.lesson); fit(); };
 const tune = strings => { st.L = lengths(strings); stage.lengths(st.L); st.L.forEach((L, s) => { sound.later({ type: 'press', s, semis: 0 }); sound.later({ type: 'move', s, L }); }); };
 // On a phone the game fills the screen and lies sideways.
 function fit() { $('stage').classList.toggle('turned', touch.matches && $('stage').classList.contains('playing') && innerHeight > innerWidth); stage.size(); wake(); }
@@ -26,8 +26,13 @@ const now = () => st.mode === 'play' ? st.from + (heard() - st.at) * st.game.c.s
 
 // ---- playing ----
 async function begin(auto) {
-  whole(); try { await open(); } catch { return; } if (!auto) { keep.set('game-song', st.song); keep.set('game-level', st.level); } st.lesson = null; st.wait = false; st.auto = auto; play(chart(songOf(st.song), st.level)); $('watching').hidden = !auto; $('stage').classList.toggle('auto', auto);
-  say(auto ? '' : touch.matches ? 'Tap a string when its blossom reaches the ring' : 'Keys 1 to ⌫, or click the strings', 3800); if (!touch.matches) $('stage').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  whole(); try { await open(); } catch { return; } if (!auto) { keep.set('game-song', st.song); keep.set('game-level', st.level); } st.lesson = null; st.wait = false; st.auto = auto; const c = chart(songOf(st.song), st.level); $('watching').hidden = !auto; $('stage').classList.toggle('auto', auto); if (!touch.matches) $('stage').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  if (!auto && $('tuneFirst').checked && st.tuned !== `${c.tuning.strings}`) { st.game = null; st.pos = 0; tune(c.tuning.strings); mode('tune'); st.tuner = tuning({ c, level: st.level, right: lengths(c.tuning.strings), stage, sound, say, calm: calm.matches, touch: touch.matches, pluck: (s, vel) => { sound.later({ type: 'pluck', s, vel, opt: {} }); ring(s); }, done() { st.tuned = `${c.tuning.strings}`; go(c, false); } }); wake(); return; }
+  go(c, auto);
+}
+function go(c, auto) {
+  play(c);
+  say(auto ? '' : touch.matches ? 'Tap a string when its blossom reaches the ring' : 'Keys 1 to ⌫, or click the strings', 3800);
 }
 function play(c, lead = LEAD) { st.game = new Game(c); st.nextAuto = 0; st.heardTo = null; tune(c.tuning.strings); mode('play'); stage.show('play'); run(-lead); score(); }
 function run(pos) {                                                             // (re)start the clock and hand the koto its own notes
@@ -61,13 +66,14 @@ for (const [id, d] of [['up', 2], ['down', -1]]) { const b = $(id); b.addEventLi
 // ---- controls ----
 const local = e => { const r = $('game').getBoundingClientRect(); return $('stage').classList.contains('turned') ? [e.clientY - r.top, r.right - e.clientX] : [e.clientX - r.left, e.clientY - r.top]; }, fingers = new Map(), loose = () => st.mode === 'free' || st.mode === 'lesson';
 $('game').addEventListener('pointerdown', e => {
-  const [x, y] = local(e); if (st.mode === 'play') { e.preventDefault(); const { s } = stage.stringAt(x, y); tap(s, e.timeStamp, e.pointerType === 'mouse' ? undefined : 1 + (st.level === 'easy')); return; }
+  const [x, y] = local(e); if (st.mode === 'tune') { e.preventDefault(); $('game').setPointerCapture(e.pointerId); fingers.set(e.pointerId, { x }); st.tuner.hold(true); return; } if (st.mode === 'play') { e.preventDefault(); const { s } = stage.stringAt(x, y); tap(s, e.timeStamp, e.pointerType === 'mouse' ? undefined : 1 + (st.level === 'easy')); return; }
   if (!loose()) return; e.preventDefault(); $('game').setPointerCapture(e.pointerId); const { s, near } = stage.stringAt(x, y); fingers.set(e.pointerId, { y, t: e.timeStamp, first: near ? s : -1 }); if (near) strum(s);
 });
-$('game').addEventListener('pointermove', e => { const f = fingers.get(e.pointerId); if (!f || !loose()) return; const [x, y] = local(e), rows = stage.rows(Math.max(GEOM.headX + .01, stage.alongAt(x))), v = Math.abs(y - f.y) / Math.max(1, e.timeStamp - f.t), hit = rows.flatMap((r, s) => (r - f.y) * (r - y) < 0 ? [s] : []); if (y < f.y) hit.reverse(); for (const s of hit) { if (s !== f.first) strum(s, Math.min(.8, .35 + .25 * v)); f.first = -1; } Object.assign(f, { y, t: e.timeStamp }); });
-for (const t of ['pointerup', 'pointercancel']) $('game').addEventListener(t, e => { if (fingers.delete(e.pointerId)) st.lesson?.lifted?.(); });
+$('game').addEventListener('pointermove', e => { const f = fingers.get(e.pointerId); if (f && st.mode === 'tune') { const [x] = local(e); st.tuner.shift((x - f.x) / stage.look.s * .4); f.x = x; return; } if (!f || !loose()) return; const [x, y] = local(e), rows = stage.rows(Math.max(GEOM.headX + .01, stage.alongAt(x))), v = Math.abs(y - f.y) / Math.max(1, e.timeStamp - f.t), hit = rows.flatMap((r, s) => (r - f.y) * (r - y) < 0 ? [s] : []); if (y < f.y) hit.reverse(); for (const s of hit) { if (s !== f.first) strum(s, Math.min(.8, .35 + .25 * v)); f.first = -1; } Object.assign(f, { y, t: e.timeStamp }); });
+for (const t of ['pointerup', 'pointercancel']) $('game').addEventListener(t, e => { if (fingers.delete(e.pointerId)) { st.lesson?.lifted?.(); st.tuner?.hold(false); } });
 addEventListener('keydown', e => {
-  if (e.code === 'Escape') { if (st.mode === 'play' && !st.lesson) pause(); else if (st.mode === 'pause') resume(); else if (loose() || st.lesson) menu(); return; } if (e.ctrlKey || e.metaKey || e.altKey || /^(SELECT|INPUT)$/.test(e.target.tagName) && st.mode === 'menu') return;
+  if (e.code === 'Escape') { if (st.mode === 'play' && !st.lesson) pause(); else if (st.mode === 'pause') resume(); else if (loose() || st.lesson || st.mode === 'tune') menu(); return; } if (e.ctrlKey || e.metaKey || e.altKey || /^(SELECT|INPUT)$/.test(e.target.tagName) && st.mode === 'menu') return;
+  if (st.mode === 'tune') { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.code]; if (d) { e.preventDefault(); st.tuner.cents(d * (e.repeat ? 4 : 3)); } else if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); st.tuner.again(); } return; }
   if (st.mode === 'play') { const l = CODES.indexOf(e.code); if (l >= 0) { e.preventDefault(); if (!e.repeat) tap(l, e.timeStamp); } return; } if (!loose()) return; const s = CODES.indexOf(e.code);
   if (s >= 0) { e.preventDefault(); if (!e.repeat) strum(s); } else if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { e.preventDefault(); if (!e.repeat) bend(e.code === 'ArrowUp' ? 2 : -1); }
 }); addEventListener('keyup', e => { if (st.mode === 'free' && (e.code === 'ArrowUp' || e.code === 'ArrowDown')) bend(0); });
@@ -78,7 +84,7 @@ const radio = (name, value, change) => { const i = Object.assign(document.create
 for (const p of SONGS) { const l = el('label'), i = el('i'); i.dataset.song = p.id; l.append(radio('song', p.id, v => { st.song = v; pick(); preview(); }), el('b', p.title), el('span', `${p.by}. ${p.about}`), i); $('songs').append(l); }
 { const d = el('div'), t = el('p'); t.id = 'levelText'; for (const [k, V] of Object.entries(LEVELS)) { const l = el('label'); l.append(radio('level', k, v => { st.level = v; pick(); preview(); }), V.name); d.append(l); } $('levels').append(d, t); }
 function pick() { $(`song-${st.song}`).checked = $(`level-${st.level}`).checked = true; $('levelText').textContent = LEVELS[st.level].about; $('keys').textContent = touch.matches ? 'The game lies sideways, so turn your phone. Turn your sound on.' : 'Number row from 1 to ⌫, one key for each string, or the mouse.'; for (const i of document.querySelectorAll('[data-song]')) { const b = +keep.get(`game-best13-${i.dataset.song}-${st.level}`, 0); i.textContent = b ? `best ${b.toLocaleString('en')}` : ''; } }
-$('start').onclick = () => begin(false); $('watch').onclick = () => begin(true); $('free').onclick = free; $('pause').onclick = pause; $('resume').onclick = resume; $('again').onclick = () => begin(st.auto); $('retry').onclick = () => begin(false); $('quit').onclick = $('other').onclick = $('leave').onclick = menu;
+$('start').onclick = () => begin(false); $('watch').onclick = () => begin(true); $('skip').onclick = () => st.tuner?.skip(); $('tuneFirst').checked = keep.get('game-tune', 'yes') === 'yes'; $('tuneFirst').onchange = () => keep.set('game-tune', $('tuneFirst').checked ? 'yes' : 'no'); $('free').onclick = free; $('pause').onclick = pause; $('resume').onclick = resume; $('again').onclick = () => begin(st.auto); $('retry').onclick = () => begin(false); $('quit').onclick = $('other').onclick = $('leave').onclick = menu;
 $('learn').onclick = async () => { whole(); try { await open(); } catch { return; } tutorial({ st, stage, say, el, play, chart, tune, strings: FREE.hirajoshi[1], touch: touch.matches, loose() { st.game = null; st.pos = 0; mode('lesson'); stage.show('play'); }, song() { st.song = SONGS[0].id; st.level = 'easy'; pick(); begin(false); }, free, menu }); $('watching').hidden = true; };
 $('mute').onclick = () => { st.mute = !st.mute; $('mute').textContent = st.mute ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', st.mute); sound.later({ type: 'volume', value: st.mute ? 0 : 1 }); };
 
@@ -92,10 +98,23 @@ function draw(ms) {
     else if (!st.wait) { const lost = G.pass(t); if (lost.length) { lost.forEach(b => stage.burst(b.notes[0].s, 'missed')); score(); } }
     if (t > c.seconds + 1.4) { if (st.mode === 'menu') preview(); else finish(); }
   }
-  const g = st.game, many = loose() && !g; stage.draw(ms, { speed: g?.c.speed ?? 1, blossoms: many || st.mode === 'done' ? [] : g?.c.blossoms, t, bloom: g?.bloom ?? 0, rings: st.mode !== 'menu' && st.mode !== 'done', labels: st.mode === 'menu' ? null : labels });
+  const g = st.game, many = loose() && !g; stage.draw(ms, { speed: g?.c.speed ?? 1, blossoms: many || st.mode === 'done' || st.mode === 'dress' ? [] : g?.c.blossoms, t, bloom: g?.bloom ?? 0, rings: !['menu', 'done', 'dress', 'tune'].includes(st.mode), extra: st.tuner && ((o, A, t) => st.tuner?.draw(o, A, t)), labels: st.mode === 'menu' ? null : labels });
   if (onScreen && !document.hidden && (st.mode !== 'done' && st.mode !== 'pause' && !(st.mode === 'menu' && calm.matches && !stage.moving) || stage.moving || stage.petals.length || stage.marks.length)) wake();
 }
 new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) wake(); else pause(); }).observe($('stage'));
+
+// ---- your koto: wood and picture, kept in this browser ----
+const dress = { wood: keep.get('koto-wood', 'flat'), art: keep.get('koto-art', 'blossom'), own: null }; if (!WOODS[dress.wood]) dress.wood = 'flat'; if (!PICTURES[dress.art]) dress.art = 'blossom';
+const wear = () => { stage.dress(dress.wood, dress.art, dress.own); $('ownText').hidden = dress.art !== 'own'; wake(); };
+for (const [box, name, all, key] of [['woods', 'wood', WOODS, 'koto-wood'], ['arts', 'art', PICTURES, 'koto-art']]) for (const [id, v] of Object.entries(all)) {
+  const l = el('label'), s = v.draw ? drawArt(id) : el('i'); if (v.swatch) s.style.background = v.swatch; if (id === 'own') s.textContent = '+'; l.append(radio(name, id, () => { dress[name] = id; keep.set(key, id); wear(); if (id === 'own' && !dress.own) $('file').click(); }), s, el('span', v.name)); $(box).append(l); if (dress[name] === id) l.firstChild.checked = true;
+}
+$('style').onclick = () => { mode('dress'); stage.size(); stage.show('dress'); $('stage').scrollIntoView({ block: 'start' }); }; $('dressed').onclick = menu; $('pickOwn').onclick = () => $('file').click();
+$('file').onchange = async () => { const f = $('file').files[0]; $('file').value = ''; if (!f) return; try { dress.own = drawArt('own', await createImageBitmap(f)); keep.set('koto-own', dress.own.toDataURL('image/jpeg', .86)); wear(); } catch { $('pickOwn').textContent = 'That file is not a picture. Choose another'; } };
+{ const d = keep.get('koto-own', ''), i = new Image(); if (d) { i.onload = () => { dress.own = drawArt('own', i); if (dress.art === 'own') wear(); }; i.src = d; } } wear();
+const where = /^(localhost|127\.)/.test(location.hostname) ? 'Play the koto' : location.host + location.pathname.replace(/play\.html$/, ''), send = touch.matches && !!navigator.canShare; $('shot').textContent = $('shareScore').textContent = send ? 'Share a picture' : 'Save a picture';
+function picture(title) { stage.photo(title, where, { speed: 1, t: 0, bloom: st.mode === 'done' ? st.game?.bloom ?? 0 : .5 }).toBlob(async b => { const f = new File([b], 'my-koto.png', { type: 'image/png' }); if (send && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch { /* closed without sharing */ } return; } const a = Object.assign(el('a'), { href: URL.createObjectURL(b), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); }, 'image/png'); wake(); }
+$('shot').onclick = () => picture('My koto'); $('shareScore').onclick = () => picture(`${songOf(st.song).title}: ${st.game.points.toLocaleString('en')} points, ${Math.round(st.game.bloom * 100)}% in bloom`);
 
 // ---- the koto from above, with the bridges where Sakura puts them ----
 { const at = lengths(FREE.hirajoshi[1]), NS2 = 'http://www.w3.org/2000/svg', add = (n, a) => { const e = document.createElementNS(NS2, n); for (const k in a) e.setAttribute(k, a[k]); $('picture').append(e); }; add('path', { d: 'M14 30 Q8 125 14 220 L1186 236 Q1196 125 1186 14 Z', fill: '#b98b5e' }); add('path', { d: 'M14 220 L1186 236 L1186 246 L14 229 Z', fill: '#6f4527' }); for (const x of [70, 1120]) add('rect', { x, y: 26, width: 9, height: 198, rx: 4, fill: '#4a2a1a' });

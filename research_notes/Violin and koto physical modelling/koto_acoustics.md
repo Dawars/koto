@@ -485,3 +485,10 @@ Body losses come on top. Check against the only koto decay data, Tokumaru 2014 (
 ### Poster pairing and checks (pass 2)
 - 2012 poster Fig. 2.3 pairs by layout: Ando 50->Coaldrake 78, 80->92, 103->89, 132->148, 181->213, 211->232 Hz. The model is a COMSOL block model of ANDO's koto, not of Coaldrake's. Poster text: six of ten Chladni patterns reproduced; other matches provisional. [FULL/FIG] (The same first mode is labelled 52 Hz on the reproduced Ando figure.)
 - Section integrals from CT pixels: left A 105 cm2, I 740 cm4; right A 85 cm2, I 521 cm4 (25 / 23.5 cm width assumed). Euler free-free f1 151 / 141 Hz bare at 7.3 GPa; 131 / 110 Hz loaded to 6.6 kg; shear correction lowers f1 by ~8%. Shell alone I 211 / 127 cm4, f1 92 / 83 Hz. [INF]
+
+## Addendum 2026-12-19: real bridges and free repertoire
+- **Bridge (ji), plastic:** 25 g (small 17 g, hooked one 28 g); ivory about 30 g; 57 mm high, feet 49 mm apart outside, 17 mm deep. Sources: kinkodo.thebase.in, item.rakuten.co.jp/mishimaya3408/21065, Nogawa 2011. Outline traced; weight on its feet computed in `body_fem/ji.py`.
+- **Modern pieces and copyright** (read 2026-12-19, not legal advice). Michio Miyagi died 1956-06-25: free in Japan since 2007 and, through the shorter-term rule, probably in the EU; from 2027-01-01 the EU's 70 years are over anyway. *Haru no Umi* and *Sakura Hensokyoku* were in print by 1931-09, so they should be free in the US from 2027-01-01. First print of *Mizu no Hentai*, *Kara Kinuta*, *Haru no Yo*, *Seoto* not found.
+  - Already free: Tateyama Noboru (*Hototogisu*, *Kongoseki*, in print 1913), Kikuzuka (*Meiji Shochikubai*, in print 1913), Taki (*Kojo no Tsuki* 1901, *Hana* 1900), Okano (*Furusato*).
+  - Not free: Nakanoshima Kin'ichi (d. 1984), Sawai Tadao (d. 1997). Newer editions and arrangements have their own rights.
+  - Sources: bunka.go.jp (1411890), EU directive 2006/116/EC art. 1 and 7, Cornell public domain table, NDL records R100000136-I1971149384826582974 and -I1971149384837121333, IMSLP pages of each composer.

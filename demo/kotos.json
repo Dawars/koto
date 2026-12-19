@@ -4,19 +4,17 @@
   "group": "Standard",
   "label": "Average of four kotos",
   "params": {
-   "pluckPos": 0.011,
-   "pluckAngle": 66.6,
-   "release": 0.642,
-   "scrape": 0.00391,
-   "hiss": 9.22,
-   "jointLoss": 0.0206,
+   "pluckPos": 0.0115,
+   "pluckAngle": 71.9,
+   "release": 0.464,
+   "scrape": 0.00553,
+   "hiss": 7.04,
+   "jointLoss": 0.0297,
    "mobility": 0.681,
-   "stringLoss": 0.000204,
-   "tanDelta": 0.0116,
-   "bridgeMass": 14.9,
-   "bridgeUp": 2850,
-   "bridgeRock": 2620,
-   "bridgeQ": 0.788
+   "stringLoss": 0.000251,
+   "tanDelta": 0.00767,
+   "footStiff": 10500000,
+   "bridgeQ": 0.723
   },
   "room": 0.55,
   "tone": null,
@@ -28,351 +26,325 @@
   "group": "Your links",
   "label": "Leo Konno, “Ryu” (rough)",
   "params": {
-   "pluckPos": 0.0153,
+   "pluckPos": 0.0112,
    "pluckAngle": 85,
-   "release": 0.666,
-   "scrape": 0.00748,
-   "hiss": 4.93,
-   "jointLoss": 0.0296,
-   "mobility": 0.53,
-   "stringLoss": 0.000264,
-   "tanDelta": 0.00973,
-   "bridgeMass": 12.9,
-   "bridgeUp": 2880,
-   "bridgeRock": 1100,
-   "bridgeQ": 0.737
+   "release": 0.677,
+   "scrape": 0.00845,
+   "hiss": 4.07,
+   "jointLoss": 0.0298,
+   "mobility": 0.634,
+   "stringLoss": 0.000222,
+   "tanDelta": 0.00574,
+   "footStiff": 3670000,
+   "bridgeQ": 0.744
   },
   "room": 0.7,
   "tone": [
-   2.39,
-   1.09
+   2.36,
+   0.76
   ],
   "about": "Fitted to 10 clean notes from youtube.com/watch?v=y44s0GHRFks. Includes that recording's room level and microphone tone. Few clean notes, so this one is rough.",
-  "trim": 1.32
+  "trim": 1.5
  },
  {
   "id": "TMJA-cwsvxU",
   "group": "Your links",
   "label": "鹿野竜靖, “Gaku”",
   "params": {
-   "pluckPos": 0.008,
-   "pluckAngle": 41.6,
-   "release": 0.684,
-   "scrape": 0.00433,
-   "hiss": 8.38,
-   "jointLoss": 0.0279,
-   "mobility": 0.581,
-   "stringLoss": 0.000201,
-   "tanDelta": 0.00979,
-   "bridgeMass": 12.9,
-   "bridgeUp": 3060,
-   "bridgeRock": 2150,
-   "bridgeQ": 0.704
+   "pluckPos": 0.0307,
+   "pluckAngle": 59.1,
+   "release": 0.674,
+   "scrape": 0.023,
+   "hiss": 9.97,
+   "jointLoss": 0.0281,
+   "mobility": 0.639,
+   "stringLoss": 0.000256,
+   "tanDelta": 0.00544,
+   "footStiff": 11300000,
+   "bridgeQ": 0.7
   },
   "room": 1.2,
   "tone": [
-   -0.74,
-   1.4
+   -0.66,
+   1.19
   ],
   "about": "Fitted to 25 clean notes from youtube.com/watch?v=TMJA-cwsvxU. Includes that recording's room level and microphone tone.",
-  "trim": 1.49
+  "trim": 0.39
  },
  {
   "id": "pmtP5S43JW0",
   "group": "Your links",
   "label": "T. Miwa, “Sakura” (rough)",
   "params": {
-   "pluckPos": 0.012,
-   "pluckAngle": 67.1,
-   "release": 0.739,
-   "scrape": 0.003,
-   "hiss": 7.63,
-   "jointLoss": 0.0165,
-   "mobility": 0.808,
-   "stringLoss": 0.0002,
-   "tanDelta": 0.00947,
-   "bridgeMass": 13.6,
-   "bridgeUp": 2500,
-   "bridgeRock": 1870,
-   "bridgeQ": 1.17
+   "pluckPos": 0.0129,
+   "pluckAngle": 68.8,
+   "release": 0.737,
+   "scrape": 0.00394,
+   "hiss": 7.9,
+   "jointLoss": 0.0237,
+   "mobility": 0.559,
+   "stringLoss": 0.000217,
+   "tanDelta": 0.0104,
+   "footStiff": 2380000,
+   "bridgeQ": 0.824
   },
   "room": 1.2,
   "tone": [
-   2.06,
-   0.65
+   2.48,
+   0.53
   ],
   "about": "Fitted to 11 clean notes from youtube.com/watch?v=pmtP5S43JW0. Includes that recording's room level and microphone tone. Few clean notes, so this one is rough.",
-  "trim": 0.93
+  "trim": 1.36
  },
  {
   "id": "tfJVnklPTHw",
   "group": "Your links",
   "label": "T. Miwa, “Kaze ni Kike”",
   "params": {
-   "pluckPos": 0.0134,
-   "pluckAngle": 64.2,
-   "release": 0.451,
-   "scrape": 0.00807,
-   "hiss": 9.46,
-   "jointLoss": 0.0214,
-   "mobility": 0.581,
-   "stringLoss": 0.000234,
-   "tanDelta": 0.00705,
-   "bridgeMass": 14.9,
-   "bridgeUp": 3210,
-   "bridgeRock": 2020,
-   "bridgeQ": 0.7
+   "pluckPos": 0.0126,
+   "pluckAngle": 39.6,
+   "release": 0.495,
+   "scrape": 0.00718,
+   "hiss": 8.43,
+   "jointLoss": 0.0138,
+   "mobility": 0.586,
+   "stringLoss": 0.000239,
+   "tanDelta": 0.00645,
+   "footStiff": 8760000,
+   "bridgeQ": 0.919
   },
   "room": 1.2,
   "tone": [
-   -0.62,
-   0.86
+   0.06,
+   0.87
   ],
   "about": "Fitted to 13 clean notes from youtube.com/watch?v=tfJVnklPTHw. Includes that recording's room level and microphone tone.",
-  "trim": 0.69
+  "trim": 0.62
  },
  {
   "id": "qSYQPFxqDBw",
   "group": "Your links",
   "label": "Temi Ohira, “Sakura Sakura”",
   "params": {
-   "pluckPos": 0.016,
-   "pluckAngle": 80.6,
-   "release": 0.673,
-   "scrape": 0.00746,
-   "hiss": 5.69,
-   "jointLoss": 0.013,
-   "mobility": 0.586,
-   "stringLoss": 0.000223,
-   "tanDelta": 0.011,
-   "bridgeMass": 14.4,
-   "bridgeUp": 3460,
-   "bridgeRock": 2580,
-   "bridgeQ": 0.703
+   "pluckPos": 0.014,
+   "pluckAngle": 83.9,
+   "release": 0.664,
+   "scrape": 0.00485,
+   "hiss": 8.2,
+   "jointLoss": 0.0222,
+   "mobility": 0.594,
+   "stringLoss": 0.000305,
+   "tanDelta": 0.00614,
+   "footStiff": 20700000,
+   "bridgeQ": 0.7
   },
   "room": 1.2,
   "tone": [
-   1.22,
-   0.33
+   0.44,
+   0.14
   ],
   "about": "Fitted to 14 clean notes from youtube.com/watch?v=qSYQPFxqDBw. Includes that recording's room level and microphone tone.",
-  "trim": 1
+  "trim": 1.23
  },
  {
   "id": "qOGoKR64xtA",
   "group": "Your links",
   "label": "Kazushi Okimasa, “To Zanarkand” (rough)",
   "params": {
-   "pluckPos": 0.0148,
-   "pluckAngle": 85,
-   "release": 0.697,
-   "scrape": 0.00638,
-   "hiss": 5.4,
-   "jointLoss": 0.03,
-   "mobility": 0.5,
-   "stringLoss": 0.000304,
-   "tanDelta": 0.00942,
-   "bridgeMass": 13,
-   "bridgeUp": 2950,
-   "bridgeRock": 1640,
-   "bridgeQ": 0.78
+   "pluckPos": 0.00944,
+   "pluckAngle": 82,
+   "release": 0.34,
+   "scrape": 0.122,
+   "hiss": 4.46,
+   "jointLoss": 0.0266,
+   "mobility": 1.23,
+   "stringLoss": 0.000476,
+   "tanDelta": 0.00954,
+   "footStiff": 19000000,
+   "bridgeQ": 1.23
   },
   "room": 1.2,
   "tone": [
-   2.84,
-   0.87
+   -2.4,
+   -0.08
   ],
   "about": "Fitted to 7 clean notes from youtube.com/watch?v=qOGoKR64xtA. Includes that recording's room level and microphone tone. Few clean notes, so this one is rough.",
-  "trim": 1.48
+  "trim": 0.75
  },
  {
   "id": "nQH4jZq6FTc",
   "group": "Your links",
   "label": "Yoshiaki Okawa, “Tenkyu” (rough)",
   "params": {
-   "pluckPos": 0.00933,
-   "pluckAngle": 60.8,
-   "release": 0.69,
-   "scrape": 0.00457,
-   "hiss": 4.83,
-   "jointLoss": 0.0056,
-   "mobility": 0.558,
-   "stringLoss": 0.000226,
-   "tanDelta": 0.00528,
-   "bridgeMass": 14.1,
-   "bridgeUp": 4090,
-   "bridgeRock": 1200,
-   "bridgeQ": 0.722
+   "pluckPos": 0.0163,
+   "pluckAngle": 71,
+   "release": 0.688,
+   "scrape": 0.00597,
+   "hiss": 8.56,
+   "jointLoss": 0.0207,
+   "mobility": 0.631,
+   "stringLoss": 0.0002,
+   "tanDelta": 0.00557,
+   "footStiff": 1780000,
+   "bridgeQ": 0.834
   },
   "room": 1.2,
   "tone": [
-   0.19,
-   0.13
+   0.82,
+   0.75
   ],
   "about": "Fitted to 11 clean notes from youtube.com/watch?v=nQH4jZq6FTc. Includes that recording's room level and microphone tone. Few clean notes, so this one is rough.",
-  "trim": 1.83
+  "trim": 0.89
  },
  {
   "id": "ref",
   "group": "Other videos",
   "label": "First video: Rhone Valley Rogues",
   "params": {
-   "pluckPos": 0.0199,
-   "pluckAngle": 84.4,
-   "release": 0.4,
-   "scrape": 0.199,
-   "hiss": 6.8,
-   "jointLoss": 0.0121,
-   "mobility": 0.518,
-   "stringLoss": 0.000313,
-   "tanDelta": 0.0133,
-   "bridgeMass": 10.7,
-   "bridgeUp": 1260,
-   "bridgeRock": 2540,
+   "pluckPos": 0.00933,
+   "pluckAngle": 79,
+   "release": 0.399,
+   "scrape": 0.073,
+   "hiss": 6.65,
+   "jointLoss": 0.0203,
+   "mobility": 0.587,
+   "stringLoss": 0.000258,
+   "tanDelta": 0.01,
+   "footStiff": 2800000,
    "bridgeQ": 0.7
   },
   "room": 1.2,
   "tone": [
-   -1.46,
-   -0.01
+   -1.86,
+   0.01
   ],
   "about": "Fitted to 24 clean notes from youtube.com/watch?v=hLRsKmGXdaA. Includes that recording's room level and microphone tone.",
-  "trim": 0.8
+  "trim": 1.42
  },
  {
   "id": "Juq8Wq57ALQ",
   "group": "Other videos",
   "label": "TASCAM studio session",
   "params": {
-   "pluckPos": 0.0131,
-   "pluckAngle": 66.4,
-   "release": 0.466,
-   "scrape": 0.00442,
-   "hiss": 8.96,
-   "jointLoss": 0.0202,
-   "mobility": 0.662,
-   "stringLoss": 0.000207,
-   "tanDelta": 0.00793,
-   "bridgeMass": 13.1,
-   "bridgeUp": 3300,
-   "bridgeRock": 2490,
-   "bridgeQ": 0.7
+   "pluckPos": 0.014,
+   "pluckAngle": 71.1,
+   "release": 0.464,
+   "scrape": 0.00652,
+   "hiss": 6.59,
+   "jointLoss": 0.03,
+   "mobility": 0.655,
+   "stringLoss": 0.000221,
+   "tanDelta": 0.00575,
+   "footStiff": 10900000,
+   "bridgeQ": 0.78
   },
   "room": 0.7,
   "tone": [
-   -0.14,
-   0.96
+   0.14,
+   0.73
   ],
   "about": "Fitted to 28 clean notes from youtube.com/watch?v=Juq8Wq57ALQ. Includes that recording's room level and microphone tone.",
-  "trim": 0.67
+  "trim": 0.86
  },
  {
   "id": "QFbX-8CKY3Y",
   "group": "Other videos",
   "label": "Tuning helper, hirajoshi",
   "params": {
-   "pluckPos": 0.0105,
-   "pluckAngle": 78.9,
-   "release": 0.639,
-   "scrape": 0.00542,
-   "hiss": 9.55,
-   "jointLoss": 0.0208,
-   "mobility": 0.522,
-   "stringLoss": 0.000261,
-   "tanDelta": 0.0111,
-   "bridgeMass": 14.1,
-   "bridgeUp": 3700,
-   "bridgeRock": 753,
-   "bridgeQ": 0.752
+   "pluckPos": 0.011,
+   "pluckAngle": 85,
+   "release": 0.642,
+   "scrape": 0.00955,
+   "hiss": 1.76,
+   "jointLoss": 0.0262,
+   "mobility": 0.713,
+   "stringLoss": 0.000401,
+   "tanDelta": 0.00998,
+   "footStiff": 40000000,
+   "bridgeQ": 1.01
   },
   "room": 0.3,
   "tone": [
-   -1.03,
-   0.62
+   0.35,
+   0.39
   ],
   "about": "Fitted to 32 clean notes from youtube.com/watch?v=QFbX-8CKY3Y. Includes that recording's room level and microphone tone.",
-  "trim": 1.76
+  "trim": 1.42
  },
  {
   "id": "wAU3iHjaMIY",
   "group": "Other videos",
   "label": "Tuning helper, low string 1",
   "params": {
-   "pluckPos": 0.00868,
-   "pluckAngle": 73.8,
-   "release": 0.658,
-   "scrape": 0.0034,
-   "hiss": 10,
-   "jointLoss": 0.0138,
-   "mobility": 0.762,
-   "stringLoss": 0.000231,
-   "tanDelta": 0.0134,
-   "bridgeMass": 14.4,
-   "bridgeUp": 2400,
-   "bridgeRock": 2850,
-   "bridgeQ": 1.07
+   "pluckPos": 0.0146,
+   "pluckAngle": 73.5,
+   "release": 0.445,
+   "scrape": 0.0129,
+   "hiss": 7.28,
+   "jointLoss": 0.03,
+   "mobility": 0.674,
+   "stringLoss": 0.000249,
+   "tanDelta": 0.00962,
+   "footStiff": 10700000,
+   "bridgeQ": 0.924
   },
   "room": 0.7,
   "tone": [
-   -1.73,
-   0.98
+   -3.13,
+   1.14
   ],
   "about": "Fitted to 28 clean notes from youtube.com/watch?v=wAU3iHjaMIY. Includes that recording's room level and microphone tone.",
-  "trim": 1.18
+  "trim": 0.78
  },
  {
   "id": "1PNl_ePC3bY",
   "group": "Other videos",
   "label": "Kyoiku Geijutsu-sha tuning lesson",
   "params": {
-   "pluckPos": 0.0113,
-   "pluckAngle": 77.2,
-   "release": 0.476,
-   "scrape": 0.00396,
-   "hiss": 9,
-   "jointLoss": 0.0236,
-   "mobility": 0.657,
-   "stringLoss": 0.000223,
-   "tanDelta": 0.00954,
-   "bridgeMass": 14.2,
-   "bridgeUp": 5860,
-   "bridgeRock": 2180,
-   "bridgeQ": 0.825
+   "pluckPos": 0.0154,
+   "pluckAngle": 73.2,
+   "release": 0.518,
+   "scrape": 0.0358,
+   "hiss": 9.57,
+   "jointLoss": 0.0262,
+   "mobility": 0.706,
+   "stringLoss": 0.000224,
+   "tanDelta": 0.00852,
+   "footStiff": 9800000,
+   "bridgeQ": 0.828
   },
   "room": 0.7,
   "tone": [
-   2.26,
-   0.81
+   1.52,
+   0.03
   ],
   "about": "Fitted to 16 clean notes from youtube.com/watch?v=1PNl_ePC3bY. Includes that recording's room level and microphone tone.",
-  "trim": 1.01
+  "trim": 0.68
  },
  {
   "id": "AmljZH7OrZg",
   "group": "Other videos",
   "label": "Hitori Koto, beginner Sakura",
   "params": {
-   "pluckPos": 0.00995,
-   "pluckAngle": 68.2,
+   "pluckPos": 0.011,
+   "pluckAngle": 73.7,
    "release": 0.397,
-   "scrape": 0.00471,
-   "hiss": 10,
-   "jointLoss": 0.0281,
-   "mobility": 0.574,
-   "stringLoss": 0.000206,
-   "tanDelta": 0.00976,
-   "bridgeMass": 11.2,
-   "bridgeUp": 3970,
-   "bridgeRock": 4810,
-   "bridgeQ": 0.733
+   "scrape": 0.00475,
+   "hiss": 8.21,
+   "jointLoss": 0.03,
+   "mobility": 0.739,
+   "stringLoss": 0.000245,
+   "tanDelta": 0.00653,
+   "footStiff": 14900000,
+   "bridgeQ": 0.738
   },
   "room": 0.7,
   "tone": [
-   -1.97,
-   1.49
+   -1.31,
+   1.34
   ],
   "about": "Fitted to 18 clean notes from youtube.com/watch?v=AmljZH7OrZg. Includes that recording's room level and microphone tone.",
-  "trim": 0.83
+  "trim": 0.82
  },
  {
   "id": "uOuk1SsvWug",
@@ -380,25 +352,23 @@
   "label": "Kotorika tuning video",
   "params": {
    "pluckPos": 0.008,
-   "pluckAngle": 71.9,
-   "release": 0.645,
-   "scrape": 0.00711,
-   "hiss": 9.94,
-   "jointLoss": 0.0237,
-   "mobility": 0.662,
-   "stringLoss": 0.0002,
-   "tanDelta": 0.0129,
-   "bridgeMass": 14.7,
-   "bridgeUp": 2440,
-   "bridgeRock": 2210,
-   "bridgeQ": 0.769
+   "pluckAngle": 74,
+   "release": 0.657,
+   "scrape": 0.00936,
+   "hiss": 9.88,
+   "jointLoss": 0.0289,
+   "mobility": 0.638,
+   "stringLoss": 0.000278,
+   "tanDelta": 0.00728,
+   "footStiff": 11600000,
+   "bridgeQ": 0.807
   },
   "room": 0.7,
   "tone": [
-   1.65,
-   1.42
+   1.06,
+   1.01
   ],
   "about": "Fitted to 21 clean notes from youtube.com/watch?v=uOuk1SsvWug. Includes that recording's room level and microphone tone.",
-  "trim": 1.5
+  "trim": 1.76
  }
 ]

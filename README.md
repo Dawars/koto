@@ -1,10 +1,14 @@
 # Koto simulator
 
+**Play the game:** `demo/play.html`. **Koto lab:** `demo/lab.html`. `demo/index.html` opens the game.
+
+Online: `.github/workflows/pages.yml` puts the folder `demo/` on GitHub Pages at every push to `main` (Settings > Pages > Source: GitHub Actions).
+
 A Japanese koto simulated in the browser: 13 strings, moving bridges, and a 3D body computed with finite elements. Pluck, push, pull, play harmonics, retune, play whole pieces, and watch the wood and strings vibrate in slow motion.
 
 ```
 node demo/serve.mjs        # then open http://localhost:8123 (needs WebGPU for the 3D views)
-cd demo && npm test        # physics checks
+cd demo && npm test        # physics and game checks
 ```
 
 | Folder | Contents |

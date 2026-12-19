@@ -16,7 +16,7 @@
       <div class="num" data-in="play"><b id="points">0</b><span>points</span></div><div class="num" data-in="play"><b id="streak">0</b><span id="times">in a row</span></div>
       <p class="chip" id="watching" hidden>The koto plays by itself</p>
       <label class="chip" data-in="free">Tuning <select id="tuning"></select></label>
-      <div class="hudbtns"><button type="button" id="mute" aria-pressed="false">Sound on</button><button type="button" id="pause">Pause</button><button type="button" id="leave">Back</button></div>
+      <div class="hudbtns"><button type="button" id="mute" aria-pressed="false">Sound on</button><button type="button" id="pause">Pause</button><button type="button" id="skip" hidden>Skip tuning</button><button type="button" id="leave">Back</button></div>
     </div>
     <div class="say" id="say" role="status"></div>
     <div class="bend" id="bend" hidden><button type="button" id="up">Press: higher</button><button type="button" id="down">Pull: lower</button></div>
@@ -26,9 +26,18 @@
         <p class="lead">Tap each blossom as it reaches its ring, and the koto plays the note.</p>
         <div class="go"><button type="button" class="main" id="start">Start</button><button type="button" id="watch">Listen first</button></div>
         <div class="go"><button type="button" id="learn">Learn how</button><button type="button" id="free">Free play</button></div>
+        <div class="go"><button type="button" id="style">Your koto</button></div>
+        <label class="check"><input type="checkbox" id="tuneFirst"> Tune the koto before a song</label>
         <p class="keys" id="keys"></p>
       </div>
       <div class="col"><fieldset class="songs" id="songs"><legend>Song</legend></fieldset><fieldset class="levels" id="levels"><legend>Level</legend></fieldset></div>
+    </div>
+    <div class="menu dress" id="dress" hidden>
+      <h2>Your koto</h2>
+      <fieldset class="swatches" id="woods"><legend>Wood</legend></fieldset>
+      <fieldset class="swatches" id="arts"><legend>Picture at the right end</legend></fieldset>
+      <p class="keys" id="ownText" hidden><button type="button" id="pickOwn">Choose a picture</button> It stays on this device.</p><input type="file" id="file" accept="image/*" hidden>
+      <div class="go"><button type="button" class="main" id="dressed">Done</button><button type="button" id="shot"></button></div>
     </div>
     <div class="menu box" id="rest" hidden>
       <h2>Paused</h2>
@@ -36,7 +45,7 @@
     </div>
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl>
-      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry">Play again</button><button type="button" id="other">Choose a song</button></div>
+      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry">Play again</button><button type="button" id="shareScore"></button><button type="button" id="other">Choose a song</button></div>
     </div>
   </section>
 
@@ -56,7 +65,7 @@
   <section class="lab">
     <h2>Curious how it works?</h2>
     <p>The koto lab shows the wood vibrating in 3D and lets you move bridges, change the wood and try the playing techniques.</p>
-    <p class="go"><a class="button" href="index.html">Open the koto lab</a><a class="button" href="player.html">Hear whole pieces</a></p>
+    <p class="go"><a class="button" href="lab.html">Open the koto lab</a><a class="button" href="player.html">Hear whole pieces</a></p>
   </section>
 </main>
 <script type="module" src="play.js"></script>

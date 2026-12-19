@@ -1,7 +1,7 @@
 // Local server for the demo: node serve.mjs [port]. Only this computer can reach it.
 import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { join, normalize, extname } from 'node:path';
 const root = import.meta.dirname, port = +(process.argv[2] || process.env.PORT || 8123);
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.bin': 'application/octet-stream' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.gz': 'application/gzip', '.bin': 'application/octet-stream' };
 createServer(async (q, r) => {
   try {
     const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)), f = join(root, p === '/' ? 'index.html' : p);

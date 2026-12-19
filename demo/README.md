@@ -8,9 +8,17 @@ Run `node demo/serve.mjs` from the project folder, open http://localhost:8123. P
 | `koto-engine.js` | 13 strings x 2 directions x 2 segments, string stiffness, pick noise, exact two-way bridge solution |
 | `kernel/`, `modal-kernel.js` | Body resonances in WebAssembly SIMD (`node demo/kernel/build.mjs`, needs Apple clang) |
 | `body-mesh.bin` | Precomputed 3-D body: 691 resonances, bridge motion at 62 positions per string, sound to two ears |
-| `koto-processor.js`, `sound.js`, `app.js`, `index.html`, `style.css` | Audio thread, shared sound path (koto, microphone tone, room, soft limit) and main page |
+| `koto-processor.js`, `sound.js`, `app.js`, `lab.html`, `style.css` | Audio thread, shared sound path (koto, microphone tone, room, soft limit) and main page |
+| `play.html/.js/.css`, `game-core.js`, `game-stage.js`, `tutorial.js` | The game for everyone: page and modes, rules and songs, picture, lesson |
+| `skins.js` | "Your koto": woods, pictures for the right end, drawn in code. A player's own picture stays in their browser |
+| `tuning.js` | Tuning before a song: slide the bridges until a row of blossoms stands still |
+| `concerts.json/.js/.css` | Koto concerts for visitors in Hungary. Detection by time zone in the browser, nothing is sent. On localhost it always shows. Edit `concerts.json` by hand |
+| `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing |
+| `note-events.js` | What the hands do for one note, shared by the player and the game |
+| `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
+| `tools/publish_copy.py` | Copy for hosts without binary files |
 | `mesh.html/.js` | 3D body and its resonances (WebGPU) |
-| `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (17 MB, all 691 resonances) |
+| `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (17 MB, all 691 resonances; the game uses `body-glow`, the 117 strongest, 0.7 MB packed) |
 | `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
 | `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`) |
 | `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `demo/tools/even_loudness.mjs` |
@@ -40,6 +48,20 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - Remaining faults: too much bass on low strings (about 11 dB at 110-220 Hz), high shimmer after 0.2 s dies too fast.
 - One koto per video: gains of only 0.1-0.8 dB over the average. Fewer than 12 clean notes = marked "rough". Their true loudness is unknown, so it is evened out.
 
+## Third calibration: the real bridge
+- The made-up bridge (free weight, two free resonances) is replaced by the traced shape: plastic 25 g or ivory about 30 g, two feet on springy wood (`body_fem/ji.py`). Only the springiness under the feet and the damping are fitted.
+- Four fitted recordings: 10.18 before the refit, 9.56 after (9.52 with the made-up bridge). Three held out: 9.89 -> 9.43. So the real shape fits as well as the free one, not better.
+- The fitted foot springiness (1.05e7 N/m) is above the range computed from the wood (2.4-5e6). The fit probably uses it to make up for something else.
+- Simplification: one weight on one spring per direction. Up and down within 0.6 dB of the full shape to 2 kHz, 4.8 dB off at 5 kHz; sideways 10-15 dB off around 2-4 kHz.
+- Single-koto refits changed by at most 0.2 in either direction.
+
+## Game
+- All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.
+- Songs: Sakura (own arrangement), Usagi, Kagome Kagome, Edo Lullaby, Toryanse, Zui Zui Zukkorobashi, Furusato (Okano, 1914), Hotaru no Hikari, Ode to Joy. Melodies after the notations in Japanese Wikipedia, bass lines our own. Composers died before 1956 or are unknown.
+- Tuning: 3, 4 or 6 bridges of the song start 60-150 cents wrong. The blossoms work like a strobe tuner; in tune means within 10, 7 or 5 cents. The bridge then snaps to the exact place. It is skipped when the koto is already in that tuning, and can be turned off.
+- Touch screens: the game lies sideways. Not tested on a real phone yet.
+- Download: about 2.6 MB for the game, 13.6 MB for the lab or the piece player (full vibration data).
+
 ## Note detector
 - Simulated music: 93-100% of notes found, 97-100% of the written ones real. Real Sakura recording against a printed score (section B only): 83% of written notes heard, 88% of detected ones in the score. Weak at doubled low octaves, at recordings with talking, and at guessing the tuning there (the page lets you set it).
 - Copyrighted pieces from the linked videos are not included as note data; the player can open the user's own files instead.
@@ -48,6 +70,7 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - The audio thread records 21 ms bursts of the real speed of all 691 resonances, 23 times a second, plus the waves stored on each string. A worker splits them by the frequency actually present (not the resonance's own: a 4600 Hz resonance is also pushed along at 800 Hz). Cost about 1-2% of real time, nothing while folded.
 - Wood moves 10-100 nm (low) to below 1 nm (high) for one pluck, strings about 0.2 mm. Five ranges, each with its own enlargement and slow-down (shown on the page). Timing between resonances driven by the same overtone is kept. "True proportions" uses one enlargement for all.
 - Strings: sum of the two stored travelling waves; both can be shown. After a pluck the shape is copied exactly, then runs on in slow motion while its size follows the sound.
+- The view tips only around the koto's long axis. The grain is computed: growth rings of a log whose centre lies below the koto, cut by the real surface.
 - Not shown: above 5 kHz, air movement, the inside. Frequency steps are 47 Hz, so neighbouring ranges blur slightly, most in the lowest one.
 - Checks (`test/view.test.mjs`): movement 1.06 x the engine's, peaks on string overtones, string swing 0.17 mm against 0.26 mm for an ideal sharp pluck, harmonics lose overtones 1 and 3. `export_motion.py` matches signs with `modes.npz` (331 of 691 needed flipping; match 0.994 or better).
 
