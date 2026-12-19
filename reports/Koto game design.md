@@ -252,7 +252,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 |---|---|---|
 | **The bridge falls** | While tuning: ramming a bridge hard into its neighbour. In a song: pushing again and again far too hard, right next to the bridge | Flick it up with the left thumb, then slide it back to its place |
 | A bridge creeps | Many strong pushes on one string. It goes slowly out of tune | Slide it back in the next rest, or after the song |
-| A pick flies off | Free play only: a wild swipe across all strings. A click, then a dull pluck with the bare finger | Tap the pick to put it on again |
+| **A pick falls off** | Wild slides, tremolos or scrapes shake it loose, see below | Tap the pick to put it on again |
 
 Rules [J]:
 
@@ -265,6 +265,31 @@ Rules [J]:
 - **Challenge links** are played without mishaps.
 
 The sound comes first: the simulated koto has no falling bridge yet [C]. The light version for phones needs a stored recording of it.
+
+**Dropping a pick (爪, tsume).** This really happens: shops sell [glue for the fingers so that picks stay on](https://item.rakuten.co.jp/kawaikoto/c/0000000416/) [S].
+
+*Explain the picks first.* The playing page never shows or names them today [C], so nobody would know what fell. Before the first slide, one card shows three picks on thumb, index and middle finger: "You play with three picks. They are called tsume." From then on a small pick lies at the right end of the koto, next to the buttons. It is also the place where the player can choose a colour later.
+
+*What sets it off* [J]: the player's own wild playing, in three steps that everybody can notice.
+
+| Step | What the player sees and hears |
+|---|---|
+| 1. Sits well | The small pick lies still |
+| 2. Loose, after several slides, tremolos or scrapes much faster than needed | The small pick tilts and shakes. Plucks rattle a little. Words, the first time: "Your pick is loose. Tap it." |
+| 3. Falls, at the next wild movement | The 3D pick drops onto the koto, tumbles and lies there with a gold edge. Words, the first time: "Your pick fell off! Tap it to put it on again." |
+
+- **One tap in step 2 prevents it.** Calm playing also lets the pick settle again.
+- **Until it is back** the player plucks with the bare finger: every note still counts, but sounds soft and dull. So the sound tells the story, not a penalty.
+- **No swinging the phone** as a trigger. It needs a permission on iPhones, and the phone could fall too.
+- **Not at the same time** as a blossom within the next second, so that it never hides a note. If the koto is drawn without 3D, a flat picture falls.
+
+*The physics.* I let a pick fall 160 times in a small simulation: a plate of 22 × 36 mm with a leather ring, 3 g, onto our 13 strings and the curved board [C; size, weight and bounce are guesses]:
+
+- 40% stay on top of the strings, 36% slip down between two strings, 24% fall off the koto.
+- It lies still after about 0.65 s, at most 1.6 s. On the way it usually touches three strings, five hits in all.
+- So the strings should sound where it hits them: a few small clicks and soft tones.
+- **No physics while playing.** Calculate five good falls beforehand and store them, three on top of the strings and two between them. At 60 pictures a second one fall needs less than 2 KB. Live physics gives nothing more and costs phones power.
+- A pick between the strings is the funny case: the player has to slide it out to the right.
 
 **Playing with a MIDI keyboard.** An electronic piano or a small keyboard, plugged into the computer, plays the strings in songs, lessons and free play.
 
@@ -646,7 +671,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Players can record their own song and share it, if possible inside the link. It fits, see section 7 |
 | 19 December 2026 | The game says early that the goal is to make the branch bloom. The wording in section 3 is a proposal |
 | 19 December 2026 | Tuning should get harder as the game goes on and ask for skill. The eight skills in section 5 are a proposal |
-| 19 December 2026 | Real mishaps belong in the game, first of all a bridge that falls over with a big boom. Its sound is simulated in the sound session. The rules in section 4 are a proposal |
+| 19 December 2026 | Real mishaps belong in the game: a bridge that falls over with a big boom, and dropping a pick. The sounds are simulated in the sound session. The rules in section 4 are a proposal |
 
 **Open**
 
