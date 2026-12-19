@@ -10,9 +10,9 @@ const note = (x, f) => { const P = Math.round(fs / f); let a = 0, b = 0; for (le
 { const { x } = run((e, b) => { if (b % 8 === 0) for (const s of [0, 12]) e.rub(s, 2.6, { time: .14, tug: 0, to: b % 16 ? 0 : 1 }); if (b % 50 === 0) e.press(12, b % 100 ? 2 : 0); }, 1); ok(x.every(v => Number.isFinite(v) && Math.abs(v) < .7), 'fast rubbing on the longest and the shortest string, also while pushing, stays in bounds'); }
 // rules
 const song = SONGS.find(s => s.id === 'toryanse'), full = chart(song, 'full'), easy = chart(song, 'easy'), R = full.blossoms.filter(b => b.rub);
-ok(R.length === 4 && !easy.blossoms.some(b => b.rub) && easy.auto.filter(n => n.tech === 'rub').length === 4, 'Tōryanse: the player rubs four times on Every note, on the other levels the koto does it');
-ok(R.every(b => !full.blossoms.some(x => x !== b && x.t > b.t - .01 && x.t < b.t + b.rub.end)), 'nothing has to be plucked while rubbing');
-{ const g = new Game(full), b = R[0]; ok(g.tap(b.lane + 1, b.t) === b, 'either of the two strings counts'); const was = g.points; g.held(b); g.held(b); ok(g.rubbed === 1 && g.pushed === 0 && g.points === was + 50 && g.toRub === 4, 'rubbing often enough counts once'); }
+ok(R.length === 4 && !easy.blossoms.some(b => b.rub) && easy.auto.filter(n => n.tech === 'rub').length === 4, 'Tōryanse: the player scrapes four times on Every note, on the other levels the koto does it');
+ok(R.every(b => !full.blossoms.some(x => x !== b && x.t > b.t - .01 && x.t < b.t + b.rub.end)), 'nothing has to be plucked meanwhile');
+{ const g = new Game(full), b = R[0]; ok(g.tap(b.lane + 1, b.t) === b, 'either of the two strings counts'); const was = g.points; g.held(b); g.held(b); ok(g.rubbed === 1 && g.pushed === 0 && g.points === was + 50 && g.toRub === 4, 'one swipe counts once'); }
 { const e = noteEvents(R[0].notes[0], t => t - R[0].t, 0); ok(e.length === 4 && e.every(m => m.type === 'rub' && m.t >= 0 && m.opt.time > .1) && rubPair(12).every(s => s < 13), 'the koto rubs two strings, out and back'); }
 // light version
 { const x = rubSound(freqFor(.6), 44100), q = Math.sqrt(x.reduce((s, v) => s + v * v, 0) / x.length); ok(Math.abs(q / RUB_GAIN - 1) < .01 && x.every(Number.isFinite) && Math.abs(x[0] - x.at(-1)) < RUB_GAIN, 'the stored rub repeats without a click'); }

@@ -4,7 +4,7 @@ import { prepare } from './note-events.js';
 export const LEVELS = {
   easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, perfect: 0.085, good: 0.2, reach: 1, strict: false, about: 'Tune only, a little slower. The string next to it counts too.' },
   normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, perfect: 0.065, good: 0.15, reach: 0, strict: true, more: true, about: 'Two notes at once' },
-  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, perfect: 0.06, good: 0.13, reach: 0, strict: true, more: true, rub: true, about: 'Nothing is left out, and it goes a little faster. Where strings are rubbed (すり爪), you do it' },
+  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, perfect: 0.06, good: 0.13, reach: 0, strict: true, more: true, rub: true, about: 'Nothing is left out, and it goes a little faster. Where strings are scraped (すり爪), you do it' },
 };
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1);
 // Surizume (すり爪): strokes away from the fixed bridge and back along two strings. Going out takes a little longer than coming back.
@@ -58,10 +58,10 @@ export const SONGS = [
   // Notations in Japanese Wikipedia (蟲のこゑ, 鉄道唱歌, ソーラン節), read 2026-12-19. The bells in the rests, the rubbing and the bass lines are ours. Mushi no Koe: school songbook of 1910, no author named. Tetsudō Shōka: Ōno Umewaka, died 1920.
   song({ id: 'mushi', title: 'Mushi no Koe', by: 'School song, 1910', about: 'Crickets sing on an autumn night. Their voices are bells: harmonics.', bpm: 88, times: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
     tune: `${MUSHI}${CHIN}${MUSHI}${CHIN}G4,E4 .5,A4 .5,G4 .5,G4 .5,E4 .5,E4 .5|C5 .5,C5 .5,B4 .5,A4 .5,G4,C5° .5,E5° .5|C5,B4 .5,A4 .5,G4 .5,G4 .5,E4|A4 .5,A4 .5,G4 .5,G4 .5,C4,E5° .5,C5° .5`, bass: 'C4 G3|A3 C4|-|C4 G3|A3 C4|-|C4 A3|A3 G3|A3 G3|G3 C4' }),
-  song({ id: 'tetsudo', title: 'Tetsudō Shōka', rub: true, by: 'Umewaka Ōno, 1900', about: 'The railway song. You are the steam engine: rub the strings.', bpm: 100, bar: 2, times: 2, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
+  song({ id: 'tetsudo', title: 'Tetsudō Shōka', rub: true, by: 'Umewaka Ōno, 1900', about: 'The railway song. You are the steam engine: scrape the strings.', bpm: 100, bar: 2, times: 2, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
     tune: '~G3 4 4|G4 .75,G4 .25,G4 .75,A4 .25|B4 .75,B4 .25,B4 .75,A4 .25|G4 .75,G4 .25,G4 .75,E4 .25|D4 1.5,r .5|E4 .75,E4 .25,D4 .75,E4 .25|G4 .75,G4 .25,B4 .75,B4 .25|A4 .75,A4 .25,G4 .75,A4 .25|B4 1.5,r .5|~G3 4 4|D5 .75,D5 .25,D5 .75,D5 .25|D5 .75,D5 .25,E5 .75,D5 .25|B4 .75,G4 .25,A4 .75,B4 .25|A4 1.5,r .5|G4 .75,A4 .25,B4 .75,B4 .25|A4 .75,A4 .25,D5 .75,D5 .25|B4 .75,B4 .25,A4 .75,A4 .25|G4 1.5,r .5',
     bass: '-|-|G3 D4|G3 D4|G3 D4|D4 G3|G3 D4|G3 D4|D4 A3|G3 D4|-|-|G3 D4|G3 D4|G3 D4|D4 A3|G3 D4|A3 D4|G3 D4|G3' }),
-  song({ id: 'soran', title: 'Sōran Bushi', rub: true, by: 'Traditional, Hokkaidō', about: 'Herring fishers haul in the net. Each rub is a pull on the rope.', bpm: 104, bar: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
+  song({ id: 'soran', title: 'Sōran Bushi', rub: true, by: 'Traditional, Hokkaidō', about: 'Herring fishers haul in the net. Each scrape is a pull on the rope.', bpm: 104, bar: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
     tune: '~G3 4 4|G4,A4 .5,C5 .5|E5,D5 .5,C5 .5|E5,D5 .5,C5 .5|D5,C5 .5,G4 .5|A4,C5 .5,G4 .5|A4,A4|A4,A4|~G3 4 4|r .5,D5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,D5 .5,C5 .5,A4 .5|r .5,E4 .5,G4 .5,E4 .5|G4 .5,A4 .5,D5 .5,C5 1.5|D5 .5,E5 .5|C5 .5,D5 .25,C5 .25,A4 .5,G4 .5|~G3 4 4|A4,G4 .5,G4 .5|A4 .5,C5 .5,E5|E5 1.5,G5 .5|D5 .5,C5,G4 .5|A4,A4|A4,A4|~G3 4 4|A4 .5,A4 .5,A4 .75,A4 .25|A4 .5,A4 .5,A4',
     bass: '-|-|C4 G3|A3 E4|A3 E4|G3 C4|A3 E4|A3 A3|A3 A3|-|-|A3 E4|A3 E4|A3 E4|D4 A3|A3 E4|G3 A3|A3 E4|D4 G3|-|-|A3 E4|A3 E4|A3 E4|G3 C4|A3 A3|A3 A3|-|-|A3 E4|A3 A3' }),
   // The tune of the first print of 1901, with its E sharp and its short notes: 中学唱歌, page 75, seen at ne.jp/asahi/sayuri/home/doyobook/doyo00taki.htm on 2026-12-19. Taki died in 1903. Everything around the tune is ours: the moon rises, a plain verse, wind in the empty castle (rubbing), a verse with running notes and bells, and the moon sets.
@@ -85,7 +85,7 @@ export function addSakura(p) {
   SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', by: 'Traditional', about: 'The cherry blossom song. The koto bends some notes by itself.', notes: copy(n => n.t < end), seconds: end - 0.5 });
 }
 // A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.
-export const rubOf = n => n.tech === 'rub' ? { s: n.s, strokes: n.strokes, need: n.strokes.length, end: n.strokes.at(-1)[0] + n.strokes.at(-1)[1] } : null;      // how many strokes, and when the last one ends
+export const rubOf = n => n.tech === 'rub' ? { s: n.s, strokes: n.strokes, end: n.strokes.at(-1)[0] + n.strokes.at(-1)[1] } : null;      // the strokes, and when the last one ends. The player swipes once, the koto plays them all
 export const pushOf = n => { if (n.tech !== 'push' || n.start) return null; const up = Math.max(...n.curve.map(q => q[1])); return up > 0 ? { s: n.s, up, rise: n.curve.filter(q => q[1] === 0 && q[0] < n.curve.find(q => q[1] >= up * .9)[0]).at(-1)?.[0] ?? 0, end: Math.min(n.curve.filter(q => q[1] > 0).at(-1)[0], n.next - n.t - .1) } : null; };
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
 // one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest.
@@ -118,7 +118,7 @@ export class Game {
   take(best, t) {
     if (best.bell) this.rung++; const exact = Math.abs(best.t - t) <= this.V.perfect * this.c.speed; best.state = exact ? 'perfect' : 'good'; this[best.state]++; this.points += (exact ? 100 : 50) * this.times; this.streak++; this.longest = Math.max(this.longest, this.streak); return best;
   }
-  // The technique was done too: a push held long enough, or the string rubbed often enough. Extra points, no penalty without it.
+  // The technique was done too: a push held long enough, or the swipe along the string. Extra points, no penalty without it.
   held(b) { if (b.held) return 0; b.held = true; this[b.rub ? 'rubbed' : 'pushed']++; const p = 50 * this.times; this.points += p; return p; }
   get toRub() { return this.c.blossoms.filter(b => b.rub).length; }
   get toPush() { return this.c.blossoms.filter(b => b.push).length; } get toRing() { return this.c.blossoms.filter(b => b.bell).length; }

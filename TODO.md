@@ -21,7 +21,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
-- [ ] Scrape: change the branch `claude/scrape` from the zigzag to one swipe to the left along the string (game and lesson). Sound and places in Tōryanse stay
 - [ ] Test on a phone: harmonics with one press, or with both hands (left touches the middle, right taps the ring)
 - [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance
