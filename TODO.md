@@ -13,7 +13,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
-- [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 18 seals, and a suggested order of songs
+- [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 19 seals, and a suggested order of songs
 - [ ] Five petals to earn per song
 - [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
 - [ ] Long notes: a tail shows the length. A quarter note is a tap, longer notes are held, letting go early stops the string
@@ -21,7 +21,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [ ] More techniques, one at a time: pushing before the pluck, harmonics (one press in the middle of the string, marks only in songs that need them, from Normal on), exact depth, and last vibrato as a zigzag of the left hand
-- [ ] Merge the four new songs, harmonics and the scrape from `claude/technique-songs`, once the scrape is one swipe to the left instead of the zigzag
+- [ ] Merge `claude/tremolo-zigzag`: four new songs, harmonics, the scrape as a swipe to the left, and the tremolo as a zigzag of the right hand
 - [ ] Test on a phone: harmonics with one press, or with both hands (left touches the middle, right taps the ring): `play.html?bells=both`
 - [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance

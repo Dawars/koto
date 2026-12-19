@@ -28,7 +28,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | 5. Long notes, push and pull | Seals, cards and exercises for techniques. Long notes have a tail and are held. The left half of the phone screen, or the space bar, pushes. Swiping right there pulls | `play.js`, `game-core.js`, `game-stage.js`, `tutorial.js`, `koto-engine.js`, `light-sound.js` | medium |
 | 6. Slides and pairs | Two techniques for the right hand. Slides in both Sakura versions and Kagome Kagome | same as step 5, note lists | medium |
 | 7. Duets | A second koto plays the other part (section 8) | `game-core.js`, `light-sound.js`, `game-stage.js`, `play.js`, new note lists | medium |
-| 8. Advanced techniques | Pushing before the pluck, harmonics, exact depth, scrape, vibrato last | same as step 5, new note lists | large |
+| 8. Advanced techniques | Pushing before the pluck, harmonics, exact depth, scrape, tremolo, vibrato last | same as step 5, new note lists | large |
 | 9. Hearing check | Two plucks, which is higher? Saved and repeated after some weeks | `play.js` | small |
 | 10. Daily phrase | Same 20 to 30 seconds for everybody each day | `play.js`, new `daily.js` | small |
 | 11. Later | Seasons, class page, short video | `game-stage.js`, new files | small, medium, large |
@@ -91,11 +91,12 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 | 7 | Furusato, Normal | 洋 Do re mi | 低 Low notes against the tune |
 | 8 | Mushi no Koe, Normal | 四 Skip four and seven | 鈴 Harmonic |
 | 9 | Tetsudō Shōka, Normal | | 擦 Scrape |
-| 10 | Zui Zui Zukkorobashi, Normal | 明 Light and shade | None. The fast test of what you have |
-| 11 | Kōjō no Tsuki, Normal | 月 Castle minor | None. Harmonics again, and on Every note the scrape too |
-| 12 | Edo Lullaby, Every note | | 揺 Vibrato, the last and hardest one |
+| 10 | Sōran Bushi, Normal | | 震 Tremolo. The scrape again |
+| 11 | Zui Zui Zukkorobashi, Normal | 明 Light and shade | None. The fast test of what you have |
+| 12 | Kōjō no Tsuki, Normal | 月 Castle minor | None. Harmonics again, and on Every note the scrape too |
+| 13 | Edo Lullaby, Every note | | 揺 Vibrato, the last and hardest one |
 
-That makes 8 scales and 10 techniques, so 18 seals. "Sakura, long", Sōran Bushi and Ode to Joy bring nothing new and are there for more practice and for fun. Mushi no Koe, Tetsudō Shōka, Sōran Bushi and Kōjō no Tsuki, with two new scales, are built on the branch `claude/technique-songs` and not in the public game yet [C]. Duets open along the way (section 8), and Rokudan is the far goal.
+That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Joy bring nothing new and are there for more practice and for fun. Mushi no Koe, Tetsudō Shōka, Sōran Bushi and Kōjō no Tsuki, with two new scales, are built on the branch `claude/technique-songs` and not in the public game yet [C]. Duets open along the way (section 8), and Rokudan is the far goal.
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
 - **Nothing is locked away.** Any song can be picked at any time, as now. Whoever jumps ahead meets the new scale or technique there. "Unlock" means: you met it, tried it, and it is yours. The path only decides what "Next" offers.
@@ -138,6 +139,7 @@ That makes 8 scales and 10 techniques, so 18 seals. "Sakura, long", Sōran Bushi
 | 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap space again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
 | 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a tail to the left | Swipe left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
+| 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
 
@@ -184,10 +186,15 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 **The scrape in more detail.** The side of a pick rubs along the string and makes a rushing sound. Koto players know two kinds ([notation guide](https://jonkara.com/wagaku_manual/instrument/koto/)) [S]: 散爪, one quick rub on one string, usually from right to left, and 擦爪, slower, on two neighbouring strings, to the left and then back.
 
 - **One swipe to the left, no zigzag.** That is the main movement of both kinds. Where a song has a way back, the koto plays it by itself.
-- **Four movements for the right hand, all different:** tap, hold, swipe across the strings (slide), swipe along a string to the left (scrape). The left hand has press and swipe right. So left and right never mean the same thing twice.
-- **On the branch `claude/technique-songs`:** the sound, a lesson and the places in four songs exist. They still ask for rubbing back and forth, with a violet zigzag [C]. The main session is changing that to the swipe. Sound and places stay.
+- **Five movements for the right hand, all different:** tap, hold, swipe across the strings (slide), swipe along a string to the left (scrape), zigzag on one string (tremolo). The left hand has press (push), swipe right (pull) and, much later, its own zigzag (vibrato).
+- **Built** with the swipe to the left, in four songs and with a lesson, on the branch `claude/tremolo-zigzag`, which also holds everything from `claude/technique-songs` [C].
 
-**Zigzag belongs to the left hand, as decoration.** Letting go and pushing again quickly after the pluck is [揺り色](https://mm5musics.com/koto/) [S]. It is very advanced, for the ear and for the fingers. So it comes last, on Every note only, gives a bonus and never costs anything. More free decoration could follow in free play.
+**Zigzag: tremolo with the right hand.** The right hand moves back and forth, and the koto plays the fast strokes. They sound as long as the hand keeps moving. Every time the koto draws another variant (how it swells, its pace and colour), so no two tremolos are alike. Built on `claude/tremolo-zigzag`, with three places in Sōran Bushi and a short exercise. On Easy the koto plays them [C].
+
+- **Telling it apart.** In songs the green blossom decides. In free play, one way to the left is a scrape, and turning back within 0.6 seconds starts a tremolo. Across the strings, two quick turns over at most about two strings are a tremolo, anything wider is a slide [C].
+- **On a keyboard,** → is planned for the pull and ← → by turns is the tremolo. In songs the blossom decides. For free play this needs an answer when the pull is built.
+
+**Zigzag with the left hand: vibrato, as decoration.** The same movement on the other side bends the note instead of plucking it, which fits the rule "right hand plucks, left hand bends". Letting go and pushing again quickly after the pluck is [揺り色](https://mm5musics.com/koto/) [S]. It is very advanced, for the ear and for the fingers. So it comes last, on Every note only, gives a bonus and never costs anything. More free decoration could follow in free play.
 
 **The slide in more detail.** Many strings sound one after the other in one movement. In the lesson and in free play this works already. In a song a swipe plucks only the first string, and none of our songs has a slide yet [C].
 
@@ -218,7 +225,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - The pull is easier here. The left hand [pinches the string and slides it to the right](https://kawai-samisen-koto-en.blogspot.com/2024/05/koto-tips-techniquesukui-zume-and-hiki.html), and modern slippery strings make it hard [S]. Our direction is the same.
 - A harmonic is a light touch that sounds [an octave higher](https://kawai-samisen-koto-en.blogspot.com/2023/12/koto-tips-techniqueshow-many-sounds.html) [S]. Our place is the real one on a computer and a little closer on a phone. The koto plucks by itself.
 - Picks, hand shape, posture and the back of the pick are missing.
-- Low notes with the left hand are a newer style as far as I know. A teacher should check rows 6 to 11.
+- Low notes with the left hand are a newer style as far as I know. A teacher should check rows 6 to 12.
 
 ## 5. Learning without lectures
 
@@ -267,7 +274,7 @@ Evidence on music games is thin. A nine-month study linked Rock Band play with m
 |---|---|
 | A session | One petal, or one answer to a friend |
 | A week | One new song or technique, a few daily phrases |
-| Long run | All 18 seals (8 scales, 10 techniques), the tree, a section of Rokudan |
+| Long run | All 19 seals (8 scales, 11 techniques), the tree, a section of Rokudan |
 
 **Showing a run inside a song.** A run is the number of blossoms caught in a row. It multiplies the points: ×2 from 10, ×3 from 20, ×4 from 30.
 
@@ -506,6 +513,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Harmonic marks and the push must not clash. Proposed: marks keep their places, the push moves to the lower left corner while a mark is on the screen |
 | 19 December 2026 | Progression: scales and techniques are both unlocked. The order in section 3 is a proposal |
 | 19 December 2026 | The scrape is one swipe to the left, not a zigzag. A zigzag is only for decoration with the left hand, as a very advanced technique |
+| 19 December 2026 | A zigzag with the right hand plays a tremolo, and the koto picks a random variant each time (decided in the main session). The left-hand zigzag stays the very advanced decoration |
 
 **Open**
 
