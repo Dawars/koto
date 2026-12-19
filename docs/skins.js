@@ -33,7 +33,20 @@ export const PICTURES = {
   maple: { name: 'Maple', draw(c) { const r = rand(23); dust(c, 140, r); for (const [x, y, s, a, f] of [[92, 150, 112, -.5, '#c8342a'], [256, 300, 96, .6, '#e0662a'], [116, 446, 84, 1.4, '#d99a2b'], [246, 590, 118, -.2, '#b3202a'], [88, 726, 88, .9, '#e0662a'], [250, 868, 100, -1, '#c8342a'], [304, 92, 54, 1.9, '#d99a2b'], [40, 920, 62, .2, '#d99a2b']]) maple(c, x, y, s, a, f); } },
   own: { name: 'Your picture' },
 };
+// What can be seen of a picture with clear parts: the box around it, from 0 to 1. null: the picture has no clear parts. a: its pixels (red, green, blue, opacity), w by h.
+export function seen(a, w, h) {
+  let x0 = w, y0 = h, x1 = -1, y1 = -1, clear = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = a[4 * (y * w + x) + 3]; if (v < 250) clear++; if (v > 8) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+  return clear < .005 * w * h ? null : x1 < 0 ? [0, 0, 1, 1] : [x0 / w, y0 / h, (x1 + 1) / w, (y1 + 1) / h];
+}
+const look = own => { const k = Math.min(1, 256 / Math.max(own.width, own.height)), w = Math.max(1, Math.round(own.width * k)), h = Math.max(1, Math.round(own.height * k)), c = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true }); c.drawImage(own, 0, 0, w, h); return seen(c.getImageData(0, 0, w, h).data, w, h); };
+// To keep a picture in the browser: JPEG is small but fills clear parts with black, so those become WebP, or PNG in Safari.
+export const packArt = s => look(s) ? s.toDataURL('image/webp', .9) : s.toDataURL('image/jpeg', .86);
 export function drawArt(id, own) {
   const s = Object.assign(document.createElement('canvas'), { width: W, height: H }), c = s.getContext('2d'); PICTURES[id]?.draw?.(c);
-  if (id === 'own' && own) { const k = Math.max(W / own.width, H / own.height); c.drawImage(own, (W - own.width * k) / 2, (H - own.height * k) / 2, own.width * k, own.height * k); } return s;
+  if (id === 'own' && own) {
+    if (own.width === W && own.height === H) c.drawImage(own, 0, 0); else {      // a photo fills the place; a picture with clear parts, such as a crest, is shown whole on the wood
+      const b = look(own), [x0, y0, x1, y1] = b ?? [0, 0, 1, 1], w = (x1 - x0) * own.width, h = (y1 - y0) * own.height, k = (b ? Math.min : Math.max)(W / w, H / h); c.imageSmoothingQuality = 'high'; c.drawImage(own, x0 * own.width, y0 * own.height, w, h, (W - w * k) / 2, (H - h * k) / 2, w * k, h * k);
+    }
+  }
+  return s;
 }
