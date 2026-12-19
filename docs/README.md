@@ -16,6 +16,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `concerts.json/.js/.css` | Koto concerts for visitors in Hungary. Detection by time zone in the browser, nothing is sent. On localhost it always shows. Edit `concerts.json` by hand |
 | `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing |
 | `note-events.js` | What the hands do for one note, shared by the player and the game |
+| `tremolo.js` | Fast repeated strokes and left-hand plucks in the player: uneven like a hand, always the same for the same piece |
 | `second-koto.js` | The other part of a duet in the player: a piece names its partner with `"with": "<piece id>"` and itself with `"part"`. Two kotos need about twice the computing power |
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `quick.js`, `light-sound.js`, `still-view.js` | The light version of the game, for browsers that cannot calculate the koto live: the check, stored notes, the koto as a still picture (WebGL) |
@@ -60,6 +61,27 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - The fitted foot springiness (1.05e7 N/m) is above the range computed from the wood (2.4-5e6). The fit probably uses it to make up for something else.
 - Simplification: one weight on one spring per direction. Up and down within 0.6 dB of the full shape to 2 kHz, 4.8 dB off at 5 kHz; sideways 10-15 dB off around 2-4 kHz.
 - Single-koto refits changed by at most 0.2 in either direction.
+
+## Tremolo and left-hand plucks
+Measured on three recordings of one Sakura arrangement, found again in the sound by comparing it with the notes. Single strokes of the tremolo could be followed well in only one of them (`qSYQPFxqDBw`, about 210 strokes in 6 runs), so those numbers describe one player.
+
+| Tremolo | Recording | Before | Now | How sure |
+|---|---|---|---|---|
+| Time between strokes | 64-102 ms, drifts by up to 45% within a run | 85 ms, always | about 75-100 ms, drifts by 4-30% | good |
+| Unevenness from stroke to stroke | 7-15% | 0 | 4-7% | the stroke finder adds an unknown part: it reads 4-16% where the true value is 4-7% |
+| Force from stroke to stroke | 1-2.7 dB | 0 | 1.3-1.9 dB | fair |
+| Swell or fading over a run | 2-17 dB | 0 | 1-14 dB | good, but different in every run |
+| Pick lies on the string | about 20-30 ms | 4 ms | 17-29 ms | fair, read from the noise |
+| Overtones 2-3 drop at each stroke by | 4 dB | 10 dB | 4 dB | good |
+| Noise between the overtones, 5-9 kHz, against the tone | -28 dB | -49 dB | -27 dB | fair, room and microphone noise are in it |
+| Pattern of one stroke, 8 bands x 21 moments: mismatch | | 10.5 dB | 2.6 dB | fitted to the same recording |
+| Loudness against picked passages | -5, -1, +3 dB (three players) | +4 | +1 | poor |
+
+- Back strokes have 4-6 dB more pick noise than strokes towards the player (20 marked notes, all three recordings, +-1 dB); their overtones are the same within about 3 dB.
+- Left hand on a tremolo (yuri): in the three runs where the hand is free, one player pushes the string 4-6 times a second by 80-100 cents, after 0.4-1.2 s of rest. Two others keep the tone still. So this is a choice of taste; `shape(piece, { shake: false })` leaves it out. It is only used on tremolos marked in the notes, longer than 1.5 s, with nothing else to play.
+- Left-hand plucks against picked notes of the same pitch (37-51 notes per recording, +-2-3 dB): first overtone +5 dB, second to eighth -4 to -9 dB, hiss -8 to -13 dB, loudness of the passage about the same, no clear difference in decay. A soft finger 3.5-6 cm from the end of the string gives +5, 0 to -11 and -11 dB.
+- Runs without marks (at least 4 strokes less than 0.16 s apart) get the same touch. Where a piece has its own timing and force, as Rokudan does, those stay. Single plucks, the game and the built-in Sakura are unchanged, sample for sample.
+- Not measured: tremolo on low strings, tremolo on two strings at once, the angle of the back stroke.
 
 ## Game
 - All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.

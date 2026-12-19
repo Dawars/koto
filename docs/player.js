@@ -1,4 +1,4 @@
-import { createSound, meshFile, loadMesh } from './sound.js'; import { GEOM, NS, DEFAULTS, lengthFor } from './koto-model.js'; import { SCALES, RATE } from './transcribe.js'; import { NAMES, readMidi, readMusicXml, readTab } from './score.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js'; import { noteEvents, prepare } from './note-events.js'; import { secondKoto } from './second-koto.js';
+import { createSound, meshFile, loadMesh } from './sound.js'; import { GEOM, NS, DEFAULTS, lengthFor } from './koto-model.js'; import { SCALES, RATE } from './transcribe.js'; import { NAMES, readMidi, readMusicXml, readTab } from './score.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js'; import { noteEvents, prepare } from './note-events.js'; import { shape } from './tremolo.js'; import { secondKoto } from './second-koto.js';
 await loadMesh();
 const $ = id => document.getElementById(id), say = t => { $('state').textContent = t; }, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, time = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
 const st = { piece: null, pos: 0, at: 0, playing: false, speed: 1, L: Array.from({ length: NS }, () => 0.5), params: { ...DEFAULTS }, bend: new Float32Array(NS), level: new Float32Array(NS) };
@@ -11,7 +11,7 @@ const db = new Promise((ok, no) => { const q = indexedDB.open('koto-player', 1);
 const store = async (mode, fn) => { const d = await db; return new Promise((ok, no) => { const q = fn(d.transaction('pieces', mode).objectStore('pieces')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); };
 
 // ---- pieces ----
-function addPiece(p, mine, group = mine ? mineGroup : builtGroup) { p.id ??= `my-${Date.now()}`; p.mine = mine; pieces.set(p.id, prepare(p)); const o = new Option(p.title, p.id); group.append(o); if (!o.parentNode.parentNode) $('piece').append(o.parentNode); return p.id; }
+function addPiece(p, mine, group = mine ? mineGroup : builtGroup) { p.id ??= `my-${Date.now()}`; p.mine = mine; pieces.set(p.id, shape(prepare(p))); const o = new Option(p.title, p.id); group.append(o); if (!o.parentNode.parentNode) $('piece').append(o.parentNode); return p.id; }
 const builtGroup = Object.assign(document.createElement('optgroup'), { label: 'Built in' }), mineGroup = Object.assign(document.createElement('optgroup'), { label: 'Mine' }), localGroup = Object.assign(document.createElement('optgroup'), { label: 'Only on this computer' });
 const lengths = p => p.tuning.strings.map(m => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((m + (p.off ?? 0) - 69) / 12))))), partner = p => pieces.get(p?.with), duet = p => $('duet').checked ? partner(p) : undefined;
 function choose(id) {
@@ -74,7 +74,7 @@ new ResizeObserver(() => { const r = cv.getBoundingClientRect(), d = devicePixel
 
 // ---- opening files ----
 let worker = null; const busy = on => { $('busy').hidden = !on; $('file').disabled = on; };
-async function keep(p) { try { const { mine, ...q } = p; await store('readwrite', s => s.put(JSON.parse(JSON.stringify(q, (k, v) => k === 'next' ? undefined : v)))); } catch { say('This piece could not be saved, so it will be gone after you close the page.'); } }
+async function keep(p) { try { const { mine, ...q } = p; await store('readwrite', s => s.put(JSON.parse(JSON.stringify(q, (k, v) => k === 'next' || k === 'play' ? undefined : v)))); } catch { say('This piece could not be saved, so it will be gone after you close the page.'); } }
 async function open(file) {
   const title = file.name.replace(/\.[^.]+$/, ''), ext = file.name.split('.').pop().toLowerCase();
   try {
