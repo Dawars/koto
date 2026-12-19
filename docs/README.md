@@ -63,25 +63,26 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - Single-koto refits changed by at most 0.2 in either direction.
 
 ## Tremolo and left-hand plucks
-Measured on three recordings of one Sakura arrangement, found again in the sound by comparing it with the notes. Single strokes of the tremolo could be followed well in only one of them (`qSYQPFxqDBw`, about 210 strokes in 6 runs), so those numbers describe one player.
+Measured on seven recordings: six solo versions of Sakura and the koto version of "Sadness and Sorrow" from Naruto. Counted are 22 runs with about 900 strokes by five players; 18 runs (all of one recording) were left out because single strokes could not be followed. Check: on made-up strokes the finder reads the unevenness within about 2%. Where there is no tremolo it still reads 10-11%, so only runs with a clear pulse count (strength 0.40 or more; silence and slow picking give at most 0.23).
 
-| Tremolo | Recording | Before | Now | How sure |
+| Tremolo | Recordings (middle of each player) | Before | Now | How sure |
 |---|---|---|---|---|
-| Time between strokes | 64-102 ms, drifts by up to 45% within a run | 85 ms, always | about 75-100 ms, drifts by 4-30% | good |
-| Unevenness from stroke to stroke | 7-15% | 0 | 4-7% | the stroke finder adds an unknown part: it reads 4-16% where the true value is 4-7% |
-| Force from stroke to stroke | 1-2.7 dB | 0 | 1.3-1.9 dB | fair |
-| Swell or fading over a run | 2-17 dB | 0 | 1-14 dB | good, but different in every run |
+| Time between strokes | 80-85 ms in four players, single runs 68-99 ms | 85 ms, always | 85 ms on average, about 70-98 ms within runs | good; the fifth reads 131 ms, perhaps every second stroke was missed |
+| Unevenness from stroke to stroke | 6, 7, 9, 10, 12% | 0 | 6-8% | fair: clear, even runs are easier to find and 10% is also what nothing gives |
+| Brightness (2.5-9 kHz) from stroke to stroke | 1.8-3.9 dB | 0.2-1.8 dB | 1.4-2.0 dB | fair |
+| Swell or fading over a run | 8-17 dB, single runs 2-28 dB | 1-4 dB | 6-11 dB | good, but other notes are in it |
 | Pick lies on the string | about 20-30 ms | 4 ms | 17-29 ms | fair, read from the noise |
-| Overtones 2-3 drop at each stroke by | 4 dB | 10 dB | 4 dB | good |
-| Noise between the overtones, 5-9 kHz, against the tone | -28 dB | -49 dB | -27 dB | fair, room and microphone noise are in it |
-| Pattern of one stroke, 8 bands x 21 moments: mismatch | | 10.5 dB | 2.6 dB | fitted to the same recording |
+| Overtones 2-3 move within a stroke by | 1-6 dB | 8 dB | 4 dB | good |
+| Noise between overtones 7-10 at the touch, against the tone | -22 to -47 dB | -44 dB | -29 dB | poor: room, microphone and distance are in it |
+| Pattern of one stroke, 8 bands x 21 moments: distance from the middle player | 1.5-13 dB | 12.3 dB | 3.2 dB | fair |
 | Loudness against picked passages | -5, -1, +3 dB (three players) | +4 | +1 | poor |
 
-- Back strokes have 4-6 dB more pick noise than strokes towards the player (20 marked notes, all three recordings, +-1 dB); their overtones are the same within about 3 dB.
-- Left hand on a tremolo (yuri): in the three runs where the hand is free, one player pushes the string 4-6 times a second by 80-100 cents, after 0.4-1.2 s of rest. Two others keep the tone still. So this is a choice of taste; `shape(piece, { shake: false })` leaves it out. It is only used on tremolos marked in the notes, longer than 1.5 s, with nothing else to play.
+- Players differ. One makes every second stroke clearly brighter (by about 3-4 dB each way); the others do not, so it is not built in. Long tones rise and fade, the longest ones several times, about every 2-3 s.
+- Back strokes have 4-6 dB more pick noise than strokes towards the player (20 marked notes, three recordings of one arrangement, +-1 dB); their overtones are the same within about 3 dB.
+- Left hand on a tremolo (yuri): one player pushes the string 4-6 times a second by 80-100 cents, after 0.4-1.2 s of rest, in two of three recordings. The other four keep the tone still (within about 10-30 cents). So this is a choice of taste; `shape(piece, { shake: false })` leaves it out. It is only used on tremolos marked in the notes, longer than 1.5 s, with nothing else to play.
 - Left-hand plucks against picked notes of the same pitch (37-51 notes per recording, +-2-3 dB): first overtone +5 dB, second to eighth -4 to -9 dB, hiss -8 to -13 dB, loudness of the passage about the same, no clear difference in decay. A soft finger 3.5-6 cm from the end of the string gives +5, 0 to -11 and -11 dB.
 - Runs without marks (at least 4 strokes less than 0.16 s apart) get the same touch. Where a piece has its own timing and force, as Rokudan does, those stay. Single plucks, the game and the built-in Sakura are unchanged, sample for sample.
-- Not measured: tremolo on low strings, tremolo on two strings at once, the angle of the back stroke.
+- Not measured: tremolo on the lowest strings, tremolo on two strings at once, the angle of the back stroke.
 
 ## Game
 - All 13 strings in every level. Easy: tune only, slower, the neighbouring string counts. Normal: up to two notes. Every note: 10% faster. Touch accepts a neighbouring string, because strings are about 4 mm apart on a phone.
