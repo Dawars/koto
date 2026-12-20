@@ -27,27 +27,39 @@
       "name": { "hu": "KOTO Hungary, Budapest", "en": "KOTO Hungary, Budapest" },
       "text": {
         "hu": "Kotós együttes, amely kifejezetten kotóra írt műveket mutat be Magyarországon; legutóbb 2026. november 8-ra hirdetett budapesti koncertet.",
-        "en": "A koto group that presents music written for the koto in Hungary; its latest announced concert was in Budapest on 8 November 2026."
+        "en": "A koto group that presents music written for the koto in Hungary; its latest announced concert was in Budapest on 8 November 2026.",
+        "de": "Eine Koto-Gruppe, die in Ungarn eigens für Koto geschriebene Musik vorstellt. Zuletzt war ein Konzert am 8. November 2026 in Budapest angekündigt.",
+        "es": "Un grupo de koto que presenta en Hungría música escrita para este instrumento. Su último concierto anunciado fue en Budapest, el 8 de noviembre de 2026.",
+        "fr": "Un groupe de koto qui présente en Hongrie de la musique écrite pour cet instrument. Son dernier concert annoncé était à Budapest, le 8 novembre 2026.",
+        "ja": "箏のために書かれた曲をハンガリーで紹介している箏のグループ。最近では、2026年11月8日にブダペストでのコンサートを告知していました。"
       },
       "link": "https://kotohungary.com/",
       "source": "https://kotohungary.com/",
       "checked": "2026-12-19"
     },
     {
-      "name": { "hu": "Japán Alapítvány Budapesti Iroda", "en": "Japan Foundation, Budapest" },
+      "name": { "hu": "Japán Alapítvány Budapesti Iroda", "en": "Japan Foundation, Budapest", "de": "Japan Foundation, Budapest", "es": "Fundación Japón, Budapest", "fr": "Fondation du Japon, Budapest", "ja": "国際交流基金ブダペスト日本文化センター" },
       "text": {
         "hu": "2026 végén Budapesten és Szombathelyen is hirdetett kotós koncertet; itt teszi közzé az új eseményeit.",
-        "en": "It announced koto concerts in Budapest and Szombathely in late 2026, and lists its new events here."
+        "en": "It announced koto concerts in Budapest and Szombathely in late 2026, and lists its new events here.",
+        "de": "Hat Ende 2026 Koto-Konzerte in Budapest und Szombathely angekündigt. Neue Veranstaltungen stehen hier.",
+        "es": "Anunció conciertos de koto en Budapest y Szombathely a finales de 2026, y publica aquí sus nuevas actividades.",
+        "fr": "A annoncé des concerts de koto à Budapest et à Szombathely fin 2026, et publie ici ses nouveaux rendez-vous.",
+        "ja": "2026年の終わりに、ブダペストとソンバトヘイで箏のコンサートを告知していました。新しい催しはこのページに載ります。"
       },
       "link": "https://japanalapitvany.hu/hu/esemenyek",
       "source": "https://japanalapitvany.hu/hu/doppelmond-sogetsusha-koncert-szombathely-0",
       "checked": "2026-12-19"
     },
     {
-      "name": { "hu": "Magyar Zene Háza, Budapest", "en": "House of Music Hungary, Budapest" },
+      "name": { "hu": "Magyar Zene Háza, Budapest", "en": "House of Music Hungary, Budapest", "de": "Haus der Ungarischen Musik, Budapest", "es": "Casa de la Música Húngara, Budapest", "fr": "Maison de la musique hongroise, Budapest", "ja": "ハンガリー音楽の家（ブダペスト）" },
       "text": {
         "hu": "2026. november 27-i koto–shakuhachi koncertjére minden jegy elkelt.",
-        "en": "Its koto and shakuhachi concert on 27 November 2026 sold out."
+        "en": "Its koto and shakuhachi concert on 27 November 2026 sold out.",
+        "de": "Das Konzert mit Koto und Shakuhachi am 27. November 2026 war ausverkauft.",
+        "es": "Su concierto de koto y shakuhachi del 27 de noviembre de 2026 agotó las entradas.",
+        "fr": "Son concert de koto et shakuhachi du 27 novembre 2026 affichait complet.",
+        "ja": "2026年11月27日の箏と尺八のコンサートは完売しました。"
       },
       "link": "https://zenehaza.hu/naptar",
       "source": "https://zenehaza.hu/en/occasion/doppelmond-sogetsusha",
@@ -57,17 +69,25 @@
       "name": { "hu": "Sakura Ensemble, Budapest", "en": "Sakura Ensemble, Budapest" },
       "text": {
         "hu": "Budapesti együttes, amely hagyományos japán hangszereken játszik, köztük kotón; a link a 2026. májusi koncertjükről szól.",
-        "en": "A Budapest group playing traditional Japanese instruments, koto among them; the link is about their May 2026 concert."
+        "en": "A Budapest group playing traditional Japanese instruments, koto among them; the link is about their May 2026 concert.",
+        "de": "Eine Gruppe aus Budapest, die traditionelle japanische Instrumente spielt, darunter Koto. Der Link führt zu ihrem Konzert im Mai 2026.",
+        "es": "Un grupo de Budapest que toca instrumentos tradicionales japoneses, entre ellos el koto. El enlace habla de su concierto de mayo de 2026.",
+        "fr": "Un groupe de Budapest qui joue d’instruments traditionnels japonais, dont le koto. Le lien parle de son concert de mai 2026.",
+        "ja": "箏を含む日本の伝統楽器を演奏するブダペストのアンサンブル。リンク先は2026年5月のコンサートの記事です。"
       },
       "link": "https://fszek.hu/en/News/zgy-japan-dallamok-2026",
       "source": "https://fszek.hu/en/News/zgy-japan-dallamok-2026",
       "checked": "2026-12-19"
     },
     {
-      "name": { "hu": "Magyar-Japán Baráti Társaság – Szombathely", "en": "Hungarian-Japanese Friendship Society, Szombathely" },
+      "name": { "hu": "Magyar-Japán Baráti Társaság – Szombathely", "en": "Hungarian-Japanese Friendship Society, Szombathely", "de": "Ungarisch-Japanische Freundschaftsgesellschaft, Szombathely", "es": "Sociedad de Amistad Húngaro-Japonesa, Szombathely", "fr": "Société d’amitié hungaro-japonaise, Szombathely", "ja": "ハンガリー日本友好協会（ソンバトヘイ）" },
       "text": {
         "hu": "A 2026. december 1-jére hirdetett szombathelyi kotós koncert társszervezője; a link a társaság országos honlapja.",
-        "en": "Named as co-organiser of the koto concert announced in Szombathely for 1 December 2026; the link is the society's national website."
+        "en": "Named as co-organiser of the koto concert announced in Szombathely for 1 December 2026; the link is the society's national website.",
+        "de": "Mitveranstalter des Koto-Konzerts, das für den 1. Dezember 2026 in Szombathely angekündigt war. Der Link führt zur landesweiten Seite der Gesellschaft.",
+        "es": "Figura como coorganizadora del concierto de koto anunciado en Szombathely para el 1 de diciembre de 2026. El enlace lleva a la web nacional de la sociedad.",
+        "fr": "Citée comme coorganisatrice du concert de koto annoncé à Szombathely pour le 1er décembre 2026. Le lien mène au site national de la société.",
+        "ja": "2026年12月1日に告知されたソンバトヘイの箏のコンサートの共催団体。リンク先は協会の全国サイトです。"
       },
       "link": "https://mjbt.hu/",
       "source": "https://japanalapitvany.hu/hu/doppelmond-sogetsusha-koncert-szombathely-0",
@@ -77,7 +97,11 @@
       "name": { "hu": "Doppelmond Sogetsusha", "en": "Doppelmond Sogetsusha" },
       "text": {
         "hu": "Európában turnézó japán kamarazenei formáció, a 2026 végére hirdetett budapesti és szombathelyi kotós koncert előadója.",
-        "en": "A Japanese chamber music ensemble that tours Europe, billed for the late 2026 koto concerts in Budapest and Szombathely."
+        "en": "A Japanese chamber music ensemble that tours Europe, billed for the late 2026 koto concerts in Budapest and Szombathely.",
+        "de": "Ein japanisches Kammermusikensemble auf Europatournee, angekündigt für die Koto-Konzerte Ende 2026 in Budapest und Szombathely.",
+        "es": "Un conjunto japonés de música de cámara que hace giras por Europa, anunciado para los conciertos de koto de finales de 2026 en Budapest y Szombathely.",
+        "fr": "Un ensemble japonais de musique de chambre qui tourne en Europe, annoncé pour les concerts de koto de fin 2026 à Budapest et Szombathely.",
+        "ja": "ヨーロッパ各地で演奏する日本の室内楽アンサンブル。2026年末のブダペストとソンバトヘイの箏のコンサートに出演が告知されていました。"
       },
       "link": "https://doppelmond.com/",
       "source": "https://japanalapitvany.hu/hu/doppelmond-sogetsusha-koncert-budapest-0",

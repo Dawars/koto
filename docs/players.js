@@ -1,12 +1,12 @@
 // The numbers in the game: visits, songs played, and how many others are playing now. They come from the small counter in ../counter, at live/ next to this page.
 // The page sends only "a visit", "a song is finished" and, while someone plays, an open connection. Nothing about the person, and nothing is stored here. Without the counter the numbers stay hidden and the game is the same.
-import { t as tr } from './texts.js';
+import { t as tr, num } from './texts.js';
 const HOME = 'dawars.me', EVERY = 60_000;      // copies of the page on other addresses don't count; ms between looks at the menu, and between signs of life while playing
 export const counted = ({ hostname, search = '' } = {}) => hostname === HOME || hostname === 'localhost' && /[?&]counter\b/.test(search);      // on localhost: node counter/local.mjs, then ?counter
 
-const many = (n, one, more) => `${n.toLocaleString('en')} ${n === 1 ? one : more}`;
+const many = (n, one, more) => `${num(n)} ${n === 1 ? one : more}`;
 export const totals = ({ songs, visits } = {}) => [songs > 0 && many(songs, tr('players.song'), tr('players.songs')), visits > 0 && many(visits, tr('players.visit'), tr('players.visits'))].filter(Boolean).join(' · ');
-export const company = others => others >= 2 ? tr('players.others', { n: others.toLocaleString('en') }) : '';      // one or nobody would only look lonely
+export const company = others => others >= 2 ? tr('players.others', { n: num(others) }) : '';      // one or nobody would only look lonely
 
 // total, menuOthers, doneOthers: where the texts go. Returns at(playing), to be called when a game starts or ends, and song(), when one is finished.
 export function players({ total, others }, { base = new URL('live/', location.href), Socket = WebSocket, get = fetch, page = document, every = EVERY } = {}) {

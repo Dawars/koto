@@ -61,7 +61,7 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 
 ## Words
 
-- The rules stand at the top of `texts.js`: one word for each thing, explained in a few words where a player first meets it, with the Japanese name beside it.
+- The rules stand at the top of `texts.js`: one word for each thing, explained in a few words where a player first meets it, with the Japanese name beside it. The translations (`texts.de.js` and so on) have the same rules and a glossary of their own; they say "du", "tú", "tu" and "te", and a friendly polite form in Japanese.
 - Short sentences, in the order things happen. A step of the first minute has at most eight words.
 - The game speaks to "you" and says what to do, not what went wrong: "A little later", not "Too early".
 - No blame and no pressure: no lives, no countdown, no count of days in a row.
