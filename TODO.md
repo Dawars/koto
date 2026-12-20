@@ -56,10 +56,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Keyboard only, screen reader, colour contrast, colour-blind check
 - [ ] Faster first load: show the menu before the 3D data, load the rest later, measure on a slow connection
 - [ ] Works offline after the first visit, and can be installed (manifest, service worker with a clear way to update)
-- [ ] Saved scores and scales survive updates (version number in the saved data)
 - [ ] A test that clicks through the real page. It needs a browser driver such as Playwright, which would be the project's first package. The other tests now run on every push (`.github/workflows/test.yml`); look at the first run on GitHub
 - [ ] Choose a licence. Without one nobody may reuse the code. List credits and sources
-- [ ] About page: what is simulated, what is simplified, and that nothing is tracked
+- [ ] Read the About page (`docs/about.html`): are the claims about the sound and the songs the ones you want to make? It names no licence and no author yet
 - [ ] A koto teacher checks the techniques, names and texts
 - [ ] Rights check of every song and text
 - [ ] Version 1.0: changelog, screenshots, short trailer, release before cherry blossom season (early March)

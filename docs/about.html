@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this game · Play the koto</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="What the koto game simulates, what it simplifies, where its songs come from, and that it does not track anybody.">
+<script>
+// Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay first game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick replay room-sound rub-lesson rub-sound saved saver scales scenes score second-koto settings skins sound still-view texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+  const page = { css: 'play', main: 'about', first: 'about saved' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+  document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
+</script>
+<style>
+  /* one column of text on the pale ground of the game's menus */
+  body { background: var(--pale); } .page { max-width: 760px; margin: 0 auto; padding: clamp(20px, 5vw, 56px) 16px 72px; display: grid; gap: 14px; } .page h2 { margin-top: 22px; } .page h3 { margin-top: 10px; } .page ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; } .page p, .page li { max-width: 68ch; }
+  .page dl { grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; } .page dt { font-size: .9rem; color: var(--soft); } .page dd { font-size: .9rem; font-weight: 400; white-space: normal; overflow-wrap: anywhere; } #kept { display: grid; gap: 8px; } #said:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="page">
+  <p><a href="play.html">← Back to the game</a></p>
+  <h1>About this game</h1>
+  <p class="lead">A koto is a Japanese instrument with 13 strings, about 1.8 metres long. This page says what the game calculates, where it cuts corners, and what it knows about you: nothing.</p>
+
+  <h2>What is simulated</h2>
+  <p>No recordings are played. Every note is calculated while you play, from a model of the instrument:</p>
+  <ul>
+    <li><b>Strings.</b> Each of the 13 strings is a wave that runs to and fro between its bridge and the right end, up and down as well as sideways, on both sides of the bridge. The strings are a little stiff, as real ones are, and the pick leaves a short noise.</li>
+    <li><b>Bridges.</b> Every string stands on a movable bridge (柱, ji) with the traced shape and weight of a real one, on wood that gives way a little. Sliding a bridge changes the note, as in tuning.</li>
+    <li><b>Body.</b> The hollow body of paulownia wood was calculated once as a 3D model with its inner braces, the air inside and two sound holes. It has 691 resonances, and the strings drive them through the bridges. From there the sound goes to two ears above a floor, and into a small room.</li>
+    <li><b>Hands.</b> Pushing a string behind its bridge (押), pulling it, harmonics, the scrape along the string (散らし爪) and tremolo are calculated too, not played from tape.</li>
+    <li><b>Picture.</b> The glow on the wood is the real vibration of the calculated body, made larger and slower so that eyes can follow it.</li>
+  </ul>
+
+  <h2>What is simplified</h2>
+  <ul>
+    <li>The model was fitted to a handful of recordings of real kotos. It is an average koto, not a particular one, and it has not been compared with a real instrument in the same room.</li>
+    <li>Known faults of the sound: too much bass on the low strings, and the high shimmer of a note fades too fast. A string never slaps against the wood, and a hard pluck does not bend its own note.</li>
+    <li>Pushing a string changes only its note here. On a real koto it also changes how the string meets the bridge.</li>
+    <li>Phones calculate the 284 resonances that are heard most. Devices that cannot keep up play 14 notes that were calculated beforehand, a little faster or slower: then strings do not ring along with each other.</li>
+    <li>The scrape, the tremolo, a falling bridge and a dropped pick are calculated from measurements and estimates. Nobody has compared them with a koto side by side.</li>
+  </ul>
+
+  <h2>Where the game differs from a real koto</h2>
+  <ul>
+    <li>You tap near the right end, and the game plucks. On a koto three fingers wear picks (爪, tsume), and how they strike decides the tone.</li>
+    <li>A long note is held down here until its tail ends. A real player lets go at once and counts.</li>
+    <li>A harmonic needs one press. On a koto the left hand touches the string while the right one plucks.</li>
+    <li>The game pushes strings for you, and you do not have to find the place or the force. On a koto that is hard work, most of all on the high strings.</li>
+    <li>Posture, the shape of the hand and sore fingertips are missing. The game can teach you the strings, the scales and how tuning sounds. It cannot teach you to play a koto.</li>
+  </ul>
+
+  <h2>The songs</h2>
+  <p>All tunes are old enough to be free: traditional songs, school songs from 1900 to 1914, Rentarō Taki’s Kōjō no Tsuki of 1901 and Beethoven’s Ode to Joy. The tunes follow the notations in Japanese Wikipedia. Everything around them is our own: bass lines, added notes, harmonics, scrapes and tremolos. No modern koto arrangement was used.</p>
+
+  <h2>Nothing is tracked</h2>
+  <ul>
+    <li>No accounts, no cookies, no advertising, no analytics, no fonts or scripts from other sites.</li>
+    <li>On its home address the game counts three numbers: visits, finished songs and how many people are playing at the moment. Nothing about a person belongs to these numbers.</li>
+    <li>A challenge link holds a performance after the <code>#</code> of its address. Browsers never send that part to a server: it goes only to whoever you give the link.</li>
+    <li>A picture you put on your koto stays in this browser.</li>
+  </ul>
+
+  <h2>What this browser remembers</h2>
+  <p>The game keeps your progress and settings in this browser only. Here is all of it:</p>
+  <div id="kept"></div>
+  <p id="none" hidden>Nothing yet.</p>
+  <p class="go"><button type="button" id="copy">Copy this list</button><button type="button" id="forget">Delete everything</button></p>
+  <p class="keys" id="said" role="status"></p>
+</main>
+</body>
+</html>

@@ -392,6 +392,7 @@ export const EN = {
   'lab.text': 'The koto lab shows the wood vibrating in 3D and lets you move bridges, change the wood and try the playing techniques.',
   'lab.open': 'Open the koto lab',
   'lab.pieces': 'Hear whole pieces',
+  'lab.about': 'About this game',
   'stage.label': 'Koto game',
   'stage.canvas': 'A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right.',
   'scenes.failed': 'The scenes could not be opened: {why}',

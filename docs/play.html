@@ -14,7 +14,7 @@
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works. Also lists koto concerts in Hungary.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay first game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick replay room-sound rub-lesson rub-sound saver scales scenes score second-koto settings skins sound still-view texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay first game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick replay room-sound rub-lesson rub-sound saved saver scales scenes score second-koto settings skins sound still-view texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
   const page = { css: 'play concerts', main: 'play', first: 'play texts quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings saver delay tutorial first rub-lesson warm-up tremolo tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
@@ -140,7 +140,7 @@
   <section class="lab">
     <h2 data-t="lab.title">Curious how it works?</h2>
     <p data-t="lab.text">The koto lab shows the wood vibrating in 3D and lets you move bridges, change the wood and try the playing techniques.</p>
-    <p class="go"><a class="button" href="lab.html" data-t="lab.open">Open the koto lab</a><a class="button" href="player.html" data-t="lab.pieces">Hear whole pieces</a></p>
+    <p class="go"><a class="button" href="lab.html" data-t="lab.open">Open the koto lab</a><a class="button" href="player.html" data-t="lab.pieces">Hear whole pieces</a><a class="button" href="about.html" data-t="lab.about">About this game</a></p>
   </section>
 </main>
 <script>
