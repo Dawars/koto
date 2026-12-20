@@ -26,7 +26,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `binary.js`, `tools/pack.mjs` | Pages load `NAME.bin.gz`. Run `node tools/pack.mjs` after a `.bin` file changed |
 | `quick.js`, `light-sound.js`, `still-view.js` | The light version of the game, for browsers that cannot calculate the koto live: the check, stored notes, the koto as a still picture (WebGL) |
 | `notes.mp3`, `notes-map.json`, `order.json` | Stored notes (`tools/make_notes.mjs`, needs ffmpeg); resonances in the order they are heard (`tools/order_modes.mjs`). Rerun both when the sound model changes |
-| `fall.mp3` | Stored falling bridges and touches of a dropped pick for the light version (`tools/make_fall.mjs`, needs ffmpeg). Rerun when the sound model changes |
+| `fall.mp3` | Stored falling bridges, touches of a dropped pick and of a left-hand finger for the light version (`tools/make_fall.mjs`, needs ffmpeg). Rerun when the sound model changes |
 | `<script>` at the top of each page | Cloudflare and browsers keep scripts for 4 hours. Each page therefore adds its own time of publishing to the address of every module, style and data file, so old and new files never mix. A new module must be added to the list in all four pages (`light.test.mjs` says so). Files of the audio thread keep their plain address, so they can be up to 4 hours old |
 | `share.jpg`, the `og:` tags in `index.html` and `play.html` | The preview card that chat apps show for a link: title, one sentence and a picture of 1200 × 630 (110 kB; WhatsApp wants less than 600, and larger ones reportedly vanish above 300). The picture is the game itself: Sakura while the koto plays it, on a window of 1200 × 630, sky, koto and blossoms put together and saved as JPEG. `test/share.test.mjs` checks tags, size and weight. Not seen in a real chat app yet |
 | `progress.js` | Five petals for each song and the path that "Next" follows: the 15 stops of the plan, from Sakura on Easy to Ode to Joy. A stop is passed when its song was played through (half in bloom) on its level or a harder one; under half the try fails and earns nothing (`through`). Nothing is locked and nothing is lost again |
@@ -133,8 +133,26 @@ Only calculated; sizes and weights are guesses. Message: `{ type: 'hit', s, spee
 - Left out: the pick's own click, the leather ring, and a pick that comes to rest on a string and mutes it.
 - Bare thumb: `{ type: 'pluck', s, vel, opt: THUMB }` (`tremolo.js`). It is the soft finger measured for left-hand plucks, but 2.5 cm from the end of the string; that place is a guess. 4-7 dB softer than the pick, overtones 3 to 10 mostly 5-15 dB weaker. The light version filters the stored note instead, within about 4 dB of that.
 
+## A left-hand touch without a pluck
+The left hand comes to the middle of a string for a harmonic and the right hand has not plucked yet. Messages: `{ type: 'land', s, speed }` and `{ type: 'lift', s }`. A pluck with `touch` meanwhile gives the usual harmonic, and the finger then leaves by itself.
+
+- Calculated: a fingertip (a spring and a damper) lands at `speed` m/s, 8 mm beside the middle, and the hand stops at once. Both halves of the string answer: a soft tap, then the octave, very quietly, for about a second. A note that was still ringing stops, only its octave stays.
+- Looked for in eight lessons on koto harmonics (2026-12-20). Teachers lay the little finger down so gently that it is practically silent: 45-60 dB below their plucked harmonic. What is heard just before many plucks is the pick landing on the string; it comes before ordinary notes too.
+- One recording has the left hand alone, with a pen in it, landing on the middle of a resting string (string at 392 Hz). Against that player's plucked harmonic, in the first 60 ms:
+
+| Hz | 80-400 | 400-700 | 700-1000 | 1000-1800 | 1800-3000 | 3000-5000 | 5000-10000 | octave 0.13-0.28 s later |
+|---|---|---|---|---|---|---|---|---|
+| Recorded | -48 | -43 | -29 | -31 | -35 | -35 | -34 | -44 |
+| Koto, pen at 0.6 m/s | -33 | -31 | -30 | -24 | -24 | -27 | -35 | -34 |
+| Koto, finger at 0.6 m/s | -34 | -31 | -35 | -29 | -29 | -32 | -41 | -39 |
+
+- So the model has 12-15 dB more low thump than that one recording, and its pen is 7-11 dB brighter from 1000 to 5000 Hz. One touch is not enough to fit it, so the numbers of the finger (`TIP` in `koto-model.js`) are guesses.
+- The game and the test scene use 1 m/s, a firm touch, so that it can be heard: about 20 dB below the harmonic, much louder than a gentle teacher.
+- Heard when the left hand comes first on a white blossom or, in free play, on a white ring (`fingertip` in `play.js`), and in the test scene "Touch only". With "Play with one hand" both hands come together and nothing changes. In the game the sound lets go after 0.3 s (`opt: { time: 0.3 }`), so that notes the koto plays itself are not muted.
+- Light version: three stored touches behind the falls in `fall.mp3`, the nearest one played faster or slower.
+
 ## Test scenes and the 3D pick
-"Test scenes" in the game's menu shows each thing by itself: a bridge that falls over, a pick that falls off, the three picks up close, and 15 techniques of the right and the left hand. Each scene plays itself once, then it is your turn; "Play all" shows everything in about two minutes. The button is there on your own computer (localhost) and with `?scenes` in the address; `?scenes=bridge` starts with that scene (`bridge tsume model pluck slide two rake back tremolo scrape thumb harmonic push before dip pull sway lefty`). It works with the mouse, keys 1 to ⌫ and fingers, on phones and in the light version.
+"Test scenes" in the game's menu shows each thing by itself: a bridge that falls over, a pick that falls off, the three picks up close, and 16 techniques of the right and the left hand. Each scene plays itself once, then it is your turn; "Play all" shows everything in about two minutes. The button is there on your own computer (localhost) and with `?scenes` in the address; `?scenes=bridge` starts with that scene (`bridge tsume model pluck slide two rake back tremolo scrape thumb harmonic touch push before dip pull sway lefty`). It works with the mouse, keys 1 to ⌫ and fingers, on phones and in the light version.
 - **Bridge** (`scenes.js`): below 0.45 m/s it glides, above that it wobbles, above 0.95 m/s it falls the way it was pushed; one that rams its neighbours faster than 0.4 m/s knocks them down, and so does one that lands on them, like dominoes. These limits are chosen by feel, not measured. Tap a fallen bridge to stand it up. The tuning in the game itself is unchanged.
 - **Pick** (`tsume.js`): ivory plate and leather ring for thumb, index and middle finger, square (Ikuta) or pointed (Yamada). Shops give no exact sizes, so the measures (thumb 22 × 36 × 2.2 mm, the pointed one 6 mm longer) are guesses that fit the whole lengths shops give. Every fall is calculated (about 20 ms) with the strings, the wood and friction, and gives the sounds of each touch.
 - **Drawing** (`loose.js`): a small WebGL layer over the koto for what moves, with shadows, hidden behind the strings and the wood where it should be. `loose` in `body-view.js` says which bridges are missing from the still koto and which strings hang down.
