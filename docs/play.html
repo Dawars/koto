@@ -19,6 +19,10 @@
   const page = { css: 'play concerts', main: 'play', first: 'play texts keys quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings saver delay tutorial first rub-lesson warm-up tremolo tuning looks saved replay progress daily techniques midi own-song' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
+<script>
+// Space plays the game and never scrolls the page. Here and not in play.js, so that it also holds while the game still loads. Where Space has work of its own (buttons, ticks, lists, text) it keeps it.
+addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('button, select, textarea, summary, audio, video, input:not([type=range])')) e.preventDefault(); });
+</script>
 </head>
 <body>
 <main>
