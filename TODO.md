@@ -44,8 +44,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
 - [x] Listen to the falling bridge and the dropped pick: liked, and merged with the 3D pick and the test scenes (README, "Test scenes and the 3D pick")
 - [ ] Sound of a loose pick: a little rattle on every pluck
-- [ ] Mishaps in the game: a bridge falls when it is rammed or pushed far too hard, and the player stands it up again (plan, section 4)
-- [ ] Show and explain the three picks (tsume), then let one fall off after wild playing: the 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`); the game itself does not use them yet (plan, section 4)
+- [ ] A bridge can fall while tuning, from the fourth scale on: only after two hard knocks into the neighbour, and one tap stands it up where it was. Never in songs (plan, section 4)
+- [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)
+- [ ] Show and explain the three picks (tsume). The falling pick as a small prize after a great performance on "Every note", and in free play, never during a song: proposed, not decided (plan, section 4). The 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`)
 - [ ] Try a real MIDI keyboard (Chrome, Edge or Firefox on a computer): Settings, "Connect a keyboard". Built and tried with a pretend keyboard only: keys by note or 13 white keys in a row, the bend wheel pushes and pulls, and the rings show note names (`docs/midi.js`). Challenge links do not say "with a MIDI keyboard" yet. Best scores stay shared by computer keyboard, touch screen and MIDI keyboard, though the three are not equally hard (decided 2026-12-20)
 - [ ] Seasons, class page, short video of a performance
 

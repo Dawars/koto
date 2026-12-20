@@ -358,40 +358,46 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 *Why it booms* [calculated]: the string pushes its bridge down with about 11 to 17 N on a long string and up to 32 N on the shortest, the weight of one to three litres of water. When the bridge falls, this push is gone at once, and the bridge knocks on the board. That knock is most of the sound. The string is then free from end to end, 1.65 m, and less stretched. It sounds at 103 to 111 Hz, nine to ten half steps below the lowest string of our songs.
 
-| Mishap | How it happens in the game | What the player does |
-|---|---|---|
-| **The bridge falls** | While tuning: ramming a bridge hard into its neighbour. In a song: pushing again and again far too hard, right next to the bridge | Flick it up with the left thumb, then slide it back to its place |
-| A bridge creeps | Many strong pushes on one string. It goes slowly out of tune | Slide it back in the next rest, or after the song |
-| **A pick falls off** | Wild slides, tremolos or scrapes shake it loose, see below | Tap the pick to put it on again |
+**Two rules come first.** Decided on 20 December 2026: a mishap is never a random punishment, and playing fast is a feature of the late game, never a reason to punish.
 
-Rules [J]:
+So no mishap is ever set off by speed, by many quick taps or by wrong notes. The game cannot tell fast and good from fast and wild [J]. That also rules out mishaps inside a song, which were planned here before.
 
-- **Always the player's doing, never by chance.** The bridge first wobbles and rattles. Whoever stops then is safe.
-- **Not in the first two scales, and not on Easy.** In songs only with the setting "Mishaps", which is off at first. In tuning and free play it is on.
-- **In a song** the string is low and dull until the bridge stands again. Its notes count as missed, the run waits, and the second hand of the koto keeps the tune going. After eight seconds the koto puts the bridge back by itself.
+| Mishap | Where | What sets it off | What the player does |
+|---|---|---|---|
+| **The bridge falls** | Tuning, from the fourth scale on, so after the shared start (section 3). On every level | Pushing one bridge hard into its neighbour, twice | Tap it: it stands up again |
+| **A pick flies off** (proposal) | After the last note of a great performance, and in free play | See below | Tap it: it is on again |
+
+*The bridge, step by step* [J]:
+
+1. **Sliding fast is fine.** Only running into a neighbour counts. Today bridges push each other along; that stays so when it happens slowly.
+2. **The first hard knock is a warning:** the neighbour wobbles and rattles. The first time with the words: "Careful, it can fall over."
+3. **A second hard knock within about two seconds** tips the neighbour over, with the boom. Only one bridge falls, no row of dominoes.
+4. **A tap stands it up where it stood before.** A string that was right is right again. So it costs two seconds and a fright, no new tuning. No petal, no point and no gold rim is lost.
+5. **The first time, a small card:** "Your first fallen bridge. It happens to every koto player."
+
+How hard is "hard" must be tried with a finger and with a mouse. The test scene uses 0.4 m/s, set by feel [C]. The arrow keys and the auto tuner never knock a bridge over.
+
+Rules for both [J]:
+
 - **The picture:** the bridge tips over, the string drops onto the board, and the glow runs through the whole koto once. The koto body itself does not move, as decided.
 - **Loud, but not a shock.** At most about twice as loud as a strong pluck, and quieter with headphones if the browser can tell. With "Less motion" nothing shakes.
-- **The first time, a small card:** "Your first fallen bridge. It happens to every koto player." It counts as a memory, not as a mistake.
-- **Challenge links** are played without mishaps.
+- **A switch "Mishaps"** in the settings turns both off. It is on at first.
 
 **The sound is built** for the full and the light version, and merged into `main` [C]. The user listened and likes it. "Test scenes" in the menu shows it, with a 3D bridge that falls; the songs and the tuning do not use it yet. It is all calculated: no recording was found to compare it with. One guessed value decides between a dull boom and a hard clack. The boom comes about 18 ms after the bridge starts to tip, so the picture starts first. Until the bridge stands again, a pluck gives the deep string.
 
 **Dropping a pick (爪, tsume).** This really happens: shops sell [glue for the fingers so that picks stay on](https://item.rakuten.co.jp/kawaikoto/c/0000000416/) [S].
 
-*Explain the picks first.* The playing page never shows or names them today [C], so nobody would know what fell. Before the first slide, one card shows three picks on thumb, index and middle finger: "You play with three picks. They are called tsume." From then on a small pick lies at the right end of the koto, next to the buttons. It is also the place where the player can choose a colour later.
+*Explain the picks first.* The playing page never shows or names them today [C], so nobody would know what fell. Before the first slide, one card shows three picks on thumb, index and middle finger: "You play with three picks. They are called tsume."
 
-*What sets it off* [J]: the player's own wild playing, in three steps that everybody can notice.
+*Where it fits: as a reward, not as a punishment* [J]. A proposal, not decided.
 
-| Step | What the player sees and hears |
-|---|---|
-| 1. Sits well | The small pick lies still |
-| 2. Loose, after several slides, tremolos or scrapes much faster than needed | The small pick tilts and shakes. Plucks rattle a little. Words, the first time: "Your pick is loose. Tap it." |
-| 3. Falls, at the next wild movement | The 3D pick drops onto the koto, tumbles and lies there with a gold edge. Words, the first time: "Your pick fell off! Tap it to put it on again." |
+1. **After a great performance.** When the last note of a song on "Every note" has sounded and at least 85% is in bloom, the pick flies off the thumb, tumbles over the strings and lies there. "You played so well that your pick flew off!" It comes once for each song, the first time this is reached, so it is a small prize and no chance. Nothing is at stake any more: the song is over and the points are counted.
+2. **In free play.** There are no points there. Very wild slides back and forth may shake the pick off, just for fun. Until it is tapped, the strings sound soft, as with the bare thumb.
 
-- **One tap in step 2 prevents it.** Calm playing also lets the pick settle again.
-- **Until it is back** the player plucks with the bare finger: every note still counts, but sounds soft and dull. So the sound tells the story, not a penalty.
+- **Never during a song or a lesson.** It would punish fast playing, and it would hide notes.
+- **The tap that puts it back** can lead to "Your koto" once the picks come in different colours.
 - **No swinging the phone** as a trigger. It needs a permission on iPhones, and the phone could fall too.
-- **Not at the same time** as a blossom within the next second, so that it never hides a note. If the koto is drawn without 3D, a flat picture falls.
+- If the koto is drawn without 3D, a flat picture falls. With "Less motion" the pick simply lies there.
 
 *The physics.* I let a pick fall 160 times in a small simulation: a plate of 22 × 36 mm with a leather ring, 3 g, onto our 13 strings and the curved board [C; size, weight and bounce are guesses]:
 
@@ -400,7 +406,7 @@ Rules [J]:
 - So the strings should sound where it hits them: a few small clicks and soft tones.
 - **Each fall is calculated anew** in about 20 ms [C, from the code notes], so no stored falls are needed, as I had first proposed. Not measured on a phone.
 - A pick between the strings is the funny case: the player has to slide it out to the right.
-- **The sounds are built** for the full and the light version, and merged into `main` [C]: the pick touching a string or the wood, faster is louder, and the pluck with the bare thumb. They are calculated with guessed sizes. The user listened and likes them. The 3D pick is there too, in "Test scenes"; the songs do not use it yet. Still missing: the rattle of a loose pick (step 2).
+- **The sounds are built** for the full and the light version, and merged into `main` [C]: the pick touching a string or the wood, faster is louder, and the pluck with the bare thumb. They are calculated with guessed sizes. The user listened and likes them. The 3D pick is there too, in "Test scenes"; the songs do not use it yet.
 
 **Playing with a MIDI keyboard.** An electronic piano or a small keyboard, plugged into the computer, plays the strings in songs, lessons and free play.
 
@@ -502,15 +508,15 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 | Run | What you see |
 |---|---|
 | 0 to 9 | Calm, as now |
-| 10, ×2 | A few petals drift across behind the strings. The rings get a thin gold edge |
-| 20, ×3 | More petals, a bit faster. The blossoms get a gold centre |
+| 10, ×2 | A few petals drift across behind the strings. The rings get a thin pale edge (gold until the petal colours of section 6 are built) |
+| 20, ×3 | More petals, a bit faster. The blossoms get a pale ring in the centre |
 | 30, ×4 | Petal storm in the background, and the evening light turns golden |
 
 - **The step up** is a short moment: a wave of light runs along the 13 strings, and "×2" shows large for one second, away from the rings.
 - **Losing a run is gentle.** The wind drops and the petals sink down. No red, no shaking, no sound.
 - **How far to the next step:** ten small petals around the number fill one by one.
 - **On a phone** the right end of the koto is the free place. A small branch grows there, next to points and run, and shows the bloom of the song.
-- **Never in the way:** petals pass behind strings, blossoms and rings, and are paler. With "less motion" only the gold edges and the number change. On slow phones there are fewer petals.
+- **Never in the way:** petals pass behind strings, blossoms and rings, and are paler. With "less motion" only the edges and the number change. On slow phones there are fewer petals.
 
 **Keep practicing: a daily phrase and the days in a row.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment.
 
@@ -559,7 +565,30 @@ What I learned:
 - **Built so far** (20 December 2026) [C]: cherry blossoms, the moon night, the castle ruin and the fireflies. Each has its own sky, its own thing that opens and its own words.
 - **Kōjō no Tsuki** is about a ruined castle, and its text has vines on the walls. At first its scene used the sky, moon and lanterns of Usagi, and the two looked the same. Now it is evening, the walls are broken, and a vine grows.
 - **The branch overlaps the number of the run,** as today. The fix in "On a phone" above is needed for computers too.
-- **Technique colours stay the same in every scene:** gold, violet, white and green. Hotaru has blue notes, because green is the colour of the tremolo.
+**Petal colours.** Decided on 20 December 2026. No new colours for the notes: there are six already, and with red-green blindness pink and green, or gold and orange, are hard to tell apart [calculated]. Instead each colour gets one meaning.
+
+*While playing*, gold belongs to the left hand:
+
+| Colour | Meaning |
+|---|---|
+| Pink (or the colour of the scene) | A plain note |
+| Gold | The left hand pushes, or rests on a harmonic |
+| Blue | The left hand pulls: the blossom as well as its tail. Today the blossom is gold |
+| White with a blue heart, violet, green, orange | Harmonic, scrape, tremolo, slide, as before |
+| Pale, nearly white | A long run: the petals that fly, the edges of the rings and the centres of the blossoms. Today they are gold |
+
+Hotaru has blue plain notes, so a pull there would need another look. It has none today [C].
+
+*After a song*, the five petals show what they were earned for. Today all are pink. Each keeps its place in the flower and its words, so colour is never the only sign:
+
+| Petal | Colour |
+|---|---|
+| Played through, 85% in bloom | Pink |
+| Its technique | Blue, like the technique seals |
+| Tuned by ear | Gold, like the rim of the seal |
+| Played from the numbers | Dark, like ink |
+
+- **Technique colours stay the same in every scene:** gold, blue, violet, white, green and orange. Hotaru has blue notes, because green is the colour of the tremolo.
 - **Every scene can be chosen** for any song in "Your koto", from the start. Scenes are named after places and seasons, never after who they are for.
 - **Words:** "note" instead of "blossom" in the rules, because not every scene has flowers.
 - **People:** where the game shows or names players, it shows women and men.
@@ -877,7 +906,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | Players can record their own song and share it, if possible inside the link. It fits, see section 7 |
 | 19 December 2026 | The game says early that the goal is to make the branch bloom. The wording in section 3 is a proposal |
 | 19 December 2026 | Tuning should get harder as the game goes on and ask for skill. The eight skills in section 5 are a proposal |
-| 19 December 2026 | Real mishaps belong in the game: a bridge that falls over with a big boom, and dropping a pick. The sounds are simulated in the sound session. The rules in section 4 are a proposal |
+| 19 December 2026 | Real mishaps belong in the game: a bridge that falls over with a big boom, and dropping a pick. The sounds are simulated in the sound session. The rules in section 4 have changed: see 20 December 2026 |
 | 19 December 2026 | Nothing physical is made for the game: no budget for it, and times have changed since Guitar Hero |
 | 19 December 2026 | One very hard version of Sakura comes into the game, to show off and to film, some time after the challenge links. The parts and speeds in section 7 are a proposal |
 | 19 December 2026 | The cherry blossom look stays the default. Some songs get their own background and particles, like the moon night with lanterns. The list of scenes is a proposal |
@@ -897,7 +926,9 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Two notes at the same time get an exercise before the first song that needs it. The phone lies down, and thumb and index finger of the right hand play them |
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
 | 20 December 2026 | The game has no singing. Pieces that need a singer are left out, or only their instrumental parts are used |
-| 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map are a proposal (section 3) |
+| 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
+| 20 December 2026 | Each petal colour gets one meaning: while playing, gold is only the left hand; after a song the five petals show what they were earned for. To be built |
+| 20 December 2026 | A bridge can fall while tuning in later levels. A mishap is never a random punishment, and playing fast is never punished. Details in section 4 are a proposal |
 | 20 December 2026 | Later in the game come real pieces for two kotos. The computer plays the other part, and the player can switch parts. The same works with a friend later. The pieces in section 8 are a proposal |
 | 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
