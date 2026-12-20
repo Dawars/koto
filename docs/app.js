@@ -4,8 +4,7 @@ await loadMesh();
 
 const $ = id => document.getElementById(id);
 const NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '斗', '為', '巾'];
-const CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal', 'Backspace'];
-const CAPS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '⌫'];
+import { CODES, US, watchKeys, isLetter } from './keys.js'; const CAPS = [...US];      // what is printed on the keys of the strings
 const PATHS = {
   string: 'The raw push of the strings on rigid bridges. No wood at all, so it sounds thin and dry.',
   one: 'The body colours the sound but never acts back on the strings. Most simple instrument models stop here.',
@@ -156,11 +155,11 @@ addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.target.matches('select') || (e.code.startsWith('Arrow') && e.target.matches('input'))) return;   // arrows belong to a focused slider or switch
   const s = CODES.indexOf(e.code);
   if (s >= 0) { e.preventDefault(); if (!e.repeat) { pluck(s, e.shiftKey ? 1 : 0.75); played(s); } }
-  else if (e.code === 'KeyH') hKey = true;
+  else if (isLetter(e, 'h')) hKey = true;
   else if (e.code === 'ArrowUp' || e.code === 'ArrowDown') { e.preventDefault(); if (!e.repeat) bendKey(e); }
 });
 const unbend = () => { if (bent >= 0) { held.delete(bent); press(bent, 0); bent = -1; } };
-addEventListener('keyup', e => { if (e.code === 'KeyH') hKey = false; if (e.code === 'ArrowUp' || e.code === 'ArrowDown') unbend(); }); addEventListener('blur', () => { hKey = false; unbend(); });
+addEventListener('keyup', e => { if (isLetter(e, 'h')) hKey = false; if (e.code === 'ArrowUp' || e.code === 'ArrowDown') unbend(); }); addEventListener('blur', () => { hKey = false; unbend(); });
 $('tech').addEventListener('change', e => { state.tech = e.target.value; const all = state.tech === 'all'; $('allhint').hidden = !all; $('strings').classList.toggle('all', all); });
 
 // ---- sliders and switches ----
@@ -234,5 +233,6 @@ const rooms = roomPicker($('room-pick'), sound, $('room'));
 fillJi($('ji-pick'), ji => { state.params.ji = ji; later({ type: 'set', params: { ji } }); });
 fillPicker($('koto-pick'), await loadKotos(), k => { base = { ...DEFAULTS, ...k.params }; Object.assign(state.params, k.params); later({ type: 'set', params: k.params }); resets.forEach(f => f()); sound.setTone(k.tone); sound.setTrim(k.trim); rooms.koto(k.room); drawPlot(); });
 function layout() { [W, H] = fit(cv, g); paintWood(); drawPlot(); }
+watchKeys(CAPS, { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } }, changed: () => buttons.forEach((_, s) => label(s)) });
 for (let s = 0; s < NS; s++) label(s); select(6); new ResizeObserver(layout).observe(cv); layout(); draw();
 window.koto = { vib, state, send, sound, get ctx() { return sound.ctx; }, get node() { return sound.node; } };   // for testing in the console

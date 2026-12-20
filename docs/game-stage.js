@@ -98,7 +98,7 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
       if (P.labels) { c.fillStyle = hit > .3 ? '#1d1b3a' : '#fff7ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `600 ${Math.max(11, Math.min(18, h * .72))}px ${FONT}`; c.fillText(P.labels[l], rx, y0 + h / 2 + 1); }
     };
     if (P.rings) {      // the thirteen rings stay the same most of the time: kept as one small picture
-      const key = `${A.look.s} ${A.look.x} ${A.look.y} ${A.look.p} ${P.labels?.length} ${A.D} ${hot > 1}`, even = v => 2 * Math.floor(v / 2), x = even(rx - 50), y = even(rows[0] - 24), w = 102, h = even(rows[12] - rows[0] + 52);
+      const key = `${A.look.s} ${A.look.x} ${A.look.y} ${A.look.p} ${P.labels?.join('')} ${A.D} ${hot > 1}`, even = v => 2 * Math.floor(v / 2), x = even(rx - 50), y = even(rows[0] - 24), w = 102, h = even(rows[12] - rows[0] + 52);
       if (A.moving || !Number.isInteger(2 * A.D) || A.down.some(d => ms - d < 180)) for (let l = 0; l < NS; l++) disc(o, l);
       else { if (key !== ringKey) { ringKey = key; ringPic.width = w * A.D; ringPic.height = h * A.D; const c = ringPic.getContext('2d'); c.setTransform(A.D, 0, 0, A.D, -x * A.D, -y * A.D); for (let l = 0; l < NS; l++) disc(c, l); } o.drawImage(ringPic, x, y, w, h); }
     }
