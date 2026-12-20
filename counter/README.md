@@ -9,7 +9,7 @@ Counts visits, finished songs and people playing now for the game at dawars.me/k
 ## Publish
 Needs the Cloudflare account that holds the domain. From this folder:
 
-1. `npx wrangler login` opens the browser to sign in
+1. `npx wrangler login --device --scopes account:read user:read workers:write workers_scripts:write workers_routes:write zone:read` shows a link and a code, which also work on a phone. Without `--scopes` it asks for far more, billing included. A new account has to open "Workers & Pages" in the dashboard once first
 2. `npx wrangler deploy` publishes it, and again after each change here. The totals stay
 
 Check: https://dawars.me/koto/live/now shows `{"visits":…,"songs":…,"playing":…}`.
