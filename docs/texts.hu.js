@@ -597,6 +597,7 @@ export default {
   'details.all': 'élőben számolva, mind a {all} rezonanciával', 'details.most': 'élőben számolva, a {all} rezonanciából a {n} leghallhatóbb', 'details.few': 'élőben számolva, {all} rezonancia helyett csak {n}', 'details.blocked': 'ez a böngésző letiltja a hangot', 'details.stored': 'tárolt hangok',
   'details.picture': 'Kép', 'details.size': '{w} × {h} képpont, {sharp}, {rate} kép másodpercenként', 'details.chip': ' (grafikus chip: {ms} ms)', 'details.sharp': 'teljes élességgel', 'details.soft': 'kicsit lágyabban', 'details.less': 'a koto {pct}%-os élességgel, hogy ne akadjon',
   'details.firstTap': ' (az első koppintásodra indul)', 'details.work': 'A hang munkája', 'details.workText': 'a rendelkezésre álló idő {pct}%-a', 'details.saving': 'Akkukímélés', 'details.why': 'Miért',
+  'details.counter': 'Számlálók', 'details.counts': 'látogatás: {visits} · dal: {songs} · most játszik: {playing}', 'details.silent': 'nincs válasz', 'details.uncounted': 'csak az igazi oldalon (itt: ?counter)',
   'details.why.asked': 'A cím a takarékos módot kéri (light=1).',
   'details.why.wasm': 'Ebben a böngészőben nincs gyors WebAssembly (SIMD-del), pedig az élő hanghoz kell.',
   'details.why.thread': 'Ez a böngésző nem tud a háttérben hangot számolni (AudioWorklet).',

@@ -598,6 +598,7 @@ const JA = {
   'details.all': 'その場で計算、{all}個の共鳴をすべて使用', 'details.most': 'その場で計算、{all}個の共鳴のうちよく聞こえる{n}個', 'details.few': 'その場で計算、{all}個の共鳴のうち{n}個だけ', 'details.blocked': 'このブラウザは音を止めています', 'details.stored': '保存ずみの音',
   'details.picture': '表示', 'details.size': '{w} × {h}ドット、{sharp}、毎秒{rate}コマ', 'details.chip': '（GPU {ms} ms）', 'details.sharp': '最高の鮮明さ', 'details.soft': '少しやわらかめ', 'details.less': '遅れないよう箏の鮮明さを{pct}%に',
   'details.firstTap': '（最初のタップで始まります）', 'details.work': '音の計算', 'details.workText': '使える時間の{pct}%', 'details.saving': 'バッテリーの節約', 'details.why': '理由',
+  'details.counter': 'カウンター', 'details.counts': '訪問 {visits}・曲 {songs}・いま演奏中 {playing}', 'details.silent': '応答なし', 'details.uncounted': '本物のページだけ（ここでは ?counter）',
   'details.why.asked': 'アドレスで軽いモードが指定されています（light=1）。',
   'details.why.wasm': 'このブラウザには、リアルタイムの音に必要な高速のWebAssembly（SIMD）がありません。',
   'details.why.thread': 'このブラウザは、裏で音を計算できません（AudioWorklet）。',

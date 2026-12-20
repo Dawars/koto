@@ -597,6 +597,7 @@ export default {
   'details.all': 'calculado en vivo, las {all} resonancias', 'details.most': 'calculado en vivo, las {n} resonancias más audibles de {all}', 'details.few': 'calculado en vivo, solo {n} de {all} resonancias', 'details.blocked': 'este navegador bloquea el sonido', 'details.stored': 'notas guardadas',
   'details.picture': 'Imagen', 'details.size': '{w} × {h} puntos, {sharp}, {rate} imágenes por segundo', 'details.chip': ' (chip gráfico: {ms} ms)', 'details.sharp': 'nitidez completa', 'details.soft': 'algo más suave', 'details.less': 'koto al {pct}\u00a0% de nitidez para no atascarse',
   'details.firstTap': ' (empieza con tu primer toque)', 'details.work': 'Trabajo del sonido', 'details.workText': '{pct}\u00a0% del tiempo disponible', 'details.saving': 'Ahorro de batería', 'details.why': 'Por qué',
+  'details.counter': 'Contadores', 'details.counts': 'visitas {visits} · canciones {songs} · tocando ahora {playing}', 'details.silent': 'sin respuesta', 'details.uncounted': 'solo en la página real (aquí: ?counter)',
   'details.why.asked': 'La dirección pide el modo ligero (light=1).',
   'details.why.wasm': 'Este navegador no tiene WebAssembly rápido (con SIMD), que el sonido en vivo necesita.',
   'details.why.thread': 'Este navegador no puede calcular sonido en segundo plano (AudioWorklet).',

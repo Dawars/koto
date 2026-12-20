@@ -10,16 +10,17 @@ export const company = others => others >= 2 ? tr('players.others', { n: num(oth
 
 // total, menuOthers, doneOthers: where the texts go. Returns at(playing), to be called when a game starts or ends, and song(), when one is finished.
 export function players({ total, others }, { base = new URL('live/', location.href), Socket = WebSocket, get = fetch, page = document, every = EVERY } = {}) {
-  let ws = null, want = false;
-  const show = (n, mine) => { total.textContent = totals(n); total.hidden = !total.textContent; for (const e of others) { e.textContent = company(n.playing - mine); e.hidden = !e.textContent; } };
-  const ask = (what, method) => get(new URL(what, base), { method, cache: 'no-store', credentials: 'omit' }).then(r => r.ok ? r.json() : null).then(n => { if (n && !ws) show(n, 0); }).catch(() => { /* offline, or the counter is full for today */ });
+  let ws = null, want = false, last = null;
+  const show = (n, mine) => { last = n; total.textContent = totals(n); total.hidden = !total.textContent; for (const e of others) { e.textContent = company(n.playing - mine); e.hidden = !e.textContent; } };
+  const ask = (what, method) => get(new URL(what, base), { method, cache: 'no-store', credentials: 'omit' }).then(r => r.ok ? r.json() : null).then(n => { if (ws) return; if (n) show(n, 0); else last = null; }).catch(() => { if (!ws) last = null; /* offline, or the counter is full for today */ });
   function join() {
     if (ws || !want || page.hidden) return; const mine = ws = new Socket(new URL('play', base).href.replace(/^http/, 'ws'));
-    mine.onmessage = e => { if (mine === ws && e.data !== 'pong') show(JSON.parse(e.data), 1); }; mine.onclose = () => { if (mine === ws) ws = null; };
+    mine.onmessage = e => { if (mine === ws && e.data !== 'pong') show(JSON.parse(e.data), 1); }; mine.onclose = () => { if (mine === ws) ws = last = null; };
   }
   const leave = () => { const old = ws; ws = null; old?.close(); };
   page.addEventListener('visibilitychange', () => { if (page.hidden) leave(); else if (want) join(); else ask('now', 'GET'); });
   const timer = setInterval(() => { if (page.hidden) return; if (want && !ws) join(); else if (ws?.readyState === 1) ws.send('ping'); else if (!want) ask('now', 'GET'); }, every);
   ask('visit', 'POST');
-  return { at: playing => { want = playing; if (want) join(); else leave(); }, song: () => { if (ws?.readyState === 1) ws.send('song'); }, stop: () => { clearInterval(timer); leave(); } };
+  return { at: playing => { want = playing; if (want) join(); else leave(); }, song: () => { if (ws?.readyState === 1) ws.send('song'); }, numbers: () => last,      // { visits, songs, playing } as the counter last said them, with oneself among the players; null without an answer
+    stop: () => { clearInterval(timer); leave(); } };
 }

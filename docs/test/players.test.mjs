@@ -13,6 +13,7 @@ check(await status('visit', { method: 'POST' }) === 403 && await status('visit',
 class Socket extends WebSocket { constructor(url) { super(url, { headers: { origin: home } }); } }
 const page = () => Object.assign(new EventTarget(), { hidden: false }), join = (every = 60_000) => { const p = page(), total = {}, others = [{}], me = players({ total, others }, { base, Socket, page: p, every, get: (u, o) => fetch(u, { ...o, headers: { origin: home } }) }); return { ...me, p, total, others: others[0], turn: hidden => { p.hidden = hidden; p.dispatchEvent(new Event('visibilitychange')); } }; };
 const [a, b, c] = [join(), join(), join()]; await until(() => counter.kept.get('visits') === 3); check((await now()).visits === 3 && (await now()).playing === 0, 'three visits, nobody plays in the menu');
+check(await until(() => a.numbers()?.visits >= 1) && a.numbers().songs === 0 && a.numbers().playing === 0, 'debug mode gets every number, also zeros');
 check(await until(() => /visit/.test(a.total.textContent)) && a.others.hidden, 'the menu shows the visits, and nothing about others');
 [a, b, c].forEach(x => x.at(true)); check(await until(() => counter.wires.size === 3) && await until(() => a.others.textContent === '2 others are playing now'), 'three play: each sees two others');
 a.song(); await pause(100); check((await now()).songs === 0, 'a song "finished" after a moment does not count'); ahead = 60_000; a.song(); await until(() => counter.kept.get('songs')); a.song(); await pause(100); check((await now()).songs === 1 && await until(() => /1 song played/.test(b.total.textContent)), 'a real one counts once, and everyone sees it');
@@ -20,7 +21,7 @@ c.turn(true); check(await until(() => counter.wires.size === 2) && await until((
 b.at(false); check(await until(() => counter.wires.size === 2), 'back in the menu: no longer playing'); b.at(false); b.at(true); b.at(true); await until(() => counter.wires.size === 3); check((await now()).playing === 3, 'never counted twice');
 ahead = 400_000; const d = join(50); d.at(true); await until(() => counter.wires.size >= 1 && [...counter.wires].some(w => w.pinged)); check((await now()).playing === 1, 'who gave no sign for minutes is gone, who gives one stays');
 ahead = 0; const wrong = new WebSocket(`${base.replace('http', 'ws')}play`, { headers: { origin: 'https://example.com' } }); check(await new Promise(r => { wrong.onopen = () => r(false); wrong.onerror = () => r(true); }), 'other pages cannot join');
-counter.stop(); await until(() => !counter.wires.size); d.at(true); d.song(); await pause(150); check(true, 'the counter is gone: the page goes on without an error'); [a, b, c, d].forEach(x => x.stop());
+counter.stop(); await until(() => !counter.wires.size); d.at(true); d.song(); await pause(150); check(d.numbers() === null, 'the counter is gone: the page goes on without an error'); [a, b, c, d].forEach(x => x.stop());
 Date.now = clock;
 
 // A crowd: the numbers go out together, not at every change.

@@ -597,6 +597,7 @@ const FR = {
   'details.all': 'calculé en direct, les {all} résonances', 'details.most': 'calculé en direct, les {n} résonances les plus audibles sur {all}', 'details.few': 'calculé en direct, seulement {n} résonances sur {all}', 'details.blocked': 'ce navigateur bloque le son', 'details.stored': 'notes préparées',
   'details.picture': 'Image', 'details.size': '{w} × {h} points, {sharp}, {rate} images par seconde', 'details.chip': ' (puce graphique {ms} ms)', 'details.sharp': 'netteté maximale', 'details.soft': 'un peu plus doux', 'details.less': 'koto à {pct} % de netteté pour suivre le rythme',
   'details.firstTap': ' (démarre quand tu touches l’écran)', 'details.work': 'Travail du son', 'details.workText': '{pct} % du temps disponible', 'details.saving': 'Économie de batterie', 'details.why': 'Pourquoi',
+  'details.counter': 'Compteurs', 'details.counts': 'visites {visits} · morceaux {songs} · jouent en ce moment {playing}', 'details.silent': 'pas de réponse', 'details.uncounted': 'seulement sur la vraie page (ici : ?counter)',
   'details.why.asked': 'L’adresse demande la version légère (light=1).',
   'details.why.wasm': 'Ce navigateur n’a pas le WebAssembly rapide (avec SIMD) dont le son en direct a besoin.',
   'details.why.thread': 'Ce navigateur ne peut pas calculer le son en arrière-plan (AudioWorklet).',

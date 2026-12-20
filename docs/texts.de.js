@@ -597,6 +597,7 @@ export default {
   'details.all': 'live berechnet, alle {all} Resonanzen', 'details.most': 'live berechnet, die {n} hörbarsten von {all} Resonanzen', 'details.few': 'live berechnet, nur {n} von {all} Resonanzen', 'details.blocked': 'dieser Browser blockiert den Ton', 'details.stored': 'gespeicherte Töne',
   'details.picture': 'Bild', 'details.size': '{w} × {h} Pixel, {sharp}, {rate} Bilder pro Sekunde', 'details.chip': ' (Grafikchip {ms} ms)', 'details.sharp': 'volle Schärfe', 'details.soft': 'etwas weicher', 'details.less': 'Koto mit {pct}\u00a0% Schärfe, damit nichts ruckelt',
   'details.firstTap': ' (startet mit deinem ersten Tippen)', 'details.work': 'Arbeit für den Ton', 'details.workText': '{pct}\u00a0% der verfügbaren Zeit', 'details.saving': 'Akku schonen', 'details.why': 'Warum',
+  'details.counter': 'Zähler', 'details.counts': 'Besuche {visits} · Lieder {songs} · gerade am Spielen {playing}', 'details.silent': 'keine Antwort', 'details.uncounted': 'nur auf der echten Seite (hier: ?counter)',
   'details.why.asked': 'Die Adresse verlangt den sparsamen Modus (light=1).',
   'details.why.wasm': 'Diesem Browser fehlt das schnelle WebAssembly (mit SIMD), das der Live-Ton braucht.',
   'details.why.thread': 'Dieser Browser kann Ton nicht im Hintergrund berechnen (AudioWorklet).',

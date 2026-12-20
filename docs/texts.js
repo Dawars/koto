@@ -608,6 +608,7 @@ export const EN = {
   'details.all': 'calculated live, all {all} resonances', 'details.most': 'calculated live, the {n} of {all} resonances heard most', 'details.few': 'calculated live, only {n} of {all} resonances', 'details.blocked': 'this browser blocks sound', 'details.stored': 'stored notes',
   'details.picture': 'Picture', 'details.size': '{w} × {h} dots, {sharp}, {rate} pictures a second', 'details.chip': ' (graphics chip {ms} ms)', 'details.sharp': 'full sharpness', 'details.soft': 'a little softer', 'details.less': 'koto at {pct}% sharpness to keep up',
   'details.firstTap': ' (starts with your first tap)', 'details.work': 'Sound work', 'details.workText': '{pct}% of the time available', 'details.saving': 'Saving battery', 'details.why': 'Why',
+  'details.counter': 'Counters', 'details.counts': 'visits {visits} · songs {songs} · playing now {playing}', 'details.silent': 'no answer', 'details.uncounted': 'only on the real page (here: ?counter)',
   'details.why.asked': 'The address asks for the optimized way (light=1).',
   'details.why.wasm': 'This browser has no fast WebAssembly (with SIMD), which the live sound needs.',
   'details.why.thread': 'This browser cannot calculate sound in the background (AudioWorklet).',
