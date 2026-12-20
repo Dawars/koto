@@ -579,6 +579,26 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 - **On a phone** the right end of the koto is the free place. A small branch grows there, next to points and run, and shows the bloom of the song.
 - **Never in the way:** petals pass behind strings, blossoms and rings, and are paler. With "less motion" only the edges and the number change. On slow phones there are fewer petals.
 
+**Figures that cheer along.** A proposal [J], not decided yet. A player asked on 20 December 2026 for Japanese things that join in and get excited while the combo grows, as in Taiko no Tatsujin. There, the faces and the number of the characters [change with the gauge and the combo](https://www.bandainamcoent.co.jp/corporate/bnours/nours/vol33/pdf/33_25.pdf), and a voice calls out [at 50 and 100](https://wikiwiki.jp/taiko-fumen/%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0/AC%E3%81%AE%E6%AD%B4%E5%8F%B2/AC1%EF%BD%9EAC14) [S, from search summaries]. We take the idea, not their characters.
+
+| Run | Who comes | What they call |
+|---|---|---|
+| 10, ×2 | A daruma looks over the far edge of the koto and rocks in time | よっ！ (Yo!) |
+| 20, ×3 | A lucky cat and a rabbit join in | いいぞ！ (Nice!) |
+| 30, ×4 | A kokeshi doll and a raccoon dog too. They hop and wave fans | お見事！ (Splendid!) |
+| 50, then every 25 | All jump once, together with the light on the strings that exists already | 日本一！ (Best in Japan!) |
+
+- **On a computer** they stand behind the koto, between its far edge and the hills, where nothing has to be read or tapped.
+- **On a phone** the koto fills the screen. There, two small ones stand on top of the points box at the right.
+- **In time with the song,** so they also show the beat.
+- **Losing a run:** they duck behind the koto. No sad faces. They come back with the next run.
+- **Not more than now:** the flying pale petals stay at their first strength once the figures are there.
+- **No voices and no drums** at first, only words in bubbles: the koto should be heard alone.
+- **Switch "Cheering figures"** in the settings, on at first. With "Less motion" they stand still.
+- **Later, each scene its own:** rabbits for Usagi, crickets for Mushi no Koe, fishers for Sōran Bushi.
+
+A sketch over real game pictures exists.
+
 **Keep practicing: a daily phrase and the days in a row.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment.
 
 The days in a row are counted since 20 December 2026, under the name "Keep practicing". I had first advised against a count, because Duolingo users describe pressure and compulsion from such mechanics ([interviews and forum study](https://arxiv.org/pdf/2203.16175.pdf)) [S]. So this one is kept gentle. Built [C], the rules are my proposal [J]:
@@ -1001,6 +1021,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 
 **Open**
+
+Shall Japanese figures cheer along when the run grows, as a player asked? Proposal with a sketch in section 6.
 
 Should the help with tuning shrink by round instead of by scale? All eight scales are in round 1, and from the sixth one on the player tunes by ear [C]. So the hardest tuning comes before the first pair of strings. My proposal: full help and the octave in round 1, only blossoms in round 2, by ear from round 3 on.
 
