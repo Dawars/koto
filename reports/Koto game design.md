@@ -178,11 +178,11 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 | Half | Tail | The note 2.1 seconds, the tail 1.2 |
 | Dotted half, whole | Longer tail | Only where a song has them |
 
-- **What you hear.** A koto tone fades by itself. In our simulation it is about 19 to 35 dB quieter after 0.8 seconds, higher strings faster [C]. So holding cannot make it longer. Instead, letting go too early stops the string, as if a hand lay on it, and the note ends short. Held to the end, it rings out freely. The sound engine cannot stop a single string yet [C], so this is new work.
+- **What you hear.** A koto tone fades by itself. On recordings it is about 20 dB quieter after 1 second and 30 after 2 [C]. So holding cannot make it longer. Letting go early does not stop it either: the string always rings out, and only the bonus is lost. Until 20 December 2026 an early release stopped the string; that sounded cut off, and in recordings only 18 of 409 long tones end suddenly [C].
 - **Points.** The tap alone counts for the bloom. Holding to the end gives a bonus, like the push. Letting go late costs nothing. The result shows "Held: 9 of 13".
 - **One tail, one hand.** Pink means the right hand holds. Golden means the left hand pushes, and then the right thumb may lift.
 - **Low notes** come while a long note is held. They have no tail, and the other thumb taps them.
-- **Only tails react to letting go.** A short tap never stops the string, in songs or in free play.
+- **Nothing stops a string** but the next note on it or a hand in its middle.
 - **The first phrase has no tails yet,** although its third note is a half note. They start with the whole of Sakura, after a ten-second exercise.
 - **Not like a real koto:** there the finger leaves the string at once, and the length is counted, not held. The game uses the hold to teach counting. The lesson should say so.
 

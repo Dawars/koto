@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, unlinkSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
 import { KotoEngine } from '../koto-engine.js'; import { meshBody, lengthFor, tuningLengths, GEOM } from '../koto-model.js';
 const at = n => fileURLToPath(new URL(`../${n}`, import.meta.url)), f = readFileSync(at('body-mesh.bin')), body = meshBody(f.buffer.slice(f.byteOffset, f.byteOffset + f.byteLength)), fs = 44100, GUARD = .1, VEL = .7;
-const MIDI = [55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81], seconds = m => 4.2 - 2 * (m - 55) / 26, rest = tuningLengths('hirajoshi'), table = [], parts = []; let at0 = GUARD;
+const MIDI = [55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81], seconds = m => 5.4 - 2.6 * (m - 55) / 26, rest = tuningLengths('hirajoshi'), table = [], parts = []; let at0 = GUARD;
 for (const m of MIDI) {      // every second semitone: a note is never shifted by more than one
   const L = Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((m - 69) / 12)))), s = rest.reduce((b, v, i) => Math.abs(v - L) < Math.abs(rest[b] - L) ? i : b, 0), e = new KotoEngine(fs, { body, lengths: rest }); e.moveBridge(s, L, true); e.pluck(s, VEL);
   const n = Math.ceil((seconds(m) + GUARD) * fs / 128) * 128, x = new Float32Array(2 * n), l = new Float32Array(128), r = new Float32Array(128), end = seconds(m) * fs; for (let o = 0; o < n; o += 128) { e.process(l, r, 128); for (let i = 0; i < 128; i++) { const k = Math.max(0, Math.min(1, (end - o - i) / (.5 * fs))), g = k * k * (3 - 2 * k); x[2 * (o + i)] = l[i] * g; x[2 * (o + i) + 1] = r[i] * g; } }

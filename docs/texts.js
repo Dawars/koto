@@ -383,7 +383,7 @@ export const EN = {
   'learn.caught': 'Good. Catch the next ones.',
   'learn.time': 'Now they keep moving. Catch them in time, and your branch blooms. “Perfect” is right on time, “Good” a little early or late.',
   'learn.again': 'Nearly! Once more: tap just as the blossom fills the ring.',
-  'learn.tail': 'A tail is a long note. Catch the blossom and stay down until the tail ends. If you let go early, the string stops.',
+  'learn.tail': 'A tail is a long note. Catch the blossom and stay down until the tail ends, for a bonus. The string rings on by itself.',
   'learn.tailOne': 'A golden tail is a long press. Catch the blossom and keep holding until the tail is gone. The next golden one rises by itself.',
   'learn.count': 'On a real koto you would count: one, two. The golden one rises by itself: the koto pushes the string (押) for you.',
   'learn.ready': 'You are ready to play. Can you bring the whole branch into bloom?',
@@ -391,7 +391,7 @@ export const EN = {
   // ---- before the first song with something new ----
   'warm.long.touch': 'New: long notes. Tap the blossom and stay down until its tail ends.',
   'warm.long.mouse': 'New: long notes. Click the blossom and stay down until its tail ends.',
-  'warm.long.again': 'Once more: stay down until the tail ends. If you let go early, the string stops.',
+  'warm.long.again': 'Once more: stay down until the tail ends.',
   'warm.long.held': 'On a real koto you would count: one, two.',
   'warm.two.touch': 'New: two together. Your thumb takes the lower blossom, your index finger the upper one, at the same moment.',
   'warm.two.mouse': 'New: two together. When two blossoms are joined by a line, press both of their keys at the same moment.',
