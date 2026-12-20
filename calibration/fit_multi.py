@@ -4,7 +4,7 @@ import os; os.environ['OPENBLAS_NUM_THREADS']='1'; os.environ['VECLIB_MAXIMUM_TH
 import sys; from simnotes import *; from multiprocessing import Pool; from scipy.optimize import differential_evolution
 PAR = [('pluckPos',.008,.09,1),('pluckAngle',10,85,0),('release',.03,.8,1),('scrape',.003,1.5,1),('hiss',.1,10,1),('jointLoss',.002,.03,1),('mobility',.5,2.5,1),('stringLoss',.0002,.0025,1),('tanDelta',.003,.015,1),('footStiff',4e5,4e7,1),('bridgeQ',.7,12,1)]
 LO = np.array([np.log(a) if l else a for _,a,b,l in PAR]); HI = np.array([np.log(b) if l else b for _,a,b,l in PAR]); STEP = sorted(STRING); ROOMS = (0, .3, .7, 1.2)
-X = np.log2(np.sqrt(EDGE[:-1]*EDGE[1:])/1000); BASIS = np.stack([np.ones(len(X)), X, X**2-np.mean(X**2)], 1); PRIOR = np.diag([0, (1/3)**2, (1/1.0)**2])*25.   # tone: about 3 dB/octave slope, 1 dB curve allowed cheaply
+X = np.log2(np.sqrt(EDGE[:-1]*EDGE[1:])/1000); BASIS = np.stack([np.ones(len(X)), X, X**2-np.mean(X**2)], 1); TONED = 0; PRIOR = np.diag([0, (1/3)**2, (1/1.0)**2])*25.   # tone: about 3 dB/octave slope, 1 dB curve allowed cheaply
 def prep(recs):
     N_ = load(recs, per=3)
     for n in N_: F = n['F']; top = np.nanmax(F) if np.isfinite(F).any() else 0; n['F'] = np.where(F > top-48, F, np.nan)      # quieter than that is codec noise
@@ -29,12 +29,12 @@ def compare(N_, S, P, detail=False):
     for rec in dict.fromkeys(n['rec'] for n in N_):
         q = [n for n in N_ if n['rec'] == rec]; best = None
         for g, E in zip(ROOMS, S):
-            D = np.array([n['F']-E[n['step']] for n in q]); D = D-np.nanmedian(D, axis=(1, 2), keepdims=True); tone = np.zeros(3)
+            D = np.array([n['F']-E[n['step']] for n in q]); D = D-np.nanmedian(D, axis=(1, 2), keepdims=True); tone = np.zeros(BASIS.shape[1])
             for _ in range(3):
                 R = np.clip(D - (BASIS@tone), -15, 15)+BASIS@tone; ok = np.isfinite(R); A = BASIS[np.nonzero(ok)[2]]; tone = np.linalg.solve(A.T@A+PRIOR*len(q), A.T@R[ok])
             R = D-BASIS@tone; R = R-np.nanmedian(R, axis=(1, 2), keepdims=True); c = np.sqrt(np.nanmean(np.clip(R, -15, 15)**2))
             if best is None or c < best[0]: best = (c, g, tone, R)
-        dl = np.array([[np.log2(max(a, 3)/max(b, 3)) if np.isfinite(a+b) else np.nan for a, b in zip(n['dc'][:8], P[n['step']][1][:8])] for n in q]); ll = np.array([n['lv'][:8]-P[n['step']][0][:8] for n in q]); ll = ll-np.nanmedian(ll, 1, keepdims=True)
+        dl = np.array([[np.log2(max(a, 3)/max(b, 3)) if np.isfinite(a+b) else np.nan for a, b in zip(n['dc'][:8], P[n['step']][1][:8])] for n in q]); ll = np.array([n['lv'][:8]-P[n['step']][0][:8] for n in q]); ll = ll-np.array([np.interp(np.log2(n['f0']*np.arange(1, 9)/1000), X, BASIS@best[2]) for n in q])*TONED; ll = ll-np.nanmedian(ll, 1, keepdims=True)
         res[rec] = (best[0], np.sqrt(np.nanmean(np.clip(dl, -2, 2)**2)), np.sqrt(np.nanmean(np.clip(ll, -20, 20)**2)), best[1], best[2], best[3])
     c = np.mean([v[0]+2.0*v[1]+.15*v[2] for v in res.values()]); return (c, res) if detail else c
 def dec(v): return {n: float(np.exp(x) if l else x) for (n,_,_,l), x in zip(PAR, v)}
