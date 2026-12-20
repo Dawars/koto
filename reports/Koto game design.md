@@ -149,7 +149,7 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 | 1. Pluck | Tap | Number row or click | Pink | Tap when it fills the ring. | Time and string | Sakura |
 | 1b. Long note | Tap and stay down | Hold the key or the mouse button | Pink tail, as long as the note | Long tail? Hold until it ends. | Bonus for holding to the end | Sakura (13 on Easy) |
 | 2. Slide, 流し爪 / 引き連 | Swipe across the strings | Drag, or roll along the keys | Ribbon across the strings | Sweep across, along the ribbon. | Start in time, right direction, most strings touched | Sakura, one added at the end, then Kagome Kagome |
-| 3. Two together, 合せ爪 | Two fingers or thumbs | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | Hotaru no Hikari, Normal |
+| 3. Two together, 合せ爪 | Thumb and index finger of the right hand | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | The first song on Normal. Built |
 | 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then space | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
 | 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold space, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
@@ -159,6 +159,13 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
 | 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
+
+**Two together in more detail.** Every song on Normal and Every note has pairs, from 4 to 54 of them, and no song on Easy does [C]. So the exercise comes with the first song a player starts on Normal, whichever it is.
+
+- **The phone lies down.** Holding a phone with both hands leaves only the thumbs, and the left one is needed for pushing. So the card says: lay the phone or tablet down flat. Then thumb and index finger of the right hand take the pair, and the left hand stays free.
+- **The exercise** has three pairs an octave apart. Circles on the rings show where the fingers go next, with "index finger" and "thumb" beside them. The blossoms wait. Two taps within 0.15 seconds count as together; two such pairs, or three rounds, and the song starts [C].
+- **On a real koto** thumb and middle finger do it, and the two strings should sound as one. The card says so. This comes from the summary of a search; I could not open the teaching page itself, so a koto teacher should confirm it.
+- **With a mouse** it cannot be done in time, so the card points to the keyboard. "Play with one hand" has no pairs and never shows the exercise.
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
 
@@ -769,6 +776,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | The separate lesson for the scrape is removed; the warm-up before its first song teaches it |
 | 20 December 2026 | The easier levels give more time to find the right string. The times in section 3 are a proposal |
 | 20 December 2026 | Hotaru no Hikari gets its fireflies, and the castle ruin gets a look of its own |
+| 20 December 2026 | Two notes at the same time get an exercise before the first song that needs it. The phone lies down, and thumb and index finger of the right hand play them |
 
 **Open**
 
