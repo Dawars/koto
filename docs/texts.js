@@ -5,7 +5,7 @@
 //   harmonic: a high note like a bell.   scrape (散らし爪): the side of a pick flicks along the string.   tremolo: many quick strokes on one string.
 //   push (押): the left hand presses the string down, the note rises.   pull (ヒ): it draws the string towards the bridge, the note sinks.
 //   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the stand under each string, white at first (skins from the store change its colour).
-//   scene: what stands behind the koto. Cherry blossoms usually; the moon night has lanterns that light up in place of a branch that blooms, and round crests for notes.
+//   scene: what stands behind the koto. Cherry blossoms usually; the moon night has lanterns that light up in place of a branch that blooms, the castle ruin a vine that grows, the river fireflies that wake up, and all three have round crests for notes.
 //   seal: the red stamp of a scale that the player has found.   petal: one of five things to reach in each song.
 //   from the numbers: no blossoms, only the numbers of the strings in a line, as koto notation has them.
 //   run: blossoms caught in a row. From 10, 20 and 30 in a row each blossom counts twice, three and four times (×2, ×3, ×4), and the wind of petals rises with it.
@@ -71,7 +71,7 @@ export const EN = {
   'level.easy.name': 'Easy',
   'level.normal.name': 'Normal',
   'level.full.name': 'Every note',
-  'level.easy.about': 'Only the tune, a little slower. The string next to the right one counts too.',
+  'level.easy.about': 'Only the tune, a little slower. Blossoms wait longer on their rings, and the string next to the right one counts too.',
   'level.normal.about': 'Up to two blossoms at once.',
   'level.full.about': 'Nothing is left out, and it goes a little faster. Where a song has scrapes (散らし爪), you play them.',
   'level.easy.koto': 'The koto plays the {what} for you. From Normal on, you play them.',
@@ -431,6 +431,7 @@ export const EN = {
   'scene.sakura': 'Cherry blossoms',
   'scene.moon': 'Moon night',
   'scene.castle': 'Castle ruin',
+  'scene.firefly': 'Fireflies',
   'scene.intro': '{title} · {scene}',
   'words@night': 'blossoms=notes blossom=note Blossoms=Notes Blossom=Note',
   'menu.lead@night': 'Tap each note as it reaches its ring. Every one you catch helps to light the lanterns.',
@@ -439,6 +440,20 @@ export const EN = {
   'done.full@night': 'Every lantern is lit!',
   'done.bloom@night': '{pct}% of your lanterns are lit',
   'done.need@night': '{pct}% of your lanterns are lit. A song counts from half of them.',
+  'words@firefly': 'blossoms=notes blossom=note Blossoms=Notes Blossom=Note',
+  'menu.lead@firefly': 'Tap each note as it reaches its ring. Every one you catch helps to wake the fireflies.',
+  'play.goal@firefly': 'Wake the fireflies: half of them, and the song counts.',
+  'hud.bloom@firefly': 'awake',
+  'done.full@firefly': 'Every firefly is glowing!',
+  'done.bloom@firefly': '{pct}% of your fireflies are awake',
+  'done.need@firefly': '{pct}% of your fireflies are awake. A song counts from half of them.',
+  'words@castle': 'blossoms=notes blossom=note Blossoms=Notes Blossom=Note',
+  'menu.lead@castle': 'Tap each note as it reaches its ring. Every one you catch helps the vine on the old wall to grow.',
+  'play.goal@castle': 'Let the vine grow on the old wall: half of it, and the song counts.',
+  'hud.bloom@castle': 'grown',
+  'done.full@castle': 'The whole vine is in leaf!',
+  'done.bloom@castle': 'Your vine is {pct}% grown',
+  'done.need@castle': 'Your vine is {pct}% grown. A song counts from half of it.',
   // ---- settings ----
   'set.title': 'Settings',
   'set.one': 'Play with one hand',

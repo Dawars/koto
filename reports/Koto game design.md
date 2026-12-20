@@ -118,6 +118,7 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
 - **Nothing is locked away.** Any song can be picked at any time, as now. Whoever jumps ahead meets the new scale or technique there. "Unlock" means: you met it, tried it, and it is yours. The path only decides what "Next" offers.
+- **Time to find the string.** Somebody who looks for the right string is late, not early. So a blossom waits on its ring after its moment and slowly turns pale: 0.4 seconds on Easy, 0.24 on Normal, 0.13 on Every note [C]. Before, it was 0.2, 0.15 and 0.13. On Easy and Normal the wait ends before the next blossom is due, the shortest steps are 0.42 and 0.27 seconds [C]. "Perfect" is as exact as before, so being on time still pays. Whether it is enough is for players to say.
 - **Easy stays easy.** It asks for taps, long notes, slides and pushes. All other techniques start on Normal. On Easy the koto plays them.
 - **Scale and technique in one song:** first the scale with its tuning, then the exercise. The second one is short, so that the music starts soon.
 - **"Let the koto do it"** is a button in every exercise, for hands or devices that cannot do it. The song then plays that technique by itself, and the seal stays open.
@@ -439,7 +440,7 @@ What I learned:
 |---|---|---|---|
 | Sakura, and every song without its own scene | Cherry blossoms, as now | Blossoms | Petals |
 | Usagi | Full moon, stars, pampas grass | Lanterns | Sparks |
-| Kōjō no Tsuki | The castle under the same moon | Lanterns | Sparks |
+| Kōjō no Tsuki | Walls of a ruined castle in front of a low moon, an autumn evening, wild geese | Leaves of a vine in autumn colours | Leaves |
 | Hotaru no Hikari | Reeds at a dark river | Fireflies | Small lights |
 | Sōran Bushi | Sea with two fishing boats | Glass net floats | Spray |
 | Tetsudō Shōka | Steam train at dusk | Signal lamps | Steam |
@@ -447,9 +448,10 @@ What I learned:
 | Ode to Joy | Village in the snow | Snow | Snowflakes |
 
 - **On a computer a scene works very well. On a phone it can hardly be seen,** because the koto fills the screen. There only the notes, what flies off and the edge change. So the scene fills the whole screen for two or three seconds before the song starts, and again behind the result (decided). A tap skips it, and "Play again" goes straight to the song.
-- **Kōjō no Tsuki** is about a ruined castle. My picture shows a whole one, so it needs broken walls.
+- **Built so far** (20 December 2026) [C]: cherry blossoms, the moon night, the castle ruin and the fireflies. Each has its own sky, its own thing that opens and its own words.
+- **Kōjō no Tsuki** is about a ruined castle, and its text has vines on the walls. At first its scene used the sky, moon and lanterns of Usagi, and the two looked the same. Now it is evening, the walls are broken, and a vine grows.
 - **The branch overlaps the number of the run,** as today. The fix in "On a phone" above is needed for computers too.
-- **Technique colours stay the same in every scene:** gold, violet, white and green. Hotaru has green notes, too close to the green of the tremolo. It has no tremolo today, but another colour is safer.
+- **Technique colours stay the same in every scene:** gold, violet, white and green. Hotaru has blue notes, because green is the colour of the tremolo.
 - **Every scene can be chosen** for any song in "Your koto", from the start. Scenes are named after places and seasons, never after who they are for.
 - **Words:** "note" instead of "blossom" in the rules, because not every scene has flowers.
 - **People:** where the game shows or names players, it shows women and men.
@@ -765,6 +767,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Skins for "Your koto" are unlocked in the store with petals |
 | 20 December 2026 | "Practice slowly": any song at a slower speed, built at 60%. It counts for nothing and cannot fail |
 | 20 December 2026 | The separate lesson for the scrape is removed; the warm-up before its first song teaches it |
+| 20 December 2026 | The easier levels give more time to find the right string. The times in section 3 are a proposal |
+| 20 December 2026 | Hotaru no Hikari gets its fireflies, and the castle ruin gets a look of its own |
 
 **Open**
 

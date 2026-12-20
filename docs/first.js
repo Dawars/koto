@@ -3,13 +3,13 @@
 import { t as tr, tw as trw } from './texts.js';
 // The first phrase of a song as a little song of its own: the notes from `from` to `to` seconds, starting after `lead` seconds. No long notes yet: tails come with the whole song.
 export const phrase = (p, from = 7.5, to = 22, lead = 1.2) => { const notes = p.notes.filter(n => n.t >= from && n.t < to).map(({ beats, ...n }) => ({ ...n })), t0 = Math.min(...notes.map(n => n.t)) - lead; for (const n of notes) n.t -= t0; return { title: 'first phrase', tuning: p.tuning, quarter: p.quarter, notes, seconds: Math.max(...notes.map(n => n.t)) + 1.2 }; };
-// What to say after a tap that caught nothing. b: the blossom that is due, lane: the string that was tapped (13 is nearest to the player), w: how far off in time still counts.
-export const hintFor = (b, lane, t, w) => !b ? '' : Math.abs(b.lane - lane) > 1 ? lane < b.lane ? 'first.closer' : 'first.farther' : t < b.t - w ? 'first.later' : t > b.t + w ? 'first.earlier' : lane !== b.lane ? lane < b.lane ? 'first.closer' : 'first.farther' : '';
+// What to say after a tap that caught nothing. b: the blossom that is due, lane: the string that was tapped (13 is nearest to the player), w, late: how far off in time still counts, before and after its moment.
+export const hintFor = (b, lane, t, w, late = w) => !b ? '' : Math.abs(b.lane - lane) > 1 ? lane < b.lane ? 'first.closer' : 'first.farther' : t < b.t - w ? 'first.later' : t > b.t + late ? 'first.earlier' : lane !== b.lane ? lane < b.lane ? 'first.closer' : 'first.farther' : '';
 export function firstMinute({ st, say, play, chart, tune, song, touch, loose, bridge, buttons }) {
   const me = {}, strings = song.tuning.strings; let words = '', back = 0;
   const tell = text => { words = text; clearTimeout(back); say(text); }, after = (f, ms = 900) => setTimeout(() => { if (st.lesson === me) f(); }, ms);
   const step = (lesson, text) => { st.lesson = Object.assign(me, { plucked: null, lifted: null, caught: null, ended: null, pushed: null, kept: null, stray: null, skip: six }, lesson); tell(text); buttons(); };
-  const stray = (lane, t, g) => { const b = g.c.blossoms.find(b => !b.state), k = hintFor(b, lane, t, g.V.good * g.c.speed); if (!k) return; say(tr(k)); clearTimeout(back); back = setTimeout(() => { if (st.lesson === me) say(words); }, 1600); };
+  const stray = (lane, t, g) => { const b = g.c.blossoms.find(b => !b.state), k = hintFor(b, lane, t, g.V.good * g.c.speed, g.V.late * g.c.speed); if (!k) return; say(tr(k)); clearTimeout(back); back = setTimeout(() => { if (st.lesson === me) say(words); }, 1600); };
   const lesson = (c, wait) => { st.lesson = me; st.wait = wait; st.auto = false; play(c, 1.6); };
   function one() { st.lesson = me; tune(strings); loose(); step({ plucked() { me.plucked = null; after(two, 700); } }, trw('first.tap', touch)); }
   function two() { const seen = new Set(); loose(); step({ plucked(s) { seen.add(s); if (seen.size >= 7) { me.plucked = null; after(three, 1100); } }, lifted() { seen.clear(); } }, trw('first.slide', touch)); }
