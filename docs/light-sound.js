@@ -1,6 +1,6 @@
 // The koto for browsers that are too slow to calculate it live: notes worked out beforehand by the same simulation (tools/make_notes.mjs), played by the browser's own sound player. It takes the same messages as the audio thread (koto-processor.js).
 // What is missing compared with the live koto: strings ringing along with each other, and the touch of the pick changing with strength.
-import { NS, GEOM, PICK, bridgeLoad, freqFor, tuningLengths } from './koto-model.js'; import { rubSound, flickSound } from './rub-sound.js';
+import { NS, GEOM, PICK, TIP, bridgeLoad, freqFor, tuningLengths } from './koto-model.js'; import { rubSound, flickSound } from './rub-sound.js';
 const hz = m => 440 * 2 ** ((m - 69) / 12), AHEAD = .16, EVEN = 1.18, THUMB_TONE = [3, -3, .9];      // EVEN: 1.5 dB, measured against the live koto. THUMB_TONE: plucking without the pick, a low-pass filter (times the pitch; dB) and the loudness, set to match the live koto
 const ver = globalThis.VERSION ?? '';      // a new address with every publish, see play.html
 // on hosts that only take text files the sounds are stored as text
@@ -9,6 +9,8 @@ const packed = async n => new Blob((await fetch(`${n}.json${ver}`).then(r => r.j
 export const FALLS = { strings: [1, 6, 11], every: 3.2, before: .05, lasts: 3 };
 // After them, a dropped pick hitting the same three strings and then the wood (number 13) at 1 m/s. up: stored that much louder than they are.
 export const HITS = { on: [1, 6, 11, 13], from: 9.7, every: 1.3, lasts: 1.2, up: [4, 4, 4, 1] };
+// Last, a finger of the left hand that lands in the middle of the same three strings at 1 m/s, without a pluck.
+export const TOUCHES = { on: [1, 6, 11], from: 14.9, every: 1.3, lasts: 1.2, up: 4 };
 const fetchFall = c => fetch('fall.mp3' + ver).then(r => r.ok ? r.arrayBuffer() : packed('fall.mp3')).then(z => c.decodeAudioData(z));
 let files; export const fetchNotes = () => files ??= (async () => {                // can start before the first tap
   const map = await fetch('notes-map.json' + ver).then(r => r.json()); let z = await fetch('notes.mp3' + ver).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
@@ -37,6 +39,11 @@ export function lightKoto(c, notes, out, lengths, said) {
     if (!notes.fall) return; const f = s < NS ? pitch(s) : 0, near = i => s < NS ? (HITS.on[i] < NS ? Math.abs(Math.log(freqFor(rest[HITS.on[i]]) / f)) : 99) : -HITS.on[i], k = HITS.on.reduce((b, _, i) => near(i) < near(b) ? i : b, 0);
     const src = new AudioBufferSourceNode(c, { buffer: notes.fall, playbackRate: s < NS ? f / freqFor(rest[HITS.on[k]]) : 1 }), gain = new GainNode(c, { gain: PICK.even(speed) / PICK.even(1) / .9 / HITS.up[k] }), v = { src, gain, t }; src.connect(gain).connect(master); src.start(t, HITS.from + k * HITS.every, HITS.lasts); src.onended = () => { all.delete(v); gain.disconnect(); }; all.add(v);
   }
+  // A finger of the left hand touches the middle of a string: the old note stops, and a soft tap with the octave in it remains.
+  function land(s, speed = TIP.speed, t) {
+    if (live[s]) stop(live[s], t, .03); live[s] = null; if (!notes.fall || down[s]) return; const T = TOUCHES, f = pitch(s), far = i => Math.abs(Math.log(freqFor(rest[T.on[i]]) / f)), k = T.on.reduce((b, _, i) => far(i) < far(b) ? i : b, 0), base = freqFor(rest[T.on[k]]);
+    const src = new AudioBufferSourceNode(c, { buffer: notes.fall, playbackRate: f / base }), gain = new GainNode(c, { gain: speed / .9 / T.up }), v = { src, gain, base, up: 1, t }; src.connect(gain).connect(master); src.start(t, T.from + k * T.every, T.lasts); src.onended = () => { all.delete(v); gain.disconnect(); if (live[s] === v) live[s] = null; }; live[s] = v; all.add(v);
+  }
   function stand(s, to, t) { const v = down[s]; if (to) L[s] = to; if (!v) { glide(s, t, .02); return; } if (all.has(v)) stop(v, t, .03); if (live[s]) stop(live[s], t, .03); live[s] = down[s] = null; bend[s] = 0; }
   // Scraping: a flick is made once for every pitch. A hand that keeps moving (free play) is one endless piece, played as fast as the hand goes. A new stroke takes over from the last one.
   function rub(s, vel, opt, t) {
@@ -46,7 +53,7 @@ export function lightKoto(c, notes, out, lengths, said) {
     src.onended = () => { all.delete(v); gain.disconnect(); if (rubbed[s] === v) rubbed[s] = null; }; rubbed[s] = v; all.add(v);
   }
   function run(m, t) {
-    if (m.type === 'fall') { fall(m.s, m.vel, t); return; } if (m.type === 'hit') { hit(m.s, m.speed, t); return; } if (m.type === 'stand') { stand(m.s, m.L, t); return; }
+    if (m.type === 'fall') { fall(m.s, m.vel, t); return; } if (m.type === 'hit') { hit(m.s, m.speed, t); return; } if (m.type === 'stand') { stand(m.s, m.L, t); return; } if (m.type === 'land') { land(m.s, m.speed, t); return; }
     if (m.type === 'rub') { rub(m.s, m.vel, m.opt, t); return; } if (m.type === 'still') { if (live[m.s]) stop(live[m.s], t, .09); live[m.s] = null; return; }
     if (m.type === 'pluck') pluck(m.s, m.vel, m.opt, t); else if (m.type === 'press') { bend[m.s] = Math.min(4, Math.max(-2, m.semis)); glide(m.s, t, m.time ?? .025); } else if (m.type === 'move') { L[m.s] = m.L; glide(m.s, t, .02); }
   }

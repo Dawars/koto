@@ -1,6 +1,6 @@
 // Real-time koto: 13 strings x 2 directions x 2 segments (digital waveguides) joined to a modal body.
 // The bridge equations are solved exactly on every sample, so the body cannot add energy to the strings.
-import { FALL, PICK, bridgeLoad, jiBody, NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
+import { FALL, PICK, TIP, bridgeLoad, jiBody, NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
 import { kernel } from './modal-kernel.js';
 
 const SIZE = 4096, MASK = SIZE - 1, NW = NP * 2;   // waveguides: plucked side 0..25, far side 26..51
@@ -20,7 +20,7 @@ export class KotoEngine {
     this.touch = Array.from({ length: NS }, () => ({ n: 0, fade: 1, a: 0, b: 0, rho: 0 }));
     this.ex = Array.from({ length: NS }, () => ({ on: false, n: 0, up: 0, down: 0, tail: 0, amp: 0, rub: 0, grip: 0, rattle: 0, cV: 0, cH: 0, comb: 0, z1: 0, z2: 0, hist: new Float64Array(512) }));
     this.rubs = Array.from({ length: NS }, () => ({ on: false, n: 0, len: 1, amp: 0, steady: 0, way: 0, v: 0, x: 0, from: 0, to: 0, rho: 0, ridge: 0, next: 1, click: 0, c0: 0, c1: 0, c2: 0, lift: 0 })); this.rubbing = 0;
-    this.down = new Array(NS).fill(null); this.fallen = 0; this.slack = new Float64Array(NS); this.fallHiss = [0, 0]; this.hits = []; this.clacks = []; this.clackF = 0; this.clackHp = new Float64Array(4);
+    this.down = new Array(NS).fill(null); this.fallen = 0; this.slack = new Float64Array(NS); this.fallHiss = [0, 0]; this.hits = []; this.tips = new Array(NS).fill(null); this.tipped = 0; this.clacks = []; this.clackF = 0; this.clackHp = new Float64Array(4);
     this.level = new Float64Array(NS); this.seed = 1; this.quiet = 0; this.asleep = true;
     this.hpA = Math.exp(-2 * Math.PI * F_HIGH / fs); this.hiL = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4)); this.hiR = Float64Array.from({ length: NP }, (_, i) => Math.cos(i * 2.4 + 1.1));
     this.useBody(body);
@@ -73,10 +73,20 @@ export class KotoEngine {
     e.grip = grip; e.rattle = rattle * e.amp; e.z2 = 0; if (e.rattle) e.tail = Math.round(0.008 * fs);
     // Harmonic: a finger rests lightly `touch` of the way along the plucked side. It drags on the string there, so only partials with a
     // still point under the finger survive. a and b are where the two passing waves are in the delay line at that spot.
-    const h = this.touch[s], P = 2 * this.L[s] / waveSpeed(this.bend[s]) * fs; h.n = 0;
-    if (touch > 0) { const gap = P * (1 - touch); h.a = Math.max(0, Math.min(P * touch / 2, Math.min(this.d[s], this.d[NS + s]) - gap - 5)); h.b = h.a + gap; h.rho = 0.5; h.fade = Math.round(0.02 * fs); h.n = Math.round((0.004 + touchTime) * fs); }
+    this.touch[s].n = 0;
+    if (touch > 0 && this.tips[s]?.left < 0) this.tips[s].left = Math.round((0.004 + touchTime) * fs);      // a finger that rests there leaves as soon as the string sings
+    if (touch > 0) this.rest(s, touch, 0.004 + touchTime);
     this.asleep = false; this.quiet = 0;
   }
+  rest(s, touch, time) { const h = this.touch[s], P = 2 * this.L[s] / waveSpeed(this.bend[s]) * this.fs, gap = P * (1 - touch); h.a = Math.max(0, Math.min(P * touch / 2, Math.min(this.d[s], this.d[NS + s]) - gap - 5)); h.b = h.a + gap; h.rho = 0.5; h.fade = Math.round(0.02 * this.fs); h.n = Math.round(time * this.fs); }
+  // A finger of the left hand lands on string s at `speed` m/s, `at` of the way along the plucked side, and stays there until `lift` (or `time` seconds). Nobody
+  // plucks: only the landing sounds, a soft tap in which both halves of the string ring, an octave higher when it is the middle. A pluck meanwhile gives a harmonic.
+  land(s, speed = TIP.speed, { at = 0.5 + TIP.off / this.L[s], time = 0, hard = TIP.hard, drag = TIP.drag } = {}) {
+    if (this.down[s]) return; if (!this.tips[s]) this.tipped++;
+    this.rest(s, 0.5, 0.15);      // it stops a string that still rings, all but the octave
+    this.tips[s] = { at: Math.min(0.8, Math.max(0.15, at)), v: speed, deep: 0, hard, drag, left: time ? Math.round(time * this.fs) : -1 }; this.asleep = false; this.quiet = 0;
+  }
+  lift(s) { const h = this.tips[s]; if (h) h.left = 0; }
   // A hand rests on string s and stops it, like the finger of a harmonic, but at a spot where none of the strong partials stands still.
   still(s, time = 0.4) {
     const h = this.touch[s], P = 2 * this.L[s] / waveSpeed(this.bend[s]) * this.fs, gap = P * 0.62; if (this.asleep || this.down[s]) return;
@@ -97,7 +107,7 @@ export class KotoEngine {
     // From now on the waves are counted from the straight line between the string's ends. Seen from there the bridge holds the string up: a standing triangle, which is the energy that is set free.
     for (const [q, L] of [[s, this.L[s]], [NP + s, GEOM.total - this.L[s]]]) { const v = c * b.height / (2 * L); for (let i = 0; i < SIZE; i++) this.buf[q][i] += v; for (const a of [this.lp, this.x1, this.y1, this.y2]) a[q] += v; }
     this.down[s] = { ...b, head: c * b.height / (2 * this.L[s]), tail: c * b.height / (2 * (GEOM.total - this.L[s])), tips: true, lean: 0.03, turn: (0.3 + 2.7 * vel) / b.H, y: b.height, hit: 0, knock: 0, lift: 0, hx: 0, hy: 0, gx: 0, gy: 0 };
-    this.fallen++; this.ex[s].on = this.rubs[s].on = false; this.touch[s].n = 0; this.slack[s] = b.slack; this.bendT[s] += b.slack; this.bendK[s] = 0.01; this.setPort(s); this.setBridge(); this.solve(); this.hold(s); this.asleep = false; this.quiet = 0;
+    this.fallen++; this.ex[s].on = this.rubs[s].on = false; this.touch[s].n = 0; if (this.tips[s]) { this.tips[s] = null; this.tipped--; } this.slack[s] = b.slack; this.bendT[s] += b.slack; this.bendK[s] = 0.01; this.setPort(s); this.setBridge(); this.solve(); this.hold(s); this.asleep = false; this.quiet = 0;
   }
   // The bridge is put back under the string, at L if given. The hand stops the string first (25 ms).
   stand(s, L = this.LT[s]) { const d = this.down[s]; if (!d) return this.moveBridge(s, L); this.LT[s] = Math.min(GEOM.maxL, Math.max(GEOM.minL, L)); if (this.asleep) this.up(s); else d.lift ||= 1; }
@@ -112,7 +122,7 @@ export class KotoEngine {
     else this.hits.push({ s, at: Math.min(at, 0.45 * this.L[s]), v: PICK.even(speed), deep: 0, n: 0 });
     this.asleep = false; this.quiet = 0;
   }
-  silence() { this.hits = []; this.clacks = []; this.clackF = 0; this.clackHp.fill(0); this.F.fill(0, NP); for (const d of this.down) if (d) { d.tips = false; d.still = true; d.head = d.tail = d.knock = d.hx = d.hy = d.gx = d.gy = 0; } for (const b of this.buf) b.fill(0); for (const a of [this.lp, this.x1, this.y1, this.y2, this.s1, this.s2, this.u, this.yp, this.hx, this.hy, this.hm, this.hs, this.level]) a.fill(0); for (const e of this.ex) e.on = false; for (const h of this.touch) h.n = 0; for (const r of this.rubs) r.on = false; }
+  silence() { this.hits = []; this.tips.fill(null); this.tipped = 0; this.clacks = []; this.clackF = 0; this.clackHp.fill(0); this.F.fill(0, NP); for (const d of this.down) if (d) { d.tips = false; d.still = true; d.head = d.tail = d.knock = d.hx = d.hy = d.gx = d.gy = 0; } for (const b of this.buf) b.fill(0); for (const a of [this.lp, this.x1, this.y1, this.y2, this.s1, this.s2, this.u, this.yp, this.hx, this.hy, this.hm, this.hs, this.level]) a.fill(0); for (const e of this.ex) e.on = false; for (const h of this.touch) h.n = 0; for (const r of this.rubs) r.on = false; }
 
   // ---- coefficients ----
   tune(s, now = false) {
@@ -223,6 +233,7 @@ export class KotoEngine {
       }
       if (this.clacks.length || this.clackHp[3]) { const h = this.clackStep(hb, hpA); hL += 0.8 * h; hR += 0.6 * h; }
       if (this.hits.length) this.hitStep(w);
+      if (this.tipped) this.tipStep(w);
       if (this.fallen) { this.fallStep(w, hb, hpA); hL += this.fallHiss[0]; hR += this.fallHiss[1]; }
       for (let s = 0; s < NS; s++) {                       // fingers resting on a string: y -= rho u (u.y), which can only remove energy
         const h = touch[s]; if (h.n <= 0) continue;
@@ -242,7 +253,7 @@ export class KotoEngine {
     }
     this.w = w;
     this.quiet = peak < 1e-7 ? this.quiet + n : 0;
-    if (this.quiet > this.fs / 4) { this.silence(); this.asleep = true; }
+    if (this.quiet > this.fs / 4) { const rest = this.tips.map(h => h && { ...h, deep: 0, v: 0 }); this.silence(); this.tips = rest; this.tipped = rest.filter(Boolean).length; this.asleep = true; }      // fingers stay where they are
   }
 
   // One sample of every pick that touches a string: a small weight on a stiff spring. The string gives way, its waves come back from the ends and throw the pick off again.
@@ -255,6 +266,20 @@ export class KotoEngine {
       h.deep += dt * (h.v - f * dt / mass - down - g); h.v += dt * (9.81 - f / mass);
       B[a0] -= g * (1 - fa); B[a1] -= g * fa; B[b0] += g * (1 - fb); B[b1] += g * fb;
       if (++h.n > 0.03 * fs || h.deep < -0.0005) this.hits.splice(i, 1);      // gone: the next touch comes with its own message
+    }
+  }
+  // One sample of every finger that has landed: soft flesh (a spring and a damper) on a hand that stops after a few milliseconds. The damper can only take energy away.
+  tipStep(w) {
+    const { buf, fs, L, bend } = this, dt = 1 / fs, D = 2 * Z0, slow = Math.exp(-dt / TIP.stop);
+    for (let s = 0; s < NS; s++) {
+      const h = this.tips[s]; if (!h) continue;
+      if (h.left > 0) h.left--; h.v = h.left ? h.v * slow : h.v + (-TIP.leave - h.v) * (1 - slow);
+      const P = L[s] / waveSpeed(bend[s]) * fs, a = P * (1 - h.at), b = P * (1 + h.at), ia = Math.floor(a), fa = a - ia, ib = Math.floor(b), fb = b - ib;
+      const a0 = (w - ia) & MASK, a1 = (w - ia - 1) & MASK, b0 = (w - ib) & MASK, b1 = (w - ib - 1) & MASK, B = buf[s], H = buf[NS + s];
+      const down = (1 - fb) * B[b0] + fb * B[b1] - (1 - fa) * B[a0] - fa * B[a1], f = Math.max(0, (h.hard * (h.deep + dt * (h.v - down)) + h.drag * (h.v - down)) / (1 + (h.drag + h.hard * dt) / D)), g = f / D;
+      h.deep += dt * (h.v - down - g); B[a0] -= g * (1 - fa); B[a1] -= g * fa; B[b0] += g * (1 - fb); B[b1] += g * fb;
+      if (f > 0) { const v = h.drag / (h.drag + D) * ((1 - fa) * H[a0] + fa * H[a1] - (1 - fb) * H[b0] - fb * H[b1]); H[a0] -= v * (1 - fa); H[a1] -= v * fa; H[b0] += v * (1 - fb); H[b1] += v * fb; }      // sideways it only rubs
+      if (!h.left && h.deep < -0.001) { this.tips[s] = null; this.tipped--; }      // it has left the string
     }
   }
   // One sample of every pick that knocks on the wood; gives the sound above 5 kHz.
