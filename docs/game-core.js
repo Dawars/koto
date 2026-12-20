@@ -23,6 +23,8 @@ function song({ tune, bass, more, bar = 4, pickup = 0, bpm, strings, times = 1, 
   if (notes.some(n => n.s < 0)) throw new Error(`${rest.title}: a note has no string`); pushes(notes, strings); return { ...rest, quarter: beat, tuning: { strings }, notes, seconds: 0.3 + t * beat + 1 };
 }
 // How much of a song is over (0 to 1, in steps of a thousandth) and the time left as it passes for the player, so a slower level has more of it.
+// Practice: the same blossoms and the same time to catch each one, only further apart.
+export const SLOWLY = .6, slowed = c => ({ ...c, speed: c.speed * SLOWLY, slow: true });
 export function timeLeft(t, { seconds, speed }) { const s = Math.ceil(Math.max(0, seconds - Math.max(0, t)) / speed - 1e-6); return { share: Math.round(1000 * Math.min(1, Math.max(0, t / seconds))) / 1000, text: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }; }
 // Where the tune climbs by one or two half tones, a koto player can pluck once and push the string (押) to reach the second note. About one such place every six seconds becomes a push; the tune stays the same. With one hand it is a long press, otherwise the koto does it.
 export const EVERY = 6, APART = 1.5, HARD = 9;      // strings 11 to 13 are very hard to push on a real koto, so our songs do not ask for it; seconds between two pushes, and between a push and a harmonic: both belong to the left hand

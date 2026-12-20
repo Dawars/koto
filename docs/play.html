@@ -51,6 +51,7 @@
         <p class="keys" id="total" hidden></p><p class="keys" id="menuOthers" hidden></p>
       </div>
       <div class="col"><fieldset class="songs" id="songs"><legend data-t="menu.song">Song</legend></fieldset><fieldset class="levels" id="levels"><legend data-t="menu.level">Level</legend></fieldset>
+        <label class="check read"><input type="checkbox" id="slowMode"><span><span data-t="menu.slow">Practice slowly</span><small data-t="menu.slowText">The song plays at 60% of its speed. No petals and no best score, and you cannot fail.</small></span></label>
         <label class="check read"><input type="checkbox" id="readMode"><span><span data-t="menu.read">Play from the numbers</span><small data-t="menu.readText">No blossoms on the strings. The numbers of the strings pass in a line, as in koto notation.</small></span></label></div>
     </div>
     <div class="menu dress" id="dress" hidden>
@@ -129,7 +130,7 @@
     </dialog>
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="petalLine"></p><div class="days" id="days" role="img" hidden></div><p class="keys" id="doneOthers" hidden></p>
-      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry" data-t="done.retry">Play again</button><button type="button" id="dareMake" data-t="done.dare">Challenge a friend</button><button type="button" id="shareScore"></button><button type="button" id="other" data-t="done.other">Menu</button></div>
+      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry" data-t="done.retry">Play again</button><button type="button" id="slower" data-t="menu.slow">Practice slowly</button><button type="button" id="dareMake" data-t="done.dare">Challenge a friend</button><button type="button" id="shareScore"></button><button type="button" id="other" data-t="done.other">Menu</button></div>
       <button type="button" id="concertsHint" hidden></button>
     </div>
     <div class="menu box" id="dare" role="dialog" aria-labelledby="dareTitle" hidden>

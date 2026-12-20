@@ -110,9 +110,15 @@ for (const p of SONGS.slice(1)) { const last = [], hit = p.notes.slice().sort((a
   const low = play('sakura', 'easy', .45), mid = play('sakura', 'easy', .5);
   ok(!through(.499) && through(.5) && low.bloom < .5 && low.kept === low.toHold && low.toHold > 0 && got(low).join() === '' && got(low, { read: true }).join() === '' && got(low, { ear: true }).join() === 'ear' && got(mid).includes('end') && got(mid).includes('skill'), `under half in bloom no petal is given, also when every long note was held (${Math.round(low.bloom * 100)}%: none, ${Math.round(mid.bloom * 100)}%: ${got(mid)})`);
   ok(songsPassed([]) === 0 && songsPassed(['sakura easy', 'sakura normal', 'kagome easy']) === 2 && songsPassed(pass(pass(pass([], 'sakura', 'easy'), 'kagome', 'easy'), 'hotaru', 'normal')) === 3, 'songs passed are counted once each, whatever the level');
-  ok(/low = !demo && !R && !through\(g\.bloom\), lax = low && \$\('details'\)\.checked, failed = low && !lax/.test(page) && /g\.points > best && !demo && through\(g\.bloom\)/.test(page) && /if \(through\(g\.bloom\) \|\| lax\) \{ petals\.passed = pass\(/.test(page) && /\$\('retry'\)\.classList\.toggle\('main', failed\)/.test(page), 'a failed try sets no best score and no stop on the path, and "Play again" is its main button');
+  ok(/low = !demo && !R && !slow && !through\(g\.bloom\), lax = low && \$\('details'\)\.checked, failed = low && !lax/.test(page) && /g\.points > best && !demo && !slow && through\(g\.bloom\)/.test(page) && /if \(through\(g\.bloom\) \|\| lax\) \{ petals\.passed = pass\(/.test(page) && /\$\('retry'\)\.classList\.toggle\('main', again\)/ .test(page) && /again = failed \|\| slow && !through/.test(page), 'a failed try sets no best score and no stop on the path, and "Play again" is its main button');
   ok(got(low, { lax: true }).includes('end') && !got(low, { lax: true }).includes('bloom'), 'in debug mode a try under half passes all the same');
   ok(/leftHand = \(\) => !st\.one && \(tricks\.has\('push'\) \|\| !!st\.rival\?\.left \|\| st\.song === 'usagi' \|\| songsPassed\(petals\.passed\) >= 3\)/.test(page), 'the left hand becomes the player\'s at Usagi or after three songs passed, not after three starts');
+}
+{ // practice, slower
+  const { slowed, SLOWLY } = await import('../game-core.js'), page = readFileSync(new URL('../play.js', import.meta.url), 'utf8');
+  ok(SONGS.every(p => ['easy', 'normal', 'full'].every(l => { const a = chart(p, l), b = slowed(a); return b.slow && !a.slow && b.blossoms === a.blossoms && Math.abs(b.speed / a.speed - SLOWLY) < 1e-9; })), 'practice has the same blossoms as the song, at 60% of its speed');
+  const late = c => { const g = new Game(c), b = g.c.blossoms[0], w = .15 * c.speed; return g.tap(b.lane, b.t + w) === b; }; ok(late(chart(SONGS[0], 'easy')) && late(slowed(chart(SONGS[0], 'easy'))), 'a tap may be just as many milliseconds late');
+  ok(/if \(!demo && !slow\) \{ const r = add\(/.test(page) && /st\.slow && !st\.rival \? slowed/.test(page), 'practice earns nothing, and a challenge is always played at full speed');
 }
 { // a keyboard plugged in: the rings name the piano keys
   const { noteNames, rowNames, keyNames } = await import('../midi.js'), hira = SONGS[0].tuning.strings, names = noteNames(hira), all = SONGS.map(p => noteNames(p.tuning.strings));

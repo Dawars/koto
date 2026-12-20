@@ -763,6 +763,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A store where petals are spent. First it sells an auto tuner that skips the tuning. This replaces "no shop". Price and rules in section 6 are a proposal |
 | 20 December 2026 | Days in a row are counted, under the name "Keep practicing". Each day has its own phrase that no other day has. This replaces "no streak count" |
 | 20 December 2026 | Skins for "Your koto" are unlocked in the store with petals |
+| 20 December 2026 | "Practice slowly": any song at a slower speed, built at 60%. It counts for nothing and cannot fail |
+| 20 December 2026 | The separate lesson for the scrape is removed; the warm-up before its first song teaches it |
 
 **Open**
 

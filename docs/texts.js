@@ -54,6 +54,8 @@ export const EN = {
   'dress.tryingOn': 'Only tried on. Petals to spend: {n}',
   'dress.trying': '{kind}: {name}',      // such as "Bridges: Gold", followed by the button store.buy or store.more
   'store.done': 'Done',
+  'menu.slow': 'Practice slowly',
+  'menu.slowText': 'The song plays at 60% of its speed. No petals and no best score, and you cannot fail.',
   'menu.read': 'Play from the numbers',
   'menu.readText': 'No blossoms on the strings. The numbers of the strings pass in a line, as in koto notation.',
   'menu.newScale': 'new scale',
@@ -217,6 +219,8 @@ export const EN = {
   'done.best': 'A new best score.',
   'done.great': 'Beautifully played.',
   'done.fine': 'The tune comes through nicely.',
+  'done.slow': 'Practice at a slower speed: nothing is counted.',
+  'done.fullSpeed': 'Now at full speed',
   'done.low': 'Listen to it once, then try again.',
   'done.notYet': 'Not yet',
   'done.need': 'Your branch is {pct}% in bloom. A song counts from half in bloom.',
