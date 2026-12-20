@@ -45,7 +45,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
         <p class="lead" data-t="menu.lead">Tap each blossom as it reaches its ring. Every one you catch helps your branch bloom.</p>
         <div class="go"><button type="button" class="main" id="start" data-t="menu.start">Start</button><button type="button" id="watch" data-t="menu.watch">Listen first</button></div>
         <button type="button" class="quiet" id="allSongs" data-t="first.all" hidden>All songs</button>
-        <div class="go"><button type="button" id="learn" data-t="menu.learn">Learn how</button><button type="button" id="free" data-t="menu.free">Free play</button><button type="button" id="daily" data-t="menu.daily">Keep practicing</button></div>
+        <div class="go"><button type="button" id="pathOpen" data-t="path.title">Your path</button><button type="button" id="learn" data-t="menu.learn">Learn how</button><button type="button" id="free" data-t="menu.free">Free play</button><button type="button" id="daily" data-t="menu.daily">Keep practicing</button></div>
         <div class="go"><button type="button" id="style" data-t="menu.style">Your koto</button><button type="button" id="setOpen" data-t="menu.settings">Settings</button><button type="button" id="scenesOpen" hidden data-t="menu.scenes">Test scenes</button></div>
         <p class="keys" id="keys" data-t="menu.loading">Loading the game…</p>
         <p class="keys" id="home" hidden data-t="menu.home">To play in full screen, turn your phone sideways. Or add the game to your Home Screen: hold your finger on the address, tap Share, then “Add to Home Screen”.</p>
@@ -57,6 +57,11 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       <div class="col"><fieldset class="songs" id="songs"><legend data-t="menu.song">Song</legend></fieldset><fieldset class="levels" id="levels"><legend data-t="menu.level">Level</legend></fieldset>
         <label class="check read"><input type="checkbox" id="slowMode"><span><span data-t="menu.slow">Practice slowly</span><small data-t="menu.slowText">The song plays at 60% of its speed. No petals and no best score, and you cannot fail.</small></span></label>
         <label class="check read"><input type="checkbox" id="readMode"><span><span data-t="menu.read">Play from the numbers</span><small data-t="menu.readText">No blossoms on the strings. The numbers of the strings pass in a line, as in koto notation.</small></span></label></div>
+    </div>
+    <div class="menu box path" id="path" role="dialog" aria-labelledby="pathTitle" hidden>
+      <div class="head"><h2 id="pathTitle" data-t="path.title">Your path</h2><p id="pathCount"></p></div>
+      <ol id="stops"></ol>
+      <div class="stop"><div role="status"><p id="stopName"></p><p id="stopText"></p></div><div class="go"><button type="button" class="main" id="pathGo" data-t="path.go">Continue</button><button type="button" id="pathBack" data-t="path.back">Back</button></div></div>
     </div>
     <div class="menu dress" id="dress" hidden>
       <h2 data-t="dress.title">Your koto</h2>

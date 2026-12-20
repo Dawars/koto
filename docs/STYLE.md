@@ -53,6 +53,12 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 - New petals are named in red under the title, in place of the usual praise.
 - Two rows of buttons: what to do next, then underlined words for everything else. At most one offer at a time: new skins or a concert, not both. In a window under 355 points the skins wait for the next result.
 
+## Your path
+
+- One line with all its stops in one view, five in a row (three on a narrow window), turning at the end of each row: pink and solid as far as the player has come, dotted for what is left.
+- A stop is a round plate with the flower of its song, each petal pink once it is collected, and "3/5" below for those who do not want to count. Played: an ink outline and a tick. Next: a red ring. Still to come: a dashed outline, but it can be played, because nothing is locked.
+- Tapping a stop only chooses it. The panel below says what it is, or which petals are missing, and has the one red button.
+
 ## Icons and pictures
 
 - Almost none. Where one helps, it is a line drawing in the ink colour, 2 to 2.4 points thick, with round ends.
