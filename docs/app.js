@@ -150,7 +150,7 @@ cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', 
 
 // ---- keyboard ----
 let bent = -1;
-const bendKey = e => { bent = state.sel; endGesture(bent); const semis = e.code === 'ArrowDown' ? -1 : e.shiftKey ? 2 : 1; held.set(bent, { x: (X(state.L[bent]) + X(GEOM.total)) / 2, semis }); press(bent, semis); };
+const bendKey = e => { bent = state.sel; endGesture(bent); const semis = e.code === 'ArrowUp' ? -1 : e.shiftKey ? 2 : 1; held.set(bent, { x: (X(state.L[bent]) + X(GEOM.total)) / 2, semis }); press(bent, semis); };
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.target.matches('select') || (e.code.startsWith('Arrow') && e.target.matches('input'))) return;   // arrows belong to a focused slider or switch
   const s = CODES.indexOf(e.code);

@@ -134,8 +134,8 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 
 | Left thumb | What happens | PC |
 |---|---|---|
-| Press and hold | Push: the note rises and stays up until you let go | Space |
-| Swipe to the right | Pull: the note sinks, and comes back when you let go | → |
+| Press and hold | Push: the note rises and stays up until you let go | ↓ or Space |
+| Swipe to the right | Pull: the note sinks, and comes back when you let go | ↑ or → |
 | Slide up or down while holding | Deeper or lighter push, only in its own exercise | ↑ ↓ |
 
 - **You make the second note.** In Usagi the pushed note is part of the tune. With the left hand it sounds when you press, so its timing is yours. Press near the moment when the tail rises and hold it to its end for the bonus. Without a push that note is missing, as now.
@@ -150,8 +150,8 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 | 1b. Long note | Tap and stay down | Hold the key or the mouse button | Pink tail, as long as the note | Long tail? Hold until it ends. | Bonus for holding to the end | Sakura (13 on Easy) |
 | 2. Slide, 流し爪 / 引き連 | Swipe across the strings | Drag, or roll along the keys | Ribbon across the strings | Sweep across, along the ribbon. | Start in time, right direction, most strings touched | Sakura, one added at the end, then Kagome Kagome |
 | 3. Two together, 合せ爪 | Thumb and index finger of the right hand | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | The first song on Normal. Built |
-| 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then space | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
-| 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
+| 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then ↓ | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
+| 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then ↑ | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
 | 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold space, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | Space with ↑ ↓ | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
 | 8. Harmonic | The left hand rests in the middle of the string, the right one taps its ring | Space bar and the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time and string of the right hand, place of the left | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
