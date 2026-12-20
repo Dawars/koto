@@ -11,7 +11,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Test with five friends on their own phones
 - [ ] Challenge links, to try with a friend: does the card show in a real chat app, does the link survive being pasted, is the pale ring of the friend visible enough on a phone? Built: the whole performance in the link, the friend's catches as pale rings, "300 ahead", both results, "Send it back" with the games won
 - [ ] Challenge links, later: the friend's own small branch beside yours, one line after every phrase, "Pass the phone" for two to four players, a hint when Bluetooth lags (plan, section 7)
-- [ ] Record your own song in free play and send it inside the link: listen, play it as a level, answer (plan, section 7)
+- [ ] Your own song, the rest: keep several under "My songs" in the browser, record pushes, pulls, scrapes and tremolos too (today only plucks and harmonics), a code to scan, and a second part on top once duets exist (plan, section 7). Built: record in free play, play it back, name it, send it in a link; the friend listens, plays it as a level and answers with a song of their own (`docs/own-song.js`)
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
 - [ ] More scenes for single songs: fireflies (Hotaru no Hikari), boats (Sōran Bushi), train (Tetsudō Shōka), shrine gate (Tōryanse), snow (Ode to Joy). Built: the moon night with lanterns for Usagi and the castle ruin for Kōjō no Tsuki, shown full screen before the song and behind the result (`docs/looks.js`; plan, section 6)
 - [ ] Look at the moon night on a real phone: are the red crests easy to tell from the green tremolo for colour-blind players, and are the lanterns bright enough?
@@ -52,7 +52,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 ## 4. Ready to ship
 - [ ] Try it on real phones and in Safari, Firefox, Chrome and Edge
 - [ ] With a real screen reader (VoiceOver, TalkBack): go through the menu, one song and the result. And a colour-blind check of the technique colours by somebody who sees that way, or with a simulator. Contrast, names of all controls and keys for everything are checked by `test/access.test.mjs`
-- [ ] First load on a slow connection: time it on a real phone with a throttled network. Measured here: the menu shows at once, because it stands in the page itself, and works after 176 kB (packed) in 37 scripts that are all asked for at once; the 3D body (1.7 MB) and the glow (0.36 MB) come while the menu is already there
+- [ ] First load on a slow connection: time it on a real phone with a throttled network. Measured here: the menu shows at once, because it stands in the page itself, and works after 174 kB (packed) in 37 scripts that are all asked for at once; the 3D body (1.7 MB) and the glow (0.36 MB) come while the menu is already there
 - [ ] On a real phone: install the game from the browser's menu, then start it in flight mode. Built and tried on a computer with the server stopped: the menu and a whole song come from the kept copy (`sw.js`, `manifest.webmanifest`)
 - [ ] A test that clicks through the real page. It needs a browser driver such as Playwright, which would be the project's first package. The other tests now run on every push (`.github/workflows/test.yml`); look at the first run on GitHub
 - [ ] Choose a licence. Without one nobody may reuse the code. List credits and sources
