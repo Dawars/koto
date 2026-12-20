@@ -135,8 +135,6 @@ export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind]
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
 // How loud a tap sounds that catches nothing at time t: like the blossom nearest to it. A wrong string is heard as clearly as the right one.
 export const loudAt = (c, t) => c.blossoms.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a, c.blossoms[0] ?? { t: 0, notes: [] }).notes[0]?.vel ?? .62;
-// The left hand bends the string it lies on. A thumb on a small screen may be up to two strings off the golden blossom, a mouse one; on Easy the whole left half counts.
-export const onString = (c, s, at, touch) => at === undefined || c.level === 'easy' || Math.abs(s - at) <= (touch ? 2 : 1);
 export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
 // How far to the next step of the points: small petals beside the number, 0 to 10. At ×4 all of them are full.
