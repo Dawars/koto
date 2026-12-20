@@ -57,10 +57,10 @@ const inSight = ({ end, path }) => end !== 'off the koto' && path.at(-1)[0] > .1
 const UP = .26, REST = 2.6, BACK = .3, TOO_SOON = .6, blend = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u), spun = ([X, Y, Z], a) => { const c = Math.cos(a), s = Math.sin(a); return [X.map((v, i) => v * c + Z[i] * s), Y, Z.map((v, i) => v * c - X[i] * s)]; };
 // flyAt: when it comes off, in seconds of the song c.
 export const flyAt = c => { const b = c.blossoms.at(-1); return b?.slide && (b.state === 'perfect' || b.state === 'good') ? b.t + b.slide.end / 2 : c.seconds; };
-// s: the string the hand is at. done: the pick is on again, or the player went on. Seconds: UP into the air, then the fall, REST on the strings, BACK to the hand.
-export function flight({ stage, sound, say, calm, touch, seen, done, s = 6, ring = () => {}, late = () => 0, view = loose3d, rnd = Math.random }) {
+// s: the string the hand is at, or from: the very place. done: the pick is on again, or the player went on. Seconds: UP into the air, then the fall, REST on the strings, BACK to the hand.
+export function flight({ stage, sound, say, calm, touch, seen, done, s = 6, from = null, ring = () => {}, late = () => 0, view = loose3d, rnd = Math.random }) {
   const L = [...stage.L], gl = view(), due = new Set(), later = (f, sec) => { const id = setTimeout(() => { due.delete(id); f(); }, sec * 1000); due.add(id); }; let drop; for (let i = 0; i < 12 && !(drop && inSight(drop)); i++) drop = dropTsume({ x: .23 + .05 * rnd(), y: stringAcross(6) + .05 * (rnd() - .5), up: .06, lengths: L, rnd });      // one fall in five or so leaves the koto: then another one is taken, so that it ends left of the rings, where no button covers it
-  const start = performance.now(), wait = late() / 1000, t0 = start + wait * 1000, flies = calm ? 0 : UP + drop.t, home = onString(s, L[s], .145), hand = [home[0], home[1], home[2] + .03]; let away = 0, over = false;
+  const start = performance.now(), wait = late() / 1000, t0 = start + wait * 1000, flies = calm ? 0 : UP + drop.t, home = from ?? onString(s, L[s], .145), hand = [home[0], home[1], home[2] + (from ? 0 : .03)]; let away = 0, over = false;
   const hits = calm ? drop.hits.slice(-1).map(([, ...h]) => [0, ...h]) : drop.hits; sound.later({ type: 'add', notes: hits.map(([t, k, v, x]) => ({ type: 'hit', s: k, speed: Math.min(1.5, v), opt: { at: Math.max(.012, x - GEOM.headX) }, t: (calm ? 0 : UP) + t })) }); for (const [t, k] of hits) if (k < 13) later(() => ring(k), wait + (calm ? 0 : UP) + t);
   say(tr('pick.flew') + (seen('pick') ? tr('join.text') + tr(touch ? 'pick.on.touch' : 'pick.on.mouse') : ''));
   const end = () => { if (over) return; over = true; say(''); done(); }, me = {
