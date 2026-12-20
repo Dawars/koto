@@ -60,9 +60,9 @@ ${rigid ? 'struct Two { @location(0) c: vec4f, @location(1) k: vec2f };      // 
   let flat_ = cross(dpdx(i.w), dpdy(i.w)); let round = dot(i.n, i.n) > .01; var n = normalize(select(flat_, i.n, round)); let v = normalize(t.eye.xyz - i.w); if (dot(n, v) < 0.) { n = -n; }${rigid ? ' if (i.r.w > .5 && n.z > .6) { n = normalize(vec3f(0., 4.6 * i.r.y, 1.)); }      // the still koto: the true arch instead of flat tiles' : ''}
   let sun = normalize(vec3f(-.45, .35, .85)); let l = .34 + .75 * max(dot(n, sun), 0.) + .25 * pow(max(dot(n, v), 0.), 3.); let lit = select(l, mix(l, 1.05, .4), round); let shine = pow(max(dot(n, normalize(sun + v)), 0.), 36.) * select(skin[1].y * i.r.w, skin[3].w, round);
   let figure = mix(1., max(1. + (grain(i.r.xyz) - 1.) * skin[1].x, .2), i.r.w);
-  let at = vec2f((skin[2].y - i.r.x) / (skin[2].y - skin[2].x), .5 + .5 * i.r.y / skin[2].z); let edge = fwidth(at) + .004; let inside = smoothstep(vec2f(0.), edge, at) * smoothstep(vec2f(0.), edge, 1. - at);
+  let at = vec2f((skin[2].y - i.r.x) / (skin[2].y - skin[2].x), .5 + .5 * i.r.y / skin[2].z); let inside = smoothstep(0., fwidth(at.x) + .004, at.x);
   var raw = mix(i.c, skin[0].xyz, i.r.w) * figure; if (skin[5].w > 0. && skin[1].w > 0.) { raw = mix(raw, gilt(raw, i.r.xyz, strewn(i.r.xyz), l), skin[1].w * i.r.w); }
-  let pic = textureSample(art, smooth_, at) * inside.x * inside.y * step(.03, i.r.z) * step(.5, abs(n.z)) * i.r.w * skin[1].z; let own = raw * (1. - pic.a) + pic.rgb * mix(1., figure, .2);                                  // the colours are light on the wood, so the grain stays visible in them
+  let pic = textureSample(art, smooth_, at) * inside * i.r.w * skin[1].z; let own = raw * (1. - pic.a) + pic.rgb * mix(1., figure, .2);                                  // the colours are light on the wood, so the grain stays visible in them
   ${rigid ? 'var seen = own * lit + shine; if (skin[5].w > 0.) { seen = own * lit * (1. - bounce(i.r.xyz, n, v, skin[5].w * i.r.w).z) + shine * (1. - i.r.w); } return Two(vec4f(pow(seen, vec3f(1. / 2.2)), 1.), vec2f((.16 + .62 * l) * figure / 1.4, 1.) * i.r.w); }' : 'let a = i.g.w * t.tint.w; let c = own * lit * (1. - .45 * a) + i.g.xyz * a * (.16 + .62 * l) * figure + shine; return vec4f(pow(c, vec3f(1. / 2.2)), 1.); }'}
 struct L { @builtin(position) p: vec4f, @location(0) c: vec4f, @location(1) @interpolate(linear) e: f32, @location(2) @interpolate(flat) h: f32 };
 fn place(k: u32, s: u32, side: u32) -> vec4f { let q = S[k]; let end = select(shift(N[s].z), shift(N[s].w), side == 1u); return vec4f(q.xyz + mix(end, perch(s), q.w), 1.); }
@@ -82,7 +82,7 @@ ${rigid ? `// The game's koto stands still, so it is drawn once, carefully, and 
 struct Facts { @location(0) m: vec4f, @location(1) f: vec4f };      // m: sideways, up, how much, place along the koto; f: lean x, y, how much gold, place across
 @fragment fn facts(i: O) -> Facts {
   var n = normalize(cross(dpdx(i.w), dpdy(i.w))); let v = normalize(t.eye.xyz - i.w); if (dot(n, v) < 0.) { n = -n; } let top = step(.6, n.z); if (n.z > .6) { n = normalize(vec3f(0., 4.6 * i.r.y, 1.)); } let o = strewn(i.r.xyz);
-  let at = vec2f((skin[2].y - i.r.x) / (skin[2].y - skin[2].x), .5 + .5 * i.r.y / skin[2].z); let pic = textureSample(art, smooth_, at).a * step(0., min(min(at.x, at.y), min(1. - at.x, 1. - at.y))) * skin[1].z;
+  let at = vec2f((skin[2].y - i.r.x) / (skin[2].y - skin[2].x), .5 + .5 * i.r.y / skin[2].z); let pic = textureSample(art, smooth_, at).a * step(0., at.x) * skin[1].z;
   return Facts(vec4f(bounce(i.r.xyz, n, v, skin[5].w), i.r.x), vec4f(.5 + .7 * lean(o, n, v, normalize(vec3f(-.45, .35, .85))), o.z * skin[1].w * (1. - pic) * (.3 + .7 * top), .5 + 4. * i.r.y)); }
 @fragment fn none() -> Facts { return Facts(vec4f(0.), vec4f(0.)); }
 struct Air { way: vec4f, more: vec4f, ring: array<vec4f, 4> };      // way: where the light has swayed to, and what that does to the flakes; more: seconds, pixels per point; ring: how strongly each string sounds

@@ -1,6 +1,6 @@
 // How the player's koto looks: the wood, a picture on its right end, the bridges and the strings. Some are bought with petals in the store: those with a price in GOODS (progress.js), the others are free. Everything is drawn here; a player's own picture stays in their browser.
 import { jiCurve } from './ji-shape.js';
-export const ART = { W: 352, H: 1024, x: [.003, .077], y: .113 };               // picture in pixels, and where it lies: metres from the right end, half its width across
+export const ART = { W: 378, H: 1024, x: [0, .087], y: .1177 };               // picture in pixels, and where it lies: metres from the right end, half its width across. It covers all the wood from under the end bridge to the edges, and runs on over them down the sides
 // kind: how the board is cut from the log. grain: how strong the figure is. shine: polish. coat: a polished coat that mirrors the sky (lacquer.js). dust: gold flakes strewn into the lacquer.
 export const WOODS = {
   flat: { name: 'Flat cut', kind: 0, rgb: [.27, .118, .046], grain: 1, shine: .04, swatch: 'repeating-radial-gradient(ellipse 60% 26% at 10% 50%, #a9703f 0 5px, #7e4c28 6px 7px)' },
