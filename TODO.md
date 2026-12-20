@@ -31,7 +31,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] The "Red" bridges look pale pink on the koto, because their shine is strong (`BRIDGES` in `docs/skins.js`). Compare with the small picture in the store
 - [ ] Skins on the result page: is the first time (4 petals) right, and is every 6 petals too often? (`SHOW` in `docs/progress.js`)
 - [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
-- [ ] Try the left hand on a real phone: is the left half of the screen the right place for the thumb, is the lower corner large enough while a harmonic waits, and are 0.35 seconds around the rise of the tail a fair window? Built for fingers, mouse and keys (space pushes, → pulls)
+- [ ] Try the left hand on a real phone: is the left half of the screen the right place for the thumb, is the lower corner large enough while a harmonic waits, and are 0.35 seconds around the rise of the tail a fair window? Built for fingers, mouse and keys (↓ pushes, ↑ pulls)
 - [ ] Try on a real phone: the slide across the strings (is 70% of them the right limit, does string 13 at the lower edge start it?) and the tremolo with two fingers (is there room for index and middle finger three strings apart?). Listen to both. Built: slides in Sakura, Kagome Kagome and "Sakura, long", two-finger tremolos in Sōran Bushi and "Sakura, long"
 - [ ] Rounds (plan, section 3): all open songs in all regions unlock the next techniques, then the player goes through the regions again with them. Five rounds from the songs we have. Built: the map with a path for each region
 - [ ] New folk songs to fill the regions, own arrangements of the old tunes: Saitarō Bushi and Aizu Bandaisan (North), Kokiriko Bushi (Centre), Konpira Fune Fune (Inland Sea), Kuroda Bushi and Itsuki Lullaby (Kyūshū), Tinsagu nu Hana and Asadoya Yunta with an Okinawan tuning
@@ -40,6 +40,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
+- [ ] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo. Space may be held from any time on (key table in the plan, section 4)
 - [ ] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
 - [ ] A push or pull held before the pluck bends the note from its first moment (plan, section 4)
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand

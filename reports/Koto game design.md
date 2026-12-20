@@ -11,7 +11,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 **Five decisions**
 
 1. **Let a newcomer play first and tune second.** The first visit starts with a string to tap, not a menu. Tuning comes after the first phrase, with one bridge instead of three. Every later scale keeps its card and mandatory tuning.
-2. **Collect scales and techniques, at most one or two new things per song.** Until a technique is taught, the koto plays it by itself. The left half of the phone screen (the space bar on a PC) becomes the left hand.
+2. **Collect scales and techniques, at most one or two new things per song.** Until a technique is taught, the koto plays it by itself. The left half of the phone screen (keys on a PC) becomes the left hand.
 3. **Compete by link, not by leaderboard.** The link holds the whole performance. The friend plays against its ghost and sends a link back. No server, no accounts.
 4. **Make the score honest before anyone competes.** Today, tapping everywhere gives a branch in full bloom.
 5. **Bring people back with mastery and a daily phrase, not with guilt.** Each song has five petals to earn. Days in a row are counted, but a missed day takes nothing else away and is never mentioned.
@@ -26,7 +26,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 | 3. Challenge link | Replay in the link, ghost, results side by side, text result, send back | new `replay.js`, `game-core.js`, `game-stage.js`, `play.js`, new pages in `docs/c/` | large |
 | 3b. Your own song | Record in free play, play it back, name it, send it as a link. The friend can listen or play it (section 7) | `replay.js` from step 3, `play.js`, `game-core.js` | medium |
 | 4. Petals, song order, tuning by ear | Five marks per song, songs ask only for what was taught. Tuning with two strings and no blossoms (section 5) | `game-core.js`, `play.js`, `play.css`, `tuning.js` | medium |
-| 5. Long notes, push and pull | Seals, cards and exercises for techniques. Long notes have a tail and are held. The left half of the phone screen, or the space bar, pushes. Swiping right there pulls | `play.js`, `game-core.js`, `game-stage.js`, `tutorial.js`, `koto-engine.js`, `light-sound.js` | medium |
+| 5. Long notes, push and pull | Seals, cards and exercises for techniques. Long notes have a tail and are held. The left half of the phone screen, or the key ↓, pushes. Swiping right there pulls | `play.js`, `game-core.js`, `game-stage.js`, `tutorial.js`, `koto-engine.js`, `light-sound.js` | medium |
 | 6. Slides and pairs | Two techniques for the right hand. Slides in both Sakura versions and Kagome Kagome | same as step 5, note lists | medium |
 | 7. Duets | A second koto plays the other part (section 8) | `game-core.js`, `light-sound.js`, `game-stage.js`, `play.js`, new note lists | medium |
 | 8. Advanced techniques | Pushing before the pluck, harmonics, exact depth, scrape, tremolo, vibrato last | same as step 5, new note lists | large |
@@ -196,13 +196,30 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 
 **What real students learn first.** A Hiroshima comparison of Japanese school textbooks lists the order: parts, bridges, picks, tuning, posture, plucking with the thumb. In one book, exercises and Sakura come next, then pushing (押し手), then "Kōjō no Tsuki" ([list 1](https://www.pref.hiroshima.lg.jp/uploaded/attachment/395150.pdf)). Another list continues with pushing, two strings together (合せ爪), the back of the pick (スクイ爪) and pizzicato ([list 2](https://www.pref.hiroshima.lg.jp/uploaded/attachment/34691.pdf)) [S]. Harmonics, pull and vibrato are not named in those lists, so their place below is my judgement.
 
-**Right hand plucks, left hand bends.** This is the rule on a real koto, and it becomes the rule of the game. The phone lies sideways and the rings are on the right. From the song that first needs it, the left half of the screen stops plucking and becomes the left hand. Its lower corner, where the thumb rests, has a faint tint. On a PC it is the space bar, so somebody with a mouse plucks with the right hand and pushes with the left. The player does not have to find the right string there: the song knows which one is meant, and in free play it is the string plucked last.
+**Right hand plucks, left hand bends.** This is the rule on a real koto, and it becomes the rule of the game. The phone lies sideways and the rings are on the right. From the song that first needs it, the left half of the screen stops plucking and becomes the left hand. Its lower corner, where the thumb rests, has a faint tint. On a PC it is a key, so somebody with a mouse plucks with the right hand and pushes with the left. The player does not have to find the right string there: the song knows which one is meant, and in free play it is the string plucked last.
 
 | Left thumb | What happens | PC |
 |---|---|---|
-| Press and hold | Push: the note rises and stays up until you let go | ↓ or Space |
-| Swipe to the right | Pull: the note sinks, and comes back when you let go | ↑ or → |
-| Slide up or down while holding | Deeper or lighter push, only in its own exercise | ↑ ↓ |
+| Press and hold | Push: the note rises and stays up until you let go | ↓ |
+| Swipe to the right | Pull: the note sinks, and comes back when you let go | ↑ |
+| Slide up or down while holding | Deeper or lighter push, only in its own exercise | To be decided |
+
+**One set of keys, in songs and in free play.** Decided on 20 December 2026: a key does the same everywhere.
+
+| Key | Technique |
+|---|---|
+| The key of a string | Pluck |
+| Space held, and the key of a string | Harmonic |
+| ↓ held | Push |
+| ↑ held | Pull |
+| ← | Scrape |
+| ← → ← → | Tremolo |
+
+- **Until this is built** the space bar pushes in free play, as ↓ does, and only H makes harmonics there. In songs the space bar makes harmonics when a white blossom is in sight, and pushes otherwise [C].
+- **Space stays down.** One press is enough for any number of harmonics in a row, however early it comes. Today that works only if the space bar goes down while a white blossom is in sight, about 1.9 seconds ahead. In a test in Mushi no Koe, space pressed in time and held caught every harmonic, also after a gap of six seconds. Pressed 0.7 seconds too early, it caught none of the first seven [C].
+- **In a song** the blossom decides: while space is held, white blossoms are harmonics and pink ones sound normal, as today [C]. In free play every string plucked while space is held is a harmonic.
+- **The slide keeps ↑ and ↓** while an orange ribbon is due, as today. No push or pull is asked for at that moment [J].
+- **H** may keep working, but the texts name only the space bar [J].
 
 - **Every pluck sounds, right or wrong.** Decided on 20 December 2026: a tap on the wrong string, too early or too late plays the string that was touched, as loud as the notes of the tune. Until then such a tap sounds at about a third of the strength [C]. The judging stays the same: it is still a wrong tap. A harmonic touched beside its mark stays dull, but not quieter.
 - **The left hand may be there first.** Decided on 20 December 2026: if it already pushes or pulls when the string is plucked, the note is bent from its first moment, however long the hand has been waiting. Until this is built, a push less than 0.35 seconds early bends the note just after the pluck; an earlier push, and every early pull, does nothing [C]. Proposal for the details [J]:
@@ -223,10 +240,10 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | 3. Two together, 合せ爪 | Thumb and index finger of the right hand | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | The first song on Normal. Built |
 | 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then ↓ | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then ↑ | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
-| 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold space, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
-| 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | Space with ↑ ↓ | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
+| 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold ↓, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
+| 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | To be decided | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
 | 8. Harmonic | The left hand rests in the middle of the string, the right one taps its ring | Space bar and the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time and string of the right hand, place of the left | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
-| 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap space again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
+| 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap ↓ again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
 | 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
@@ -283,7 +300,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
   - The left hand may come early and stay. If one hand follows the other within 0.15 seconds, that counts too. The moment of the right hand is judged.
   - A resting finger also covers the strings beside it. In Mushi no Koe harmonics come every 0.34 seconds and jump between neighbouring strings [C], too fast for a finger to hop.
   - A right hand without the left one is not a wrong tap. The note can still be caught until its time is over.
-  - On a computer the space bar is the left hand, as for the push. With the mouse: click the mark, then the string on the right within two seconds. On a piano keyboard the bend wheel is the left hand.
+  - On a computer the space bar is the left hand that touches; ↓ and ↑ push and pull. With the mouse: click the mark, then the string on the right within two seconds. On a piano keyboard the bend wheel is the left hand.
   - "Play with one hand" keeps the single press.
   - Whoever learned harmonics with one press sees the new exercise once, before the next song with them.
   - To try on a real phone: do the hands hide too much, and is Mushi no Koe still playable?
@@ -297,7 +314,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 **Zigzag: tremolo with the right hand.** The right hand moves back and forth, and the koto plays the fast strokes. They sound as long as the hand keeps moving. Every time the koto draws another variant (how it swells, its pace and colour), so no two tremolos are alike. Built and in the game, with three places in Sōran Bushi and a short exercise. On Easy the koto plays them [C].
 
 - **Telling it apart.** In songs the green blossom decides. In free play, one way to the left is a scrape, and turning back within 0.6 seconds starts a tremolo. Across the strings, two quick turns over at most about two strings are a tremolo, anything wider is a slide [C].
-- **On a keyboard,** → is planned for the pull and ← → by turns is the tremolo. In songs the blossom decides. For free play this needs an answer when the pull is built.
+- **On a keyboard** ← → by turns is the tremolo and ← alone the scrape, see the key table above.
 
 **Tremolo on two strings: two fingers, not one.** One finger cannot play a tremolo across several strings, so every string gets its own finger [decided]. A printed solo arrangement for koto shows how far this goes in real life [S]:
 
@@ -971,6 +988,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
 | 20 December 2026 | The game has no singing. Pieces that need a singer are left out, or only their instrumental parts are used |
 | 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
+| 20 December 2026 | The keys are the same in songs and in free play: space with a string is a harmonic, ↓ pushes, ↑ pulls, ← scrapes, ← → by turns is a tremolo. Space can stay down for several harmonics (section 4). The space bar no longer pushes |
 | 20 December 2026 | The castle ruin behind Kōjō no Tsuki must look like a Japanese castle (section 6) |
 | 20 December 2026 | Wrong and badly timed taps sound as loud as right ones. A push or pull that is already held bends the note from the pluck on (section 4) |
 | 20 December 2026 | Techniques unlock in rounds: all open songs in all regions have to be played, then the next techniques open and the player goes through the regions again with them. The sorting into five rounds and the rules, such as help after three failed tries, are a proposal (section 3) |
