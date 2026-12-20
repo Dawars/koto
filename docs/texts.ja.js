@@ -550,7 +550,7 @@ const JA = {
   'art.none': '木のまま', 'art.blossom': '桜', 'art.waves': '波', 'art.moon': '月', 'art.maple': 'もみじ', 'art.fuji': '山', 'art.wisteria': '藤', 'art.cranes': '鶴', 'art.koi': '鯉', 'art.geese': '州浜に雁', 'art.pine': '松風', 'art.sleeves': '襲の袖', 'art.hemp': '麻の葉の布', 'art.arrows': '矢絣の布', 'art.brocade': '金襴', 'art.own': '自分の画像',
   // ---- scenes ----
   'dress.scene': '景色',
-  'dress.push': '琴を横に動かすと全体が見え、¦上下に動かすと光の映り方が変わります。',
+  'dress.push': '琴を横に動かすと全体が見え、¦上下に動かすと琴が傾いて光の映り方が変わります。',
   'dress.all': 'もどる',
   'dress.scenePrev': '前の景色',
   'dress.sceneNext': '次の景色',

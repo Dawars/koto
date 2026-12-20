@@ -549,7 +549,7 @@ export default {
   'art.none': 'Nur Holz', 'art.blossom': 'Blüten', 'art.waves': 'Wellen', 'art.moon': 'Mond', 'art.maple': 'Ahorn', 'art.fuji': 'Berg', 'art.wisteria': 'Blauregen', 'art.cranes': 'Kraniche', 'art.koi': 'Koi', 'art.geese': 'Wildgänse über Sandbänken', 'art.pine': 'Wind in den Kiefern', 'art.sleeves': 'Seidenärmel', 'art.hemp': 'Hanfblätter', 'art.arrows': 'Pfeilfedern', 'art.brocade': 'Brokat', 'art.own': 'Dein Bild',
   // ---- scenes ----
   'dress.scene': 'Kulisse',
-  'dress.push': 'Zieh die Koto zur Seite, um sie ganz zu sehen, oder auf und ab, um das Licht auf ihr wandern zu sehen.',
+  'dress.push': 'Zieh die Koto zur Seite, um sie ganz zu sehen, oder auf und ab, um sie zu drehen und das Licht auf ihr wandern zu sehen.',
   'dress.all': 'Zurück',
   'dress.scenePrev': 'Vorige Kulisse',
   'dress.sceneNext': 'Nächste Kulisse',

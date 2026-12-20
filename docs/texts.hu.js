@@ -549,7 +549,7 @@ export default {
   'art.none': 'Csak fa', 'art.blossom': 'Virágok', 'art.waves': 'Hullámok', 'art.moon': 'Hold', 'art.maple': 'Juharlevél', 'art.fuji': 'Hegy', 'art.wisteria': 'Lilaakác', 'art.cranes': 'Darvak', 'art.koi': 'Koi pontyok', 'art.geese': 'Vadludak a homokpad felett', 'art.pine': 'Szél a fenyők között', 'art.sleeves': 'Selyemujjak', 'art.hemp': 'Kenderlevél', 'art.arrows': 'Nyíltoll', 'art.brocade': 'Brokát', 'art.own': 'Saját kép',
   // ---- scenes ----
   'dress.scene': 'Helyszín',
-  'dress.push': 'Húzd oldalra a kotót, hogy az egészet lásd, vagy fel és le, hogy lásd rajta a fény változását.',
+  'dress.push': 'Húzd oldalra a kotót, hogy az egészet lásd, vagy fel és le, hogy elfordítsd, és lásd rajta a fény változását.',
   'dress.all': 'Vissza',
   'dress.scenePrev': 'Előző helyszín',
   'dress.sceneNext': 'Következő helyszín',
