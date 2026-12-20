@@ -182,6 +182,16 @@ export const PICK = {
   even: v => 0.9 * Math.max(0, v) ** 0.75,      // [A] the speed that is calculated with. With the real one (v) the slow touches, under 0.3 m/s, would hardly be heard
 };
 
+// The tip of a left-hand finger that lands on a string while nobody plucks. Compared with one recorded touch of a pen in the left hand (README).
+export const TIP = {
+  speed: 0.6,          // [A] m/s, a quick touch. Laid down gently, as koto teachers do it, it is hardly heard
+  off: 0.008,          // [A] m, how far beside the middle a hand lands. Exactly in the middle there would be a tap but no tone after it
+  hard: 8000,          // [A] N/m, springiness of a firm fingertip
+  drag: 0.5,           // [A] kg/s, its softness: it takes a bit more than a third of what passes
+  stop: 0.0005,        // [A] s, how soon the hand stops: it rests on the string and hardly pushes
+  leave: 0.2,          // [A] m/s, how fast it goes up again
+};
+
 export const stringY = s => (6 - s) * GEOM.stringPitch;                        // string 1 is farthest from the player
 
 // How strongly mode k moves the string notch of bridge s, up-down and sideways (bridge treated as rigid).

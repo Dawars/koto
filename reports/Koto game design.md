@@ -149,16 +149,23 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 | 1. Pluck | Tap | Number row or click | Pink | Tap when it fills the ring. | Time and string | Sakura |
 | 1b. Long note | Tap and stay down | Hold the key or the mouse button | Pink tail, as long as the note | Long tail? Hold until it ends. | Bonus for holding to the end | Sakura (13 on Easy) |
 | 2. Slide, 流し爪 / 引き連 | Swipe across the strings | Drag, or roll along the keys | Ribbon across the strings | Sweep across, along the ribbon. | Start in time, right direction, most strings touched | Sakura, one added at the end, then Kagome Kagome |
-| 3. Two together, 合せ爪 | Two fingers or thumbs | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | Hotaru no Hikari, Normal |
+| 3. Two together, 合せ爪 | Thumb and index finger of the right hand | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | The first song on Normal. Built |
 | 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then space | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
 | 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold space, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | Space with ↑ ↓ | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
-| 8. Harmonic | One press in the middle of the string, where the left hand touches it. The koto plucks by itself | Click there, or the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time, string and place. One press, one note | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
+| 8. Harmonic | The left hand rests in the middle of the string, the right one taps its ring | Space bar and the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time and string of the right hand, place of the left | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
 | 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap space again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
 | 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
+
+**Two together in more detail.** Every song on Normal and Every note has pairs, from 4 to 54 of them, and no song on Easy does [C]. So the exercise comes with the first song a player starts on Normal, whichever it is.
+
+- **The phone lies down.** Holding a phone with both hands leaves only the thumbs, and the left one is needed for pushing. So the card says: lay the phone or tablet down flat. Then thumb and index finger of the right hand take the pair, and the left hand stays free.
+- **The exercise** has three pairs an octave apart. Circles on the rings show where the fingers go next, with "index finger" and "thumb" beside them. The blossoms wait. Two taps within 0.15 seconds count as together; two such pairs, or three rounds, and the song starts [C].
+- **On a real koto** thumb and middle finger do it, and the two strings should sound as one. The card says so. This comes from the summary of a search; I could not open the teaching page itself, so a koto teacher should confirm it.
+- **With a mouse** it cannot be done in time, so the card points to the keyboard. "Play with one hand" has no pairs and never shows the exercise.
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
 
@@ -179,9 +186,9 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **The first phrase has no tails yet,** although its third note is a half note. They start with the whole of Sakura, after a ten-second exercise.
 - **Not like a real koto:** there the finger leaves the string at once, and the length is counted, not held. The game uses the hold to teach counting. The lesson should say so.
 
-**Harmonics in more detail.** The player presses the string where the left hand would touch it, exactly halfway between the bridge and the right end ([koto school](https://ameblo.jp/kotoyuinokai/entry-12732650922.html)) [S]. There is no second press at the rings, because fingers would hide the picture. One professional player writes that harmonics are easy [once the place is marked](https://fujisaki.office-isana.jp/blog/20181018watasinari/) [S]. Our blossom is that mark.
+**Harmonics in more detail.** The player presses the string where the left hand would touch it, exactly halfway between the bridge and the right end ([koto school](https://ameblo.jp/kotoyuinokai/entry-12732650922.html)) [S]. Since 20 December 2026 both hands are needed: the left one rests there, and the right one taps the ring of that string. The left hand alone makes only the dull sound of a fingertip. The right hand alone plucks the open string. One professional player writes that harmonics are easy [once the place is marked](https://fujisaki.office-isana.jp/blog/20181018watasinari/) [S]. Our blossom is that mark.
 
-- **It does not glide.** The middle is often far to the left, where a gliding blossom would come into sight too late. So it opens at its place about two seconds before, and a white ring closes on it. Press when the ring fits.
+- **It does not glide.** The middle is often far to the left, where a gliding blossom would come into sight too late. So it opens at its place about two seconds before, and a white ring closes on it. The same ring closes where the right hand taps. Tap when it fits.
 - **The place is different on every string,** because every bridge stands somewhere else. On a computer, people learn this by playing: short strings to the right, long ones to the left.
 - **All 13 places fit on every screen.** A phone shows only about the right 50 cm of the strings, so the real middle of string 2 would lie outside and those of strings 3 and 4 at the very edge [C]. So the places are squeezed together evenly. The nearest one, on the shortest string, stays where it really is. The farthest one moves to just inside the left edge, and the others keep their order in between. In numbers: shown = nearest + (real − nearest) × factor, where the factor is what makes the farthest one fit, at most 1.
 
@@ -200,7 +207,14 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Beside the mark:** a little off still counts. Further off, the note sounds dull, as on a real string. The engine can touch a string at any place [C].
 - **Built and in the game:** one press, marks squeezed to fit, from Normal on, with four waiting blossoms before the first song [C]. One difference: a press too far beside the mark does not count there, instead of sounding dull.
 - **Say it once:** "On a real koto, the right hand plucks at the same moment."
-- **To test: both hands.** The left thumb touches the mark and the right thumb taps the ring at the same time, as on a real koto. Compare it with the single press on a real phone: do the fingers hide too much, do people hit both in time, and which one do they like better? On the branch, `play.html?bells=both` asks for both thumbs. Until then the single press is the plan. If both hands win, the sentence above is no longer needed.
+- **Both hands, the rules** [J], built and tried with simulated fingers and keys [C]:
+  - The left hand may come early and stay. If one hand follows the other within 0.15 seconds, that counts too. The moment of the right hand is judged.
+  - A resting finger also covers the strings beside it. In Mushi no Koe harmonics come every 0.34 seconds and jump between neighbouring strings [C], too fast for a finger to hop.
+  - A right hand without the left one is not a wrong tap. The note can still be caught until its time is over.
+  - On a computer the space bar is the left hand, as for the push. With the mouse: click the mark, then the string on the right within two seconds. On a piano keyboard the bend wheel is the left hand.
+  - "Play with one hand" keeps the single press.
+  - Whoever learned harmonics with one press sees the new exercise once, before the next song with them.
+  - To try on a real phone: do the hands hide too much, and is Mushi no Koe still playable?
 
 **The scrape in more detail.** The side of a pick rubs along the string and makes a rushing sound. Koto players know two kinds ([notation guide](https://jonkara.com/wagaku_manual/instrument/koto/)) [S]: 散爪, one quick rub on one string, usually from right to left, and 擦爪, slower, on two neighbouring strings, to the left and then back.
 
@@ -691,7 +705,7 @@ Hints appear only for a player who needs them: "A little later." "A little earli
 
 **Before the song that needs it,** about ten seconds each, with the words from the table in section 4. Four need an extra line:
 
-- **Harmonic:** "Touch the middle of the string. Like a bell." Then "On a real koto, the right hand plucks at the same moment."
+- **Harmonic:** "Rest a left finger on the white blossom. When its ring has closed, tap the same string on the right." One hand alone gets a hint about the other: "That is only the touch" or "That was the open string".
 - **Long note:** "Long tail? Hold until it ends." Then "On a real koto you would count: one, two."
 - **Push after:** "The left side is your left hand." Then "Pluck, then push with the left. Hear it rise."
 - **Push before:** "This time, left hand first. Then pluck."
@@ -769,6 +783,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | The separate lesson for the scrape is removed; the warm-up before its first song teaches it |
 | 20 December 2026 | The easier levels give more time to find the right string. The times in section 3 are a proposal |
 | 20 December 2026 | Hotaru no Hikari gets its fireflies, and the castle ruin gets a look of its own |
+| 20 December 2026 | Harmonics need both hands: the left one only touches, the right one plucks. This replaces the single press, which stays for "Play with one hand" |
+| 20 December 2026 | Two notes at the same time get an exercise before the first song that needs it. The phone lies down, and thumb and index finger of the right hand play them |
 
 **Open**
 
