@@ -1,5 +1,5 @@
 // Checks the numbers in the game, with the real counter (../../counter/worker.js) running on this computer: node test/players.test.mjs
-import { counted, totals, company, players } from '../players.js'; import { local } from '../../counter/local.mjs';
+import { counted, totals, company, players } from '../players.js'; import { local } from '../../counter/local.mjs'; import { Counter } from '../../counter/worker.js';
 let bad = 0; const check = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${text}`); if (!ok) bad++; }, pause = ms => new Promise(r => setTimeout(r, ms)), until = async f => { for (let i = 0; i < 100 && !f(); i++) await pause(20); return !!f(); };
 check(counted({ hostname: 'dawars.me' }) && !counted({ hostname: 'example.com' }) && !counted({ hostname: 'localhost' }) && counted({ hostname: 'localhost', search: '?counter' }), 'only the real page counts, others never call anything');
 check(totals({ songs: 0, visits: 1 }) === '1 visit' && totals({ songs: 1234, visits: 5000 }) === '1,234 songs played · 5,000 visits' && totals({}) === '', 'totals as text, nothing for zero');
@@ -21,4 +21,12 @@ b.at(false); check(await until(() => counter.wires.size === 2), 'back in the men
 ahead = 400_000; const d = join(50); d.at(true); await until(() => counter.wires.size >= 1 && [...counter.wires].some(w => w.pinged)); check((await now()).playing === 1, 'who gave no sign for minutes is gone, who gives one stays');
 ahead = 0; const wrong = new WebSocket(`${base.replace('http', 'ws')}play`, { headers: { origin: 'https://example.com' } }); check(await new Promise(r => { wrong.onopen = () => r(false); wrong.onerror = () => r(true); }), 'other pages cannot join');
 counter.stop(); await until(() => !counter.wires.size); d.at(true); d.song(); await pause(150); check(true, 'the counter is gone: the page goes on without an error'); [a, b, c, d].forEach(x => x.stop());
-Date.now = clock; process.exit(bad ? 1 : 0);
+Date.now = clock;
+
+// A crowd: the numbers go out together, not at every change.
+{ const all = new Set(), kept = new Map(), later = [], real = setTimeout; let sent = 0; globalThis.setTimeout = f => later.push(f);
+  const crowd = new Counter({ setWebSocketAutoResponse() {}, getWebSockets: () => [...all], getWebSocketAutoResponseTimestamp: () => null, acceptWebSocket: w => all.add(w), storage: { get: async k => kept.get(k), put: async (k, v) => { kept.set(k, v); } } });
+  globalThis.WebSocketPair = class { constructor() { let note; this[0] = {}; this[1] = { readyState: 1, send(t) { sent++; this.got = t; }, close() {}, serializeAttachment: x => { note = x; }, deserializeAttachment: () => note }; } };
+  const ask = (what, method = 'GET') => crowd.fetch(new Request(`${base}${what}`, { method })); for (let i = 0; i < 100; i++) await ask('play'); const before = sent; for (let i = 0; i < 200; i++) await ask('play');
+  check(before === 5050 && sent === before && later.length === 1, 'from a crowd on, joining sends nothing at once'); later.pop()(); await new Promise(setImmediate); check(sent === before + 300 && [...all].every(w => JSON.parse(w.got).playing === 300), 'then everybody hears the number together'); check(JSON.parse(await (await ask('visit', 'POST')).text()).playing === 300 && kept.get('visits') === 1, 'a visit still counts'); globalThis.setTimeout = real; }
+process.exit(bad ? 1 : 0);

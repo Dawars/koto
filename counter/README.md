@@ -22,4 +22,4 @@ To remove it: `npx wrangler delete`. This deletes the totals too. The game works
 ## Limits
 - Free plan: 100,000 requests a day. Above that the numbers disappear until midnight UTC, and nothing is charged.
 - Only pages from dawars.me are accepted, but a program can pretend to be one. The numbers are for fun, not proof.
-- At most 500 players at once (`MOST` in `worker.js`).
+- At most 5,000 players at once (`MOST` in `worker.js`). Every start of a song is a request, so 5,000 players would use up the free 100,000 in under an hour; the game goes on without numbers then. From 100 players on, the numbers are sent every 5 seconds instead of at every change.
