@@ -45,6 +45,14 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 - Buttons over the picture (Pause, Sound) are pale plates without an outline.
 - A button says what it does in one to three words. No icon stands alone, except the four corners for full screen, which has a label for screen readers.
 
+## The result of a song
+
+- It fits a phone held sideways without scrolling (390 points high, and 360 with tighter gaps), also after a song with every technique.
+- Numbers come in three groups, never as one long row: the points with the five petals as a flower, one bar for perfect, good and missed, and a technique seal with a ring that fills for each technique the song asked for.
+- A number stands before its word, the number in ink, the word in the soft colour: "29 wrong taps".
+- New petals are named in red under the title, in place of the usual praise.
+- Two rows of buttons: what to do next, then underlined words for everything else. At most one offer at a time: new skins or a concert, not both. In a window under 355 points the skins wait for the next result.
+
 ## Icons and pictures
 
 - Almost none. Where one helps, it is a line drawing in the ink colour, 2 to 2.4 points thick, with round ends.

@@ -135,9 +135,9 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       <div class="go"><button type="button" id="storeDone" data-t="store.done">Done</button></div>
     </dialog>
     <div class="menu box" id="done" hidden>
-      <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="petalLine"></p><div class="days" id="days" role="img" hidden></div><div class="looks" id="looks" role="group" aria-labelledby="looksText" hidden><p id="looksText"></p><div id="looksRow"></div></div><p class="keys" id="doneOthers" hidden></p>
-      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry" data-t="done.retry">Play again</button><button type="button" id="slower" data-t="menu.slow">Practice slowly</button><button type="button" id="dareMake" data-t="done.dare">Challenge a friend</button><button type="button" id="shareScore"></button><button type="button" id="other" data-t="done.other">Menu</button></div>
-      <button type="button" id="concertsHint" hidden></button>
+      <div class="head"><h2 id="result"></h2><p class="lead" id="verdict"></p></div><div class="tally" id="score"></div><p class="keys" id="petalLine"></p><div class="days" id="days" role="img" hidden></div><div class="looks" id="looks" role="group" aria-labelledby="looksText" hidden><p id="looksText"></p><div id="looksRow"></div></div><p class="keys" id="doneOthers" hidden></p>
+      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry" data-t="done.retry">Play again</button><button type="button" id="other" data-t="done.other">Menu</button></div>
+      <div class="go less" id="less"><button type="button" id="slower" data-t="menu.slow">Practice slowly</button><button type="button" id="dareMake" data-t="done.dare">Challenge a friend</button><button type="button" class="quiet" id="shareScore"></button><button type="button" class="quiet" id="concertsHint" hidden></button></div>
     </div>
     <div class="menu box" id="dare" role="dialog" aria-labelledby="dareTitle" hidden>
       <h2 id="dareTitle"></h2><p class="lead" id="dareText"></p>
