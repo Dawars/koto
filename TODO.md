@@ -30,7 +30,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Mishaps in the game: a bridge falls when it is rammed or pushed far too hard, and the player stands it up again (plan, section 4)
 - [ ] Show and explain the three picks (tsume), then let one fall off after wild playing: the 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`); the game itself does not use them yet (plan, section 4)
 - [ ] MIDI keyboard support: play the strings on an electronic keyboard, by note or on 13 white keys in a row, with the bend wheel for push and pull. Not possible on iPhones (plan, end of section 4)
-- [ ] Daily phrase, the same for everybody
 - [ ] Seasons, class page, short video of a performance
 
 ## 3. Final polish
