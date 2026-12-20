@@ -5,6 +5,8 @@
 .scenes button { min-height: 36px; padding: 5px 15px; font-size: .94rem; } .scenes .list button { min-height: 29px; padding: 2px 9px; font-size: .8rem; font-weight: 500; border-width: 1.5px; } .scenes [aria-pressed=true]:not(.main) { background: var(--ink); color: #fff; } .scenes .main { min-width: 0; }
 .stage[data-mode=scene] .say { top: auto; bottom: 16px; max-width: min(960px, calc(100% - 32px)); } .stage[data-mode=scene] [data-in] { display: none; }
 @media (min-height: 521px) and (max-width: 900px) { .stage:not(.turned, .narrow) .scenes { top: 72px; width: calc(100% - 32px); } }
+/* long runs fill the whole picture, so the panel is one row */
+.stage .scenes.slim { width: auto; grid-template-columns: auto auto; align-items: center; padding: 8px 10px; } .stage .scenes.slim :is(.list, .what) { display: none; } .stage .scenes.slim select { display: block; }
 /* a phone, however it is held, and any low window: one row */
 :is(.turned, .narrow) .scenes { top: 8px; width: calc(100% - 290px); padding: 8px 10px; gap: 8px; grid-template-columns: auto minmax(0, 1fr); align-items: center; border-radius: 14px; } :is(.turned, .narrow) .scenes :is(.list, .what) { display: none; } :is(.turned, .narrow) .scenes select { display: block; width: 142px; font-size: .86rem; padding: 0 4px; } :is(.turned, .narrow) .scenes .go { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 5px; } :is(.turned, .narrow) .scenes .go button { flex: none; padding: 4px 8px; font-size: .84rem; }
 :is(.turned, .narrow)[data-mode=scene] .say { bottom: 8px; left: 50%; translate: -50% 0; max-width: calc(100% - 32px); font-size: .95rem; padding: 6px 14px; }
