@@ -18,10 +18,15 @@ for (const p of SONGS) for (const level in LEVELS) {
 }
 ok(SONGS.every(p => SCALES[scaleOf(p.id)]) && Object.values(SCALES).every(S => S.songs.length && S.songs.every(id => SONGS.some(p => p.id === id))) && Object.keys(SCALES).every(k => EN[`scale.${k}.about`]?.length < 260 && EN[`scale.${k}.name`] === SCALES[k].name), 'every song has a scale, every scale a song and a short text');
 ok(Object.values(WOODS).every(w => w.rgb.length === 3 && w.swatch) && Object.values(PICTURES).every(p => p.name) && PICTURES.blossom.draw, 'every wood and picture is complete');
-{ const skins = Object.entries(GOODS).filter(([, G]) => G.skin), free = { wood: 4, art: 6, ji: 1, cord: 1 }, all = Object.values(GOODS).reduce((a, G) => a + G.price, 0);
+{ const skins = Object.entries(GOODS).filter(([, G]) => G.skin), free = { wood: 4, art: 9, ji: 1, cord: 1 }, all = Object.values(GOODS).reduce((a, G) => a + G.price, 0);
   ok(skins.length === 13 && skins.every(([id, { skin: [k, n] }]) => SKINS[k][n] && id === `${k}-${n}`) && Object.entries(free).every(([k, n]) => Object.keys(SKINS[k]).filter(id => mayWear({}, k, id)).length === n), `store: ${skins.length} skins for sale, and what was free stays free`);
   ok(all <= .9 * 5 * SONGS.length, `store: everything together costs ${all} of the ${5 * SONGS.length} petals`);
   ok(!mayWear(bought(''), 'ji', 'gold') && mayWear(bought(buy('tuner:10', 'ji-gold', 14)), 'ji', 'gold') && buy('tuner:10', 'ji-gold', 13) === null, 'store: a skin can be worn once it is paid for');
+  { const { COAT, CLOTH, glsl, sway } = await import('../lacquer.js'), { SCENES } = await import('../looks.js'), web = glsl(COAT + CLOTH).replace(/\/\/.*/g, ''), far = Array.from({ length: 3000 }, (_, t) => sway(t * .37));
+    ok(!/\b(fn|let|var|vec[234]f|f32|atan2)\b|->/.test(web) && /^vec4 strewn\(vec3 p\) \{/m.test(web), 'the shaders for lacquer and cloth are translated completely for the still koto');
+    ok(Object.keys(PICTURES).filter(k => lookOf({ art: k }).cloth).join() === 'hemp,arrows,brocade', 'three covers are cloth, the other pictures are not');
+    ok(Object.entries(WOODS).every(([id, w]) => !!w.coat === ['lacquer', 'red', 'indigo', 'gold'].includes(id)) && Object.values(SCENES).every(q => q.air?.length === 3 && q.lamp?.length === 3), 'only lacquered kotos have a polish, and every scene has a light for it to mirror');
+    ok(far.every(v => v.every(Number.isFinite) && Math.abs(v[0]) < .15 && Math.abs(v[1]) < .08), 'the light sways, but never far'); }
   ok(Object.values(BRIDGES).every(b => b.rgb.length === 4) && Object.values(CORDS).every(c => c.rgb.length === 3) && lookOf({ wood: 'gold', ji: 'black', cord: 'sky' }).dust === 1 && lookOf({ wood: 'gone' }).rgb === WOODS.flat.rgb, 'a choice of skins becomes a look, and an unknown one the usual look');
   const low = c => Math.min(...Object.values(WOODS).map(w => (light(c.rgb.map(v => v ** 2.2)) + .05) / (light(w.rgb) + .05))), worst = Math.min(...Object.values(CORDS).map(low)); ok(worst >= .85 * low(CORDS.cream), `every string colour stands out on every wood nearly as well as cream: at least ${worst.toFixed(1)} : 1, cream ${low(CORDS.cream).toFixed(1)}`);
   ok(Object.keys(WOODS).every(wood => Object.keys(BRIDGES).every(ji => apart(lookOf({ wood, ji }).ji, WOODS[wood].rgb) >= 1.99)), 'every bridge can be seen on every wood'); }

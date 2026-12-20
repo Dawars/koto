@@ -1,23 +1,25 @@
 // Rules of the koto game: songs, which notes the player gets, timing and points. No drawing or sound here, so node can test it.
-import { prepare } from './note-events.js';
+import { prepare, slideStrings } from './note-events.js';
 // Names of levels and songs are repeated in texts.js, where the words about them are too (level.easy.about, song.usagi.by, song.usagi.about).
 // Every level uses all 13 strings: string 1 is farthest away, string 13 nearest to the player. reach: how many strings a tap may be off. long: from how many beats on a note is held (a quarter note is one beat, and always a single tap).
 // perfect, good: how many seconds a tap may be off. late: how long a blossom waits on its ring after its moment, so that there is time to find the string; whoever searches is late, not early. On Easy and Normal it stays below the shortest time to the next blossom (0.42 and 0.27 s).
 export const LEVELS = {
   easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, long: 2, perfect: 0.085, good: 0.2, late: 0.4, reach: 1, strict: false },
   normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, late: 0.24, reach: 0, strict: true, more: true },
-  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, late: 0.13, reach: 0, strict: true, more: true, rub: true },
+  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, late: 0.13, reach: 0, strict: true, more: true, rub: true, twin: true },
 };
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1);
 // A scrape (散らし爪, chirashizume): one short flick along two strings. busy: seconds in which the hand has nothing else to do.
 export const rubNote = (t, s, busy = .3) => ({ t, s, g: .4, low: true, tech: 'rub', busy });
+// A slide (流し爪): one pick runs over all strings from s to `to`. Our own addition to the songs.
+export const slideNote = (t, s, to, len = 1) => ({ t, s, to, len, g: .42, tech: 'slide' });
 // A song from words like "B4 1" (note, beats; r is a rest; ~G3 4 2 scrapes that string and the next one twice, evenly spread over four beats) a bass line with one or two notes a bar, and `more`, a third voice written like the tune. low marks the bass, which Easy leaves to the koto.
-// "B4° 1" is a harmonic: a touch in the middle of the string, and it sounds an octave higher. "*A4 4" is a tremolo of four beats.
+// "B4° 1" is a harmonic: a touch in the middle of the string, and it sounds an octave higher. "*A4 4" is a tremolo of four beats, "*D4+A4 4" one on two strings at once, with a finger on each. ">13-1 2" is a slide from string 13 to string 1 in two beats.
 function song({ tune, bass, more, bar = 4, pickup = 0, bpm, strings, times = 1, ...rest }) {
   const words = t => t.split(/[,|]/).map(x => x.trim()).filter(Boolean); tune = Array(times).fill(tune).join(','); bass = Array(times).fill(bass).join('|');
   const beat = 60 / bpm, notes = []; let t = 0; const at = (m, low) => low ? strings.indexOf(m) : strings.lastIndexOf(m);
   const sing = (w, low) => {
-    const [q, d = 1, k = 1] = w.split(/\s+/); if (q[0] === '*') notes.push({ t: 0.3 + t * beat, s: at(midi(q.slice(1)), false), g: .45, tech: 'tremolo', len: d * beat - .12 }); else if (q[0] === '~') for (let i = 0; i < +k; i++) notes.push(rubNote(0.3 + (t + i * d / k) * beat, at(midi(q.slice(1)), false), d / k * beat * .8)); else if (q !== 'r') notes.push({ t: 0.3 + t * beat, s: at(midi(q.replace('°', '')), false), beats: +d, g: low ? 0.34 : (t - pickup) % bar === 0 ? 0.62 : 0.5, ...(low ? { low } : {}), ...(q.endsWith('°') ? { tech: 'harmonic' } : {}) }); t += +d;
+    const [q, d = 1, k = 1] = w.split(/\s+/); if (q[0] === '*') { const on = q.slice(1).split('+').map(x => at(midi(x), false)); notes.push({ t: 0.3 + t * beat, s: on.at(-1), g: .45, tech: 'tremolo', len: d * beat - .12, ...(on.length > 1 ? { strings: on } : {}) }); } else if (q[0] === '>') { const [a, b] = q.slice(1).split('-'); notes.push(slideNote(0.3 + t * beat, a - 1, b - 1, d * beat)); } else if (q[0] === '~') for (let i = 0; i < +k; i++) notes.push(rubNote(0.3 + (t + i * d / k) * beat, at(midi(q.slice(1)), false), d / k * beat * .8)); else if (q !== 'r') notes.push({ t: 0.3 + t * beat, s: at(midi(q.replace('°', '')), false), beats: +d, g: low ? 0.34 : (t - pickup) % bar === 0 ? 0.62 : 0.5, ...(low ? { low } : {}), ...(q.endsWith('°') ? { tech: 'harmonic' } : {}) }); t += +d;
   };
   if (more) { words(more).forEach(w => sing(w, true)); t = 0; } words(tune).forEach(w => sing(w));
   bass.split('|').forEach((b, i) => b.trim().split(/\s+/).forEach((q, k) => { if (q !== '-') notes.push({ t: 0.3 + (pickup + i * bar + k * bar / 2) * beat, s: at(midi(q), true), g: 0.3, low: true }); }));
@@ -45,7 +47,7 @@ export const SONGS = [
     tune: 'F4,F4 .5,A4 .5,B4 .5,A4 .5,B4 .5,r .5,F4 .5,F4 .5,F4 .5,A4 .5,B4 .5,A4 .5,B4 .5,r .5,A4 .5,B4 .5,C5 .5,C5 .5,B4 .5,A4 .25,A4 .25,F4 .5,E4 .5,A4 .5,F4 .5,E4,F4 .5,E4 .5,D4,E4 2',
     bass: 'A3|B3|A3|B3|A3|A3|A3|D4|B3' }),
   song({ id: 'kagome', title: 'Kagome Kagome', bpm: 66, bar: 2, strings: [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81],
-    tune: 'A4,A4 .5,B4 .5,A4 .5,A4 .5,A4 .5,r .5,A4 .5,A4 .25,A4 .25,A4 .5,G4 .25,G4 .25,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .5,G4 .5,A4 .5,G4 .5,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .5,A4 .5,A4 .5,B4 .5,A4 .5,A4 .5,A4 .5,r .5,A4 .5,G4 .25,G4 .25,A4 .5,G4 .25,G4 .25,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .25,A4 .25,A4 .25,A4 .25,A4 .5,B4 .5,A4 .75,G4 .25,A4 .5,r .5',
+    tune: 'A4,A4 .5,B4 .5,A4 .5,A4 .5,A4 .5,r .5,A4 .5,A4 .25,A4 .25,A4 .5,G4 .25,G4 .25,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .5,G4 .5,A4 .5,G4 .5,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .5,A4 .5,A4 .5,B4 .5,A4 .5,A4 .5,A4 .5,r .5,A4 .5,G4 .25,G4 .25,A4 .5,G4 .25,G4 .25,A4 .5,A4 .25,G4 .25,E4 .5,r .5,A4 .25,A4 .25,A4 .25,A4 .25,A4 .5,B4 .5,A4 .75,G4 .25,A4 1.5,r .5,>1-13 1.1,r 1',
     bass: 'A3|A3|D4|E4|D4|E4|A3|A3|D4|E4|D4|A3' }),
   song({ id: 'edo', title: 'Edo Lullaby', bpm: 70, times: 2, strings: [64, 55, 57, 59, 60, 64, 65, 69, 71, 72, 76, 77, 81],
     tune: 'F4 1.5,F4 .5,F4,E4,r .5,F4 .5,A4,F4,E4,r .5,C4 .5,E4 .5,F4 .5,A4,F4 .5,A4 .5,E4 3,r,A3 1.5,A3 .5,B3,A3 .5,B3 .5,r .5,C4 .5,E4,F4,E4,r .5,A3 .5,B3,C4,A3,B3 3,r',
@@ -68,7 +70,7 @@ export const SONGS = [
     tune: '~G3 4 4|G4 .75,G4 .25,G4 .75,A4 .25|B4 .75,B4 .25,B4 .75,A4 .25|G4 .75,G4 .25,G4 .75,E4 .25|D4 1.5,r .5|E4 .75,E4 .25,D4 .75,E4 .25|G4 .75,G4 .25,B4 .75,B4 .25|A4 .75,A4 .25,G4 .75,A4 .25|B4 1.5,r .5|~G3 4 4|D5 .75,D5 .25,D5 .75,D5 .25|D5 .75,D5 .25,E5 .75,D5 .25|B4 .75,G4 .25,A4 .75,B4 .25|A4 1.5,r .5|G4 .75,A4 .25,B4 .75,B4 .25|A4 .75,A4 .25,D5 .75,D5 .25|B4 .75,B4 .25,A4 .75,A4 .25|G4 1.5,r .5',
     bass: '-|-|G3 D4|G3 D4|G3 D4|D4 G3|G3 D4|G3 D4|D4 A3|G3 D4|-|-|G3 D4|G3 D4|G3 D4|D4 A3|G3 D4|A3 D4|G3 D4|G3' }),
   song({ id: 'soran', title: 'Sōran Bushi', rub: true, bpm: 104, bar: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
-    tune: '~G3 4 2|G4,A4 .5,C5 .5|E5,D5 .5,C5 .5|E5,D5 .5,C5 .5|D5,C5 .5,G4 .5|A4,C5 .5,G4 .5|*A4 4|~G3 4 2|r .5,D5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,D5 .5,C5 .5,A4 .5|r .5,E4 .5,G4 .5,E4 .5|G4 .5,A4 .5,D5 .5,C5 1.5|D5 .5,E5 .5|C5 .5,D5 .25,C5 .25,A4 .5,G4 .5|~G3 4 2|A4,G4 .5,G4 .5|A4 .5,C5 .5,E5|E5 1.5,G5 .5|D5 .5,C5,G4 .5|*A4 4|~G3 4 2|A4 .5,A4 .5,A4 .75,A4 .25|A4 .5,A4 .5,*A4 4',
+    tune: '~G3 4 2|G4,A4 .5,C5 .5|E5,D5 .5,C5 .5|E5,D5 .5,C5 .5|D5,C5 .5,G4 .5|A4,C5 .5,G4 .5|*A4 4|~G3 4 2|r .5,D5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,D5 .5,C5 .5,A4 .5|r .5,E4 .5,G4 .5,E4 .5|G4 .5,A4 .5,D5 .5,C5 1.5|D5 .5,E5 .5|C5 .5,D5 .25,C5 .25,A4 .5,G4 .5|~G3 4 2|A4,G4 .5,G4 .5|A4 .5,C5 .5,E5|E5 1.5,G5 .5|D5 .5,C5,G4 .5|*A4 4|~G3 4 2|A4 .5,A4 .5,A4 .75,A4 .25|A4 .5,A4 .5,*D4+A4 4',
     bass: '-|-|C4 G3|A3 E4|A3 E4|G3 C4|A3 E4|A3 A3|A3 A3|-|-|A3 E4|A3 E4|A3 E4|D4 A3|A3 E4|G3 A3|A3 E4|D4 G3|-|-|A3 E4|A3 E4|A3 E4|G3 C4|A3 A3|A3 A3|-|-|A3 E4|A3 A3' }),
   // The tune of the first print of 1901, with its E sharp and its short notes: 中学唱歌, page 75, seen at ne.jp/asahi/sayuri/home/doyobook/doyo00taki.htm on 2026-12-19. Taki died in 1903. Everything around the tune is ours: the moon rises, a plain verse, wind in the empty castle (rubbing), a verse with running notes and bells, and the moon sets.
   song({ id: 'kojo', title: 'Kōjō no Tsuki', bpm: 66, strings: [59, 54, 55, 59, 61, 62, 64, 65, 66, 67, 71, 73, 74],
@@ -87,13 +89,14 @@ export const SONGS = [
 // Sakura comes from the demo's own arrangement and opens the list; the short version stops where the sung melody ends.
 export function addSakura(p) {
   const quarter = 60 / 66, times = [...new Set(p.notes.map(n => n.t))].sort((a, b) => a - b); for (const n of p.notes) n.beats = Math.round(((times[times.indexOf(n.t) + 1] ?? n.t + 4 * quarter) - n.t) / quarter * 2) / 2; p.quarter = quarter;      // the arrangement only says when notes start
-  const end = p.notes.find(n => n.t > 20 && n.tech === 'harmonic').t, copy = f => p.notes.filter(f).map(n => ({ ...n })), ode = SONGS.findIndex(s => s.id === 'ode');
-  SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', notes: copy(() => true) });
-  SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', notes: copy(n => n.t < end), seconds: end - 0.5 });
+  const end = p.notes.find(n => n.t > 20 && n.tech === 'harmonic').t, copy = f => p.notes.filter(f).map(n => ({ ...n })), last = Math.max(...p.notes.map(n => n.t)), close = slideNote(end - 2 * quarter, 12, 0, .95), ode = SONGS.findIndex(s => s.id === 'ode');
+  SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', notes: [...copy(() => true), { ...close }, { t: last + 2 * quarter, s: 9, strings: [6, 9], g: .4, tech: 'tremolo', len: 1.7 }, slideNote(last + 4.5 * quarter, 12, 0, .95), slideNote(last + 6 * quarter, 0, 12, .95)], seconds: last + 6 * quarter + 3 });      // the showpiece at its end: a tremolo with two fingers, then over the whole koto and back
+  SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', notes: [...copy(n => n.t < end), close], seconds: end + 1 });      // the slide after the last note: new players have just done one in their first minute
 }
 // A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.
 export const rubOf = n => n.tech === 'rub' ? { s: n.s, end: .3 } : null;      // end: how long its blossom is. The scrape itself is over in a tenth of a second
-export const rollOf = n => n.tech === 'tremolo' ? { s: n.s, end: n.len, need: Math.min(.6 * n.len, 1.6) } : null;      // how long it lasts, and how long the player has to keep the zigzag going
+export const rollOf = n => n.tech === 'tremolo' ? { s: n.s, strings: n.strings ?? [n.s], end: n.len, need: Math.min(.6 * n.len, 1.6) } : null;      // how long it lasts, and how long the player has to keep the zigzag going
+export const slideOf = n => n.tech === 'slide' ? { s: n.s, to: n.to, dir: Math.sign(n.to - n.s), strings: slideStrings(n), end: n.len, need: Math.ceil(.7 * (Math.abs(n.to - n.s) + 1)) } : null;      // need: how many of its strings have to sound. How fast is up to the player
 export const pushOf = n => { if (n.tech !== 'push' || n.start) return null; const up = Math.max(...n.curve.map(q => q[1])); return up > 0 ? { s: n.s, up, rise: n.curve.filter(q => q[1] === 0 && q[0] < n.curve.find(q => q[1] >= up * .9)[0]).at(-1)?.[0] ?? 0, end: Math.min(n.curve.filter(q => q[1] > 0).at(-1)[0], n.next - n.t - .1) } : null; };
 // A note the player pulls (ヒ): the string, how many half tones it sinks (below zero), when the pull starts and how long to hold, in seconds of song time after the pluck.
 export const pullOf = n => { if (n.tech !== 'pull' || n.start || !n.curve?.length) return null; const down = Math.min(...n.curve.map(q => q[1])); if (!(down < 0)) return null; const low = n.curve.filter(q => q[1] < 0); return { s: n.s, down, rise: n.curve.filter(q => q[1] === 0 && q[0] < low[0][0]).at(-1)?.[0] ?? 0, end: Math.min(low.at(-1)[0], (n.next ?? 1e9) - n.t - .1) }; };
@@ -104,12 +107,14 @@ const longOf = (n, quarter, until, speed) => { const room = Math.min(n.t + n.bea
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
 // one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest. Only here a long press pushes the string (押). Otherwise a long press is a long note.
 // left: the player's left hand pushes, and from Normal on pulls too (ヒ): the right hand plucks, then the left side of the screen or the space bar bends the note. Without it the koto bends by itself.
-export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more, rolls = LEVELS[level].more, left = false) {      // rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
-  const V = LEVELS[level], q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = [], rubs = q.notes.filter(n => n.tech === 'rub'), trems = q.notes.filter(n => n.tech === 'tremolo'); let last = -9;
+export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more, rolls = LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
+  const V = LEVELS[level], alone = one || !V.twin, q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = [], rubs = q.notes.filter(n => n.tech === 'rub'), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
+  if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Every note. Below it, and with one hand, the player rolls one string and the koto the other
+  if (sliding) mine.push(...slides.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, slide: slideOf(n) }))); else auto.push(...slides);
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
   if (rolls) mine.push(...trems.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, roll: rollOf(n) }))); else auto.push(...trems);
-  const full = [...(rubbing ? rubs.map(n => [n.t, Math.max(.3, n.busy)]) : []), ...(rolls ? trems.map(n => [n.t, n.len]) : [])], busy = t => full.some(([a, d]) => t > a - V.gap * V.speed && t < a + d + .05);      // one hand cannot pluck while it scrapes or rolls
-  for (const n of q.notes) { if (n.tech === 'rub' || n.tech === 'tremolo') continue; if (n.tech === 'harmonic' && !bells) { auto.push(n); continue; } const g = groups.at(-1); if (g && n.t - g.t < 0.03) g.notes.push(n); else groups.push({ t: n.t, notes: [n] }); }
+  const full = [...(rubbing ? rubs.map(n => [n.t, Math.max(.3, n.busy)]) : []), ...(rolls ? trems.map(n => [n.t, n.len]) : []), ...(sliding ? slides.map(n => [n.t, n.len]) : [])], busy = t => full.some(([a, d]) => t > a - V.gap * V.speed && t < a + d + .05);      // one hand cannot pluck while it scrapes or rolls
+  for (const n of q.notes) { if (n.tech === 'rub' || n.tech === 'tremolo' || n.tech === 'slide') continue; if (n.tech === 'harmonic' && !bells) { auto.push(n); continue; } const g = groups.at(-1); if (g && n.t - g.t < 0.03) g.notes.push(n); else groups.push({ t: n.t, notes: [n] }); }
   const key = n => q.tuning.strings[n.s];
   for (const g of groups) {
     g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (busy(g.t) || g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
@@ -118,7 +123,7 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; b.pull ??= m.pull; b.bell ||= m.bell; } else blossoms.push(m); }
   if (one) for (const b of blossoms.filter(b => b.push)) { const during = blossoms.filter(x => x.t > b.t && x.t < b.t + b.push.end); if (during.some(x => x.notes.some(n => !n.low))) b.push = null; else for (const x of during) { auto.push(...x.notes); blossoms.splice(blossoms.indexOf(x), 1); } } if (one) auto.sort((a, b) => a.t - b.t);
   // Long notes: one tail at a time, on the tune. It ends before the next note of the tune and before anything else the same hand has to do. With more than two low notes meanwhile it is a tap.
-  if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.bell || !x.notes[0].low)).map(x => x.t)), V.speed); if (L.room / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.room).length <= 2) b.long = L; }
+  if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.slide || x.bell || !x.notes[0].low)).map(x => x.t)), V.speed); if (L.room / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.room).length <= 2) b.long = L; }
   return { ...q, level, speed: V.speed, left: left && !one && blossoms.some(b => b.push || b.pull), blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
 // The first seconds of a song, for choosing one: all its notes up to the longest rest between 3 and 5.5 seconds, so that it stops where the tune takes a breath. The last notes ring out by themselves.
@@ -151,7 +156,7 @@ export function tally(blossoms, strays, strict) {
   return { points, streak, longest };
 }
 export class Game {
-  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.kept = this.strays = 0; this.next = 0; this.where = []; this.lanes = []; this.sum = null; }      // where, lanes: for each wrong tap the blossom it came before, and its string
+  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.slid = this.kept = this.strays = 0; this.next = 0; this.where = []; this.lanes = []; this.sum = null; }      // where, lanes: for each wrong tap the blossom it came before, and its string
   get count() { return this.sum ??= tally(this.c.blossoms, this.where, this.V.strict); }
   get points() { return this.count.points; } get streak() { return this.count.streak; } get longest() { return this.count.longest; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
@@ -166,7 +171,7 @@ export class Game {
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
   tap(lane, t, reach = this.V.reach, bells = true) {
-    const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
+    const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : b.roll ? Math.min(...b.roll.strings.map(s => Math.abs(s - lane))) : b.slide ? Math.max(0, Math.abs(b.lane - lane) - 1) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
     return best ? this.take(best, t) : this.miss(t, lane);
   }
   // A wrong tap: it counts where it fell in the song, before the first blossom that comes later.
@@ -176,10 +181,11 @@ export class Game {
   set(best, off) {
     if (best.bell) this.rung++; best.off = off; best.state = Math.abs(off) * STEP <= this.V.perfect + 1e-9 ? 'perfect' : 'good'; this[best.state]++; this.sum = null; return best;
   }
-  // The technique was done too: a long note or a push held to its end, the swipe along the string, or a zigzag that lasted. Extra points, no penalty without it. Returns the points it gave.
-  held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
+  // The technique was done too: a long note or a push held to its end, the swipe along the string, a zigzag that lasted, or a slide over most of its strings. Extra points, no penalty without it. Returns the points it gave.
+  held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
   get toHold() { return this.c.blossoms.filter(b => b.long).length; }
   get toRoll() { return this.c.blossoms.filter(b => b.roll).length; }
+  get toSlide() { return this.c.blossoms.filter(b => b.slide).length; }
   get toRub() { return this.c.blossoms.filter(b => b.rub).length; }
   get toPush() { return this.c.blossoms.filter(b => b.push || b.pull).length; } get toRing() { return this.c.blossoms.filter(b => b.bell).length; }
   pass(t) { const lost = []; for (const w = this.V.late * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; lost.push(b); } } if (lost.length) this.sum = null; return lost; }
