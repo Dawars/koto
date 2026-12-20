@@ -591,7 +591,7 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 - **On a phone** the koto fills the screen. There, two small ones stand on top of the points box at the right.
 - **In time with the song,** so they also show the beat.
 - **Losing a run:** the wind drops, the clouds fade and the figures duck behind the koto. No sad faces. They come back with the next run.
-- **Gusts for single moments too:** a slide played well sends one along its direction. A song that ends with 85% in bloom blows the clouds away.
+- **Gusts for single moments too** [J], not built yet: a slide played well sends one along its direction. A song that ends with 85% in bloom blows the clouds away.
 - **Each scene has its own wind:** petals, snow, leaves, sparks or spray, in the pale colour that stands for a long run. The clouds take the colour of the sky.
 - **Easy to read all the same.** Clouds and figures stay behind the koto. Only petals and gusts cross the wood.
 - **The storm comes in waves** (decided on 20 December 2026). A petal storm, 桜吹雪 (sakura fubuki), is dense and solid while it blows over and swirls around, and about five seconds later the view is clear again. Between two waves only a few petals fly.
