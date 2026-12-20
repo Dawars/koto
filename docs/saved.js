@@ -1,6 +1,6 @@
 // What the game keeps in this browser, and how it survives updates. Everything is plain text under names that begin with "game-" or "koto-" (localStorage); nothing of it is sent anywhere.
 // `game-data` holds the number of the format. A later version that stores something in another way adds one step to STEPS, which rewrites the old entries, and raises DATA by one. Data from a newer version than this code is left alone.
-export const DATA = 2;
+export const DATA = 3;
 // In groups a person can read (about.html shows them). prefix: names that go on, like the best score of each song and level.
 export const GROUPS = [
   { id: 'progress', name: 'What you have reached', keys: ['game-scales', 'game-ear', 'game-tricks', 'game-petals', 'game-bought', 'game-path', 'game-daily', 'game-row', 'game-played', 'game-first', 'game-home'], prefix: ['game-best13-'] },
@@ -12,7 +12,8 @@ export const GROUPS = [
 export const groupOf = key => GROUPS.find(g => g.keys.includes(key) || g.prefix.some(p => key.startsWith(p)))?.id ?? null;
 // STEPS[n] turns data of format n into format n + 1. Format 0 is everything saved before the number existed: nothing in it has to change.
 // Format 1: tuning could be turned off for nothing. Since the auto tuner is in the store, whoever had turned it off gets the tuner as a present.
-const STEPS = [() => {}, store => { if (store.get('game-tune') === 'no' && !store.get('game-bought')) store.set('game-bought', 'tuner:0'); }];
+// Format 2: a harmonic took one press. Now it takes both hands, so its seal goes and its exercise comes once more.
+const STEPS = [() => {}, store => { if (store.get('game-tune') === 'no' && !store.get('game-bought')) store.set('game-bought', 'tuner:0'); }, store => { const had = store.get('game-tricks') ?? ''; if (/\bbell\b/.test(had)) store.set('game-tricks', had.split(',').filter(k => k !== 'bell').join(',')); }];
 // store: { get(key) -> text or null, set(key, text) }. Returns the format the data has afterwards.
 export function migrate(store) { const was = parseInt(store.get('game-data') ?? '0', 10), v = Number.isFinite(was) && was >= 0 ? was : 0; if (v > DATA) return v; for (let n = v; n < DATA; n++) STEPS[n](store); if (v !== DATA || store.get('game-data') === null) store.set('game-data', String(DATA)); return DATA; }
 // Everything of ours in a storage, as [group, key, text], long texts shortened. storage: localStorage or anything with length, key(i), getItem.
