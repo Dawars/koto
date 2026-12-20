@@ -204,6 +204,11 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | Swipe to the right | Pull: the note sinks, and comes back when you let go | ↑ or → |
 | Slide up or down while holding | Deeper or lighter push, only in its own exercise | ↑ ↓ |
 
+- **Every pluck sounds, right or wrong.** Decided on 20 December 2026: a tap on the wrong string, too early or too late plays the string that was touched, as loud as the notes of the tune. Until then such a tap sounds at about a third of the strength [C]. The judging stays the same: it is still a wrong tap. A harmonic touched beside its mark stays dull, but not quieter.
+- **The left hand may be there first.** Decided on 20 December 2026: if it already pushes or pulls when the string is plucked, the note is bent from its first moment, however long the hand has been waiting. Until this is built, a push less than 0.35 seconds early bends the note just after the pluck; an earlier push, and every early pull, does nothing [C]. Proposal for the details [J]:
+  - A hand that comes down early waits for the next blossom with a tail. Plain notes in between sound normal.
+  - Held to the end of the tail, it gives the bonus. One press counts for one tail, so holding the key through the whole song does not collect them all.
+  - In our tunes the rise is the second note. Whoever pushes early hears the high note at once and misses the low one. The exercise therefore still teaches: pluck, then push.
 - **You make the second note.** In Usagi the pushed note is part of the tune. With the left hand it sounds when you press, so its timing is yours. Press any time from the pluck until shortly after the tail rises, and hold it to its end for the bonus (until 20 December 2026 a press right after the pluck raised the note but did not count). Without a push that note is missing, as now.
 - **A thumb that presses always drifts a little.** In songs the blossom decides: a golden tail only pushes, a blue one only pulls. In free play the game waits about 80 ms and looks for a clear swipe before it pushes [J].
 - **The long press of the right hand no longer pushes** once this is built. Two gestures for one sound would confuse people. It now stands for the length of a note, see below.
@@ -965,6 +970,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
 | 20 December 2026 | The game has no singing. Pieces that need a singer are left out, or only their instrumental parts are used |
 | 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
+| 20 December 2026 | Wrong and badly timed taps sound as loud as right ones. A push or pull that is already held bends the note from the pluck on (section 4) |
 | 20 December 2026 | Techniques unlock in rounds: all open songs in all regions have to be played, then the next techniques open and the player goes through the regions again with them. The sorting into five rounds and the rules, such as help after three failed tries, are a proposal (section 3) |
 | 20 December 2026 | Each petal colour gets one meaning: while playing, gold is only the left hand; after a song the five petals show what they were earned for. To be built |
 | 20 December 2026 | A bridge can fall while tuning in later levels. A mishap is never a random punishment, and playing fast is never punished. Details in section 4 are a proposal |
