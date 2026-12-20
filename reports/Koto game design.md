@@ -161,13 +161,13 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
 
-**Long notes.** The length of a note shows on its blossom. A quarter note or anything shorter is a single tap, with no tail. A longer note has a pink tail, drawn like the tail of the push today. Tap when the blossom reaches the ring, stay down while the tail runs through, let go at its end.
+**Long notes.** The length of a note shows on its blossom. A quarter note or anything shorter is a single tap, with no tail. A longer note has a pink tail, drawn like the tail of the push today. Tap when the blossom reaches the ring, stay down while the tail runs through, let go at its end. The tail covers only the first part of the note (55% of it, between 0.45 and 1.5 seconds); then the string rings on and the hand is free for the next one.
 
 | Written note | In the game | In Sakura on Easy [C] |
 |---|---|---|
 | Eighth, quarter | Tap | Quarter: 1.1 seconds |
 | Dotted quarter | Tap on Easy, short tail on the other levels | None |
-| Half | Tail | 2.1 seconds |
+| Half | Tail | The note 2.1 seconds, the tail 1.2 |
 | Dotted half, whole | Longer tail | Only where a song has them |
 
 - **What you hear.** A koto tone fades by itself. In our simulation it is about 19 to 35 dB quieter after 0.8 seconds, higher strings faster [C]. So holding cannot make it longer. Instead, letting go too early stops the string, as if a hand lay on it, and the note ends short. Held to the end, it rings out freely. The sound engine cannot stop a single string yet [C], so this is new work.
@@ -736,6 +736,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | The cherry blossom look stays the default. Some songs get their own background and particles, like the moon night with lanterns. The list of scenes is a proposal |
 | 19 December 2026 | The glow on the koto body gets the "embers" colours on trial. Switching back stays possible |
 | 19 December 2026 | The scene of a song fills the screen for two or three seconds before the song, and shows again behind the result |
+| 20 December 2026 | A long note is not held for its whole length: the hold is shorter, so that there is time to reach the next string and it feels more natural |
 
 **Open**
 
