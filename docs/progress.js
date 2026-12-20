@@ -13,9 +13,9 @@ const got = b => b.state === 'perfect' || b.state === 'good', did = (g, k) => ({
 export const through = bloom => bloom >= THROUGH;
 // How many different songs have been passed, on any level. The left hand becomes the player's after three.
 export const songsPassed = passed => new Set(passed.map(x => x.split(' ')[0])).size;
-export function earned(g, { read = false, ear = false } = {}) {
-  if (!through(g.bloom)) return ear ? ['ear'] : [];
-  const k = read ? null : skillOf(g.c), [n, all] = k ? did(g, k) : [0, 0], out = []; if (g.bloom >= THROUGH) out.push(read ? 'read' : 'end'); if (g.bloom >= FULL) out.push('bloom'); if (k && all && n >= Math.ceil(all * MOSTLY)) out.push('skill'); if (ear) out.push('ear'); return out;
+export function earned(g, { read = false, ear = false, lax = false } = {}) {      // lax: debug mode, where a try under half passes too
+  if (!through(g.bloom) && !lax) return ear ? ['ear'] : [];
+  const k = read ? null : skillOf(g.c), [n, all] = k ? did(g, k) : [0, 0], out = []; if (g.bloom >= THROUGH || lax) out.push(read ? 'read' : 'end'); if (g.bloom >= FULL) out.push('bloom'); if (k && all && n >= Math.ceil(all * MOSTLY)) out.push('skill'); if (ear) out.push('ear'); return out;
 }
 // Kept as one letter for each petal a song has, like { sakura: 'eb', usagi: 'e' }: e end, b bloom, s skill, a ear, r read.
 const LETTER = { end: 'e', bloom: 'b', skill: 's', ear: 'a', read: 'r' };
