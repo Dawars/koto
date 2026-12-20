@@ -543,10 +543,10 @@ const FR = {
   'dress.save': 'Enregistrer une image',
   'dress.mine': 'Mon koto',
   'dress.score': '{title} : {points} points, {pct} % en fleurs',
-  'wood.flat': 'Veinage en flammes', 'wood.straight': 'Veinage droit', 'wood.swirl': 'Veinage en volutes', 'wood.lacquer': 'Laque noire', 'wood.red': 'Laque rouge', 'wood.indigo': 'Laque indigo', 'wood.gold': 'Poudre d’or', 'wood.musashino': 'Fleurs de Musashino',
+  'wood.flat': 'Veinage en flammes', 'wood.straight': 'Veinage droit', 'wood.swirl': 'Veinage en volutes', 'wood.lacquer': 'Laque noire', 'wood.red': 'Laque rouge', 'wood.indigo': 'Laque indigo', 'wood.green': 'Laque verte', 'wood.gold': 'Poudre d’or', 'wood.musashino': 'Fleurs de Musashino',
   'ji.white': 'Blanc', 'ji.black': 'Noir', 'ji.red': 'Rouge', 'ji.gold': 'Or',
   'cord.cream': 'Crème', 'cord.gold': 'Or', 'cord.rose': 'Rose', 'cord.sky': 'Bleu ciel',
-  'art.none': 'Bois nu', 'art.blossom': 'Fleurs', 'art.waves': 'Vagues', 'art.moon': 'Lune', 'art.maple': 'Érable', 'art.fuji': 'Montagne', 'art.wisteria': 'Glycine', 'art.cranes': 'Grues', 'art.koi': 'Carpes koï', 'art.hemp': 'Tissu feuilles de chanvre', 'art.arrows': 'Tissu plumes de flèche', 'art.brocade': 'Brocart d’or', 'art.own': 'Ton image',
+  'art.none': 'Bois nu', 'art.blossom': 'Fleurs', 'art.waves': 'Vagues', 'art.moon': 'Lune', 'art.maple': 'Érable', 'art.fuji': 'Montagne', 'art.wisteria': 'Glycine', 'art.cranes': 'Grues', 'art.koi': 'Carpes koï', 'art.geese': 'Oies sur les bancs de sable', 'art.pine': 'Vent dans les pins', 'art.sleeves': 'Manches de soie', 'art.hemp': 'Tissu feuilles de chanvre', 'art.arrows': 'Tissu plumes de flèche', 'art.brocade': 'Brocart d’or', 'art.own': 'Ton image',
   // ---- scenes ----
   'dress.scene': 'Décor',
   'scene.song': 'Selon la chanson',

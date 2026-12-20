@@ -543,10 +543,10 @@ export default {
   'dress.save': 'Guardar una imagen',
   'dress.mine': 'Mi koto',
   'dress.score': '{title}: {points} puntos, {pct}\u00a0% en flor',
-  'wood.flat': 'Veta ondulada', 'wood.straight': 'Veta recta', 'wood.swirl': 'Veta en remolinos', 'wood.lacquer': 'Laca negra', 'wood.red': 'Laca roja', 'wood.indigo': 'Laca índigo', 'wood.gold': 'Polvo de oro', 'wood.musashino': 'Flores de Musashino',
+  'wood.flat': 'Veta ondulada', 'wood.straight': 'Veta recta', 'wood.swirl': 'Veta en remolinos', 'wood.lacquer': 'Laca negra', 'wood.red': 'Laca roja', 'wood.indigo': 'Laca índigo', 'wood.green': 'Laca verde', 'wood.gold': 'Polvo de oro', 'wood.musashino': 'Flores de Musashino',
   'ji.white': 'Blanco', 'ji.black': 'Negro', 'ji.red': 'Rojo', 'ji.gold': 'Dorado',
   'cord.cream': 'Crema', 'cord.gold': 'Dorado', 'cord.rose': 'Rosa', 'cord.sky': 'Celeste',
-  'art.none': 'Solo madera', 'art.blossom': 'Flores', 'art.waves': 'Olas', 'art.moon': 'Luna', 'art.maple': 'Arce', 'art.fuji': 'Montaña', 'art.wisteria': 'Glicina', 'art.cranes': 'Grullas', 'art.koi': 'Carpas koi', 'art.hemp': 'Tela de hojas de cáñamo', 'art.arrows': 'Tela de plumas de flecha', 'art.brocade': 'Brocado de oro', 'art.own': 'Tu imagen',
+  'art.none': 'Solo madera', 'art.blossom': 'Flores', 'art.waves': 'Olas', 'art.moon': 'Luna', 'art.maple': 'Arce', 'art.fuji': 'Montaña', 'art.wisteria': 'Glicina', 'art.cranes': 'Grullas', 'art.koi': 'Carpas koi', 'art.geese': 'Gansos sobre los bancos de arena', 'art.pine': 'Viento en los pinos', 'art.sleeves': 'Mangas de seda', 'art.hemp': 'Tela de hojas de cáñamo', 'art.arrows': 'Tela de plumas de flecha', 'art.brocade': 'Brocado de oro', 'art.own': 'Tu imagen',
   // ---- scenes ----
   'dress.scene': 'Escenario',
   'scene.song': 'Según la canción',

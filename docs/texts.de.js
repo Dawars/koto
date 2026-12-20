@@ -543,10 +543,10 @@ export default {
   'dress.save': 'Bild sichern',
   'dress.mine': 'Meine Koto',
   'dress.score': '{title}: {points} Punkte, {pct}\u00a0% Blüte',
-  'wood.flat': 'Geflammt', 'wood.straight': 'Gerade Maserung', 'wood.swirl': 'Gewirbelt', 'wood.lacquer': 'Schwarzer Lack', 'wood.red': 'Roter Lack', 'wood.indigo': 'Indigolack', 'wood.gold': 'Goldstaub', 'wood.musashino': 'Blumen von Musashino',
+  'wood.flat': 'Geflammt', 'wood.straight': 'Gerade Maserung', 'wood.swirl': 'Gewirbelt', 'wood.lacquer': 'Schwarzer Lack', 'wood.red': 'Roter Lack', 'wood.indigo': 'Indigolack', 'wood.green': 'Grüner Lack', 'wood.gold': 'Goldstaub', 'wood.musashino': 'Blumen von Musashino',
   'ji.white': 'Weiß', 'ji.black': 'Schwarz', 'ji.red': 'Rot', 'ji.gold': 'Gold',
   'cord.cream': 'Creme', 'cord.gold': 'Gold', 'cord.rose': 'Rosa', 'cord.sky': 'Himmelblau',
-  'art.none': 'Nur Holz', 'art.blossom': 'Blüten', 'art.waves': 'Wellen', 'art.moon': 'Mond', 'art.maple': 'Ahorn', 'art.fuji': 'Berg', 'art.wisteria': 'Blauregen', 'art.cranes': 'Kraniche', 'art.koi': 'Koi', 'art.hemp': 'Hanfblätter', 'art.arrows': 'Pfeilfedern', 'art.brocade': 'Brokat', 'art.own': 'Dein Bild',
+  'art.none': 'Nur Holz', 'art.blossom': 'Blüten', 'art.waves': 'Wellen', 'art.moon': 'Mond', 'art.maple': 'Ahorn', 'art.fuji': 'Berg', 'art.wisteria': 'Blauregen', 'art.cranes': 'Kraniche', 'art.koi': 'Koi', 'art.geese': 'Wildgänse über Sandbänken', 'art.pine': 'Wind in den Kiefern', 'art.sleeves': 'Seidenärmel', 'art.hemp': 'Hanfblätter', 'art.arrows': 'Pfeilfedern', 'art.brocade': 'Brokat', 'art.own': 'Dein Bild',
   // ---- scenes ----
   'dress.scene': 'Kulisse',
   'scene.song': 'Passend zum Lied',

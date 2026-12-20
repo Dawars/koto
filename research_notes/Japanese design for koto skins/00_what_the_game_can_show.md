@@ -34,7 +34,7 @@ Blossoms, waves (seigaiha), moon with grasses, maple, mountain (Fuji), wisteria,
 | Ji in two colours (hardwood with an ivory tip) | Medium: the bridge's shader needs a second colour |
 | Dust only in places (for example mist along one edge), or silver | Medium: the shader's `cloud` and `gilt` functions |
 | Colour of the end bridges or the tail, a rim along the sides | Medium: the shader must know these parts |
-| Picture along the whole body | Hard: a second, long picture in both the WebGPU and the WebGL view, about 5:1 to 7:1, under the strings and bridges |
+| Picture along the whole body | *Later: built for the skin Musashino (`board`, `makie.js`), so no longer hard.* At the time of this note: hard, a second, long picture in both the WebGPU and the WebGL view, about 5:1 to 7:1, under the strings and bridges |
 | Mother-of-pearl that changes colour with the angle | Hard: new light code |
 
 ## What must stay true

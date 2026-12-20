@@ -11,14 +11,14 @@ The report has seven parts: 1 the most useful findings, 2 motifs, 3 rules of com
 - Longer evidence is in the notes, in [research_notes/Japanese design for koto skins](../research_notes/Japanese%20design%20for%20koto%20skins/). "Note 03" means the file there that begins with 03.
 - "Point" is a point on a computer screen 1200 points wide. "px" is a pixel of the picture, 378 × 1024.
 
-**The four skins to build first:** [Musashino](#1-musashino-武蔵野), [Geese over the sandbanks](#2-geese-over-the-sandbanks-州浜に雁), [Pine wind](#3-pine-wind-松風) and [Layered sleeves](#4-layered-sleeves-襲). All four work with the present code.
+**The four skins to build first:** [Musashino](#1-musashino-武蔵野), [Geese over the sandbanks](#2-geese-over-the-sandbanks-州浜に雁), [Pine wind](#3-pine-wind-松風) and [Layered sleeves](#4-layered-sleeves-襲). All four are built. *Musashino* was drawn over the whole koto in other work, while this report was being written. The other three followed after it, so the text below is the plan, and each of them has a line "As built".
 
 ## 1. The most useful findings
 
 ### About real koto
 
 1. **The panel at the right end is not the *kashiwaba*.** The oak leaf (柏葉) sits at the left end, the tail, according to [Johnson's fieldwork][johnson2003], a [koto shop][karin] and the [museum survey by Nogawa][nogawa]. The right end is the head, 竜頭 *ryūtō*. Its top surface is the forehead, 竜額 *ryūgaku*, and the framed panel in it is the 玉戸 *tamado* ([Nogawa][nogawa]). An [antiques dealer][ryokuwado] says the opposite, but the other sources weigh more. Please use "head" in code and texts.
-2. **A picture only at the head is authentic.** On almost every decorated koto we found, the ornament sits at the ends and the playing surface is bare wood. A museum calls decoration of the body itself [rare][rekihaku]. The two firm examples of a decorated body are the Heian koto of Kasuga Taisha and *Musashino* ([Nogawa][nogawa]). So the game's limit matches the tradition, and the bare middle is what players need too.
+2. **A picture only at the head is authentic.** On almost every decorated koto we found, the ornament sits at the ends and the playing surface is bare wood. A museum calls decoration of the body itself [rare][rekihaku]. The two firm examples of a decorated body are the Heian koto of Kasuga Taisha and *Musashino* ([Nogawa][nogawa]). So a picture at the head matches the tradition, and the bare middle is what players need too. The game can also show a picture over the whole koto now; it should stay the exception.
 3. **There is a template for the head.** It shows a dark border with small scattered motifs, a frame of fine mosaic bands, and a calm panel inside. Measured on a photograph of the koto *Akiyama* in the [Hikone handout][hikone] (ours, approximate): the string holes take the first 15% next to the ridge; the frame takes about 60% of the length and 85% of the width; the panel inside it about 35% by 75%.
 4. **Not every koto had this.** Court koto and old Ikuta koto have rich ends. A modern Yamada koto has almost none, and its gold picture, if any, is on the [tongue][fukuyama], a plate in the end face. A head picture is therefore a quotation of older instruments. One skin should show the plain modern koto.
 5. **Sandbanks and geese are the motif pair with the best claim.** The Hikone museum says that both are [much used on koto][hikone]. Songs compare the slanting row of bridges to [wild geese in flight][johnson1997].
@@ -331,14 +331,14 @@ In short: light strings and ivory ji work on every dark body. Red ji work only o
 
 Seven are authentic (close to a documented koto or a historical style) and eight are novel. The rank weighs how Japanese it will look, how clear it is at 50 × 125 points, how new it is next to the existing pictures, and the work. The ranking is our judgement.
 
-**Difficulty.** *Easy* = one new drawing function, at most one new line for wood, ji or string. *Medium* = a small change in the shader or some logic. *Hard* = something the game cannot do yet.
+**Difficulty.** *Easy* = one new drawing function, at most one new line for wood, ji or string. *Medium* = a small change in the shader or some logic. *Hard* = something the game cannot do yet. A picture over the whole body was hard when the research began. Since the skin *Musashino* the game has it (`board` in `skins.js`, `makie.js`).
 
 | Rank | Skin | Kind | Season | Level | Difficulty | Strings : body | Ji : body |
 |---|---|---|---|---|---|---|---|
-| **1** | Musashino 武蔵野 | Authentic | Autumn | Formal to middle | Easy (head only) | 15.0 | 13.5 |
-| **2** | Geese over the sandbanks 州浜に雁 | Authentic | Autumn, works all year | Formal | Easy | 6.7 | 8.2 |
-| **3** | Pine wind 松風 | Novel | All year | Middle | Easy | 9.2 | 8.2 |
-| **4** | Layered sleeves 襲 | Novel | One version per season | Formal | Easy | 15.2 | 13.6 |
+| **1** | Musashino 武蔵野 | Authentic | Autumn | Formal to middle | Built, over the whole koto | 15.0 | 13.5 |
+| **2** | Geese over the sandbanks 州浜に雁 | Authentic | Autumn, works all year | Formal | Built | 6.7 | 8.2 |
+| **3** | Pine wind 松風 | Novel | All year | Middle | Built | 9.2 | 8.2 |
+| **4** | Layered sleeves 襲 | Novel | One version per season | Formal | Built | 15.2 | 13.6 |
 | 5 | Flight of bridges 雁行 | Novel | Autumn | Middle | Easy | 12.8 | 11.4 |
 | 6 | Kasugano 春日野 | Authentic | Spring | Middle | Easy | 5.5 | 5.6 |
 | 7 | Bridges on the water 琴柱に流水 | Novel | Summer, all year | Informal | Easy | 9.2 | 8.2 |
@@ -349,9 +349,9 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 | 12 | Eight Bridges 八橋 | Authentic | Early summer | Middle | Easy | 15.2 | 13.6 |
 | 13 | Tonight's moon 今宵の月 | Novel | Every night | Middle | Easy to medium | 15.2 | 13.6 |
 | 14 | Edo stripe 間道 | Novel | None | Informal | Easy | 9.2 | 8.2 |
-| 15 | Kasuga stream 春日の流水 | Authentic | None | Formal | **Hard** | 11.0 | 13.5 |
+| 15 | Kasuga stream 春日の流水 | Authentic | None | Formal | Medium, slow to draw well | 11.0 | 13.5 |
 
-**Build first: 1, 2, 3 and 4.** Together they give an autumn plain, a formal court-style head, a quiet poetic skin in a new colour, and a bright one. All four come from the koto's own world, and none needs new shader code.
+**Build first: 1, 2, 3 and 4.** Together they give an autumn plain, a formal court-style head, a quiet poetic skin in a new colour, and a bright one. All four come from the koto's own world, and none needed new shader code beyond the long picture.
 
 **In the code,** wood colours are linear light while strings and pictures are sRGB. Linear values for the bodies: black `.007,.005,.005`; warm dark ground `#17110F` `.009,.006,.005`; old wood `#4E3424` `.076,.034,.018`; koto wood `#7A5236` `.19,.084,.037`; `#6B4630` `.15,.061,.030`; `#5E3F2A` `.11,.050,.023`; green `#23402F` `.017,.051,.028`; dark blue `#1B2233` `.011,.016,.033`; brown-red `#4A1A12` `.068,.010,.006`. Ji `#E6DABD` is `.79,.70,.51` and `#EFE8D6` is `.86,.81,.67`.
 
@@ -371,7 +371,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the far third of the head stays dark: the evening sky. On the photograph, the stretch before the ridge is also nearly empty.
 - **Based on:** the koto *Musashino*, with autumn plants in gold and silver over top and sides, dated 1781 to 1789 by the [museum][rekihaku]; [Nogawa][nogawa] names pampas grass, calls the basis of the date unclear, and records chrysanthemums on the ji. A lacquer board at the [Suntory Museum][suntory2906] (extract) shows moon, pampas grass, bellflower, *ominaeshi* and chrysanthemum.
 - **Avoid:** grass blades parallel to the strings; a regular fence of grass; naming plants as "on the original" other than pampas grass and chrysanthemum.
-- **Difficulty:** easy for the head. The true *Musashino* covers the **whole body and needs a new long picture** (hard). Say "after" in the text until that exists.
+- **As built:** over the whole koto, like its model, in other work than this report. Compare it with the points above. It is still "after" the koto and not a copy.
 - **Variant:** Kōdaiji style. Cut the ground on a slant, black on one side and amber gold-flake `#643A14` on the other, and let the grasses [cross the line unchanged][kb-kodaiji].
 
 ### 2. Geese over the sandbanks 州浜に雁
@@ -388,7 +388,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the inner panel is the calm part: still water.
 - **Based on:** the koto *Akiyama* (1307; its ends probably Edo period) in the [Hikone Castle Museum][hikone], which says that sandbanks and geese are much used on koto.
 - **Avoid:** copying the arrangement from the photograph or the gold inscription in the panel; geese at equal distances; filling the panel.
-- **Difficulty:** easy. At 50 points wide the frame must be simple: one band of 24 to 30 px, two lines of 8 px.
+- **As built:** six sandbanks and seven geese, and one goose over a sandbank in the panel. The shell green is in the mosaic, and there are no flowers. The old wood `#4E3424` was not added, so the picture goes with any wood. Swirling grain and gold strings suit it (ours).
 
 ### 3. Pine wind 松風
 
@@ -403,7 +403,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** about half of the picture is bare green: night air, where the wind is. Wind shows only in how the needles lean.
 - **Based on:** the poem, [*Shūishū* no. 451][shuishu]; green lacquer 青漆, a word [known since about 1416][kb-seishitsu]. No green koto was found, so the combination is ours. Koto named *Matsukaze* exist ([note 01](../research_notes/Japanese%20design%20for%20koto%20skins/01_decoration_of_real_kotos.md)).
 - **Avoid:** readable letters in a straight row, which would look like a label; the cone shape of a fir; dark gold for anything important, because it has a contrast of only 2.4.
-- **Difficulty:** easy code, careful drawing. One new lacquer colour.
+- **As built:** the letters are blades of grass in a quiet green, staggered below the branch, without rocks. The picture brings its own green ground, because the letters looked wrong on bare wood. Green lacquer is a new wood of its own.
 
 ### 4. Layered sleeves 襲
 
@@ -418,7 +418,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the dark above and behind the blind is the room with the player.
 - **Based on:** 出衣 [*idashiginu*][kb-idashiginu] and 打出 [*uchiide*][kb-uchiide]; colours after the [Costume Museum][costume-fuji]. Cloth colours on a black koto are our idea.
 - **Avoid:** any figure, hand or face; smooth rainbow fades; calling one order of colours "the correct one". On black the dark red `#8E354A` has a contrast of only 2.5, so separate it with the pale line.
-- **Difficulty:** easy. The four seasons can share one function with four palettes.
+- **As built:** the colours follow the month: plum from December, wisteria from March, deutzia from June, maple from September. Three sleeves of five robes each hang one behind the other, and the uppermost robe has a small woven flower. In the southern hemisphere the season is the wrong one.
 
 ### 5. Flight of bridges 雁行
 
@@ -579,7 +579,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the two banks: dark, with few plants.
 - **Based on:** the 12th-century koto of Kasuga Taisha ([Nogawa][nogawa]; motifs from a [programme report][kasuga-blog], a blog), known for its [graded gold][kb-makie].
 - **Avoid:** a reconstruction claim; a pattern of equal strength everywhere, which would hide ji and notes.
-- **Difficulty:** **hard. It needs a new long picture along the body** in both renderers. Once that exists, the complete *Musashino* and the kimono layouts of note 04 become possible too.
+- **Difficulty:** medium, and slow to draw well. The long picture it needs exists since *Musashino*. The kimono layouts of note 04 are possible with it too.
 
 ### Ideas we left out
 
