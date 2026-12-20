@@ -43,9 +43,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
 - [ ] Scenery with more depth, and a scene per season
 - [ ] Better petals, hit effects and end of song
-- [ ] Runs you can see: petals and light grow at ×2, ×3 and ×4, and calm down gently when the run ends
-- [ ] Phone: show the blooming branch while playing. The koto covers it today
-- [ ] Computer: the text "in a row, points ×3" lies on top of the branch
 - [ ] Simple picture without WebGPU that still looks good
 
 **Other features**

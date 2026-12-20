@@ -1,5 +1,5 @@
 // Checks of the game rules. node test/game.test.mjs
-import { readFileSync } from 'node:fs'; import { SONGS, LEVELS, addSakura, chart, Game, runAt, timeLeft } from '../game-core.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { noteEvents } from '../note-events.js'; import { phrase, hintFor } from '../first.js';
+import { readFileSync } from 'node:fs'; import { SONGS, LEVELS, addSakura, chart, Game, runAt, timeLeft, stepsOf, windFor } from '../game-core.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { noteEvents } from '../note-events.js'; import { phrase, hintFor } from '../first.js';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 addSakura(JSON.parse(readFileSync(new URL('../pieces/sakura.json', import.meta.url)))); ok(SONGS.length === 14 && SONGS[0].id === 'sakura', 'fourteen songs, Sakura first');
 for (const p of SONGS) {
@@ -26,6 +26,8 @@ for (const p of SONGS) {
   const b = { lane: 6, t: 5 }; ok(hintFor(b, 6, 4, .2) === 'first.later' && hintFor(b, 7, 6, .2) === 'first.earlier' && hintFor(b, 2, 5, .2) === 'first.closer' && hintFor(b, 11, 5, .2) === 'first.farther' && hintFor(b, 5, 5, .2) === 'first.closer' && hintFor(b, 6, 5.1, .2) === '' && hintFor(null, 6, 5, .2) === '', 'hints: a little later or earlier, one string closer or farther');
 }
 ok([...Array(130).keys()].filter(runAt).join() === '10,20,30,50,75,100,125', 'long runs are celebrated when the points multiply, then every 25');
+ok([0, 9, 10, 19, 25, 29].map(n => stepsOf(n, 1 + Math.min(3, Math.floor(n / 10)))).join() === '0,9,0,9,5,9' && stepsOf(30, 4) === 10 && stepsOf(47, 4) === 10, 'ten small petals show how far the next step of the points is, and stay full at ×4');
+ok([1, 2, 3, 4].map(n => windFor(n)).join() === '0,5,12,26' && windFor(4, { calm: true }) === 0 && windFor(4, { easy: true }) === 13 && windFor(2, { easy: true }) === 3, 'a run you can see: more petals drift with every step, none with less motion, half to save battery');
 for (const p of SONGS) for (const one of [false, true]) {      // the demo taps every blossom at its own moment: all perfect, whatever the level
   const bad = Object.keys(LEVELS).filter(level => { const g = new Game(chart(p, level, one)); for (const b of g.c.blossoms) { g.take(b, b.t); if (b.push || b.long || b.rub || b.roll) g.held(b); } g.pass(1e9); return g.pushed !== g.toPush || g.kept !== g.toHold || g.rung !== g.toRing || g.rubbed !== g.toRub || g.rolled !== g.toRoll || g.perfect !== g.total || g.longest !== g.total || g.missed; }); ok(!bad.length, `${p.title}${one ? ', one hand' : ''}: the demo plays every blossom perfectly ${bad}`);
 }

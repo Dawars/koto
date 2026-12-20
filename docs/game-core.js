@@ -115,6 +115,10 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
 }
 export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
+// How far to the next step of the points: small petals beside the number, 0 to 10. At ×4 all of them are full.
+export const stepsOf = (streak, times) => times >= 4 ? 10 : streak % 10;
+// A run you can see: how many pale petals drift across at ×1 to ×4. None with less motion, half to save battery or on a slow device.
+export const windFor = (times, { calm = false, easy = false } = {}) => calm ? 0 : Math.round([0, 0, 5, 12, 26][Math.min(4, Math.max(1, times))] * (easy ? .5 : 1));
 export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 === 0;
 export class Game {
   constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.kept = this.strays = 0; this.next = 0; }

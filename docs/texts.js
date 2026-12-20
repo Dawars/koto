@@ -6,6 +6,7 @@
 //   push (押): the left hand presses the string down, the note rises.   pull (ヒ): it draws the string towards the bridge, the note sinks.
 //   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the white stand under each string.
 //   seal: the red stamp of a scale that the player has found.
+//   run: blossoms caught in a row. From 10, 20 and 30 in a row each blossom counts twice, three and four times (×2, ×3, ×4), and the wind of petals rises with it.
 // {name} is filled in by the game. Keys ending in .touch are for fingers on a screen, those ending in .mouse for mouse and keyboard.
 // In play.html every element with data-t="key" carries the English text of that key (test/words.test.mjs checks it), so the page reads right before any script runs.
 // Not in this list yet: the details view (quality.js), the test scenes (scenes.js), and the concerts panel (concerts.js), which has its own list in two languages.
