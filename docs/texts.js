@@ -273,7 +273,7 @@ export const EN = {
   'first.tap.touch': 'Tap a string.',
   'first.tap.mouse': 'Click a string, or press a number key.',
   'first.slide.touch': 'Now slide across them all.',
-  'first.slide.mouse': 'Now hold the mouse button and slide across them all.',
+  'first.slide.mouse': 'Now slide the mouse across them all, or run along the keys.',
   'first.ring.touch': 'Tap when the blossom fills the ring.',
   'first.ring.mouse': 'Click the ring, or press its key, when the blossom fills it.',
   'first.catch': 'Catch them, and your branch blooms.',

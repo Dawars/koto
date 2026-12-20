@@ -53,7 +53,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 ## 4. Ready to ship
 - [ ] Try it on real phones and in Safari, Firefox, Chrome and Edge
-- [ ] Keyboard only, screen reader, colour contrast, colour-blind check
+- [ ] With a real screen reader (VoiceOver, TalkBack): go through the menu, one song and the result. And a colour-blind check of the technique colours by somebody who sees that way, or with a simulator. Contrast, names of all controls and keys for everything are checked by `test/access.test.mjs`
 - [ ] Faster first load: show the menu before the 3D data, load the rest later, measure on a slow connection
 - [ ] On a real phone: install the game from the browser's menu, then start it in flight mode. Built and tried on a computer with the server stopped: the menu and a whole song come from the kept copy (`sw.js`, `manifest.webmanifest`)
 - [ ] A test that clicks through the real page. It needs a browser driver such as Playwright, which would be the project's first package. The other tests now run on every push (`.github/workflows/test.yml`); look at the first run on GitHub
