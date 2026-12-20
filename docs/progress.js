@@ -57,7 +57,7 @@ export const count = (kept, song) => PETALS.filter(p => has(kept, song, p)).leng
 // The store: petals that were earned can be spent, and only those; nothing costs money. What a player buys stays theirs, and no song loses its petals: they are only counted as spent.
 // kept: a text like 'tuner:10', each thing with the price that was paid, so that a new price never changes an old purse.
 // tuner: the koto tunes itself before a song. A new scale is still tuned by hand once. The others are skins for "Your koto" (skins.js): kind and name. Everything together costs less than all songs can give, so nobody has to master every song to own it all.
-export const GOODS = { tuner: { price: 10 }, ...Object.fromEntries(Object.entries({ 'wood-red': 4, 'wood-indigo': 4, 'wood-gold': 6, 'art-fuji': 4, 'art-wisteria': 4, 'art-cranes': 4, 'art-koi': 4, 'ji-black': 3, 'ji-red': 3, 'ji-gold': 4, 'cord-gold': 3, 'cord-rose': 2, 'cord-sky': 2 }).map(([id, price]) => [id, { price, skin: id.split('-') }])) };
+export const GOODS = { tuner: { price: 10 }, ...Object.fromEntries(Object.entries({ 'wood-red': 4, 'wood-indigo': 4, 'wood-gold': 6, 'wood-musashino': 6, 'art-fuji': 4, 'art-wisteria': 4, 'art-cranes': 4, 'art-koi': 4, 'ji-black': 3, 'ji-red': 3, 'ji-gold': 4, 'cord-gold': 3, 'cord-rose': 2, 'cord-sky': 2 }).map(([id, price]) => [id, { price, skin: id.split('-') }])) };
 // May this skin be worn? The ones without a price are free.
 export const mayWear = (own, kind, name) => !GOODS[`${kind}-${name}`] || `${kind}-${name}` in own;
 export const bought = kept => Object.fromEntries(String(kept ?? '').split(',').map(x => x.split(':')).filter(([k, p]) => GOODS[k] && /^\d+$/.test(p ?? '')).map(([k, p]) => [k, +p]));

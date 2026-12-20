@@ -1,7 +1,8 @@
 // How the player's koto looks: the wood, a picture on its right end, the bridges and the strings. Some are bought with petals in the store: those with a price in GOODS (progress.js), the others are free. Everything is drawn here; a player's own picture stays in their browser.
 import { jiCurve } from './ji-shape.js';
 export const ART = { W: 378, H: 1024, x: [0, .087], y: .1177 };               // picture in pixels, and where it lies: metres from the right end, half its width across. It covers all the wood from under the end bridge to the edges, and runs on over them down the sides
-// kind: how the board is cut from the log. grain: how strong the figure is. shine: polish. coat: a polished coat that mirrors the sky (lacquer.js). dust: gold flakes strewn into the lacquer.
+export const BOARD = { W: 4096, H: 512, x: [0, 1.82] };      // the same for a picture over the whole koto
+// kind: how the board is cut from the log. grain: how strong the figure is. shine: polish. coat: a polished coat that mirrors the sky (lacquer.js). dust: gold flakes strewn into the lacquer. board: a picture over the whole koto (makie.js).
 export const WOODS = {
   flat: { name: 'Flat cut', kind: 0, rgb: [.27, .118, .046], grain: 1, shine: .04, swatch: 'repeating-radial-gradient(ellipse 60% 26% at 10% 50%, #a9703f 0 5px, #7e4c28 6px 7px)' },
   straight: { name: 'Straight grain', kind: 1, rgb: [.36, .185, .080], grain: .9, shine: .04, swatch: 'repeating-linear-gradient(#bf8a55 0 4px, #98673a 5px 6px)' },
@@ -10,6 +11,7 @@ export const WOODS = {
   red: { name: 'Red lacquer', kind: 0, rgb: [.27, .014, .010], grain: .3, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #e58a78 0 8%, #9c2a20 30% 100%)' },
   indigo: { name: 'Indigo lacquer', kind: 0, rgb: [.014, .034, .115], grain: .35, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #7f93c4 0 8%, #1f3566 30% 100%)' },
   gold: { name: 'Gold dust', kind: 0, rgb: [.011, .0058, .0045], grain: .25, shine: .20, coat: 1, dust: 1, swatch: 'radial-gradient(circle at 30% 30%, #f7dc96 0 1px, transparent 1.6px) 0 0/9px 11px, radial-gradient(circle at 70% 60%, #d9a441 0 1.2px, transparent 1.8px) 3px 4px/13px 9px, #1d1412' },
+  musashino: { name: 'Musashino flowers', kind: 0, rgb: [.0085, .0052, .0046], grain: .25, shine: .18, coat: 1, dust: .3, board: true, swatch: '#1d1412' },
 };
 // The bridges (ji): colour and shine. Strings: their colour on the screen, always a light one, because the strings have to stand out on every wood.
 export const IVORY = [.86, .82, .73, .14];
@@ -30,7 +32,7 @@ export const SKINS = { wood: WOODS, ji: BRIDGES, cord: CORDS };      // and art:
 // A bridge too much like the wood, such as black on black lacquer, is lightened until it stands out: tuning needs to see it.
 export const light = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2], apart = (a, b) => (Math.max(light(a), light(b)) + .05) / (Math.min(light(a), light(b)) + .05);
 const clear = (ji, wood) => { let out = ji; for (let k = .02; apart(out, wood) < 2 && k < 1; k += .02) out = ji.map((v, i) => i < 3 ? v + (IVORY[i] - v) * k : v); return out; };
-export const lookOf = c => ({ ...WOODS[c.wood] ?? WOODS.flat, ji: clear((BRIDGES[c.ji] ?? BRIDGES.white).rgb, (WOODS[c.wood] ?? WOODS.flat).rgb), cord: (CORDS[c.cord] ?? CORDS.cream).rgb, cloth: PICTURES[c.art]?.cloth ? 1 : 0 });
+export const lookOf = c => ({ ...WOODS[c.wood] ?? WOODS.flat, ji: clear((BRIDGES[c.ji] ?? BRIDGES.white).rgb, (WOODS[c.wood] ?? WOODS.flat).rgb), cord: (CORDS[c.cord] ?? CORDS.cream).rgb, over: WOODS[c.wood]?.board ? BOARD.x : ART.x, cloth: PICTURES[c.art]?.cloth ? WOODS[c.wood]?.board ? ART.x[1] : 1 : 0 });      // over: where the picture lies. cloth: how far from the right end it is cloth, in metres, or 0
 const GOLD = ['#f7dc96', '#d9a441', '#a8701f'], TAU = 2 * Math.PI, { W, H } = ART;
 const rand = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 const gold = (c, y0 = 0, y1 = H) => { const g = c.createLinearGradient(0, y0, W, y1); g.addColorStop(0, GOLD[0]); g.addColorStop(.5, GOLD[1]); g.addColorStop(1, GOLD[0]); return g; };
@@ -106,8 +108,14 @@ export function drawArt(id, own) {
   }
   return s;
 }
+// The picture for the 3D view: the one on the right end, or with a wood that has a board the whole koto, with that one in its place. null: nothing to show. The flowers are fetched when they are first needed: until then the lacquer is plain, and `came` is called when they are there.
+let makie = null, coming = null; const flowers = came => { if (makie) return true; (coming ??= import('./makie.js').then(m => { makie = m; }, () => { coming = null; })).then(() => { if (makie) came?.(); }); return false; };
+export function coverOf(choice, own, came) {
+  const end = !choice.art || choice.art === 'none' ? null : drawArt(choice.art, own); if (!WOODS[choice.wood]?.board) return end;
+  const s = Object.assign(document.createElement('canvas'), { width: BOARD.W, height: BOARD.H }), c = s.getContext('2d'), x = BOARD.W * (1 - ART.x[1] / BOARD.x[1]); if (flowers(came)) makie.paint(c, BOARD.W, BOARD.H); if (end) { c.clearRect(x, 0, BOARD.W, BOARD.H); c.imageSmoothingQuality = 'high'; c.drawImage(end, x, 0, BOARD.W - x, BOARD.H); } return s;
+}
 // A small picture of a skin for its button: the picture itself, a bridge, three strings on wood, or a piece of the wood.
 export function swatch(name, id) {
-  if (name === 'art' && PICTURES[id].draw) return drawArt(id); if (name !== 'ji') { const e = document.createElement('i'); if (name === 'wood') e.style.background = WOODS[id].swatch; else if (name === 'cord') { const col = `rgb(${CORDS[id].rgb.map(v => Math.round(255 * v)).join()})`; e.style.background = `linear-gradient(transparent 14px, ${col} 14px 17px, transparent 17px 29px, ${col} 29px 32px, transparent 32px 44px, ${col} 44px 47px, transparent 47px), #6d4122`; } else if (id === 'own') e.textContent = '+'; return e; }
+  if (name === 'art' && PICTURES[id].draw) return drawArt(id); if (WOODS[id]?.board && name === 'wood') { const s = Object.assign(document.createElement('canvas'), { width: 124, height: 124 }), c = s.getContext('2d'), fill = () => { c.fillStyle = WOODS[id].swatch; c.fillRect(0, 0, 124, 124); if (makie) { const k = 124 / 452; c.setTransform(k, 0, 0, k, -BOARD.W * .565 * k, -60 * k); makie.paint(c, BOARD.W, BOARD.H); c.setTransform(1, 0, 0, 1, 0, 0); } }; flowers(fill); fill(); return s; } if (name !== 'ji') { const e = document.createElement('i'); if (name === 'wood') e.style.background = WOODS[id].swatch; else if (name === 'cord') { const col = `rgb(${CORDS[id].rgb.map(v => Math.round(255 * v)).join()})`; e.style.background = `linear-gradient(transparent 14px, ${col} 14px 17px, transparent 17px 29px, ${col} 29px 32px, transparent 32px 44px, ${col} 44px 47px, transparent 47px), #6d4122`; } else if (id === 'own') e.textContent = '+'; return e; }
   const s = Object.assign(document.createElement('canvas'), { width: 124, height: 124 }), c = s.getContext('2d'); c.fillStyle = '#85552f'; c.fillRect(0, 0, 124, 124); c.beginPath(); jiCurve('normal', 5).forEach(([u, w], i) => c[i ? 'lineTo' : 'moveTo'](62 + u * 1750, 112 - w * 1750)); c.closePath(); c.fillStyle = BRIDGES[id].swatch; c.fill(); c.strokeStyle = '#00000055'; c.lineWidth = 2; c.stroke(); return s;
 }

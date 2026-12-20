@@ -543,7 +543,7 @@ export default {
   'dress.save': 'Kép mentése',
   'dress.mine': 'A kotóm',
   'dress.score': '{title}: {points} pont, {pct}% virágzás',
-  'wood.flat': 'Lángos erezet', 'wood.straight': 'Egyenes erezet', 'wood.swirl': 'Örvénylő erezet', 'wood.lacquer': 'Fekete lakk', 'wood.red': 'Vörös lakk', 'wood.indigo': 'Indigókék lakk', 'wood.gold': 'Aranypor',
+  'wood.flat': 'Lángos erezet', 'wood.straight': 'Egyenes erezet', 'wood.swirl': 'Örvénylő erezet', 'wood.lacquer': 'Fekete lakk', 'wood.red': 'Vörös lakk', 'wood.indigo': 'Indigókék lakk', 'wood.gold': 'Aranypor', 'wood.musashino': 'Musashino virágai',
   'ji.white': 'Fehér', 'ji.black': 'Fekete', 'ji.red': 'Piros', 'ji.gold': 'Arany',
   'cord.cream': 'Krémszín', 'cord.gold': 'Arany', 'cord.rose': 'Rózsaszín', 'cord.sky': 'Égkék',
   'art.none': 'Csak fa', 'art.blossom': 'Virágok', 'art.waves': 'Hullámok', 'art.moon': 'Hold', 'art.maple': 'Juharlevél', 'art.fuji': 'Hegy', 'art.wisteria': 'Lilaakác', 'art.cranes': 'Darvak', 'art.koi': 'Koi pontyok', 'art.hemp': 'Kenderlevél', 'art.arrows': 'Nyíltoll', 'art.brocade': 'Brokát', 'art.own': 'Saját kép',
