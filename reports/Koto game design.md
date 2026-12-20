@@ -584,9 +584,9 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 | Run | Who comes | What they call | Wind and clouds |
 |---|---|---|---|
 | 10, ×2 | A daruma looks over the far edge of the koto and rocks in time | よっ！ (Yo!) | A breeze: pale petals, one gust drawn as a line with a curl |
-| 20, ×3 | A lucky cat and a rabbit join in | いいぞ！ (Nice!) | More petals and gusts. Small clouds come up behind the koto |
-| 30, ×4 | A kokeshi doll and a raccoon dog too. They hop and wave fans | お見事！ (Splendid!) | A petal storm. Big clouds with curls, as on old prints, from both sides |
-| 50, then every 25 | All jump once, together with the light on the strings that exists already | 日本一！ (Best in Japan!) | One strong gust sweeps across, and for a moment the clouds open |
+| 20, ×3 | A lucky cat and a rabbit join in | いいぞ！ (Nice!) | A gust full of petals blows over. Small clouds come up behind the koto |
+| 30, ×4 | A kokeshi doll and a raccoon dog too. They hop and wave fans | お見事！ (Splendid!) | A dense petal storm with a whirl, again about every 9 seconds. Big clouds with curls, as on old prints, from both sides |
+| 50, then every 25 | All jump once, together with the light on the strings that exists already | 日本一！ (Best in Japan!) | **The tempest:** thousands of petals, nearly solid, swirl across the whole koto once. Behind it the clouds open for a moment |
 
 - **On a computer** they stand behind the koto, between its far edge and the hills, where nothing has to be read or tapped.
 - **On a phone** the koto fills the screen. There, two small ones stand on top of the points box at the right.
@@ -594,7 +594,12 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 - **Losing a run:** the wind drops, the clouds fade and the figures duck behind the koto. No sad faces. They come back with the next run.
 - **Gusts for single moments too:** a slide played well sends one along its direction. A song that ends with 85% in bloom blows the clouds away.
 - **Each scene has its own wind:** petals, snow, leaves, sparks or spray, in the pale colour that stands for a long run. The clouds take the colour of the sky.
-- **Easy to read all the same.** Clouds and figures stay behind the koto. Only petals and faint gusts cross the wood, under the strings and blossoms, and none of them is drawn over a ring.
+- **Easy to read all the same.** Clouds and figures stay behind the koto. Only petals and gusts cross the wood.
+- **The storm comes in waves** (decided on 20 December 2026). A petal storm, 桜吹雪 (sakura fubuki), is dense and solid while it blows over and swirls around, and about five seconds later the view is clear again. Between two waves only a few petals fly.
+  - Blossoms, rings and the numbers are always drawn on top of the petals.
+  - It blows from the upper right to the lower left, against the way the blossoms glide, so nobody takes a petal for a note.
+  - In the demo: about 2,600 petals for a wave from 30 on, 5,200 for the tempest. Working them out took 1 to 3 milliseconds a picture on a fast computer, painting not included [C]. Not tried on a phone; there it needs far fewer, and larger ones.
+- **A test scene** shows each step alone: 10, 20, 30, 50 and the end of a run.
 - **On a phone** there is no sky, so the gusts cross the wood faintly, and one small cloud carries the two figures.
 - **Light for slow phones:** clouds and figures are painted once and then only moved. When the game saves power there are fewer petals and no gusts. With "Less motion" nothing drifts.
 - **No voices and no drums** at first, only words in bubbles: the koto should be heard alone.
@@ -1013,7 +1018,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
 | 20 December 2026 | The game has no singing. Pieces that need a singer are left out, or only their instrumental parts are used |
 | 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
-| 20 December 2026 | Japanese figures cheer along when a run grows, as a player asked, and wind and clouds grow with it (section 6) |
+| 20 December 2026 | Japanese figures cheer along when a run grows, as a player asked, and wind and clouds grow with it, up to a dense petal tempest that blows over. It gets a test scene (section 6) |
 | 20 December 2026 | The keys are the same in songs and in free play: space with a string is a harmonic, ↓ pushes, ↑ pulls, ← scrapes, ← → by turns is a tremolo, the string keys in a row are a slide. Space can stay down for several harmonics (section 4). The space bar no longer pushes |
 | 20 December 2026 | The castle ruin behind Kōjō no Tsuki must look like a Japanese castle (section 6) |
 | 20 December 2026 | Wrong and badly timed taps sound as loud as right ones. A push or pull that is already held bends the note from the pluck on (section 4) |
