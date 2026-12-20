@@ -442,6 +442,7 @@ export const EN = {
   'set.done': 'Done',
   'set.reload': 'Save and reload',
   'set.usual': 'Usual settings',
+  'set.version': 'Version',
   'set.auto': 'Auto',
   'set.graphics.high': 'High', 'set.graphics.light': 'Light', 'set.graphics.flat': 'No 3D',
   'set.sound.live': 'Live', 'set.sound.stored': 'Stored',
