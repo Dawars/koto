@@ -10,4 +10,7 @@ export function card(file, url) {
   if (!ok.pics?.has(local)) { (ok.pics ??= new Set()).add(local); const there = local && existsSync(here(local)), b = there ? readFileSync(here(local)) : Buffer.alloc(0), [w, h] = there ? jpegSize(b) : [0, 0]; ok(there && b.length < 300e3 && w === 1200 && h === 630 && +t['og:image:width'] === w && +t['og:image:height'] === h && t['og:image:alt'], `${file}: the picture ${local || pic} is in the site, ${w} × ${h}, ${Math.round(b.length / 1000)} kB (chat apps want less than 300)`); }
 }
 card('index.html', SITE); card('play.html', SITE + 'play.html');
+// a page for each song, where challenge links point: its card names the song, and the page opens the game with what stands after the #
+{ const { IDS } = await import('../replay.js'), { cardPage } = await import('../tools/make_cards.mjs'), old = IDS.filter(id => !existsSync(here(`c/${id}/index.html`)) || readFileSync(here(`c/${id}/index.html`), 'utf8') !== cardPage(id)); ok(!old.length, `every song has its page for challenge links${old.length ? `. Run node tools/make_cards.mjs for: ${old}` : ''}`);
+  for (const id of IDS.slice(0, 2)) card(`c/${id}/index.html`, `${SITE}c/${id}/`); ok(/location\.replace\("\.\.\/\.\.\/play\.html" \+ location\.search \+ location\.hash\)/.test(cardPage('sakura')) && /Can you beat me at Sakura\?/.test(cardPage('sakura')), 'the page hands the performance on to the game'); }
 console.log(fails ? `${fails} FAILED` : 'all checks passed'); process.exit(fails ? 1 : 0);

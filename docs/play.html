@@ -14,7 +14,7 @@
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works. Also lists koto concerts in Hungary.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay first game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick room-sound rub-lesson rub-sound saver scales scenes score second-koto settings skins sound still-view texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay first game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick replay room-sound rub-lesson rub-sound saver scales scenes score second-koto settings skins sound still-view texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
   const page = { css: 'play concerts', main: 'play', first: 'play texts quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings saver delay tutorial first rub-lesson warm-up tremolo tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
@@ -26,7 +26,7 @@
     <canvas id="game" data-t-aria-label="stage.canvas" aria-label="A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right."></canvas>
     <div class="past" aria-hidden="true"><i id="pastBar"></i></div>
     <div class="hud" id="hud" hidden>
-      <div class="num" data-in="play"><b id="points">0</b><span data-t="hud.points">points</span></div><div class="num" data-in="play"><b id="bloomPct">0%</b><span data-t="hud.bloom">in bloom</span><svg id="twig" viewBox="0 0 110 24" aria-hidden="true"></svg></div><div class="num" data-in="play"><b id="streak">0</b><span id="times" data-t="hud.row">in a row</span><i class="steps" id="steps" aria-hidden="true"></i></div><div class="num time" data-in="play"><b id="left">0:00</b><span data-t="hud.left">left</span></div>
+      <div class="num" data-in="play"><b id="points">0</b><span id="pointsText" data-t="hud.points">points</span></div><div class="num" data-in="play"><b id="bloomPct">0%</b><span data-t="hud.bloom">in bloom</span><svg id="twig" viewBox="0 0 110 24" aria-hidden="true"></svg></div><div class="num" data-in="play"><b id="streak">0</b><span id="times" data-t="hud.row">in a row</span><i class="steps" id="steps" aria-hidden="true"></i></div><div class="num time" data-in="play"><b id="left">0:00</b><span data-t="hud.left">left</span></div>
       <p class="chip" id="watching" hidden data-t="hud.byItself">The koto plays by itself</p>
       <label class="chip" data-in="free"><span data-t="hud.tuning">Tuning</span> <select id="tuning"></select></label>
       <div class="hudbtns"><button type="button" id="mute" aria-pressed="false" data-t="hud.soundOn">Sound on</button><button type="button" id="full" data-t-aria-label="hud.full" aria-label="Full screen" data-t-title="hud.full" title="Full screen" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pause" data-t="hud.pause">Pause</button><button type="button" id="skip" hidden data-t="tune.skip">Skip tuning</button><button type="button" id="leave" data-t="hud.back">Back</button></div>
@@ -108,8 +108,19 @@
     </dialog>
     <div class="menu box" id="done" hidden>
       <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="doneOthers" hidden></p>
-      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry" data-t="done.retry">Play again</button><button type="button" id="shareScore"></button><button type="button" id="other" data-t="done.other">Choose a song</button></div>
+      <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry" data-t="done.retry">Play again</button><button type="button" id="dareMake" data-t="done.dare">Challenge a friend</button><button type="button" id="shareScore"></button><button type="button" id="other" data-t="done.other">Choose a song</button></div>
       <button type="button" id="concertsHint" hidden></button>
+    </div>
+    <div class="menu box" id="dare" role="dialog" aria-labelledby="dareTitle" hidden>
+      <h2 id="dareTitle"></h2><p class="lead" id="dareText"></p>
+      <div class="go"><button type="button" class="main" id="darePlay" data-t="dare.play">Play</button><button type="button" id="dareNo" data-t="dare.no">Not now</button></div>
+    </div>
+    <div class="menu box send" id="send" role="dialog" aria-labelledby="sendTitle" hidden>
+      <h2 id="sendTitle"></h2><p class="lead" data-t="send.lead">The link holds your whole performance. Your friend plays against it and can send an answer back. Nothing is stored anywhere else.</p>
+      <label class="field"><span data-t="send.name">Your name, if you like</span><input type="text" id="sendName" maxlength="12" autocomplete="nickname" enterkeyhint="done"></label>
+      <textarea id="sendText" rows="4" readonly aria-labelledby="sendTitle"></textarea>
+      <p class="keys" id="sendSaid" role="status"></p>
+      <div class="go"><button type="button" class="main" id="sendShare" data-t="send.share" hidden>Share</button><button type="button" id="sendCopy" data-t="send.copy">Copy</button><button type="button" id="sendBack" data-t="send.back">Back</button></div>
     </div>
     <div class="menu box" id="concerts" role="dialog" aria-labelledby="kc-title" hidden></div>
   </section>

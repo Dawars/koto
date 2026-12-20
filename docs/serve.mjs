@@ -4,7 +4,7 @@ const root = import.meta.dirname, port = +(process.argv[2] || process.env.PORT |
 const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.gz': 'application/gzip', '.mp3': 'audio/mpeg', '.bin': 'application/octet-stream' };
 createServer(async (q, r) => {
   try {
-    const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)), f = join(root, p === '/' ? 'index.html' : p);
+    const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)), f = join(root, p.endsWith('/') ? p + 'index.html' : p);
     if (!f.startsWith(root) || !types[extname(f)]) throw 0;
     const body = await readFile(f); r.writeHead(200, { 'content-type': types[extname(f)], 'cache-control': 'no-store' }).end(body);
   } catch { r.writeHead(404).end('Not found'); }

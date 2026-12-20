@@ -9,7 +9,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Words test: somebody who plays no music and no games reads the screens and says what each word means. The word rules stand at the top of `docs/texts.js`
 - [ ] Ask the koto teacher: the game calls the quick flick along the string 散らし爪 (chirashizume) and uses 擦 on its marks; this list once said すり爪, the slow kind
 - [ ] Test with five friends on their own phones
-- [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
+- [ ] Challenge links, to try with a friend: does the card show in a real chat app, does the link survive being pasted, is the pale ring of the friend visible enough on a phone? Built: the whole performance in the link, the friend's catches as pale rings, "300 ahead", both results, "Send it back" with the games won
+- [ ] Challenge links, later: the friend's own small branch beside yours, one line after every phrase, "Pass the phone" for two to four players, a hint when Bluetooth lags (plan, section 7)
 - [ ] Record your own song in free play and send it inside the link: listen, play it as a level, answer (plan, section 7)
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
 - [ ] Scenes for single songs, cherry blossoms stay the default: moon night with lanterns first, then castle, fireflies, boats, train, shrine gate, snow. Show the scene full screen for two or three seconds before the song and again behind the result (plan, section 6)

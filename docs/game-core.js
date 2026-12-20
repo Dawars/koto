@@ -120,8 +120,21 @@ export const stepsOf = (streak, times) => times >= 4 ? 10 : streak % 10;
 // A run you can see: how many pale petals drift across at ×1 to ×4. None with less motion, half to save battery or on a slow device.
 export const windFor = (times, { calm = false, easy = false } = {}) => calm ? 0 : Math.round([0, 0, 5, 12, 26][Math.min(4, Math.max(1, times))] * (easy ? .5 : 1));
 export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 === 0;
+// Points come from a list that a link can carry: for each blossom whether it was caught and how early or late, whether its long press was done too, and where the wrong taps fell. STEP: taps are rounded to this many seconds, and one letter of a link holds -31 to 31 steps.
+export const STEP = .008, MOST = 31;
+// Counts a performance, blossom by blossom in the order of the song, so that the result never depends on which of two taps arrived first. strays: for each wrong tap the number of the blossom it came before. A blossom that is still to come is left out.
+export function tally(blossoms, strays, strict) {
+  let points = 0, streak = 0, longest = 0, k = 0; const at = [...strays].sort((a, b) => a - b);
+  for (let i = 0; i <= blossoms.length; i++) {
+    while (k < at.length && at[k] <= i) { k++; if (strict) streak = 0; } const b = blossoms[i]; if (!b || !b.state) continue; if (b.state === 'missed') { streak = 0; continue; }
+    const times = 1 + Math.min(3, Math.floor(streak / 10)); points += ((b.state === 'perfect' ? 100 : 50) + (b.held ? 50 : 0)) * times; streak++; longest = Math.max(longest, streak);
+  }
+  return { points, streak, longest };
+}
 export class Game {
-  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.points = this.streak = this.longest = this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.kept = this.strays = 0; this.next = 0; }
+  constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.kept = this.strays = 0; this.next = 0; this.where = []; this.lanes = []; this.sum = null; }      // where, lanes: for each wrong tap the blossom it came before, and its string
+  get count() { return this.sum ??= tally(this.c.blossoms, this.where, this.V.strict); }
+  get points() { return this.count.points; } get streak() { return this.count.streak; } get longest() { return this.count.longest; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
   get total() { return this.c.blossoms.length; }
   get caught() { return this.perfect + this.good; }
@@ -133,17 +146,20 @@ export class Game {
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
   tap(lane, t, reach = this.V.reach, bells = true) {
     const w = this.V.good * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && Math.abs(b.t - t) <= w && d < far) { best = b; far = d; } }
-    return best ? this.take(best, t) : this.miss();
+    return best ? this.take(best, t) : this.miss(t, lane);
   }
-  miss() { this.strays++; if (this.V.strict) this.streak = 0; return null; }
-  take(best, t) {
-    if (best.bell) this.rung++; const exact = Math.abs(best.t - t) <= this.V.perfect * this.c.speed; best.state = exact ? 'perfect' : 'good'; this[best.state]++; this.points += (exact ? 100 : 50) * this.times; this.streak++; this.longest = Math.max(this.longest, this.streak); return best;
+  // A wrong tap: it counts where it fell in the song, before the first blossom that comes later.
+  miss(t = this.c.blossoms[this.next]?.t ?? 1e9, lane = 0) { this.strays++; let i = this.next; while (i < this.total && this.c.blossoms[i].t <= t) i++; this.where.push(i); this.lanes.push(lane); this.sum = null; return null; }
+  // How early or late, in steps of STEP seconds as the player hears them. Perfect and good are judged from the rounded number, the one a link carries.
+  take(best, t) { return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
+  set(best, off) {
+    if (best.bell) this.rung++; best.off = off; best.state = Math.abs(off) * STEP <= this.V.perfect + 1e-9 ? 'perfect' : 'good'; this[best.state]++; this.sum = null; return best;
   }
-  // The technique was done too: a long note or a push held to its end, the swipe along the string, or a zigzag that lasted. Extra points, no penalty without it.
-  held(b) { if (b.held) return 0; b.held = true; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.long ? 'kept' : 'pushed']++; const p = 50 * this.times; this.points += p; return p; }
+  // The technique was done too: a long note or a push held to its end, the swipe along the string, or a zigzag that lasted. Extra points, no penalty without it. Returns the points it gave.
+  held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
   get toHold() { return this.c.blossoms.filter(b => b.long).length; }
   get toRoll() { return this.c.blossoms.filter(b => b.roll).length; }
   get toRub() { return this.c.blossoms.filter(b => b.rub).length; }
   get toPush() { return this.c.blossoms.filter(b => b.push).length; } get toRing() { return this.c.blossoms.filter(b => b.bell).length; }
-  pass(t) { const lost = []; for (const w = this.V.good * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; this.streak = 0; lost.push(b); } } return lost; }
+  pass(t) { const lost = []; for (const w = this.V.good * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; lost.push(b); } } if (lost.length) this.sum = null; return lost; }
 }
