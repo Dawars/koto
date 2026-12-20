@@ -597,7 +597,7 @@ What I learned:
 |---|---|---|---|
 | Sakura, and every song without its own scene | Cherry blossoms, as now | Blossoms | Petals |
 | Usagi | Full moon, stars, pampas grass | Lanterns | Sparks |
-| Kōjō no Tsuki | Walls of a ruined castle in front of a low moon, an autumn evening, wild geese | Leaves of a vine in autumn colours | Leaves |
+| Kōjō no Tsuki | A ruined Japanese castle in front of a low moon, an autumn evening, wild geese | Leaves of a vine in autumn colours | Leaves |
 | Hotaru no Hikari | Reeds at a dark river | Fireflies | Small lights |
 | Sōran Bushi | Sea with two fishing boats | Glass net floats | Spray |
 | Tetsudō Shōka | Steam train at dusk | Signal lamps | Steam |
@@ -607,6 +607,7 @@ What I learned:
 - **On a computer a scene works very well. On a phone it can hardly be seen,** because the koto fills the screen. There only the notes, what flies off and the edge change. So the scene fills the whole screen for two or three seconds before the song starts, and again behind the result (decided). A tap skips it, and "Play again" goes straight to the song.
 - **Built so far** (20 December 2026) [C]: cherry blossoms, the moon night, the castle ruin and the fireflies. Each has its own sky, its own thing that opens and its own words.
 - **Kōjō no Tsuki** is about a ruined castle, and its text has vines on the walls. At first its scene used the sky, moon and lanterns of Usagi, and the two looked the same. Now it is evening, the walls are broken, and a vine grows.
+- **The castle has to look Japanese.** Decided on 20 December 2026: the top of the ruin is only a few jagged points today and could stand anywhere. What makes it a Japanese castle: a keep of three storeys, each smaller than the one below; wide tiled roofs whose corners turn up; a pointed gable; white walls with dark boards; golden fish on the ridge; a steep stone base; a small corner tower. It stays a ruin: one side of the top roof is gone and shows its beams, the lower roofs have holes, and the wall has a gap. A sketch exists; it still has to be built into the game.
 - **The branch overlaps the number of the run,** as today. The fix in "On a phone" above is needed for computers too.
 **Petal colours.** Decided on 20 December 2026. No new colours for the notes: there are six already, and with red-green blindness pink and green, or gold and orange, are hard to tell apart [calculated]. Instead each colour gets one meaning.
 
@@ -970,6 +971,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
 | 20 December 2026 | The game has no singing. Pieces that need a singer are left out, or only their instrumental parts are used |
 | 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
+| 20 December 2026 | The castle ruin behind Kōjō no Tsuki must look like a Japanese castle (section 6) |
 | 20 December 2026 | Wrong and badly timed taps sound as loud as right ones. A push or pull that is already held bends the note from the pluck on (section 4) |
 | 20 December 2026 | Techniques unlock in rounds: all open songs in all regions have to be played, then the next techniques open and the player goes through the regions again with them. The sorting into five rounds and the rules, such as help after three failed tries, are a proposal (section 3) |
 | 20 December 2026 | Each petal colour gets one meaning: while playing, gold is only the left hand; after a song the five petals show what they were earned for. To be built |
