@@ -1,6 +1,6 @@
 // Test scenes: every technique, a bridge that falls over and a pick (tsume) that falls off, one at a time. Each scene plays itself once, then it is your turn. "Play all" shows one after the other.
 // Opened from the menu, which offers it on a developer's own computer and with ?scenes in the address; ?scenes=<id> starts with that scene.
-import { GEOM, NS } from './koto-model.js'; import { loose as hidden, onString, stringAcross } from './body-view.js'; import { createLoose, jiPose } from './loose.js'; import { PICKS, dropTsume, poseAt } from './tsume.js'; import { JI } from './ji.js'; import { noteEvents } from './note-events.js'; import { FINGER, THUMB, roll } from './tremolo.js'; import { sharing } from './tuning.js';
+import { GEOM, NS } from './koto-model.js'; import { loose as hidden, onString, stringAcross } from './body-view.js'; import { createLoose, jiPose, leanAt } from './loose.js'; import { PICKS, dropTsume, poseAt } from './tsume.js'; import { JI } from './ji.js'; import { noteEvents } from './note-events.js'; import { FINGER, THUMB, roll } from './tremolo.js'; import { sharing } from './tuning.js';
 const PLACE = .05, ear = [0, 1, 2], unit = v => { const l = Math.hypot(...v); return v.map(q => q / l); }, cross = (a, b) => ear.map(i => a[(i + 1) % 3] * b[(i + 2) % 3] - a[(i + 2) % 3] * b[(i + 1) % 3]), ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 const yuri = Array.from({ length: 90 }, (_, i) => { const t = .3 + i * .02, u = (t - .3) / 1.8; return [t, .9 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4) * (.5 - .5 * Math.cos(2 * Math.PI * 5 * (t - .3)))]; });
 // notes(s): what one touch plays. hand: how the pick moves. left: the sign of the left hand. part: which part of the koto is shown. may: what else the fingers can do, as in free play: rub (swipe left), zig (zigzag), hold (push: me.hold).
@@ -31,8 +31,7 @@ export const SCENES = [...MISHAPS, ...TECHNIQUES];
 export const SHAKE = .45, TIP = .95, RAM = .4;
 // Which bridges a falling one lands on: the next string's when it stands within its height (56 mm), the one after only close to its wide feet.
 export const inTheWay = (L, s, dir) => [1, -1, 2, -2].map(d => s + d).filter(k => { const gap = (L[k] - L[s]) * dir; return gap > 0 && gap < (Math.abs(k - s) === 1 ? .066 : .03); });
-// The tip of a bridge, in radians, t seconds after it lost its balance: down in 0.04 s, two small bounces, still.
-export const leanAt = (t, slow = 1) => { t /= slow; const E = Math.PI / 2; return t <= 0 ? 0 : t < .04 ? E * (t / .04) ** 2.4 : t < .13 ? E - .2 * Math.sin(Math.PI * (t - .04) / .09) : t < .18 ? E - .06 * Math.sin(Math.PI * (t - .13) / .05) : E; };
+export { leanAt } from './loose.js';
 
 export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, touch, calm }) {
   const me = { id: null, slow: 1, tour: false, style: 'square' }, send = m => sound.later(m), gl = createLoose(), right = () => [...st.L], late = () => { const c = sound.ctx; return 1000 * ((c?.outputLatency || c?.baseLatency || 0) + st.lag); };
