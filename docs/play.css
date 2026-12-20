@@ -155,6 +155,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }      /* iPhones
 /* Japanese: a line never starts with a small kana or a full stop. Headings, hints and buttons break only at a comma, a full stop or where texts.ja.js allows it; running text breaks between phrases where the browser can (Chrome), else anywhere */
 :lang(ja) { line-break: strict; overflow-wrap: anywhere; } :root:lang(ja) { word-break: auto-phrase; } :root:lang(ja) :is(h1, h2, h3, .say, button, .button, legend, .levels label, .num span, dt) { word-break: keep-all; } :root:lang(ja) h1 { line-height: 1.2; } :root:lang(ja) :is(h2, h3) { line-height: 1.3; }
 /* a scene is being looked at: of "Your koto" only a bar at the lower edge is left */
-[data-mode=dress] #game { cursor: grab; touch-action: pan-y; } [data-mode=dress] #game:active { cursor: grabbing; }
+[data-mode=dress] #game { cursor: grab; touch-action: none; } [data-mode=dress] #game:active { cursor: grabbing; }
 .stage .menu.dress.peek:not(.box) { position: absolute; left: 0; right: 0; top: calc(min(100svh, 100%) - 72px); width: min(430px, calc(100% - 24px)); margin: 0 auto; padding: 8px; overflow: visible; } .dress.peek > :not(.peekbar) { display: none; }
 .peekbar:not([hidden]) { display: grid; grid-template-columns: auto 46px minmax(0, 1fr) 46px; gap: 6px; align-items: center; text-align: center; line-height: 1.2; } .peekbar button { min-height: 44px; padding: 4px 14px; } .peekbar button[aria-label] { padding: 0 0 4px; font-size: 1.7rem; line-height: 1; border-color: transparent; background: #fff; }

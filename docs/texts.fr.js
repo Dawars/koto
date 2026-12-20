@@ -550,7 +550,7 @@ const FR = {
   'art.none': 'Bois nu', 'art.blossom': 'Fleurs', 'art.waves': 'Vagues', 'art.moon': 'Lune', 'art.maple': 'Érable', 'art.fuji': 'Montagne', 'art.wisteria': 'Glycine', 'art.cranes': 'Grues', 'art.koi': 'Carpes koï', 'art.geese': 'Oies sur les bancs de sable', 'art.pine': 'Vent dans les pins', 'art.sleeves': 'Manches de soie', 'art.hemp': 'Tissu feuilles de chanvre', 'art.arrows': 'Tissu plumes de flèche', 'art.brocade': 'Brocart d’or', 'art.own': 'Ton image',
   // ---- scenes ----
   'dress.scene': 'Décor',
-  'dress.push': 'Fais glisser le koto sur le côté pour le voir en entier.',
+  'dress.push': 'Fais glisser le koto sur le côté pour le voir en entier, ou de haut en bas pour voir la lumière changer.',
   'dress.all': 'Retour',
   'dress.scenePrev': 'Décor précédent',
   'dress.sceneNext': 'Décor suivant',

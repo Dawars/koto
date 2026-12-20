@@ -550,7 +550,7 @@ export default {
   'art.none': 'Solo madera', 'art.blossom': 'Flores', 'art.waves': 'Olas', 'art.moon': 'Luna', 'art.maple': 'Arce', 'art.fuji': 'Montaña', 'art.wisteria': 'Glicina', 'art.cranes': 'Grullas', 'art.koi': 'Carpas koi', 'art.geese': 'Gansos sobre los bancos de arena', 'art.pine': 'Viento en los pinos', 'art.sleeves': 'Mangas de seda', 'art.hemp': 'Tela de hojas de cáñamo', 'art.arrows': 'Tela de plumas de flecha', 'art.brocade': 'Brocado de oro', 'art.own': 'Tu imagen',
   // ---- scenes ----
   'dress.scene': 'Escenario',
-  'dress.push': 'Arrastra el koto hacia un lado para verlo entero.',
+  'dress.push': 'Arrastra el koto hacia un lado para verlo entero, o arriba y abajo para ver cómo cambia la luz.',
   'dress.all': 'Atrás',
   'dress.scenePrev': 'Escenario anterior',
   'dress.sceneNext': 'Escenario siguiente',
