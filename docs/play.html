@@ -55,10 +55,15 @@
     </div>
     <div class="menu dress" id="dress" hidden>
       <h2 data-t="dress.title">Your koto</h2>
+      <div class="racks">
       <fieldset class="swatches" id="woods"><legend data-t="dress.wood">Wood</legend></fieldset>
+      <fieldset class="swatches" id="jis"><legend data-t="dress.ji">Bridges</legend></fieldset>
+      <fieldset class="swatches" id="cords"><legend data-t="dress.cord">Strings</legend></fieldset>
       <fieldset class="swatches" id="arts"><legend data-t="dress.art">Picture at the right end</legend></fieldset>
       <fieldset class="levels" id="scenes" style="--n: 2"><legend data-t="dress.scene">Scene</legend></fieldset>
       <p class="keys" id="ownText" hidden><button type="button" id="pickOwn" data-t="dress.pick">Choose a picture</button> <span data-t="dress.stays">It stays on this device.</span></p><input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="trying" id="trying" role="status" hidden></div>
       <div class="go"><button type="button" class="main" id="dressed" data-t="dress.done">Done</button><button type="button" id="shot"></button></div>
     </div>
     <div class="menu box unlock" id="unlock" role="dialog" aria-labelledby="scaleName" hidden>
@@ -117,6 +122,9 @@
       <p class="purse" id="purse" role="status"></p>
       <p class="lead" data-t="store.lead">You earn petals by playing. Your songs keep theirs when you spend them here.</p>
       <div id="goods"></div>
+      <h3 data-t="store.skins">Skins for your koto</h3>
+      <p class="lead" data-t="store.skinsText">Choose one to try it on. You pay only if you keep it.</p>
+      <div id="skins"></div>
       <div class="go"><button type="button" id="storeDone" data-t="store.done">Done</button></div>
     </dialog>
     <div class="menu box" id="done" hidden>

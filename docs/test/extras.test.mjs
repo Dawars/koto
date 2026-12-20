@@ -1,6 +1,6 @@
 // Checks of the tuning phase, the koto looks and the packed files. node test/extras.test.mjs
 import { readFileSync, existsSync } from 'node:fs'; import { gunzipSync } from 'node:zlib';
-import { SONGS, LEVELS, addSakura, chart } from '../game-core.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { tuning, helpAt, partner } from '../tuning.js'; import { WOODS, PICTURES, seen } from '../skins.js'; import { SCALES, scaleOf } from '../scales.js'; import { bricks } from '../body-inside.js'; import { EN } from '../texts.js';
+import { SONGS, LEVELS, addSakura, chart } from '../game-core.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { tuning, helpAt, partner } from '../tuning.js'; import { WOODS, PICTURES, BRIDGES, CORDS, SKINS, lookOf, light, apart, seen } from '../skins.js'; import { GOODS, bought, buy, mayWear } from '../progress.js'; import { SCALES, scaleOf } from '../scales.js'; import { bricks } from '../body-inside.js'; import { EN } from '../texts.js';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; }, here = f => new URL('../' + f, import.meta.url);
 addSakura(JSON.parse(readFileSync(here('pieces/sakura.json'))));
 const pen = new Proxy({}, { get: (o, k) => o[k] ?? (() => {}), set: (o, k, v) => (o[k] = v, true) });
@@ -18,6 +18,13 @@ for (const p of SONGS) for (const level in LEVELS) {
 }
 ok(SONGS.every(p => SCALES[scaleOf(p.id)]) && Object.values(SCALES).every(S => S.songs.length && S.songs.every(id => SONGS.some(p => p.id === id))) && Object.keys(SCALES).every(k => EN[`scale.${k}.about`]?.length < 260 && EN[`scale.${k}.name`] === SCALES[k].name), 'every song has a scale, every scale a song and a short text');
 ok(Object.values(WOODS).every(w => w.rgb.length === 3 && w.swatch) && Object.values(PICTURES).every(p => p.name) && PICTURES.blossom.draw, 'every wood and picture is complete');
+{ const skins = Object.entries(GOODS).filter(([, G]) => G.skin), free = { wood: 4, art: 6, ji: 1, cord: 1 }, all = Object.values(GOODS).reduce((a, G) => a + G.price, 0);
+  ok(skins.length === 13 && skins.every(([id, { skin: [k, n] }]) => SKINS[k][n] && id === `${k}-${n}`) && Object.entries(free).every(([k, n]) => Object.keys(SKINS[k]).filter(id => mayWear({}, k, id)).length === n), `store: ${skins.length} skins for sale, and what was free stays free`);
+  ok(all <= .9 * 5 * SONGS.length, `store: everything together costs ${all} of the ${5 * SONGS.length} petals`);
+  ok(!mayWear(bought(''), 'ji', 'gold') && mayWear(bought(buy('tuner:10', 'ji-gold', 14)), 'ji', 'gold') && buy('tuner:10', 'ji-gold', 13) === null, 'store: a skin can be worn once it is paid for');
+  ok(Object.values(BRIDGES).every(b => b.rgb.length === 4) && Object.values(CORDS).every(c => c.rgb.length === 3) && lookOf({ wood: 'gold', ji: 'black', cord: 'sky' }).dust === 1 && lookOf({ wood: 'gone' }).rgb === WOODS.flat.rgb, 'a choice of skins becomes a look, and an unknown one the usual look');
+  const low = c => Math.min(...Object.values(WOODS).map(w => (light(c.rgb.map(v => v ** 2.2)) + .05) / (light(w.rgb) + .05))), worst = Math.min(...Object.values(CORDS).map(low)); ok(worst >= .85 * low(CORDS.cream), `every string colour stands out on every wood nearly as well as cream: at least ${worst.toFixed(1)} : 1, cream ${low(CORDS.cream).toFixed(1)}`);
+  ok(Object.keys(WOODS).every(wood => Object.keys(BRIDGES).every(ji => apart(lookOf({ wood, ji }).ji, WOODS[wood].rgb) >= 1.99)), 'every bridge can be seen on every wood'); }
 { const pic = (w, h, f) => Uint8ClampedArray.from({ length: 4 * w * h }, (_, i) => i % 4 < 3 ? 90 : f((i >> 2) % w, Math.floor((i >> 2) / w))), box = seen(pic(20, 10, (x, y) => x >= 5 && x < 15 && y >= 2 && y < 8 ? 255 : 0), 20, 10);
   ok(seen(pic(20, 10, () => 255), 20, 10) === null && box.join() === '0.25,0.2,0.75,0.8' && seen(pic(4, 4, () => 0), 4, 4).join() === '0,0,1,1', 'your own picture: clear parts are noticed, and what can be seen is found'); }
 for (const f of ['body-mesh', 'body-motion', 'mesh-view']) if (existsSync(here(f + '.bin'))) ok(gunzipSync(readFileSync(here(f + '.bin.gz'))).equals(readFileSync(here(f + '.bin'))), `${f}.bin.gz matches its .bin (else run tools/pack.mjs)`);

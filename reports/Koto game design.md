@@ -471,13 +471,14 @@ Embers is in the game now, for the live koto and the light version [C]. To switc
 
 **The store.** Petals can be spent there. The first thing to buy is an auto tuner, so that players who want to play more and tune less can skip the tuning. Decided on 20 December 2026 and built [C]. The rules are my proposal [J]:
 
-- **Price: 10 petals, once.** That is about five songs. There are 75 petals in all.
+- **Price: 10 petals, once.** That is about five songs. There are 70 petals in all.
 - **Songs keep their petals.** Spending only lowers the number "to spend".
 - **What it does:** the koto tunes itself before a song. A new scale is still tuned by hand once, as decided before this plan.
 - **Skipping is no longer free.** The button "Skip tuning" is gone, or nobody would need the auto tuner. Whoever had turned tuning off before gets the tuner as a present.
 - **It can be turned off** in the settings ("Tune by hand before a song"). Then the button "Auto tuner" shows while tuning, and all bridges slide home by themselves.
 - **Never real money.** Petals come only from playing.
-- **Later** it could also sell the earned looks above: bridge and string colours, picks, pictures.
+- **Skins for the koto** since 20 December 2026, built [C]: three woods, four pictures, three bridge and three string colours, 2 to 6 petals each. They can be tried on before buying. Prices and designs are a proposal [J]. All free woods and pictures stay free, and everything in the store together costs 57 of the 70 petals.
+- **Later** it could also sell picks and a lacquer picture for each scale.
 
 **Seasons** follow the calendar and change sky and branch, with the same scenes as above. All can be chosen at any time, so nobody misses out. The songs are already here:
 
@@ -761,6 +762,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Tuning gets harder more slowly than decided the day before: the targets stay for a while, and the octave already sounds while they are still there. The stages in section 5 are a proposal |
 | 20 December 2026 | A store where petals are spent. First it sells an auto tuner that skips the tuning. This replaces "no shop". Price and rules in section 6 are a proposal |
 | 20 December 2026 | Days in a row are counted, under the name "Keep practicing". Each day has its own phrase that no other day has. This replaces "no streak count" |
+| 20 December 2026 | Skins for "Your koto" are unlocked in the store with petals |
 
 **Open**
 

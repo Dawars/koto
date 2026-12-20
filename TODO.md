@@ -23,7 +23,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Listen to some daily phrases ("Keep practicing"): do the calculated variations sound like koto music, and is the tune still easy to recognise? (`vary` in `docs/daily.js`; plan, section 6)
 - [ ] On a phone, the tuner bar covers half of the bridge when one of the farthest strings is tuned; the picture should sit lower there
 - [ ] On a phone, the small twig beside the numbers still shows blossoms in the moon night; it should show lanterns
-- [ ] The store sells only the auto tuner (10 petals). Is the price right, and what comes next: bridge and string colours, picks, pictures? (plan, section 6)
+- [ ] The store sells the auto tuner (10 petals) and 13 skins for the koto (2 to 6 petals). Are the prices right, do the skins look good on a real phone, and what comes next: picks, a picture for each scale? (plan, section 6)
 - [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
 - [ ] Try the left hand on a real phone: is the left half of the screen the right place for the thumb, is the lower corner large enough while a harmonic waits, and are 0.35 seconds around the rise of the tail a fair window? Built for fingers, mouse and keys (space pushes, → pulls)
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
