@@ -60,6 +60,9 @@ export default {
   'part.result': 'Az eredményed',
   'path.done': 'már játszottad',
   'path.later': 'még nem játszottad',
+  'lock.button': 'Zárva',
+  'lock.word': 'zárva',
+  'lock.after': 'Zárva. Előbb játszd el ezt: {what}.',
   // ---- store ----
   'store.title': 'Bolt',
   'store.purse': 'Elkölthető szirmok: {n}',

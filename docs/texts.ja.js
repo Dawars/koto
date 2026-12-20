@@ -61,6 +61,9 @@ const JA = {
   'part.result': '結果を見る',
   'path.done': '演奏ずみ',
   'path.later': 'まだ弾いていません',
+  'lock.button': 'ロック中',
+  'lock.word': 'ロック中',
+  'lock.after': '先に{what}を弾くとひらきます。',
   // ---- store ----
   'store.title': 'お店',
   'store.purse': '使える花びら：{n}枚',

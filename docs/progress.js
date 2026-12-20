@@ -1,4 +1,4 @@
-// What a player can reach beyond points: five petals for each song, and a path through the songs that "Next" follows. Nothing is locked: any song can be played at any time, and nothing is ever lost again.
+// What a player can reach beyond points: five petals for each song, and a path through the songs that "Next" follows. Songs open one after the other along the path (isOpen), and nothing is ever lost again.
 // The path is the order of the plan (reports/Koto game design.md, section 3): six parts of three stops. The songs of a part use the same techniques, so that nobody is overwhelmed, and differ in tune, speed, mood or scale, so that nobody is bored.
 // scales, techs: what is new in a part. Each scale and each technique is new exactly once; game.test.mjs compares this with the songs.
 export const ORDER = ['easy', 'normal', 'full'];
@@ -12,6 +12,22 @@ export const PARTS = [
 ];
 export const PATH = PARTS.flatMap(p => p.stops.map(s => s.split(' ')));
 export const partDone = (passed, part) => part.stops.every(s => passed.includes(s));
+// What is open. A stop opens when the one before it was passed. The first stop of a part opens already after ENOUGH stops of the part before, so that one hard song never blocks the way. What was passed once stays open.
+// Levels that are not on the path follow their song: an easier one is open as soon as a harder one is, a harder one when the level below it was passed.
+export const ENOUGH = 2;
+const stopOf = (song, level) => PATH.findIndex(([id, l]) => id === song && l === level), easier = level => ORDER[ORDER.indexOf(level) - 1], played = (passed, [song, level]) => passed.includes(`${song} ${level}`);
+export function isOpen(passed, song, level) {
+  if (played(passed, [song, level])) return true; const i = stopOf(song, level), part = PARTS[Math.floor(i / 3) - 1];
+  if (i >= 0) return i % 3 ? played(passed, PATH[i - 1]) : !part || part.stops.filter(s => passed.includes(s)).length >= ENOUGH;
+  return ORDER.slice(ORDER.indexOf(level) + 1).some(l => stopOf(song, l) >= 0 && isOpen(passed, song, l)) || !!easier(level) && passed.includes(`${song} ${easier(level)}`);
+}
+// The stop that has to be passed first, as [song, level], or null when it is open.
+export function waitsFor(passed, song, level) {
+  if (isOpen(passed, song, level)) return null; const i = stopOf(song, level); if (i < 0) { const l = ORDER.slice(ORDER.indexOf(level) + 1).find(l => stopOf(song, l) >= 0); return l ? waitsFor(passed, song, l) : [song, easier(level)]; }
+  if (i % 3) return PATH[i - 1]; const before = PATH.slice(i - 3, i); return [before[ENOUGH - 1], ...before].find(s => !played(passed, s));
+}
+// The level to show when a song is chosen: the wanted one if it is open, or else the hardest open one below it, or the easiest open one. null: the whole song is locked.
+export const levelFor = (passed, song, want) => { const open = ORDER.filter(l => isOpen(passed, song, l)); return open.includes(want) ? want : open.filter(l => ORDER.indexOf(l) < ORDER.indexOf(want)).at(-1) ?? open[0] ?? null; };
 // The part that was finished between two lists of passed songs, or null.
 export const newlyDone = (before, after) => PARTS.findLast(p => partDone(after, p) && !partDone(before, p)) ?? null;
 // The five petals: the song played so that the tune comes through, 85% in bloom, its own technique done by the player, its scale tuned by ear, and played from the string numbers alone.

@@ -60,6 +60,9 @@ export default {
   'part.result': 'Tu resultado',
   'path.done': 'tocada',
   'path.later': 'aún sin tocar',
+  'lock.button': 'Bloqueada',
+  'lock.word': 'bloqueada',
+  'lock.after': 'Bloqueada hasta que toques {what}.',
   // ---- store ----
   'store.title': 'Tienda',
   'store.purse': 'Pétalos para gastar: {n}',

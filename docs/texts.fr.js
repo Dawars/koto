@@ -60,6 +60,9 @@ const FR = {
   'part.result': 'Ton résultat',
   'path.done': 'jouée',
   'path.later': 'pas encore jouée',
+  'lock.button': 'Verrouillée',
+  'lock.word': 'verrouillée',
+  'lock.after': 'Verrouillée tant que tu n’as pas joué {what}.',
   // ---- store ----
   'store.title': 'Boutique',
   'store.purse': 'Pétales à dépenser : {n}',

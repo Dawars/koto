@@ -60,6 +60,9 @@ export default {
   'part.result': 'Dein Ergebnis',
   'path.done': 'gespielt',
   'path.later': 'noch nicht gespielt',
+  'lock.button': 'Gesperrt',
+  'lock.word': 'gesperrt',
+  'lock.after': 'Gesperrt, bis du {what} gespielt hast.',
   // ---- store ----
   'store.title': 'Laden',
   'store.purse': 'Blütenblätter zum Ausgeben: {n}',
