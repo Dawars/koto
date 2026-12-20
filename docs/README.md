@@ -89,6 +89,22 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - Simplification: one weight on one spring per direction. Up and down within 0.6 dB of the full shape to 2 kHz, 4.8 dB off at 5 kHz; sideways 10-15 dB off around 2-4 kHz.
 - Single-koto refits changed by at most 0.2 in either direction.
 
+## How long tones ring (2026-12-20)
+All fits above used only the first 0.3-0.6 s of a note. Now 409 lone tones from 20 recordings were followed until the next note, 1-6 s later. Up to 0.4 s the koto faded like them, after that too fast: the lowest partial by 14-17 dB/s, on recordings by 9-11.
+
+- Cause: the drag of the air. The formula for a thin cylinder had an extra factor of 1.3, measured on guitar strings. Without it (`airLoss: 1`) long tones fit. Nothing else was changed, and plucks are less than 1 dB louder.
+
+| Loudness against the start, tones of 250-450 Hz | 0.5 s | 1 s | 1.5 s | 2 s |
+|---|---|---|---|---|
+| Recordings (158, 105, 38, 14 tones) | -10 | -19 | -26 | -29 |
+| Before | -11 | -20 | -29 | -39 |
+| Now | -9 | -17 | -25 | -34 |
+
+- By length of the tone, at its last point with enough data: left to ring 1-1.5 s: recordings -20 dB after 1 s, now -17; 1.5-2.5 s: -30 after 1.5 s, now -25; longer than 2.5 s: -31 after 2 s, now -35 (before -40).
+- Not better everywhere: in the first second it now fades 1-3 dB too little, and over 2 s still too much. Real strings change their pace more. Single tones differ by far more than that (a factor of about 1.6 in speed). The ten recordings kept out of the choice agree about as well as before (0.506 against 0.509), and so does the older measure for the first half second.
+- Possible bias: rooms, and microphones that turn themselves up, make recorded tones seem longer.
+- Players hardly ever stop a tone: 18 of the 409 fall suddenly before the next note. So the game no longer stops a long note that is let go early.
+
 ## Tremolo and left-hand plucks
 Measured on seven recordings: six solo versions of Sakura and the koto version of "Sadness and Sorrow" from Naruto. Counted are 22 runs with about 900 strokes by five players; 18 runs (all of one recording) were left out because single strokes could not be followed. Check: on made-up strokes the finder reads the unevenness within about 2%. Where there is no tremolo it still reads 10-11%, so only runs with a clear pulse count (strength 0.40 or more; silence and slow picking give at most 0.23).
 
@@ -144,8 +160,8 @@ The left hand comes to the middle of a string for a harmonic and the right hand 
 | Hz | 80-400 | 400-700 | 700-1000 | 1000-1800 | 1800-3000 | 3000-5000 | 5000-10000 | octave 0.13-0.28 s later |
 |---|---|---|---|---|---|---|---|---|
 | Recorded | -48 | -43 | -29 | -31 | -35 | -35 | -34 | -44 |
-| Koto, pen at 0.6 m/s | -33 | -31 | -30 | -24 | -24 | -27 | -35 | -34 |
-| Koto, finger at 0.6 m/s | -34 | -31 | -35 | -29 | -29 | -32 | -41 | -39 |
+| Koto, pen at 0.6 m/s | -33 | -31 | -30 | -24 | -24 | -27 | -35 | -33 |
+| Koto, finger at 0.6 m/s | -34 | -31 | -35 | -29 | -29 | -32 | -41 | -38 |
 
 - So the model has 12-15 dB more low thump than that one recording, and its pen is 7-11 dB brighter from 1000 to 5000 Hz. One touch is not enough to fit it, so the numbers of the finger (`TIP` in `koto-model.js`) are guesses.
 - The game and the test scene use 1 m/s, a firm touch, so that it can be heard: about 20 dB below the harmonic, much louder than a gentle teacher.
@@ -176,7 +192,7 @@ The left hand comes to the middle of a string for a harmonic and the right hand 
 - Store: petals buy things (`GOODS` in `progress.js`), never money. The auto tuner costs 10, once. The koto then tunes itself before a song, except for a scale that is new. "Tune by hand before a song" in the settings turns it off; then the button "Auto tuner" during tuning lets all bridges slide home. Without it tuning cannot be skipped. A song keeps its petals when they are spent. `game-bought` holds what was bought and the price paid (`tuner:10,ji-gold:4`); whoever had turned tuning off before the store opened got the tuner for 0.
 - New scales: the first song in a scale opens a card about it, and its tuning cannot be skipped. Finished scales are kept in the browser (`game-scales`). Hirajōshi and Nogijōshi are standard tunings. The others were set for these songs, and their names describe the notes, they are not traditional names of tunings. Background: NDL, japanese-music.com, Koizumi in MTO 30.4. No source was found for how Nogijōshi got its name, so the card says nothing about it.
 - Bridges collide while tuning. One is 17 mm deep with feet 49 mm apart, strings are 17.5 mm apart, so it meets the bridges up to two strings away (where two correct places are closer than 17 mm, the limit is 90% of that gap). A pushed bridge slides along, goes out of tune and has to be tuned again. Simplified to boxes: real feet can interlock a little.
-- Long press = long note. A note longer than a quarter (on Easy from a half note on) has a pink tail: hold it until the tail ends (50 extra points). The tail covers only the first part of the note (`STAY` in `game-core.js`: 55% of it, between 0.45 and 1.5 s), then the string rings on by itself. That feels more like a koto and leaves time to reach the next string: 1 s on Easy, at least 0.4 s and mostly more on the other levels. Letting go early stops the string, as a hand would (`still` in `koto-engine.js`: that string falls by 8-35 dB in 0.12 s, the others ring on); a short tap never does. There is one tail at a time, only on the tune, on notes of at least 0.6 s and with at most two low notes meanwhile. A mouse may leave early for the next blossom. A real koto player lets go at once and counts.
+- Long press = long note. A note longer than a quarter (on Easy from a half note on) has a pink tail: hold it until the tail ends (50 extra points). The tail covers only the first part of the note (`STAY` in `game-core.js`: 55% of it, between 0.45 and 1.5 s), then the string rings on by itself. That feels more like a koto and leaves time to reach the next string: 1 s on Easy, at least 0.4 s and mostly more on the other levels. Letting go early only loses the points: the string rings on, as it does on recordings (`still` in `koto-engine.js` can stop a string, but the game does not use it). There is one tail at a time, only on the tune, on notes of at least 0.6 s and with at most two low notes meanwhile. A mouse may leave early for the next blossom. A real koto player lets go at once and counts.
 - The left hand (`chart` with `left`, and "the left hand in songs" in `play.js`): right hand plucks, left hand bends. From the song Usagi on, or after three different songs passed (`songsPassed`; starts and failed tries do not count), golden blossoms are the player's: pluck at the ring, then press on the left half of the screen (the space bar) and hold until the golden tail ends, and the note rises when the hand presses. From Normal on, a swipe to the right there (the key →) pulls a note down: a blue tail marked ヒ. Pressed any time from the pluck until 0.35 s after the tail rises, and held to its end, it gives 50 extra points (`toBend`, `bentInTime` in `game-core.js`); a hand that came down up to 0.35 s before the pluck counts as well. A press too late, let go too early or already there long before the pluck gets a word that says so. Without the push the second note is simply missing. The left half no longer plucks in such a song, a press there is never a wrong tap, and it shows a faint tint. While a harmonic waits, only the lower left corner (40% of the width, 45% of the height) is the left hand. Each is taught once by a ten-second exercise. 109 pushes and 22 pulls in all songs and levels, none on strings 11 to 13. Before that, in "Listen first", in the daily phrase and when playing from the numbers the koto bends by itself. Challenge links say which way was played.
 - Push (押): about every six seconds where the tune climbs by one or two half tones, the second note is not plucked but pushed from the first. The koto does that by itself (golden blossoms). With "Play with one hand" there are no long notes; instead a long press pushes: a golden tail shows how long to hold, and in free play holding a string for 0.3 s raises it a whole tone.
 - A line along the top edge shows how much of the song is over, and the number beside the points the time left (`timeLeft` in `game-core.js`), also while the koto plays by itself. Lessons and free play have neither.

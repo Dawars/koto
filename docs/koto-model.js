@@ -23,6 +23,7 @@ export const STRING = {
 export const DEFAULTS = {
   tanDelta: 0.00767,   // [F] loss in bending the string
   stringLoss: 0.000251,// [F] steady loss factor of the twisted polyester (one koto measured alone gave 0.0006)
+  airLoss: 1,          // [F] drag of the air on the string, relative to the formula for a smooth one. From 409 tones that ring for 1-6 s (README, "How long tones ring")
   pluckPos: 0.0115,    // [F] m from the fixed bridge
   pluckAngle: 71.9,    // [F] degrees from the top plate (published approximation: 45)
   pluckForce: 5.9,     // [P] N (Shimizu 2012)
@@ -61,10 +62,10 @@ export const D4 = 293.665;
 export const tuningLengths = key => TUNINGS[key].steps.map(s => lengthFor(D4 * 2 ** (s / 12)));
 
 // Loss factor 1/Q of one partial: air drag plus bending loss in the string material.
-export function stringLoss(f, tanDelta) {
+export function stringLoss(f, tanDelta, airLoss = DEFAULTS.airLoss) {
   const rho = STRING.mu / (Math.PI * STRING.diameter ** 2 / 4);
   const M = STRING.diameter / 4 * Math.sqrt(2 * Math.PI * f / 1.5e-5);
-  const air = 1.2 / rho * (2 * Math.SQRT2 * M + 1) / (M * M) * (STRING.diameter * 1e3 + 0.2);   // [B] euphonics 5.4.5
+  const air = 1.2 / rho * (2 * Math.SQRT2 * M + 1) / (M * M) * airLoss;   // [B] euphonics 5.4.5, without its factor for guitar strings (diameter in mm + 0.2)
   const k = 2 * Math.PI * f / waveSpeed();
   const EI = STRING.E * Math.PI * STRING.diameter ** 4 / 64;
   return air + tanDelta * EI * k * k / (STRING.tension + EI * k * k);
@@ -82,8 +83,8 @@ export function stiffFilter(f0, L, fs, loss) {                                  
 }
 
 // One-pole loss filter for a round trip of frequency f0: y = b*x + a*y1. Never amplifies.
-export function lossFilter(f0, tanDelta, fs, steady = 0) {
-  const target = f => Math.exp(-Math.PI * (f / f0) * (stringLoss(f, tanDelta) + steady));
+export function lossFilter(f0, tanDelta, fs, steady = 0, airLoss = DEFAULTS.airLoss) {
+  const target = f => Math.exp(-Math.PI * (f / f0) * (stringLoss(f, tanDelta, airLoss) + steady));
   const fh = Math.min(12 * f0, 7000), g1 = target(f0), gh = target(fh);
   const c1 = Math.cos(2 * Math.PI * f0 / fs), ch = Math.cos(2 * Math.PI * fh / fs);
   const mag = (a, c) => (1 - a) / Math.sqrt(1 + a * a - 2 * a * c);
