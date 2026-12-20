@@ -36,9 +36,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 ## 3. Final polish
 
 **One look everywhere**
-- [ ] Write down the visual language: colours, type, spacing, corners, buttons, icons, motion, wording
-- [ ] One shared style file. The lab, player, 3D body and room pages still look like a different product than the game
-- [ ] Menu: one clear main button, the rest quieter
+- [ ] One shared style file. The lab, player, 3D body and room pages still look like a different product than the game. The look to bring them to is written down in `docs/STYLE.md`
 
 **Graphics**
 - [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
