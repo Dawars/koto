@@ -1,7 +1,7 @@
 // Friends who cheer along with a long run: a daruma at 10 in a row, a lucky cat and a rabbit at 20, a kokeshi doll and a raccoon dog (tanuki) at 30, and at 50 and every 25 after that all of them jump at once. Clouds come up with them. When the run ends they duck, and nobody looks sad. Drawings of our own.
 // On a computer they look over the far edge of the koto, so they stand between the sky and the koto. A phone has no room there: two small ones look over the box with the points.
 // Every figure and cloud is a small picture of its own that the browser paints once; after that they are only moved. This file comes with the first song (game-stage.js), not before the menu.
-import { SCENES } from './looks.js';
+import { SCENES, PALE } from './looks.js';
 const INK = '#2b1a38', L = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
 // in units of about 100 x 120, the feet at y = 120
 const DRAW = {
@@ -24,7 +24,7 @@ export const PAIR = { 1: [['daruma', 0]], 2: [['cat', -1], ['rabbit', 1]], 3: [[
 export const CALLS = { 1: ['よっ！', 'daruma'], 2: ['いいぞ！', 'cat'], 3: ['お見事！', 'kokeshi'], 4: ['日本一！', 'daruma'] }, SAYS = 1.9;      // what is called, who calls it, and for how long, in seconds
 const CLOUDS = [{ from: 2, side: -1, off: 3.35, up: 0, size: .86, high: .5 }, { from: 2, side: 1, off: 3.5, up: 0, size: .92, high: .54 }, { from: 3, side: -1, off: 1.3, up: 118, size: .44 }, { from: 3, side: 1, off: 2.6, up: 142, size: .38 }];      // off: in places of the row from its middle
 const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), css = c => `rgb(${c.map(Math.round)})`;
-export const cloudColours = scene => { const { drift, air } = SCENES[scene], sky = air.map(v => v * 255), c = mix(mix(hex(drift), [255, 255, 255], .35), sky, .16); return [css(c), css(mix(mix(c, sky, .5), [43, 26, 56], .18))]; };      // the colour of the light in this scene
+export const cloudColours = scene => { const { storm, air } = SCENES[scene], drift = storm.find(c => c !== '#ffffff' && c !== PALE) ?? '#ffffff', sky = air.map(v => v * 255), c = mix(mix(hex(drift), [255, 255, 255], .35), sky, .16); return [css(c), css(mix(mix(c, sky, .5), [43, 26, 56], .18))]; };      // the colour of the light in this scene
 // Where they stand, in points. edge(x): the height of the koto's far edge. roof: { x, y, w, room }, the box with the points on a phone and the free height above it, or null.
 export function places({ W, edge, roof }) {
   if (roof) { const high = Math.min(62, roof.room - 5); return high < 24 ? null : { small: true, k: high / 136, x: roof.x + roof.w / 2, gap: Math.min(54, high * .95), sink: 5, floor: () => roof.y }; }

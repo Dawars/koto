@@ -598,8 +598,8 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 - **The storm comes in waves** (decided on 20 December 2026). A petal storm, 桜吹雪 (sakura fubuki), is dense and solid while it blows over and swirls around, and about five seconds later the view is clear again. Between two waves only a few petals fly.
   - Blossoms, rings and the numbers are always drawn on top of the petals.
   - It blows from the upper right to the lower left, against the way the blossoms glide, so nobody takes a petal for a note.
-  - In the demo: about 2,600 petals for a wave from 30 on, 5,200 for the tempest. Working them out took 1 to 3 milliseconds a picture on a fast computer, painting not included [C]. Not tried on a phone; there it needs far fewer, and larger ones.
-- **A test scene** shows each step alone: 10, 20, 30, 50 and the end of a run.
+  - **Built** on 20 December 2026: 160 petals at 10 in a row, 900 at 20, 2,600 for a wave from 30 on, 5,200 for the tempest. Phones get about a third, and larger ones. A picture took 1 to 3 milliseconds on a fast computer, painting by the graphics chip not included [C]. Tried on a phone-sized screen, but not yet on a phone.
+- **Test scenes** (built, "Long runs") show each step alone: 10, 20, 30, 50 and the end of a run.
 - **On a phone** there is no sky, so the gusts cross the wood faintly, and one small cloud carries the two figures.
 - **Light for slow phones:** clouds and figures are painted once and then only moved. When the game saves power there are fewer petals and no gusts. With "Less motion" nothing drifts.
 - **No voices and no drums** at first, only words in bubbles: the koto should be heard alone.
