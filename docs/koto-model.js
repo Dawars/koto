@@ -9,7 +9,7 @@ export const NP = 26;                 // bridge ports: 13 up-down, then 13 sidew
 export const GEOM = {
   length: 1.82, width: 0.25,          // [P] Kita & Seo 2026; Ando drawing
   headX: 0.09,                        // [A] fixed bridge (ryukaku) to the player's end
-  total: 1.65,                        // [A] string length between the fixed bridges
+  total: 1.50,                        // [P] string length between the fixed bridges: the left one 22.7 cm from the end on a photo of a modern koto, 12.5 % of the length on three old ones (Nogawa 2011)
   stringPitch: 0.0175,                // [A] spacing between strings
   minL: 0.15, maxL: 1.32,             // [P] speaking length about 0.16-1.3 m (Chinen 2011)
 };

@@ -40,7 +40,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
-- [ ] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo. Space may be held from any time on (key table in the plan, section 4)
+- [ ] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo, the string keys in a row for the slide (no more ↑ ↓ for it). Space may be held from any time on (key table in the plan, section 4)
 - [ ] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
 - [ ] A push or pull held before the pluck bends the note from its first moment (plan, section 4)
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
@@ -49,6 +49,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [x] Listen to the falling bridge and the dropped pick: liked, and merged with the 3D pick and the test scenes (README, "Test scenes and the 3D pick")
 - [ ] Sound of a loose pick: a little rattle on every pluck
 - [ ] A bridge can fall while tuning, from the fourth scale on: only after two hard knocks into the neighbour, and one tap stands it up where it was. Never in songs (plan, section 4)
+- [ ] Player feedback: Japanese figures that cheer along as the run grows, like in Taiko no Tatsujin, with more wind and clouds (plan, section 6)
 - [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)
 - [ ] Show and explain the three picks (tsume). The pick flies off as a small prize after a great performance on "Every note", once for each song, never during a song (plan, section 4). The 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`)
 - [ ] Try a real MIDI keyboard (Chrome, Edge or Firefox on a computer): Settings, "Connect a keyboard". Built and tried with a pretend keyboard only: keys by note or 13 white keys in a row, the bend wheel pushes and pulls, and the rings show note names (`docs/midi.js`). Challenge links do not say "with a MIDI keyboard" yet. Best scores stay shared by computer keyboard, touch screen and MIDI keyboard, though the three are not equally hard (decided 2026-12-20)
