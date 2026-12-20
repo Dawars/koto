@@ -185,7 +185,7 @@ export const EN = {
   'pause.title': 'Paused',
   'pause.resume': 'Continue',
   'pause.again': 'Start over',
-  'pause.quit': 'Choose a song',
+  'pause.quit': 'Menu',
   // ---- result ----
   'done.full': 'Full bloom!',
   'done.bloom': 'Your branch is {pct}% in bloom',
@@ -221,7 +221,7 @@ export const EN = {
   'done.next': 'Next: {title}',
   'done.nowYou': 'Now you',
   'done.retry': 'Play again',
-  'done.other': 'Choose a song',
+  'done.other': 'Menu',
   // ---- "Can you beat me?": a link that holds a whole performance ----
   'dare.title': 'A friend challenges you',
   'dare.titleName': '{name} challenges you',
