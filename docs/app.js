@@ -1,6 +1,6 @@
 import { createSound, meshFile, loadMesh } from './sound.js'; import { choices } from './places.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js';
-import { NS, GEOM, DEFAULTS, TUNINGS, tuningLengths, lengthFor, freqFor, sketchBody, meshBody, admittanceCurve } from './koto-model.js';
-await loadMesh();
+import { NS, GEOM, DEFAULTS, TUNINGS, tuningLengths, lengthFor, freqFor, sketchBody, meshBody, placeBody, admittanceCurve } from './koto-model.js';
+import { binary } from './binary.js'; await loadMesh();
 
 const $ = id => document.getElementById(id);
 const NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '斗', '為', '巾'];
@@ -14,14 +14,14 @@ const state = { L: tuningLengths('hirajoshi'), bend: new Float32Array(NS), level
 const bodies = { sketch: sketchBody(), ...(meshFile ? { mesh: meshBody(meshFile) } : {}) };
 state.body = meshFile ? 'mesh' : 'sketch';
 const BODIES = {
-  mesh: `A 3D model of the whole koto: thick arched shell, back, braces, the air inside and two soundholes. Its ${bodies.mesh?.modes.length ?? 0} resonances and the sound each one sends to a listener 1.5 m away were worked out in advance.`,
+  mesh: `A 3D model of the whole koto: thick arched shell, back, inner bars, the air inside and the two soundholes as measured on photos. Its ${bodies.mesh?.modes.length ?? 0} resonances and the sound each one sends to a listener 1.5 m away were worked out in advance.`,
   sketch: 'The first version: eight published resonance frequencies with guessed shapes, and 56 invented ones above them.',
 };
 
 const GRID = Array.from({ length: 421 }, (_, i) => 50 * 80 ** (i / 420));
 
 // ---- sound ----
-const sound = createSound({ start: () => ({ lengths: state.L, body: state.body, params: state.params, volume: +$('volume').value }), onerror: t => say(t), onmessage: m => {
+const sound = createSound({ start: () => ({ lengths: state.L, body: state.body, params: state.params, place: state.place, volume: +$('volume').value }), onerror: t => say(t), onmessage: m => {
   if (m.level) { state.level = m.level; state.bend = m.bend; }
   if ('played' in m) { state.flash[m.played] = performance.now(); select(m.played); if (!m.left) songEnded(); }
 } });
@@ -190,6 +190,9 @@ $('pathText').textContent = PATHS.two;
 const showBody = () => { $('bodyText').textContent = BODIES[state.body]; document.querySelector(`input[name=body][value=${state.body}]`).checked = true; };
 if (!meshFile) document.querySelector('input[name=body][value=mesh]').disabled = true;
 $('body').addEventListener('change', e => { state.body = e.target.value; later({ type: 'body', body: state.body }); showBody(); drawPlot(); }); showBody();
+const STANDS = { floor: 'As tradition has it: the koto lies on its legs on the floor, and the listener kneels in front of it. The floor is close under the holes and throws the sound back up.', stand: 'Light legs for playing on a chair, 46.5 cm high. Nothing is close under the holes, and the sound reaches the floor later.', stage: 'The wooden stand of concert halls: a board at each end and a long slanted one below the koto, which throws the sound of the holes towards the audience.', desk: 'On its legs on a desk. The desk top is close under the holes like a floor, but the sound can get round its edges.' }, onFloor = bodies.mesh;
+$('stands').disabled = !meshFile; $('standsText').textContent = STANDS.floor;
+$('stands').addEventListener('change', async e => { const at = e.target.value; try { const b = at === 'floor' ? null : await binary(`body-${at}`); if ($('stands').value !== at) return; bodies.mesh = b ? placeBody(onFloor, b) : onFloor; state.place = b; later({ type: 'place', buffer: b }); $('standsText').textContent = STANDS[at]; drawPlot(); } catch { e.target.value = 'floor'; e.target.dispatchEvent(new Event('change')); say('This place could not be loaded.'); } });
 for (const [k, t] of Object.entries(TUNINGS)) $('tuning').append(new Option(t.label, k));
 $('tuning').addEventListener('change', e => { tuningLengths(e.target.value).forEach((L, s) => move(s, L)); say(`${TUNINGS[e.target.value].label} tuning`); });
 $('volume').addEventListener('input', e => later({ type: 'volume', value: +e.target.value }));

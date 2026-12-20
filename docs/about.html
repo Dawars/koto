@@ -8,7 +8,7 @@
 <meta name="description" content="What the koto game simulates, what it simplifies, where its songs come from, and that it does not track anybody.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer language light-sound looks loose map midi mishaps modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenery scenes score second-koto settings skins sound still-view techniques texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-under body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer language light-sound looks loose map midi mishaps modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenery scenes score second-koto settings skins sound still-view techniques texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
   const page = { css: 'play', main: 'about', first: 'about saved' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
@@ -29,7 +29,7 @@
   <ul>
     <li><b>Strings.</b> Each of the 13 strings is a wave that runs to and fro between its bridge and the right end, up and down as well as sideways, on both sides of the bridge. The strings are a little stiff, as real ones are, and the pick leaves a short noise.</li>
     <li><b>Bridges.</b> Every string stands on a movable bridge (柱, ji) with the traced shape and weight of a real one, on wood that gives way a little. Sliding a bridge changes the note, as in tuning.</li>
-    <li><b>Body.</b> The hollow body of paulownia wood was calculated once as a 3D model with its inner braces, the air inside and two sound holes. It has 691 resonances, and the strings drive them through the bridges. From there the sound goes to two ears above a floor, and into a small room.</li>
+    <li><b>Body.</b> The hollow body of paulownia wood was calculated once as a 3D model with its inner bars, the air inside and two sound holes. It has 718 resonances, and the strings drive them through the bridges. From there the sound goes to two ears above the floor on which the koto lies, and into a small room.</li>
     <li><b>Hands.</b> Pushing a string behind its bridge (押), pulling it, harmonics, the scrape along the string (散らし爪) and tremolo are calculated too, not played from tape.</li>
     <li><b>Picture.</b> The glow on the wood is the real vibration of the calculated body, made larger and slower so that eyes can follow it.</li>
   </ul>
@@ -39,7 +39,7 @@
     <li>The model was fitted to a handful of recordings of real kotos. It is an average koto, not a particular one, and it has not been compared with a real instrument in the same room.</li>
     <li>Known faults of the sound: too much bass on the low strings, and the high shimmer of a note fades too fast. A string never slaps against the wood, and a hard pluck does not bend its own note.</li>
     <li>Pushing a string changes only its note here. On a real koto it also changes how the string meets the bridge.</li>
-    <li>Phones calculate the 284 resonances that are heard most. Devices that cannot keep up play 14 notes that were calculated beforehand, a little faster or slower: then strings do not ring along with each other.</li>
+    <li>Phones calculate the 289 resonances that are heard most. Devices that cannot keep up play 14 notes that were calculated beforehand, a little faster or slower: then strings do not ring along with each other.</li>
     <li>The scrape, the tremolo, a falling bridge and a dropped pick are calculated from measurements and estimates. Nobody has compared them with a koto side by side.</li>
   </ul>
 

@@ -8,7 +8,7 @@
 <meta name="claude:search" content="An interactive simulated Japanese koto. Pluck, push, pull and play harmonics on 13 strings, move the bridges to retune, and watch the wood and strings vibrate in slow motion in 3D. Also plays whole pieces and shows the 3D body and the room. Koto simulator, physical modelling instrument.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer language light-sound looks loose map midi mishaps modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenery scenes score second-koto settings skins sound still-view techniques texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-under body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer language light-sound looks loose map midi mishaps modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenery scenes score second-koto settings skins sound still-view techniques texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
   const page = { css: 'style', main: 'app', first: '' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
@@ -70,6 +70,8 @@
       <label><input type="radio" name="body" value="sketch"><span>Simple guess</span></label>
     </div>
     <p id="bodyText"></p>
+    <label class="inline">Stands on <select id="stands"><option value="floor" selected>the floor (kneeling)</option><option value="stand">a light stand (on a chair)</option><option value="stage">a concert stand (on a chair)</option><option value="desk">a desk</option></select></label>
+    <p id="standsText"></p>
     <h3>Pluck and string</h3>
     <div class="sliders" id="pluckSliders"></div>
   </section>
@@ -87,6 +89,6 @@
     <button id="reset" type="button">Reset sliders</button>
   </section>
 </main>
-<footer>Strings use published koto values. The 3D body uses published koto dimensions and paulownia stiffness; brace openings, soundhole positions and where the fittings' weight sits are assumed, and were set so the two lowest resonances match measurements. Pick, bridge and loss settings were fitted to four recorded kotos.</footer>
+<footer>Strings use published koto values. The 3D body uses published koto dimensions and paulownia stiffness; soundholes and inner bars were measured on photos of a real koto. Where the fittings' weight sits is assumed, and was set so the two lowest resonances match measurements. Pick, bridge and loss settings were fitted to four recorded kotos.</footer>
 </body>
 </html>

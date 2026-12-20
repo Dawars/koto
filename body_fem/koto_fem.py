@@ -13,16 +13,41 @@ P = dict(
     side_h=.045, side=.015, back=.010,                      # [P] CT slices
     crown=.032, shoulder=.78,                               # [P] 27-38 mm at the crown, thinner shoulders
     bow=.025,                                               # [P] about 2.4-2.8 cm (Ando drawing)
-    braces=(.167, .515, .863, 1.211, 1.559), brace_t=.030,  # [P] 34.8 cm pitch, 3 cm thick (Ando drawing)
-    brace_open=.5,                                          # [A] open fraction of the brace width
-    end=.035,                                               # [P] 4.2 and 1.2 cm end wood, averaged
-    holes=((.06, .16), (1.66, 1.76)), hole_w=.09,         # [P] near each end, ~9x12 cm (10 here); exact position [A]
-    hole_delta=.037,                                        # [A] extra air length outside each hole, set with end_share to meet 85/100 Hz
+    taper=((0, .72, 1.82), (.965, 1., .935)),               # [P] Ando 24.9 / 25.4 / 23.0 cm; the same in the archive's photo of the underside: narrowest at the tail
+    braces=(.261, .609, .957, 1.305), brace_t=.030, brace_h=.017,   # [P] 4 bars 3 cm wide, 34.8 cm apart, counted from the tail (Ando drawing); 1.7 cm thick, lying on the back from side to side, the air passes above (Nogawa 2011, fig. 1)
+    partition=(1.653, .012),                                # [P] board 16.7 cm from the tail that keeps the string ends out of the body; as low as the bars [A]
+    ends=(.012, .042),                                      # [P] board at the head, block at the tail (Ando drawing)
+    holes=('head', 'tail'), hole_delta=.037,                # HOLES below; extra air length outside each hole, set with end_share to meet 85/100 Hz: theory for this size 3.2-4.5 cm
     end_share=.2,                                           # [A] share of the fittings' weight at the ends; the rest is spread over the body
-    rho=260., mass=6.6,                                     # [P] Yoshikawa 2008; Kita & Seo 2026
+    ridge=0., ridge_k=(.1, .1, .1), ridge_w=1/3, thin=0.,    # carved zigzag: depth, and the carved layer's share of solid wood's stiffness along, across, in shear, and weight (ridges.py); thin: wood taken off the inside evenly
+    rho=260., mass=6.6, extra=None,                                     # [P] Yoshikawa 2008; Kita & Seo 2026
     EL=7.3e9, ER=.437e9, ET=.189e9, GLR=.819e9, GLT=.649e9, GRT=.068e9, nLR=.34, nLT=.52, nRT=.56,   # [P] EL Yoshikawa; rest Coaldrake 2012 "provisional"
     tL=.0072, tT=.020,                                      # [P] Minato 2005 along the grain; [B] across and in shear
 )
+
+# Outlines of the openings inside their rims, traced from the close-up photos of the Koizumi Fumio archive and smoothed: x of both ends, half width, then share of the length -> share of the half width.
+# Edo koto measure the same (Nogawa 2011, table 2): head hole 11-14 cm from the end, 7.5-9.5 x 10.6-13.8 cm; tail hole 2.6-5.4 cm from the end, 7.5-9.8 x 11.2-12.7 cm.
+HOLES = dict(
+    head=(.130, .214, .0635, ((0, 0), (.01, .279), (.03, .466), (.06, .626), (.10, .756), (.16, .870), (.23, .940), (.31, .980), (.40, .998), (.50, .997), (.60, .976), (.70, .925), (.78, .850), (.85, .745), (.91, .606), (.95, .465), (.98, .301), (.993, .180), (1, 0))),     # an egg, blunt towards the head
+    tail=(1.687, 1.771, .0645, ((0, 0), (.01, .298), (.03, .498), (.06, .667), (.10, .802), (.16, .916), (.23, .978), (.31, 1), (.40, .988), (.50, .947), (.60, .888), (.70, .822), (.80, .761), (.90, .722), (1, .700))),     # a bell: the strings leave over its straight edge
+)
+def wide(p, x): return np.interp(x, *p['taper'])                                # width along the koto, 1 at the widest place
+
+def rect(h, cut=.07):
+    """The part of an opening that the rectangle of bricks stands for: x of its corners and how wide the opening is there."""
+    a, b, w, o = HOLES[h]; u, v = np.array(o).T; at = [cut, 1 - cut if v[-1] == 0 else 1.]; return a + (b - a) * at[0], a + (b - a) * at[1], at, w * np.interp(at, u, v)
+
+def bend(p, x, y, hw, wi):
+    """Moves the straight grid lines (seen from above) so that the rectangle round each hole gets the traced outline. Fades out towards the walls and 6 cm along the koto."""
+    x, y = x.copy(), y.copy(); X, Y = x.copy(), y.copy()
+    for h in p['holes']:
+        a, b, w, o = HOLES[h]; u, v = np.array(o).T; xa, xb, at, hc = rect(h); top = u[np.argmax(v)]; t = np.clip(Y / hw, -1, 1); q = np.clip((X - xa) / (xb - xa), 0, 1)
+        side = w * np.interp(at[0] + q * (at[1] - at[0]), u, v) - hw                                                              # the long sides move out
+        near = np.interp(np.abs(t) * hc[0] / w, v[u <= top], u[u <= top]); far = np.interp(np.abs(t) * hc[1] / w, v[u >= top][::-1], u[u >= top][::-1]) if v[-1] == 0 else np.ones_like(t)     # the short sides bulge
+        dy = t * ((1 - q) * (hc[0] - hw) + q * (hc[1] - hw)); dy = np.where(np.abs(Y) <= hw, dy + (side - (1 - q) * (hc[0] - hw) - q * (hc[1] - hw)) * t, np.sign(Y) * side * (wi - np.abs(Y)) / (wi - hw))
+        dx = ((1 - q) * (near - at[0]) + q * (far - at[1])) * (b - a) * (np.abs(Y) <= hw); out = np.maximum(xa - X, X - xb); k = np.clip(1 - np.maximum(out, 0) / .06, 0, 1) * (np.abs(Y) <= wi)
+        x += dx * k; y += dy * k
+    return x, y
 
 def stiffness(p, loss=False, axes='LTR'):
     """6x6 stiffness in (x,y,z), Voigt xx yy zz yz xz xy. axes: which grain direction lies along x,y,z."""
@@ -39,26 +64,27 @@ def stiffness(p, loss=False, axes='LTR'):
     return np.linalg.inv(S)
 
 def build(p, hx=.035, ny=8, ncav=2, nsh=2):
-    L, W = p['length'], p['width']; bt = p['brace_t']
-    marks = sorted({0, L, p['end'], L - p['end'], *[b - bt/2 for b in p['braces']], *[b + bt/2 for b in p['braces']], *[v for h in p['holes'] for v in h]})
+    L, W = p['length'], p['width']; bt = p['brace_t']; e0, e1 = p['ends']; px, pt = p['partition']; bars = [*((b, bt) for b in p['braces']), (px, pt)]; H = [rect(h)[:2] for h in p['holes']]
+    marks = sorted({0, L, e0, L - e1, *[b + k * t/2 for b, t in bars for k in (-1, 1)], *[v for h in H for v in h]})
     xs = np.unique(np.round(np.concatenate([np.linspace(a, b, max(1, int(np.ceil((b - a) / hx - .2))) + 1) for a, b in zip(marks[:-1], marks[1:])]), 9))
-    wi = W/2 - p['side']; hw = p['hole_w']/2
+    wi = W/2 - p['side']; hw = .045
     yi = np.concatenate([np.linspace(-wi, -hw, max(1, ny//4) + 1), np.linspace(-hw, hw, ny//2 + 1)[1:], np.linspace(hw, wi, max(1, ny//4) + 1)[1:]])
     ys = np.concatenate([[-W/2], yi, [W/2]]); zs = np.arange(1 + ncav + nsh + 1.)           # z is a layer index until mapped
-    m = MeshHex.init_tensor(xs, ys, zs); X = m.p.copy(); mid = X[:, m.t].mean(1)
+    cut = p['ridge'] > 0; zs = np.append(zs, zs[-1] + 1) if cut else zs; m = MeshHex.init_tensor(xs, ys, zs); X = m.p.copy(); mid = X[:, m.t].mean(1)
     def mapz(x, y, lay):
         u = 2*x/L - 1; H = p['height'] - (p['height'] - p['height_end']) * u**2; v = np.clip(np.abs(2*y/W), 0, 1)
-        hs = p['side_h'] * H / p['height']; top = hs + (H - hs) * (1 - v**2); t = p['crown'] * (H / p['height'])**.5 * (1 - (1 - p['shoulder']) * v); ct = np.maximum(top - t, p['back'] + .004)
-        z = np.where(lay <= 1, lay * p['back'], np.where(lay <= 1 + ncav, p['back'] + (lay - 1) / ncav * (ct - p['back']), ct + (lay - 1 - ncav) / nsh * (top - ct)))
+        hs = p['side_h'] * H / p['height']; top = hs + (H - hs) * (1 - v**2); t = p['crown'] * (H / p['height'])**.5 * (1 - (1 - p['shoulder']) * v); ct = np.maximum(top - t + p['thin'], p['back'] + .004); cs = ct + p['ridge']      # cs: the bottom of the grooves
+        h = ct - p['back']; low = np.minimum(p['brace_h'], h / ncav)                            # the lowest layer of the hollow is as high as the bars
+        z = np.where(lay <= 1, lay * p['back'], np.where(lay <= 2, p['back'] + (lay - 1) * low, np.where(lay <= 1 + ncav, p['back'] + low + (lay - 2) / max(1, ncav - 1) * (h - low), np.where(lay <= 2 + ncav, ct + (lay - 1 - ncav) * p['ridge'], cs + (lay - 2 - ncav) / nsh * (top - cs)) if cut else ct + (lay - 1 - ncav) / nsh * (top - ct))))
         return z + p['bow'] * (1 - u**2)
-    X[2] = mapz(X[0], X[1], X[2]); X[1] = X[1] * np.interp(X[0], [0, 1.1, L], [.935, 1.0, .965])          # [P] widths 23.0 / 25.4 / 24.9 cm, rescaled
-    x, y, lay = mid; inside = (np.abs(y) < wi) & (x > p['end']) & (x < L - p['end'])
+    grid = m.p.copy(); X[0], X[1] = bend(p, X[0], X[1], hw, wi); X[2] = mapz(X[0], X[1], X[2]); X[1] = X[1] * wide(p, X[0])
+    x, y, lay = mid; inside = (np.abs(y) < wi) & (x > e0) & (x < L - e1)
     cav = inside & (lay > 1) & (lay < 1 + ncav); brace = np.zeros_like(cav)
-    for b in p['braces']: brace |= cav & (np.abs(x - b) < bt/2) & (np.abs(y) > wi * p['brace_open'])
+    for b, t in bars: brace |= cav & (np.abs(x - b) < t/2) & (lay < 2)
     hole = np.zeros_like(cav)
-    for a, b in p['holes']: hole |= (lay < 1) & (x > a) & (x < b) & (np.abs(y) < hw)
-    air = (cav & ~brace) | hole; ends = (x < p['end']) | (x > L - p['end'])
-    return MeshHex(X, m.t), dict(air=air, brace=brace, hole=hole, ends=ends, xs=xs, ys=ys, mapz=mapz, nz=len(zs))
+    for a, b in H: hole |= (lay < 1) & (x > a) & (x < b) & (np.abs(y) < hw)
+    air = (cav & ~brace) | hole; ends = (x < e0) * 1 + (x > L - e1) * 2; carved = inside & (lay > 1 + ncav) & (lay < 2 + ncav) & cut
+    return MeshHex(X, m.t), dict(grid=MeshHex(grid, m.t), air=air, brace=brace, hole=hole, ends=ends, carved=carved, xs=xs, ys=ys, mapz=mapz, nz=len(zs))
 
 @BilinearForm
 def el(u, v, w):
@@ -77,18 +103,21 @@ def modes_banded(K, M, locs, nev, sig):
 def solve(p=P, nev=220, nair=90, verbose=True, **mesh):
     t0 = time.time(); say = (lambda *a: print(f'[{time.time()-t0:5.0f}s]', *a, flush=True)) if verbose else (lambda *a: None)
     m, g = build(p, **mesh); sol = ~g['air']; ms = m.restrict(np.flatnonzero(sol)); ma = m.restrict(np.flatnonzero(g['air'])); es, ea = ElementVector(ElementHex2()), ElementHex2()
-    bs = Basis(ms, es, intorder=4); ba = Basis(ma, ea, intorder=4); lab = {k: g[k][sol] for k in ('brace', 'ends')}
+    bs = Basis(ms, es, intorder=4); ba = Basis(ma, ea, intorder=4); lab = {k: g[k][sol] for k in ('brace', 'ends', 'carved')}; gs, ga = (Basis(g['grid'].restrict(np.flatnonzero(q)), e, intorder=1).doflocs for q, e in ((sol, es), (g['air'], ea)))      # places in the straight grid, to sort the unknowns by
     Kr = Ki = 0
-    for sel, ax in ((~lab['brace'], 'LTR'), (lab['brace'], 'RLT')):                           # braces: grain across the koto
-        b = bs.with_elements(np.flatnonzero(sel)); D = stiffness(p, True, ax); Kr = Kr + asm(el, b, D=D.real); Ki = Ki + asm(el, b, D=D.imag)
-    vol = sm.assemble(Basis(ms, ElementHex2(), intorder=4)); wood = p['rho'] * vol.sum(); vend = sm.assemble(Basis(ms, ElementHex2(), intorder=4, elements=np.flatnonzero(lab['ends']))).sum()
-    extra = p['mass'] - wood; rho = p['rho'] + extra * (np.where(lab['ends'], p['end_share'] / vend, 0) + (1 - p['end_share']) / vol.sum())
+    for sel, ax in ((~lab['brace'] & ~lab['carved'], 'LTR'), (lab['carved'], 'LTR'), (lab['brace'], 'RLT')):     # braces: grain across the koto
+        if not sel.any(): continue
+        b = bs.with_elements(np.flatnonzero(sel)); D = stiffness(p, True, ax)
+        if sel is lab['carved']: kx, ky, ks = p['ridge_k']; q = np.sqrt([kx, ky, p['ridge_w'], p['ridge_w'], p['ridge_w'], ks]); D = D * np.outer(q, q)
+        Kr = Kr + asm(el, b, D=D.real); Ki = Ki + asm(el, b, D=D.imag)
+    vol = sm.assemble(Basis(ms, ElementHex2(), intorder=4)); own = p['rho'] * np.where(lab['carved'], p['ridge_w'], 1.); wood = p['rho'] * vol.sum() - p['rho'] * (1 - p['ridge_w']) * (sm.assemble(Basis(ms, ElementHex2(), intorder=4, elements=np.flatnonzero(lab['carved']))).sum() if lab['carved'].any() else 0); vend = [sm.assemble(Basis(ms, ElementHex2(), intorder=4, elements=np.flatnonzero(lab['ends'] == k))).sum() for k in (1, 2)]
+    extra = p['mass'] - wood if p['extra'] is None else p['extra']; rho = own + extra * (np.select([lab['ends'] == 1, lab['ends'] == 2], [p['end_share'] / 2 / v for v in vend], 0) + (1 - p['end_share']) / vol.sum())
     M = asm(mass, bs, rho=np.repeat(rho[:, None], bs.X.shape[-1], 1)); say('solid', bs.N, 'dofs, wood', round(wood, 2), 'kg, added at the ends', round(extra, 2), 'kg')
-    w2, U = modes_banded(Kr, M, bs.doflocs, nev + 6, (2*np.pi*40)**2); w2, U = w2[6:], U[:, 6:]; say('structure alone', np.sqrt(w2[:14])/2/np.pi, '... top', np.sqrt(w2[-1])/2/np.pi)
+    w2, U = modes_banded(Kr, M, gs, nev + 6, (2*np.pi*40)**2); w2, U = w2[6:], U[:, 6:]; say('structure alone', np.sqrt(w2[:14])/2/np.pi, '... top', np.sqrt(w2[-1])/2/np.pi)
     # air inside, with the outside air at the holes as a lumped mass
     zmin = p['bow'] * (1 - (2*ma.p[0]/p['length'] - 1)**2); bf = ma.boundary_facets(); hf = bf[np.all(np.abs(ma.p[2] - zmin)[ma.facets[:, bf]] < 1e-9, 0)]; wf = np.setdiff1d(bf, hf)
     fh = FacetBasis(ma, ea, facets=hf, intorder=4); Ka = (asm(lap, ba) + asm(sm, fh) / p['hole_delta']) / RHO_AIR; Ma = asm(sm, ba) / (RHO_AIR * C_AIR**2)
-    a2, R = modes_banded(Ka, Ma, ba.doflocs, nair, (2*np.pi*40)**2); say('air alone', np.sqrt(a2[:6])/2/np.pi)
+    a2, R = modes_banded(Ka, Ma, ga, nair, (2*np.pi*40)**2); say('air alone', np.sqrt(a2[:6])/2/np.pi)
     S = asm(press, FacetBasis(ma, ea, facets=wf, intorder=4), FacetBasis(ma, es, facets=wf, intorder=4)); bav = Basis(ma, es, intorder=1)
     tree = cKDTree(bs.doflocs[:, ::3].T) if np.allclose(bs.doflocs[:, 0], bs.doflocs[:, 1]) else None
     comp = lambda N, b: np.concatenate([np.broadcast_to(np.arange(3), (n // 3, 3)).ravel() for n in (b.nodal_dofs.size, b.edge_dofs.size, b.facet_dofs.size, b.interior_dofs.size)])
