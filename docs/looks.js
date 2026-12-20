@@ -72,8 +72,8 @@ const made = {};
 export function stampsOf(scene) { return made[scene] ??= Object.fromEntries(Object.entries(COLOURS).map(([k, col]) => { const s = Object.assign(document.createElement('canvas'), { width: 192, height: 192 }), c = s.getContext('2d'); c.translate(96, 96); SCENES[scene].note(c, ...(k === 'plain' ? SCENES[scene].plain ?? col : col)); return [k, s]; })); }
 // back(c, W, H, rnd, buds): paints the scene and fills buds with [x, y, size, turn] of all that can open. open(g, size): one of them open, drawn at 0,0. flake: what flies off a catch, [usual colour, colour in a long run, width, height]. drift: the colour of what the wind carries in a run. ink: the colour of a number on a note. words: which words of its own it has ("menu.lead@night" in texts.js).
 export const SCENES = {
-  sakura: { back: sakura, open: (g, k, stamps) => g.drawImage(stamps.plain, -k * 1.25, -k * 1.25, 2.5 * k, 2.5 * k), note: blossom, flake: ['#ffd7de', '#ffd45e', 8, 5], drift: '#ffe3ea', ink: '#7d1630' },
-  moon: { words: 'night', back: night, open: lit, note: crest, plain: RED, flake: ['#ffc46b', '#fff3b0', 3.4, 3.4], drift: '#fff0b0', ink: '#6d1410' },
-  castle: { words: 'castle', back: castle, open: leaf, note: crest, plain: RED, flake: ['#e8743a', '#ffd45e', 8, 5], drift: '#f4b27a', ink: '#6d1410' },
-  firefly: { words: 'firefly', back: river, open: firefly, note: crest, plain: BLUE, flake: ['#dcff8a', '#fff3b0', 3.2, 3.2], drift: '#e2ffa0', ink: '#14275e' },
+  sakura: { back: sakura, open: (g, k, stamps) => g.drawImage(stamps.plain, -k * 1.25, -k * 1.25, 2.5 * k, 2.5 * k), note: blossom, flake: ['#ffd7de', '#ffd45e', 8, 5], drift: '#ffe3ea', air: [1, .44, .50], lamp: [1, .20, .10], ink: '#7d1630' },
+  moon: { words: 'night', back: night, open: lit, note: crest, plain: RED, flake: ['#ffc46b', '#fff3b0', 3.4, 3.4], drift: '#fff0b0', air: [.34, .40, .92], lamp: [.95, .90, .70], ink: '#6d1410' },
+  castle: { words: 'castle', back: castle, open: leaf, note: crest, plain: RED, flake: ['#e8743a', '#ffd45e', 8, 5], drift: '#f4b27a', air: [1, .46, .30], lamp: [1, .52, .20], ink: '#6d1410' },
+  firefly: { words: 'firefly', back: river, open: firefly, note: crest, plain: BLUE, flake: ['#dcff8a', '#fff3b0', 3.2, 3.2], drift: '#e2ffa0', air: [.24, .52, .66], lamp: [.62, 1, .34], ink: '#14275e' },
 };
