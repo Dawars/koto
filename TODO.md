@@ -32,7 +32,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
 - [ ] Try the left hand on a real phone: is the left half of the screen the right place for the thumb, is the lower corner large enough while a harmonic waits, and are 0.35 seconds around the rise of the tail a fair window? Built for fingers, mouse and keys (space pushes, → pulls)
 - [ ] Try on a real phone: the slide across the strings (is 70% of them the right limit, does string 13 at the lower edge start it?) and the tremolo with two fingers (is there room for index and middle finger three strings apart?). Listen to both. Built: slides in Sakura, Kagome Kagome and "Sakura, long", two-finger tremolos in Sōran Bushi and "Sakura, long"
-- [ ] The path in six groups by technique and scale (plan, section 3): the new order of `PATH`, the groups on the page "Your path", scrapes in Tōryanse on Normal
+- [ ] One path for each region (plan, section 3): a shared start of three songs, then a map where every region is open, and inside a region one stop after the other. Replaces the six parts in `PARTS`
+- [ ] New folk songs to fill the regions, own arrangements of the old tunes: Saitarō Bushi and Aizu Bandaisan (North), Kokiriko Bushi (Centre), Konpira Fune Fune (Inland Sea), Kuroda Bushi and Itsuki Lullaby (Kyūshū), Tinsagu nu Hana and Asadoya Yunta with an Okinawan tuning
 - [ ] More songs with pulls and tremolos, so that each is in three songs (plan, section 3)
 - [ ] A clean note list of the first section of Rokudan, then of both parts (plan, sections 4 and 8)
 - [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it

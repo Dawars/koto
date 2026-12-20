@@ -98,52 +98,59 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 
 **The path: collect scales and techniques.** This is the progression of the whole game. Scales are unlocked today, with a seal, a card and a tuning. Techniques get the same: a seal, a card with one sentence and the Japanese name, and an exercise of about ten seconds in place of the tuning. Then the song starts and uses it at once.
 
-The path has six groups of three songs, sorted by technique and scale. Decided on 20 December 2026: several songs in a row use the same techniques, so that nobody is overwhelmed and nobody gets bored. Which songs go where is a proposal [J]. The notes and techniques are counted in our files [C].
+**One path for each region of Japan.** Decided on 20 December 2026: the regions are separate paths, and inside a region each song is harder than the one before. This replaces the one long path in six groups by technique, which is in the game today.
 
-| Group | Stop | Song | Level | New scale | New technique | What keeps it fresh |
-|---|---|---|---|---|---|---|
-| 1 First blossoms | 1 | Sakura | Easy | 平 | 長 Long note, 流 Slide | |
-| | 2 | Kagome Kagome | Easy | 乃 | | A slide the other way |
-| | 3 | Tetsudō Shōka | Easy | | | A quick march, taps only |
-| 2 The left hand | 4 | Hotaru no Hikari | Easy | | 押 Push | Slow, so there is time to push |
-| | 5 | Usagi | Easy | 都 | | The pushed note is part of the tune |
-| | 6 | Edo Lullaby | Easy | | | Six pushes, long notes |
-| 3 Two together | 7 | Kagome Kagome | Normal | | 合 Two together | A song you know grows |
-| | 8 | Furusato | Normal | 洋 | | Pairs and pushes, calm |
-| | 9 | Ode to Joy | Normal | | | The same, faster, and a tune everybody knows |
-| 4 Bells and pulls | 10 | Sakura | Normal | | 引 Pull, 鈴 Harmonic | The first song opens up |
-| | 11 | Mushi no Koe | Normal | 四 | | 36 harmonics, like insects |
-| | 12 | Kōjō no Tsuki | Normal | 月 | | Harmonics and pushes together |
-| 5 Rough and shimmering | 13 | Tetsudō Shōka | Normal | | 擦 Scrape | The steam train |
-| | 14 | Sōran Bushi | Normal | | 震 Tremolo | Scrapes and tremolos together |
-| | 15 | Tōryanse | Normal | 通 | | Its four scrapes, today only on Every note |
-| 6 Everything you have | 16 | Zui Zui Zukkorobashi | Normal | 明 | | A fast test |
-| | 17 | Sōran Bushi | Every note | | 双 Tremolo with two fingers | |
-| | 18 | Sakura, long | Normal | | | The showpiece, all techniques but the two-finger tremolo and the scrape |
+1. **The start** is the same for everybody: Sakura, Hotaru no Hikari and Usagi, all on Easy. They bring the first three scales, long notes, the slide and the push. After them the left hand belongs to the player.
+2. **Then the map opens.** All regions are open at once, and the player picks one. Inside a region a stop opens when the one before it was played. Whoever is stuck goes on in another region, so nothing is blocked.
+3. **"Next" stays in the region.** At its end it offers the region with the easiest open stop.
 
-**Rules for a group**
+**How hard a song is.** One number for each song and level, counted from our own files with the same formula: notes per second, the fastest passages, how far the hand jumps, how many pairs, which techniques, and the length [C]. The weights are my choice [J]. The result goes from 3 to 15 and is shown as 1 to 6 blossoms: up to 4.5 is one, 7 two, 9 three, 11 four, 13 five, more is six. For songs that do not exist yet the blossoms are a guess [J]. For the old koto pieces they follow the schools (section 4), so they cannot be compared exactly with our short songs.
 
-- One new technique for each group, two at most. The first song shows it, the other two practise it.
-- A new scale and a new technique never come at the same stop, except at the very first one. Today that happens at Usagi.
-- The techniques stay the same in a group, but tune, speed, mood or scale change. A song returns on a harder level when it has something new to show.
-- The left hand opens after three songs, so exactly when group 2 begins.
-- A finished group gets its own moment: the seals of its scales and techniques together.
+| Region | Why these songs | Path, from easy to hard (blossoms) | Still to make |
+|---|---|---|---|
+| **All of Japan** | Songs that belong to no single place | Start: Sakura Easy, Hotaru no Hikari Easy, Usagi Easy. Later: Usagi Normal (3), Sakura Normal (3), Hotaru Normal (3), Mushi no Koe Normal (4), Sakura, long Normal (4), Sakura, long Every note (6) | Maritsuki; Sakura Variations as the last one |
+| **Tokyo and Kantō** | Edo Lullaby names the old Tokyo. The railway song starts at Shinbashi station. Tōryanse is said to come from [a shrine in Kawagoe](https://www.city.kawagoe.saitama.jp/kanko/k-spots/1011572/1011580.html). Kagome was [written down in Noda](https://eternalcollegest.com/entry/kagome-kagome) [S] | Tetsudō Shōka Easy (1), Edo Lullaby Easy (1), Tōryanse Easy (2), Kagome Easy (2), Edo Normal (2), Tetsudō Normal (2), Kagome Normal (3), Kagome Every note (4), Tōryanse Normal (5), Tetsudō Every note (6) | Kurokami (3); Seoto, [about the Tone river](https://www.epochtimes.com/gb/4/9/28/n673400.htm) (6) |
+| **Kyoto** | The classical koto: [Yatsuhashi Kengyō](https://en.wikipedia.org/wiki/Yatsuhashi_Kengyo) worked here. Zui Zui Zukkorobashi is said to mock [the tea transports from Uji](https://tabi-mag.jp/unknownjp42/) [S] | Zui Zui Easy (2), Zui Zui Normal (3) | **Rokudan, first section** (3), Rokudan with its second part (4), Hachidan (4), Midare (5), Godan Ginuta (6) |
+| **The North: Hokkaidō and Tōhoku** | Sea and snow. Sōran Bushi is a herring fishers' song from Hokkaidō | Sōran Easy (1), Sōran Normal (4), Sōran Every note (5) | Aizu Bandaisan, Fukushima (2); [Saitarō Bushi, Miyagi](https://www.ragnet.co.jp/miyagi-folk-songs) (3) |
+| **The Centre: Alps and Nagoya** | The words of Furusato are by a poet [from Nakano in Nagano](https://www.city.nakano.nagano.jp/docs/2014060300077/file_contents/060203.pdf). Chidori no Kyoku is by [Yoshizawa Kengyō](https://ja.wikipedia.org/wiki/%E5%8D%83%E9%B3%A5%E3%81%AE%E6%9B%B2), who was active in Nagoya and Kyoto [S] | Furusato Easy (2), Furusato Normal (3) | [Kokiriko Bushi, Toyama](https://ja.wikipedia.org/wiki/%E3%81%93%E3%81%8D%E3%82%8A%E3%81%93%E7%AF%80) (2); **Chidori no Kyoku** (4), Haru no Kyoku and Aki no Kyoku (5) |
+| **The Inland Sea: Shikoku and Chūgoku** | Beethoven's Ninth was first played in Asia [in Naruto, in 1918](https://www.tfm.co.jp/tokushimadaiku/), by German prisoners of war. Haru no Umi is said to show [the sea at Tomonoura](https://www.westjr.co.jp/company/info/issue/bsignal/21_vol_192/issue/01.html) [S] | Ode to Joy Easy (1), Ode Normal (3), Ode Every note (3) | [Konpira Fune Fune, Kagawa](https://www.shikoku-np.co.jp/feature/nokoshitai/bu/9/) (2); **Haru no Umi** (6), if the rights allow it |
+| **Kyūshū** | The composer of Kōjō no Tsuki spent part of his childhood near [Oka castle in Taketa](https://kiboriguma.hatenadiary.jp/entry/Ruined_Castle); other castles claim the song too [S] | Kōjō no Tsuki Easy (2), Kōjō Normal (4), Kōjō Every note (6) | [Kuroda Bushi, Fukuoka](https://kotobank.jp/word/%E9%BB%92%E7%94%B0%E7%AF%80-57984) (2); [Itsuki Lullaby, Kumamoto](https://en.wikipedia.org/wiki/Itsuki_Lullaby) (3) |
+| **Okinawa** | A koto tradition of its own, with its own tunings | Nothing yet: the region is on the map, but closed | [Tinsagu nu Hana](https://www.pref.okinawa.jp/kensei/kengaiyo/1014898.html) (1), Asadoya Yunta (2), [Takiotoshi Sugagachi](https://www.youtube.com/watch?v=DMZjUVGzVKc) (3), the first piece many students there learn |
 
-**What the old order did** [C]: after Sakura on Normal came three songs with three new scales and no new technique. The pull came once and then not again for eight stops.
+That is 32 stops from songs that are in the game, and about 20 more to make.
 
-**Gaps to fill with our own arrangements** [J]: only the two Sakuras have pulls, and only Sōran Bushi and "Sakura, long" have tremolos. Kōjō no Tsuki could get a few pulls, and Tōryanse a tremolo. The techniques that are not built yet fit in later: 先 Push before the pluck in group 4, 低 Low notes in group 3, 揺 Vibrato in group 6.
+**Rules for a region**
 
-That makes 8 scales and 9 techniques, and 12 with the three not built yet, so 20 seals. The store of passed songs stays as it is, because it keeps "song and level". Nobody loses a stop. Duets open along the way (section 8), and Rokudan is the far goal.
+- Each stop is at least as hard as the one before [C].
+- At most two new techniques at one stop. The exercise for a technique comes the first time the player meets it, in whichever region that is. So each seal is earned once, and all regions fill the same page of seals.
+- A new song is better than the same song again on a harder level. Where a song returns, another one should stand between.
+- The classical pieces are the goal of a region, not its start.
+- Each region can get its own scene behind the koto [J]: snow and waves in the North, the castle in Kyūshū, the gate in Kyoto.
+- A finished region gets its own moment.
+
+**Weak spots today** [C]
+
+- **The North jumps** from one blossom to four, and Sōran Normal brings three new things at once. It needs Saitarō Bushi in between, with pairs and one scrape.
+- **Kyoto and the Centre have two stops each.** The first section of Rokudan and Kokiriko Bushi matter most.
+- **Kyoto has no one-blossom song** to begin with.
+- **The first stop of all is not the easiest.** Sakura Easy is a little harder than Hotaru Easy. It stays first, because the first minute already teaches its beginning.
+- **Pulls and tremolos are rare:** only the two Sakuras have pulls, and only Sōran Bushi and "Sakura, long" have tremolos.
+
+**Researched pieces without a region.** London no Yoru no Ame is about London. Tegoto and Sarashi-fū Tegoto name no place we know of. Yachiyo Jishi is an old piece whose home we have not confirmed. Sandan no Shirabe, Hiyaku, Hanaikada, Tsuchi Ningyō, Taka and OKOTO are modern and protected, so they stay out anyway.
+
+**Before a new song goes in:** only the old tune, never a modern arrangement. For Asadoya Yunta that matters most: [the version of 1934](https://ja.wikisource.org/wiki/%E5%AE%89%E9%87%8C%E5%B1%8B%E3%83%A6%E3%83%B3%E3%82%BF) has a known author, the old one does not [S].
+
+That makes 8 scales and 9 techniques, and 12 with the three not built yet, so 20 seals, plus a scale for Okinawa. The store of passed songs stays as it is, because it keeps "song and level". Nobody loses a stop.
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
-- **Nothing is locked away.** Any song can be picked at any time, as now. Whoever jumps ahead meets the new scale or technique there. "Unlock" means: you met it, tried it, and it is yours. The path only decides what "Next" offers.
+- **Songs open step by step, seals are never lost.** Since 20 December 2026 a stop opens when the one before it was played [C]. With regions there is always another way to go. What was played once stays open. A scale or technique is "unlocked" when the player met it and tried it.
 - **Time to find the string.** Somebody who looks for the right string is late, not early. So a blossom waits on its ring after its moment and slowly turns pale: 0.4 seconds on Easy, 0.24 on Normal, 0.13 on Every note [C]. Before, it was 0.2, 0.15 and 0.13. On Easy and Normal the wait ends before the next blossom is due, the shortest steps are 0.42 and 0.27 seconds [C]. "Perfect" is as exact as before, so being on time still pays. Whether it is enough is for players to say.
 - **Easy stays easy.** It asks for taps, long notes, slides and pushes. All other techniques start on Normal. On Easy the koto plays them.
 - **Scale and technique in one song:** first the scale with its tuning, then the exercise. The second one is short, so that the music starts soon.
 - **"Let the koto do it"** is a button in every exercise, for hands or devices that cannot do it. The song then plays that technique by itself, and the seal stays open.
 - **Free play grows too:** the left half of the screen becomes the left hand there once 押 is yours.
 
-"Next" only suggests an order. A sense of choice, of getting better and of contact with others each predicted enjoyment and wish to play on ([Ryan, Rigby and Przybylski, 2006](https://www.doi.org/10.1007/S11031-006-9051-8)) [S].
+The open map gives a choice, and the path in a region shows progress. A sense of choice, of getting better and of contact with others each predicted enjoyment and wish to play on ([Ryan, Rigby and Przybylski, 2006](https://www.doi.org/10.1007/S11031-006-9051-8)) [S].
 
 ## 4. Techniques
 
@@ -334,7 +341,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **School clubs play something else:** modern pieces for three or more players with a bass koto. At the national festival from 2015 to 2023 one piece was played [23 times](https://www.youtube.com/watch?v=jFIwa8KOk1o), according to a video that counted the programmes [S]. The most watched koto piece of all comes from the manga and anime "Kono Oto Tomare!": [Tenkyū](https://www.youtube.com/watch?v=u5LDoMHlqHw), 18 million views [S]. All are protected.
 - **Pop songs** such as Senbonzakura and Lemon are watched by millions on the koto [S]. Protected too.
 - **"Yes" means the old tune is free.** The notes must still come from an old source or our own ears, never from a modern printed edition. Before any Miyagi piece goes in, check the rules of each country: he died in 1956.
-- **What this means for the game** [J]: after group 6 the first section of Rokudan is the next song, because every player learns it and it is free. Then Chidori no Kyoku. Both need a clean note list first.
+- **What this means for the game** [J]: the first section of Rokudan is the most important new song, as the goal of the Kyoto path, because every player learns it and it is free. Then Chidori no Kyoku, for the Centre. Both need a clean note list first.
 
 **Where the game differs from a real koto.** The lesson should say the first one out loud, and that long notes are counted, not held.
 
@@ -887,7 +894,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Harmonics need both hands: the left one only touches, the right one plucks. This replaces the single press, which stays for "Play with one hand" |
 | 20 December 2026 | Two notes at the same time get an exercise before the first song that needs it. The phone lies down, and thumb and index finger of the right hand play them |
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
-| 20 December 2026 | The path is sorted into groups by technique and scale. Several songs in a row use the same techniques, with enough change not to get dull. The six groups in section 3 are a proposal |
+| 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map are a proposal (section 3) |
 | 20 December 2026 | Later in the game come real pieces for two kotos. The computer plays the other part, and the player can switch parts. The same works with a friend later. The pieces in section 8 are a proposal |
 | 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
