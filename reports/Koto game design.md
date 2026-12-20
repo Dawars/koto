@@ -98,39 +98,77 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 
 **The path: collect scales and techniques.** This is the progression of the whole game. Scales are unlocked today, with a seal, a card and a tuning. Techniques get the same: a seal, a card with one sentence and the Japanese name, and an exercise of about ten seconds in place of the tuning. Then the song starts and uses it at once.
 
-**One path for each region of Japan.** Decided on 20 December 2026: the regions are separate paths, and inside a region each song is harder than the one before. This replaces the one long path in six groups by technique, which is in the game today.
+**One path for each region of Japan.** Decided on 20 December 2026: the regions are separate paths, and inside a region each song is harder than the one before. This replaced the one long path in six groups by technique. Built the same day: the map is in the game [C].
 
 1. **The start** is the same for everybody: Sakura, Hotaru no Hikari and Usagi, all on Easy. They bring the first three scales, long notes, the slide and the push. After them the left hand belongs to the player.
-2. **Then the map opens.** All regions are open at once, and the player picks one. Inside a region a stop opens when the one before it was played. Whoever is stuck goes on in another region, so nothing is blocked.
-3. **"Next" stays in the region.** At its end it offers the region with the easiest open stop.
+2. **Then the map opens.** All regions are open at once, and the player picks one. Inside a region a stop opens when the one before it was played. Whoever is stuck goes on in another region.
+3. **"Next" stays in the region.** At its end it offers the region with the easiest open stop of this round.
+
+**Rounds: the whole map, again and again.** Decided on 20 December 2026: the player goes through all regions once with a small set of techniques. When every open song in every region is played, the next techniques unlock, and the player goes through the regions again with them. The player's words: complete "all songs across all regions that are unlocked", then "goes through all regions again to play with more techniques". The map stays as it is; the rounds change what opens when. Until this is built, a harder level opens as soon as the one below it was passed [C].
+
+Each version of a song belongs to the first round that has all its techniques. Sorted that way, the 42 versions in the game give this [C]:
+
+| Round | New techniques | Songs | Music, in minutes | Songs to play |
+|---|---|---|---|---|
+| **1** | Tap, long note, slide, push | 14 | 13 | Every song on Easy. All eight scales |
+| **2** | Two strings together | 7 | 4 | On Normal: Edo Lullaby, Kagome, Furusato, Usagi, Zui Zui, Ode to Joy, Hotaru |
+| **3** | Scrape, harmonic | 4 | 4 | On Normal: Tetsudō Shōka, Tōryanse (scrape), Mushi no Koe, Kōjō no Tsuki (harmonic) |
+| **4** | Pull, tremolo | 3 | 4 | On Normal: Sakura (pull), Sōran Bushi (tremolo), "Sakura, long" (both) |
+| **5** | Tremolo with two fingers, and all the notes | 14 | 10 | Every song on "Every note". It unlocks nothing, so nobody has to finish it |
+
+Later techniques, such as the push before the pluck and vibrato, become rounds of their own after the fourth.
+
+**Rules for the rounds.** The idea is the user's, these details are a proposal [J]:
+
+- **Played through is enough.** A song counts when half of it is in bloom, as today. Nobody needs a high score or a perfect technique to go on. Petals stay for those who want more.
+- **One song must not stop everything.** This is the risk of the rule: before, whoever was stuck went on in another region. So after three failed tries of the same song the game offers "Practice slowly", which exists already. A slow try then counts for the round, but brings no petals. Today it counts for nothing [C].
+- **"Let the koto do it" counts too.** Whoever cannot do a technique can still finish the round.
+- **Inside a region** the songs of a round open one after the other, from easy to hard.
+- **A region with nothing new** in a round shows as finished for this round, not as locked.
+- **The map shows the round:** "Round 2: two strings together, 3 of 7". A region that still has songs in this round shows closed buds; they open as the songs are played.
+- **The end of a round is a big moment.** The whole map blooms, the seals of the next techniques appear with their exercises, and the buds close again for the new round.
+- **What is open stays open.** A round that was opened once is remembered. A song that we add to round 1 later is offered, but closes nothing. Songs that somebody has passed already stay open too.
+- **A friend's challenge** can be played even when its song is still locked, as today.
+- **No region waits for songs that do not exist.** Okinawa does not count until it has some.
+
+**Where the rounds are still thin.** "All regions again" is only true for rounds 1 and 5 today [C]. Round 2 has nothing in the North and in Kyūshū. Round 3 reaches only Tokyo and Kantō, Kyūshū and the Inland Sea, round 4 only "All of Japan" and the North. The new songs can fill this [J]:
+
+| Round | New songs that would help most |
+|---|---|
+| 2 | Saitarō Bushi (North), Kuroda Bushi (Kyūshū) |
+| 3 | Kokiriko Bushi with a scrape (Centre), Aizu Bandaisan with a scrape (North), Maritsuki with harmonics (all of Japan) |
+| 4 | Rokudan, first section, with pulls (Kyoto), Itsuki Lullaby with pulls (Kyūshū), Konpira Fune Fune with a tremolo (Inland Sea) |
+| 5 | The classical pieces as the last stop of their region |
+
+Every new folk song also gets an Easy version for round 1. That makes round 1 longer each time. At about 20 songs it should be split in two [J].
 
 **How hard a song is.** One number for each song and level, counted from our own files with the same formula: notes per second, the fastest passages, how far the hand jumps, how many pairs, which techniques, and the length [C]. The weights are my choice [J]. The result goes from 3 to 15 and is shown as 1 to 6 blossoms: up to 4.5 is one, 7 two, 9 three, 11 four, 13 five, more is six. For songs that do not exist yet the blossoms are a guess [J]. For the old koto pieces they follow the schools (section 4), so they cannot be compared exactly with our short songs.
 
 | Region | Why these songs | Path, from easy to hard (blossoms) | Still to make |
 |---|---|---|---|
-| **All of Japan** | Songs that belong to no single place | Start: Sakura Easy, Hotaru no Hikari Easy, Usagi Easy. Later: Usagi Normal (3), Sakura Normal (3), Hotaru Normal (3), Mushi no Koe Normal (4), Sakura, long Normal (4), Sakura, long Every note (6) | Maritsuki; Sakura Variations as the last one |
+| **All of Japan** | Songs that belong to no single place | Start: Sakura Easy, Hotaru no Hikari Easy, Usagi Easy. Later: Usagi Normal (3), Sakura Normal (3), Hotaru Normal (3), Sakura, long Normal (4), Sakura, long Every note (6) | Maritsuki; Sakura Variations as the last one |
 | **Tokyo and Kantō** | Edo Lullaby names the old Tokyo. The railway song starts at Shinbashi station. Tōryanse is said to come from [a shrine in Kawagoe](https://www.city.kawagoe.saitama.jp/kanko/k-spots/1011572/1011580.html). Kagome was [written down in Noda](https://eternalcollegest.com/entry/kagome-kagome) [S] | Tetsudō Shōka Easy (1), Edo Lullaby Easy (1), Tōryanse Easy (2), Kagome Easy (2), Edo Normal (2), Tetsudō Normal (2), Kagome Normal (3), Kagome Every note (4), Tōryanse Normal (5), Tetsudō Every note (6) | Seoto, [about the Tone river](https://www.epochtimes.com/gb/4/9/28/n673400.htm) (6) |
 | **Kyoto** | The classical koto: [Yatsuhashi Kengyō](https://en.wikipedia.org/wiki/Yatsuhashi_Kengyo) worked here. Zui Zui Zukkorobashi is said to mock [the tea transports from Uji](https://tabi-mag.jp/unknownjp42/) [S] | Zui Zui Easy (2), Zui Zui Normal (3) | **Rokudan, first section** (3), Rokudan with its second part (4), Hachidan (4), Midare (5), Godan Ginuta (6) |
 | **The North: Hokkaidō and Tōhoku** | Sea and snow. Sōran Bushi is a herring fishers' song from Hokkaidō | Sōran Easy (1), Sōran Normal (4), Sōran Every note (5) | Aizu Bandaisan, Fukushima (2); [Saitarō Bushi, Miyagi](https://www.ragnet.co.jp/miyagi-folk-songs) (3) |
 | **The Centre: Alps and Nagoya** | The words of Furusato are by a poet [from Nakano in Nagano](https://www.city.nakano.nagano.jp/docs/2014060300077/file_contents/060203.pdf). Chidori no Kyoku is by [Yoshizawa Kengyō](https://ja.wikipedia.org/wiki/%E5%8D%83%E9%B3%A5%E3%81%AE%E6%9B%B2), who was active in Nagoya and Kyoto [S] | Furusato Easy (2), Furusato Normal (3) | [Kokiriko Bushi, Toyama](https://ja.wikipedia.org/wiki/%E3%81%93%E3%81%8D%E3%82%8A%E3%81%93%E7%AF%80) (2); **Chidori no Kyoku**, only its parts without song (4) |
-| **The Inland Sea: Shikoku and Chūgoku** | Beethoven's Ninth was first played in Asia [in Naruto, in 1918](https://www.tfm.co.jp/tokushimadaiku/), by German prisoners of war. Haru no Umi is said to show [the sea at Tomonoura](https://www.westjr.co.jp/company/info/issue/bsignal/21_vol_192/issue/01.html) [S] | Ode to Joy Easy (1), Ode Normal (3), Ode Every note (3) | [Konpira Fune Fune, Kagawa](https://www.shikoku-np.co.jp/feature/nokoshitai/bu/9/) (2); **Haru no Umi** (6), if the rights allow it |
+| **The Inland Sea: Shikoku and Chūgoku** | Beethoven's Ninth was first played in Asia [in Naruto, in 1918](https://www.tfm.co.jp/tokushimadaiku/), by German prisoners of war. Mushi no Koe was written after Japan had heard music from abroad, so the game puts it here [C]. Haru no Umi is said to show [the sea at Tomonoura](https://www.westjr.co.jp/company/info/issue/bsignal/21_vol_192/issue/01.html) [S] | Mushi no Koe Easy (1), Ode to Joy Easy (1), Ode Normal (3), Ode Every note (3), Mushi Normal (4) | [Konpira Fune Fune, Kagawa](https://www.shikoku-np.co.jp/feature/nokoshitai/bu/9/) (2); **Haru no Umi** (6), if the rights allow it |
 | **Kyūshū** | The composer of Kōjō no Tsuki spent part of his childhood near [Oka castle in Taketa](https://kiboriguma.hatenadiary.jp/entry/Ruined_Castle); other castles claim the song too [S] | Kōjō no Tsuki Easy (2), Kōjō Normal (4), Kōjō Every note (6) | [Kuroda Bushi, Fukuoka](https://kotobank.jp/word/%E9%BB%92%E7%94%B0%E7%AF%80-57984) (2); [Itsuki Lullaby, Kumamoto](https://en.wikipedia.org/wiki/Itsuki_Lullaby) (3) |
 | **Okinawa** | A koto tradition of its own, with its own tunings | Nothing yet: the region is on the map, but closed | [Tinsagu nu Hana](https://www.pref.okinawa.jp/kensei/kengaiyo/1014898.html) (1), Asadoya Yunta (2), [Takiotoshi Sugagachi](https://www.youtube.com/watch?v=DMZjUVGzVKc) (3), the first piece many students there learn |
 
-That is 32 stops from songs that are in the game, and about 20 more to make.
+The table shows the order by difficulty alone; the rounds above decide when a stop opens. About 20 songs are still to be made.
 
 **Rules for a region**
 
-- Each stop is at least as hard as the one before [C].
+- In each round, each stop of a region is at least as hard as the one before [C].
 - At most two new techniques at one stop. The exercise for a technique comes the first time the player meets it, in whichever region that is. So each seal is earned once, and all regions fill the same page of seals.
-- A new song is better than the same song again on a harder level. Where a song returns, another one should stand between.
+- A song returns in a later round with a new technique or more notes, and never twice in one round.
 - The classical pieces are the goal of a region, not its start.
 - Each region can get its own scene behind the koto [J]: snow and waves in the North, the castle in Kyūshū, the gate in Kyoto.
 - A finished region gets its own moment.
 
 **Weak spots today** [C]
 
-- **The North jumps** from one blossom to four, and Sōran Normal brings three new things at once. It needs Saitarō Bushi in between, with pairs and one scrape.
+- **The North has one song.** Sōran Bushi goes from one blossom on Easy to four on Normal. With the rounds its Normal version comes in round 4, when scrape and pairs are known, so only the tremolo is new. Until then the North has nothing to play in rounds 2 and 3.
 - **Kyoto and the Centre have two stops each.** The first section of Rokudan and Kokiriko Bushi matter most.
 - **Kyoto has no one-blossom song** to begin with.
 - **The first stop of all is not the easiest.** Sakura Easy is a little harder than Hotaru Easy. It stays first, because the first minute already teaches its beginning.
@@ -145,7 +183,7 @@ That is 32 stops from songs that are in the game, and about 20 more to make.
 That makes 8 scales and 9 techniques, and 12 with the three not built yet, so 20 seals, plus a scale for Okinawa. The store of passed songs stays as it is, because it keeps "song and level". Nobody loses a stop.
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
-- **Songs open step by step, seals are never lost.** Since 20 December 2026 a stop opens when the one before it was played [C]. With regions there is always another way to go. What was played once stays open. A scale or technique is "unlocked" when the player met it and tried it.
+- **Songs open step by step, seals are never lost.** Since 20 December 2026 a stop opens when the one before it was played [C]. The next techniques open when a round is finished (see above). What was played once stays open. A scale or technique is "unlocked" when the player met it and tried it.
 - **Time to find the string.** Somebody who looks for the right string is late, not early. So a blossom waits on its ring after its moment and slowly turns pale: 0.4 seconds on Easy, 0.24 on Normal, 0.13 on Every note [C]. Before, it was 0.2, 0.15 and 0.13. On Easy and Normal the wait ends before the next blossom is due, the shortest steps are 0.42 and 0.27 seconds [C]. "Perfect" is as exact as before, so being on time still pays. Whether it is enough is for players to say.
 - **Easy stays easy.** It asks for taps, long notes, slides and pushes. All other techniques start on Normal. On Easy the koto plays them.
 - **Scale and technique in one song:** first the scale with its tuning, then the exercise. The second one is short, so that the music starts soon.
@@ -927,6 +965,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
 | 20 December 2026 | The game has no singing. Pieces that need a singer are left out, or only their instrumental parts are used |
 | 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
+| 20 December 2026 | Techniques unlock in rounds: all open songs in all regions have to be played, then the next techniques open and the player goes through the regions again with them. The sorting into five rounds and the rules, such as help after three failed tries, are a proposal (section 3) |
 | 20 December 2026 | Each petal colour gets one meaning: while playing, gold is only the left hand; after a song the five petals show what they were earned for. To be built |
 | 20 December 2026 | A bridge can fall while tuning in later levels. A mishap is never a random punishment, and playing fast is never punished. Details in section 4 are a proposal |
 | 20 December 2026 | The pick flies off as a reward after a great performance, when the song is over. Never during a song |
@@ -935,6 +974,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 
 **Open**
+
+Should the help with tuning shrink by round instead of by scale? All eight scales are in round 1, and from the sixth one on the player tunes by ear [C]. So the hardest tuning comes before the first pair of strings. My proposal: full help and the octave in round 1, only blossoms in round 2, by ear from round 3 on.
 
 From the fifth scale on: should the song sound the way the player tuned it, small mistakes included? My proposal is yes, with "Tune it exactly" in the pause menu.
 
