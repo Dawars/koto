@@ -59,11 +59,11 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
   // ---- opening and closing ----
   function reset() { clear(); me.song = null; stage.heat = 1; release(); send({ type: 'silence' }); for (const s of fallen.keys()) send({ type: 'stand', s, L: st.L[s] }); fallen.clear(); wobble.clear(); hidden.gone.clear(); hidden.down.clear(); hands = []; marks = []; off?.stop(); off = swipe = null; rests.clear(); drag = pick = aim = null; tune(strings); L = right(); place = sharing(L, right()); }
   function open(id, play = true) {
-    const was = me.id; T = SCENES.find(s => s.id === id) ?? SCENES[0]; id = me.id = T.id; reset(); stage.part = T.part; box.classList.toggle('slim', T.group === 'Long runs'); if (was === null || stage.name !== 'part') { box.hidden = false; show(); } say('');
+    const was = me.id; T = SCENES.find(s => s.id === id) ?? SCENES[0]; id = me.id = T.id; reset(); stage.part = T.part; box.classList.toggle('slim', T.group === 'Long runs'); if (was === null || !['part', 'play'].includes(stage.name)) { box.hidden = false; show(); } say('');
     for (const k in B) B[k].setAttribute('aria-pressed', k === id); choose.value = id; title.replaceChildren(T.name, ' ', Object.assign(el('small', T.kanji), { lang: 'ja' })); about.textContent = T.text ?? TEXT[id]; buttons(); me.may = T.may ?? ''; clear_(was === null || calm());
     if (id === 'tsume') pick = { at: 'hand', t: 0 }; if (id === 'model') { look = { yaw: .45, pitch: .75, spin: calm() ? 0 : .5 }; } wake(); if (play) later(() => DEMO[id] ? DEMO[id]() : demo(), .5); else ended(T.turn ?? TURN[id]);
   }
-  const clear_ = jump => { stage.clear = box.offsetTop + box.offsetHeight; stage.show('part', jump); }; me.fit = () => { if (me.id !== null) clear_(true); };
+  const clear_ = jump => { stage.clear = box.offsetTop + box.offsetHeight; stage.show(T?.group === 'Long runs' ? 'play' : 'part', jump); /* long runs are seen as in a song */ }; me.fit = () => { if (me.id !== null) clear_(true); };
   me.open = open; me.close = () => { if (me.id === null) return; reset(); me.id = null; me.tour = false; box.hidden = true; stage.lengths([...st.L]); };
 
   // ---- long runs ---- the song plays itself; the wind, the number and the light come from the same code as in a song
