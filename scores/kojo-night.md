@@ -1,6 +1,6 @@
 # Kōjō no Tsuki, a night at the ruin: the picture, the styles, the story
 
-Notes for `kojo-night.mjs`, the second piece on Taki's tune. The first one (`kojo-duo.mjs`) is a theme with variations. This one tells what the song shows.
+Notes for `kojo-night`, the second piece on Taki's tune (in the game: "Kōjō no Tsuki, at night"). The first one, `kojo-duo`, is a theme with variations. This one tells what the song shows.
 
 ## 1. The picture in the song
 

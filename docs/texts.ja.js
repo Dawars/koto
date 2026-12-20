@@ -144,6 +144,9 @@ const JA = {
   'song.tetsudo.title': '鉄道唱歌', 'song.tetsudo.by': '多 梅稚（おおの うめわか）作曲、1900年', 'song.tetsudo.about': '汽車の歌。あなたが蒸気機関車になって、弦をシュッとこすります。',
   'song.soran.title': 'ソーラン節', 'song.soran.by': '北海道民謡', 'song.soran.about': 'ニシン漁の網を引く歌。散らし爪は綱をぐいっと引くところ、トレモロは掛け声です。',
   'song.kojo.title': '荒城の月', 'song.kojo.by': '瀧 廉太郎 作曲、1901年', 'song.kojo.about': '荒れた城を照らす月。昔のメロディーに、このゲームのための箏の伴奏をつけました。',
+  'song.kojo-duo.title': '荒城の月（二面の箏）', 'song.kojo-duo.by': '瀧 廉太郎 作曲、1901年、このゲームのための編曲', 'song.kojo-duo.about': '六つの部分からなる演奏会用の曲。もう一面の箏がいっしょに弾きます。',      // duets.js
+  'song.kojo-night.title': '荒城の月（夜）', 'song.kojo-night.by': '瀧 廉太郎 作曲、1901年、このゲームのための編曲', 'song.kojo-night.about': '荒れた城の一夜を、二面の箏で。メロディーがすべてそろうのは最後です。',
+  'song.furusato-duo.title': 'ふるさと（二面の箏）', 'song.furusato-duo.by': '岡野貞一 作曲、1914年、このゲームのための編曲', 'song.furusato-duo.about': '二面の箏で。途中で役が入れかわり、あなたがメロディーの上を弾きます。',
   'song.sakura-long.title': 'さくらさくら（長い版）', 'song.sakura-long.by': '日本古謡、このゲームのための編曲', 'song.sakura-long.about': '和音とハーモニクスの入った2分間。',
   'song.ode.title': '歓びの歌', 'song.ode.by': 'ベートーヴェン、1824年', 'song.ode.about': '日本の曲ではありませんが、12月になると日本中で合唱される「第九」です。',
   // ---- scales ----

@@ -1,6 +1,6 @@
-// Writes a piece of this folder as a page a koto player can read: both parts bar by bar in string numbers, the three levels of koto 1 in three colours. node scores/sheet.mjs kojo-duo   (writes scores/kojo-duo.html)
-import { writeFileSync } from 'node:fs';
-const id = process.argv[2], p = (await import(`./${id}.mjs`)).default, KANJI = [...'一二三四五六七八九十斗為巾'], NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], name = m => NAMES[m % 12] + (Math.floor(m / 12) - 1), esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+// Writes a piece for two kotos (docs/duets.js) as a page a koto player can read: both parts bar by bar in string numbers, the three levels of koto 1 in three colours. node scores/sheet.mjs kojo-duo   (writes scores/kojo-duo.html)
+import { writeFileSync } from 'node:fs'; import ABOUT from './about.mjs';
+const id = process.argv[2], p = (await import('../docs/duets.js')).DUETS.find(q => q.id === id), A = ABOUT[id], KANJI = [...'一二三四五六七八九十斗為巾'], NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], name = m => NAMES[m % 12] + (Math.floor(m / 12) - 1), esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 const level = n => n.koto === 'easynormal' ? 'f' : n.koto === 'easy' ? 'n' : 'e', beats = (n, S) => Math.round((n.len + (n.tech === 'slide' ? .1 : .12)) / S.beat * 4) / 4;
 // one note as it stands in its cell: the string, what the hands do, and its pitch in small letters
 function cell(n, strings, S) {
@@ -13,7 +13,7 @@ function cell(n, strings, S) {
 }
 const order = { e: 0, n: 1, f: 2 }; let html = '';
 for (const [i, S] of p.starts.entries()) {
-  const sec = p.sections[i], { bar } = S, end = p.starts[i + 1]?.t ?? Infinity, bars = Math.round(((p.starts[i + 1]?.t ?? p.seconds - 1.2) - S.t) / S.beat / bar), slotOf = n => Math.round((n.t - S.t) / S.beat * 4), mine = p.notes.filter(n => n.t >= S.t - 1e-6 && n.t < end - 1e-6), theirs = p.second.notes.filter(n => n.t >= S.t - 1e-6 && n.t < end - 1e-6);
+  const sec = { bpm: Math.round(60 / S.beat), title: A.parts[S.name]?.[0], about: A.parts[S.name]?.[1] }, { bar } = S, end = p.starts[i + 1]?.t ?? Infinity, bars = Math.round(((p.starts[i + 1]?.t ?? p.seconds - 1.2) - S.t) / S.beat / bar), slotOf = n => Math.round((n.t - S.t) / S.beat * 4), mine = p.notes.filter(n => n.t >= S.t - 1e-6 && n.t < end - 1e-6), theirs = p.second.notes.filter(n => n.t >= S.t - 1e-6 && n.t < end - 1e-6);
   const used = new Set([...mine, ...theirs].map(n => slotOf(n) % 4)), step = used.has(1) || used.has(3) ? 1 : used.has(2) ? 2 : 4, cols = bar * 4 / step, perRow = cols > 8 ? 2 : 4;
   html += `<h2>${i + 1}. ${esc(sec.title ?? S.name)} <span>♩ = ${sec.bpm} · ${bars} bars · from ${Math.floor(S.t / 60)}:${String(Math.floor(S.t % 60)).padStart(2, '0')}</span></h2>${sec.about ? `<p>${esc(sec.about)}</p>` : ''}`;
   for (let b0 = 0; b0 < bars; b0 += perRow) {
@@ -27,7 +27,7 @@ for (const [i, S] of p.starts.entries()) {
 }
 const tuning = (strings, cls) => `<table class="tuning ${cls}"><tr>${strings.map((m, s) => `<td><b>${KANJI[s]}<small>${name(m)}</small></b></td>`).join('')}</tr></table>`, count = l => p.notes.filter(n => !n.koto?.includes(l)).length;
 const page = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.title)}: score</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(A.title)}: score</title>
 <style>
 body { font: 15px/1.45 system-ui, sans-serif; margin: 1.5rem auto; max-width: 1100px; padding: 0 1rem; color: #1d1b19; background: #fbf8f2; }
 h1 { font-size: 1.6rem; margin: 0 0 .2rem; } h2 { font-size: 1.1rem; margin: 2rem 0 .4rem; border-bottom: 1px solid #cdbfa8; padding-bottom: .2rem; } h2 span { font-weight: 400; font-size: .85rem; color: #6b6156; margin-left: .6rem; }
@@ -40,9 +40,9 @@ b.e { color: #1d1b19; } b.n { color: #1c62b0; } b.f { color: #c2570c; } b.low { 
 .key b { display: inline; } .tuning { margin: .2rem 0 .8rem; max-width: 640px; } .tuning td { height: auto; border: 1px solid #cdbfa8; background: #fff; } .tuning.two td { background: #f1ebe0; }
 @media print { body { background: #fff; } .system { break-inside: avoid; } }
 </style></head><body>
-<h1>${esc(p.title)}</h1>
-<p>${esc(p.by ?? '')}</p>
-${p.about ? `<p>${esc(p.about)}</p>` : ''}
+<h1>${esc(A.title)}</h1>
+<p>${esc(A.by)}</p>
+<p>${esc(A.about)}</p>
 <p class="key">Each bar has two rows: <b class="e">koto 1</b> on white (the player), koto 2 on grey (the accompaniment). Numbers are strings, 一 farthest from the player and 巾 nearest; the small letters give the pitch. Time runs left to right, a solid line starts each beat.<br>
 Koto 1 in three colours: <b class="e">black</b> is played on every level (Easy: ${count('easy')} notes), <b class="n">blue</b> is added on Normal (${count('normal')} together), <b class="f">orange</b> on Every note (${count('full')}). What a level leaves out, the koto plays by itself, so the piece always sounds whole. Thin numbers are accompaniment inside koto 1.<br>
 ○ harmonic (sounds an octave higher) · 押 push after the pluck · ヒ pull · 〜 tremolo · → slide across the strings · 散 scrape along two strings.</p>

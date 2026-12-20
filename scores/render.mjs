@@ -1,8 +1,8 @@
-// Plays a piece of this folder on two calculated kotos and writes what is heard to a WAV file, so that it can be listened to before it is in the game.
+// Plays a piece for two kotos (docs/duets.js) on two calculated kotos and writes what is heard to a WAV file, so that it can be listened to before it is in the game.
 // node scores/render.mjs kojo-duo out.wav [from to] [one|two]     from, to: seconds of the piece. one, two: only that koto.
 import { readFileSync, writeFileSync } from 'node:fs'; import { KotoEngine } from '../docs/koto-engine.js'; import { meshBody, GEOM, DEFAULTS, lengthFor } from '../docs/koto-model.js'; import { noteEvents, prepare } from '../docs/note-events.js';
 const [id, out = `${id}.wav`, ...rest] = process.argv.slice(2), only = rest.find(x => x === 'one' || x === 'two'), [from = 0, to = Infinity] = rest.filter(x => !Number.isNaN(+x)).map(Number);
-const p = (await import(`./${id}.mjs`)).default, fs = 44100, file = readFileSync(new URL('../docs/body-mesh.bin', import.meta.url)), body = () => meshBody(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
+const p = (await import('../docs/duets.js')).DUETS.find(q => q.id === id), fs = 44100, file = readFileSync(new URL('../docs/body-mesh.bin', import.meta.url)), body = () => meshBody(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
 const lengths = m => m.map(v => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((v - 69) / 12))))), QUIET = .8, PAN = .35;
 // each koto: its engine, what its hands do and when, how loud, and where it sits (-1 left, 1 right)
 const kotos = [{ notes: prepare({ notes: p.notes.map(n => ({ ...n })) }).notes, strings: p.tuning.strings, gain: 1, pan: -PAN, off: only === 'two' }, { notes: p.second.notes, strings: p.second.tuning.strings, gain: QUIET, pan: PAN, off: only === 'one' }].filter(k => !k.off).map(k => {
