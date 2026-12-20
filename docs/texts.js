@@ -338,9 +338,10 @@ export const EN = {
   'done.rolled': 'Tremolos',
   'done.slid': 'Slides',
   'done.rubbed': 'Scrapes',
-  'done.petals': '{n} of 5 petals',
-  'done.petalNew': 'New petal: {what}.',
-  'done.petalsNew': 'New petals: {what}.',
+  'done.petalNew': 'new petal',      // after a large 1
+  'done.petalsNew': 'new petals',      // after a large number
+  'done.petalsHere': 'This song: {n} of 5',
+  'done.petalsAll': 'In all: {n} of {all}',
   'done.looks': '{n} petals to spend. A new look for your koto?',
   'petal.end': 'played through',
   'petal.bloom': '85% in bloom',
