@@ -103,10 +103,10 @@ The seven recordings used so far were tuning helpers, lessons and a microphone d
 
 - **Today's settings** score 11.03 and 11.11 on the two groups, 10.34 on the old seven with the same method (lower is better). So the old set was too easy.
 - **Recording device:** every recording may now have its own colour in all 13 bands, also for the overtones; before only a slope and a curve. This takes out microphone, room and place together: 10.73 and 10.51. The colour of the koto's own wood looks the same within one recording; only the average over many shows it.
-- **Not the microphone**, because it changes from string to string: the base tone of the low strings is 8-12 dB too strong.
-- **Microphone or koto, not certain**, because it is the same for all strings: 2-3 dB too much at 1.4-2.8 kHz and about 3 dB too little at 500-700 Hz. Four better recordings show the first one, the one known phone recording does not.
-- **Refit:** without limits 10.31 on the ten check players, better for nine of them, but with a pluck 6 mm from the ridge, and overtones that ring too long. With sensible limits 10.37 (-0.15 +- 0.06, better for seven). Long tones then fit better up to 1.5 s and worse after that. The settings are not changed.
-- The settings can win only 1-2% now. What is left is in the model, first the low strings.
+- **Octave pairs:** players often pluck two strings an octave apart together. The search took such pairs for single notes; about a fifth (136 of 708) have the strong even overtones that give them away, and are now left out (`single`). Tuning videos, where every note is single, do not show the pattern. An earlier version of this text blamed the low strings of the model for most of it.
+- **Where players pluck**, read by eye from about 30 video frames of four players: mostly 3-5 cm from the ridge (one lesson 2.6-3.4, one performance 3-7, one front view 5-6.5, one Yamada-school player mostly 1-3). The settings have 1.15 cm, found by fitting. Position hardly changes the score (0.1 between 1 and 8 cm), so it has to come from pictures.
+- **Base tone:** at a real position it is 3-5 dB too strong against the overtones, at all pitches. How sharply the pick lets go moves it by 10 dB, other settings much less. That pattern by overtone number cannot come from a microphone, so it now counts in the fit (`split`).
+- **New settings, not in use yet** (3.4 cm, release 0.46 ms): ten check players 10.10 -> 9.95 (-0.15 +- 0.04, better for nine), base tone within 0.3 dB, loudness after 1 s -17 dB (recordings -19, now -16), after 2 s -33 (recordings -29, now -30).
 
 ## How long tones ring (2026-12-20)
 All fits above used only the first 0.3-0.6 s of a note. Now 409 lone tones from 20 recordings were followed until the next note, 1-6 s later. Up to 0.4 s the koto faded like them, after that too fast: the lowest partial by 14-17 dB/s, on recordings by 9-11.
