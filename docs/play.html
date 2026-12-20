@@ -32,6 +32,7 @@
       <div class="hudbtns"><button type="button" id="mute" aria-pressed="false" data-t="hud.soundOn">Sound on</button><button type="button" id="full" data-t-aria-label="hud.full" aria-label="Full screen" data-t-title="hud.full" title="Full screen" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pause" data-t="hud.pause">Pause</button><button type="button" id="skip" hidden data-t="tune.skip">Skip tuning</button><button type="button" id="leave" data-t="hud.back">Back</button></div>
     </div>
     <div class="say" id="say" role="status"></div>
+    <button type="button" class="main" id="thatsIt" data-t="tune.thats" hidden>That’s it</button>
     <div class="bend" id="bend" hidden><button type="button" id="up" data-t="hud.push">Push: higher</button><button type="button" id="down" data-t="hud.pull">Pull: lower</button></div>
     <div class="menu" id="menu">
       <div class="col">
@@ -72,6 +73,7 @@
       <div class="col">
         <label class="check"><input type="checkbox" id="oneHand"><span><span data-t="set.one">Play with one hand</span><small id="oneText"></small></span></label>
         <label class="check" data-menu><input type="checkbox" id="tuneFirst"><span data-t="set.tune">Tune the koto before a song</span></label>
+        <label class="check" data-menu><input type="checkbox" id="tuneEyes"><span><span data-t="set.eyes">Tune with blossoms</span><small data-t="set.eyesText">The tuner always shows its blossoms and arrow. For playing without sound, or when hearing is hard.</small></span></label>
         <label class="check" data-menu><input type="checkbox" id="perfectDemo"><span><span data-t="set.demo">Perfect-score demo</span><small data-t="set.demoText">“Listen first” then shows points and effects, as if nobody could miss. Nothing is saved.</small></span></label>
         <label class="slide"><span data-t="set.volume">Volume</span><output id="volumeText" for="volume"></output><input type="range" id="volume" min="0" max="100" step="5"></label>
         <label class="slide"><span data-t="set.lag">Sound delay</span><output id="lagText" for="lag"></output><input type="range" id="lag" min="0" max="400" step="10"><small data-t="set.lagText">For Bluetooth headphones: raise it if blossoms reach the rings before you hear the note.</small></label>

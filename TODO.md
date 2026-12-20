@@ -8,7 +8,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 ## 2. Game
 - [ ] Words test: somebody who plays no music and no games reads the screens and says what each word means. The word rules stand at the top of `docs/texts.js`
 - [ ] Ask the koto teacher: the game calls the quick flick along the string 散らし爪 (chirashizume) and uses 擦 on its marks; this list once said すり爪, the slow kind
-- [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right
 - [ ] Test with five friends on their own phones
 - [ ] "Can you beat me?" link with the whole performance, the friend's ghost, and a link back
 - [ ] Record your own song in free play and send it inside the link: listen, play it as a level, answer (plan, section 7)
@@ -17,8 +16,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Glow on the koto body: keep "embers" or switch back to the old colours? On trial since 19 December 2026 (plan, section 6)
 - [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 19 seals, and a suggested order of songs
 - [ ] Five petals to earn per song
-- [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks. Gold rim on the seal when done by ear (plan, section 5)
-- [ ] Tuning by ear from the third scale on: two strings together, no blossoms until the player says "That's it"
+- [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks (plan, section 5). The three stages of help and the gold rim for a scale tuned by ear are built
+- [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
 - [ ] Left hand in songs: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. While a harmonic mark shows, only the lower left corner pushes. Free play has this already; in songs the koto still pushes by itself, except with one hand
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
