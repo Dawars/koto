@@ -2,10 +2,11 @@
 import { prepare } from './note-events.js';
 // Names of levels and songs are repeated in texts.js, where the words about them are too (level.easy.about, song.usagi.by, song.usagi.about).
 // Every level uses all 13 strings: string 1 is farthest away, string 13 nearest to the player. reach: how many strings a tap may be off. long: from how many beats on a note is held (a quarter note is one beat, and always a single tap).
+// perfect, good: how many seconds a tap may be off. late: how long a blossom waits on its ring after its moment, so that there is time to find the string; whoever searches is late, not early. On Easy and Normal it stays below the shortest time to the next blossom (0.42 and 0.27 s).
 export const LEVELS = {
-  easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, long: 2, perfect: 0.085, good: 0.2, reach: 1, strict: false },
-  normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, reach: 0, strict: true, more: true },
-  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, reach: 0, strict: true, more: true, rub: true },
+  easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, long: 2, perfect: 0.085, good: 0.2, late: 0.4, reach: 1, strict: false },
+  normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, late: 0.24, reach: 0, strict: true, more: true },
+  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, late: 0.13, reach: 0, strict: true, more: true, rub: true },
 };
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1);
 // A scrape (散らし爪, chirashizume): one short flick along two strings. busy: seconds in which the hand has nothing else to do.
@@ -147,10 +148,12 @@ export class Game {
   get free() { return Math.floor(this.total / FREE); }
   get extra() { return Math.max(0, this.strays - this.free); }
   get bloom() { return this.total ? this.caught / (this.total + this.extra) : 0; }
+  // Can blossom b be caught at t?
+  due(b, t) { const d = (t - b.t) / this.c.speed; return d >= -this.V.good - 1e-9 && d <= this.V.late + 1e-9; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
   tap(lane, t, reach = this.V.reach, bells = true) {
-    const w = this.V.good * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && Math.abs(b.t - t) <= w && d < far) { best = b; far = d; } }
+    const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
     return best ? this.take(best, t) : this.miss(t, lane);
   }
   // A wrong tap: it counts where it fell in the song, before the first blossom that comes later.
@@ -166,5 +169,5 @@ export class Game {
   get toRoll() { return this.c.blossoms.filter(b => b.roll).length; }
   get toRub() { return this.c.blossoms.filter(b => b.rub).length; }
   get toPush() { return this.c.blossoms.filter(b => b.push || b.pull).length; } get toRing() { return this.c.blossoms.filter(b => b.bell).length; }
-  pass(t) { const lost = []; for (const w = this.V.good * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; lost.push(b); } } if (lost.length) this.sum = null; return lost; }
+  pass(t) { const lost = []; for (const w = this.V.late * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; lost.push(b); } } if (lost.length) this.sum = null; return lost; }
 }
