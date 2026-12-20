@@ -129,7 +129,7 @@ A realistic plant with branches and leaves is bound to its season and shown slig
 - Realistic flowers with stems follow the season; flowers turned into a pattern do not. Wear about half a month ahead, with cherry from the bud stage — [Waraku](https://intojapanwaraku.com/rock/art-rock/149695/) [magazine]
 - **Disagreement on cherry.** One consultant: stop at full bloom, because no pattern equals the real flower — [Tōyō Keizai](https://toyokeizai.net/articles/-/625480?display=b). Another: buds before, full flowers until full bloom, loose petals during it; dense, oversized or hardly recognisable cherry works all year, a habit credited to the writer Uno Chiyo — [All About](https://allabout.co.jp/gm/gc/377901/)
 - **Mixed seasons are old practice** when stylised: a 17th-century robe sets bush clover, iris, wisteria, pine and hollyhock side by side in roundels — [Bunka Online 462500](https://online.bunka.go.jp/heritages/detail/462500)
-- Clothing dates in the Edo period (old calendar): lined from 1.4, unlined hemp from 5.5, lined again from 1.9, padded from 9.9. The 1 June / 1 October change comes from Meiji uniforms after the calendar reform of 1873 — [Koromogae](https://ja.wikipedia.org/wiki/衣替え) [Wikipedia]
+- Clothing dates in the Edo period (old calendar): lined from the 1st of the 4th month, unlined hemp from the 5th of the 5th, lined again from the 1st of the 9th, padded from the 9th of the 9th. The 1 June / 1 October change comes from Meiji uniforms after the calendar reform of 1873 — [Koromogae](https://ja.wikipedia.org/wiki/衣替え) [Wikipedia]
 - Today: lined October to May, summer cloth June to September, but more people wear unlined in hot May or October — [Tōyō Keizai, p. 2](https://toyokeizai.net/articles/-/625480?page=2)
 
 ### Inferences
@@ -155,7 +155,7 @@ The ladder is clear. For koto stage dress I found almost nothing written: one lo
 - Formal koto skin = dark plain ground, one low picture, gold used sparingly, lucky motif. Everyday skin = small repeat or bare wood.
 
 ### Gaps
-- Four searches (Japanese and English) gave no dress rule for Yamada or Ikuta recitals, no iromuji / hōmongi / kurotomesode custom, and no interview on matching dress to instrument or piece. Do not claim any.
+- Seven searches (Japanese and English) gave no dress rule for Yamada or Ikuta recitals, no iromuji / hōmongi / kurotomesode custom, and no interview on matching dress to instrument or piece. Do not claim any.
 
 ## 6. Technique signatures that code can imitate
 
@@ -192,7 +192,7 @@ One part leads and the others stay quiet. The cord picks up a colour that alread
 
 ### Cited Findings
 - Busy kimono: near-plain obi. Showy obi: near-plain kimono — [Waraku](https://intojapanwaraku.com/rock/art-rock/149695/) [magazine]
-- The classic method is to take the colour of the cord (*obi-jime* 帯締め) from a colour within the kimono. An accent (*sashi-iro* 差し色) on a pale obi tightens the whole — [Precious](https://precious.jp/articles/-/37726), stylist Inubashiri Hisano [magazine]
+- The classic method is to take the colour of the cord (*obi-jime* 帯締め) from a colour within the kimono. An accent (*sashi-iro* 差し色) on a pale obi tightens the whole — [Precious](https://precious.jp/articles/-/37726), stylist 犬走比佐乃 [magazine]
 - Pale kimono with a dark obi looks crisp; pale with pale looks gentle; a darker cord of the same hue tightens a pale outfit — [Meetsmore](https://meetsmore.com/services/dressing-up/media/15515) [magazine]
 
 ### Inferences: our analogy, no source makes it
@@ -240,7 +240,7 @@ Each rule below names the section that holds its source. The koto side is **infe
 | # | Kimono rule (documented) | Koto translation (inference) |
 |---|---|---|
 | 1 | Formal = one picture, low, rest plain (§1) | One picture at one end; 70 to 85 % of the top bare |
-| 2 | Hem is 6 to 16 % of the length (§1) | 11, 18, 25 or 29 cm of the 182 at the tail |
+| 2 | Hem is 6 to 16 % of the length (§1) | 11, 18, 25 or 28 cm of the 182 at the tail |
 | 3 | Band steps 7:5:3 from the edge (§1) | Reach along the body 43, 31 and 18 cm at near edge, middle and far edge |
 | 4 | Upper limit is a hollow curve (§2) | Never end a picture with a straight line across the body |
 | 5 | Kanbun 7:3, one side empty (§1, §2) | About 30 % picture, joined in one sweep; 70 % ground, also joined |
@@ -282,7 +282,7 @@ Free areas: **A**, the tail triangle, near edge from about s = 50 to 182, far ed
 - Empty: the whole far side from s = 9 to 140, with the ji row in it.
 
 **Layout 3: "Kanbun" koto, weight at the shoulder**
-- Full width s = 0 to 28, then along the far edge, narrowing to nothing at about s = 70. About 20 %.
+- Full width s = 0 to 28, then along the far edge, narrowing to nothing at about s = 70. About 23 % of the top.
 - Empty: everything left of that. It is closest to what the game can show, since the picture grows out of the existing head panel.
 
 **Layout 4: "Katasuso" koto**
