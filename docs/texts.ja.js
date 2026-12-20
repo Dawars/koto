@@ -544,7 +544,7 @@ const JA = {
   'dress.save': '画像を保存',
   'dress.mine': 'わたしの箏',
   'dress.score': '{title}：{points}点、開花{pct}%',
-  'wood.flat': '板目', 'wood.straight': '柾目', 'wood.swirl': '玉杢', 'wood.lacquer': '黒漆', 'wood.red': '朱漆', 'wood.indigo': '藍色の漆', 'wood.gold': '金の蒔絵',
+  'wood.flat': '板目', 'wood.straight': '柾目', 'wood.swirl': '玉杢', 'wood.lacquer': '黒漆', 'wood.red': '朱漆', 'wood.indigo': '藍色の漆', 'wood.gold': '金の蒔絵', 'wood.musashino': '武蔵野の秋草',
   'ji.white': '白', 'ji.black': '黒', 'ji.red': '赤', 'ji.gold': '金',
   'cord.cream': 'クリーム色', 'cord.gold': '金', 'cord.rose': 'ばら色', 'cord.sky': '空色',
   'art.none': '木のまま', 'art.blossom': '桜', 'art.waves': '波', 'art.moon': '月', 'art.maple': 'もみじ', 'art.fuji': '山', 'art.wisteria': '藤', 'art.cranes': '鶴', 'art.koi': '鯉', 'art.hemp': '麻の葉の布', 'art.arrows': '矢絣の布', 'art.brocade': '金襴', 'art.own': '自分の画像',
