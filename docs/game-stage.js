@@ -14,11 +14,13 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
   // ---- camera ---- look: s = pixels per metre, x/y = where the koto's near right point lies on screen, a = the place along the koto that sits at x
   const phone = A.phone = () => A.H < 520 && A.W > A.H;
   let slidAt = -1e9;
+  // A swipe down that starts at the top edge of the screen opens the phone's own drawer, and a page cannot stop that. So where the game fills the screen, the first string keeps away from the edge.
+  const edge = () => A.H > Math.min(screen.width, screen.height) - 30 ? 12 : 0;
   const looks = {                                                                           // p = how steeply the player looks down
     whole() { const s = Math.min(.95 * A.W / 1.9, 640), room = A.W < 720 ? 74 : 96; return { s, p: PITCH, a: .91, x: A.W / 2, y: A.H - room }; },      // the full instrument under the menu
     // A.side: how wide the buttons and numbers at the right end are. In a low window (Safari with its bars) the koto is smaller, and its rings would lie under them, so it moves to the left.
     // On a phone the thirteen strings fill the whole height, seen steeply from above, so that the far ones are not squeezed together: about 25 points from string to string.
-    play(top = 0) { if (phone()) { const s = Math.min((A.H - top - 46) / .222, A.W / .46); return { s, p: 1.4, a: 0, x: Math.min(A.W - Math.min(16, A.W * .02), top ? 1e9 : A.W - (A.side ?? 0) - 34 + RING * s), y: (A.H + top) / 2 }; } const tall = A.H > A.W, s = tall ? Math.min(A.W / .30, .5 * A.H / .25) : Math.min(2000, (A.H < 520 ? .86 : .68) * A.H / .25, A.W / .5); return { s, p: PITCH, a: 0, x: tall ? A.W * .84 + RING * s : A.W - Math.min(24, A.W * .02), y: A.H * (tall ? .6 : A.H < 520 ? .555 : .64) }; },   // the plucking end, large enough to tap
+    play(top = 0) { if (phone()) { const up = Math.max(top, edge()), s = Math.min((A.H - up - 46) / .222, A.W / .46); return { s, p: 1.4, a: 0, x: Math.min(A.W - Math.min(16, A.W * .02), top ? 1e9 : A.W - (A.side ?? 0) - 34 + RING * s), y: (A.H + up) / 2 }; } const tall = A.H > A.W, s = tall ? Math.min(A.W / .30, .5 * A.H / .25) : Math.min(2000, (A.H < 520 ? .86 : .68) * A.H / .25, A.W / .5); return { s, p: PITCH, a: 0, x: tall ? A.W * .84 + RING * s : A.W - Math.min(24, A.W * .02), y: A.H * (tall ? .6 : A.H < 520 ? .555 : .64) }; },   // the plucking end, large enough to tap
     learn() { return looks.play(62); },      // room for the teacher's words above the strings
     free() { const p = looks.play(); if (A.H > A.W || phone()) return p; const s = Math.min(p.s, Math.max(A.W / 1.15, p.s * .8)); return { ...p, s }; },
   };
