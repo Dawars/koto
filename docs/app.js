@@ -120,6 +120,7 @@ const hand = (s, semis) => say(`String ${NAMES[s]}: ${semis >= 0 ? 'pushed, +' :
 const silent = s => state.level[s] < 0.0005 && performance.now() - state.flash[s] > 500;   // nothing left to bend, so pluck first
 const onMiddle = (x, s) => Math.abs(x - (X(state.L[s]) + X(0)) / 2) < 14;
 const pluckAt = (s, x, vel, how) => { const pos = Math.max(0.008, invX(x)); pluck(s, vel, { pluckPos: pos }, how); };
+cv.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });      // a held string is no long press: no buzz and no text cursor on Android (play.js does the same)
 cv.addEventListener('pointerdown', e => {
   if (e.button) return; cv.setPointerCapture(e.pointerId); const [x, y, t] = at(e), s = row(y); select(s);
   if (onBridge(x, s)) { drags.set(e.pointerId, { kind: 'move', s, dx: x - X(state.L[s]) }); describe(s); }
