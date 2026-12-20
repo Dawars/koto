@@ -21,7 +21,7 @@ const speaks = (all, asked, kept, wanted) => [asked, kept, ...wanted.map(l => l.
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
 { const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-under body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer language light-sound looks loose makie map midi mishaps modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenery scenes score second-koto settings skins sound still-view tail techniques texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
-  const page = { css: 'play concerts', main: 'play', first: 'play texts language keys quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view tail still-view pace koto-engine modal-kernel ji ji-shape skins lacquer settings saver tutorial first warm-up tremolo tuning looks saved replay progress daily techniques midi own-song places' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+  const page = { css: 'play concerts', main: 'play', first: 'play texts language keys quick alive scales body-inside sound binary koto-model game-core note-events game-stage body-view tail still-view pace koto-engine modal-kernel ji ji-shape skins lacquer settings saver tutorial first warm-up tremolo tuning looks saved replay progress daily techniques midi own-song places' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + (document.documentElement.lang === 'en' ? '' : `<link rel="modulepreload" href="texts.${document.documentElement.lang}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
 <script>
@@ -77,6 +77,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
     <div class="menu dress" id="dress" hidden>
       <h2 data-t="dress.title">Your koto</h2>
       <div class="racks">
+      <p class="keys" id="pushHint" data-t="dress.push">Drag the koto sideways to see all of it.</p>
       <fieldset class="swatches" id="woods"><legend data-t="dress.wood">Wood</legend></fieldset>
       <fieldset class="swatches" id="jis"><legend data-t="dress.ji">Bridges</legend></fieldset>
       <fieldset class="swatches" id="cords"><legend data-t="dress.cord">Strings</legend></fieldset>
@@ -86,6 +87,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       </div>
       <div class="trying" id="trying" role="status" hidden></div>
       <div class="go"><button type="button" class="main" id="dressed" data-t="dress.done">Done</button><button type="button" id="shot"></button></div>
+      <div class="peekbar" id="peek" hidden><button type="button" id="peekBack" data-t="dress.all">Back</button><button type="button" id="peekPrev" data-t-aria-label="dress.scenePrev" aria-label="Previous scene">‹</button><b id="peekName" role="status"></b><button type="button" id="peekNext" data-t-aria-label="dress.sceneNext" aria-label="Next scene">›</button></div>
     </div>
     <div class="menu box unlock" id="unlock" role="dialog" aria-labelledby="scaleName" hidden>
       <p class="news" id="news"></p>
