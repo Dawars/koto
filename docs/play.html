@@ -15,7 +15,7 @@
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works. Also lists koto concerts in Hungary.">
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay first game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players quality quick replay room-sound rub-lesson rub-sound saved saver scales scenes score second-koto settings skins sound still-view texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts delay first game-core game-stage ji ji-draw ji-shape koto-engine koto-model koto-partials kotos light-sound loose modal-kernel note-events pace players progress quality quick replay room-sound rub-lesson rub-sound saved saver scales scenes score second-koto settings skins sound still-view texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
   const page = { css: 'play concerts', main: 'play', first: 'play texts quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins settings saver delay tutorial first rub-lesson warm-up tremolo tuning' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
@@ -47,10 +47,11 @@
         <p class="keys" id="home" hidden data-t="menu.home">For a full screen, open the game from your Home Screen: tap Share, then “Add to Home Screen”.</p>
         <p class="keys" id="fell" hidden><span data-t="menu.fell">The browser closed the game by itself last time, so it now runs in a lighter way.</span> <button type="button" id="fullAgain" data-t="menu.fullAgain">Try high quality again</button></p>
         <div id="detailsHere"></div>
-        <div class="scales"><p id="scaleText"></p><div id="seals"></div></div>
+        <div class="scales"><p id="scaleText"></p><div id="seals"></div><p id="petalText"></p></div>
         <p class="keys" id="total" hidden></p><p class="keys" id="menuOthers" hidden></p>
       </div>
-      <div class="col"><fieldset class="songs" id="songs"><legend data-t="menu.song">Song</legend></fieldset><fieldset class="levels" id="levels"><legend data-t="menu.level">Level</legend></fieldset></div>
+      <div class="col"><fieldset class="songs" id="songs"><legend data-t="menu.song">Song</legend></fieldset><fieldset class="levels" id="levels"><legend data-t="menu.level">Level</legend></fieldset>
+        <label class="check read"><input type="checkbox" id="readMode"><span><span data-t="menu.read">Play from the numbers</span><small data-t="menu.readText">No blossoms on the strings. The numbers of the strings pass in a line, as in koto notation.</small></span></label></div>
     </div>
     <div class="menu dress" id="dress" hidden>
       <h2 data-t="dress.title">Your koto</h2>
@@ -108,7 +109,7 @@
       <div class="go"><button type="button" class="main" id="playHere" data-t="home.here">Play here</button><button type="button" id="toHomeBack" data-t="home.back">Back</button></div>
     </dialog>
     <div class="menu box" id="done" hidden>
-      <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="doneOthers" hidden></p>
+      <h2 id="result"></h2><p class="lead" id="verdict"></p><dl id="score"></dl><p class="keys" id="petalLine"></p><p class="keys" id="doneOthers" hidden></p>
       <div class="go"><button type="button" class="main" id="more"></button><button type="button" id="retry" data-t="done.retry">Play again</button><button type="button" id="dareMake" data-t="done.dare">Challenge a friend</button><button type="button" id="shareScore"></button><button type="button" id="other" data-t="done.other">Choose a song</button></div>
       <button type="button" id="concertsHint" hidden></button>
     </div>

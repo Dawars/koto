@@ -5,7 +5,8 @@
 //   harmonic: a high note like a bell.   scrape (散らし爪): the side of a pick flicks along the string.   tremolo: many quick strokes on one string.
 //   push (押): the left hand presses the string down, the note rises.   pull (ヒ): it draws the string towards the bridge, the note sinks.
 //   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the white stand under each string.
-//   seal: the red stamp of a scale that the player has found.
+//   seal: the red stamp of a scale that the player has found.   petal: one of five things to reach in each song.
+//   from the numbers: no blossoms, only the numbers of the strings in a line, as koto notation has them.
 //   run: blossoms caught in a row. From 10, 20 and 30 in a row each blossom counts twice, three and four times (×2, ×3, ×4), and the wind of petals rises with it.
 // {name} is filled in by the game. Keys ending in .touch are for fingers on a screen, those ending in .mouse for mouse and keyboard.
 // In play.html every element with data-t="key" carries the English text of that key (test/words.test.mjs checks it), so the page reads right before any script runs.
@@ -30,7 +31,12 @@ export const EN = {
   'menu.fullAgain': 'Try high quality again',
   'menu.song': 'Song',
   'menu.level': 'Level',
-  'menu.best': 'best {points}',
+  'menu.best': 'Best: {points} points.',
+  'menu.next': 'next',
+  'menu.petals': 'Petals: {n} of {all}. Every song has five: play it through, bring it to 85% in bloom, do its technique yourself, tune its scale by ear, and play it from the numbers.',
+  'menu.petalsOf': '{n} of 5 petals',
+  'menu.read': 'Play from the numbers',
+  'menu.readText': 'No blossoms on the strings. The numbers of the strings pass in a line, as in koto notation.',
   'menu.newScale': 'new scale',
   'menu.scales': 'Scales found: {n} of {all}. A scale is the set of notes the strings are set to. Each new one starts with tuning.',
   'menu.scalesAll': 'All {all} scales found. Pick a red seal to read about its scale.',
@@ -128,6 +134,8 @@ export const EN = {
   'play.soundStopped': 'The sound stopped. Reload the page to start it again.',
   'play.soundError': 'The sound could not start: {why}',
   'play.goal': 'Make your branch bloom!',
+  'play.read.touch': 'Read the line of numbers: each one names a string. Tap that string when its number reaches the red mark',
+  'play.read.mouse': 'Read the line: each sign is the key of a string. Press it when the sign reaches the red mark',
   'play.tip.touch': 'Tap a string when its blossom reaches the ring',
   'play.tip.mouse': 'Press the key written on a ring, or click the string, when its blossom arrives',
   'play.tip.long': '{tip}. Long tail: hold until it ends',
@@ -183,6 +191,15 @@ export const EN = {
   'done.rung': 'Harmonics',
   'done.rolled': 'Tremolos',
   'done.rubbed': 'Scrapes (擦)',
+  'done.petals': 'Petals for this song: {n} of 5.',
+  'done.petalsNew': 'New: {what}.',
+  'petal.end': 'played through',
+  'petal.bloom': '85% in bloom',
+  'petal.skill': 'its technique done by you',
+  'petal.ear': 'tuned by ear',
+  'petal.read': 'played from the numbers',
+  'done.read': 'You just read koto notation.',
+  'done.nextLevel': 'Next: {title}, {level}',
   'done.tryLevel': 'Try {level}',
   'done.next': 'Next: {title}',
   'done.nowYou': 'Now you',

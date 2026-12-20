@@ -1,0 +1,23 @@
+// What a player can reach beyond points: five petals for each song, and a path through the songs that "Next" follows. Nothing is locked: any song can be played at any time, and nothing is ever lost again.
+// The path is the order of the plan (reports/Koto game design.md, section 3): each stop brings at most one or two new things.
+export const ORDER = ['easy', 'normal', 'full'];
+export const PATH = [['sakura', 'easy'], ['kagome', 'easy'], ['hotaru', 'normal'], ['usagi', 'easy'], ['sakura', 'normal'], ['toryanse', 'normal'], ['furusato', 'normal'], ['mushi', 'normal'], ['tetsudo', 'normal'], ['soran', 'normal'], ['zuizui', 'normal'], ['kojo', 'normal'], ['edo', 'full'], ['sakura-long', 'normal'], ['ode', 'normal']];
+// The five petals: the song played so that the tune comes through, 85% in bloom, its own technique done by the player, its scale tuned by ear, and played from the string numbers alone.
+export const PETALS = ['end', 'bloom', 'skill', 'ear', 'read'], THROUGH = .5, FULL = .85, MOSTLY = .8;
+// The technique a song is there for, among those the player does in this version of it: the rarest one it has. pair: two strings at once. A song without any asks for a run instead: half of its blossoms in a row.
+const pairs = c => c.blossoms.filter((b, i) => c.blossoms[i + 1]?.t === b.t).map((b, i, all) => [b, c.blossoms[c.blossoms.indexOf(b) + 1]]);
+export const skillOf = c => ['roll', 'rub', 'bell', 'long'].find(k => c.blossoms.some(b => b[k])) ?? (pairs(c).length ? 'pair' : 'run');
+const got = b => b.state === 'perfect' || b.state === 'good', did = (g, k) => ({ roll: () => [g.rolled, g.toRoll], rub: () => [g.rubbed, g.toRub], bell: () => [g.rung, g.toRing], long: () => [g.kept, g.toHold], pair: () => { const P = pairs(g.c); return [P.filter(([a, b]) => got(a) && got(b)).length, P.length]; }, run: () => [g.longest >= Math.ceil(g.total / 2) ? 1 : 0, 1] })[k]();
+// The petals one finished game earns. read: it was played from the numbers. ear: the scale of the song has been tuned by ear.
+export function earned(g, { read = false, ear = false } = {}) {
+  const k = read ? null : skillOf(g.c), [n, all] = k ? did(g, k) : [0, 0], out = []; if (g.bloom >= THROUGH) out.push(read ? 'read' : 'end'); if (g.bloom >= FULL) out.push('bloom'); if (k && all && n >= Math.ceil(all * MOSTLY)) out.push('skill'); if (ear) out.push('ear'); return out;
+}
+// Kept as one letter for each petal a song has, like { sakura: 'eb', usagi: 'e' }: e end, b bloom, s skill, a ear, r read.
+const LETTER = { end: 'e', bloom: 'b', skill: 's', ear: 'a', read: 'r' };
+export const has = (kept, song, petal) => (kept[song] ?? '').includes(LETTER[petal]);
+export const add = (kept, song, petals) => { const now = PETALS.filter(p => has(kept, song, p) || petals.includes(p)).map(p => LETTER[p]).join(''); return { kept: { ...kept, [song]: now }, fresh: PETALS.filter(p => petals.includes(p) && !has(kept, song, p)) }; };
+export const count = (kept, song) => PETALS.filter(p => has(kept, song, p)).length, total = (kept, songs) => songs.reduce((a, id) => a + count(kept, id), 0);
+// A stop of the path is passed when the song was played through on its level or a harder one. passed: a list like ['sakura easy', 'usagi normal'].
+export const pass = (passed, song, level) => [...new Set([...passed, ...ORDER.slice(0, ORDER.indexOf(level) + 1).map(l => `${song} ${l}`)])];
+// The next stop that is still open, other than the song just played. When all are passed: nothing.
+export const nextStop = (passed, song = '', level = '') => { const s = PATH.find(([id, l]) => !passed.includes(`${id} ${l}`) && !(id === song && l === level)); return s ? { song: s[0], level: s[1] } : null; };

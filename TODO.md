@@ -15,8 +15,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
 - [ ] Scenes for single songs, cherry blossoms stay the default: moon night with lanterns first, then castle, fireflies, boats, train, shrine gate, snow. Show the scene full screen for two or three seconds before the song and again behind the result (plan, section 6)
 - [ ] Glow on the koto body: keep "embers" or switch back to the old colours? On trial since 19 December 2026 (plan, section 6)
-- [ ] Progression: collect techniques like scales (seal, card, ten-second exercise), one page with all 19 seals, and a suggested order of songs
-- [ ] Five petals to earn per song
+- [ ] Technique seals: collect techniques like scales (round blue seal, card, its ten-second exercise, "Let the koto do it"), and one page with all seals. The suggested order of songs is built: "Next" follows the path of the plan (`docs/progress.js`)
+- [ ] Try "Play from the numbers" on a phone: can the line be read fast enough, and should the strings lose their labels there? The five petals per song are built
 - [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks (plan, section 5). The three stages of help and the gold rim for a scale tuned by ear are built
 - [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
 - [ ] Left hand in songs: the left half of the phone screen (space bar on a PC) pushes, swiping right there pulls. While a harmonic mark shows, only the lower left corner pushes. Free play has this already; in songs the koto still pushes by itself, except with one hand
