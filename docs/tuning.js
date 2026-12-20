@@ -10,24 +10,25 @@ export const sharing = (L, right) => function place(j, x, way = Math.sign(x - L[
   for (let k = Math.max(0, j - REACH); k <= Math.min(12, j + REACH); k++) { const far = (right[k] - right[j]) * way; if (k === j || far <= 0) continue; const room = Math.min(DEPTH, .9 * far), to = x + way * room; if ((to - L[k]) * way > 1e-9) x = place(k, to, way) - way * room; }
   L[j] = x; return x;
 };
-export function tuning({ c, level, right, stage, sound, say, pluck, done, calm, touch, name = '', prize = '' }) {
+// count: how many strings stand wrong (the level decides otherwise). only: which ones may. words: { start, moved } instead of the usual first hint, and a second one once the bridge has moved.
+export function tuning({ c, level, right, stage, sound, say, pluck, done, calm, touch, name = '', prize = '', count = COUNT[level], only = null, words = {} }) {
   const used = new Map(); for (const b of c.blossoms) used.set(b.lane, (used.get(b.lane) ?? 0) + 1);
-  const favourites = [...used].filter(([s]) => right[s] > GEOM.minL + .03 && right[s] < GEOM.maxL - .06).sort((a, b) => b[1] - a[1]).slice(0, COUNT[level] + 3).map(([s]) => s).sort(() => Math.random() - .5);
+  const favourites = only ?? [...used].filter(([s]) => right[s] > GEOM.minL + .03 && right[s] < GEOM.maxL - .06).sort((a, b) => b[1] - a[1]).slice(0, count + 3).map(([s]) => s).sort(() => Math.random() - .5);
   const L = [...right], tol = OFF[level]; let s = -1, tuned = 0, bumps = 0, cents = 0, phase = 0, shown = 0, calmFor = 0, held = false, next = 0, last = performance.now(), over = false, solved = 0;
   const hit = new Map(), off = j => 1200 * Math.log2(right[j] / L[j]), todo = () => right.map((_, j) => j).filter(j => Math.abs(off(j)) > tol), measure = () => { cents = off(s); };
   const place = sharing(L, right);
   const move = x => { const before = [...L]; place(s, x); stage.lengths([...L]); L.forEach((v, j) => { if (v === before[j]) return; sound.later({ type: 'move', s: j, L: v }); if (j !== s) knock(j, before[j]); }); };
   const knock = (j, was) => { const now = performance.now(), h = hit.get(j); if (!h || now - h.t > 400) { pluck(j, .2); } hit.set(j, { t: now }); if (Math.abs(1200 * Math.log2(right[j] / was)) <= tol && Math.abs(off(j)) > tol) { bumps++; say(tr('tune.bumped', { n: j + 1 }), 2200); } };
   for (const j of favourites) {      // out of tune by 60 to 150 cents, also when that pushes neighbours; on Easy rather where there is room
-    if (todo().length >= COUNT[level]) break; const before = [...L];
+    if (todo().length >= count) break; const before = [...L];
     for (let k = 0; k < 24; k++) { place(j, right[j] * 2 ** (-(60 + 90 * Math.random()) * (Math.random() < .5 ? -1 : 1) / 1200)); if (Math.abs(off(j)) > 25 && (level !== 'easy' || k > 15 || L.every((v, m) => m === j || v === before[m]))) break; before.forEach((v, m) => { L[m] = v; }); }
   }
   const first = todo(); L.forEach((v, j) => sound.later({ type: 'move', s: j, L: v })); stage.lengths([...L]);
-  const step = () => { const left = todo(); if (!left.length) return end(false); s = left[0]; measure(); shown = cents; calmFor = 0; solved = 0; next = performance.now() + 500; stage.focus = GEOM.headX + right[s]; stage.show('tune'); if (tuned) say(tr('tune.more', { n: left.length }), 1300); else say(trw('tune.start', touch, { name })); };
+  const step = () => { const left = todo(); if (!left.length) return end(false); s = left[0]; measure(); shown = cents; calmFor = 0; solved = 0; next = performance.now() + 500; stage.focus = GEOM.headX + right[s]; stage.show('tune'); if (tuned) say(tr('tune.more', { n: left.length }), 1300); else say(words.start ?? trw('tune.start', touch, { name })); };
   function end(skipped) { if (over) return; over = true; right.forEach((v, s) => { L[s] = v; sound.later({ type: 'move', s, L: v }); }); stage.lengths([...right]); say(skipped ? '' : prize ? bumps ? prize : tr('tune.cleanPrize', { prize }) : tr(bumps ? 'tune.done' : 'tune.clean'), prize ? 2500 : 1700); if (skipped) return done(); stage.show('whole'); for (let k = 0; k < 13; k++) setTimeout(() => me.live && pluck(12 - k, .34), 250 + 62 * k); setTimeout(() => me.live && done(), prize ? 2600 : 1900); }
   const me = {
     live: true, skip: () => end(true), stop() { over = true; me.live = false; },
-    shift(metres) { if (over || solved) return; const was = cents; move(L[s] - metres); measure(); if (Math.abs(cents - was) > 2.5) calmFor = 0; },      // to the right = toward the plucking end = shorter = higher
+    shift(metres) { if (over || solved) return; const was = cents; move(L[s] - metres); measure(); if (words.moved && metres) { say(words.moved); words = {}; } if (Math.abs(cents - was) > 2.5) calmFor = 0; },      // to the right = toward the plucking end = shorter = higher
     cents(d) { if (!over && !solved) me.shift(L[s] * (1 - 2 ** (-d / 1200))); }, hold(on) { held = on; if (on) return; next = Math.min(next, performance.now() + 60); }, again() { next = 0; },
     draw(o, A, ms) {
       const dt = Math.min(.05, (ms - last) / 1000); last = ms; if (over || s < 0) return; const good = Math.abs(cents) <= tol;

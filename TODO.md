@@ -6,7 +6,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Try the sound on a real iPhone with the ring switch set to silent. The game asks for it already (`navigator.audioSession` in `sound.js`); nobody has heard it yet
 
 ## 2. Game
-- [ ] First minute: play at once, tune one string after the first phrase
 - [ ] Words test: somebody who plays no music and no games reads the screens and says what each word means. The word rules stand at the top of `docs/texts.js`
 - [ ] Ask the koto teacher: the game calls the quick flick along the string 散らし爪 (chirashizume) and uses 擦 on its marks; this list once said すり爪, the slow kind
 - [ ] Harder tuning: from the second scale on only the drifting blossoms, and the player says when it is right

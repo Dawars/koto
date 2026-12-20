@@ -26,4 +26,8 @@ for (const f of ['body-mesh', 'body-motion', 'mesh-view']) if (existsSync(here(f
   const B = await bricks(X); globalThis.fetch = was; const count = o => B.faces({ cut: 'whole', air: false, mode: 0, ...o }).length / 48, half = B.faces({ cut: 'half', air: false, mode: 0 }), air = B.faces({ cut: 'lid', air: true, mode: 1 }); let max = 0, most = -1; for (let i = 0; i < air.length; i += 8) max = Math.max(max, Math.abs(air[i + 7])); for (let i = 0; i < half.length; i += 8) most = Math.max(most, half[i + 1]);
   ok(count({}) > 1500 && count({ cut: 'lid' }) !== count({}) && most < .02, `inside view: ${count({})} faces, cut in half leaves one side`); ok(max > .5 && max <= 1, 'the lowest resonance has air pressure inside');
 }
+{ // the first minute: one slipped bridge, the one that is asked for, with other words
+  const c = chart(SONGS[0], 'easy'), right = SONGS[0].tuning.strings.map(m => lengthFor(440 * 2 ** ((m - 69) / 12))), said = []; let done = 0;
+  const t = tuning({ c, level: 'easy', right, count: 1, only: [6], words: { start: 'slipped', moved: 'still' }, calm: false, touch: true, say: x => said.push(x), pluck() {}, done: () => done++, sound: { later() {} }, stage: { lengths() {}, show() {}, burst() {} } }), S = t.state;
+  ok(S.first.join() === '6' && S.s === 6 && Math.abs(S.cents) >= 25 && said[0] === 'slipped', `first minute: only string 七 stands wrong, by ${Math.abs(S.cents).toFixed(0)} cents`); t.cents(-S.cents * .5); ok(said[1] === 'still' && Math.abs(t.state.cents) < Math.abs(S.cents), 'once the bridge moves, the second hint comes'); t.stop(); }
 console.log(fails ? `${fails} failed` : 'all checks passed'); process.exit(fails ? 1 : 0);

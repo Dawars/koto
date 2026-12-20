@@ -1,5 +1,5 @@
 // Checks of the game rules. node test/game.test.mjs
-import { readFileSync } from 'node:fs'; import { SONGS, LEVELS, addSakura, chart, Game, runAt, timeLeft } from '../game-core.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { noteEvents } from '../note-events.js';
+import { readFileSync } from 'node:fs'; import { SONGS, LEVELS, addSakura, chart, Game, runAt, timeLeft } from '../game-core.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { noteEvents } from '../note-events.js'; import { phrase, hintFor } from '../first.js';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 addSakura(JSON.parse(readFileSync(new URL('../pieces/sakura.json', import.meta.url)))); ok(SONGS.length === 14 && SONGS[0].id === 'sakura', 'fourteen songs, Sakura first');
 for (const p of SONGS) {
@@ -20,6 +20,10 @@ for (const p of SONGS) {
   const c = chart(SONGS[0], 'easy'), g = new Game(c), n = g.total, free = Math.floor(n / 10); for (const b of c.blossoms) g.tap(b.lane, b.t); for (let i = 0; i < free; i++) g.tap(0, -5); ok(g.strays === free && g.bloom === 1, `Sakura, easy: ${free} wrong taps on ${n} blossoms cost nothing`); g.tap(0, -5); g.tap(0, -5); ok(g.strays === free + 2 && Math.abs(g.bloom - n / (n + 2)) < 1e-9 && g.caught === n, 'two more count like two missed blossoms');
   const mash = (p, level) => { const g = new Game(chart(p, level)); for (let t = -1; t < g.c.seconds + 1; t += .1 * g.c.speed) { g.pass(t); for (let s = 0; s < 13; s++) g.tap(s, t, level === 'easy' ? 2 : 1); } g.pass(1e9); return g.bloom; };      // every string ten times a second, with the rules for fingers
   const worst = Math.max(...SONGS.flatMap(p => Object.keys(LEVELS).map(level => mash(p, level)))); ok(worst < .15, `tapping every string all the time gives at most ${Math.round(worst * 100)}% in bloom`);
+}
+{ // the first minute: the first phrase of Sakura alone, and what to say after a tap beside it
+  const c = chart(phrase(SONGS[0]), 'easy'), B = c.blossoms, long = (B.at(-1).t - B[0].t) / c.speed; ok(B.length === 14 && B.map(b => b.lane + 1).join(' ') === '7 7 8 7 7 8 7 8 9 8 7 8 7 6' && !B.some(b => b.long) && B[0].t > 1 && B[0].t < 1.5 && long > 12 && long < 18 && c.seconds > B.at(-1).t + 1, `first phrase: ${B.length} blossoms in ${long.toFixed(0)} s, 七 七 八 first, no tails yet`);
+  const b = { lane: 6, t: 5 }; ok(hintFor(b, 6, 4, .2) === 'first.later' && hintFor(b, 7, 6, .2) === 'first.earlier' && hintFor(b, 2, 5, .2) === 'first.closer' && hintFor(b, 11, 5, .2) === 'first.farther' && hintFor(b, 5, 5, .2) === 'first.closer' && hintFor(b, 6, 5.1, .2) === '' && hintFor(null, 6, 5, .2) === '', 'hints: a little later or earlier, one string closer or farther');
 }
 ok([...Array(130).keys()].filter(runAt).join() === '10,20,30,50,75,100,125', 'long runs are celebrated when the points multiply, then every 25');
 for (const p of SONGS) for (const one of [false, true]) {      // the demo taps every blossom at its own moment: all perfect, whatever the level
