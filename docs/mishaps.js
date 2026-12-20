@@ -1,8 +1,8 @@
-// Mishaps, like on a real koto: a bridge that falls over while the player tunes. Two rules come first. A mishap is never a random punishment, and playing fast is never a reason for one.
+// Mishaps, like on a real koto: a bridge that falls over while the player tunes, and a pick that flies off the finger. The pick is a reward, see the end of the file. Two rules come first. A mishap is never a random punishment, and playing fast is never a reason for one.
 // So only one thing sets it off: pushing a bridge hard into its neighbour, twice within two seconds. The first hard knock is a warning: the neighbour wobbles and rattles. Sliding fast alone does nothing, and the arrow keys and the auto tuner never knock a bridge over.
 // Only one bridge falls. A tap stands it up where it stood before the first knock, so a string that was right is right again and nothing is lost.
-// Loaded when a tuning can have one (from the fourth scale on), drawn by loose.js; without WebGL as a flat picture.
-import { GEOM } from './koto-model.js'; import { JI } from './ji.js'; import { IVORY } from './skins.js'; import { createLoose, jiPose, leanAt } from './loose.js'; import { loose as hidden, onString, stringAcross } from './body-view.js'; import { t as tr } from './texts.js';
+// Loaded when a tuning can have one (from the fourth scale on), drawn by loose.js.
+import { GEOM } from './koto-model.js'; import { JI } from './ji.js'; import { createLoose, jiPose, leanAt } from './loose.js'; import { loose as hidden, onString, stringAcross } from './body-view.js'; import { falling, poseAt } from './tsume.js'; import { t as tr } from './texts.js';
 export const FROM = 4, HARD = .3, SOON = 2000, APART = .004;      // the scale from which on a bridge can fall; m/s of the bridge, which moves at 0.4 of the hand's speed; ms between the two knocks; m the two must part before the next knock counts
 export const mayFall = (scales, on = true) => on && scales >= FROM;
 // The speed of a hand, evened out over 25 ms: single steps of a finger or a mouse jump too much.
@@ -16,10 +16,11 @@ export function knocks() {
     if (j === undefined || !(v >= HARD)) return null; const was = hit.get(j); if (was && ms - was.ms < SOON) { hit.delete(j); return { j, kind: 'fall', home: was.home }; } hit.set(j, { ms, home: before[j] }); return { j, kind: 'warn', home: before[j] };
   }, forget() { met.clear(); hit.clear(); } };
 }
-let layer = null; const loose3d = () => { if (!layer || layer.lost) { try { layer = createLoose(); } catch { layer = null; } } return layer; }, ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+let layer = null; const loose3d = (stage, shape) => { if (!layer || layer.lost) { layer = createLoose(stage.plain); if (shape) layer.warm(shape); } return layer; },      // one layer for both, made and warmed up before it is needed
+  ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 // seen(what): true the first time this player meets it. stood(j, home): the bridge is on its feet again, put it there. late: ms from asking for a sound to hearing it, so that the picture waits for it.
 export function bridges({ stage, sound, say, calm, touch, seen, stood, ring = () => {}, late = () => 0, view = loose3d }) {
-  const gl = view(), feel = knocks(), due = new Set(); let down = null, shaky = null, spoke = -1e9; const later = (f, ms) => { const id = setTimeout(() => { due.delete(id); f(); }, ms); due.add(id); }, show = L => stage.lengths([...L]);
+  let gl = view(stage, 'ji normal'); const feel = knocks(), due = new Set(); let down = null, shaky = null, spoke = -1e9; const later = (f, ms) => { const id = setTimeout(() => { due.delete(id); f(); }, ms); due.add(id); }, show = L => stage.lengths([...L]);
   function rattle(j, v) { const at = Math.max(.1, stage.L?.[j] - .02 || .4); sound.later({ type: 'add', notes: [0, .055, .12, .2].map((t, i) => ({ type: 'hit', s: j, speed: Math.min(.8, v) * .72 ** i, opt: { at }, t })) }); }
   function fall({ j, home }, v, dir, L) {
     const wait = late(); down = { j, home, dir, t0: performance.now() + wait, up: 0, L: [...L] }; shaky = null; if (gl) hidden.gone.add(j); show(L); stage.focus = GEOM.headX + L[j]; stage.show('tune'); /* the view goes to it, as it may lie outside the picture */ sound.later({ type: 'add', notes: [{ type: 'fall', s: j, vel: Math.min(.8, .35 + .5 * v), t: .02 }] });
@@ -43,11 +44,39 @@ export function bridges({ stage, sound, say, calm, touch, seen, stood, ring = ()
     draw(o, A, ms) {
       const things = []; if (shaky) { const a = (ms - shaky.t) / 1000, k = Math.exp(-a * 6); if (k < .03) { hidden.gone.delete(shaky.j); shaky = null; stage.lengths([...A.L]); } else things.push({ s: shaky.j, shape: `ji ${JI.kindOf[shaky.j]}`, ...jiPose(shaky.j, A.L[shaky.j], .3 * k * Math.abs(Math.sin(ms * .035)), Math.sin(ms * .035) < 0 ? -1 : 1) }); }
       if (down) {
-        const { j, dir, t0, up } = down, t = (ms - t0) / 1000, lean = up ? Math.PI / 2 * (1 - ease((ms - up) / 260)) : calm ? (t > 0 ? Math.PI / 2 : 0) : leanAt(t); if (gl && !gl.lost) things.push({ s: j, shape: `ji ${JI.kindOf[j]}`, lit: up ? 0 : calm ? .2 : .12 + .12 * Math.sin(ms / 250), ...jiPose(j, A.L[j], lean, dir) });
-        else { const u = Math.sin(lean), x = GEOM.headX + A.L[j], y = stringAcross(j), z = onString(j, A.L[j], x)[2] - .02, [a, b, s] = A.project([x, y, z]), [c, d] = A.project([x + dir * .056 * u, y, z + .05 * (1 - u)]); o.lineCap = 'round'; o.strokeStyle = '#4a2a1a'; o.lineWidth = .03 * (s || A.look.s); o.beginPath(); o.moveTo(a, b); o.lineTo(c, d); o.stroke(); o.strokeStyle = `rgb(${(A.skin?.[0].ji ?? IVORY).slice(0, 3).map(v => Math.round(255 * Math.min(1, v) ** .45))})`; o.lineWidth -= 4; o.stroke(); }
+        const { j, dir, t0, up } = down, t = (ms - t0) / 1000, lean = up ? Math.PI / 2 * (1 - ease((ms - up) / 260)) : calm ? (t > 0 ? Math.PI / 2 : 0) : leanAt(t); things.push({ s: j, shape: `ji ${JI.kindOf[j]}`, lit: up ? 0 : calm ? .2 : .12 + .12 * Math.sin(ms / 250), ...jiPose(j, A.L[j], lean, dir) });
         if (!up && t > .25) { const [a, b] = A.project([GEOM.headX + A.L[j] + dir * .03, stringAcross(j), onString(j, A.L[j], GEOM.headX + A.L[j])[2] - .012]), r = Math.max(24, A.look.s * .034) + (calm ? 0 : 3 * Math.sin(ms / 220)); for (const [c, w] of [['rgba(38,16,40,.75)', 6], ['#fff7ee', 3]]) { o.strokeStyle = c; o.lineWidth = w; o.beginPath(); o.arc(a, b, r, 0, 7); o.stroke(); } }      // a ring: here is where to tap
       }
-      if (things.length && gl && !gl.lost) o.drawImage(gl.draw({ things, cam: A.camera(A.W, A.H), w: A.W, h: A.H, ratio: A.D, lengths: A.L }), 0, 0, A.W, A.H);
+      if (things.length) { gl = gl?.lost ? view(stage) : gl; gl?.paint(o, { things, cam: A.camera(A.W, A.H), w: A.W, h: A.H, ratio: A.D, lengths: A.L }); }
     },
   }; return me;
+}
+// ---- the pick that flies off ---- The reward for a song on "Every note" with 85% or more in bloom, every time: after the last note the pick flies off (when the song ends with a slide, halfway through it, or it would fly past the strings), tumbles over the strings, lies there for a moment and comes back, and then the result shows. A tap brings it back sooner. It never happens during a song, and no points change.
+export const PLAYED_WELL = .85, earnsFlight = (bloom, level, on = true) => on && level === 'full' && bloom >= PLAYED_WELL;
+const inSight = ({ end, path }) => end !== 'off the koto' && path.at(-1)[0] > .17 && path.at(-1)[0] < .4 && Math.abs(path.at(-1)[1]) < .12;
+// Falls until one ends in sight. One in five or so leaves the koto: then another one is taken, so that it ends left of the rings, where no button covers it.
+function* goodFall(L, rnd) { let drop; for (let i = 0; i < 12 && !(drop && inSight(drop)); i++) drop = yield* falling({ x: .23 + .05 * rnd(), y: stringAcross(6) + .05 * (rnd() - .5), up: .06, lengths: L, rnd }); return drop; }
+// A fall takes about 10 ms to calculate on a computer, and a good 100 ms or more in a browser that does not compile JavaScript. So it is worked out during the song, 4 ms at a time, and is ready when the pick flies. drop: the fall, or null as long as it is not ready. stage: gets the drawing ready too, before the first note.
+export function fallAhead(L, { rnd = Math.random, slice = 4, pause = 26, stage = null } = {}) { if (stage) loose3d(stage, 'tsume thumb square'); const g = goodFall([...L], rnd), me = { drop: null, stop() { clearTimeout(id); } }, work = () => { const t0 = performance.now(); let r; do r = g.next(); while (!r.done && performance.now() - t0 < slice); if (r.done) me.drop = r.value; else id = setTimeout(work, pause); }; let id = setTimeout(work, pause); return me; }
+const UP = .26, REST = 2.6, BACK = .3, TOO_SOON = .6, blend = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u), spun = ([X, Y, Z], a) => { const c = Math.cos(a), s = Math.sin(a); return [X.map((v, i) => v * c + Z[i] * s), Y, Z.map((v, i) => v * c - X[i] * s)]; };
+// flyAt: when it comes off, in seconds of the song c.
+export const flyAt = c => { const b = c.blossoms.at(-1); return b?.slide && (b.state === 'perfect' || b.state === 'good') ? b.t + b.slide.end / 2 : c.seconds; };
+// s: the string the hand is at, or from: the very place. drop: a fall worked out before (fallAhead); without it the picture waits. done: the pick is on again, or the player went on. Seconds: UP into the air, then the fall, REST on the strings, BACK to the hand.
+export function flight({ stage, sound, say, calm, touch, seen, done, s = 6, from = null, ring = () => {}, late = () => 0, view = loose3d, rnd = Math.random, drop = null }) {
+  let gl = view(stage); const L = [...stage.L], due = new Set(), later = (f, sec) => { const id = setTimeout(() => { due.delete(id); f(); }, sec * 1000); due.add(id); }; if (!drop) { const g = goodFall(L, rnd); let r = g.next(); while (!r.done) r = g.next(); drop = r.value; }
+  const start = performance.now(), wait = late() / 1000, t0 = start + wait * 1000, flies = calm ? 0 : UP + drop.t, home = from ?? onString(s, L[s], .145), hand = [home[0], home[1], home[2] + (from ? 0 : .03)]; let away = 0, over = false;
+  const hits = calm ? drop.hits.slice(-1).map(([, ...h]) => [0, ...h]) : drop.hits; sound.later({ type: 'add', notes: hits.map(([t, k, v, x]) => ({ type: 'hit', s: k, speed: Math.min(1.5, v), opt: { at: Math.max(.012, x - GEOM.headX) }, t: (calm ? 0 : UP) + t })) }); for (const [t, k] of hits) if (k < 13) later(() => ring(k), wait + (calm ? 0 : UP) + t);
+  say(tr('pick.flew') + (seen('pick') ? tr('join.text') + tr(touch ? 'pick.on.touch' : 'pick.on.mouse') : ''));
+  const end = () => { if (over) return; over = true; say(''); done(); }, me = {
+    drop, get lies() { return !away && !over && performance.now() > t0 + flies * 1000; },
+    // a tap or a key: true when it was meant for the pick. Right after the last note a finger may still be playing
+    tap() { if (over) return false; if (performance.now() - start > TOO_SOON * 1000) me.back(); return true; },
+    back() { if (away || over) return; away = performance.now(); say(''); me.clear(); if (calm) end(); else later(end, BACK); },
+    clear() { for (const id of due) clearTimeout(id); due.clear(); }, stop() { over = true; me.clear(); },
+    at(ms) { const t = (ms - t0) / 1000, first = poseAt(drop, 0), now = t => t < UP && !calm ? (u => ({ p: blend(hand, first.p, u).map((v, i) => v + (i === 2 ? .03 * Math.sin(Math.PI * u) : 0)), R: spun(first.R, (1 - u) * 5) }))(Math.max(0, t / UP)) : poseAt(drop, calm ? 1e3 : t - UP); if (!away) return now(t); const q = now((away - t0) / 1000), u = ease((ms - away) / BACK / 1000); return { p: blend(q.p, hand, u).map((v, i) => v + (i === 2 ? .04 * Math.sin(Math.PI * u) : 0)), R: spun(q.R, u * 5) }; },
+    draw(o, A, ms) {
+      if (over) return; const { p, R } = me.at(ms), lit = me.lies ? calm ? .12 : .12 + .12 * Math.sin(ms / 250) : 0;
+      gl = gl?.lost ? view(stage) : gl; gl?.paint(o, { things: [{ shape: 'tsume thumb square', p, R, lit }], cam: A.camera(A.W, A.H), w: A.W, h: A.H, ratio: A.D, lengths: A.L });
+    },
+  }; later(() => me.back(), wait + flies + REST); return me;
 }
