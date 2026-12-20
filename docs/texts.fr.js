@@ -590,6 +590,8 @@ const FR = {
   'set.eyesText': 'L’accordeur montre toujours ses fleurs et sa flèche. Pour jouer sans le son, ou si tu entends mal.',
   'set.mishaps': 'Petits accidents',
   'set.mishapsText': 'Un chevalet peut tomber pendant que tu accordes, et un onglet peut s’envoler après un morceau très bien joué. Rien n’est perdu.',
+  'set.friends': 'Figurines qui encouragent',
+  'set.friendsText': 'Pendant une longue série, un daruma, un chat porte-bonheur et leurs amis regardent par-dessus le koto et t’encouragent.',
   'set.demo': 'Démo sans faute',
   'set.demoText': '« Écouter d’abord » montre alors aussi les points et les effets, comme si on ne ratait jamais rien. Rien n’est enregistré.',
   'set.volume': 'Volume',

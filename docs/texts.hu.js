@@ -590,6 +590,8 @@ export default {
   'set.eyesText': 'A hangoló mindig mutatja a virágokat és a nyilat. Akkor jó, ha hang nélkül játszol, vagy rosszul hallasz.',
   'set.mishaps': 'Balesetek',
   'set.mishapsText': 'Hangolás közben eldőlhet egy húrláb, és egy nagyon jól eljátszott dal után lerepülhet egy pengető. Semmi sem vész el.',
+  'set.friends': 'Szurkoló figurák',
+  'set.friendsText': 'Hosszú sorozatnál egy daruma, egy szerencsemacska és a barátaik kinéznek a koto mögül, és szurkolnak neked.',
   'set.demo': 'Hibátlan bemutató',
   'set.demoText': 'A „Meghallgatom” pontokat és effekteket is mutat, mintha senki sem hibázna. Semmit sem ment el.',
   'set.volume': 'Hangerő',

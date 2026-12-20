@@ -590,6 +590,8 @@ export default {
   'set.eyesText': 'Beim Stimmen sind Blüten und Pfeil immer zu sehen. Gut, wenn du ohne Ton spielst oder schlecht hörst.',
   'set.mishaps': 'Missgeschicke',
   'set.mishapsText': 'Beim Stimmen kann ein Steg umfallen, und nach einem sehr gut gespielten Lied kann ein Plektrum davonfliegen. Verloren geht dabei nichts.',
+  'set.friends': 'Anfeuernde Figuren',
+  'set.friendsText': 'Bei einer langen Serie schauen ein Daruma, eine Glückskatze und ihre Freunde über die Koto und feuern dich an.',
   'set.demo': 'Fehlerlose Vorführung',
   'set.demoText': '„Erst anhören“ zeigt dann auch Punkte und Effekte, als ginge nie etwas daneben. Gespeichert wird nichts.',
   'set.volume': 'Lautstärke',

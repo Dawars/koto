@@ -601,6 +601,8 @@ export const EN = {
   'set.eyesText': 'The tuner always shows its blossoms and arrow. For playing without sound, or when hearing is hard.',
   'set.mishaps': 'Mishaps',
   'set.mishapsText': 'A bridge can fall over while you tune, and a pick can fly off after a song played very well. Nothing is lost.',
+  'set.friends': 'Cheering figures',
+  'set.friendsText': 'In a long run a daruma, a lucky cat and their friends look over the koto and cheer you on.',
   'set.demo': 'Perfect-score demo',
   'set.demoText': '“Listen first” then shows points and effects, as if nobody could miss. Nothing is saved.',
   'set.volume': 'Volume',
