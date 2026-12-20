@@ -104,6 +104,7 @@ for (const p of SONGS.slice(1)) { const last = [], hit = p.notes.slice().sort((a
   ok(/\$\('again'\)\.onclick = \$\('retry'\)\.onclick = \(\) => st\.daily \? daily\(\) : begin\(st\.auto, true\)/.test(page) && /st\.leftWas = !auto && \(same \? !!st\.leftWas : leftHand\(\)\)/.test(page) && /newTech\(c, tricks, same\)/.test(page), '"Play again" and "Start over" repeat the try before: the left hand stays whose it was');
 }
 { // fail at the end: under half in bloom the song plays through and then nothing of it counts
+  ok(/st\.mode === 'menu' && m !== 'menu'\) \{ stage\.holding\.clear\(\)/.test(readFileSync(new URL('../play.js', import.meta.url), 'utf8')), 'a long note of the song behind the menu ends when the menu is left');
   const { through, songsPassed, earned: got } = await import('../progress.js'), page = readFileSync(new URL('../play.js', import.meta.url), 'utf8');
   const play = (id, level, share) => { const g = new Game(chart(SONGS.find(p => p.id === id), level)), B = g.c.blossoms, n = Math.round(B.length * share), first = B.filter(b => b.long || b.rub || b.roll || b.bell), order = [...first, ...B.filter(b => !first.includes(b))].slice(0, n); for (const b of B) if (order.includes(b)) { g.take(b, b.t); if (b.long || b.rub || b.roll) g.held(b); } g.pass(1e9); return g; };
   const low = play('sakura', 'easy', .45), mid = play('sakura', 'easy', .5);

@@ -4,7 +4,7 @@
 //   in a row: caught one after another.  Perfect: right on time.  Good: a little early or late.        wrong tap: a tap that catches nothing.
 //   harmonic: a high note like a bell.   scrape (散らし爪): the side of a pick flicks along the string.   tremolo: many quick strokes on one string.
 //   push (押): the left hand presses the string down, the note rises.   pull (ヒ): it draws the string towards the bridge, the note sinks.
-//   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the white stand under each string.
+//   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the stand under each string, white at first (skins from the store change its colour).
 //   scene: what stands behind the koto. Cherry blossoms usually; the moon night has lanterns that light up in place of a branch that blooms, and round crests for notes.
 //   seal: the red stamp of a scale that the player has found.   petal: one of five things to reach in each song.
 //   from the numbers: no blossoms, only the numbers of the strings in a line, as koto notation has them.
@@ -120,19 +120,19 @@ export const EN = {
   'tech.try': 'Try it',
   'menu.techs': 'Techniques tried: {n} of {all}. A blue seal is a way of playing.',
   'menu.noTech': 'Not tried yet',
-  // ---- tuning: each string stands on a white bridge, and sliding it sets the note ----
-  'tune.start.touch': '{name}: slide this white bridge to the gold ring, until the blossoms stand still',
-  'tune.start.mouse': '{name}: drag this white bridge to the gold ring, or use the arrow keys, until the blossoms stand still',
-  'tune.both.touch': 'Two strings sound now. Slide this white bridge until the blossoms stand still, and hear the wobble slow down.',
-  'tune.both.mouse': 'Two strings sound now. Drag this white bridge, or use the arrow keys, until the blossoms stand still, and hear the wobble slow down.',
+  // ---- tuning: each string stands on a bridge, and sliding it sets the note. The one to tune has a circle around it; do not call it white, because skins change its colour ----
+  'tune.start.touch': '{name}: slide the bridge in the circle to the gold ring, until the blossoms stand still',
+  'tune.start.mouse': '{name}: drag the bridge in the circle to the gold ring, or use the arrow keys, until the blossoms stand still',
+  'tune.both.touch': 'Two strings sound now. Slide the bridge in the circle until the blossoms stand still, and hear the wobble slow down.',
+  'tune.both.mouse': 'Two strings sound now. Drag the bridge in the circle, or use the arrow keys, until the blossoms stand still, and hear the wobble slow down.',
   'tune.hear': 'Listen: no more wobble. The two strings sound as one.',
   'tune.hearSlow': 'Listen: now the wobble is slowest.',
-  'tune.start2.touch': 'Slide this white bridge and listen to the two strings. When the blossoms stand still, press “That’s it”.',
-  'tune.start2.mouse': 'Drag this white bridge, or use the arrow keys, and listen to the two strings. When the blossoms stand still, press “That’s it”.',
-  'tune.ear.touch': '{name}, by ear: two strings sound together. Slide this white bridge until the wobble stops. Then press “That’s it”.',
-  'tune.ear.mouse': '{name}, by ear: two strings sound together. Drag this white bridge, or use the arrow keys, until the wobble stops. Then press “That’s it”.',
-  'tune.earSlow.touch': '{name}, by ear: two strings sound together. Slide this white bridge until the wobble is slowest. Then press “That’s it”.',
-  'tune.earSlow.mouse': '{name}, by ear: two strings sound together. Drag this white bridge, or use the arrow keys, until the wobble is slowest. Then press “That’s it”.',
+  'tune.start2.touch': 'Slide the bridge in the circle and listen to the two strings. When the blossoms stand still, press “That’s it”.',
+  'tune.start2.mouse': 'Drag the bridge in the circle, or use the arrow keys, and listen to the two strings. When the blossoms stand still, press “That’s it”.',
+  'tune.ear.touch': '{name}, by ear: two strings sound together. Slide the bridge in the circle until the wobble stops. Then press “That’s it”.',
+  'tune.ear.mouse': '{name}, by ear: two strings sound together. Drag the bridge in the circle, or use the arrow keys, until the wobble stops. Then press “That’s it”.',
+  'tune.earSlow.touch': '{name}, by ear: two strings sound together. Slide the bridge in the circle until the wobble is slowest. Then press “That’s it”.',
+  'tune.earSlow.mouse': '{name}, by ear: two strings sound together. Drag the bridge in the circle, or use the arrow keys, until the wobble is slowest. Then press “That’s it”.',
   'tune.thats': 'That’s it',
   'tune.stillLow': 'Still too low.',
   'tune.stillHigh': 'Still too high.',
@@ -348,8 +348,8 @@ export const EN = {
   'first.catch': 'Catch them, and your branch blooms.',
   'first.slower': 'Once more, slower.',
   'first.played': 'You played the start of {title}!',
-  'first.slipped.touch': 'Oh! One string slipped. Slide its white bridge.',
-  'first.slipped.mouse': 'Oh! One string slipped. Drag its white bridge, or use the arrow keys.',
+  'first.slipped.touch': 'Oh! One string slipped. Slide the bridge in the circle.',
+  'first.slipped.mouse': 'Oh! One string slipped. Drag the bridge in the circle, or use the arrow keys.',
   'first.still': 'Stop when the blossoms stand still.',
   'first.song': 'Play all of {title}',
   'first.later': 'A little later.',
