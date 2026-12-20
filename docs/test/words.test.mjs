@@ -43,6 +43,7 @@ const CODE = ['play.js', 'first.js', 'tutorial.js', 'warm-up.js', 'tuning.js', '
 { const long = Object.keys(EN).filter(k => /^first\.(tap|slide|ring|catch|slower|played|still|later|earlier|closer|farther)/.test(k) && EN[k].split(/\s+/).length > (k.endsWith('.mouse') ? 12 : 8)); ok(!long.length, `first minute: at most eight words a step, a few more with mouse and keys ${long}`); }
 // the translations
 ok(Object.keys(LISTS).join() === Object.keys(LANGUAGES).join(), 'every language of the settings has its list');
+ok(/<select id="lang" data-t-aria-label="set.language"/.test(html) && /\.menu\.first \.more > :not\(\.tongue\)/.test(readFileSync(new URL('../play.css', import.meta.url), 'utf8')), 'the menu has the choice of language, also on the very first screen');
 for (const [code, list] of Object.entries(LISTS).slice(1)) {
   const keys = Object.keys(EN).filter(k => !k.startsWith('words@')), name = LANGUAGES[code], marks = s => (s.match(/\{\w+\}|<\/?b>/g) ?? []).sort().join(' ');
   const gone = keys.filter(k => !(k in list)); ok(!gone.length, `${name}: every text is translated${gone.length ? `. Still English: ${gone.join(', ')}` : ''}`);

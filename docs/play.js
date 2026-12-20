@@ -389,7 +389,7 @@ function visit(p, first = false) {
       if (st.sending && p.over !== 'send') $('sendBack').click(); if (st.set && p.over !== 'settings' && p.over !== 'delay') panel.close(); else if (!st.set && (p.over === 'settings' || p.over === 'delay') && (st.mode === 'menu' || st.mode === 'pause')) setUp();
       if (p.over === 'store' && !$('store').open && st.mode === 'menu') $('storeOpen').click(); if (p.over === 'send' && !st.sending && (st.mode === 'done' && maySend() || st.ownBox && st.own?.mine)) openSend(); return;
     }
-    st.map = false; if (st.set) panel.close(); if (!first && (st.mode !== 'menu' || st.dare || st.ownBox)) { st.dare = null; menu(); } if (first && ['song', 'slow', 'vs', 'listen', 'result'].includes(p.screen)) st.tuned = session.get('game-tuned', '');      // the koto is still in tune after a refresh
+    if (st.map) $('pathBack').onclick(); if (st.set) panel.close(); if (!first && (st.mode !== 'menu' || st.dare || st.ownBox)) { st.dare = null; menu(); } if (first && ['song', 'slow', 'vs', 'listen', 'result'].includes(p.screen)) st.tuned = session.get('game-tuned', '');      // the koto is still in tune after a refresh
     const song = () => { if (!songOf(p.song) || !LEVELS[p.level]) return false; st.song = p.song; st.level = p.level; return true; }, enter = (f, q = p) => { st.place = q; if (hot()) f(); else ready(q, f); };
     switch (p.screen) {
       case 'menu': if (p.song && song()) slowly(!!p.slow); pick(); preview(); if (p.over === 'settings' || p.over === 'delay') setUp(); else if (p.over === 'store') $('storeOpen').click(); break;
