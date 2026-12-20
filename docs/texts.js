@@ -287,7 +287,7 @@ export const EN = {
   'mark.holdLonger': 'Hold longer',
   'mark.pressSooner': 'Press sooner',
   'mark.thisString': 'Press this string',
-  'mark.pressAfter': 'Pluck, then press',
+  'mark.pressAnew': 'Press anew each time',
   'mark.pushed': '押 Pushed',
   'mark.pulled': 'ヒ Pulled',
   'mark.perfectRub': 'Perfect 擦',
@@ -440,7 +440,7 @@ export const EN = {
   'free.tip1.touch': 'Tap the strings or slide across them. Swipe left along one to scrape it, zigzag on one for a tremolo.',
   'free.tip1.mouse': 'Click or slide across the strings, or use the keys 1 to ⌫. Drag left along one to scrape it, zigzag on it for a tremolo.',
   'free.tip2.touch': 'A white ring is the middle of a string: rest a left finger there and pluck that string on the right for a harmonic, a high note like a bell.',
-  'free.tip2.mouse': 'A white ring is the middle of a string. Hold H and press a key, or click the ring and then the string on the right, for a harmonic, a high note like a bell.',
+  'free.tip2.mouse': 'A white ring is the middle of a string. Hold the space bar and press the key of a string, or click the ring and then the string on the right, for a harmonic, a high note like a bell.',
   'free.tip3.touch': 'Left of the rings is your left hand. Pluck, then hold the same string there to push it up (押), or swipe right to pull it down (ヒ).',
   'free.tip3.mouse': 'Left of the rings is your left hand. Pluck, then hold the same string there to push it up (押), or drag right to pull it down (ヒ). Keys: ↓ pushes, ↑ pulls.',
   // ---- the first minute of a new player ----

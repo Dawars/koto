@@ -280,7 +280,7 @@ export default {
   'mark.holdLonger': 'Länger halten',
   'mark.pressSooner': 'Früher drücken',
   'mark.thisString': 'Diese Saite drücken',
-  'mark.pressAfter': 'Erst zupfen, dann drücken',
+  'mark.pressAnew': 'Jedes Mal neu drücken',
   'mark.pushed': '押 Gedrückt',
   'mark.pulled': 'ヒ Gezogen',
   'mark.perfectRub': 'Perfekt 擦',
@@ -433,7 +433,7 @@ export default {
   'free.tip1.touch': 'Tippe die Saiten an oder streich darüber. Auf einer Saite nach links: ein Wischer. Im Zickzack: ein Tremolo.',
   'free.tip1.mouse': 'Klick die Saiten an, streich darüber oder nimm die Tasten 1 bis ⌫. An einer Saite entlang nach links ziehen: ein Wischer. Zickzack auf einer Saite: ein Tremolo.',
   'free.tip2.touch': 'Ein weißer Ring ist die Mitte der Saite: Leg einen linken Finger darauf und zupf die Saite rechts. Das ist ein Flageolett, ein hoher Ton wie ein Glöckchen.',
-  'free.tip2.mouse': 'Ein weißer Ring ist die Mitte der Saite. Halte H und drück eine Taste, oder klick auf den Ring und dann rechts auf die Saite. Das ist ein Flageolett, ein hoher Ton wie ein Glöckchen.',
+  'free.tip2.mouse': 'Ein weißer Ring ist die Mitte der Saite. Halte die Leertaste und drück die Taste einer Saite, oder klick auf den Ring und dann rechts auf die Saite. Das ist ein Flageolett, ein hoher Ton wie ein Glöckchen.',
   'free.tip3.touch': 'Links von den Ringen ist deine linke Hand. Zupfen, dann dort die Saite halten: Der Ton steigt\u00a0(押). Nach rechts wischen: Er sinkt\u00a0(ヒ).',
   'free.tip3.mouse': 'Links von den Ringen ist deine linke Hand. Zupfen, dann dort dieselbe Saite halten: Der Ton steigt\u00a0(押). Nach rechts ziehen: Er sinkt\u00a0(ヒ). Tasten: ↓ drückt, ↑ zieht.',
   // ---- the first minute ----

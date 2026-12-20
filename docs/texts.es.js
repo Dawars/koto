@@ -280,7 +280,7 @@ export default {
   'mark.holdLonger': 'Mantén más',
   'mark.pressSooner': 'Hunde antes',
   'mark.thisString': 'Hunde esta cuerda',
-  'mark.pressAfter': 'Puntea y luego hunde',
+  'mark.pressAnew': 'Hunde de nuevo cada vez',
   'mark.pushed': '押 Hundida',
   'mark.pulled': 'ヒ Tirón',
   'mark.perfectRub': 'Perfecto 擦',
@@ -433,7 +433,7 @@ export default {
   'free.tip1.touch': 'Toca las cuerdas o desliza el dedo sobre ellas. Hacia la izquierda por una cuerda: un roce. En zigzag sobre ella: un trémolo.',
   'free.tip1.mouse': 'Haz clic en las cuerdas, deslízate sobre ellas o usa las teclas del 1 al ⌫. Hacia la izquierda por una cuerda: un roce. En zigzag sobre una cuerda: un trémolo.',
   'free.tip2.touch': 'Un aro blanco es el centro de la cuerda: apoya ahí un dedo de la izquierda y puntea esa cuerda a la derecha. Es un armónico, agudo como una campanita.',
-  'free.tip2.mouse': 'Un aro blanco es el centro de la cuerda. Mantén H y pulsa una tecla, o haz clic en el aro y luego en la cuerda, a la derecha. Es un armónico, agudo como una campanita.',
+  'free.tip2.mouse': 'Un aro blanco es el centro de la cuerda. Mantén la barra espaciadora y pulsa la tecla de una cuerda, o haz clic en el aro y luego en la cuerda, a la derecha. Es un armónico, agudo como una campanita.',
   'free.tip3.touch': 'A la izquierda de los aros está tu mano izquierda. Puntea y mantén ahí la cuerda: la nota sube\u00a0(押). Desliza a la derecha: baja\u00a0(ヒ).',
   'free.tip3.mouse': 'A la izquierda de los aros está tu mano izquierda. Puntea y luego mantén ahí la misma cuerda: la nota sube\u00a0(押). Arrastra a la derecha: baja\u00a0(ヒ). Teclas: ↓ hunde, ↑ tira.',
   // ---- the first minute ----

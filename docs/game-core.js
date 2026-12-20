@@ -133,6 +133,8 @@ export function opening(c) { const [from, to] = TUNE[c.id]; return { from, notes
 export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
+// How loud a tap sounds that catches nothing at time t: like the blossom nearest to it. A wrong string is heard as clearly as the right one.
+export const loudAt = (c, t) => c.blossoms.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a, c.blossoms[0] ?? { t: 0, notes: [] }).notes[0]?.vel ?? .62;
 // The left hand bends the string it lies on. A thumb on a small screen may be up to two strings off the golden blossom, a mouse one; on Easy the whole left half counts.
 export const onString = (c, s, at, touch) => at === undefined || c.level === 'easy' || Math.abs(s - at) <= (touch ? 2 : 1);
 export const FREE = 10;      // blossoms for each stray tap that costs nothing

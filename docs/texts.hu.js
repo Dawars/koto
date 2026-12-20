@@ -280,7 +280,7 @@ export default {
   'mark.holdLonger': 'Tartsd tovább',
   'mark.pressSooner': 'Nyomd hamarabb',
   'mark.thisString': 'Ezt a húrt nyomd',
-  'mark.pressAfter': 'Pendítsd, aztán nyomd',
+  'mark.pressAnew': 'Mindig nyomd újra',
   'mark.pushed': '押 Megnyomva',
   'mark.pulled': 'ヒ Meghúzva',
   'mark.perfectRub': 'Tökéletes 擦',
@@ -433,7 +433,7 @@ export default {
   'free.tip1.touch': 'Koppints a húrokra, vagy húzd végig rajtuk az ujjad. Egy húr mentén balra: suhintás. Egy húron cikázva: tremoló.',
   'free.tip1.mouse': 'Kattints a húrokra, húzd végig rajtuk az egeret, vagy használd a billentyűket 1-től ⌫-ig. Egy húr mentén balra: suhintás. Egy húron cikázva: tremoló.',
   'free.tip2.touch': 'A fehér karika a húr közepe: tedd oda az egyik bal ujjad, és jobb oldalt pendítsd meg a húrt. Ez az üveghang, magas és csengő.',
-  'free.tip2.mouse': 'A fehér karika a húr közepe. Tartsd lenyomva a H-t, és üss le egy billentyűt, vagy kattints a karikára, aztán jobb oldalt a húrra. Ez az üveghang, magas és csengő.',
+  'free.tip2.mouse': 'A fehér karika a húr közepe. Tartsd lenyomva a szóközt, és nyomd meg egy húr billentyűjét, vagy kattints a karikára, aztán jobb oldalt a húrra. Ez az üveghang, magas és csengő.',
   'free.tip3.touch': 'A karikáktól balra a bal kezed dolgozik. Pendíts, aztán ott tartsd a húrt: a hang megemelkedik\u00a0(押). Ha jobbra húzod az ujjad, lesüllyed\u00a0(ヒ).',
   'free.tip3.mouse': 'A karikáktól balra a bal kezed dolgozik. Pendíts, aztán ott tartsd lenyomva ugyanazt a húrt: a hang megemelkedik\u00a0(押). Ha jobbra húzod, lesüllyed\u00a0(ヒ). Billentyűvel: ↓ nyomás, ↑ húzás.',
   // ---- the first minute ----

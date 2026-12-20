@@ -280,7 +280,7 @@ const FR = {
   'mark.holdLonger': 'Tiens plus longtemps',
   'mark.pressSooner': 'Enfonce plus tôt',
   'mark.thisString': 'Enfonce cette corde',
-  'mark.pressAfter': 'Pince, puis enfonce',
+  'mark.pressAnew': 'Enfonce à nouveau chaque fois',
   'mark.pushed': '押 Enfoncée',
   'mark.pulled': 'ヒ Tirée',
   'mark.perfectRub': 'Parfait 擦',
@@ -433,7 +433,7 @@ const FR = {
   'free.tip1.touch': 'Touche les cordes ou glisse dessus. Vers la gauche le long d’une corde : un frotté. En zigzag sur une corde : un trémolo.',
   'free.tip1.mouse': 'Clique sur les cordes, glisse dessus, ou prends les touches de 1 à ⌫. Vers la gauche le long d’une corde : un frotté. En zigzag sur une corde : un trémolo.',
   'free.tip2.touch': 'Un anneau blanc marque le milieu de la corde : poses-y un doigt de la main gauche et pince la corde à droite. C’est une harmonique, aiguë comme une clochette.',
-  'free.tip2.mouse': 'Un anneau blanc marque le milieu de la corde. Garde H enfoncée et appuie sur une touche, ou clique sur l’anneau puis sur la corde, à droite. C’est une harmonique, aiguë comme une clochette.',
+  'free.tip2.mouse': 'Un anneau blanc marque le milieu de la corde. Garde la barre d’espace enfoncée et appuie sur la touche d’une corde, ou clique sur l’anneau puis sur la corde, à droite. C’est une harmonique, aiguë comme une clochette.',
   'free.tip3.touch': 'À gauche des anneaux, c’est ta main gauche. Pince, puis tiens là la même corde : la note monte (押). Glisse à droite : elle descend (ヒ).',
   'free.tip3.mouse': 'À gauche des anneaux, c’est ta main gauche. Pince, puis reste appuyé là sur la même corde : la note monte (押). Glisse vers la droite : elle descend (ヒ). Au clavier : ↓ enfonce, ↑ tire.',
   // ---- the first minute ----
