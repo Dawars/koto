@@ -51,7 +51,7 @@ export class KotoEngine {
   // Goes on with only the first K resonances of the list, without a click: for a device that cannot keep up.
   shrink(K) { const was = ['s1', 's2', 'u', 'yp'].map(n => this[n].slice(0, K)), body = { ...this.body, modes: this.modes.slice(0, K) }; this.useBody(body); ['s1', 's2', 'u', 'yp'].forEach((n, i) => this[n].set(was[i])); }
   set(params) {
-    const body = ['mobility', 'bodyQ', 'jointLoss', 'ji', 'footStiff', 'bridgeQ'].some(q => q in params), loss = 'tanDelta' in params || 'stringLoss' in params;
+    const body = ['mobility', 'bodyQ', 'jointLoss', 'ji', 'footStiff', 'bridgeQ'].some(q => q in params), loss = 'tanDelta' in params || 'stringLoss' in params || 'airLoss' in params;
     Object.assign(this.p, params);
     if (body) this.setBody();
     if (loss) for (let s = 0; s < NS; s++) this.tune(s);
@@ -128,7 +128,7 @@ export class KotoEngine {
   tune(s, now = false) {
     const c = waveSpeed(this.bend[s]);
     for (const side of [0, 1]) {
-      const L = side ? GEOM.total - this.L[s] : this.L[s], f = lossFilter(c / (2 * L), this.p.tanDelta, this.fs, this.p.stringLoss), q = stiffFilter(c / (2 * L), L, this.fs, f);
+      const L = side ? GEOM.total - this.L[s] : this.L[s], f = lossFilter(c / (2 * L), this.p.tanDelta, this.fs, this.p.stringLoss, this.p.airLoss), q = stiffFilter(c / (2 * L), L, this.fs, f);
       for (const pol of [0, 1]) {
         const i = side * NP + pol * NS + s;
         this.la[i] = f.a; this.lb[i] = f.b; this.dT[i] = 2 * L / c * this.fs - f.delay - q.delay; this.sa[i] = q.a; this.per[i] = 2 * L / c * this.fs;
