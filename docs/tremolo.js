@@ -58,6 +58,8 @@ function sway(r, a, b, q) {
 // A drawn variant: another manner, other small unevenness, and the hand sways or not.
 export const draw = (rnd = Math.random) => ({ seed: 1 + Math.floor(rnd() * 1e5) / 10, turn: Math.floor(rnd() * 1e4) });
 // The strokes of one tremolo in a song of the game: string, start and length in seconds. Every call draws a variant.
-export const EACH = 0.085; export function roll({ s, t, len, vel = .6, start = 0 }, pick = draw()) {
+// strings: several strings at once, with one finger on each. Every finger keeps its own pace, as fingers do. Each is a little softer, and no left hand sways.
+export const EACH = 0.085, TWO = .76; export function roll({ s, t, len, vel = .6, start = 0, strings }, pick = draw()) {
+  if (strings?.length > 1) return strings.flatMap((s, k) => roll({ s, t: t + k * .02, len: len - k * .02, vel: vel * TWO }, k ? draw() : pick).map(q => ({ ...q, play: { ...q.play, bend: [], held: false } }))).sort((a, b) => a.t - b.t);
   const n = Math.max(LEAST, Math.round(len / EACH)), notes = Array.from({ length: n }, (_, i) => ({ s, t: t + i * len / n, vel, start, curve: [], tech: 'plain', kind: 'trem', next: i < n - 1 ? t + (i + 1) * len / n : Infinity })); return shape({ notes }, pick).notes;
 }
