@@ -50,6 +50,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Sound of a loose pick: a little rattle on every pluck
 - [ ] A bridge can fall while tuning, from the fourth scale on: only after two hard knocks into the neighbour, and one tap stands it up where it was. Never in songs (plan, section 4)
 - [ ] Player feedback: Japanese figures that cheer along as the run grows, like in Taiko no Tatsujin, with clouds (plan, section 6). The petal storm is built, with its test scenes "Long runs"; it still has to be tried on a phone
+- [ ] A gust along a slide that was played well, and a gust that blows the clouds away after a song with 85% in bloom (plan, section 6)
 - [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)
 - [ ] Show and explain the three picks (tsume). The pick flies off as a small prize after a great performance on "Every note", once for each song, never during a song (plan, section 4). The 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`)
 - [ ] Try a real MIDI keyboard (Chrome, Edge or Firefox on a computer): Settings, "Connect a keyboard". Built and tried with a pretend keyboard only: keys by note or 13 white keys in a row, the bend wheel pushes and pulls, and the rings show note names (`docs/midi.js`). Challenge links do not say "with a MIDI keyboard" yet. Best scores stay shared by computer keyboard, touch screen and MIDI keyboard, though the three are not equally hard (decided 2026-12-20)
