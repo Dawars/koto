@@ -49,10 +49,10 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 ## The result of a song
 
 - It fits a phone held sideways without scrolling (390 points high, and 360 with tighter gaps), also after a song with every technique.
-- Numbers come in three groups, never as one long row: the points with the five petals as a flower, one bar for perfect, good and missed, and a technique seal with a ring that fills for each technique the song asked for.
+- Numbers come in three groups, never as one long row: the petals as a flower, with how many are new in large red figures, what each was for, and how many this song and all songs have now; the points with one bar for perfect, good and missed; and a technique seal with a ring that fills for each technique the song asked for.
 - A number stands before its word, the number in ink, the word in the soft colour: "29 wrong taps".
-- New petals are named in red under the title, in place of the usual praise.
-- Two rows of buttons: what to do next, then underlined words for everything else. At most one offer at a time: new skins or a concert, not both. In a window under 355 points the skins wait for the next result.
+- New petals have a red rim in the flower. They stand in place of the usual praise, and everything about petals is in that one box.
+- Two rows of buttons: what to do next, then underlined words for everything else. At most one offer at a time: new skins or a concert, not both. In a window under 386 points the skins wait for the next result, and under 440 points also while there are new petals to show.
 
 ## Lessons
 

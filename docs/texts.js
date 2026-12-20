@@ -338,9 +338,10 @@ export const EN = {
   'done.rolled': 'Tremolos',
   'done.slid': 'Slides',
   'done.rubbed': 'Scrapes',
-  'done.petals': '{n} of 5 petals',
-  'done.petalNew': 'New petal: {what}.',
-  'done.petalsNew': 'New petals: {what}.',
+  'done.petalNew': 'new petal',      // after a large 1
+  'done.petalsNew': 'new petals',      // after a large number
+  'done.petalsHere': 'This song: {n} of 5',
+  'done.petalsAll': 'In all: {n} of {all}',
   'done.looks': '{n} petals to spend. A new look for your koto?',
   'petal.end': 'played through',
   'petal.bloom': '85% in bloom',
@@ -695,7 +696,6 @@ export const EN = {
   'players.others': '{n} others are playing now',
   // ---- below the game ----
   'about.title': 'What you are playing',
-  'about.picture': 'A koto seen from above: thirteen strings, each over its own white bridge',
   'about.left.title': 'Left hand: bend and touch',
   'about.left': 'Pushing a string (押) makes the note rise, and pulling makes it sink. Golden blossoms are pushes, blue ones are pulls. At first the game does both for you. From the song Usagi on, the left half of the screen (the key ↓ on a computer) is your left hand: pluck, then press the same string there and hold. In the settings, “Play with one hand” makes a long press push instead. Otherwise a long press is a long note: hold until the pink tail ends. When the left hand rests lightly in the middle of the string while the right one plucks, a harmonic sounds, a high note like a bell, an octave higher: those are the white blossoms.',
   'about.bridges.title': 'Bridges: tune',
