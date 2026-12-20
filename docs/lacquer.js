@@ -1,4 +1,4 @@
-// The fancy look of the lacquered kotos: a clear, polished coat that mirrors the sky of the scene, and gold dust under it that glitters.
+// The look of the cloth covers (below), and the fancy look of the lacquered kotos: a clear, polished coat that mirrors the sky of the scene, and gold dust under it that glitters.
 // The glitter follows the idea of the sand in the game Journey: every flake lies at its own random angle and flashes only while it throws the light straight into the eye, so few flash at a time, and very brightly. There the player moves; here the light sways, and a ringing string shakes the flakes round it.
 // Written once, in the shader language of WebGPU with a type on every `let`; `glsl` turns it into the one of WebGL for the still koto (still-view.js), where the light stands still. Both call it only for skins with a coat, so plain wood costs nothing more.
 // soft() is the smooth noise of the wood in body-view.js and still-view.js.
@@ -25,6 +25,13 @@ fn heaven(to: vec2f, air: vec3f, lamp: vec3f, way: vec2f) -> vec3f {
   let d: vec2f = vec2f((x - .07 + way.x) / .15, (t - .38 + way.y) / .042); let q: f32 = dot(d, d); let disc: f32 = 1. - smoothstep(.75, 1.15, q);
   let gap: f32 = smoothstep(-.515, -.505, t + .5 * way.y) * (1. - smoothstep(-.50, -.42, t + .5 * way.y)) * smoothstep(.25, .75, soft(vec2f((x + way.x) * 5. + 20., 2.)));
   return air * (.006 + 3.2 * low * low * low * (1. - .8 * min(twig, 1.)) + 1.3 * gap) + lamp * (5.5 * disc + 1.1 * exp(-.30 * q) + .16 * exp(-.010 * q)); }`;
+// Cloth over the right end: a rough plain weave. Each thread is round, dives under the next one and has its own thickness and colour; no polish, only the soft shine of fibres seen from the side. Out: how light the cloth is, and that soft shine.
+export const CLOTH = `
+fn cloth(p: vec3f, n: vec3f, v: vec3f, sun: vec3f) -> vec2f {
+  let side: f32 = 1. - step(.5, abs(n.z)); let s: vec2f = vec2f(p.x + .0006 * soft(vec2f(p.x * 60., p.y * 240.)), mix(p.y, p.z, side) + .0006 * soft(vec2f(p.x * 240., p.y * 60. + 9.))); let q: vec2f = s / .0019; let i: vec2f = floor(q); let f: vec2f = q - i - .5;
+  let far: vec2f = fwidth(q); let seen: f32 = 1. - smoothstep(.30, .85, max(far.x, far.y)); let up: f32 = step(.25, fract((i.x + i.y) * .5)); let round_: f32 = mix(f.y, f.x, up); let along: f32 = mix(f.x, f.y, up); let thread: f32 = rnd(vec2f(mix(i.y, i.x, up), 31. * up + 7.));
+  let tip: vec2f = mix(vec2f(1.1 * along, 1.7 * round_), vec2f(1.7 * round_, 1.1 * along), up) * seen; let m: vec3f = normalize(n + vec3f(tip.x, tip.y * (1. - side), tip.y * side)); let gap: f32 = 1. - seen * (.62 * pow(abs(2. * round_), 4.) + .22 * pow(abs(2. * along), 4.));
+  let worn: f32 = (.80 + .40 * mix(.5, thread, .35 + .65 * seen)) * (.86 + .28 * soft(s * vec2f(150., 420.))) * (.90 + .20 * soft(s * vec2f(34., 30.) + 5.)); return vec2f((.30 + .88 * max(dot(m, sun), 0.)) * gap * worn, .22 * pow(1. - max(dot(n, v), 0.), 3.)); }`;
 export const glsl = s => s.replace(/fn (\w+)\(([^)]*)\) -> (\w+) \{/g, (_, name, args, out) => `${out} ${name}(${args.split(', ').map(a => a.split(': ').reverse().join(' ')).join(', ')}) {`).replace(/\b(?:let|var) (\w+): (\w+) =/g, '$2 $1 =').replace(/\bvec([234])f\b/g, 'vec$1').replace(/\bf32\b/g, 'float').replace(/\batan2\(/g, 'atan(');
 // How the light sways: slow, never quite the same, t in seconds. Out: the sky sideways and up, and how that turns the flash of the flakes.
 export const sway = t => { const x = .10 * Math.sin(t * .31) + .04 * Math.sin(t * .83 + 1), y = .055 * Math.sin(t * .43 + 2) + .02 * Math.sin(t * 1.07); return [x, y, 1.5 * x + .03 * Math.sin(t * 1.7), 2.6 * y + .03 * Math.sin(t * 1.3 + 1)]; };

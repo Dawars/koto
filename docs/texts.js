@@ -437,7 +437,7 @@ export const EN = {
   'dress.wood': 'Wood',
   'dress.ji': 'Bridges',
   'dress.cord': 'Strings',
-  'dress.art': 'Picture at the right end',
+  'dress.art': 'Picture or cloth at the right end',
   'dress.pick': 'Choose a picture',
   'dress.stays': 'It stays on this device.',
   'dress.notPicture': 'That file is not a picture. Choose another',
@@ -449,7 +449,7 @@ export const EN = {
   'wood.flat': 'Flat cut', 'wood.straight': 'Straight grain', 'wood.swirl': 'Swirling grain', 'wood.lacquer': 'Black lacquer', 'wood.red': 'Red lacquer', 'wood.indigo': 'Indigo lacquer', 'wood.gold': 'Gold dust',
   'ji.white': 'White', 'ji.black': 'Black', 'ji.red': 'Red', 'ji.gold': 'Gold',
   'cord.cream': 'Cream', 'cord.gold': 'Gold', 'cord.rose': 'Rose', 'cord.sky': 'Sky blue',
-  'art.none': 'Plain wood', 'art.blossom': 'Blossoms', 'art.waves': 'Waves', 'art.moon': 'Moon', 'art.maple': 'Maple', 'art.fuji': 'Mountain', 'art.wisteria': 'Wisteria', 'art.cranes': 'Cranes', 'art.koi': 'Koi', 'art.own': 'Your picture',
+  'art.none': 'Plain wood', 'art.blossom': 'Blossoms', 'art.waves': 'Waves', 'art.moon': 'Moon', 'art.maple': 'Maple', 'art.fuji': 'Mountain', 'art.wisteria': 'Wisteria', 'art.cranes': 'Cranes', 'art.koi': 'Koi', 'art.hemp': 'Hemp leaf cloth', 'art.arrows': 'Arrow feather cloth', 'art.brocade': 'Gold brocade', 'art.own': 'Your picture',
   // ---- scenes: some songs have their own, and a scene without flowers has its own words ----
   'dress.scene': 'Scene',
   'scene.song': 'As the song',

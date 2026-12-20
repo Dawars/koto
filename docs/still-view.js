@@ -1,6 +1,6 @@
 // The koto as a still picture, drawn once with WebGL whenever the camera, a bridge or its look changes: for browsers without WebGPU and for those too slow for the live vibration.
 // The same shapes, wood, light and picture as in body-view.js (its WGSL "solid" and "grain" in GLSL; change both together). Strings and glow are drawn on top by game-stage.js.
-import { NS, GEOM } from './koto-model.js'; import { JI } from './ji.js'; import { ART, IVORY } from './skins.js'; import { COAT, glsl } from './lacquer.js'; import { seatOf, woodTop, jiShape, BAR, TOPY } from './body-view.js';
+import { NS, GEOM } from './koto-model.js'; import { JI } from './ji.js'; import { ART, IVORY } from './skins.js'; import { COAT, CLOTH, glsl } from './lacquer.js'; import { seatOf, woodTop, jiShape, BAR, TOPY } from './body-view.js';
 const VS = `#version 300 es
 in vec3 x; in vec3 m; in float kind; uniform vec4 skin[7]; uniform mat4 mvp; uniform vec4 q; uniform float twin; out vec3 w; out vec3 n; out vec4 r; out vec3 c;
 void main() { vec3 X = x * vec3(1., 1., twin), m_ = m * vec3(1., 1., twin); w = X; n = m_; r = vec4(x, kind == 0. ? 1. : 0.); c = vec3(.105, .045, .026);
@@ -17,14 +17,14 @@ float grain(vec3 p) {
   float w = fwidth(k), f = fract(k), thin = max(exp(-7. * f), smoothstep(1. - max(1.5 * w, .10), 1., f)), ring = mix(thin, .2, smoothstep(.4, .9, w));
   float q = (p.y * .9 + p.z * .7) * 700., seen = 1. - smoothstep(.35, 1., fwidth(q)), fibre = (soft(vec2(p.x * 7., q)) - .5) * seen;
   return 1.08 - .46 * ring + .13 * fibre + .20 * (soft(vec2(p.x * 2.2, p.y * 9. + 80.)) - .5); }
-${glsl(COAT)}
+${glsl(COAT + CLOTH)}
 void main() {
   if (twin < 0.) { o = vec4(pow(skin[3].xyz * (.45 + .55 * max(dot(normalize(n), normalize(vec3(-.45, .35, -.6))), 0.)), vec3(1. / 2.2)) * .30 * exp(-r.x * 26.) * skin[5].w, 0.); return; }      // a bridge mirrored in the polish
   bool round_ = dot(n, n) > .01; vec3 a = round_ ? normalize(n) : normalize(cross(dFdx(w), dFdy(w))), v = normalize(eye - w); if (dot(a, v) < 0.) a = -a; if (r.w > .5 && a.z > .6) a = normalize(vec3(0., 4.6 * r.y, 1.));
   vec3 sun = normalize(vec3(-.45, .35, .85)); float l = .34 + .75 * max(dot(a, sun), 0.) + .25 * pow(max(dot(a, v), 0.), 3.), lit = round_ ? mix(l, 1.05, .4) : l, shine = pow(max(dot(a, normalize(sun + v)), 0.), 36.) * (round_ ? skin[3].w : skin[1].y * r.w), figure = mix(1., max(1. + (grain(r.xyz) - 1.) * skin[1].x, .2), r.w);
   vec2 at = vec2((skin[2].y - r.x) / (skin[2].y - skin[2].x), .5 + .5 * r.y / skin[2].z); float inside = smoothstep(0., fwidth(at.x) + .004, at.x);
   vec4 pic = texture(art, at) * inside * r.w * skin[1].z; vec3 raw = mix(c, skin[0].xyz, r.w) * figure; vec4 leaf = vec4(0.); if (skin[5].w > 0. && skin[1].w > 0.) { leaf = strewn(r.xyz); raw = mix(raw, gilt(raw, r.xyz, leaf, l), skin[1].w * r.w); } vec3 own = raw * (1. - pic.a) + pic.rgb * mix(1., figure, .2);
-  vec3 seen = own * lit + shine; if (skin[5].w > 0.) { vec3 to = bounce(r.xyz, a, v, skin[5].w * r.w); seen = own * lit * (1. - to.z) + heaven(to.xy, skin[5].xyz, skin[6].xyz, vec2(0.)) * to.z * 2.6 + glitter(lean(leaf, a, v, sun), leaf.z * skin[1].w * r.w * (1. - pic.a)) + shine * (1. - r.w); }
+  vec3 seen = own * lit + shine; if (skin[5].w > 0.) { vec3 to = bounce(r.xyz, a, v, skin[5].w * r.w); seen = own * lit * (1. - to.z) + heaven(to.xy, skin[5].xyz, skin[6].xyz, vec2(0.)) * to.z * 2.6 + glitter(lean(leaf, a, v, sun), leaf.z * skin[1].w * r.w * (1. - pic.a)) + shine * (1. - r.w); } if (skin[2].w > 0.) { vec2 woven = cloth(r.xyz, a, v, sun); seen = mix(seen, pic.rgb * (woven.x + woven.y) + .04 * woven.y, pic.a); }
   o = vec4(pow(seen, vec3(1. / 2.2)), 1.); }`;
 export function stillView(root, { camera }) {
   root.innerHTML = '<div class="vib-stage"><canvas></canvas></div>'; root.classList.add('bare'); const cv = root.querySelector('canvas'), gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' }); if (!gl) { root.replaceChildren(); return null; }
@@ -39,7 +39,7 @@ export function stillView(root, { camera }) {
   const me = {
     lost: false, wake() { dirty = true; },
     lengths(L) { L.forEach((l, s) => { const { x, place } = seatOf(s, l), [y, z] = place(0, 0), [y1, z1] = place(1, 0); seats.set([x, y, z, (z1 - z) / (y1 - y)], 4 * s); }); dirty = true; },
-    skin({ kind = 0, rgb, grain = 1, shine = .04, dust = 0, ji = IVORY, coat = 0, air = [1, .6, .62], lamp = [1, .8, .6] }, art) { S.set([...rgb, kind, grain, shine, art ? 1 : 0, dust, ...ART.x, ART.y, 0, ...ji, 0, 0, 0, 0, ...air, coat, ...lamp, 0]); if (art) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, art); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const d of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, d, gl.CLAMP_TO_EDGE); } dirty = true; },
+    skin({ kind = 0, rgb, grain = 1, shine = .04, dust = 0, ji = IVORY, coat = 0, air = [1, .6, .62], lamp = [1, .8, .6], cloth = 0 }, art) { S.set([...rgb, kind, grain, shine, art ? 1 : 0, dust, ...ART.x, ART.y, cloth, ...ji, 0, 0, 0, 0, ...air, coat, ...lamp, 0]); if (art) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, art); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const d of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, d, gl.CLAMP_TO_EDGE); } dirty = true; },
     frame(W, H, ratio) {                                                         // true when it drew
       const w = Math.round(W * ratio), h = Math.round(H * ratio), { e, m } = camera(W, H); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; dirty = true; } for (let i = 0; i < 16 && !dirty; i++) dirty = Math.abs(m[i] - was[i]) > 1e-6; if (!dirty || me.lost) return false; dirty = false; was.set(m);
       gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(U.mvp, false, m); gl.uniform3fv(U.eye, e); gl.uniform4fv(U.skin, S); const draw = p => { gl.bindVertexArray(p.v); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_INT, 0); };
