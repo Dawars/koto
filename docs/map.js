@@ -15,13 +15,16 @@ const OKINAWA = [[250, 900], [400, 850], [430, 690], [560, 590], [640, 430], [76
 const LAND = {
   north: ['hokkaido', 'honshu 141.8 36.8,140.9 36.85,140.4 37,139.9 37.1,139.4 37.1,139.3 37.6,139.7 38,139.5 38.45,138.8 38.6,138.8 42,142.8 42'],
   edo: ['honshu 139.1 34.6,139.15 35.1,138.95 35.25,138.9 35.6,138.7 35.95,138.4 36.4,138.75 36.9,139.2 37.05,139.9 37.1,140.4 37,140.9 36.85,141.8 36.8,141.4 34.4'],
+  centre: ['honshu 138.95 35.25,138.9 35.6,138.7 35.95,138.4 36.4,138.75 36.9,139.2 37.05,139.4 37.1,139.3 37.6,139.7 38,139.5 38.45,138.8 38.6,136 38.4,135.95 35.65,136.25 35.6,136.45 35.25,136.7 35.15,136.85 35,137.3 34.5,137.3 33.6,139.1 34.2,139.15 35.1'],
   kansai: ['awaji', 'honshu 137.3 34.5,136.85 35,136.7 35.15,136.45 35.25,136.25 35.6,135.95 35.65,135.5 35.4,135.4 36,134.4 36,134.35 35.3,134.25 34.9,134.3 34,134.9 33,137.3 33.3'],
   kyushu: ['kyushu'],
 };
-const SEAT = { north: [142.6, 43.45], edo: [139.75, 36.05], kansai: [135.5, 34.75], kyushu: [130.95, 32.65] }, FUJI = [138.73, 35.3];
+const SEAT = { north: [142.6, 43.45], edo: [139.9, 35.95], kansai: [135.45, 34.7], centre: [137.9, 36.75], kyushu: [130.95, 32.65] }, FUJI = [138.73, 35.3];
 // The emblems, 48 by 48: what stands for a region at a glance.
 const K = '#1d1b3a', line = `fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
 export const EMBLEM = {
+  japan: `${[0, 72, 144, 216, 288].map(a => `<path transform="rotate(${a} 24 25)" d="M24 25C15 20 14 9 20 5L24 9L28 5C34 9 33 20 24 25Z" fill="#f7a5b8" stroke="${K}" stroke-width="1.800" stroke-linejoin="round"/>`).join('')}<circle cx="24" cy="25" r="3.600" fill="#bf2f2a"/>`,
+  centre: `<path d="M3 40L17 13L24 25L31 9L45 40Z" fill="#7f9cc0" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M17 13L11.500 23.500L15.500 22L18 26L22 21.500ZM31 9L25.500 22L29.500 20L32 24L37 21.500Z" fill="#fff"/><path d="M3 41Q14 31 25 37T45 35V42H3Z" fill="#5b9a62" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`,
   edo: `<circle cx="24" cy="19" r="10" fill="#e8574a"/><path d="M5 34Q24 14 43 34L43 39Q24 21 5 39Z" fill="#bf2f2a" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M13 33V26M24 29V19.500M35 33V26M8 28Q24 13 40 28" ${line}/><path d="M6 43q4-3 8 0t8 0 8 0 8 0 4-1" ${line}/>`,
   kansai: `<path d="M24 3V9" ${line}/>${[[9, 7], [16.5, 9], [24, 11], [31.5, 13]].map(([y, w]) => `<path d="M${24 - w * .55} ${y + 3}h${w * 1.1}v5h${-w * 1.1}z" fill="#f6d9a8" stroke="${K}" stroke-width="1.600"/><path d="M${24 - w - 2} ${y + 4}Q${24 - w * .5} ${y + 3} 24 ${y - .5}Q${24 + w * .5} ${y + 3} ${24 + w + 2} ${y + 4}Z" fill="#b5452c" stroke="${K}" stroke-width="1.600" stroke-linejoin="round"/>`).join('')}<path d="M12 43H36" ${line}/>`,
   north: `<g stroke="#2c5a86" stroke-width="2.600" stroke-linecap="round" fill="none">${[0, 60, 120, 180, 240, 300].map(a => `<path transform="rotate(${a} 24 24)" d="M24 24V6M24 12L19.500 8M24 12L28.500 8M24 18L20.500 15M24 18L27.500 15"/>`).join('')}</g>`,
@@ -38,13 +41,13 @@ export function project(W, H, pad = [W * .05, H * .08, H * .1]) {
   const a = W > H ? 50 * Math.PI / 180 : 0, q = all.map(p => flat(p, a)), xs = q.map(p => p[0]), ys = q.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), k = Math.min((W - 2 * pad[0]) / (x1 - x0), (H - pad[1] - pad[2]) / (y1 - y0)), dx = (W - k * (x0 + x1)) / 2, dy = pad[1] + (H - pad[1] - pad[2] - k * (y0 + y1)) / 2;
   return { at: p => { const [x, y] = flat(p, a); return [x * k + dx, y * k + dy]; }, k, a };
 }
-// Where the buttons stand, in points of the window. Okinawa has the lower left corner, the ship the lower right one: there the map is ocean at every size.
+// Where the buttons stand, in points of the window. Okinawa has the lower left corner, the ship the lower right one, and the songs of all Japan the upper edge, or the upper left corner when upright: there the map is ocean at every size.
 export function seats(W, H) {
-  const P = project(W, H), tall = H > W, big = Math.min(W, H) * (tall ? .3 : .42), corner = { x: 0, y: H - big, w: big * 1.25, h: big }, away = tall ? { edo: [10, -24], kansai: [-2, 10], kyushu: [0, -16] } : {}, out = Object.fromEntries(Object.entries(SEAT).map(([id, p]) => { const [x, y] = P.at(p), [dx, dy] = away[id] ?? [0, 0]; return [id, [x + dx, y + dy]]; }));      /* upright the country is small, and the labels need some air */
-  return { P, corner, seats: { ...out, okinawa: [corner.x + corner.w * .46, corner.y + corner.h * .42], sea: tall ? [W * .76, H * .76] : [W * .74, H * .76] } };
+  const P = project(W, H), tall = H > W, big = Math.min(W, H) * (tall ? .3 : .42), corner = { x: 0, y: H - big, w: big * 1.25, h: big }, away = tall ? { edo: [10, -24], kansai: [-2, 10], kyushu: [0, -16], centre: [4, -14] } : {}, out = Object.fromEntries(Object.entries(SEAT).map(([id, p]) => { const [x, y] = P.at(p), [dx, dy] = away[id] ?? [0, 0]; return [id, [x + dx, y + dy]]; }));      /* upright the country is small, and the labels need some air */
+  return { P, corner, seats: { ...out, okinawa: [corner.x + corner.w * .46, corner.y + corner.h * .42], sea: tall ? [W * .76, H * .76] : [W * .74, H * .76], japan: tall ? [W * .27, H * .13] : [W * .61, H * .14] } };
 }
 const smooth = q => { const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], f = p => p.map(v => v.toFixed(1)).join(' '), m = q.map((p, i) => mid(p, q[(i + 1) % q.length])); return `M${f(m.at(-1))}${q.map((p, i) => `Q${f(p)} ${f(m[i])}`).join('')}Z`; };
-const FILL = { north: '#c3d8ef', edo: '#f9bccb', kansai: '#f7cd8e', kyushu: '#e8a48c', okinawa: '#f58f86' }, PAPER = '#f7ecd9';
+const FILL = { centre: '#c4dda6', north: '#c3d8ef', edo: '#f9bccb', kansai: '#f7cd8e', kyushu: '#e8a48c', okinawa: '#f58f86' }, PAPER = '#f7ecd9';
 // Draws the sea and the land. Returns the picture and the seats of the buttons.
 export function draw(W, H) {
   const { P, corner, seats: at } = seats(W, H), path = id => smooth(points(COAST[id]).map(P.at)), edge = `stroke="${K}" stroke-width="1.600" stroke-linejoin="round"`, clips = [], land = [];

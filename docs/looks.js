@@ -1,7 +1,7 @@
 // Scenes: what stands behind the koto, what opens along the top as the player catches notes, what flies off a catch, and the shape of the notes. Cherry blossoms are the usual scene; some songs bring their own.
 // A scene has five parts: sky and hills, one thing that tells the story of the song, what opens (blossoms on a branch, lanterns on a rope, leaves on a vine, fireflies), what flies off (petals, sparks) and the notes (blossoms, round crests).
 // The colours of the techniques stay the same in every scene: gold, violet, white and green.
-export const SONG_SCENE = { usagi: 'moon', kojo: 'castle', hotaru: 'firefly', zuizui: 'kyoto', soran: 'snow', ode: 'ship' };      // a rabbit looks at the full moon; the moon over a ruined castle; the light of fireflies; tea on its way from Uji near Kyoto; the herring fishers of Hokkaido; a ship that brings music from Europe
+export const SONG_SCENE = { usagi: 'moon', kojo: 'castle', hotaru: 'firefly', zuizui: 'kyoto', soran: 'snow', ode: 'ship', tetsudo: 'edo', furusato: 'alps' };      // a rabbit looks at the full moon; the moon over a ruined castle; the light of fireflies; tea on its way from Uji near Kyoto; the herring fishers of Hokkaido; a ship that brings music from Europe; the old city the first train left from; the mountains and rivers of home
 // choice: what the player picked in "Your koto": 'song' follows the song, anything else is that scene for every song.
 // land: the scene of the region whose path is open (REGIONS in progress.js).
 export const sceneOf = (song, choice = 'song', land = null) => SCENES[choice] ? choice : land ?? SONG_SCENE[song] ?? 'sakura';
@@ -75,6 +75,26 @@ function kyoto(c, W, H, rnd, buds) {
   for (let i = 0; i < 15; i++) { const a = W * (i / 14 + (rnd() - .5) * .03), w = (6 + rnd() * 5) * k, h = (3 + rnd() * 2.5) * k, b = H * .366; if (Math.abs(a - x) < 8 * k) continue; shape(c, a, b, 1, ink, [-w, 0], [-w, -h * .6], [-w * 1.2, -h * .55], [-w * .75, -h * 1.15], [w * .75, -h * 1.15], [w * 1.2, -h * .55], [w, -h * .6], [w, 0]); if (i % 2) { c.fillStyle = glow; c.fillRect(a - w * .3, b - h * .45, w * .6, h * .22); } }
   ground(c, W, H, .362, '#33254f', '#120c22'); rope(c, W, H, rnd, buds);
 }
+// Edo: early morning, the mountain far behind the roofs, a red arched bridge over the river
+function edo(c, W, H, rnd, buds) {
+  const u = Math.max(W, 700), k = Math.min(W * .62, H) * .01, x = W * .74, y = H * .365; sky(c, W, H, '#f08a5d', '#f9bd86', '#fdebc8'); const sx = W * .56, sy = H * .25; c.fillStyle = '#fff4d8'; c.beginPath(); c.arc(sx, sy, 7.5 * k, 0, 7); c.fill();
+  const fx = W * .28; shape(c, fx, H * .345, k, '#7487b8', [-38, 0], [-22, -8], [-10, -18], [-5, -23], [5, -23], [10, -18], [22, -8], [38, 0]); shape(c, fx, H * .345, k, '#fffaf2', [-5, -23], [5, -23], [9.6, -18.4], [6, -17], [3, -19], [0, -15.6], [-3, -18.6], [-6, -16.4], [-9.6, -18.4]);
+  c.fillStyle = 'rgba(255,240,214,.75)'; for (const [a, b, w] of [[.2, .315, .16], [.42, .3, .13], [.9, .22, .12]]) { c.beginPath(); c.ellipse(W * a, H * b, W * w, H * .007, 0, 0, 7); c.fill(); } hill(c, W, H, u, H * .345, H * .04, '#b98a94', 2);
+  const ink = '#4a3350'; for (let i = 0; i < 17; i++) { const a = W * (i / 16 + (rnd() - .5) * .03), w = (5 + rnd() * 4) * k, h = (2.6 + rnd() * 2.4) * k, b = H * .356; c.globalAlpha = .92; shape(c, a, b, 1, i % 3 ? ink : '#5f4465', [-w, 0], [-w, -h * .6], [-w * 1.15, -h * .55], [-w * .7, -h * 1.2], [w * .7, -h * 1.2], [w * 1.15, -h * .55], [w, -h * .6], [w, 0]); } c.globalAlpha = 1; ground(c, W, H, .352, '#d99a86', '#3d4a7a'); ripples(c, W, H, rnd, .37, 'rgba(255,236,210,.5)');
+  const arc = (d, t) => [x + d * 24 * k, y + 3 * k - (1 - d * d) * 12 * k + t * k]; c.lineCap = 'butt'; c.strokeStyle = '#5c1f22'; c.lineWidth = 1.5 * k; for (const d of [-.62, -.2, .2, .62]) { const [a, b] = arc(d, 0); c.beginPath(); c.moveTo(a, b); c.lineTo(a, y + 5 * k); c.stroke(); }
+  for (const [t, w, col] of [[0, 2.6, '#b5302b'], [-1.5, .7, '#e9705c'], [-5.4, .9, '#b5302b']]) { c.strokeStyle = col; c.lineWidth = w * k; c.beginPath(); for (let d = -1; d <= 1.001; d += .05) c[d === -1 ? 'moveTo' : 'lineTo'](...arc(d, t)); c.stroke(); } for (let d = -.96; d <= .97; d += .16) { const [a, b] = arc(d, 0); c.fillStyle = '#b5302b'; c.fillRect(a - .4 * k, b - 6 * k, .8 * k, 6 * k); c.fillStyle = '#d9a441'; c.fillRect(a - .6 * k, b - 6.9 * k, 1.2 * k, 1.1 * k); }
+  rope(c, W, H, rnd, buds);
+}
+// the centre: snow on the Alps, green hills, a river between rice fields, and a farmhouse with a steep thatched roof
+function alps(c, W, H, rnd, buds) {
+  const u = Math.max(W, 700), k = Math.min(W * .62, H) * .01, x = W * .76, y = H * .372; sky(c, W, H, '#5fa9d6', '#b5dcea', '#fbf3d6');
+  for (const [p, h] of [[.12, 17], [.34, 22], [.57, 18], [.8, 21], [.97, 15]]) { const a = W * p, b = H * .34, w = h * 1.5; shape(c, a, b, k, '#7f9cc0', [-w, 0], [-w * .5, -h * .52], [-w * .22, -h * .8], [0, -h], [w * .2, -h * .76], [w * .55, -h * .44], [w, 0]); shape(c, a, b, k, '#ffffff', [0, -h], [w * .2, -h * .76], [w * .34, -h * .62], [w * .16, -h * .58], [w * .04, -h * .68], [-w * .1, -h * .54], [-w * .22, -h * .66], [-w * .36, -h * .64], [-w * .22, -h * .8]); }
+  hill(c, W, H, u, H * .335, H * .06, '#6ba36f', 1.2); hill(c, W, H, u, H * .352, H * .045, '#4b8a5c', 3.6); ground(c, W, H, .35, '#8fbf6a', '#2f5d3f');
+  c.lineWidth = 1.4; c.strokeStyle = 'rgba(46,92,58,.4)'; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(0, H * (.365 + i * i * .006)); c.quadraticCurveTo(W * .5, H * (.36 + i * i * .007), W, H * (.368 + i * i * .006)); c.stroke(); }
+  c.fillStyle = '#8fd0e6'; c.beginPath(); c.moveTo(W * .46, H * .351); c.bezierCurveTo(W * .52, H * .37, W * .3, H * .385, W * .36, H * .42); c.lineTo(W * .3, H * .6); c.lineTo(W * .02, H * .6); c.bezierCurveTo(W * .3, H * .43, W * .2, H * .385, W * .45, H * .351); c.fill();
+  for (const [a, q] of [[0, 1], [-25, .62]]) { const X = x + a * k, K = k * q; shape(c, X, y, K, '#e9dcc0', [-9, 0], [-9, -6], [9, -6], [9, 0]); shape(c, X, y, K, '#6f5640', [-12.5, -4.6], [0, -22], [12.5, -4.6]); shape(c, X, y, K, '#8f7154', [-12.5, -4.6], [0, -22], [1.4, -20], [-9.6, -4.6]); c.fillStyle = '#3a2a2a'; c.fillRect(X - 1.6 * K, y - 4.6 * K, 3.2 * K, 4.6 * K); c.fillStyle = '#ffd88a'; for (const d of [-6, 4]) c.fillRect(X + d * K, y - 4.4 * K, 2 * K, 2 * K); }
+  rope(c, W, H, rnd, buds);
+}
 // the north: a cold morning, white mountains behind a steel blue sea, a herring boat with its sail and snow in the air
 function snow(c, W, H, rnd, buds) {
   const k = Math.min(W * .62, H) * .01, x = W * .7, y = H * .362; sky(c, W, H, '#5f7fa8', '#b9cbdd', '#f9dcc9');
@@ -119,6 +139,8 @@ export const SCENES = {
   moon: { words: 'night', back: night, open: lit, note: crest, plain: RED, flake: ['#ffc46b', '#fff3b0', 3.4, 3.4], drift: '#fff0b0', air: [.34, .40, .92], lamp: [.95, .90, .70], ink: '#6d1410' },
   castle: { words: 'castle', back: castle, open: leaf, note: crest, plain: RED, flake: ['#e8743a', '#ffd45e', 8, 5], drift: '#f4b27a', air: [1, .46, .30], lamp: [1, .52, .20], ink: '#6d1410' },
   firefly: { words: 'firefly', back: river, open: firefly, note: crest, plain: BLUE, flake: ['#dcff8a', '#fff3b0', 3.2, 3.2], drift: '#e2ffa0', air: [.24, .52, .66], lamp: [.62, 1, .34], ink: '#14275e' },
+  edo: { words: 'night', back: edo, open: lit, note: crest, plain: RED, flake: ['#ffd9a0', '#fff3b0', 3.4, 3.4], drift: '#ffe9c8', air: [1, .66, .46], lamp: [1, .86, .62], ink: '#6d1410' },
+  alps: { words: 'night', back: alps, open: lit, note: crest, plain: BLUE, flake: ['#eaf7c0', '#fff3b0', 3.4, 3.4], drift: '#f4ffe0', air: [.56, .82, .72], lamp: [1, .94, .74], ink: '#14275e' },
   kyoto: { words: 'night', back: kyoto, open: lit, note: crest, plain: RED, flake: ['#ffc46b', '#fff3b0', 3.4, 3.4], drift: '#ffd9a0', air: [.86, .42, .56], lamp: [1, .72, .42], ink: '#6d1410' },
   snow: { words: 'night', back: snow, open: lit, note: crest, plain: BLUE, flake: ['#ffffff', '#fff3b0', 3.4, 3.4], drift: '#ffffff', air: [.62, .76, .94], lamp: [1, .82, .66], ink: '#14275e' },
   coral: { back: coral, open: hibiscus, note: blossom, flake: ['#ff9a8f', '#ffd45e', 8, 5], drift: '#ffd0c8', air: [.50, .90, .92], lamp: [1, .96, .80], ink: '#7d1630' },

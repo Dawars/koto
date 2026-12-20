@@ -60,7 +60,7 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 ## Your paths
 
 - First a map, then the songs of a region. On a wide screen Japan is turned on its side with the north to the right, lying like the koto; upright, north is up. It is turned, never squeezed, so that its outline stays the one people know. The compass always shows which.
-- A region is one tap: a round plate with its emblem, a ring that fills as its songs are played, its name and "2 of 6". The next one has a red ring. A region without songs is pale and dashed and says so. Land that no path has come to yet is plain paper.
+- A region is one tap: a round plate with its emblem, a ring that fills as its songs are played, its name and "2 of 6". The next one has a red ring. Until the map opens, after three songs, the other regions are pale and say "locked". A region without songs is pale and dashed and says so. Land that no path has come to yet is plain paper.
 - Songs from abroad, and those Japan wrote in the Western way, are a ship on the ocean, never a place in Japan.
 - Each region has its own scene behind its songs, and the map its own emblem for it. Emblems have an ink outline, at most four colours, and must be told apart at 24 points.
 - **A song stands on its path once.** Its harder versions hang below it as strips of paper, and each strip has the seals of the techniques it adds. The panel says it in words: "The same song, now with more to do". Never list a version as if it were another song.
