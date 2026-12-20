@@ -48,7 +48,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
         <div class="go"><button type="button" id="learn" data-t="menu.learn">Learn how</button><button type="button" id="free" data-t="menu.free">Free play</button><button type="button" id="daily" data-t="menu.daily">Keep practicing</button></div>
         <div class="go"><button type="button" id="style" data-t="menu.style">Your koto</button><button type="button" id="setOpen" data-t="menu.settings">Settings</button><button type="button" id="scenesOpen" hidden data-t="menu.scenes">Test scenes</button></div>
         <p class="keys" id="keys" data-t="menu.loading">Loading the game…</p>
-        <p class="keys" id="home" hidden data-t="menu.home">To play in full screen, add the game to your Home Screen: tap Share, then “Add to Home Screen”. If you don’t see Share, hold your finger on the address.</p>
+        <p class="keys" id="home" hidden data-t="menu.home">To play in full screen, turn your phone sideways. Or add the game to your Home Screen: hold your finger on the address, tap Share, then “Add to Home Screen”.</p>
         <p class="keys" id="fell" hidden><span data-t="menu.fell">The browser closed the game by itself last time, so it now runs in a lighter way.</span> <button type="button" id="fullAgain" data-t="menu.fullAgain">Try high quality again</button></p>
         <div id="detailsHere"></div>
         <div class="scales"><p id="scaleText"></p><div id="seals"></div><p id="techText"></p><div id="skills"></div><p id="petalText"></p><button type="button" id="storeOpen" data-t="menu.store">Store</button></div>
@@ -113,11 +113,12 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       <div class="go"><button type="button" class="main" id="delayYes" data-t="delay.fits">It fits</button><button type="button" id="delayEye"></button><button type="button" id="delayNo" data-t="delay.cancel">Cancel</button></div>
     </div>
     <dialog class="toHome" id="toHome" aria-labelledby="toHomeTitle">
-      <h2 id="toHomeTitle" data-t="home.title">Add Koto to your Home Screen</h2>
-      <p class="lead" data-t="home.lead">To play in full screen, add the game to your Home Screen:</p>
+      <h2 id="toHomeTitle" data-t="home.title">Play in full screen</h2>
+      <p class="lead turnIt"><span class="upright" data-t="home.turn">Turn your phone <b>sideways</b>. Safari then hides its bars.</span><span class="sideways" data-t="home.turnBack">Turn your phone <b>upright and back</b>. Safari then hides its bars.</span></p>
+      <p class="lead" data-t="home.lead">Or add the game to your Home Screen:</p>
       <ol>
         <li id="viaSafari" hidden><span><span data-t="home.safari">Open this page in <b>Safari</b>. Other browsers may not be able to add it.</span> <button type="button" id="copyGame" data-t="home.copy">Copy the address</button></span></li>
-        <li><span data-t="home.step1">In Safari, tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5.5v11h13V10H16M12 15V3M8 7l4-4 4 4"/></svg>. If you don’t see it, hold your finger on the <b>address</b>, or tap <b>⋯</b>.</span></li>
+        <li><span class="upright" data-t="home.step1">Hold your finger on the <b>address</b>, then tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5.5v11h13V10H16M12 15V3M8 7l4-4 4 4"/></svg>.</span><span class="sideways" data-t="home.step1b">Tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5.5v11h13V10H16M12 15V3M8 7l4-4 4 4"/></svg> at the top right.</span></li>
         <li><span data-t="home.step2">Choose <b>Add to Home Screen</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>. If you don’t see it, tap <b>View More</b> or scroll down.</span></li>
         <li><span data-t="home.step3">Open <b>Koto</b> from your Home Screen.</span></li>
       </ol>

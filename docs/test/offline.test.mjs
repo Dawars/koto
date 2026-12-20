@@ -25,6 +25,9 @@ function world() {
 // installable: a manifest with what browsers ask for
 { const m = JSON.parse(readFileSync(here('manifest.webmanifest'), 'utf8')), size = f => { const b = readFileSync(here(f)); return b.toString('latin1', 1, 4) === 'PNG' ? `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}` : ''; }, page = readFileSync(here('play.html'), 'utf8');
   ok(m.name && m.short_name.length <= 12 && m.start_url === 'play.html' && m.scope === './' && /fullscreen|standalone/.test(m.display) && m.orientation === 'landscape' && m.background_color && m.theme_color, 'manifest: name, start page, full screen, sideways');
+  const src = readFileSync(here('play.js'), 'utf8'); ok(/\(apple && navigator\.standalone \|\| [^\n]*get\('learned'\) === '1'\) && !keep\.get\('game-scales', ''\) && !keep\.get\('game-first', ''\)/.test(src), 'the game on an iPhone\'s Home Screen does not start with the tutorial again, and nothing saved is overwritten');
+  const look = readFileSync(here('play.css'), 'utf8'); ok(!/(?:body|html)[^{}]*\{[^}]*overflow(?:-y)?:\s*(?:hidden|clip)/.test(look) && /\.playing \{ touch-action: none; \}/.test(look), 'the page behind the game can scroll, or Safari on an iPhone keeps its bars when the phone is turned');
+  ok(/known\.size \? offerHome\(go\) : go\(\)/.test(src) && (src.match(/offerHome\(/g) ?? []).length === 5, 'the Home Screen notice waits until the tutorial is done');
   ok(['192x192', '512x512'].every(s => m.icons.some(i => i.sizes === s && existsSync(here(i.src)) && size(i.src) === s && i.type === 'image/png')), 'manifest: icons of 192 and 512 points are there and have that size');
   ok(/<link rel="manifest" href="manifest\.webmanifest">/.test(page) && /serviceWorker\.register\('sw\.js'\)/.test(readFileSync(here('play.js'), 'utf8')), 'the game page names the manifest and starts the worker'); }
 // a song must start offline even if only the menu was seen: the page asks the worker to keep what a song loads later
