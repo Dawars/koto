@@ -494,6 +494,11 @@ Embers is in the game now, for the live koto and the light version [C]. To switc
 - **It can be turned off** in the settings ("Tune by hand before a song"). Then the button "Auto tuner" shows while tuning, and all bridges slide home by themselves.
 - **Never real money.** Petals come only from playing.
 - **Skins for the koto** since 20 December 2026, built [C]: three woods, four pictures, three bridge and three string colours, 2 to 6 petals each. They can be tried on before buying. Prices and designs are a proposal [J]. All free woods and pictures stay free, and everything in the store together costs 57 of the 70 petals.
+- **The game shows the skins by itself** since 20 December 2026, built [C]. Without this, only players who open the store would find them. The numbers are a proposal [J]:
+  - The first time is the result page where the player has 4 petals to spend. That is after about two songs. Then again after every 6 more petals earned.
+  - It shows up to three skins of different kinds. All can be paid at once, and none is owned already.
+  - A tap puts the skin on the koto. Buying is a second step. "Done" leads back to the result, so "Next" is still there.
+  - It never opens by itself and never blocks "Next". It stays away after a failed try, slow practice, the daily phrase and a challenge.
 - **Later** it could also sell picks and a lacquer picture for each scale.
 
 **Seasons** follow the calendar and change sky and branch, with the same scenes as above. All can be chosen at any time, so nobody misses out. The songs are already here:
@@ -779,6 +784,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A store where petals are spent. First it sells an auto tuner that skips the tuning. This replaces "no shop". Price and rules in section 6 are a proposal |
 | 20 December 2026 | Days in a row are counted, under the name "Keep practicing". Each day has its own phrase that no other day has. This replaces "no streak count" |
 | 20 December 2026 | Skins for "Your koto" are unlocked in the store with petals |
+| 20 December 2026 | Skins are part of the progress: once enough petals are collected, the result of a song offers some. From 4 petals, then after every 6 more, is a proposal |
 | 20 December 2026 | "Practice slowly": any song at a slower speed, built at 60%. It counts for nothing and cannot fail |
 | 20 December 2026 | The separate lesson for the scrape is removed; the warm-up before its first song teaches it |
 | 20 December 2026 | The easier levels give more time to find the right string. The times in section 3 are a proposal |

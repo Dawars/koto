@@ -27,6 +27,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] On a phone, "points" sticks out of its box from 10,000 points on
 - [ ] Try the longer wait of the blossoms with beginners: 0.4 s on Easy, 0.24 s on Normal (`late` in `docs/game-core.js`)
 - [ ] The store sells the auto tuner (10 petals) and 13 skins for the koto (2 to 6 petals). Are the prices right, do the skins look good on a real phone, and what comes next: picks, a picture for each scale? (plan, section 6)
+- [ ] The "Red" bridges look pale pink on the koto, because their shine is strong (`BRIDGES` in `docs/skins.js`). Compare with the small picture in the store
+- [ ] Skins on the result page: is the first time (4 petals) right, and is every 6 petals too often? (`SHOW` in `docs/progress.js`)
 - [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
 - [ ] Try the left hand on a real phone: is the left half of the screen the right place for the thumb, is the lower corner large enough while a harmonic waits, and are 0.35 seconds around the rise of the tail a fair window? Built for fingers, mouse and keys (space pushes, → pulls)
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
