@@ -153,7 +153,7 @@ function rub(id, s, b, x = null, y = 0) { const r = { s, b, x, from: x, far: x, 
 // Takes up the movement that a caught blossom asks for. False: it asks for none of these.
 const partOf = b => b?.rub ?? b?.roll ?? b?.slide; const nearest = (strings, l) => strings.reduce((a, s) => Math.abs(s - l) < Math.abs(a - l) ? s : a); function takeUp(id, b, x = null, y = 0, lane = null) { if (!partOf(b)) return false; const r = rub(id, partOf(b).s, b, x, y); if (b.roll) { if (id === 'keys') r.strings = b.roll.strings; else r.s = nearest(b.roll.strings, lane ?? b.roll.s); } if (b.slide) r.seen = new Set([b.slide.s]); return true; }
 // ---- the slide (流し爪): across the strings ----
-// On an orange blossom: touch its first string in time, then run over the strings along the ribbon. Every string sounds when the finger crosses it, so the hand sets the pace. Most of the strings give the extra points, and none of them is ever a wrong tap. On a keyboard: ↑ or ↓, and the koto plays the rest, or the keys of the strings one after the other.
+// On an orange blossom: touch its first string in time, then run over the strings along the ribbon. Every string sounds when the finger crosses it, so the hand sets the pace. Most of the strings give the extra points, and none of them is ever a wrong tap. On a keyboard: the keys of the strings one after the other, like a finger that runs across the koto.
 const slideSound = (b, s, force = 1) => { handL.plain(s); const all = b.slide.strings, i = all.indexOf(s); sound.later({ type: 'press', s, semis: 0, time: .006 }); sound.later({ type: 'pluck', s, vel: Math.min(.9, b.notes[0].vel * slideForce(i, all.length) * force), opt: {} }); ring(s); };
 function slideHit(r, s, force) {
   const b = r.b, g = st.game; if (!b.slide.strings.includes(s) || r.seen.size === 1 && r.seen.has(s)) return; r.seen.add(s); slideSound(b, s, force);
@@ -162,10 +162,6 @@ function slideHit(r, s, force) {
 function slideTo(r, x, y, ms) { const v = Math.abs(y - r.y) / Math.max(1, ms - r.t), hit = stage.rows(Math.max(GEOM.headX + .01, stage.alongAt(x))).flatMap((q, s) => (q - r.y) * (q - y) < 0 ? [s] : []); if (y < r.y) hit.reverse(); r.y = y; r.t = ms; hit.forEach(s => { if (s === r.hit && ms - r.hitAt < 150) return; r.hit = s; r.hitAt = ms; slideHit(r, s, Math.min(1.3, .75 + .35 * v)); }); }      // the strings are not quite level, so a finger can cross the same one twice
 const sliding = () => { const r = rubs.get('keys'), B = r?.b?.slide; return B && now() < r.b.t + B.end + 1.5 * st.game.c.speed ? r : null; };
 function slideKey(l) { const r = sliding(), g = st.game; if (!r || r.seen.has(l) || !r.b.slide.strings.includes(l) || g.c.blossoms.some(b => b.lane === l && !b.state && g.due(b, now()))) return false; slideHit(r, l); return true; }
-function slideArrow(dir, again) {
-  let r = sliding(); if (!r) { if (again) return false; const g = st.game, t = now(), b = g.c.blossoms.find(b => b.slide?.dir === dir && !b.state && g.due(b, t)); if (!b || tap(b.lane) !== b) return false; takeUp('keys', b); r = rubs.get('keys'); } if (r.b.slide.dir !== dir) return false; if (r.runs) return true; r.runs = true;
-  const left = r.b.slide.strings.filter(s => !r.seen.has(s)), each = r.b.slide.end / r.b.slide.strings.length / st.game.c.speed * 1000; left.forEach((s, i) => setTimeout(() => { if (rubs.get('keys') === r && !r.seen.has(s)) slideHit(r, s); }, (i + 1) * each)); return true;
-}
 function swiped(id) { const b = rubs.get(id).b, g = st.game; rubs.delete(id); if (!g || !stage.holding.has(b) || !g.held(b)) return; pluck(b.notes, g.c.speed); stage.burst(b.rub.s, b.state, tr(b.state === 'perfect' ? 'mark.perfectRub' : 'mark.goodRub')); score(); }
 function turn(r, dir, ms) { r.dir = dir; r.began = ms; }
 function rubTo(id, r, x, ms) {      // free play: left scrapes, and turning back at once makes a tremolo
@@ -329,7 +325,6 @@ addEventListener('keydown', e => {
   if (st.mode === 'play' && st.pick && now() > st.game.c.seconds) { if (e.target === document.body || CODES.includes(e.code)) { e.preventDefault(); if (!e.repeat) st.pick.tap(); } return; }
   if (st.mode === 'tune') { if ((e.code === 'Enter' || e.code === 'Space') && st.tuner.up()) { e.preventDefault(); return; } const d = { ArrowLeft: -1, ArrowRight: 1 }[e.code]; if (d) { e.preventDefault(); st.tuner.cents(d * (e.repeat ? 4 : 3)); } else if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); st.tuner.again(); } else if (e.code === 'Enter' && e.target === document.body) { e.preventDefault(); st.tuner.claim(); } return; }
   if (st.mode === 'play' && spaceOf(e)) { e.preventDefault(); if (!e.repeat && !st.auto && twoHands() && asks(st.game.c, 'bell')) rest(e.code, null, bellAhead()); return; }      // space, the left hand for the white blossoms: it may come down at any time and stay down
-  { const dir = { ArrowUp: -1, ArrowDown: 1 }[e.code]; if (dir && st.mode === 'play' && !st.auto && slideArrow(dir, e.repeat)) { e.preventDefault(); return; } }      // ↑ and ↓ are the left hand, unless a slide is due
   if (st.mode === 'play' && (e.code === 'ArrowDown' || e.code === 'ArrowUp')) e.preventDefault();      // they never scroll the page during a song
   const bends = { ArrowDown: 'push', ArrowUp: 'pull' }[e.code]; if (bends && lefty()) { if (!e.repeat) handL.press(e.code, bends); return; }
   const way = { ArrowLeft: -1, ArrowRight: 1 }[e.code]; if (way && st.mode !== 'scene' && (st.mode === 'play' && !st.auto || loose())) { e.preventDefault(); if (!e.repeat) rubKey(way); return; }
