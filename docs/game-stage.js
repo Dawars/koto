@@ -51,6 +51,20 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
   // heat: how often points count now, 1 to 4. The higher, the more petals are golden.
   A.heat = 1; const petal = (x, y, wide, up, more, gold, t = performance.now(), life = 1) => A.petals.push({ x, y, vx: (Math.random() - .5) * wide, vy: up + Math.random() * more, a: Math.random() * 7, w: (Math.random() - .5) * 9, t, life, c: LOOK.flake[gold ? 1 : 0] });
   // A long run: light runs along all strings from the rings to the far end, petals fly up, and the number stands where the blossoms are still far away. With less motion only the number.
+  // an orange ribbon along a line of points, with arrows that run the way the hand goes: the picture of a slide, in songs and in the lessons
+  const band = (pts, w, on, alpha, ms) => {
+      const run = () => { o.beginPath(); pts.forEach((q, i) => i ? o.lineTo(...q) : o.moveTo(...q)); };
+      o.lineCap = o.lineJoin = 'round'; o.globalAlpha = alpha; run(); o.strokeStyle = on ? '#fff' : '#7a2a08'; o.lineWidth = w * .62 + 5; o.stroke(); run(); o.strokeStyle = on ? '#ff7d22' : '#ffb27a'; o.lineWidth = w * .62; o.stroke();
+      const far = [0]; for (let i = 1; i < pts.length; i++) far.push(far[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const step = w * 1.15, c = w * .2, move = calm.matches ? .5 : ms / 700 % 1; o.strokeStyle = on ? '#fff' : '#7a2a08'; o.lineWidth = Math.max(2, w * .12); let i = 1;
+      for (let d = w * .7 + move * step; d < far.at(-1) - c; d += step) { while (far[i] < d) i++; const [ax, ay] = pts[i - 1], [bx, by] = pts[i], L = far[i] - far[i - 1], u = (bx - ax) / L, v = (by - ay) / L, x = ax + u * (d - far[i - 1]), y = ay + v * (d - far[i - 1]); o.beginPath(); o.moveTo(x - u * c - v * c, y - v * c + u * c); o.lineTo(x + u * c * .5, y + v * c * .5); o.lineTo(x - u * c + v * c, y - v * c - u * c); o.stroke(); } o.globalAlpha = 1;
+  };
+  // For the first lessons, where no blossom shows the way. showTap: a ring that beats on one string. showSlide: the ribbon from the nearest string to the farthest, just left of the rings so that their numbers stay readable, and a fingertip that runs along it until the player's own hand is on the strings (busy).
+  const unit = () => { const r = A.rows(RING), gap = (r[12] - r[0]) / 12; return Math.min(34, gap * .92) * (A.look.s < 900 ? Math.max(.55, A.look.s / 900) : 1); }, tip = (x, y, r) => { o.beginPath(); o.arc(x, y, r, 0, 7); o.fillStyle = '#fff7ee'; o.fill(); o.lineWidth = 3; o.strokeStyle = '#1d1b3a'; o.stroke(); };
+  A.showTap = (ms, s) => { const [x, y] = A.at(s, RING), w = Math.max(17, unit() * .85), q = calm.matches ? .35 : ms / 1300 % 1; o.save(); for (const [c, l] of [['#1d1b3a', 8], ['#ffb27a', 4.5]]) { o.globalAlpha = 1 - q * q; o.strokeStyle = c; o.lineWidth = l; o.beginPath(); o.arc(x, y, w * (1 + .8 * q), 0, 7); o.stroke(); } o.restore(); };
+  A.showSlide = (ms, busy) => {
+    const w = Math.max(20, unit()), pts = Array.from({ length: NS }, (_, i) => { const [x, y] = A.at(NS - 1 - i, RING); return [x - 34 - w * .6, y]; }); o.save(); band(pts, w, busy, .92, ms);
+    if (!busy) { const q = calm.matches ? 0 : Math.min(1, (ms / 2300 % 1) * 1.45), k = (q * q * (3 - 2 * q)) * (NS - 1), i = Math.min(NS - 2, Math.floor(k)), f = k - i; tip(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f, w * .62); } o.restore();
+  };
   let cheered = null; A.cheer = (title, line, times) => { cheered = { title, line, times, t: performance.now() }; if (calm.matches) return; for (let s = 0; s < NS; s++) { const [x, y] = A.at(s, RING); for (let i = 0; i < 1 + times; i++) petal(x, y, 620, -90, -330, i < times - 1, undefined, 1.5); } };
   A.shower = () => { if (!calm.matches) for (let i = 0; i < 90; i++) petal(Math.random() * A.W, -20 - Math.random() * A.H * .6, 120, 30, 90, i % 3 === 0, undefined, 3.2); };
   Object.defineProperty(A, 'cheering', { get: () => !!cheered });
@@ -126,10 +140,8 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
     };
     // slide: an orange ribbon across the strings. It lies aslant, because each string sounds a little after the one before, and arrows run the way the hand goes
     const ribbon = (b, from) => {
-      const B = b.slide, on = A.holding.has(b), w = size * small, near = on ? 1 : Math.min(1, (SPAN + .3 - from) * 4), z = (b.t - P.t) / P.speed, pts = B.strings.map((s, i, all) => A.at(s, Math.max(.005, RING + pace * Math.max(Math.min(from, 0), z + B.end * slideTime(i / (all.length - 1)) / P.speed)))), run = () => { o.beginPath(); pts.forEach((q, i) => i ? o.lineTo(...q) : o.moveTo(...q)); };
-      o.lineCap = o.lineJoin = 'round'; o.globalAlpha = (b.state === 'missed' ? .3 : .9) * near; run(); o.strokeStyle = on ? '#fff' : '#7a2a08'; o.lineWidth = w * .62 + 5; o.stroke(); run(); o.strokeStyle = on ? '#ff7d22' : '#ffb27a'; o.lineWidth = w * .62; o.stroke();
-      const far = [0]; for (let i = 1; i < pts.length; i++) far.push(far[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const step = w * 1.15, c = w * .2, move = calm.matches ? .5 : ms / 700 % 1; o.strokeStyle = on ? '#fff' : '#7a2a08'; o.lineWidth = Math.max(2, w * .12); let i = 1;
-      for (let d = w * .7 + move * step; d < far.at(-1) - c; d += step) { while (far[i] < d) i++; const [ax, ay] = pts[i - 1], [bx, by] = pts[i], L = far[i] - far[i - 1], u = (bx - ax) / L, v = (by - ay) / L, x = ax + u * (d - far[i - 1]), y = ay + v * (d - far[i - 1]); o.beginPath(); o.moveTo(x - u * c - v * c, y - v * c + u * c); o.lineTo(x + u * c * .5, y + v * c * .5); o.lineTo(x - u * c + v * c, y - v * c - u * c); o.stroke(); } o.globalAlpha = 1;
+      const B = b.slide, on = A.holding.has(b), w = size * small, near = on ? 1 : Math.min(1, (SPAN + .3 - from) * 4), z = (b.t - P.t) / P.speed, pts = B.strings.map((s, i, all) => A.at(s, Math.max(.005, RING + pace * Math.max(Math.min(from, 0), z + B.end * slideTime(i / (all.length - 1)) / P.speed))));
+      band(pts, w, on, (b.state === 'missed' ? .3 : .9) * near, ms);
     };
     // tremolo: a green zigzag along the string, as long as it lasts. With two fingers: one on each string
     const zigzag = (b, from, s = null) => {

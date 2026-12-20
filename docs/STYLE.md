@@ -53,6 +53,10 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 - New petals are named in red under the title, in place of the usual praise.
 - Two rows of buttons: what to do next, then underlined words for everything else. At most one offer at a time: new skins or a concert, not both. In a window under 355 points the skins wait for the next result.
 
+## Lessons
+
+- A movement is shown, not only said: the orange ribbon with a fingertip running along it for a slide, a beating ring for a tap (`showSlide`, `showTap` in `game-stage.js`). The picture stands beside the rings, so that their numbers stay readable, and the fingertip goes as soon as the player's own hand is on the strings.
+
 ## Your paths
 
 - First a map, then the songs of a region. On a wide screen Japan is turned on its side with the north to the right, lying like the koto; upright, north is up. It is turned, never squeezed, so that its outline stays the one people know. The compass always shows which.
