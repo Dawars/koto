@@ -51,7 +51,7 @@ export default {
   'part.first': 'Primeras flores',
   'part.left': 'La mano izquierda',
   'part.two': 'Dos a la vez',
-  'part.light': 'Un toque ligero',
+  'part.light': 'Toque ligero',
   'part.rough': 'Siseo y temblor',
   'part.all': 'Todo lo que sabes',
   'part.done': '¡Parte {n} de {all} terminada!',
