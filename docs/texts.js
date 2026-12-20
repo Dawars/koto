@@ -152,6 +152,13 @@ export const EN = {
   'tech.new': 'New technique!',
   'tech.yours': 'Your techniques',
   'tech.try': 'Try it',
+  'ready.news': 'Where you were',
+  'ready.name': '{title}, {level}',
+  'ready.song': 'The page was loaded again, so the song starts from its beginning. That keeps the points fair.',
+  'ready.listen': 'The page was loaded again. The koto plays the song from its beginning.',
+  'ready.other': 'The page was loaded again. A browser lets sound start only after a tap.',
+  'ready.start': 'Start the song',
+  'ready.go': 'Go on',
   'menu.techs': 'Techniques tried: {n} of {all}. A blue seal is a way of playing.',
   'menu.noTech': 'Not tried yet',
   // ---- tuning: each string stands on a bridge, and sliding it sets the note. The one to tune has a circle around it; do not call it white, because skins change its colour ----

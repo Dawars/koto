@@ -1,4 +1,4 @@
-import { createSound, meshFile, loadMesh } from './sound.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js';
+import { createSound, meshFile, loadMesh } from './sound.js'; import { choices } from './places.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js';
 import { NS, GEOM, DEFAULTS, TUNINGS, tuningLengths, lengthFor, freqFor, sketchBody, meshBody, admittanceCurve } from './koto-model.js';
 await loadMesh();
 
@@ -235,4 +235,5 @@ fillPicker($('koto-pick'), await loadKotos(), k => { base = { ...DEFAULTS, ...k.
 function layout() { [W, H] = fit(cv, g); paintWood(); drawPlot(); }
 watchKeys(CAPS, { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } }, changed: () => buttons.forEach((_, s) => label(s)) });
 for (let s = 0; s < NS; s++) label(s); select(6); new ResizeObserver(layout).observe(cv); layout(); draw();
+choices({ tuning: $('tuning'), tech: document.querySelectorAll('input[name=tech]'), path: document.querySelectorAll('input[name=path]'), body: document.querySelectorAll('input[name=body]') });      // tuning, technique, string path and body stand in the address, so a refresh keeps them (places.js)
 window.koto = { vib, state, send, sound, get ctx() { return sound.ctx; }, get node() { return sound.node; } };   // for testing in the console

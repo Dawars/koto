@@ -1,5 +1,5 @@
 // The tatami room: drawing, first echoes and listening. Geometry from room/camera.py, sound from room-sound.js.
-import { createSound, meshFile, loadMesh } from './sound.js'; import { NS, DEFAULTS, tuningLengths } from './koto-model.js'; import { loadKotos, fillPicker } from './kotos.js'; import { TATAMI, roomEcho, bounces } from './room-sound.js';
+import { createSound, meshFile, loadMesh } from './sound.js'; import { choices } from './places.js'; import { NS, DEFAULTS, tuningLengths } from './koto-model.js'; import { loadKotos, fillPicker } from './kotos.js'; import { TATAMI, roomEcho, bounces } from './room-sound.js';
 await loadMesh();
 const $ = id => document.getElementById(id), room = { ...TATAMI }, L = tuningLengths('hirajoshi'), params = { ...DEFAULTS }, say = t => { $('state').textContent = t; };
 const sound = createSound({ start: () => ({ lengths: L, body: meshFile ? 'mesh' : 'sketch', params, volume: +$('volume').value }), onerror: say });
@@ -64,3 +64,4 @@ const turn = (dx, dy) => { if (view.mode !== 'out') pick('out'); view.az -= dx; 
 let drag = null; cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', e => { if (!drag) return; turn((e.clientX - drag[0]) * .008, (e.clientY - drag[1]) * .006); drag = [e.clientX, e.clientY]; }); for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => { drag = null; });
 cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .001)); }, { passive: false }); cv.addEventListener('keydown', e => { const k = { ArrowLeft: [.1, 0], ArrowRight: [-.1, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key]; if (k) { e.preventDefault(); turn(...k); } else if (e.key === '+' || e.key === '=') zoom(.9); else if (e.key === '-') zoom(1.1); });
 new ResizeObserver(draw).observe(cv); show();
+choices({ W: $('W'), D: $('D'), H: $('H'), soft: $('soft'), cam: document.querySelectorAll('input[name=cam]'), rays: $('rays'), on: $('on') });      // the room as it is set and the view stand in the address, so a refresh keeps them (places.js)
