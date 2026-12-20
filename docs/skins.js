@@ -1,15 +1,15 @@
 // How the player's koto looks: the wood, a picture on its right end, the bridges and the strings. Some are bought with petals in the store: those with a price in GOODS (progress.js), the others are free. Everything is drawn here; a player's own picture stays in their browser.
 import { jiCurve } from './ji-shape.js';
 export const ART = { W: 352, H: 1024, x: [.003, .077], y: .113 };               // picture in pixels, and where it lies: metres from the right end, half its width across
-// kind: how the board is cut from the log. grain: how strong the figure is. shine: polish. dust: gold flakes strewn into the lacquer.
+// kind: how the board is cut from the log. grain: how strong the figure is. shine: polish. coat: a polished coat that mirrors the sky (lacquer.js). dust: gold flakes strewn into the lacquer.
 export const WOODS = {
   flat: { name: 'Flat cut', kind: 0, rgb: [.27, .118, .046], grain: 1, shine: .04, swatch: 'repeating-radial-gradient(ellipse 60% 26% at 10% 50%, #a9703f 0 5px, #7e4c28 6px 7px)' },
   straight: { name: 'Straight grain', kind: 1, rgb: [.36, .185, .080], grain: .9, shine: .04, swatch: 'repeating-linear-gradient(#bf8a55 0 4px, #98673a 5px 6px)' },
   swirl: { name: 'Swirling grain', kind: 2, rgb: [.25, .085, .032], grain: 1.15, shine: .07, swatch: 'repeating-radial-gradient(circle at 30% 60%, #9c5a30 0 4px, #6d3719 5px 6px)' },
-  lacquer: { name: 'Black lacquer', kind: 0, rgb: [.014, .011, .013], grain: .35, shine: .17, swatch: 'linear-gradient(160deg, #57505a 0 8%, #17131a 30% 100%)' },
-  red: { name: 'Red lacquer', kind: 0, rgb: [.30, .022, .016], grain: .3, shine: .20, swatch: 'linear-gradient(160deg, #e58a78 0 8%, #9c2a20 30% 100%)' },
-  indigo: { name: 'Indigo lacquer', kind: 0, rgb: [.014, .034, .115], grain: .35, shine: .20, swatch: 'linear-gradient(160deg, #7f93c4 0 8%, #1f3566 30% 100%)' },
-  gold: { name: 'Gold dust', kind: 0, rgb: [.020, .012, .010], grain: .25, shine: .20, dust: 1, swatch: 'radial-gradient(circle at 30% 30%, #f7dc96 0 1px, transparent 1.6px) 0 0/9px 11px, radial-gradient(circle at 70% 60%, #d9a441 0 1.2px, transparent 1.8px) 3px 4px/13px 9px, #1d1412' },
+  lacquer: { name: 'Black lacquer', kind: 0, rgb: [.0065, .0048, .0062], grain: .35, shine: .17, coat: 1, swatch: 'linear-gradient(160deg, #57505a 0 8%, #17131a 30% 100%)' },
+  red: { name: 'Red lacquer', kind: 0, rgb: [.27, .014, .010], grain: .3, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #e58a78 0 8%, #9c2a20 30% 100%)' },
+  indigo: { name: 'Indigo lacquer', kind: 0, rgb: [.014, .034, .115], grain: .35, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #7f93c4 0 8%, #1f3566 30% 100%)' },
+  gold: { name: 'Gold dust', kind: 0, rgb: [.011, .0058, .0045], grain: .25, shine: .20, coat: 1, dust: 1, swatch: 'radial-gradient(circle at 30% 30%, #f7dc96 0 1px, transparent 1.6px) 0 0/9px 11px, radial-gradient(circle at 70% 60%, #d9a441 0 1.2px, transparent 1.8px) 3px 4px/13px 9px, #1d1412' },
 };
 // The bridges (ji): colour and shine. Strings: their colour on the screen, always a light one, because the strings have to stand out on every wood.
 export const IVORY = [.86, .82, .73, .14];
