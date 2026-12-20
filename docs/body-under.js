@@ -1,6 +1,6 @@
 // What the close-up photos show under the koto and at its right end: the rims of the two sound holes, the carved zigzag (ayasugi) seen through them, the bars inside, the strips the left end stands on, the plates for the legs and the mouth.
 // Only for the 3D view that can be turned round; the game never looks from below. Everything moves with the closest point of the outer wood, like the bricks of body-inside.js.
-import { TOPY, woodTop } from './body-view.js';
+import { TOPY, woodTop } from './body-view.js'; import { tail } from './tail.js';
 
 const LEN = 1.82, base = x => .025 * (1 - (2 * x / LEN - 1) ** 2), half = x => TOPY(x) / 8, wall = x => .11 * TOPY(x);
 // Traced from the photos, the same numbers as HOLES in body_fem/koto_fem.py: x of both ends, half width, then share of the length -> share of the half width.
@@ -22,6 +22,7 @@ struct B_ { @builtin(position) p: vec4f, @location(0) w: vec3f, @location(1) n: 
     n = normalize(n + vec3f(.55, .40 * sign(fract(i.x.y / .028) - .5), 0.) * (f - .5) * sharp); c = vec3f(.46, .31, .15) * (.72 + .42 * cut); dim = .62; gloss = 0.; }
   if (i.kind > 1.5 && i.kind < 2.5) { c = vec3f(.34, .22, .11) * figure; dim = .8; gloss = 0.; }                                                                          // 2: bars and walls of plain paulownia
   if (i.kind > 2.5) { c = vec3f(.016, .009, .007); gloss = 0.; }                // 3: deep shadow
+  if (i.kind > 3.5) { let k = u32(i.kind - 3.5); c = select(TONES[k], skin[4].xyz * .74, k == 1u); gloss = .05; }                                                              // from 4: the colours of tail.js
   let sun = normalize(vec3f(-.45, .35, .85)); let l = .40 + .60 * max(dot(n, sun), 0.) + .45 * pow(max(dot(n, v), 0.), 2.);
   return vec4f(pow(c * l * dim + gloss * pow(max(dot(n, v), 0.), 24.) * .35, vec3f(1. / 2.2)), 1.); }`;
 
@@ -68,6 +69,11 @@ export function under(X) {
   const rim = (y, d) => { const Y = half(0) - d; return [y * Y, Math.max(.001, woodTop(0, y * half(0)) - d)]; }, N = 24; for (let i = 0; i < N; i++) { const a = 2 * i / N - 1, b = 2 * (i + 1) / N - 1, x = -.0006, [y0, z0] = rim(a, 0), [y1, z1] = rim(b, 0), [Y0, Z0] = rim(a, .009), [Y1, Z1] = rim(b, .009); quad([x, y0, z0], [x, y1, z1], [x, Y1, Z1], [x, Y0, Z0], 0); quad([x, y0, 0], [x, y1, 0], [x, Y1, .009], [x, Y0, .009], 0); quad([x, Y0, .009], [x, Y1, .009], [x, Y1, Z1], [x, Y0, Z0], 3); }      // the mouth at the right end
   for (const s of [-1, 1]) quad([-.0006, s * half(0), 0], [-.0006, s * (half(0) - .009), .009], [-.0006, ...rim(s, .009)], [-.0006, ...rim(s, 0)], 0);
 
+  return records(X, P, K);
+}
+// What lies on the left end (tail.js), in the same form.
+export function above(X) { const { at, idx, tone } = tail(), P = [], K = []; for (let i = 0; i < idx.length; i += 3) { const [a, b, c] = [0, 1, 2].map(j => at[idx[i + j]]), u = b.map((v, k) => v - a[k]), w = c.map((v, k) => v - a[k]), q = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...q) || 1, n = q.map(v => v / l); for (const p of [a, b, c]) { P.push([p, l > 1e-12 ? n : [0, 0, 1]]); K.push(4 + tone[idx[i]]); } } return records(X, P, K); }
+function records(X, P, K) {
   const seen = new Map(), near = ([x, y, z]) => { const k = `${x.toFixed(4)} ${y.toFixed(4)} ${z.toFixed(4)}`; let b = seen.get(k); if (b === undefined) { let m = 1e9; for (let i = 0; i < X.length; i += 3) { const d = (X[i] - x) ** 2 + (X[i + 1] - y) ** 2 + (X[i + 2] - z) ** 2; if (d < m) { m = d; b = i / 3; } } seen.set(k, b); } return b; };
   const d = new Float32Array(8 * P.length), u = new Uint32Array(d.buffer); P.forEach(([p, n], i) => { d.set([...p, ...n, 0, K[i]], 8 * i); u[8 * i + 6] = near(p); }); return { data: d, count: P.length };
 }
