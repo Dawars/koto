@@ -92,11 +92,14 @@ export function addSakura(p) {
 export const rubOf = n => n.tech === 'rub' ? { s: n.s, end: .3 } : null;      // end: how long its blossom is. The scrape itself is over in a tenth of a second
 export const rollOf = n => n.tech === 'tremolo' ? { s: n.s, end: n.len, need: Math.min(.6 * n.len, 1.6) } : null;      // how long it lasts, and how long the player has to keep the zigzag going
 export const pushOf = n => { if (n.tech !== 'push' || n.start) return null; const up = Math.max(...n.curve.map(q => q[1])); return up > 0 ? { s: n.s, up, rise: n.curve.filter(q => q[1] === 0 && q[0] < n.curve.find(q => q[1] >= up * .9)[0]).at(-1)?.[0] ?? 0, end: Math.min(n.curve.filter(q => q[1] > 0).at(-1)[0], n.next - n.t - .1) } : null; };
+// A note the player pulls (ヒ): the string, how many half tones it sinks (below zero), when the pull starts and how long to hold, in seconds of song time after the pluck.
+export const pullOf = n => { if (n.tech !== 'pull' || n.start || !n.curve?.length) return null; const down = Math.min(...n.curve.map(q => q[1])); if (!(down < 0)) return null; const low = n.curve.filter(q => q[1] < 0); return { s: n.s, down, rise: n.curve.filter(q => q[1] === 0 && q[0] < low[0][0]).at(-1)?.[0] ?? 0, end: Math.min(low.at(-1)[0], (n.next ?? 1e9) - n.t - .1) }; };
 // A long note: the string, and how long the finger stays down, in seconds of song time. `until`: when the hand is needed elsewhere.
 const longOf = (n, quarter, until) => ({ s: n.s, end: Math.min(n.t + n.beats * quarter, n.next ?? 1e9, until) - n.t - .12 });
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
-// one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest. Only here a long press pushes the string (押). Otherwise the koto pushes by itself, and a long press is a long note.
-export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more, rolls = LEVELS[level].more) {      // rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
+// one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest. Only here a long press pushes the string (押). Otherwise a long press is a long note.
+// left: the player's left hand pushes, and from Normal on pulls too (ヒ): the right hand plucks, then the left side of the screen or the space bar bends the note. Without it the koto bends by itself.
+export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more, rolls = LEVELS[level].more, left = false) {      // rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
   const V = LEVELS[level], q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = [], rubs = q.notes.filter(n => n.tech === 'rub'), trems = q.notes.filter(n => n.tech === 'tremolo'); let last = -9;
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
   if (rolls) mine.push(...trems.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, roll: rollOf(n) }))); else auto.push(...trems);
@@ -105,13 +108,13 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   const key = n => q.tuning.strings[n.s];
   for (const g of groups) {
     g.notes.sort((a, b) => key(b) - key(a)); const tune = g.notes.filter(n => !n.low); if (busy(g.t) || g.t - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
-    last = g.t; const take = one && g.notes.length ? [tune[0] ?? g.notes[0]] : V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: one ? pushOf(n) : null, bell: n.tech === 'harmonic' })));
+    last = g.t; const take = one && g.notes.length ? [tune[0] ?? g.notes[0]] : V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: one || left ? pushOf(n) : null, pull: left && !one && V.more ? pullOf(n) : null, bell: n.tech === 'harmonic' })));
   }
-  const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; b.bell ||= m.bell; } else blossoms.push(m); }
+  const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; b.pull ??= m.pull; b.bell ||= m.bell; } else blossoms.push(m); }
   if (one) for (const b of blossoms.filter(b => b.push)) { const during = blossoms.filter(x => x.t > b.t && x.t < b.t + b.push.end); if (during.some(x => x.notes.some(n => !n.low))) b.push = null; else for (const x of during) { auto.push(...x.notes); blossoms.splice(blossoms.indexOf(x), 1); } } if (one) auto.sort((a, b) => a.t - b.t);
   // Long notes: one tail at a time, on the tune. It ends before the next note of the tune and before anything else the same hand has to do. With more than two low notes meanwhile it is a tap.
   if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.bell || !x.notes[0].low)).map(x => x.t))); if (L.end / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.end).length <= 2) b.long = L; }
-  return { ...q, level, speed: V.speed, blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
+  return { ...q, level, speed: V.speed, left: left && !one && blossoms.some(b => b.push || b.pull), blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
 export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
@@ -160,6 +163,6 @@ export class Game {
   get toHold() { return this.c.blossoms.filter(b => b.long).length; }
   get toRoll() { return this.c.blossoms.filter(b => b.roll).length; }
   get toRub() { return this.c.blossoms.filter(b => b.rub).length; }
-  get toPush() { return this.c.blossoms.filter(b => b.push).length; } get toRing() { return this.c.blossoms.filter(b => b.bell).length; }
+  get toPush() { return this.c.blossoms.filter(b => b.push || b.pull).length; } get toRing() { return this.c.blossoms.filter(b => b.bell).length; }
   pass(t) { const lost = []; for (const w = this.V.good * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; lost.push(b); } } if (lost.length) this.sum = null; return lost; }
 }
