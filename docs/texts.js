@@ -200,6 +200,8 @@ export const EN = {
   'mark.wrong': 'Wrong tap',
   'mark.held': 'Held',
   'mark.holdLonger': 'Hold longer',
+  'mark.pressSooner': 'Press sooner',
+  'mark.pressAfter': 'Pluck, then press',
   'mark.pushed': '押 Pushed',
   'mark.pulled': 'ヒ Pulled',
   'mark.perfectRub': 'Perfect 擦',

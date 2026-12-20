@@ -121,6 +121,8 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.bell || !x.notes[0].low)).map(x => x.t)), V.speed); if (L.room / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.room).length <= 2) b.long = L; }
   return { ...q, level, speed: V.speed, left: left && !one && blossoms.some(b => b.push || b.pull), blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
+// The blossom that the left hand bends now: plucked, and its tail is not over. Pressing right after the pluck counts too, although the note then rises before the tail does: that is what "pluck, then press and hold" asks for. Only a press that comes NEARLY seconds after the rise is too late for the points.
+export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
 // How far to the next step of the points: small petals beside the number, 0 to 10. At ×4 all of them are full.

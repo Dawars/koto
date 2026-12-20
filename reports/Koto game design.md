@@ -138,7 +138,7 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 | Swipe to the right | Pull: the note sinks, and comes back when you let go | ↑ or → |
 | Slide up or down while holding | Deeper or lighter push, only in its own exercise | ↑ ↓ |
 
-- **You make the second note.** In Usagi the pushed note is part of the tune. With the left hand it sounds when you press, so its timing is yours. Press near the moment when the tail rises and hold it to its end for the bonus. Without a push that note is missing, as now.
+- **You make the second note.** In Usagi the pushed note is part of the tune. With the left hand it sounds when you press, so its timing is yours. Press any time from the pluck until shortly after the tail rises, and hold it to its end for the bonus (until 20 December 2026 a press right after the pluck raised the note but did not count). Without a push that note is missing, as now.
 - **A thumb that presses always drifts a little.** In songs the blossom decides: a golden tail only pushes, a blue one only pulls. In free play the game waits about 80 ms and looks for a clear swipe before it pushes [J].
 - **The long press of the right hand no longer pushes** once this is built. Two gestures for one sound would confuse people. It now stands for the length of a note, see below.
 - **For one hand:** a setting "Play with one hand" keeps the long press as the push, on blossoms with a golden tail and in free play.
