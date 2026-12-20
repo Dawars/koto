@@ -5,15 +5,15 @@ from koto_fem import RHO_AIR, C_AIR
 FLOOR = -.10; MICS = np.array([[.61, 1.5, 1.0], [1.21, 1.5, 1.0]])           # [A] koto 10 cm above the floor, listener 1.5 m in front
 
 def surface(r):
-    m, p = r['mesh'], r['p']; bf = m.boundary_facets(); V = m.p[:, m.facets[:, bf]]; c = V.mean(1); a = V[:, 2] - V[:, 0]; b = V[:, 3] - V[:, 1]
-    if not np.allclose((V[:, 0] + V[:, 2]) / 2, c, atol=2e-3): a, b = V[:, 3] - V[:, 0], V[:, 2] - V[:, 1]
+    m, p = r['mesh'], r['p']; bf = m.boundary_facets(); V = m.p[:, m.facets[:, bf]]; c = V.mean(1)
+    turns = [[0, 1, 2, 3], [0, 1, 3, 2], [0, 2, 1, 3]]; way = np.argmin([sum(np.linalg.norm(V[:, o[i]] - V[:, o[(i+1) % 4]], axis=0) for i in range(4)) for o in turns], 0); V = np.take_along_axis(V, np.array(turns)[way].T[None], 1)      # corners in running order, tile by tile
+    a = V[:, 2] - V[:, 0]; b = V[:, 3] - V[:, 1]
     n = np.cross(a.T, b.T).T / 2; A = np.linalg.norm(n, axis=0); n /= A; e = m.f2t[0, bf]; out = c - m.p[:, m.t[:, e]].mean(1); n *= np.sign((n * out).sum(0)); hole = r['g']['air'][e]
     f = r['f']; N = len(f); w = np.zeros((len(bf), N)); bs, cs = r['bs'], r['cs']
     for k in range(3):
         J = np.flatnonzero(cs == k); d, q = cKDTree(bs.doflocs[:, J].T).query(c[:, ~hole].T); assert d.max() < 1e-6; w[~hole] += n[k, ~hole][:, None] * r['U'][J[q]]
     d, q = cKDTree(r['ba'].doflocs.T).query(c[:, hole].T); assert d.max() < 1e-6; w[hole] = -r['pr'][q] / (RHO_AIR * p['hole_delta'] * (2*np.pi*f)**2)
-    V2 = V.copy(); g = (np.arange(4) + .5) / 4                                   # 4 x 4 points per face; corners reordered to run around the face
-    if np.linalg.norm(V[:, 0] + V[:, 2] - V[:, 1] - V[:, 3], axis=0).max() > .5 * np.sqrt(A).max(): V2 = V[:, [0, 1, 3, 2]]
+    V2 = V; g = (np.arange(4) + .5) / 4                                          # 4 x 4 points per face
     x = np.stack([(1-s)*(1-t)*V2[:, 0] + s*(1-t)*V2[:, 1] + s*t*V2[:, 2] + (1-s)*t*V2[:, 3] for s in g for t in g], 2)
     return c, n, A, w, hole, x
 

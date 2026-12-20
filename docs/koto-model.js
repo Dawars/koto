@@ -143,6 +143,11 @@ export function meshBody(buffer) {
   for (let k = 0; k < K; k++) { const c = i => v[i * K + k]; modes.push({ f: c(0), wood: c(1), rad: c(2), air: c(3), mass: 1, aL: c(4), bL: c(5), aR: c(6), bR: c(7), tab: q.subarray(k * NP * NX, (k + 1) * NP * NX), top: c(8) / 32767, NX, x0: h[2], dx: h[3], known: true }); }
   return { kind: 'mesh', modes };
 }
+// The same koto standing somewhere else (body-stand.bin, body-desk.bin): other sound towards the listener, and new shapes for the lowest resonances.
+export function placeBody(body, buffer) {
+  const h = new Float32Array(buffer, 0, 4), K = h[0], NX = h[1], n = h[2], v = new Float32Array(buffer, 16, 9 * K), q = new Int16Array(buffer, 16 + 36 * K, n * NP * NX);
+  return { ...body, modes: body.modes.map((m, k) => { const c = i => v[i * K + k]; return { ...m, f: c(0), wood: c(1), rad: c(2), air: c(3), aL: c(4), bL: c(5), aR: c(6), bR: c(7), ...(k < n ? { tab: q.subarray(k * NP * NX, (k + 1) * NP * NX), top: c(8) / 32767 } : {}) }; }) };
+}
 export const modeQ = (k, { bodyQ = 1, jointLoss = DEFAULTS.jointLoss } = {}) => bodyQ * (k.tab ? 1 / (k.wood + k.rad + jointLoss) : k.Q);
 
 export function shapeAt(k, x, y) {                                             // x along the body, y across, metres
@@ -170,7 +175,7 @@ export const FALL = {
   room: 0.003,         // [A] m, how far the free string can swing down before it slaps on the fallen bridge or the board
   hit: 0.0015,         // [A] s, how long the bridge presses on the wood in one knock. Shorter: a hard clack, longer: a dull boom
   bounce: 0.3,         // [A] part of its speed the bridge keeps when it bounces
-  loud: 0.3,           // [A] turned down by 10 dB: as calculated, it would be 13 to 20 dB louder than a strong pluck
+  loud: 0.21,          // [A] turned down by 13.5 dB, so that it is clearly louder than a strong pluck but no blow (10 dB before the soundholes were put right)
 };
 
 // A dropped pick (tsume) that hits a string or the board [guessed sizes, no recording].

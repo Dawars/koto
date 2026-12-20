@@ -1,6 +1,6 @@
 // Audio thread: runs the koto engine and plays queued notes on time.
 import { KotoEngine } from './koto-engine.js';
-import { meshBody, sketchBody } from './koto-model.js';
+import { meshBody, placeBody, sketchBody } from './koto-model.js';
 
 const soft = x => { const a = Math.abs(x); return a < 0.7 ? x : Math.sign(x) * (0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); };
 
@@ -8,7 +8,7 @@ class KotoProcessor extends AudioWorkletProcessor {
   constructor(o) {
     super();
     this.warmUp();
-    const q = o.processorOptions; this.bodies = { sketch: sketchBody(), ...(q.mesh ? { mesh: meshBody(q.mesh) } : {}) };
+    const q = o.processorOptions; this.bodies = { sketch: sketchBody(), ...(q.mesh ? { mesh: meshBody(q.mesh) } : {}) }; this.floor = this.bodies.mesh;
     if (q.order && q.few && this.bodies.mesh) { const m = this.bodies.mesh; this.order = q.order.slice(0, q.few); this.bodies.mesh = { ...m, modes: this.order.map(k => m.modes[k]) }; }      // phones: only the resonances heard most, the loudest first
     this.e = new KotoEngine(sampleRate, { lengths: q.lengths, body: this.bodies[q.body] });
     this.busy = this.blocks = this.bad = 0; this.queue = []; this.hits = []; this.tick = 0; this.volume = 1;
@@ -43,6 +43,7 @@ class KotoProcessor extends AudioWorkletProcessor {
     else if (m.type === 'hit') e.hit(m.s, m.speed, m.opt);                       // a dropped pick touches a string (0-12) or the wood (13)
     else if (m.type === 'set') e.set(m.params);
     else if (m.type === 'body') { e.silence(); e.burst = null; e.useBody(this.bodies[m.body]); }
+    else if (m.type === 'place' && this.floor) { const b = m.buffer ? placeBody(this.floor, m.buffer) : this.floor; this.bodies.mesh = this.order ? { ...b, modes: this.order.map(k => b.modes[k]) } : b; if (e.body.kind === 'mesh') { const K = e.K; e.silence(); e.burst = null; e.useBody(this.order ? { ...this.bodies.mesh, modes: this.bodies.mesh.modes.slice(0, K) } : this.bodies.mesh); } }      // on the floor, a stand or a desk
     else if (m.type === 'volume') this.volume = m.value;
     else if (m.type === 'watch') { this.watch = m.on; this.keep = m.keep ?? null; this.map = null; this.still = false; }
     else if (m.type === 'spare') this.spare = m.a;
@@ -63,7 +64,7 @@ class KotoProcessor extends AudioWorkletProcessor {
     while (this.queue.length && this.queue[0].at <= currentTime) { const n = this.queue.shift(); this.run(n); this.port.postMessage({ played: n.s, left: this.queue.length }); }
     const r = R ?? L, e = this.e, n = L.length;
     if (this.watch && n === 128) {                                              // 23 times a second: a burst of 8 blocks (21 ms) of the body's movement, then the waves on the strings
-      const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const K = this.keep?.length ?? (this.order ? 691 : e.K), size = e.lookSize(K), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); if (this.keep || this.order) a.fill(0); e.burst = { a, n: 0, K, at: this.places() }; }
+      const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const K = this.keep?.length ?? (this.order ? 718 : e.K), size = e.lookSize(K), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); if (this.keep || this.order) a.fill(0); e.burst = { a, n: 0, K, at: this.places() }; }
       const slept = e.asleep; e.process(L, r, n);
       if (b === 7 && e.burst) { const { a, K } = e.burst; e.burst = null; if (a.length === e.lookSize(K)) { this.still = slept; if (slept) a.fill(0); e.lookStrings(a, 256 * K); this.port.postMessage({ look: a, K, mesh: e.body.kind === 'mesh', t: currentTime - 0.008, still: slept, hits: this.hits.splice(0) }, [a.buffer]); } }
     } else { e.burst = null; e.process(L, r, n); }

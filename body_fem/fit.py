@@ -1,12 +1,11 @@
-import numpy as np; from koto_fem import *
-np.set_printoptions(precision=0, suppress=True, linewidth=200)
+"""The lowest tones for the two numbers no source gives (extra air length of the holes, share of the fittings' weight at the ends), and for other readings of the photos and drawings."""
+import sys; import numpy as np; from koto_fem import *
 def row(name,mesh={},**k):
     r=solve({**P,**k},nev=26,nair=16,verbose=False,**mesh); s=[f'{f:.0f}'+('a' if a>.5 else '') for f,a in zip(r['f'][:15],r['air'])]; print(f'{name:40s}',' '.join(s),flush=True)
-print('target 85a 100 132 181 211 365 405 451')
-H=((.06,.16),(1.66,1.76))
-row('holes at ends',end_share=.2,holes=H)
-row('holes at ends, narrow brace gap',end_share=.2,holes=H,brace_open=.21)
-row('holes in, narrow gap',end_share=.2,brace_open=.21)
-row('holes in, narrow gap, delta .08',end_share=.2,brace_open=.21,hole_delta=.08)
-row('holes at ends, narrow, delta .08',end_share=.2,holes=H,brace_open=.21,hole_delta=.08)
-row('  same, finer mesh',dict(hx=.025,ny=12,ncav=2,nsh=3),end_share=.2,holes=H,brace_open=.21)
+if __name__=='__main__':
+    print('target 85a 100 132 181 211 365 405 451')
+    row('as it is')
+    for d in (.032,.045): row(f'hole_delta {d}',hole_delta=d)
+    for e in (0.,.4,.6): row(f'end_share {e}',end_share=e)
+    row('bars half as high',brace_h=.0085); row('bars high, 3 cm',brace_h=.030); row('5 bars',braces=(.275,.581,.887,1.193,1.499))
+    row('finer mesh',dict(hx=.025,ny=12,ncav=3,nsh=3))
