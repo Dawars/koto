@@ -34,7 +34,8 @@ export const inTheWay = (L, s, dir) => [1, -1, 2, -2].map(d => s + d).filter(k =
 export { leanAt } from './loose.js'; import { flight } from './mishaps.js';
 
 export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, touch, calm }) {
-  const me = { id: null, slow: 1, tour: false, style: 'square' }, send = m => sound.later(m), gl = createLoose(), right = () => [...st.L], late = () => { const c = sound.ctx; return 1000 * ((c?.outputLatency || c?.baseLatency || 0) + st.lag); };
+  let gl = createLoose(stage.plain);
+  const me = { id: null, slow: 1, tour: false, style: 'square' }, send = m => sound.later(m), right = () => [...st.L], late = () => { const c = sound.ctx; return 1000 * ((c?.outputLatency || c?.baseLatency || 0) + st.lag); };
   let rests = new Map(), due = [], L = [], place = null, hands = [], marks = [], fallen = new Map(), wobble = new Map(), drag = null, pick = null, off = null, look = { yaw: .5, pitch: .5, spin: 0 }, aim = null, T = null;
   const later = (f, sec) => { const id = setTimeout(() => { due = due.filter(d => d !== id); f(); }, sec * 1000); due.push(id); return id; }, clear = () => { due.forEach(clearTimeout); due = []; };
   // ---- the panel ----
@@ -153,14 +154,14 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
   function model(o, A, ms) {
     look.yaw += look.spin * .016; o.fillStyle = 'rgba(38,14,48,.62)'; o.fillRect(0, 0, A.W, A.H); const C = Math.cos, S = Math.sin, { yaw: a, pitch: b } = look, spin = v => { const x = v[0] * C(a) - v[1] * S(a), y = v[0] * S(a) + v[1] * C(a), z = v[2]; return [x, y * C(b) - z * S(b), y * S(b) + z * C(b)]; }, wide = Math.min(.044, .036 * A.W / A.H), low = A.H < 520 ? -.012 : -.016;
     const things = ['thumb', 'index', 'middle'].map((f, i) => { const R = [[0, 0, 1], [1, 0, 0], [0, 1, 0]].map(spin), m = [0, 0, -.004 * 1]; return { shape: `tsume ${f} ${me.style}`, R, p: [(i - 1) * wide, 0, low + m[2] * 0] }; });
-    o.drawImage(gl.draw({ things, cam: orbit(), w: A.W, h: A.H, ratio: A.D, bare: true }), 0, 0, A.W, A.H); o.fillStyle = '#fff7ee'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.font = '600 17px ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif'; const k = A.H / 2 / Math.tan(.2) / .30; ['Thumb 親指', 'Index 人差し指', 'Middle 中指'].forEach((t, i) => o.fillText(t, A.W / 2 + (i - 1) * wide * k, A.H / 2 - (low - .028) * k));
+    gl.paint(o, { things, cam: orbit(), w: A.W, h: A.H, ratio: A.D, bare: true }); o.fillStyle = '#fff7ee'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.font = '600 17px ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif'; const k = A.H / 2 / Math.tan(.2) / .30; ['Thumb 親指', 'Index 人差し指', 'Middle 中指'].forEach((t, i) => o.fillText(t, A.W / 2 + (i - 1) * wide * k, A.H / 2 - (low - .028) * k));
   }
   me.draw = (o, A, ms) => {
-    if (!gl || gl.lost) return; if (me.id === 'model') return model(o, A, ms); const things = [];
+    if (gl.lost) gl = createLoose(stage.plain); if (me.id === 'model') return model(o, A, ms); const things = [];
     for (const [s, w] of wobble) { const a = (ms - w.t) / 1000, k = Math.min(1, w.w) * Math.exp(-a * 7); if (k < .03) { wobble.delete(s); hidden.gone.delete(s); bridges(); } else things.push({ s, shape: `ji ${JI.kindOf[s]}`, ...jiPose(s, L[s], .3 * k * Math.abs(Math.sin(ms * .035)), Math.sin(ms * .035) < 0 ? -1 : 1) }); }
     for (const [s, f] of fallen) things.push({ s, shape: `ji ${JI.kindOf[s]}`, lit: f.up ? 0 : .12 + .12 * Math.sin(ms / 250), ...jiPose(s, L[s], f.up ? Math.PI / 2 * (1 - ease((ms - f.up) / 260)) : leanAt((ms - f.t0) / 1000, me.slow), f.dir) });
     if (pick) { const { p, R } = poseNow(ms); if (p[2] > -.11) things.push({ shape: `tsume thumb ${me.style}`, p, R, lit: pick.at === 'lies' ? .12 + .12 * Math.sin(ms / 250) : 0 }); }
-    off?.draw(o, A, ms); for (const h of hands) { if (h.kind === 'skin') continue; const q = handAt(h, ms); if (q) things.push({ shape: `tsume ${q.finger} ${me.style}`, p: q.p, R: q.R }); } if (things.length) { const c = gl.draw({ things, cam: A.camera(A.W, A.H), w: A.W, h: A.H, ratio: A.D, lengths: L }); o.drawImage(c, 0, 0, A.W, A.H); }
+    off?.draw(o, A, ms); for (const h of hands) { if (h.kind === 'skin') continue; const q = handAt(h, ms); if (q) things.push({ shape: `tsume ${q.finger} ${me.style}`, p: q.p, R: q.R }); } if (things.length) gl.paint(o, { things, cam: A.camera(A.W, A.H), w: A.W, h: A.H, ratio: A.D, lengths: L });
     // the left hand, or a bare finger, as a round sign on the string
     const sign = (s, x, glyph, deep, fade = 1) => { const [u, v] = A.at(s, x), r = Math.max(13, A.look.s * GEOM.stringPitch * .75); o.globalAlpha = fade; o.lineWidth = 3; o.strokeStyle = '#7d1630'; o.fillStyle = '#ffd45e'; o.beginPath(); o.arc(u, v - r * .9 * (1 - deep), r, 0, 7); o.fill(); o.stroke(); o.fillStyle = '#4a1020'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.font = `700 ${Math.round(r * 1.1)}px ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif`; o.fillText(glyph, u, v - r * .9 * (1 - deep) + 1); o.globalAlpha = 1; };
     for (const h of hands) if (h.kind === 'skin') { const a = (ms - h.t0) / 1000; if (a > -.15 && a < .8) sign(h.s, GEOM.headX + PLACE, '指', a < 0 ? 1 + a / .15 : 1 - ease(a / .2), Math.min(1, (.8 - a) * 5)); }
