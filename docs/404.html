@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Play the koto</title>
+<meta name="robots" content="noindex">
+<style>
+  /* This page stands alone: it is shown for any address that does not exist, at any depth, so it loads no other file. Colours and type as in play.css. */
+  :root { color-scheme: light; font: 17px/1.5 ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif; color: #1d1b3a; background: #f6cdd2; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 16px; box-sizing: border-box; }
+  main { background: #fdebe6; border-radius: 22px; padding: 26px; width: min(460px, 100%); text-align: center; display: grid; gap: 14px; }
+  h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2rem); line-height: 1.1; } p { margin: 0; color: #4b4468; }
+  svg { width: 72px; height: 72px; justify-self: center; }
+  a { font-weight: 600; min-height: 46px; padding: 8px 20px; border-radius: 23px; background: #bf2f2a; color: #fff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; justify-self: center; min-width: 190px; box-sizing: border-box; }
+  a:hover { background: #a32521; } a:focus-visible { outline: 3px solid #1d1b3a; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 22H60M4 32H60M4 42H60" stroke="#1d1b3a" stroke-width="2" stroke-linecap="round"/><path d="M4 32H26L30 37" stroke="#fdebe6" stroke-width="5" stroke-linecap="round"/><path d="M4 32H24Q27 32 29 39" fill="none" stroke="#1d1b3a" stroke-width="2" stroke-linecap="round"/></svg>
+  <h1>This page is not there</h1>
+  <p id="why">A string has slipped: the address leads nowhere. Maybe the link was cut off on its way.</p>
+  <a id="home" href="/koto/play.html">Play the koto</a>
+</main>
+<script>
+  // The game lives in the folder of this site; find it from the address, wherever the site is hosted. A challenge that still stands after the # is handed on to the game.
+  { const at = location.pathname.indexOf('/koto/'), base = at >= 0 ? location.pathname.slice(0, at + 6) : '/', dare = /^#c[\w-]{20,}$/.test(location.hash) ? location.hash : '';
+    document.getElementById('home').href = base + 'play.html' + dare; if (dare) document.getElementById('why').textContent = 'The address was cut off, but the challenge in it is still whole. The button opens it.'; }
+</script>
+</body>
+</html>
