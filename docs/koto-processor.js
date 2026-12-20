@@ -1,5 +1,5 @@
 // Audio thread: runs the koto engine and plays queued notes on time.
-import { KotoEngine } from './koto-engine.js';
+import { WasmKoto as KotoEngine } from './koto-wasm-engine.js';      // the engine in C (engine/koto.c), as in the iPhone app; koto-engine.js is the same in JavaScript
 import { meshBody, placeBody, sketchBody } from './koto-model.js';
 
 const soft = x => { const a = Math.abs(x); return a < 0.7 ? x : Math.sign(x) * (0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); };
