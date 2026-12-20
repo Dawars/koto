@@ -2,6 +2,8 @@
 // The player can also choose in the settings. ?light=1 in the address forces the light way, ?light=0 the full one.
 import { fits } from './modal-kernel.js'; import { watchAlive } from './alive.js';
 export const SLOW = 20;
+// Safari itself, on an iPhone or iPad? All browsers there share its engine, but for the Home Screen the game sends people to Safari: others, and the small browsers inside apps, may lack "Add to Home Screen" or hide it. They add their own name, or leave out "Version" or "Safari".
+export const isSafari = ({ userAgent: ua, brave }) => /Version\/[\d.]+.*Safari\//.test(ua) && !brave && !/CriOS|FxiOS|Focus|Klar|EdgiOS|OPiOS|OPT\/|OPX|DuckDuckGo|Ddg\/|GSA\/|YaBrowser|Ecosia|Vivaldi|Brave|Whale|MiuiBrowser|UCBrowser|Instagram|FBA[NV]|Line\/|; wv/.test(ua);
 export function stepTime() {                                                    // nanoseconds for one simple step, the best of a few short runs; stops as soon as it is clearly fast
   const a = new Float64Array(1024); let best = 1e9; for (let r = 0; r < 4 && best > 10; r++) { const t = performance.now(); for (let i = 0; i < 1e5; i++) a[i & 1023] = a[(i - 7) & 1023] * .99 + i * 1e-9; best = Math.min(best, (performance.now() - t) * 10); } return best;
 }
