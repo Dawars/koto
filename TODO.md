@@ -55,7 +55,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Try it on real phones and in Safari, Firefox, Chrome and Edge
 - [ ] Keyboard only, screen reader, colour contrast, colour-blind check
 - [ ] Faster first load: show the menu before the 3D data, load the rest later, measure on a slow connection
-- [ ] Works offline after the first visit, and can be installed (manifest, service worker with a clear way to update)
+- [ ] On a real phone: install the game from the browser's menu, then start it in flight mode. Built and tried on a computer with the server stopped: the menu and a whole song come from the kept copy (`sw.js`, `manifest.webmanifest`)
 - [ ] A test that clicks through the real page. It needs a browser driver such as Playwright, which would be the project's first package. The other tests now run on every push (`.github/workflows/test.yml`); look at the first run on GitHub
 - [ ] Choose a licence. Without one nobody may reuse the code. List credits and sources
 - [ ] Read the About page (`docs/about.html`): are the claims about the sound and the songs the ones you want to make? It names no licence and no author yet

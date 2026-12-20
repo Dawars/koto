@@ -1,0 +1,17 @@
+{
+  "name": "Play the koto",
+  "short_name": "Koto",
+  "description": "Tap the blossoms in time, and a simulated Japanese koto plays Sakura and other old songs.",
+  "lang": "en",
+  "start_url": "play.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#f6cdd2",
+  "theme_color": "#f6cdd2",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
