@@ -17,6 +17,13 @@ const LETTER = { end: 'e', bloom: 'b', skill: 's', ear: 'a', read: 'r' };
 export const has = (kept, song, petal) => (kept[song] ?? '').includes(LETTER[petal]);
 export const add = (kept, song, petals) => { const now = PETALS.filter(p => has(kept, song, p) || petals.includes(p)).map(p => LETTER[p]).join(''); return { kept: { ...kept, [song]: now }, fresh: PETALS.filter(p => petals.includes(p) && !has(kept, song, p)) }; };
 export const count = (kept, song) => PETALS.filter(p => has(kept, song, p)).length, total = (kept, songs) => songs.reduce((a, id) => a + count(kept, id), 0);
+// The store: petals that were earned can be spent, and only those; nothing costs money. What a player buys stays theirs, and no song loses its petals: they are only counted as spent.
+// kept: a text like 'tuner:10', each thing with the price that was paid, so that a new price never changes an old purse.
+export const GOODS = { tuner: { price: 10 } };      // auto tuner: the koto tunes itself before a song. A new scale is still tuned by hand once
+export const bought = kept => Object.fromEntries(String(kept ?? '').split(',').map(x => x.split(':')).filter(([k, p]) => GOODS[k] && /^\d+$/.test(p ?? '')).map(([k, p]) => [k, +p]));
+export const purse = (earned, own) => Math.max(0, earned - Object.values(own).reduce((a, p) => a + p, 0));
+// Returns the new text to keep, or null if it is theirs already or the petals are not enough.
+export const buy = (kept, id, earned) => { const own = bought(kept); return !GOODS[id] || id in own || purse(earned, own) < GOODS[id].price ? null : Object.entries({ ...own, [id]: GOODS[id].price }).map(([k, p]) => `${k}:${p}`).join(','); };
 // A stop of the path is passed when the song was played through on its level or a harder one. passed: a list like ['sakura easy', 'usagi normal'].
 export const pass = (passed, song, level) => [...new Set([...passed, ...ORDER.slice(0, ORDER.indexOf(level) + 1).map(l => `${song} ${l}`)])];
 // The next stop that is still open, other than the song just played. When all are passed: nothing.

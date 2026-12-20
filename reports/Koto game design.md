@@ -14,7 +14,7 @@ How to read the marks: **[S]** has a source, linked. **[C]** was checked in the 
 2. **Collect scales and techniques, at most one or two new things per song.** Until a technique is taught, the koto plays it by itself. The left half of the phone screen (the space bar on a PC) becomes the left hand.
 3. **Compete by link, not by leaderboard.** The link holds the whole performance. The friend plays against its ghost and sends a link back. No server, no accounts.
 4. **Make the score honest before anyone competes.** Today, tapping everywhere gives a branch in full bloom.
-5. **Bring people back with mastery and a daily phrase, not with guilt.** Each song has five petals to earn. Missing a day costs nothing.
+5. **Bring people back with mastery and a daily phrase, not with guilt.** Each song has five petals to earn. Days in a row are counted, but a missed day takes nothing else away and is never mentioned.
 
 **Build order**
 
@@ -315,11 +315,13 @@ Rules [J]:
 
 | Stage | What the player sees | What the player hears |
 |---|---|---|
-| First scale, first bridge | Drifting blossoms and the arrow. The game says when it is right | The slipped string |
-| Second scale | Blossoms only. No arrow, bar, gold, ring or red dots. The player decides: "That's it" | The string, again and again |
-| From the third scale on, also when going back to an earlier scale | Nothing but the koto | Two strings together: a right one and the one to tune |
+| Scales 1 and 2 | Everything: a gold ring where the bridge belongs, drifting blossoms, arrow, bar. The game says when it is right | The string, again and again |
+| Scales 3 and 4 | The same without the ring, which stays on Easy | Two strings together: a right one, mostly an octave away, and the one to tune. When the blossoms stand still, both sound once more: "Listen: no more wobble" |
+| Scale 5 | Blossoms only. No arrow, bar, gold or red dots. The player decides: "That's it" | Two strings together |
+| From scale 6 on, also when going back to an earlier scale | Nothing but the koto | Two strings together |
 | After "That's it" | The blossoms appear and show how close it was | Both strings again |
 
+- **Slower since 20 December 2026.** The first version took the arrow and the bar away at the second scale and everything at the third, and only then did the second string start. The user found that too fast. Now ears and eyes work together for two scales, so the player learns what a wobble means while the blossoms still show the answer. Built [C]. Where each stage begins is my proposal [J].
 - **The two strings are the key.** Nobody can judge a single string without something to compare it with. Real players match [string 七 with 二, 八 with 三 and so on, in octaves](https://yuyu-koto.hatenablog.com/entry/2019/12/12/012323) [S]. So the game plucks a string that is already right together with the one to tune. In all our songs, every string has a partner an octave, a fifth or a fourth away, and 10 to 13 of the 13 have an octave [C]. A slightly wrong octave wobbles: at the note A4, 10 cents off gives about 2.5 wobbles a second, 5 cents about 1.3 [calculated]. Words on screen: "Slide until the wobble stops."
 - **If it is wrong:** the first time only "Still too low" or "Still too high". The second time the blossoms stay on for this string. Nobody gets stuck, also because a new scale's tuning cannot be skipped.
 - **Bumped bridges** still flash when they are pushed, but no red dot stays behind. The player has to remember them, or run a finger across the strings at the end and hear which one is wrong.
@@ -332,7 +334,7 @@ Rules [J]:
 |---|---|---|
 | 1. Hirajōshi, Sakura | Moving a bridge | One slipped string |
 | 2. Nogijōshi, Kagome Kagome | Changing the scale | From the Sakura tuning only four strings change, 4, 6, 9 and 11, each up by one half step [C]. The player moves exactly these four |
-| 3. Miyako-bushi, Usagi | Listening to two strings | Four strings by ear, in octaves |
+| 3. Miyako-bushi, Usagi | Listening to two strings | Four strings with their octave, while the blossoms still help |
 | 4. Miyako-bushi from A, Tōryanse | Finding the mistake | Three strings are wrong. Nobody says which. Run a finger across and listen |
 | 5. Do re mi, Furusato | Tuning from string to string | Only one string is right. Each string you tune helps with the next one, so a mistake travels on |
 | 6. Skip four and seven, Mushi no Koe | Changing the scale by ear | Three strings change. Hear the new scale once, then find them |
@@ -401,7 +403,16 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 - **On a phone** the right end of the koto is the free place. A small branch grows there, next to points and run, and shows the bloom of the song.
 - **Never in the way:** petals pass behind strings, blossoms and rings, and are paler. With "less motion" only the gold edges and the number change. On slow phones there are fewer petals.
 
-**Daily phrase.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment. No streak count. Duolingo users themselves describe pressure and compulsion from such mechanics ([interviews and forum study](https://arxiv.org/pdf/2203.16175.pdf)) [S].
+**Keep practicing: a daily phrase and the days in a row.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment.
+
+The days in a row are counted since 20 December 2026, under the name "Keep practicing". I had first advised against a count, because Duolingo users describe pressure and compulsion from such mechanics ([interviews and forum study](https://arxiv.org/pdf/2203.16175.pdf)) [S]. So this one is kept gentle. Built [C], the rules are my proposal [J]:
+
+- **A day counts** when its phrase was played to the end with anything caught. Coming back matters, not the result.
+- **A missed day** starts the count again. The game says nothing about it, and the longest row stays.
+- **Where it shows:** on the menu button, on the result and in the shared text. Petals rain at 7, 30 and every 100 days.
+- **No reminders,** and nothing to buy that would save a row.
+
+**Every day has its own phrase.** Before, there were only 28 phrases, and the first one came back after 14 days [C]. Now each day plays a variation (変奏) on its part of a song: a note more on the way, a repeated note moved to a neighbour or its octave, a few soft octaves from the koto. It uses only steps that the song itself takes. The beat of the tune stays. Ten years of days were calculated and no two are alike [C]. Nobody has listened to them yet.
 
 **A look for everybody.** The game is pink from edge to edge today, with petals everywhere. That can tell people that it is not meant for them. The history does not ask for it either: in the Edo period koto music was composed, played and taught [mostly by blind men](https://www.ndl.go.jp/kaleido/e/entry/24/2.html), in [a guild that took only men](https://en.wikipedia.org/wiki/T%C5%8Dd%C5%8Dza). Lessons were popular with women too [S].
 
@@ -456,7 +467,17 @@ What I learned:
 
 Embers is in the game now, for the live koto and the light version [C]. To switch back, change `GLOWS.embers` to `GLOWS.candy` in `game-stage.js`. In all of the new sets low tones are dark and high tones are light, so the colour says something about the sound, also to colour-blind players.
 
-**Earned looks.** Woods and pictures that are free now stay free. New ones are earned by petals: bridge and string colours, picks, a lacquer picture for each scale. No shop, no chance boxes, no countdowns, no notifications. In one class study, badges and a leaderboard lowered motivation over a semester (71 students, [Hanus and Fox, 2015](https://www.smhp.psych.ucla.edu/pdfdocs/gamil.pdf)) [S]. So marks should describe skill and stay optional.
+**Earned looks.** Woods and pictures that are free now stay free. New ones are earned by petals: bridge and string colours, picks, a lacquer picture for each scale. There is a small store where petals are spent (below), but no real money, no chance boxes, no countdowns, no notifications. In one class study, badges and a leaderboard lowered motivation over a semester (71 students, [Hanus and Fox, 2015](https://www.smhp.psych.ucla.edu/pdfdocs/gamil.pdf)) [S]. So marks should describe skill and stay optional.
+
+**The store.** Petals can be spent there. The first thing to buy is an auto tuner, so that players who want to play more and tune less can skip the tuning. Decided on 20 December 2026 and built [C]. The rules are my proposal [J]:
+
+- **Price: 10 petals, once.** That is about five songs. There are 75 petals in all.
+- **Songs keep their petals.** Spending only lowers the number "to spend".
+- **What it does:** the koto tunes itself before a song. A new scale is still tuned by hand once, as decided before this plan.
+- **Skipping is no longer free.** The button "Skip tuning" is gone, or nobody would need the auto tuner. Whoever had turned tuning off before gets the tuner as a present.
+- **It can be turned off** in the settings ("Tune by hand before a song"). Then the button "Auto tuner" shows while tuning, and all bridges slide home by themselves.
+- **Never real money.** Petals come only from playing.
+- **Later** it could also sell the earned looks above: bridge and string colours, picks, pictures.
 
 **Seasons** follow the calendar and change sky and branch, with the same scenes as above. All can be chosen at any time, so nobody misses out. The songs are already here:
 
@@ -693,7 +714,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 ## 11. Ideas rejected, and why
 
 - **World leaderboard.** Needs a server, invites cheating, and tells most people that they are bad.
-- **Daily streaks, lives, energy, reminders.** They work through fear of loss.
+- **Lives, energy, reminders.** They work through fear of loss. A daily streak was on this list too. It came in on 20 December 2026 in a gentle form (section 6).
 - **Failing out of a song.** A half-bloomed branch says enough. Rock Band 2 added a [no-fail option](https://www.engadget.com/2008-07-16-rock-band-2-features-no-fail-option.html) too [S].
 - **Locked songs.** People come for a tune they know.
 - **Judging pluck strength.** Phones do not measure it well.
@@ -736,6 +757,9 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 19 December 2026 | The cherry blossom look stays the default. Some songs get their own background and particles, like the moon night with lanterns. The list of scenes is a proposal |
 | 19 December 2026 | The glow on the koto body gets the "embers" colours on trial. Switching back stays possible |
 | 19 December 2026 | The scene of a song fills the screen for two or three seconds before the song, and shows again behind the result |
+| 20 December 2026 | Tuning gets harder more slowly than decided the day before: the targets stay for a while, and the octave already sounds while they are still there. The stages in section 5 are a proposal |
+| 20 December 2026 | A store where petals are spent. First it sells an auto tuner that skips the tuning. This replaces "no shop". Price and rules in section 6 are a proposal |
+| 20 December 2026 | Days in a row are counted, under the name "Keep practicing". Each day has its own phrase that no other day has. This replaces "no streak count" |
 
 **Open**
 

@@ -19,6 +19,11 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Technique seals, the rest: a button "Let the koto do it" in every exercise, for hands or devices that cannot do it, and seals for the five techniques that are not built yet (流 slide, 合 two together, 先 push before the pluck, 低 low notes, 揺 vibrato). Built: round blue seals for the six techniques of the game, each with a card and its exercise (`docs/techniques.js`)
 - [ ] Try "Play from the numbers" on a phone: can the line be read fast enough, and should the strings lose their labels there? The five petals per song are built
 - [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks (plan, section 5). The three stages of help and the gold rim for a scale tuned by ear are built
+- [ ] Try the slower steps of tuning on a phone: is the second string a help while the blossoms are still there, and do two scales with everything feel right? Built: all help for scales 1 and 2, with the octave for 3 and 4, only blossoms for 5, by ear from 6 (plan, section 5)
+- [ ] Listen to some daily phrases ("Keep practicing"): do the calculated variations sound like koto music, and is the tune still easy to recognise? (`vary` in `docs/daily.js`; plan, section 6)
+- [ ] On a phone, the tuner bar covers half of the bridge when one of the farthest strings is tuned; the picture should sit lower there
+- [ ] On a phone, the small twig beside the numbers still shows blossoms in the moon night; it should show lanterns
+- [ ] The store sells only the auto tuner (10 petals). Is the price right, and what comes next: bridge and string colours, picks, pictures? (plan, section 6)
 - [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
 - [ ] Try the left hand on a real phone: is the left half of the screen the right place for the thumb, is the lower corner large enough while a harmonic waits, and are 0.35 seconds around the rise of the tail a fair window? Built for fingers, mouse and keys (space pushes, → pulls)
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
