@@ -14,7 +14,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Your own song, the rest: keep several under "My songs" in the browser, record pushes, pulls, scrapes and tremolos too (today only plucks and harmonics), a code to scan, and a second part on top once duets exist (plan, section 7). Built: record in free play, play it back, name it, send it in a link; the friend listens, plays it as a level and answers with a song of their own (`docs/own-song.js`)
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
 - [ ] More scenes for single songs: boats (Sōran Bushi), train (Tetsudō Shōka), shrine gate (Tōryanse), snow (Ode to Joy). Built: the moon night with lanterns for Usagi, the castle ruin with a vine for Kōjō no Tsuki and the fireflies for Hotaru no Hikari, shown full screen before the song and behind the result (`docs/looks.js`; plan, section 6)
-- [ ] The castle ruin gets a Japanese keep with tiered, curved roofs, partly broken (plan, section 6). A sketch is ready
+- [x] The castle ruin gets a Japanese keep with tiered, curved roofs, partly broken (plan, section 6). Built; look at it on a phone
 - [ ] Look at the moon night on a real phone: are the red crests easy to tell from the green tremolo for colour-blind players, and are the lanterns bright enough?
 - [ ] Glow on the koto body: keep "embers" or switch back to the old colours? On trial since 19 December 2026 (plan, section 6)
 - [ ] Technique seals, the rest: a button "Let the koto do it" in every exercise, for hands or devices that cannot do it, and seals for the three techniques that are not built yet (先 push before the pluck, 低 low notes, 揺 vibrato). Built: round blue seals for the nine techniques of the game, each with a card and its exercise (`docs/techniques.js`)
@@ -40,9 +40,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
-- [ ] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo, the string keys in a row for the slide (no more ↑ ↓ for it). Space may be held from any time on (key table in the plan, section 4)
-- [ ] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
-- [ ] A push or pull held before the pluck bends the note from its first moment (plan, section 4)
+- [x] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo, the string keys in a row for the slide (no more ↑ ↓ for it). Space may be held from any time on (key table in the plan, section 4)
+- [x] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
+- [x] A push or pull held before the pluck bends the note from its first moment (plan, section 4)
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
 - [ ] Try on a phone: harmonics with both hands (left rests on the white blossom, right taps the ring). Do the hands hide too much, and is Mushi no Koe with 36 harmonics still playable? (`rest` and `rightHand` in `docs/play.js`)
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
