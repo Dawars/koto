@@ -52,7 +52,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 ## 4. Ready to ship
 - [ ] Try it on real phones and in Safari, Firefox, Chrome and Edge
 - [ ] With a real screen reader (VoiceOver, TalkBack): go through the menu, one song and the result. And a colour-blind check of the technique colours by somebody who sees that way, or with a simulator. Contrast, names of all controls and keys for everything are checked by `test/access.test.mjs`
-- [ ] First load on a slow connection: time it on a real phone with a throttled network. Measured here: the menu shows at once, because it stands in the page itself, and works after 174 kB (packed) in 37 scripts that are all asked for at once; the 3D body (1.7 MB) and the glow (0.36 MB) come while the menu is already there
+- [ ] First load on a slow connection: time it on a real phone with a throttled network. Measured here: the menu shows at once, because it stands in the page itself, and works after 178 kB (packed) in 38 scripts that are all asked for at once; the 3D body (1.7 MB) and the glow (0.36 MB) come while the menu is already there
 - [ ] On a real phone: install the game from the browser's menu, then start it in flight mode. Built and tried on a computer with the server stopped: the menu and a whole song come from the kept copy (`sw.js`, `manifest.webmanifest`)
 - [ ] A test that clicks through the real page. It needs a browser driver such as Playwright, which would be the project's first package. The other tests now run on every push (`.github/workflows/test.yml`); look at the first run on GitHub
 - [ ] Choose a licence. Without one nobody may reuse the code. List credits and sources
