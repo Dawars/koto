@@ -1,0 +1,108 @@
+// What the pages of the scores say about each piece and each of its parts (sheet.mjs). The game has its own, shorter words (docs/duets.js and the lists of texts).
+export default {
+ "kojo-duo": {
+  "parts": {
+   "moonrise": [
+    "The moon rises",
+    "Slow and free. Koto 1 opens on the low B, harmonics answer; the falling line D C♯ B of the tune, its sigh G F♯ E♯ with a push back up to F♯; a tremolo on 巾 and a slide down over all strings."
+   ],
+   "tune": [
+    "The tune",
+    "Taki's tune as he wrote it, with the E♯ (a push from 八 up to the pitch of 九). Normal adds a bass under it, Every note fills that bass in. Koto 2 accompanies with broken chords and answers in the rests."
+   ],
+   "again": [
+    "The tune again",
+    "First half: the tune an octave lower in koto 1, koto 2 plays above it. Second half: back up, with a ringing string between the notes of the tune (Every note) and octaves (Normal)."
+   ],
+   "storm": [
+    "Storm",
+    "Wind in four scrapes, then the tune fast over a driving koto 2. After it: calls and answers between the kotos, runs down and up the strings, two tremolos under slides of koto 2, the fall D C♯ B in octaves, and a slide into silence."
+   ],
+   "broad": [
+    "The last line, broad",
+    "The last line of the tune in notes twice as long, in octaves and chords; the E is pushed up a whole tone to F♯."
+   ],
+   "moonset": [
+    "The moon sets",
+    "Harmonics over two low notes, a slide up, and the last chord."
+   ]
+  },
+  "by": "Tune: Rentarō Taki, 1901. Arrangement for two kotos written for this project.",
+  "about": "Six parts: the moon rises, the tune, the tune again, a storm, the last line, the moon sets.",
+  "title": "Kōjō no Tsuki, duet"
+ },
+ "kojo-night": {
+  "parts": {
+   "night": [
+    "Night falls on the stones",
+    "One low note, and silence. Koto 2 puts a D under the F♯, so that nobody knows yet whether this is sad or not. Wind (a scrape). The first notes of the tune, slowly, as a question that stops on C♯."
+   ],
+   "moonrise": [
+    "The moon rises",
+    "The moon is koto 2: it begins each line of the tune in harmonics, over a tremolo of koto 1 like light on the stones. Koto 1 finishes each line in its plain voice, the first with the push from E♯ up to F♯. Then harmonics climb, and a slide opens the memory."
+   ],
+   "spring": [
+    "Spring, long ago: the banquet",
+    "The same half of the tune, but remembered: in thirds and sixths over major chords, with koto 2 skipping like a dance. The harmonics after the first line are the moon in a cup. The last note falls back to B minor."
+   ],
+   "cups": [
+    "The cups go round",
+    "A little faster. The kotos hand the tune to each other bar by bar: koto 2 has a bar, firmly, and koto 1 keeps the dance going under it; koto 1 answers; koto 2 again, softly this time; koto 1 ends it."
+   ],
+   "frost": [
+    "Autumn: frost on the camp",
+    "Cold. Koto 2 only knocks on two notes, B and F♯. Over it the wild geese call, each call a falling third: one, then two. Frost crackles (scrapes)."
+   ],
+   "camp": [
+    "The camp",
+    "Faster. Koto 1 drums on single strings: the sigh of the tune, F♯ G F♯ E♯, pressed into a march, then climbing. Then the third line of the tune in octaves, while koto 2 hammers on."
+   ],
+   "swords": [
+    "Swords in the moonlight",
+    "Faster still: the last line in octaves and chords. It breaks off on the low B, and a slide over all strings asks where that light has gone."
+   ],
+   "ruin": [
+    "Now: vines on the wall, wind in the pines",
+    "Very slow. Nothing answers. Wind (scrapes), the sigh G F♯, the E♯ pushed up once more, a tremolo on two strings like the storm in the pines while koto 2 steps down like stones; E F♯ G, and the G sinks (a pull)."
+   ],
+   "moon": [
+    "The moon is the same",
+    "Now the whole tune, once, plain and quiet, in koto 1. Normal adds a slow bass that moves against the tune, Every note fills it in. Koto 2 is the moon again: harmonics on every beat, a low note under each bar."
+   ],
+   "end": [
+    "The last light",
+    "Harmonics climb once more over two low notes. Koto 2 puts its D under them, as at the beginning. One low chord, and a single high harmonic stays."
+   ]
+  },
+  "by": "Tune: Rentarō Taki, 1901. Piece for two kotos written for this project.",
+  "about": "Night falls, the moon rises, and the stones remember: a banquet in spring, a camp in autumn. Then only wind and vines, and the same moon as ever. The whole tune comes at the end.",
+  "title": "Kōjō no Tsuki, a night at the ruin"
+ },
+ "furusato-duo": {
+  "parts": {
+   "far": [
+    "From far away",
+    "Koto 2 opens alone. Koto 1 answers with a long G and harmonics, then the last words of the song, C C A G."
+   ],
+   "tune": [
+    "The tune",
+    "Okano's tune as it is sung. Twice the left hand reaches the next note with a push (F♯ up to G, A up to B), and the last G sinks and comes back with a pull. Normal adds a bass note in each bar, Every note the two notes after it. Koto 2 rolls its chords up and down."
+   ],
+   "slide": [
+    "A breath",
+    "Three harmonics over a low G, and a slide up over all strings."
+   ],
+   "again": [
+    "The tune again",
+    "Bars 1 to 8: the tune in koto 1 with a note between each of its notes (Normal) and a low note under each bar (Every note), while koto 2 sings a second voice a third or sixth below. Bars 9 to 12: the kotos change places; koto 2 has the tune an octave lower, koto 1 climbs above it to its highest string. Bars 13 to 16: the last line together, koto 1 in octaves."
+   ],
+   "home": [
+    "Once more",
+    "The last words again, slower: C C A, the G as a tremolo, harmonics like an echo, a slide down, and the last chord."
+   ]
+  },
+  "by": "Tune: Teiichi Okano, 1914. Arrangement for two kotos written for this project.",
+  "about": "Five parts: from far away, the tune, a slide, the tune again with the kotos changing places, and the last words once more.",
+  "title": "Furusato, duet"
+ }
+};

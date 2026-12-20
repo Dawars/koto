@@ -143,6 +143,9 @@ export default {
   'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'Das Eisenbahnlied. Du bist die Dampflok: Wische über die Saiten!',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Volkslied aus Hokkaidō', 'song.soran.about': 'Heringsfischer holen das Netz ein. Jeder Wischer ist ein Ruck am Seil, jedes Tremolo ein Ruf.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'Der Mond über einer Burgruine. Die alte Melodie mit unserer eigenen Koto-Stimme.',
+  'song.kojo-duo.title': 'Kōjō no Tsuki, Duett', 'song.kojo-duo.by': 'Rentarō Taki, 1901, für dieses Spiel bearbeitet', 'song.kojo-duo.about': 'Ein Konzertstück in sechs Teilen. Eine zweite Koto spielt mit dir.',      // duets.js
+  'song.kojo-night.title': 'Kōjō no Tsuki, bei Nacht', 'song.kojo-night.by': 'Rentarō Taki, 1901, für dieses Spiel bearbeitet', 'song.kojo-night.about': 'Eine Nacht an der Ruine, für zwei Kotos. Die ganze Melodie kommt erst am Schluss.',
+  'song.furusato-duo.title': 'Furusato, Duett', 'song.furusato-duo.by': 'Teiichi Okano, 1914, für dieses Spiel bearbeitet', 'song.furusato-duo.about': 'Für zwei Kotos. In der Mitte tauschen sie die Rollen, und du spielst über der Melodie.',
   'song.sakura-long.title': 'Sakura, lang', 'song.sakura-long.by': 'Japanisches Volkslied, für dieses Spiel bearbeitet', 'song.sakura-long.about': 'Zwei Minuten, mit Akkorden und Flageoletts.',
   'song.ode.title': 'Ode an die Freude', 'song.ode.by': 'Beethoven, 1824', 'song.ode.about': 'Nicht japanisch, aber in Japan singen Chöre sie jedes Jahr im Dezember.',
   // ---- scales ----

@@ -1,9 +1,9 @@
 // Writes one small page for each song, docs/c/<song>/index.html. A challenge link points there, so that chat apps show a card with the name of the song; the page then opens the game with the performance that stands after the #.
 // Run it after a song was added or renamed: node tools/make_cards.mjs. test/share.test.mjs says when a page is missing or old.
-import { mkdirSync, writeFileSync } from 'node:fs'; import { IDS } from '../replay.js'; import { EN } from '../texts.js';
+import { mkdirSync, writeFileSync } from 'node:fs'; import '../duets.js'; import { IDS } from '../replay.js'; import { EN } from '../texts.js';
 const SITE = 'https://dawars.me/koto/';
 // 'song' is the page for a song somebody made themselves: chat apps cannot see its name, which stands after the #.
-export const PAGES = [...IDS, 'song'];
+export const PAGES = [...IDS.filter(Boolean), 'song'];      // the pieces of duets.js have numbers of their own, with a gap before them
 export const cardPage = id => { const own = id === 'song', title = own ? '' : EN[`song.${id}.title`], head = own ? 'Somebody made a koto song for you' : `Can you beat me at ${title}?`, text = own ? 'A friend played a song of their own on a koto and sends it to you. Listen to it, play it yourself, and answer with your own.' : `A friend played ${title} on a koto and sends you the result. Tap the blossoms in time and try to make your branch bloom more.`;
   return `<!DOCTYPE html>
 <html lang="en">
