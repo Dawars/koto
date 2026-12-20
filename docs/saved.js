@@ -8,6 +8,7 @@ export const GROUPS = [
   { id: 'settings', name: 'Settings', keys: ['game-one', 'game-eyes', 'game-demo', 'game-saver', 'game-save', 'game-calm', 'game-large', 'game-volume', 'game-lag', 'game-midi', 'game-keys', 'game-graphics', 'game-sound', 'game-details', 'game-open', 'game-data'], prefix: [] },
   { id: 'look', name: 'Your koto', keys: ['koto-wood', 'koto-art', 'koto-ji', 'koto-cord', 'koto-own', 'koto-scene'], prefix: [] },
   { id: 'lab', name: 'Koto lab and room', keys: ['koto', 'ji', 'vib', 'room', 'room-own'], prefix: [] },
+  { id: 'visit', name: 'Until this tab is closed', keys: ['game-result', 'game-tuned'], prefix: [] },      // not in localStorage but in sessionStorage: the last result page and the tuning of the koto, so that a refresh brings them back
 ];
 export const groupOf = key => GROUPS.find(g => g.keys.includes(key) || g.prefix.some(p => key.startsWith(p)))?.id ?? null;
 // STEPS[n] turns data of format n into format n + 1. Format 0 is everything saved before the number existed: nothing in it has to change.
