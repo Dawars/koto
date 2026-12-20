@@ -4,7 +4,7 @@ From `docs/skins.js`, `docs/lacquer.js`, `docs/looks.js`, `docs/koto-model.js`, 
 
 ## The view
 
-The koto lies across the screen, 1.82 m by 0.25 m, so about 7 to 1. The player sits on the near long side. The right end is the head (竜頭), where one plucks. Thirteen light strings run the whole length between two dark end bridges. Thirteen bridges (ji) stand in a slanting row across the middle and are moved to tune.
+The koto lies across the screen, 1.82 m by 0.25 m, so about 7 to 1. The player sits on the near long side. The right end is the head (竜頭), where one plucks. Thirteen light strings run the whole length between two dark end bridges. Thirteen bridges (ji) stand in a slanting row and are moved to tune: in the usual hirajōshi tuning about 21 cm (nearest string) to 96 cm (second string) from the right end bridge.
 
 On a computer screen 1200 points wide the koto is about 1100 points long and 130 high. The picture at the right end is then only about **50 by 125 points**. On a phone it is smaller.
 
