@@ -90,6 +90,18 @@ export const EN = {
   'scale.back': 'Back',
   'scale.prize': '{name} is yours, {n} of {all} scales.',
   'scale.prizeAll': '{name} is yours, and that is all of them!',
+  // ---- techniques: a card for each ----
+  'tech.long.name': 'Long note', 'tech.long.about': 'A note that lasts: stay down until its tail ends. On a real koto the finger lets go at once, and the player counts.',
+  'tech.push.name': 'Push', 'tech.push.about': 'After the pluck, the left hand presses the string down behind its bridge, and the note rises. On a real koto, the high strings are the hardest to push.',
+  'tech.pull.name': 'Pull', 'tech.pull.about': 'The left hand draws the string towards its bridge. The note sinks a little, and comes back when the hand lets go.',
+  'tech.bell.name': 'Harmonic', 'tech.bell.about': 'A harmonic is a light touch in the middle of the string while it is plucked. It rings an octave higher, like a bell.',
+  'tech.rub.name': 'Scrape', 'tech.rub.about': 'The side of a pick flicks along the string, over the ridges of its twisted strands: a short hiss, then the string rings.',
+  'tech.roll.name': 'Tremolo', 'tech.roll.about': 'The pick runs to and fro on one string, again and again, so that the note seems to last.',
+  'tech.new': 'New technique!',
+  'tech.yours': 'Your techniques',
+  'tech.try': 'Try it',
+  'menu.techs': 'Techniques tried: {n} of {all}. A blue seal is a way of playing.',
+  'menu.noTech': 'Not tried yet',
   // ---- tuning: each string stands on a white bridge, and sliding it sets the note ----
   'tune.start.touch': '{name}: slide this white bridge until the blossoms stand still',
   'tune.start.mouse': '{name}: drag this white bridge left or right, or use the arrow keys, until the blossoms stand still',
