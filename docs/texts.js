@@ -11,8 +11,12 @@
 //   run: blossoms caught in a row. From 10, 20 and 30 in a row each blossom counts twice, three and four times (×2, ×3, ×4), and the wind of petals rises with it.
 // {name} is filled in by the game. Keys ending in .touch are for fingers on a screen, those ending in .mouse for mouse and keyboard.
 // In play.html every element with data-t="key" carries the English text of that key (test/words.test.mjs checks it), so the page reads right before any script runs.
-// Not in this list yet: the details view (quality.js), the test scenes (scenes.js), and the concerts panel (concerts.js), which has its own list in two languages.
+// [blossom|note] in a translation: the first words with cherry blossoms, the second in a scene without flowers. English does the same with the lists "words@night" below; a language whose words take endings needs the whole word in both forms.
+// Translations: texts.de.js, texts.es.js, texts.fr.js, texts.hu.js and texts.ja.js (language.js loads the one that is needed). test/words.test.mjs names the keys they lack. Not in any list: the test scenes (scenes.js), and the concerts panel (concerts.js), which has its own.
 export const EN = {
+  'page.about': 'Tap the blossoms in time, and a simulated Japanese koto plays Sakura and other old songs. Free, in your browser, on a phone or a computer.',
+  // how pieces of text are put together: sentences, hints, things in a row
+  'join.text': ' ', 'join.tips': '. ', 'join.list': ', ',
   // ---- start screen ----
   'menu.title': 'Play the koto',
   'menu.lead': 'Tap each blossom as it reaches its ring. Every one you catch helps your branch bloom.',
@@ -107,6 +111,7 @@ export const EN = {
   'word.tremolos': 'tremolos (many quick strokes)',
   'list.and': '{a} and the {b}',
   // ---- songs ----
+  'song.line': '{by}. {about}',
   'song.sakura.title': 'Sakura', 'song.sakura.by': 'Traditional', 'song.sakura.about': 'The cherry blossom song. The koto raises some notes by itself: that is the push (押).',
   'song.usagi.title': 'Usagi', 'song.usagi.by': 'Traditional', 'song.usagi.about': 'A rabbit hops as it looks at the full moon.',
   'song.kagome.title': 'Kagome Kagome', 'song.kagome.by': 'Traditional', 'song.kagome.about': 'A circle game: guess who stands behind you.',
@@ -130,6 +135,9 @@ export const EN = {
   'scale.castle.name': 'Castle minor', 'scale.castle.about': 'Western minor with one stranger: E sharp. It stood in the first print of 1901. Later editions took it out, because, as the story goes, Europeans would have thought the song was Hungarian.',
   'scale.skip.name': 'Skip four and seven', 'scale.skip.about': 'Do re mi without fa and ti, the pet scale of old Japanese school songs. But one string here is a ti: in the insect song it slips in anyway, like a cricket into the house.',
   'scale.major.name': 'Do re mi', 'scale.major.about': 'Seven different notes instead of the usual five. The major scale came to Japan with Western music, and school songs fell in love with it.',
+  // beside the name, in small letters (the same as in scales.js and techniques.js): the Japanese name, or in Japanese how to read it
+  'scale.hira.small': '平調子', 'scale.miyako.small': '都節', 'scale.nogi.small': '乃木調子', 'scale.gate.small': '都節', 'scale.shade.small': '明暗', 'scale.castle.small': '荒城', 'scale.skip.small': '四七抜き', 'scale.major.small': '長音階',
+  'tech.long.small': '', 'tech.two.small': '合せ爪', 'tech.push.small': '後押し', 'tech.pull.small': '引き色', 'tech.bell.small': '', 'tech.rub.small': '散らし爪', 'tech.roll.small': 'トレモロ',
   'scale.new': 'New scale found!',
   'scale.yours': 'Your scales',
   'scale.tune': 'Tune it',
@@ -139,7 +147,7 @@ export const EN = {
   'scale.prizeAll': '{name} is yours, and that is all of them!',
   // ---- techniques: a card for each ----
   'tech.long.name': 'Long note', 'tech.long.about': 'A note that lasts: stay down until its tail ends. On a real koto the finger lets go at once, and the player counts.',
-  'tech.slide.name': 'Slide', 'tech.slide.about': 'One movement across the strings, and they sound one after the other. Koto players slide away from themselves with the thumb, and back with the middle finger.',
+  'tech.slide.name': 'Slide', 'tech.slide.small': '流し爪', 'tech.slide.about': 'One movement across the strings, and they sound one after the other. Koto players slide away from themselves with the thumb, and back with the middle finger.',
   'tech.two.name': 'Two together', 'tech.two.about': 'Two strings plucked at the same moment, so that they sound as one. On a real koto the thumb and the middle finger do it.',
   'tech.two.how.touch': 'Lay your phone or tablet down flat first. You need two fingers of your right hand.',
   'tech.two.how.mouse': 'Play it on the keyboard: a mouse can only tap one string at a time.',
@@ -148,7 +156,7 @@ export const EN = {
   'tech.bell.name': 'Harmonic', 'tech.bell.about': 'A harmonic is a light touch in the middle of the string while it is plucked. It rings an octave higher, like a bell.',
   'tech.rub.name': 'Scrape', 'tech.rub.about': 'The side of a pick flicks along the string, over the ridges of its twisted strands: a short hiss, then the string rings.',
   'tech.roll.name': 'Tremolo', 'tech.roll.about': 'The pick runs to and fro on one string, again and again, so that the note seems to last. On a real koto, thumb and index finger hold together for it.',
-  'tech.twin.name': 'Two-finger tremolo', 'tech.twin.about': 'The index and the middle finger make a tremolo at the same time, each on its own string. It is one of the hardest things for the right hand.',
+  'tech.twin.name': 'Two-finger tremolo', 'tech.twin.small': '', 'tech.twin.about': 'The index and the middle finger make a tremolo at the same time, each on its own string. It is one of the hardest things for the right hand.',
   'tech.new': 'New technique!',
   'tech.yours': 'Your techniques',
   'tech.try': 'Try it',
@@ -540,6 +548,7 @@ export const EN = {
   'done.need@castle': 'Your vine is {pct}% grown. A song counts from half of it.',
   // ---- settings ----
   'set.title': 'Settings',
+  'set.language': 'Language',
   'set.one': 'Play with one hand',
   'set.oneText': 'Never two blossoms at once. A long press pushes the string\u00a0(押), and the note rises. One press plays a harmonic.',
   'set.oneLater': 'Counts from the next start.',
@@ -555,6 +564,7 @@ export const EN = {
   'set.lagFind': 'Find my delay',
   'set.midi': 'Piano keyboard (MIDI)',
   'set.midiConnect': 'Connect a keyboard',
+  'note.B': 'B', 'note.Bb': 'B♭',      // on the rings with a piano keyboard; German and Hungarian call them H and B
   'set.midi.note': 'By note',
   'set.midi.row': '13 white keys',
   'set.midi.note.about': 'Each string lies on the piano key with its own note, and the rings show the note names. The bend wheel is your left hand: up pushes, down pulls.',
@@ -589,6 +599,27 @@ export const EN = {
   'saver.chosen': 'You chose this in the settings.',
   'saver.low': 'The battery is low.',
   'saver.rate': 'This device shows only 30 pictures a second, as in battery saver mode.',
+  // ---- "Show graphics and sound details" (quality.js) ----
+  'details.loading': 'Loading', 'details.high': 'High quality', 'details.phone': 'High quality for phones', 'details.optimized': 'Optimized', 'details.minimal': 'Minimal', 'details.none': 'None',
+  'details.live3d': 'live 3D koto with moving glow (WebGPU)', 'details.still3d': 'still 3D koto with simple glow (WebGL)', 'details.flat': 'flat drawing, no 3D',
+  'details.all': 'calculated live, all {all} resonances', 'details.most': 'calculated live, the {n} of {all} resonances heard most', 'details.few': 'calculated live, only {n} of {all} resonances', 'details.blocked': 'this browser blocks sound', 'details.stored': 'stored notes',
+  'details.picture': 'Picture', 'details.size': '{w} × {h} dots, {sharp}, {rate} pictures a second', 'details.chip': ' (graphics chip {ms} ms)', 'details.sharp': 'full sharpness', 'details.soft': 'a little softer', 'details.less': 'koto at {pct}% sharpness to keep up',
+  'details.firstTap': ' (starts with your first tap)', 'details.work': 'Sound work', 'details.workText': '{pct}% of the time available', 'details.saving': 'Saving battery', 'details.why': 'Why',
+  'details.why.asked': 'The address asks for the optimized way (light=1).',
+  'details.why.wasm': 'This browser has no fast WebAssembly (with SIMD), which the live sound needs.',
+  'details.why.thread': 'This browser cannot calculate sound in the background (AudioWorklet).',
+  'details.why.insecure': 'The address is not secure (https), so the browser blocks live sound and 3D.',
+  'details.why.notes': 'The moving glow needs the live sound, and the settings ask for stored notes.',
+  'details.why.stopped': 'The browser closed the game by itself last time ({where}), so it now runs in the optimized way.',
+  'details.why.twice': 'The browser closed the game by itself twice (last time: {where}), so it now runs without 3D.',
+  'details.why.slow': 'JavaScript is slow here: {step} ns per step, the limit is {limit}. Its compiler (JIT) is probably off.',
+  'details.why.changed': 'The live sound was too slow, so the game changed to stored notes.',
+  'details.why.battery': 'To save battery, fewer resonances are calculated.',
+  'details.why.late': 'The sound took too long, so fewer resonances are calculated.',
+  'details.why.no3d': 'The live 3D view could not start.',
+  'details.why.webgpu': 'This browser has no WebGPU for the live 3D view.',
+  'details.why.insecure3d': 'The address is not secure (https), so the browser blocks the live 3D view.',
+  'details.where.loading': 'loading', 'details.where.starting': 'while starting', 'details.where.menu': 'in the menu', 'details.where.playing': 'while playing',
   // ---- finding the sound delay ----
   'delay.title': 'Find your sound delay',
   'delay.tap': 'Tap each time you hear the note. Use only your ears. Your taps leave blossoms, and these gather at your delay.',
@@ -641,16 +672,22 @@ export const EN = {
   'stage.canvas': 'A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right.',
   'scenes.failed': 'The scenes could not be opened: {why}',
 };
-const LISTS = { en: EN }; let now = EN, look = '', swaps = [];
-// A scene without flowers has its own words for some things: "key@night" stands in for "key" there, and "words@night" lists single words to change in every text (blossom=note).
-export const wear = name => { look = name ?? ''; swaps = look ? (now[`words@${look}`] ?? EN[`words@${look}`] ?? '').split(' ').filter(Boolean).map(w => w.split('=')) : []; };
+const LISTS = { en: EN }; let now = EN, code = 'en', look = '';
+// A scene without flowers has its own words for some things: "key@night" stands in for "key" there, and "words@night" lists single words to change in every text of the same list (blossom=note).
+export const wear = name => { look = name ?? ''; };
+const swaps = list => !look ? [] : (list[`words@${look}`] ?? '').split(' ').filter(Boolean).map(w => w.split('='));
 // The text for a key, with {name} filled in. A key that no list has comes back as it is, so a missing text shows up at once.
-export const t = (key, vars) => { let s = (look ? now[`${key}@${look}`] ?? EN[`${key}@${look}`] : undefined) ?? now[key] ?? EN[key] ?? key; for (const [a, b] of swaps) s = s.replace(new RegExp(`\\b${a}\\b`, 'g'), b); return vars ? s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m) : s; };
+export function t(key, vars) {
+  let s, from; for (const list of [now, EN]) { s = (look ? list[`${key}@${look}`] : undefined) ?? list[key]; if (s !== undefined) { from = list; break; } } if (s === undefined) return key;
+  s = s.replace(/\[([^[\]|]*)\|([^[\]|]*)\]/g, look ? '$2' : '$1'); for (const [a, b] of swaps(from)) s = s.replace(new RegExp(`\\b${a}\\b`, 'g'), b); return vars ? s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m) : s;
+}
+// A number as the chosen language writes it: 12,345 or 12 345.
+export const num = n => n.toLocaleString(code);
 // The text for fingers or for mouse and keys.
 export const tw = (key, touch, vars) => t(`${key}.${touch ? 'touch' : 'mouse'}`, vars);
 export const has = key => key in EN;
 // For a translation: adds a list, or chooses one. Returns the language in use.
-export const language = (code, list) => { if (list) LISTS[code] = list; now = LISTS[code] ?? EN; return LISTS[code] ? code : 'en'; };
+export const language = (name, list) => { if (list) LISTS[name] = list; code = LISTS[name] ? name : 'en'; now = LISTS[code]; return code; };
 // Puts the texts of the chosen language into a page: every element with data-t gets its text, {icon} stands for the pictures that were inside it, and data-t-NAME fills the attribute NAME.
 export function fill(root) {
   for (const e of root.querySelectorAll('[data-t]')) { const s = t(e.dataset.t); if (/[<{]/.test(s)) { const icons = [...e.querySelectorAll('svg')].map(i => i.outerHTML); e.innerHTML = s.replace(/\{icon\}/g, () => icons.shift() ?? ''); } else e.textContent = s; }

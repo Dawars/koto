@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Play the koto</title>
+<title data-t="menu.title">Play the koto</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="description" content="Tap the blossoms in time, and a simulated Japanese koto plays Sakura and other old songs. Free, in your browser, on a phone or a computer.">
+<meta name="description" content="Tap the blossoms in time, and a simulated Japanese koto plays Sakura and other old songs. Free, in your browser, on a phone or a computer." data-t-content="page.about">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Koto"><meta property="og:title" content="Play the koto"><meta property="og:url" content="https://dawars.me/koto/play.html">
 <meta property="og:description" content="Tap the blossoms in time, and a simulated Japanese koto plays Sakura and other old songs. Free, in your browser, on a phone or a computer.">
 <meta property="og:image" content="https://dawars.me/koto/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A koto with cherry blossoms gliding along its strings, under a branch in bloom">
@@ -14,10 +14,15 @@
 <link rel="apple-touch-icon" href="icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Koto"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="A koto rhythm game in the style of Guitar Hero. Cherry blossoms glide along the strings and the player taps them in time to play Sakura, Kagome Kagome and other old Japanese songs on all 13 strings of a simulated 3D koto. There is also free play and a short tutorial. Pink cherry blossom look, for beginners, on phone or computer. Below it: how a koto works. Also lists koto concerts in Hungary.">
 <script>
+// The language: ?lang=hu in the address, else the choice from the settings, else the first language of the browser that the game speaks, else English. language.js then loads its words. Until they are there (or for two seconds and a half) the English ones stay hidden, so that nothing changes before one's eyes.
+const speaks = (all, asked, kept, wanted) => [asked, kept, ...wanted.map(l => l.toLowerCase().split('-')[0])].find(l => all.includes(l)) ?? 'en';
+{ let kept = ''; try { kept = localStorage.getItem('game-lang'); } catch { /* private window */ } const root = document.documentElement; root.lang = speaks(['en', 'de', 'es', 'fr', 'hu', 'ja'], new URLSearchParams(location.search).get('lang'), kept, [].concat(navigator.languages ?? navigator.language ?? [])); if (root.lang !== 'en') { root.classList.add('wait'); setTimeout(() => root.classList.remove('wait'), 2500); } }
+</script>
+<script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer light-sound looks loose midi modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenes score second-koto settings skins sound still-view techniques texts transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
-  const page = { css: 'play concerts', main: 'play', first: 'play texts keys quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins lacquer settings saver delay tutorial first warm-up tremolo tuning looks saved replay progress daily techniques midi own-song places' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
-  document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer language light-sound looks loose midi modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenes score second-koto settings skins sound still-view techniques texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+  const page = { css: 'play concerts', main: 'play', first: 'play texts language keys quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins lacquer settings saver delay tutorial first warm-up tremolo tuning looks saved replay progress daily techniques midi own-song places' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+  document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + (document.documentElement.lang === 'en' ? '' : `<link rel="modulepreload" href="texts.${document.documentElement.lang}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
 <script>
 // Space plays the game and never scrolls the page. Here and not in play.js, so that it also holds while the game still loads. Where Space has work of its own (buttons, ticks, lists, text) it keeps it.
@@ -97,6 +102,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       <h2 id="setTitle" data-t="set.title">Settings</h2>
       <p class="build" id="build" hidden><span data-t="set.version">Version</span> <a target="_blank" rel="noopener"></a></p>
       <div class="col">
+        <fieldset class="levels" id="language" data-menu><legend data-t="set.language">Language</legend></fieldset>
         <label class="check"><input type="checkbox" id="oneHand"><span><span data-t="set.one">Play with one hand</span><small id="oneText"></small></span></label>
         <label class="check" data-menu><input type="checkbox" id="tuneFirst"><span><span data-t="set.tune">Tune by hand before a song</span><small id="tuneText" data-t="set.tuneText">The auto tuner from the store can do it for you.</small></span></label>
         <label class="check" data-menu><input type="checkbox" id="tuneEyes"><span><span data-t="set.eyes">Tune with blossoms</span><small data-t="set.eyesText">The tuner always shows its blossoms and arrow. For playing without sound, or when hearing is hard.</small></span></label>
@@ -188,9 +194,14 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
   </section>
 </main>
 <script>
-  // If the game cannot start, say so instead of leaving buttons that do nothing. The words are those of texts.js (menu.stopped), repeated here because that file may be what is missing.
-  { const words = k => window.kotoTexts?.[k] ?? { 'menu.stopped': 'The game could not start: {why}. Please reload the page or try another browser.', 'menu.stopped.file': 'a file is missing', 'menu.stopped.slow': 'loading takes too long' }[k], tell = t => { const k = document.getElementById('keys'); if (!window.kotoGame) k.textContent = words('menu.stopped').replace('{why}', t); };
-    addEventListener('error', e => { if (e.message) tell(e.message); else if (e.target.src) tell(words('menu.stopped.file')); }, true); addEventListener('unhandledrejection', e => tell(e.reason?.message ?? e.reason)); setTimeout(() => tell(words('menu.stopped.slow')), 25000); }
+  // If the game cannot start, say so instead of leaving buttons that do nothing. The words are those of the lists (menu.stopped), repeated here because such a file may be what is missing.
+{ const root = document.documentElement, words = { en: { 'menu.stopped': 'The game could not start: {why}. Please reload the page or try another browser.', 'menu.stopped.file': 'a file is missing', 'menu.stopped.slow': 'loading takes too long' },
+      de: { 'menu.stopped': 'Das Spiel konnte nicht starten: {why}. Lade die Seite neu oder versuch es mit einem anderen Browser.', 'menu.stopped.file': 'eine Datei fehlt', 'menu.stopped.slow': 'das Laden dauert zu lange' },
+      es: { 'menu.stopped': 'El juego no pudo empezar: {why}. Vuelve a cargar la página o prueba con otro navegador.', 'menu.stopped.file': 'falta un archivo', 'menu.stopped.slow': 'tarda demasiado en cargar' },
+      fr: { 'menu.stopped': 'Le jeu n’a pas pu démarrer : {why}. Recharge la page ou essaie un autre navigateur.', 'menu.stopped.file': 'il manque un fichier', 'menu.stopped.slow': 'le chargement est trop long' },
+      hu: { 'menu.stopped': 'A játék nem tudott elindulni: {why}. Töltsd újra az oldalt, vagy próbáld meg egy másik böngészőben.', 'menu.stopped.file': 'hiányzik egy fájl', 'menu.stopped.slow': 'túl sokáig tart a betöltés' },
+      ja: { 'menu.stopped': 'ゲームを始められませんでした（{why}）。ページを読み込み直すか、別のブラウザで試してください。', 'menu.stopped.file': 'ファイルが見つかりません', 'menu.stopped.slow': '読み込みに時間がかかりすぎています' } }[root.lang], tell = t => { const k = document.getElementById('keys'); if (window.kotoGame) return; root.classList.remove('wait'); k.textContent = words['menu.stopped'].replace('{why}', t); };
+    addEventListener('error', e => { if (e.message) tell(e.message); else if (e.target.src) tell(words['menu.stopped.file']); }, true); addEventListener('unhandledrejection', e => tell(e.reason?.message ?? e.reason)); setTimeout(() => tell(words['menu.stopped.slow']), 25000); }
 </script>
 </body>
 </html>
