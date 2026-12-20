@@ -74,7 +74,7 @@ export class KotoEngine {
     // Harmonic: a finger rests lightly `touch` of the way along the plucked side. It drags on the string there, so only partials with a
     // still point under the finger survive. a and b are where the two passing waves are in the delay line at that spot.
     this.touch[s].n = 0;
-    if (touch > 0 && this.tips[s]?.left < 0) this.tips[s].left = Math.round((0.004 + touchTime) * fs);      // a finger that rests there leaves as soon as the string sings
+    if (touch > 0 && this.tips[s]) { const h = this.tips[s], n = Math.round((0.004 + touchTime) * fs); if (h.left < 0 || h.left > n) h.left = n; }      // a finger that rests there leaves as soon as the string sings
     if (touch > 0) this.rest(s, touch, 0.004 + touchTime);
     this.asleep = false; this.quiet = 0;
   }

@@ -32,7 +32,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Slides across many strings inside songs, in Sakura first (our own additions), and two strings together
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
-- [ ] Test on a phone: harmonics with one press, or with both hands (left touches the middle, right taps the ring, and the touch alone sounds softly, also on the white rings in free play): `play.html?bells=both`
+- [ ] Try on a phone: harmonics with both hands (left rests on the white blossom, right taps the ring). Do the hands hide too much, and is Mushi no Koe with 36 harmonics still playable? (`rest` and `rightHand` in `docs/play.js`)
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
 - [x] Listen to the falling bridge and the dropped pick: liked, and merged with the 3D pick and the test scenes (README, "Test scenes and the 3D pick")
 - [ ] Sound of a loose pick: a little rattle on every pluck
