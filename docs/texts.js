@@ -245,6 +245,7 @@ export const EN = {
   'done.rubbed': 'Scrapes (擦)',
   'done.petals': 'Petals for this song: {n} of 5.',
   'done.petalsNew': 'New: {what}.',
+  'done.looks': 'You have {n} petals to spend. A new look for your koto?',
   'petal.end': 'played through',
   'petal.bloom': '85% in bloom',
   'petal.skill': 'its technique done by you',

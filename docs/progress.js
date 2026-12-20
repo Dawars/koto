@@ -32,6 +32,12 @@ export const bought = kept => Object.fromEntries(String(kept ?? '').split(',').m
 export const purse = (earned, own) => Math.max(0, earned - Object.values(own).reduce((a, p) => a + p, 0));
 // Returns the new text to keep, or null if it is theirs already or the petals are not enough.
 export const buy = (kept, id, earned) => { const own = bought(kept); return !GOODS[id] || id in own || purse(earned, own) < GOODS[id].price ? null : Object.entries({ ...own, [id]: GOODS[id].price }).map(([k, p]) => `${k}:${p}`).join(','); };
+// The result of a song shows up to three skins, as soon as the purse has four petals and then after every six more that were earned. Each is of another kind, can be paid at once and is not theirs yet. last: the petals earned when skins were shown last, or null.
+export const SHOW = { from: 4, every: 6, most: 3 };
+export function looksFor(earned, own, last = null) {
+  const left = purse(earned, own); if (left < SHOW.from || last !== null && earned - last < SHOW.every) return []; const round = Math.floor(earned / SHOW.every), kinds = ['cord', 'ji', 'art', 'wood'];
+  return kinds.map((_, i) => Object.keys(GOODS).filter(id => GOODS[id].skin?.[0] === kinds[(i + round) % kinds.length] && !(id in own) && GOODS[id].price <= left)).filter(l => l.length).slice(0, SHOW.most).map(l => l[round % l.length]);
+}
 // A stop of the path is passed when the song was played through on its level or a harder one. passed: a list like ['sakura easy', 'usagi normal'].
 export const pass = (passed, song, level) => [...new Set([...passed, ...ORDER.slice(0, ORDER.indexOf(level) + 1).map(l => `${song} ${l}`)])];
 // The next stop that is still open, other than the song just played. When all are passed: nothing.
