@@ -1,35 +1,39 @@
-// What a player can reach beyond points: five petals for each song, and a path through the songs that "Next" follows. Songs open one after the other along the path (isOpen), and nothing is ever lost again.
-// The path is the order of the plan (reports/Koto game design.md, section 3): six parts of three stops. The songs of a part use the same techniques, so that nobody is overwhelmed, and differ in tune, speed, mood or scale, so that nobody is bored.
-// scales, techs: what is new in a part. Each scale and each technique is new exactly once; game.test.mjs compares this with the songs.
+// What a player can reach beyond points: five petals for each song, and a path through the songs of each region that "Next" follows. Songs open one after the other along their path (isOpen), and nothing is ever lost again.
+// The map has a path for each region. The first path, "All over Japan", is the start for everybody. After three songs the whole map is open, and its paths can be walked side by side: whoever is stuck goes on somewhere else.
+// A song stands on its path once. Its levels belong to it: the same song with more techniques and more notes, never another stop. So nobody meets Sakura in three places and wonders why.
+// Where a song belongs: where it comes from or where its story plays (the game plan, section 3, names the sources). Music from abroad, and what Japan wrote after hearing it, lies across the sea. A region without songs is on the map already and waits for them.
+// On a path the easier songs come first. scene: what stands behind the path (looks.js).
 export const ORDER = ['easy', 'normal', 'full'];
-export const PARTS = [
-  { id: 'first', stops: ['sakura easy', 'kagome easy', 'tetsudo easy'], scales: ['hira', 'nogi'], techs: ['long', 'slide'] },
-  { id: 'left', stops: ['hotaru easy', 'usagi easy', 'edo easy'], scales: ['miyako'], techs: ['push'] },
-  { id: 'two', stops: ['kagome normal', 'furusato normal', 'ode normal'], scales: ['major'], techs: ['two'] },
-  { id: 'light', stops: ['sakura normal', 'mushi normal', 'kojo normal'], scales: ['skip', 'castle'], techs: ['pull', 'bell'] },
-  { id: 'rough', stops: ['tetsudo normal', 'soran normal', 'toryanse normal'], scales: ['gate'], techs: ['rub', 'roll'] },
-  { id: 'all', stops: ['zuizui normal', 'soran full', 'sakura-long normal'], scales: ['shade'], techs: ['twin'] },
+export const REGIONS = [
+  { id: 'japan', scene: 'sakura', songs: ['sakura', 'hotaru', 'usagi', 'sakura-long'] },
+  { id: 'edo', scene: 'edo', songs: ['tetsudo', 'edo', 'toryanse', 'kagome'] },      // the train from Shinbashi; a shrine in Kawagoe; first written down in Noda
+  { id: 'kansai', scene: 'kyoto', songs: ['zuizui'] },      // the tea that went from Uji to the shogun
+  { id: 'centre', scene: 'alps', songs: ['furusato'] },      // its poet came from Nakano in Nagano
+  { id: 'north', scene: 'snow', songs: ['soran'] },
+  { id: 'kyushu', scene: 'castle', songs: ['kojo'] },      // its composer lived near the castle of Taketa as a child
+  { id: 'sea', scene: 'ship', songs: ['ode', 'mushi'] },
+  { id: 'okinawa', scene: 'coral', songs: [] },
 ];
-export const PATH = PARTS.flatMap(p => p.stops.map(s => s.split(' ')));
-export const partDone = (passed, part) => part.stops.every(s => passed.includes(s));
-// What is open. A stop opens when the one before it was passed. The first stop of a part opens already after ENOUGH stops of the part before, so that one hard song never blocks the way. What was passed once stays open.
-// Levels that are not on the path follow their song: an easier one is open as soon as a harder one is, a harder one when the level below it was passed.
-export const ENOUGH = 2;
-const stopOf = (song, level) => PATH.findIndex(([id, l]) => id === song && l === level), easier = level => ORDER[ORDER.indexOf(level) - 1], played = (passed, [song, level]) => passed.includes(`${song} ${level}`);
+export const PATH = REGIONS.flatMap(r => r.songs);
+export const regionOf = song => REGIONS.find(r => r.songs.includes(song)) ?? REGIONS[0];
+// played: the song was passed on some level. The level does not matter for the path.
+export const played = (passed, song) => passed.some(x => x.split(' ')[0] === song), playedIn = (passed, region) => region.songs.filter(s => played(passed, s)).length;
+export const regionDone = (passed, region) => region.songs.length > 0 && playedIn(passed, region) === region.songs.length;
+// The map opens after three different songs, whichever they are. A path on which something was played already is open anyway.
+export const OPENS = 3, mapOpen = passed => songsPassed(passed) >= OPENS, regionOpen = (passed, region) => region === REGIONS[0] || mapOpen(passed) || playedIn(passed, region) > 0;
+// What is open. The first song of a path is open with its path. Every other song opens when the one before it on its path was passed, on any level. A harder level opens when the one below it was passed. What was passed once stays open.
 export function isOpen(passed, song, level) {
-  if (played(passed, [song, level])) return true; const i = stopOf(song, level), part = PARTS[Math.floor(i / 3) - 1];
-  if (i >= 0) return i % 3 ? played(passed, PATH[i - 1]) : !part || part.stops.filter(s => passed.includes(s)).length >= ENOUGH;
-  return ORDER.slice(ORDER.indexOf(level) + 1).some(l => stopOf(song, l) >= 0 && isOpen(passed, song, l)) || !!easier(level) && passed.includes(`${song} ${easier(level)}`);
+  if (passed.includes(`${song} ${level}`)) return true; const l = ORDER.indexOf(level); if (l > 0) return passed.includes(`${song} ${ORDER[l - 1]}`);
+  const home = regionOf(song), { songs } = home, i = songs.indexOf(song); return i < 1 ? regionOpen(passed, home) : played(passed, song) || played(passed, songs[i - 1]);
 }
-// The stop that has to be passed first, as [song, level], or null when it is open.
+// What has to be passed first, as [song, level], or null when it is open. For a locked song that is the song before it, whichever level was asked for; on a path that is still closed, the next song of the start.
 export function waitsFor(passed, song, level) {
-  if (isOpen(passed, song, level)) return null; const i = stopOf(song, level); if (i < 0) { const l = ORDER.slice(ORDER.indexOf(level) + 1).find(l => stopOf(song, l) >= 0); return l ? waitsFor(passed, song, l) : [song, easier(level)]; }
-  if (i % 3) return PATH[i - 1]; const before = PATH.slice(i - 3, i); return [before[ENOUGH - 1], ...before].find(s => !played(passed, s));
+  if (isOpen(passed, song, level)) return null; if (!isOpen(passed, song, 'easy')) { const home = regionOf(song), { songs } = home; if (!regionOpen(passed, home)) return [REGIONS[0].songs.find(id => !played(passed, id)), 'easy']; return [songs[songs.indexOf(song) - 1], 'easy']; } return [song, ORDER[ORDER.indexOf(level) - 1]];
 }
 // The level to show when a song is chosen: the wanted one if it is open, or else the hardest open one below it, or the easiest open one. null: the whole song is locked.
 export const levelFor = (passed, song, want) => { const open = ORDER.filter(l => isOpen(passed, song, l)); return open.includes(want) ? want : open.filter(l => ORDER.indexOf(l) < ORDER.indexOf(want)).at(-1) ?? open[0] ?? null; };
-// The part that was finished between two lists of passed songs, or null.
-export const newlyDone = (before, after) => PARTS.findLast(p => partDone(after, p) && !partDone(before, p)) ?? null;
+// The region whose last song was played for the first time between two lists, or null.
+export const newlyDone = (before, after) => REGIONS.find(r => regionDone(after, r) && !regionDone(before, r)) ?? null;
 // The five petals: the song played so that the tune comes through, 85% in bloom, its own technique done by the player, its scale tuned by ear, and played from the string numbers alone.
 export const PETALS = ['end', 'bloom', 'skill', 'ear', 'read'], THROUGH = .5, FULL = .85, MOSTLY = .8;
 // The technique a song is there for, among those the player does in this version of it: the rarest one it has. pair: two strings at once. A song without any asks for a run instead: half of its blossoms in a row.
@@ -69,4 +73,7 @@ export function looksFor(earned, own, last = null) {
 // A stop of the path is passed when the song was played through on its level or a harder one. passed: a list like ['sakura easy', 'usagi normal'].
 export const pass = (passed, song, level) => [...new Set([...passed, ...ORDER.slice(0, ORDER.indexOf(level) + 1).map(l => `${song} ${l}`)])];
 // The next stop that is still open, other than the song just played. When all are passed: nothing.
-export const nextStop = (passed, song = '', level = '') => { const s = PATH.find(([id, l]) => !passed.includes(`${id} ${l}`) && !(id === song && l === level)); return s ? { song: s[0], level: s[1] } : null; };
+export const nextStop = (passed, song = '', level = '') => {
+  const home = regionOf(song), start = REGIONS[0], out = home === start && mapOpen(passed) && !REGIONS.some(r => r !== start && playedIn(passed, r)), others = REGIONS.filter(r => r !== home), rows = out ? [...others, home] : [home, ...others], free = (r, l) => r.songs.find(id => !passed.includes(`${id} ${l}`) && isOpen(passed, id, l) && !(id === song && l === level));      /* out: the map has just opened, so "Next" leads out into it */
+  for (const [r, l] of [...rows.flatMap(r => [[r, 'easy'], [r, 'normal']]), ...rows.map(r => [r, 'full'])]) { const id = free(r, l); if (id) return { song: id, level: l }; } return null;
+};

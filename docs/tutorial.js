@@ -2,10 +2,10 @@
 import { t as tr, tw as trw } from './texts.js';
 export function tutorial({ st, say, el, play, chart, tune, strings, touch, loose, song, free, menu }) {
   const me = {}, board = (notes, seconds) => chart({ title: 'lesson', tuning: { strings }, notes: notes.map(([t, s, more]) => ({ t, s, g: .5, ...more })), seconds }, 'easy', st.one);
-  const step = (lesson, text) => { st.lesson = Object.assign(me, { plucked: null, lifted: null, caught: null, ended: null, pushed: null, kept: null }, lesson); say(text); }, after = (f, ms = 900) => setTimeout(() => { if (st.lesson === me) f(); }, ms);
+  const step = (lesson, text) => { st.lesson = Object.assign(me, { draw: null, plucked: null, lifted: null, caught: null, ended: null, pushed: null, kept: null }, lesson); say(text); }, after = (f, ms = 900) => setTimeout(() => { if (st.lesson === me) f(); }, ms);
   const lesson = (notes, seconds, wait) => { st.lesson = me; st.wait = wait; st.auto = false; play(board(notes, seconds), 1.6); };
-  function one() { let n = 0; st.lesson = me; tune(strings); loose(); step({ plucked() { if (++n === 4) { me.plucked = null; after(two); } } }, trw('learn.pluck', touch)); }
-  function two() { const seen = new Set(); loose(); step({ plucked(s) { seen.add(s); if (seen.size >= 7) { me.plucked = null; after(st.one ? press : three, 1300); } }, lifted() { seen.clear(); } }, trw('learn.slide', touch)); }
+  function one() { let n = 0; st.lesson = me; tune(strings); loose(); step({ draw: (o, A, ms) => !n && A.showTap(ms, 6), plucked() { if (++n === 4) { me.plucked = null; after(two); } } }, trw('learn.pluck', touch)); }
+  function two() { const seen = new Set(); loose(); step({ draw: (o, A, ms) => A.showSlide(ms, seen.size > 0), plucked(s) { seen.add(s); if (seen.size >= 7) { me.plucked = me.draw = null; after(st.one ? press : three, 1300); } }, lifted() { seen.clear(); } }, trw('learn.slide', touch)); }
   // only with one hand: there a long press pushes
   function press() { loose(); step({ pushed() { me.pushed = null; after(three, 1800); } }, trw('learn.press', touch)); }
   function three() { lesson([[1, 4], [2.6, 6], [4.2, 9], [5.8, 12], [7.4, 1]], 8, true); let n = 0; step({ caught() { if (++n === 1) say(tr('learn.caught')); }, ended: four }, trw('learn.wait', touch)); }

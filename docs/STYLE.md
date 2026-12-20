@@ -14,11 +14,12 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 | Sky | `#f6cdd2` | The page behind everything |
 | Red | `#bf2f2a` | The one main button of a screen, scale seals, the line of progress, "New scale found!" |
 | White | `#ffffff` | A chosen song, text on red and on ink |
-| Blue | `#2c5a86` | Technique seals, the harmonic |
-| Gold | `#ffd45e`, `#e0a92e` | A run (rings, centres of blossoms), the rim of a scale tuned by ear, "in tune" |
+| Blue | `#2c5a86` | Technique seals, the harmonic, the petal for a technique |
+| Gold | `#ffd45e`, `#e0a92e` | The left hand, "in tune", the rim and the petal of a scale tuned by ear |
+| Pale light | `#fffbe8` | A long run: edges of the rings, centres of the blossoms, what flies off a catch |
 
 - Text on its ground keeps a contrast of 4.5 or more (`test/access.test.mjs` measures 17 pairs).
-- **Techniques have one colour each, in every scene:** plain note pink (red crest at night), bent by the left hand gold, pull tail blue, harmonic white with a blue heart, scrape violet, tremolo green. Each also has its own shape of tail, so colour is never the only sign.
+- **Techniques have one colour each, in every scene:** plain note pink (red crest at night), pushed by the left hand gold, pulled by it blue (blossom, tail and hand), harmonic white with a blue heart, scrape violet, tremolo green. Each also has its own shape of tail, so colour is never the only sign.
 - The glow on the wood runs from dark red for low tones to pale yellow for high ones ("embers", on trial).
 - A scene brings its own sky, but never changes the colours of menus, plates or techniques.
 
@@ -53,13 +54,20 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 - New petals are named in red under the title, in place of the usual praise.
 - Two rows of buttons: what to do next, then underlined words for everything else. At most one offer at a time: new skins or a concert, not both. In a window under 355 points the skins wait for the next result.
 
-## Your path
+## Lessons
 
-- Six parts with three stops each, all in one view: three parts in a row, one below the other on a narrow window. A line joins the stops, pink and solid as far as the player has come, dotted for what is left.
-- A part has a number, a name of at most 20 letters, and the seals of what is new in it: red squares for scales, round blue ones for techniques, "?" until the player has met them. A finished part has a tick in place of its number, and a card of its own after its last song, with the seals stamped one after the other.
-- A stop is a round plate with the flower of its song, each petal pink once it is collected, and "3/5" below for those who do not want to count. Played: an ink outline and a tick. Next: a red ring. Open: a dashed outline. Locked: a small padlock in place of the flower.
+- A movement is shown, not only said: the orange ribbon with a fingertip running along it for a slide, a beating ring for a tap (`showSlide`, `showTap` in `game-stage.js`). The picture stands beside the rings, so that their numbers stay readable, and the fingertip goes as soon as the player's own hand is on the strings.
+
+## Your paths
+
+- First a map, then the songs of a region. On a wide screen Japan is turned on its side with the north to the right, lying like the koto; upright, north is up. It is turned, never squeezed, so that its outline stays the one people know. The compass always shows which.
+- A region is one tap: a round plate with its emblem, a ring that fills as its songs are played, its name and "2 of 6". The next one has a red ring. Until the map opens, after three songs, the other regions are pale and say "locked". A region without songs is pale and dashed and says so. Land that no path has come to yet is plain paper.
+- Songs from abroad, and those Japan wrote in the Western way, are a ship on the ocean, never a place in Japan.
+- Each region has its own scene behind its songs, and the map its own emblem for it. Emblems have an ink outline, at most four colours, and must be told apart at 24 points.
+- **A song stands on its path once.** Its harder versions hang below it as strips of paper, and each strip has the seals of the techniques it adds. The panel says it in words: "The same song, now with more to do". Never list a version as if it were another song.
+- A song is a round plate with its flower, each petal filled once it is collected. The colour says what it was earned for, and each keeps its place in the flower and in the row of dots: played through and 85% in bloom pink, its technique blue, tuned by ear gold, played from the numbers ink. Played: an ink outline and a tick. Next: a red ring. Open: a dashed outline. Locked: a small padlock in place of the flower.
 - What is locked can still be chosen and heard. It says in one sentence what opens it, and the main button is grey and reads "Locked".
-- Tapping a stop only chooses it. The panel below says what it is, or which petals are missing, and has the one red button.
+- Tapping a song or a version only chooses it. The panel below says what it is, or which petals are missing, and has the one red button.
 
 ## Icons and pictures
 
@@ -72,7 +80,7 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 - Motion means something: a blossom glides because time passes, a bud opens because one was caught, the wind rises because a run grows.
 - It starts fast and ends gently, and most of it is over in 0.2 to 0.6 seconds. The camera takes about half a second.
 - Nothing flashes, nothing shakes, and a mistake never turns the screen red. When a run ends, the petals sink.
-- "Less motion" in the settings, or the same wish in the device, stops everything that only decorates: what flies off a catch, the wind, turning blossoms, the camera's glide. What carries meaning stays, without the movement: the number of a run, gold edges, an edge of light on the first bud.
+- "Less motion" in the settings, or the same wish in the device, stops everything that only decorates: what flies off a catch, the wind, turning blossoms, the camera's glide. What carries meaning stays, without the movement: the number of a run, pale edges, an edge of light on the first bud.
 - To save battery the game draws half as often and half as many petals.
 
 ## Words
