@@ -10,6 +10,12 @@ export const rowString = (note, base = BASE) => { const k = WHITE.indexOf(((note
 // The strings of a key by note: all that sound exactly this note. strings: the note of each string.
 export const noteStrings = (note, strings) => strings.flatMap((m, s) => m === note ? [s] : []);
 export const stringsOf = (note, layout, strings) => layout === 'row' ? [rowString(note)].filter(s => s >= 0) : noteStrings(note, strings);
+// What stands on the rings while a keyboard is plugged in: the name of the piano key for each string, like 'D4' or 'B♭3' (middle C is C4). By note that is the note of the string, in the row the white key.
+// One spelling for a whole tuning, flats or sharps: the one in which fewer letters mean two keys (D G A B♭ E♭, not D G A A♯ D♯). When both are as good: sharps.
+const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'], pc = m => ((Math.round(m) % 12) + 12) % 12;
+export const noteNames = strings => { const all = [...new Set(strings.map(pc))], twice = N => all.length - new Set(all.map(p => N[p][0])).size, N = twice(FLAT) < twice(SHARP) ? FLAT : SHARP; return strings.map(m => `${N[pc(m)]}${Math.floor(Math.round(m) / 12) - 1}`); };
+export const rowNames = (base = BASE) => { const out = []; for (let n = base; out.length < 13; n++) if (WHITE.includes(pc(n))) out.push(`${SHARP[pc(n)]}${Math.floor(n / 12) - 1}`); return out; };
+export const keyNames = (layout, strings) => layout === 'row' ? rowNames() : noteNames(strings);
 export const supported = (nav = globalThis.navigator) => typeof nav?.requestMIDIAccess === 'function';
 // Listens to every keyboard that is plugged in, also one that comes later. layout(): 'note' or 'row'. strings(): the notes of the strings now. down(strings, loudness 0-1, key), up(key), bend(1 push, -1 pull, 0 let go), changed(names).
 export function listen(access, { layout, strings, down, up, bend, changed }) {
