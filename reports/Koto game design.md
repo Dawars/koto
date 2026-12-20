@@ -365,7 +365,7 @@ So no mishap is ever set off by speed, by many quick taps or by wrong notes. The
 | Mishap | Where | What sets it off | What the player does |
 |---|---|---|---|
 | **The bridge falls** | Tuning, from the fourth scale on, so after the shared start (section 3). On every level | Pushing one bridge hard into its neighbour, twice | Tap it: it stands up again |
-| **A pick flies off** (proposal) | After the last note of a great performance, and in free play | See below | Tap it: it is on again |
+| **A pick flies off** | After the last note of a great performance | See below | Tap it: it is on again |
 
 *The bridge, step by step* [J]:
 
@@ -389,10 +389,10 @@ Rules for both [J]:
 
 *Explain the picks first.* The playing page never shows or names them today [C], so nobody would know what fell. Before the first slide, one card shows three picks on thumb, index and middle finger: "You play with three picks. They are called tsume."
 
-*Where it fits: as a reward, not as a punishment* [J]. A proposal, not decided.
+*Where it fits: as a reward, not as a punishment.* Decided on 20 December 2026. The limits are my proposal [J].
 
-1. **After a great performance.** When the last note of a song on "Every note" has sounded and at least 85% is in bloom, the pick flies off the thumb, tumbles over the strings and lies there. "You played so well that your pick flew off!" It comes once for each song, the first time this is reached, so it is a small prize and no chance. Nothing is at stake any more: the song is over and the points are counted.
-2. **In free play.** There are no points there. Very wild slides back and forth may shake the pick off, just for fun. Until it is tapped, the strings sound soft, as with the bare thumb.
+- **After a great performance.** When the last note of a song on "Every note" has sounded and at least 85% is in bloom, the pick flies off the thumb, tumbles over the strings and lies there. "You played so well that your pick flew off!" It comes once for each song, the first time this is reached, so it is a small prize and no chance. Nothing is at stake any more: the song is over and the points are counted.
+- **In free play, only an idea so far.** There are no points there. Very wild slides back and forth could shake the pick off, just for fun. Until it is tapped, the strings sound soft, as with the bare thumb.
 
 - **Never during a song or a lesson.** It would punish fast playing, and it would hide notes.
 - **The tap that puts it back** can lead to "Your koto" once the picks come in different colours.
@@ -929,6 +929,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
 | 20 December 2026 | Each petal colour gets one meaning: while playing, gold is only the left hand; after a song the five petals show what they were earned for. To be built |
 | 20 December 2026 | A bridge can fall while tuning in later levels. A mishap is never a random punishment, and playing fast is never punished. Details in section 4 are a proposal |
+| 20 December 2026 | The pick flies off as a reward after a great performance, when the song is over. Never during a song |
 | 20 December 2026 | Later in the game come real pieces for two kotos. The computer plays the other part, and the player can switch parts. The same works with a friend later. The pieces in section 8 are a proposal |
 | 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
