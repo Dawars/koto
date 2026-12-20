@@ -123,6 +123,10 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
 }
 // The blossom that the left hand bends now: plucked, and its tail is not over. Pressing right after the pluck counts too, although the note then rises before the tail does: that is what "pluck, then press and hold" asks for. Only a press that comes NEARLY seconds after the rise is too late for the points.
 export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
+// Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
+export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
+// The left hand bends the string it lies on. A thumb on a small screen may be up to two strings off the golden blossom, a mouse one; on Easy the whole left half counts.
+export const onString = (c, s, at, touch) => at === undefined || c.level === 'easy' || Math.abs(s - at) <= (touch ? 2 : 1);
 export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
 // How far to the next step of the points: small petals beside the number, 0 to 10. At ×4 all of them are full.
