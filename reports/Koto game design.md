@@ -579,20 +579,24 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 - **On a phone** the right end of the koto is the free place. A small branch grows there, next to points and run, and shows the bloom of the song.
 - **Never in the way:** petals pass behind strings, blossoms and rings, and are paler. With "less motion" only the edges and the number change. On slow phones there are fewer petals.
 
-**Figures that cheer along.** A proposal [J], not decided yet. A player asked on 20 December 2026 for Japanese things that join in and get excited while the combo grows, as in Taiko no Tatsujin. There, the faces and the number of the characters [change with the gauge and the combo](https://www.bandainamcoent.co.jp/corporate/bnours/nours/vol33/pdf/33_25.pdf), and a voice calls out [at 50 and 100](https://wikiwiki.jp/taiko-fumen/%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0/AC%E3%81%AE%E6%AD%B4%E5%8F%B2/AC1%EF%BD%9EAC14) [S, from search summaries]. We take the idea, not their characters.
+**Figures that cheer along, and more wind.** Decided on 20 December 2026: to be built, with more wind and clouds for long runs. The details are my proposal [J]. A player asked for Japanese things that join in and get excited while the combo grows, as in Taiko no Tatsujin. There, the faces and the number of the characters [change with the gauge and the combo](https://www.bandainamcoent.co.jp/corporate/bnours/nours/vol33/pdf/33_25.pdf), and a voice calls out [at 50 and 100](https://wikiwiki.jp/taiko-fumen/%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0/AC%E3%81%AE%E6%AD%B4%E5%8F%B2/AC1%EF%BD%9EAC14) [S, from search summaries]. We take the idea, not their characters.
 
-| Run | Who comes | What they call |
-|---|---|---|
-| 10, ×2 | A daruma looks over the far edge of the koto and rocks in time | よっ！ (Yo!) |
-| 20, ×3 | A lucky cat and a rabbit join in | いいぞ！ (Nice!) |
-| 30, ×4 | A kokeshi doll and a raccoon dog too. They hop and wave fans | お見事！ (Splendid!) |
-| 50, then every 25 | All jump once, together with the light on the strings that exists already | 日本一！ (Best in Japan!) |
+| Run | Who comes | What they call | Wind and clouds |
+|---|---|---|---|
+| 10, ×2 | A daruma looks over the far edge of the koto and rocks in time | よっ！ (Yo!) | A breeze: pale petals, one gust drawn as a line with a curl |
+| 20, ×3 | A lucky cat and a rabbit join in | いいぞ！ (Nice!) | More petals and gusts. Small clouds come up behind the koto |
+| 30, ×4 | A kokeshi doll and a raccoon dog too. They hop and wave fans | お見事！ (Splendid!) | A petal storm. Big clouds with curls, as on old prints, from both sides |
+| 50, then every 25 | All jump once, together with the light on the strings that exists already | 日本一！ (Best in Japan!) | One strong gust sweeps across, and for a moment the clouds open |
 
 - **On a computer** they stand behind the koto, between its far edge and the hills, where nothing has to be read or tapped.
 - **On a phone** the koto fills the screen. There, two small ones stand on top of the points box at the right.
 - **In time with the song,** so they also show the beat.
-- **Losing a run:** they duck behind the koto. No sad faces. They come back with the next run.
-- **Not more than now:** the flying pale petals stay at their first strength once the figures are there.
+- **Losing a run:** the wind drops, the clouds fade and the figures duck behind the koto. No sad faces. They come back with the next run.
+- **Gusts for single moments too:** a slide played well sends one along its direction. A song that ends with 85% in bloom blows the clouds away.
+- **Each scene has its own wind:** petals, snow, leaves, sparks or spray, in the pale colour that stands for a long run. The clouds take the colour of the sky.
+- **Easy to read all the same.** Clouds and figures stay behind the koto. Only petals and faint gusts cross the wood, under the strings and blossoms, and none of them is drawn over a ring.
+- **On a phone** there is no sky, so the gusts cross the wood faintly, and one small cloud carries the two figures.
+- **Light for slow phones:** clouds and figures are painted once and then only moved. When the game saves power there are fewer petals and no gusts. With "Less motion" nothing drifts.
 - **No voices and no drums** at first, only words in bubbles: the koto should be heard alone.
 - **Switch "Cheering figures"** in the settings, on at first. With "Less motion" they stand still.
 - **Later, each scene its own:** rabbits for Usagi, crickets for Mushi no Koe, fishers for Sōran Bushi.
@@ -1009,6 +1013,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
 | 20 December 2026 | The game has no singing. Pieces that need a singer are left out, or only their instrumental parts are used |
 | 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
+| 20 December 2026 | Japanese figures cheer along when a run grows, as a player asked, and wind and clouds grow with it (section 6) |
 | 20 December 2026 | The keys are the same in songs and in free play: space with a string is a harmonic, ↓ pushes, ↑ pulls, ← scrapes, ← → by turns is a tremolo, the string keys in a row are a slide. Space can stay down for several harmonics (section 4). The space bar no longer pushes |
 | 20 December 2026 | The castle ruin behind Kōjō no Tsuki must look like a Japanese castle (section 6) |
 | 20 December 2026 | Wrong and badly timed taps sound as loud as right ones. A push or pull that is already held bends the note from the pluck on (section 4) |
@@ -1021,8 +1026,6 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 
 **Open**
-
-Shall Japanese figures cheer along when the run grows, as a player asked? Proposal with a sketch in section 6.
 
 Should the help with tuning shrink by round instead of by scale? All eight scales are in round 1, and from the sixth one on the player tunes by ear [C]. So the hardest tuning comes before the first pair of strings. My proposal: full help and the octave in round 1, only blossoms in round 2, by ear from round 3 on.
 
