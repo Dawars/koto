@@ -93,4 +93,20 @@ for (const p of SONGS.slice(1)) { const last = [], hit = p.notes.slice().sort((a
   ok(newTech(left, have, true) === null && newTech(left, new Set(), true) === null, '"Play again" brings no new technique');
   ok(/\$\('again'\)\.onclick = \$\('retry'\)\.onclick = \(\) => st\.daily \? daily\(\) : begin\(st\.auto, true\)/.test(page) && /st\.leftWas = !auto && \(same \? !!st\.leftWas : leftHand\(\)\)/.test(page) && /newTech\(c, tricks, same\)/.test(page), '"Play again" and "Start over" repeat the try before: the left hand stays whose it was');
 }
+{ // fail at the end: under half in bloom the song plays through and then nothing of it counts
+  const { through, songsPassed, earned: got } = await import('../progress.js'), page = readFileSync(new URL('../play.js', import.meta.url), 'utf8');
+  const play = (id, level, share) => { const g = new Game(chart(SONGS.find(p => p.id === id), level)), B = g.c.blossoms, n = Math.round(B.length * share), first = B.filter(b => b.long || b.rub || b.roll || b.bell), order = [...first, ...B.filter(b => !first.includes(b))].slice(0, n); for (const b of B) if (order.includes(b)) { g.take(b, b.t); if (b.long || b.rub || b.roll) g.held(b); } g.pass(1e9); return g; };
+  const low = play('sakura', 'easy', .45), mid = play('sakura', 'easy', .5);
+  ok(!through(.499) && through(.5) && low.bloom < .5 && low.kept === low.toHold && low.toHold > 0 && got(low).join() === '' && got(low, { read: true }).join() === '' && got(low, { ear: true }).join() === 'ear' && got(mid).includes('end') && got(mid).includes('skill'), `under half in bloom no petal is given, also when every long note was held (${Math.round(low.bloom * 100)}%: none, ${Math.round(mid.bloom * 100)}%: ${got(mid)})`);
+  ok(songsPassed([]) === 0 && songsPassed(['sakura easy', 'sakura normal', 'kagome easy']) === 2 && songsPassed(pass(pass(pass([], 'sakura', 'easy'), 'kagome', 'easy'), 'hotaru', 'normal')) === 3, 'songs passed are counted once each, whatever the level');
+  ok(/failed = !demo && !R && !through\(g\.bloom\)/.test(page) && /g\.points > best && !demo && through\(g\.bloom\)/.test(page) && /if \(through\(g\.bloom\)\) \{ petals\.passed = pass\(/.test(page) && /\$\('retry'\)\.classList\.toggle\('main', failed\)/.test(page), 'a failed try sets no best score and no stop on the path, and "Play again" is its main button');
+  ok(/leftHand = \(\) => !st\.one && \(tricks\.has\('push'\) \|\| !!st\.rival\?\.left \|\| st\.song === 'usagi' \|\| songsPassed\(petals\.passed\) >= 3\)/.test(page), 'the left hand becomes the player\'s at Usagi or after three songs passed, not after three starts');
+}
+{ // a keyboard plugged in: the rings name the piano keys
+  const { noteNames, rowNames, keyNames } = await import('../midi.js'), hira = SONGS[0].tuning.strings, names = noteNames(hira), all = SONGS.map(p => noteNames(p.tuning.strings));
+  ok(names.join(' ') === 'D4 G3 A3 B♭3 D4 E♭4 G4 A4 B♭4 D5 E♭5 G5 A5', `Hirajōshi reads ${names.join(' ')}: flats, so that no letter means two keys`);
+  ok(noteNames([62, 64, 66, 67, 69, 71, 73]).join(' ') === 'D4 E4 F♯4 G4 A4 B4 C♯5' && noteNames([60]).join() === 'C4' && noteNames([59, 48]).join() === 'B3,C3', 'a major scale from D reads with sharps, and middle C is C4');
+  ok(all.every((N, i) => N.length === 13 && N.every((n, s) => /^[A-G][♯♭]?\d$/.test(n) && noteStrings(SONGS[i].tuning.strings[s], SONGS[i].tuning.strings).includes(s))), 'every string of every song has a name of at most three signs');
+  ok(rowNames().join(' ') === 'C3 D3 E3 F3 G3 A3 B3 C4 D4 E4 F4 G4 A4' && rowNames().every((n, s) => rowString(48 + [0, 2, 4, 5, 7, 9, 11][s % 7] + 12 * Math.floor(s / 7)) === s) && keyNames('row', hira).join() === rowNames().join() && keyNames('note', hira).join() === names.join(), 'in the row of white keys the rings name those keys');
+}
 console.log(fails ? `${fails} failed` : 'all checks passed'); process.exit(fails ? 1 : 0);

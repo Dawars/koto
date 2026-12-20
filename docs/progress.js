@@ -9,7 +9,12 @@ const pairs = c => c.blossoms.filter((b, i) => c.blossoms[i + 1]?.t === b.t).map
 export const skillOf = c => ['roll', 'rub', 'bell', 'long'].find(k => c.blossoms.some(b => b[k])) ?? (pairs(c).length ? 'pair' : 'run');
 const got = b => b.state === 'perfect' || b.state === 'good', did = (g, k) => ({ roll: () => [g.rolled, g.toRoll], rub: () => [g.rubbed, g.toRub], bell: () => [g.rung, g.toRing], long: () => [g.kept, g.toHold], pair: () => { const P = pairs(g.c); return [P.filter(([a, b]) => got(a) && got(b)).length, P.length]; }, run: () => [g.longest >= Math.ceil(g.total / 2) ? 1 : 0, 1] })[k]();
 // The petals one finished game earns. read: it was played from the numbers. ear: the scale of the song has been tuned by ear.
+// A try under half in bloom fails. The song still plays to its end, and then nothing of it counts: no petal, no best score, no stop on the path, and "Next" is not offered.
+export const through = bloom => bloom >= THROUGH;
+// How many different songs have been passed, on any level. The left hand becomes the player's after three.
+export const songsPassed = passed => new Set(passed.map(x => x.split(' ')[0])).size;
 export function earned(g, { read = false, ear = false } = {}) {
+  if (!through(g.bloom)) return ear ? ['ear'] : [];
   const k = read ? null : skillOf(g.c), [n, all] = k ? did(g, k) : [0, 0], out = []; if (g.bloom >= THROUGH) out.push(read ? 'read' : 'end'); if (g.bloom >= FULL) out.push('bloom'); if (k && all && n >= Math.ceil(all * MOSTLY)) out.push('skill'); if (ear) out.push('ear'); return out;
 }
 // Kept as one letter for each petal a song has, like { sakura: 'eb', usagi: 'e' }: e end, b bloom, s skill, a ear, r read.
