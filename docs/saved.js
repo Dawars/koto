@@ -6,7 +6,7 @@ export const GROUPS = [
   { id: 'progress', name: 'What you have reached', keys: ['game-scales', 'game-ear', 'game-tricks', 'game-petals', 'game-path', 'game-daily', 'game-played', 'game-first', 'game-home'], prefix: ['game-best13-'] },
   { id: 'choices', name: 'What you chose last', keys: ['game-song', 'game-level', 'game-read', 'game-name', 'game-tune'], prefix: [] },
   { id: 'settings', name: 'Settings', keys: ['game-one', 'game-eyes', 'game-demo', 'game-saver', 'game-save', 'game-calm', 'game-large', 'game-volume', 'game-lag', 'game-graphics', 'game-sound', 'game-details', 'game-open', 'game-data'], prefix: [] },
-  { id: 'look', name: 'Your koto', keys: ['koto-wood', 'koto-art', 'koto-own'], prefix: [] },
+  { id: 'look', name: 'Your koto', keys: ['koto-wood', 'koto-art', 'koto-own', 'koto-scene'], prefix: [] },
   { id: 'lab', name: 'Koto lab and room', keys: ['koto', 'ji', 'vib', 'room', 'room-own'], prefix: [] },
 ];
 export const groupOf = key => GROUPS.find(g => g.keys.includes(key) || g.prefix.some(p => key.startsWith(p)))?.id ?? null;

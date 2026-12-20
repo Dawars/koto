@@ -13,7 +13,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Challenge links, later: the friend's own small branch beside yours, one line after every phrase, "Pass the phone" for two to four players, a hint when Bluetooth lags (plan, section 7)
 - [ ] Record your own song in free play and send it inside the link: listen, play it as a level, answer (plan, section 7)
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
-- [ ] Scenes for single songs, cherry blossoms stay the default: moon night with lanterns first, then castle, fireflies, boats, train, shrine gate, snow. Show the scene full screen for two or three seconds before the song and again behind the result (plan, section 6)
+- [ ] More scenes for single songs: fireflies (Hotaru no Hikari), boats (Sōran Bushi), train (Tetsudō Shōka), shrine gate (Tōryanse), snow (Ode to Joy). Built: the moon night with lanterns for Usagi and the castle ruin for Kōjō no Tsuki, shown full screen before the song and behind the result (`docs/looks.js`; plan, section 6)
+- [ ] Look at the moon night on a real phone: are the red crests easy to tell from the green tremolo for colour-blind players, and are the lanterns bright enough?
 - [ ] Glow on the koto body: keep "embers" or switch back to the old colours? On trial since 19 December 2026 (plan, section 6)
 - [ ] Technique seals: collect techniques like scales (round blue seal, card, its ten-second exercise, "Let the koto do it"), and one page with all seals. The suggested order of songs is built: "Next" follows the path of the plan (`docs/progress.js`)
 - [ ] Try "Play from the numbers" on a phone: can the line be read fast enough, and should the strings lose their labels there? The five petals per song are built

@@ -5,6 +5,7 @@
 //   harmonic: a high note like a bell.   scrape (散らし爪): the side of a pick flicks along the string.   tremolo: many quick strokes on one string.
 //   push (押): the left hand presses the string down, the note rises.   pull (ヒ): it draws the string towards the bridge, the note sinks.
 //   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the white stand under each string.
+//   scene: what stands behind the koto. Cherry blossoms usually; the moon night has lanterns that light up in place of a branch that blooms, and round crests for notes.
 //   seal: the red stamp of a scale that the player has found.   petal: one of five things to reach in each song.
 //   from the numbers: no blossoms, only the numbers of the strings in a line, as koto notation has them.
 //   run: blossoms caught in a row. From 10, 20 and 30 in a row each blossom counts twice, three and four times (×2, ×3, ×4), and the wind of petals rises with it.
@@ -342,6 +343,19 @@ export const EN = {
   'dress.score': '{title}: {points} points, {pct}% in bloom',
   'wood.flat': 'Flat cut', 'wood.straight': 'Straight grain', 'wood.swirl': 'Swirling grain', 'wood.lacquer': 'Black lacquer',
   'art.none': 'Plain wood', 'art.blossom': 'Blossoms', 'art.waves': 'Waves', 'art.moon': 'Moon', 'art.maple': 'Maple', 'art.own': 'Your picture',
+  // ---- scenes: some songs have their own, and a scene without flowers has its own words ----
+  'dress.scene': 'Scene',
+  'scene.song': 'As the song',
+  'scene.sakura': 'Cherry blossoms',
+  'scene.moon': 'Moon night',
+  'scene.castle': 'Castle ruin',
+  'scene.intro': '{title} · {scene}',
+  'words@night': 'blossoms=notes blossom=note Blossoms=Notes Blossom=Note',
+  'menu.lead@night': 'Tap each note as it reaches its ring. Every one you catch helps to light the lanterns.',
+  'play.goal@night': 'Light all the lanterns!',
+  'hud.bloom@night': 'lit',
+  'done.full@night': 'Every lantern is lit!',
+  'done.bloom@night': '{pct}% of your lanterns are lit',
   // ---- settings ----
   'set.title': 'Settings',
   'set.one': 'Play with one hand',
@@ -426,9 +440,11 @@ export const EN = {
   'stage.canvas': 'A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right.',
   'scenes.failed': 'The scenes could not be opened: {why}',
 };
-const LISTS = { en: EN }; let now = EN;
+const LISTS = { en: EN }; let now = EN, look = '', swaps = [];
+// A scene without flowers has its own words for some things: "key@night" stands in for "key" there, and "words@night" lists single words to change in every text (blossom=note).
+export const wear = name => { look = name ?? ''; swaps = look ? (now[`words@${look}`] ?? EN[`words@${look}`] ?? '').split(' ').filter(Boolean).map(w => w.split('=')) : []; };
 // The text for a key, with {name} filled in. A key that no list has comes back as it is, so a missing text shows up at once.
-export const t = (key, vars) => { const s = now[key] ?? EN[key] ?? key; return vars ? s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m) : s; };
+export const t = (key, vars) => { let s = (look ? now[`${key}@${look}`] ?? EN[`${key}@${look}`] : undefined) ?? now[key] ?? EN[key] ?? key; for (const [a, b] of swaps) s = s.replace(new RegExp(`\\b${a}\\b`, 'g'), b); return vars ? s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m) : s; };
 // The text for fingers or for mouse and keys.
 export const tw = (key, touch, vars) => t(`${key}.${touch ? 'touch' : 'mouse'}`, vars);
 export const has = key => key in EN;
