@@ -143,6 +143,9 @@ const FR = {
   'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'La chanson du chemin de fer. La locomotive à vapeur, c’est toi : frotte les cordes !',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Chant de Hokkaidō', 'song.soran.about': 'Des pêcheurs de harengs remontent leur filet. Chaque frotté est un coup sur la corde, chaque trémolo un cri.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'La lune sur un château en ruine. L’air ancien, entouré de notre propre partie de koto.',
+  'song.kojo-duo.title': 'Kōjō no Tsuki, en duo', 'song.kojo-duo.by': 'Rentarō Taki, 1901, arrangé pour ce jeu', 'song.kojo-duo.about': 'Une pièce de concert en six parties. Un second koto joue avec toi.',      // duets.js
+  'song.kojo-night.title': 'Kōjō no Tsuki, la nuit', 'song.kojo-night.by': 'Rentarō Taki, 1901, arrangé pour ce jeu', 'song.kojo-night.about': 'Une nuit dans les ruines, pour deux kotos. L’air entier ne vient qu’à la fin.',
+  'song.furusato-duo.title': 'Furusato, en duo', 'song.furusato-duo.by': 'Teiichi Okano, 1914, arrangé pour ce jeu', 'song.furusato-duo.about': 'Pour deux kotos. Au milieu, ils échangent leurs rôles, et tu joues au-dessus de l’air.',
   'song.sakura-long.title': 'Sakura, en long', 'song.sakura-long.by': 'Chanson traditionnelle, arrangée pour ce jeu', 'song.sakura-long.about': 'Deux minutes, avec des accords et des harmoniques.',
   'song.ode.title': 'Ode à la joie', 'song.ode.by': 'Beethoven, 1824', 'song.ode.about': 'Pas japonaise du tout, mais au Japon des chœurs la chantent chaque mois de décembre.',
   // ---- scales ----
