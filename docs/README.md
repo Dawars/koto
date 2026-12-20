@@ -98,6 +98,16 @@ Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not red
 - Simplification: one weight on one spring per direction. Up and down within 0.6 dB of the full shape to 2 kHz, 4.8 dB off at 5 kHz; sideways 10-15 dB off around 2-4 kHz.
 - Single-koto refits changed by at most 0.2 in either direction.
 
+## Third calibration: performances instead of lessons (2026-12-20)
+The seven recordings used so far were tuning helpers, lessons and a microphone demo. New set: 17 players in solo pieces of many styles and tunings, seven to fit and ten only to check, every player counting the same (`calibration/varied.py`, `fit_varied.py`). Notes of any tuning count, not only hirajoshi on D.
+
+- **Today's settings** score 11.03 and 11.11 on the two groups, 10.34 on the old seven with the same method (lower is better). So the old set was too easy.
+- **Recording device:** every recording may now have its own colour in all 13 bands, also for the overtones; before only a slope and a curve. This takes out microphone, room and place together: 10.73 and 10.51. The colour of the koto's own wood looks the same within one recording; only the average over many shows it.
+- **Not the microphone**, because it changes from string to string: the base tone of the low strings is 8-12 dB too strong.
+- **Microphone or koto, not certain**, because it is the same for all strings: 2-3 dB too much at 1.4-2.8 kHz and about 3 dB too little at 500-700 Hz. Four better recordings show the first one, the one known phone recording does not.
+- **Refit:** without limits 10.31 on the ten check players, better for nine of them, but with a pluck 6 mm from the ridge, and overtones that ring too long. With sensible limits 10.37 (-0.15 +- 0.06, better for seven). Long tones then fit better up to 1.5 s and worse after that. The settings are not changed.
+- The settings can win only 1-2% now. What is left is in the model, first the low strings.
+
 ## How long tones ring (2026-12-20)
 All fits above used only the first 0.3-0.6 s of a note. Now 409 lone tones from 20 recordings were followed until the next note, 1-6 s later. Up to 0.4 s the koto faded like them, after that too fast: the lowest partial by 14-17 dB/s, on recordings by 9-11.
 
