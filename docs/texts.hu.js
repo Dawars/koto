@@ -683,7 +683,6 @@ export default {
   'players.others': 'Most még {n} másik ember játszik',
   // ---- below the game ----
   'about.title': 'Min játszol éppen?',
-  'about.picture': 'Egy koto felülről: tizenhárom húr, mindegyik a saját fehér húrlábán',
   'about.left.title': 'Bal kéz: hajlít és érint',
   'about.left': 'Ha lenyomják a húrt\u00a0(押), a hang megemelkedik, ha meghúzzák, lesüllyed. Az arany virág nyomást, a kék húzást jelent. Eleinte mindkettőt a játék csinálja helyetted. Az Usagi című daltól kezdve a képernyő bal fele (számítógépen a ↓ billentyű) a bal kezed: pendíts, aztán ott nyomd le ugyanazt a húrt, és tartsd. Ha a beállításokban bekapcsolod a „Játék egy kézzel” lehetőséget, a hosszú nyomás emeli meg a hangot. Egyébként a hosszú nyomás hosszú hang: tartsd, amíg a rózsaszín csík véget nem ér. Ha a bal kéz könnyedén a húr közepén pihen, miközben a jobb megpendíti, üveghang szól: egy oktávval magasabb, csengő hang. Ezek a fehér virágok.',
   'about.bridges.title': 'Húrlábak: hangolnak',

@@ -683,7 +683,6 @@ export default {
   'players.others': 'Gerade spielen noch {n} andere',
   // ---- below the game ----
   'about.title': 'Was du hier spielst',
-  'about.picture': 'Eine Koto von oben: dreizehn Saiten, jede über ihrem eigenen weißen Steg',
   'about.left.title': 'Linke Hand: biegen und berühren',
   'about.left': 'Drückt man eine Saite\u00a0(押), steigt der Ton, zieht man sie, sinkt er. Goldene Blüten werden gedrückt, blaue gezogen. Am Anfang übernimmt das Spiel beides für dich. Ab dem Lied Usagi ist die linke Bildhälfte (am Computer die Taste ↓) deine linke Hand: zupfen, dann dort dieselbe Saite drücken und halten. Mit „Mit einer Hand spielen“ in den Einstellungen hebt langes Drücken den Ton an. Sonst ist langes Drücken ein langer Ton: Halte, bis der rosa Schweif zu Ende ist. Ruht die linke Hand leicht auf der Mitte der Saite, während die rechte zupft, erklingt ein Flageolett, ein hoher Ton wie ein Glöckchen, eine Oktave höher: Das sind die weißen Blüten.',
   'about.bridges.title': 'Stege: stimmen',

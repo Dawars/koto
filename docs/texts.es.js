@@ -683,7 +683,6 @@ export default {
   'players.others': 'Ahora mismo juegan otras {n} personas',
   // ---- below the game ----
   'about.title': 'Qué estás tocando',
-  'about.picture': 'Un koto visto desde arriba: trece cuerdas, cada una sobre su propio puente blanco',
   'about.left.title': 'Mano izquierda: doblar y acariciar',
   'about.left': 'Si se hunde una cuerda\u00a0(押), la nota sube; si se tira de ella, baja. Las flores doradas se hunden, de las azules se tira. Al principio el juego hace las dos cosas por ti. Desde la canción Usagi, la mitad izquierda de la pantalla (con teclado, la tecla ↓) es tu mano izquierda: puntea, luego hunde ahí la misma cuerda y mantén. Con «Tocar con una mano», en los ajustes, es el toque largo el que sube la nota. Si no, un toque largo es una nota larga: mantén hasta que acabe la estela rosa. Cuando la mano izquierda se apoya apenas en el centro de la cuerda mientras la derecha puntea, suena un armónico, agudo como una campanita, una octava más arriba: son las flores blancas.',
   'about.bridges.title': 'Puentes: afinar',
