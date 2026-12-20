@@ -551,7 +551,7 @@ export const EN = {
   'dress.save': 'Save a picture',
   'dress.mine': 'My koto',
   'dress.score': '{title}: {points} points, {pct}% in bloom',
-  'wood.flat': 'Flat cut', 'wood.straight': 'Straight grain', 'wood.swirl': 'Swirling grain', 'wood.lacquer': 'Black lacquer', 'wood.red': 'Red lacquer', 'wood.indigo': 'Indigo lacquer', 'wood.gold': 'Gold dust',
+  'wood.flat': 'Flat cut', 'wood.straight': 'Straight grain', 'wood.swirl': 'Swirling grain', 'wood.lacquer': 'Black lacquer', 'wood.red': 'Red lacquer', 'wood.indigo': 'Indigo lacquer', 'wood.gold': 'Gold dust', 'wood.musashino': 'Musashino flowers',
   'ji.white': 'White', 'ji.black': 'Black', 'ji.red': 'Red', 'ji.gold': 'Gold',
   'cord.cream': 'Cream', 'cord.gold': 'Gold', 'cord.rose': 'Rose', 'cord.sky': 'Sky blue',
   'art.none': 'Plain wood', 'art.blossom': 'Blossoms', 'art.waves': 'Waves', 'art.moon': 'Moon', 'art.maple': 'Maple', 'art.fuji': 'Mountain', 'art.wisteria': 'Wisteria', 'art.cranes': 'Cranes', 'art.koi': 'Koi', 'art.hemp': 'Hemp leaf cloth', 'art.arrows': 'Arrow feather cloth', 'art.brocade': 'Gold brocade', 'art.own': 'Your picture',
