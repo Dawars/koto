@@ -38,6 +38,16 @@ for (const f of ['body-mesh', 'body-motion', 'mesh-view']) if (existsSync(here(f
   const B = await bricks(X); globalThis.fetch = was; const count = o => B.faces({ cut: 'whole', air: false, mode: 0, ...o }).length / 48, half = B.faces({ cut: 'half', air: false, mode: 0 }), air = B.faces({ cut: 'lid', air: true, mode: 1 }); let max = 0, most = -1; for (let i = 0; i < air.length; i += 8) max = Math.max(max, Math.abs(air[i + 7])); for (let i = 0; i < half.length; i += 8) most = Math.max(most, half[i + 1]);
   ok(count({}) > 1500 && count({ cut: 'lid' }) !== count({}) && most < .02, `inside view: ${count({})} faces, cut in half leaves one side`); ok(max > .5 && max <= 1, 'the lowest resonance has air pressure inside');
 }
+  // the solid bridges for the drawing without 3D
+  {
+    const { jiFaces, jiCurve } = await import('../ji-shape.js'), { JI } = await import('../ji.js'), open = [], off = [], many = [];
+    for (const kind of new Set(JI.kindOf)) for (const fine of [false, true]) {
+      const { at, sides, caps } = jiFaces(kind, fine), edges = new Map(); let V = 0; many.push([fine, sides.length]);
+      for (const f of [...sides, ...caps]) f.forEach((i, k) => { const j = f[(k + 1) % f.length], a = at[f[0]], b = at[i], c = at[j]; edges.set(`${i} ${j}`, (edges.get(`${i} ${j}`) ?? 0) + 1); V += (a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6; });
+      if (![...edges].every(([e, n]) => n === 1 && edges.get(e.split(' ').reverse().join(' ')) === 1)) open.push(kind); const o = jiCurve(kind, 5), real = JI.depth * Math.abs(o.reduce((t, a, i) => { const b = o[(i + 1) % o.length]; return t + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2; if (!(V > .93 * real && V < 1.07 * real)) off.push([kind, fine, V / real]);
+    }
+    ok(!open.length && !off.length, `the solid bridges without 3D are closed, face outward and are as big as the real ones ${[open, off].flat().join(' ')}`); ok(many.every(([fine, n]) => fine ? n < 900 : n < 90), 'the coarse ones have fewer than 90 faces, the fine ones fewer than 900');
+  }
 { // the first minute: one slipped bridge, the one that is asked for, with other words
   const c = chart(SONGS[0], 'easy'), right = SONGS[0].tuning.strings.map(m => lengthFor(440 * 2 ** ((m - 69) / 12))), said = []; let done = 0;
   const t = tuning({ c, level: 'easy', right, count: 1, only: [6], words: { start: 'slipped', moved: 'still' }, calm: false, touch: true, say: x => said.push(x), pluck() {}, done: () => done++, sound: { later() {} }, stage: { lengths() {}, show() {}, burst() {} } }), S = t.state;

@@ -19,7 +19,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `scales.js` | The six scales a player collects, with their texts and songs |
 | `players.js` | Visits, songs played and "3 others are playing now", from the small counter in [`../counter`](../counter/README.md). Only on dawars.me, or on localhost with `?counter`; elsewhere nothing is sent and nothing shows |
 | `concerts.json/.js/.css` | Koto concerts in Hungary: a panel in the game, opened from one line under a good result (50% or more, once per visit). Only for players in Hungary, guessed from the time zone in the browser; the guess is not sent or stored. On localhost the line always shows, `?concerts=no` hides it. Edit `concerts.json` by hand: `hu` and `en` are needed, a missing `de`, `es`, `fr` or `ja` shows the English; its `contact` is where tips go |
-| `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing |
+| `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing, and solid bridges drawn without WebGL for the setting "No 3D" (coarse while something moves, fine when all is still) |
 | `note-events.js` | What the hands do for one note, shared by the player and the game |
 | `rub-sound.js` | Scraping the strings (散らし爪): the sound for the light version. The scrape is taught by the warm-up before its first song |
 | `tremolo.js` | Fast repeated strokes and left-hand plucks, in the player and the game: uneven like a hand, another variant every time |
