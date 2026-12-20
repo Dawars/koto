@@ -1,7 +1,19 @@
 // What a player can reach beyond points: five petals for each song, and a path through the songs that "Next" follows. Nothing is locked: any song can be played at any time, and nothing is ever lost again.
-// The path is the order of the plan (reports/Koto game design.md, section 3): each stop brings at most one or two new things.
+// The path is the order of the plan (reports/Koto game design.md, section 3): six parts of three stops. The songs of a part use the same techniques, so that nobody is overwhelmed, and differ in tune, speed, mood or scale, so that nobody is bored.
+// scales, techs: what is new in a part. Each scale and each technique is new exactly once; game.test.mjs compares this with the songs.
 export const ORDER = ['easy', 'normal', 'full'];
-export const PATH = [['sakura', 'easy'], ['kagome', 'easy'], ['hotaru', 'normal'], ['usagi', 'easy'], ['sakura', 'normal'], ['toryanse', 'normal'], ['furusato', 'normal'], ['mushi', 'normal'], ['tetsudo', 'normal'], ['soran', 'normal'], ['zuizui', 'normal'], ['kojo', 'normal'], ['edo', 'full'], ['sakura-long', 'normal'], ['ode', 'normal']];
+export const PARTS = [
+  { id: 'first', stops: ['sakura easy', 'kagome easy', 'tetsudo easy'], scales: ['hira', 'nogi'], techs: ['long', 'slide'] },
+  { id: 'left', stops: ['hotaru easy', 'usagi easy', 'edo easy'], scales: ['miyako'], techs: ['push'] },
+  { id: 'two', stops: ['kagome normal', 'furusato normal', 'ode normal'], scales: ['major'], techs: ['two'] },
+  { id: 'light', stops: ['sakura normal', 'mushi normal', 'kojo normal'], scales: ['skip', 'castle'], techs: ['pull', 'bell'] },
+  { id: 'rough', stops: ['tetsudo normal', 'soran normal', 'toryanse normal'], scales: ['gate'], techs: ['rub', 'roll'] },
+  { id: 'all', stops: ['zuizui normal', 'soran full', 'sakura-long normal'], scales: ['shade'], techs: ['twin'] },
+];
+export const PATH = PARTS.flatMap(p => p.stops.map(s => s.split(' ')));
+export const partDone = (passed, part) => part.stops.every(s => passed.includes(s));
+// The part that was finished between two lists of passed songs, or null.
+export const newlyDone = (before, after) => PARTS.findLast(p => partDone(after, p) && !partDone(before, p)) ?? null;
 // The five petals: the song played so that the tune comes through, 85% in bloom, its own technique done by the player, its scale tuned by ear, and played from the string numbers alone.
 export const PETALS = ['end', 'bloom', 'skill', 'ear', 'read'], THROUGH = .5, FULL = .85, MOSTLY = .8;
 // The technique a song is there for, among those the player does in this version of it: the rarest one it has. pair: two strings at once. A song without any asks for a run instead: half of its blossoms in a row.

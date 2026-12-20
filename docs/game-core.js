@@ -52,7 +52,7 @@ export const SONGS = [
   song({ id: 'edo', title: 'Edo Lullaby', bpm: 70, times: 2, strings: [64, 55, 57, 59, 60, 64, 65, 69, 71, 72, 76, 77, 81],
     tune: 'F4 1.5,F4 .5,F4,E4,r .5,F4 .5,A4,F4,E4,r .5,C4 .5,E4 .5,F4 .5,A4,F4 .5,A4 .5,E4 3,r,A3 1.5,A3 .5,B3,A3 .5,B3 .5,r .5,C4 .5,E4,F4,E4,r .5,A3 .5,B3,C4,A3,B3 3,r',
     bass: 'A3|A3|A3|B3|-|A3|-|-' }),
-  song({ id: 'toryanse', title: 'Tōryanse', bpm: 112, strings: [62, 55, 57, 58, 62, 64, 65, 67, 69, 70, 74, 76, 81],
+  song({ id: 'toryanse', title: 'Tōryanse', rub: true, bpm: 112, strings: [62, 55, 57, 58, 62, 64, 65, 67, 69, 70, 74, 76, 81],
     tune: 'A4 2,A4,G4,A4,A4 .5,G4 .5,E4,~G3 1,A#4,A#4 .5,A#4 .5,D5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4,r,A#4,A#4 1.5,D5 .5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4,~G3 1,F4 1.5,F4 .5,A4,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4,~A3 1,F4 .5,F4,F4 .5,A4 .5,A4 .5,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4,~G3 1,A#4 .5,A#4 .5,A#4 .5,A#4 .5,D5 .5,D5 .5,A#4 .5,A4 .5,A#4 .5,A4 .5,G4 .5,G4 .5,A4 1.5,r .5,F4 .5,F4 .5,F4 .5,F4 .5,F4 .5,A4 .5,F4 .5,E4 .5,F4 .5,E4 .5,D4 .5,D4 .5,E4 2,r .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,A4 .5,G4 .5,A4 .5,A4 .5,A4 .5,G4 .5,D4 .5,D4 .5,E4,r .5,D4 .5,E4 .5,F4 .5,G4 .5,A4 .5,A#4 .5,A4 .5,A#4,D5,E5 .5,D5 .5,A#4,A4,A4 .5,G4 .5,A4 2',
     bass: 'A3 D4|A3 A3|G3 G3|G3 D4|G3 G3|G3 D4|D4 A3|A3 A3|D4 A3|A3 A3|G3 G3|G3 D4|D4 A3|A3 A3|D4 A3|D4 A3|A3 D4|G3 G3|D4 A3' }),
   song({ id: 'zuizui', title: 'Zui Zui Zukkorobashi', bpm: 132, bar: 2, strings: [64, 57, 59, 60, 64, 65, 66, 69, 71, 72, 73, 76, 81],
@@ -126,11 +126,9 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.slide || x.bell || !x.notes[0].low)).map(x => x.t)), V.speed); if (L.room / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.room).length <= 2) b.long = L; }
   return { ...q, level, speed: V.speed, left: left && !one && blossoms.some(b => b.push || b.pull), blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
-// The first seconds of a song, for choosing one: all its notes up to the longest rest between 3 and 5.5 seconds, so that it stops where the tune takes a breath. The last notes ring out by themselves.
-export function opening(c, from = 3, to = 5.5) {
-  const all = [...c.auto, ...c.blossoms.flatMap(b => b.notes)].sort((a, b) => a.t - b.t); let end = to * c.speed, most = 0;
-  all.forEach((n, i) => { const rest = (all[i + 1]?.t ?? Infinity) - n.t, at = n.t / c.speed; if (at >= from && at <= to && rest > most + .01) { most = rest; end = n.t; } }); return all.filter(n => n.t <= end);
-}
+// What plays when a song is chosen: the line everybody knows, not the introduction or a scrape before it. From and to in seconds of the song, as in its notes; the end falls where the sung line takes a breath. Sakura: "sakura, sakura". Kojo no Tsuki: "haru koro no hana no en".
+export const TUNE = { sakura: [7.4, 13.1], 'sakura-long': [7.4, 13.1], usagi: [0, 2.9], kagome: [0, 3.1], edo: [0, 6.4], toryanse: [0, 3.6], zuizui: [0, 3.1], furusato: [0, 6.8], hotaru: [0, 5.5], mushi: [0, 4.5], tetsudo: [2.5, 6.5], soran: [2.4, 5.9], kojo: [7.4, 12.7], ode: [0, 5] };
+export function opening(c) { const [from, to] = TUNE[c.id]; return { from, notes: [...c.auto, ...c.blossoms.flatMap(b => b.notes)].filter(n => n.t >= from && n.t <= to).sort((a, b) => a.t - b.t) }; }
 // The blossom that the left hand bends now: plucked, and its tail is not over. Pressing right after the pluck counts too, although the note then rises before the tail does: that is what "pluck, then press and hold" asks for. Only a press that comes NEARLY seconds after the rise is too late for the points.
 export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.

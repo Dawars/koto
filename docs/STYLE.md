@@ -55,7 +55,8 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 
 ## Your path
 
-- One line with all its stops in one view, five in a row (three on a narrow window), turning at the end of each row: pink and solid as far as the player has come, dotted for what is left.
+- Six parts with three stops each, all in one view: three parts in a row, one below the other on a narrow window. A line joins the stops, pink and solid as far as the player has come, dotted for what is left.
+- A part has a number, a name of at most 20 letters, and the seals of what is new in it: red squares for scales, round blue ones for techniques, "?" until the player has met them. A finished part has a tick in place of its number, and a card of its own after its last song, with the seals stamped one after the other.
 - A stop is a round plate with the flower of its song, each petal pink once it is collected, and "3/5" below for those who do not want to count. Played: an ink outline and a tick. Next: a red ring. Still to come: a dashed outline, but it can be played, because nothing is locked.
 - Tapping a stop only chooses it. The panel below says what it is, or which petals are missing, and has the one red button.
 

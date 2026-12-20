@@ -60,7 +60,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
     </div>
     <div class="menu box path" id="path" role="dialog" aria-labelledby="pathTitle" hidden>
       <div class="head"><h2 id="pathTitle" data-t="path.title">Your path</h2><p id="pathCount"></p></div>
-      <ol id="stops"></ol>
+      <div id="stops"></div>
       <div class="stop"><div role="status"><p id="stopName"></p><p id="stopText"></p></div><div class="go"><button type="button" class="main" id="pathGo" data-t="path.go">Continue</button><button type="button" id="pathBack" data-t="path.back">Back</button></div></div>
     </div>
     <div class="menu dress" id="dress" hidden>
@@ -81,6 +81,13 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       <div class="title"><span class="seal" id="seal" aria-hidden="true"></span><h2><span id="scaleName"></span> <small id="scaleKanji" lang="ja"></small></h2></div>
       <p class="lead" id="scaleAbout"></p>
       <div class="go"><button type="button" class="main" id="tuneIt"></button><button type="button" id="hear" data-t="scale.hear">Hear it</button><button type="button" id="notNow" data-t="scale.back">Back</button></div>
+    </div>
+    <div class="menu box unlock part" id="part" role="dialog" aria-labelledby="partName" hidden>
+      <p class="news" id="partNews"></p>
+      <h2 id="partName"></h2>
+      <div class="won" id="partSeals"></div>
+      <p class="lead" id="partNext"></p>
+      <div class="go"><button type="button" class="main" id="partGo" data-t="part.result">Your result</button></div>
     </div>
     <div class="menu box" id="rest" hidden>
       <h2 data-t="pause.title">Paused</h2>
