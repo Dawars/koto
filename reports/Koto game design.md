@@ -114,7 +114,7 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 | 12 | Kōjō no Tsuki, Normal | 月 Castle minor | None. Harmonics again, and on Every note the scrape too |
 | 13 | Edo Lullaby, Every note | | 揺 Vibrato, the last and hardest one |
 
-That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Joy bring nothing new and are there for more practice and for fun. Mushi no Koe, Tetsudō Shōka, Sōran Bushi and Kōjō no Tsuki, with two new scales, are built and in the game [C]. Duets open along the way (section 8), and Rokudan is the far goal.
+That makes 8 scales and 12 techniques with the two-finger tremolo (双) on Every note, so 20 seals. "Sakura, long" and Ode to Joy bring nothing new and are there for more practice and for fun. Mushi no Koe, Tetsudō Shōka, Sōran Bushi and Kōjō no Tsuki, with two new scales, are built and in the game [C]. Duets open along the way (section 8), and Rokudan is the far goal.
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
 - **Nothing is locked away.** Any song can be picked at any time, as now. Whoever jumps ahead meets the new scale or technique there. "Unlock" means: you met it, tried it, and it is yours. The path only decides what "Next" offers.
@@ -148,7 +148,7 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 |---|---|---|---|---|---|---|
 | 1. Pluck | Tap | Number row or click | Pink | Tap when it fills the ring. | Time and string | Sakura |
 | 1b. Long note | Tap and stay down | Hold the key or the mouse button | Pink tail, as long as the note | Long tail? Hold until it ends. | Bonus for holding to the end | Sakura (13 on Easy) |
-| 2. Slide, 流し爪 / 引き連 | Swipe across the strings | Drag, or roll along the keys | Ribbon across the strings | Sweep across, along the ribbon. | Start in time, right direction, most strings touched | Sakura, one added at the end, then Kagome Kagome |
+| 2. Slide, 流し爪 / 引き連 | Swipe across the strings | Drag, roll along the keys, or ↑ ↓ | Orange ribbon across the strings | Sweep across, along the ribbon. | Start in time, then bonus for 70% of the strings | Built: at the end of Sakura and of Kagome Kagome, three in "Sakura, long" |
 | 3. Two together, 合せ爪 | Thumb and index finger of the right hand | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | The first song on Normal. Built |
 | 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then space | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then → | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
@@ -159,6 +159,7 @@ That makes 8 scales and 11 techniques, so 19 seals. "Sakura, long" and Ode to Jo
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
 | 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
+| 12b. Tremolo with two fingers | Index and middle finger, each on its own string, both zigzag | The keys of both strings by turns, or ← → | Two green blossoms joined by a line, each with a zigzag tail | One finger on each, and zigzag with both. | Bonus for the time in which both move | Built: the end of Sōran Bushi and of "Sakura, long", on Every note only |
 
 **Two together in more detail.** Every song on Normal and Every note has pairs, from 4 to 54 of them, and no song on Easy does [C]. So the exercise comes with the first song a player starts on Normal, whichever it is.
 
@@ -227,22 +228,58 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Telling it apart.** In songs the green blossom decides. In free play, one way to the left is a scrape, and turning back within 0.6 seconds starts a tremolo. Across the strings, two quick turns over at most about two strings are a tremolo, anything wider is a slide [C].
 - **On a keyboard,** → is planned for the pull and ← → by turns is the tremolo. In songs the blossom decides. For free play this needs an answer when the pull is built.
 
+**Tremolo on two strings: two fingers, not one.** One finger cannot play a tremolo across several strings, so every string gets its own finger [decided]. A printed solo arrangement for koto shows how far this goes in real life [S]:
+
+- The index finger takes the nearer string and the middle finger the farther one. A tremolo on one string is different: there thumb and index finger touch each other.
+- The two strings are 1 to 3 strings apart, never more. The game uses 3, because two fingertips need that much room on a phone [J].
+- It is already extreme there. So only Every note asks for it. On Normal, and with one hand, the player rolls one string and the koto the other.
+- The arrangement goes further: one finger moves to a new string while the other keeps going, and both climb over the strings while they roll. That is for "Sakura, storm", if at all [J].
+
 **Zigzag with the left hand: vibrato, as decoration.** The same movement on the other side bends the note instead of plucking it, which fits the rule "right hand plucks, left hand bends". Letting go and pushing again quickly after the pluck is [揺り色](https://mm5musics.com/koto/) [S]. It is very advanced, for the ear and for the fingers. So it comes last, on Every note only, gives a bonus and never costs anything. More free decoration could follow in free play.
 
-**The slide in more detail.** Many strings sound one after the other in one movement. In the lesson and in free play this works already. In a song a swipe plucks only the first string, and none of our songs has a slide yet [C].
+**The slide in more detail.** Many strings sound one after the other in one movement. Built and in the game, with five slides in three songs and an exercise [C].
 
 | Kind | Direction | Where we use it |
 |---|---|---|
 | [流し爪](https://ameblo.jp/hagata47104/entry-12713659246.html), thumb [S] | From you to the far side, high to low | One slide over all strings at the end of Sakura. The player has already done this movement in the first minute |
 | [引き連](https://ameblo.jp/hagata47104/entry-12722478689.html), middle finger [S] | From the far side to you, low to high | Kagome Kagome, at the end |
-| Short slide over four or five strings | Both | Before a long note, in "Sakura, long" |
-| Back and forth over the whole koto | Both, several times | The finale of "Sakura, long", as a showpiece |
+| Short slide over four or five strings | Both | Before a long note, in "Sakura, long". Not built yet; the game can already play it |
+| Back and forth over the whole koto | Both | The finale of "Sakura, long", as a showpiece |
 
 - The speed of the finger is the speed of the slide. The ribbon shows how fast, and a slower or faster slide still counts [J].
 - As players do it, the first and last two or three strings sound louder and the ones between softer (both pages above) [S]. The game does this by itself.
-- The sung words are カーラリン going away from you and シャーリン coming towards you (same pages) [S]. "Kārarin!" appears when a slide goes well.
+- A good slide gets "Good slide", not a sung word. カーラリン and シャーンレン are figures with their own rhythm (table below).
 - Strings touched during a slide are never stray taps.
 - All slides are our own additions to the songs. The teacher should hear them.
+
+**The sung words are rhythms, not names of movements.** Koto players sing what they play (唱歌, shōga). Each word stands for a small figure with its own fingers, strings and rhythm. So a word may only appear in the game when the player has played that figure. Sources: [Tokyo University of the Arts, right hand](https://www.geidai.ac.jp/labs/koizumi/asia/jp/japan/so/000277.html) and [left hand](https://www.geidai.ac.jp/labs/koizumi/asia/jp/japan/so/000482.html), each with a short video, and the pages linked in the table [S]. The videos were not listened to: what is said about rhythm comes from written descriptions.
+
+| Sung | Technique | What is played | In the game |
+|---|---|---|---|
+| テン, トン | Single pluck | テン with the thumb, トン with the middle finger | Yes |
+| ツル, ツルテレ | スクイ爪 | Thumb forward, then back with the rear of the pick, on the same string | No. Fits a quick double tap |
+| コロリン | Three strings next to each other, going down, thumb | Three rhythms ([a publisher of koto scores](http://www7b.biglobe.ne.jp/~andomasateru/gakufu.html)): コーロリン bounces, long first; コロリン is even; コロッリン has the first two nearly together, a gap, then the third | Notes yes, the word and the bounce no |
+| シャン | 合わせ爪 | Thumb and middle finger together, often an octave | Yes, "two together" |
+| シャン (on two neighbours) | 掻き爪, 掻き手 | The middle finger pulls over two neighbouring strings | No |
+| シャシャテン | 割り爪 | Index finger over two neighbouring strings, middle finger over the same two, then the thumb on another, often an octave up | No |
+| シャッテン | 掻き爪 and thumb | Middle finger over two strings, then the thumb on another | No |
+| トンカラテン, カラカラテン | [かけ爪](http://harmonyis.o.oo7.jp/newpage1.hougakuiroiropart2.html) | Five notes, strong, weak, strong, weak, strong: index finger two strings, middle finger two strings, thumb one. Without the weak ones it is 半かけ爪 | No |
+| カーラリン | 流し爪 | Thumb from near to far over the strings. The first two or three are strong, the middle is light, and it ends with two strings together | The movement yes, the figure no |
+| シャーンレン (also シャーリン) | 引き連 | The middle finger takes the two lowest strings together, glides lightly over the rest, and ends on the two highest, nearly together | The movement yes, the figure no |
+| サーラリン | 裏連 | A tremolo on one high string, then down over the strings with the backs of index and middle pick, and two strings together at the end | No |
+| シュー, シュッ | 輪連, 散らし爪 | A quick rub over the strings with the side or the tips of the picks, right to left | No |
+| ズーズー | すり爪 | Two picks rub along two strings, left and back | Yes, the scrape |
+| リャン | 押し合わせ爪 | The lower of two neighbours is pushed until both sound the same, and the thumb plays both | No |
+| チリチリ | トレモロ | Index finger back and forth, the thumb supports it. [Two and three strings](https://www.youtube.com/watch?v=lAFnZv1Fa0M): one finger for each | Yes |
+| ツーン | 後押し | Push after the pluck | Yes |
+| | 押し手 | Push before the pluck, half or whole tone | Planned |
+| | 突き色, 引き色, 揺り色 | Quick push and release; pull to the right; wobble | Pull yes, wobble planned |
+| | 消し爪 | A left finger touches the string at the bridge, so that it buzzes | No |
+| | アルペジオ, ピチカート, 打ち爪 | Broken chord; pluck with a bare finger; hit the strings with the picks | No |
+
+- **What this changes.** The first version praised every slide with "Kārarin!" or "Shārin!". That was wrong, because the player sets the pace and there is no such figure. It now says "Good slide" [C].
+- **Schools differ.** Ikuta and Yamada have other picks, words and fingerings for some of these [S]. The table follows Ikuta where they differ.
+- **Next, if wanted** [J]: first カーラリン as a real figure at the end of Sakura (strong start, light run, two strings together on the beat). Then the three rhythms of コロリン, because the notes are already there. Then シャシャテン, which needs only the two-finger pull. The exact timing of カーラリン must come from a recording or a teacher: no source writes it down.
 
 **Each technique goes through three stages:** alone (a ten-second exercise before the song), in a song (a few times), then mixed (a later song asks for two or more). An analysis of Super Mario 3D World finds a similar order: introduce an idea where nobody can fail, develop it, twist it, drop it ([report](https://www.engadget.com/2015/03/17/super-mario-3d-world-design/)) [S]. Zui Zui Zukkorobashi is the fast mixed test. Rokudan has 28 pushes after and 43 before the pluck in our file [C], and is the far goal, one section at a time.
 
@@ -320,7 +357,7 @@ Rules [J]:
 
 ## 5. Learning without lectures
 
-**Words players already learn by playing.** Koto teaching has sung syllables for its sounds. A [college teacher's chart](https://senzoku.repo.nii.ac.jp/records/2221) lists コロリン for three neighbouring strings going down, シャン for two together, カーラリン for a slide away from you and ツゥ for a push after the pluck [S]. Show "Kororin!" when a player does exactly that. The short Sakura has eight of them [C]. It is praise and vocabulary in one word [J].
+**Words players already learn by playing.** Koto teaching has sung syllables for its sounds. A [college teacher's chart](https://senzoku.repo.nii.ac.jp/records/2221) lists コロリン for three neighbouring strings going down, シャン for two together, カーラリン for a run away from you and ツゥ for a push after the pluck [S]. Each is a rhythm too (table in section 4). Show "Kororin!" only when a player has played the notes in that rhythm. The short Sakura has eight of them [C]. It is praise and vocabulary in one word [J].
 
 **Ask back.** Recalling something helps memory more than reading it again ([Roediger and Karpicke, 2006](https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf)) [S]. So each result shows one fact, and the next visit opens with one playable question: "Tap string 斗", "Which of these two scales has the sigh?", "Which is in tune, first or second?" A wrong answer just shows the right one.
 
@@ -791,6 +828,9 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Hotaru no Hikari gets its fireflies, and the castle ruin gets a look of its own |
 | 20 December 2026 | Harmonics need both hands: the left one only touches, the right one plucks. This replaces the single press, which stays for "Play with one hand" |
 | 20 December 2026 | Two notes at the same time get an exercise before the first song that needs it. The phone lies down, and thumb and index finger of the right hand play them |
+| 20 December 2026 | Slides across the strings are in the songs, on every level |
+| 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
+| 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 
 **Open**
 
