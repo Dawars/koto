@@ -204,7 +204,7 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | Swipe to the right | Pull: the note sinks, and comes back when you let go | ↑ |
 | Slide up or down while holding | Deeper or lighter push, only in its own exercise | To be decided |
 
-**One set of keys, in songs and in free play.** Decided on 20 December 2026: a key does the same everywhere.
+**One set of keys, in songs and in free play.** Decided on 20 December 2026: a key does the same everywhere. Built the same day.
 
 | Key | Technique |
 |---|---|
@@ -216,14 +216,13 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | ← → ← → | Tremolo |
 | The keys of the strings in a row | Slide |
 
-- **Until this is built** the space bar pushes in free play, as ↓ does, and only H makes harmonics there. In songs the space bar makes harmonics when a white blossom is in sight, and pushes otherwise [C].
-- **Space stays down.** One press is enough for any number of harmonics in a row, however early it comes. Today that works only if the space bar goes down while a white blossom is in sight, about 1.9 seconds ahead. In a test in Mushi no Koe, space pressed in time and held caught every harmonic, also after a gap of six seconds. Pressed 0.7 seconds too early, it caught none of the first seven [C].
+- **Space stays down.** One press is enough for any number of harmonics in a row, however early it comes. Before, space pressed too early caught none.
 - **In a song** the blossom decides: while space is held, white blossoms are harmonics and pink ones sound normal, as today [C]. In free play every string plucked while space is held is a harmonic.
-- **The slide has no key of its own.** It is the keys of the strings one after the other, like running a finger across the koto: from 1 to ⌫ or back, the way the ribbon points. That works today [C]. All slides in the game cross 13 strings; 10 of them are enough for the bonus, and there are about 2.4 to 2.7 seconds for it [C]. Today ↑ and ↓ play the slide too. That goes, so the arrows up and down are only the left hand.
+- **The slide has no key of its own.** It is the keys of the strings one after the other, like running a finger across the koto: from 1 to ⌫ or back, the way the ribbon points. That works today [C]. All slides in the game cross 13 strings; 10 of them are enough for the bonus, and there are about 2.4 to 2.7 seconds for it [C]. ↑ and ↓ do not play it: they are only the left hand.
 - **H** may keep working, but the texts name only the space bar [J].
 
-- **Every pluck sounds, right or wrong.** Decided on 20 December 2026: a tap on the wrong string, too early or too late plays the string that was touched, as loud as the notes of the tune. Until then such a tap sounds at about a third of the strength [C]. The judging stays the same: it is still a wrong tap. A harmonic touched beside its mark stays dull, but not quieter.
-- **The left hand may be there first.** Decided on 20 December 2026: if it already pushes or pulls when the string is plucked, the note is bent from its first moment, however long the hand has been waiting. Until this is built, a push less than 0.35 seconds early bends the note just after the pluck; an earlier push, and every early pull, does nothing [C]. Proposal for the details [J]:
+- **Every pluck sounds, right or wrong.** Decided on 20 December 2026: a tap on the wrong string, too early or too late plays the string that was touched, as loud as the notes of the tune. Built the same day: it is as loud as the nearest note of the tune, before that it had about a third of the strength [C]. The judging stays the same: it is still a wrong tap. A harmonic touched beside its mark stays dull, but not quieter.
+- **The left hand may be there first.** Decided on 20 December 2026: if it already pushes or pulls when the string is plucked, the note is bent from its first moment, however long the hand has been waiting. Built the same day [C]. The details were my proposal [J]:
   - A hand that comes down early waits for the next blossom with a tail. Plain notes in between sound normal.
   - Held to the end of the tail, it gives the bonus. One press counts for one tail, so holding the key through the whole song does not collect them all.
   - In our tunes the rise is the second note. Whoever pushes early hears the high note at once and misses the low one. The exercise therefore still teaches: pluck, then push.
@@ -654,7 +653,7 @@ What I learned:
 - **On a computer a scene works very well. On a phone it can hardly be seen,** because the koto fills the screen. There only the notes, what flies off and the edge change. So the scene fills the whole screen for two or three seconds before the song starts, and again behind the result (decided). A tap skips it, and "Play again" goes straight to the song.
 - **Built so far** (20 December 2026) [C]: cherry blossoms, the moon night, the castle ruin and the fireflies. Each has its own sky, its own thing that opens and its own words.
 - **Kōjō no Tsuki** is about a ruined castle, and its text has vines on the walls. At first its scene used the sky, moon and lanterns of Usagi, and the two looked the same. Now it is evening, the walls are broken, and a vine grows.
-- **The castle has to look Japanese.** Decided on 20 December 2026: the top of the ruin is only a few jagged points today and could stand anywhere. What makes it a Japanese castle: a keep of three storeys, each smaller than the one below; wide tiled roofs whose corners turn up; a pointed gable; white walls with dark boards; golden fish on the ridge; a steep stone base; a small corner tower. It stays a ruin: one side of the top roof is gone and shows its beams, the lower roofs have holes, and the wall has a gap. A sketch exists; it still has to be built into the game.
+- **The castle has to look Japanese.** Decided on 20 December 2026: the top of the ruin is only a few jagged points today and could stand anywhere. What makes it a Japanese castle: a keep of three storeys, each smaller than the one below; wide tiled roofs whose corners turn up; a pointed gable; white walls with dark boards; golden fish on the ridge; a steep stone base; a small corner tower. It stays a ruin: one side of the top roof is gone and shows its beams, the lower roofs have holes, and the wall has a gap. Built the same day from the sketch, a little smaller and with darker fish, because golden ones were lost against the moon.
 - **The branch overlaps the number of the run,** as today. The fix in "On a phone" above is needed for computers too.
 **Petal colours.** Decided on 20 December 2026. No new colours for the notes: there are six already, and with red-green blindness pink and green, or gold and orange, are hard to tell apart [calculated]. Instead each colour gets one meaning.
 
