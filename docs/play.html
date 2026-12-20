@@ -20,7 +20,7 @@ const speaks = (all, asked, kept, wanted) => [asked, kept, ...wanted.map(l => l.
 </script>
 <script>
 // Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
-{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer language light-sound looks loose midi modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenes score second-koto settings skins sound still-view techniques texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive binary body-inside body-view concerts daily delay first game-core game-stage ji ji-draw ji-shape keys koto-engine koto-model koto-partials kotos lacquer language light-sound looks loose map midi modal-kernel note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenes score second-koto settings skins sound still-view techniques texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up'.split(' ');
   const page = { css: 'play concerts', main: 'play', first: 'play texts language keys quick alive quality scales body-inside sound binary koto-model game-core note-events game-stage body-view still-view pace koto-engine modal-kernel ji ji-shape skins lacquer settings saver delay tutorial first warm-up tremolo tuning looks saved replay progress daily techniques midi own-song places' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
   document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + (document.documentElement.lang === 'en' ? '' : `<link rel="modulepreload" href="texts.${document.documentElement.lang}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
 </script>
@@ -51,7 +51,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
         <div class="go"><button type="button" class="main" id="start" data-t="menu.start">Start</button><button type="button" id="watch" data-t="menu.watch">Listen first</button></div>
         <p class="locks" id="lockText" role="status" hidden></p>
         <button type="button" class="quiet" id="allSongs" data-t="first.all" hidden>All songs</button>
-        <div class="go"><button type="button" id="pathOpen" data-t="path.title">Your path</button><button type="button" id="learn" data-t="menu.learn">Learn how</button><button type="button" id="free" data-t="menu.free">Free play</button><button type="button" id="daily" data-t="menu.daily">Keep practicing</button></div>
+        <div class="go"><button type="button" id="pathOpen" data-t="map.title">Your paths</button><button type="button" id="learn" data-t="menu.learn">Learn how</button><button type="button" id="free" data-t="menu.free">Free play</button><button type="button" id="daily" data-t="menu.daily">Keep practicing</button></div>
         <div class="go"><button type="button" id="style" data-t="menu.style">Your koto</button><button type="button" id="setOpen" data-t="menu.settings">Settings</button><button type="button" id="scenesOpen" hidden data-t="menu.scenes">Test scenes</button></div>
         <p class="keys" id="keys" data-t="menu.loading">Loading the game…</p>
         <p class="keys" id="home" hidden data-t="menu.home">To play in full screen, turn your phone sideways. Or add the game to your Home Screen: hold your finger on the address, tap Share, then “Add to Home Screen”.</p>
@@ -64,10 +64,15 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
         <label class="check read"><input type="checkbox" id="slowMode"><span><span data-t="menu.slow">Practice slowly</span><small data-t="menu.slowText">The song plays at 60% of its speed. No petals and no best score, and you cannot fail.</small></span></label>
         <label class="check read"><input type="checkbox" id="readMode"><span><span data-t="menu.read">Play from the numbers</span><small data-t="menu.readText">No blossoms on the strings. The numbers of the strings pass in a line, as in koto notation.</small></span></label></div>
     </div>
+    <div class="menu box path atlas" id="atlas" role="dialog" aria-labelledby="mapTitle" hidden>
+      <div class="head"><h2 id="mapTitle" data-t="map.title">Your paths</h2><p id="mapCount"></p></div>
+      <div id="chart"></div>
+      <div class="stop"><div><p id="mapName"></p><p id="mapText"></p></div><div class="go"><button type="button" class="main" id="mapGo" data-t="path.go">Continue</button><button type="button" id="mapBack" data-t="path.back">Back</button></div></div>
+    </div>
     <div class="menu box path" id="path" role="dialog" aria-labelledby="pathTitle" hidden>
-      <div class="head"><h2 id="pathTitle" data-t="path.title">Your path</h2><p id="pathCount"></p></div>
-      <div id="stops"></div>
-      <div class="stop"><div role="status"><p id="stopName"></p><p id="stopText"></p></div><div class="go"><button type="button" class="main" id="pathGo" data-t="path.go">Continue</button><button type="button" id="pathBack" data-t="path.back">Back</button></div></div>
+      <div class="head"><span id="pathSign"></span><h2 id="pathTitle"></h2><p id="pathCount"></p><p id="pathAbout"></p></div>
+      <ol id="stops"></ol>
+      <div class="stop"><div role="status"><p id="stopName"></p><p id="stopText"></p></div><div class="go"><button type="button" class="main" id="pathGo" data-t="path.play">Play</button><button type="button" id="pathBack" data-t="path.map">Map</button></div></div>
     </div>
     <div class="menu dress" id="dress" hidden>
       <h2 data-t="dress.title">Your koto</h2>

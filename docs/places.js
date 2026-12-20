@@ -5,7 +5,7 @@
 //   #/song/<song>/<level>            a song.   #/listen/...: the koto plays it by itself.   #/slow/...: practice at slow speed
 //       .../scale  .../tune  .../tech    its steps before the first blossom: the card of a new scale, the tuning, the card of a new technique
 //   #/vs/<performance>               a song against a friend's challenge
-//   #/path   #/daily   #/learn   #/free/<tuning>   #/koto[/<skin>...]   #/scale/<id>   #/tech/<id>   #/scenes   #/result/<n>   #/own/<song>
+//   #/path[/<region>]   #/daily   #/learn   #/free/<tuning>   #/koto[/<skin>...]   #/scale/<id>   #/tech/<id>   #/scenes   #/result/<n>   #/own/<song>
 //   #c<performance>   #m<song>       the links friends send, as they always were (replay.js, own-song.js)
 //   ...?settings  ?delay  ?store  ?send    what lies over the screen
 // A place is a plain object: { screen, song, level, slow, step, text, tuning, id, n, skins, over }, with only the fields its screen has.
@@ -20,7 +20,8 @@ export function read(hash) {
   if (screen === 'menu') return n === 0 ? p : n === 2 || n === 3 && a[2] === 'slow' ? { ...p, song: a[0], level: a[1], ...(n === 3 && { slow: true }) } : null;
   if (SONG.includes(screen)) { const s = step(2); return s && { ...p, song: a[0], level: a[1], ...s }; }
   if (screen === 'vs') { const s = step(1); return s && { ...p, text: a[0], ...s }; }
-  if (screen === 'path' || screen === 'daily' || screen === 'learn' || screen === 'scenes') return n === 0 ? p : null;
+  if (screen === 'path') return n === 0 ? p : n === 1 ? { ...p, id: a[0] } : null;
+  if (screen === 'daily' || screen === 'learn' || screen === 'scenes') return n === 0 ? p : null;
   if (screen === 'free') return n === 0 ? p : n === 1 ? { ...p, tuning: a[0] } : null;
   if (screen === 'own') return n === 1 ? { ...p, text: a[0] } : null;
   if (screen === 'scale' || screen === 'tech') return n === 1 ? { ...p, id: a[0] } : null;
@@ -35,7 +36,8 @@ export function write(p) {
     case 'menu': return p.song && p.level ? at('menu', p.song, p.level, p.slow && 'slow') : over ? at('menu') : '';
     case 'song': case 'listen': case 'slow': return at(p.screen, p.song, p.level, p.step);
     case 'vs': return at('vs', p.text, p.step);
-    case 'path': case 'daily': case 'learn': case 'scenes': return at(p.screen);
+    case 'path': return at('path', p.id);
+    case 'daily': case 'learn': case 'scenes': return at(p.screen);
     case 'free': return at('free', p.tuning);
     case 'own': return at('own', p.text);
     case 'scale': case 'tech': return at(p.screen, p.id);
@@ -50,12 +52,12 @@ export const base = hash => hash.replace(/\?\w+$/, '');      // the screen itsel
 const plain = hash => { const p = read(hash); return p?.screen === 'menu' && !p.over; };
 // How the browser's history gets from the top of `stack` (the addresses of ours that lie below the present one, oldest first) to `want`.
 //   { back: n }   it lies n steps below: go back to it. Every plain menu counts as the same place, whichever song is chosen there.
-//   { push }      a new entry: away from the menu, or something laid over the screen
+//   { push }      a new entry: away from the menu, from the map to a region, or something laid over the screen
 //   { replace }   everything else. A song, its result and the next song share one entry, so "back" from any of them is the menu.
 export function step(stack, want) {
   const top = stack.at(-1); if (want === top) return {};
   for (let i = stack.length - 2; i >= 0; i--) if (stack[i] === want || plain(stack[i]) && plain(want)) return { back: stack.length - 1 - i };
-  if (plain(top) && plain(want)) return { replace: true }; return plain(top) || want !== base(want) && base(want) === base(top) ? { push: true } : { replace: true };
+  if (plain(top) && plain(want)) return { replace: true }; return plain(top) || want.startsWith(`${top}/`) && top === '#/path' || want !== base(want) && base(want) === base(top) ? { push: true } : { replace: true };
 }
 // The page's side. go(place): the browser went back or forward, bring the screen there. at(place): the page says where it is now.
 // Each entry of the history carries the stack below it (history.state.koto), which a refresh keeps, so the way back is known after one too.
