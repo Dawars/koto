@@ -77,8 +77,8 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 **Cut from the first screen:** song list, levels, tuning checkbox, seals, Your koto, Free play. All return after the first phrase. A visitor who comes by a challenge link sees the friend's song and score instead, with the same short warm-up.
 
 - **Session 1, about five minutes:** the first minute, one bridge, whole Sakura on Easy, challenge button.
-- **Session 2:** one question from last time ("Tap string 七"), then Kagome Kagome with a new scale and one slide towards you. Afterwards Hotaru no Hikari in the same scale, with pairs.
-- **Session 3:** Usagi, a new scale and the push. Then Sakura again, where the player now does the push the koto did alone before. Seeing an old song open up is the best proof of progress [J].
+- **Session 2:** one question from last time ("Tap string 七"), then Kagome Kagome with a new scale and one slide towards you. Afterwards Tetsudō Shōka in the same scale, a quick march.
+- **Session 3:** Hotaru no Hikari with the first pushes, then Usagi in a new scale. Then Sakura again, where the player now does the push the koto did alone before. Seeing an old song open up is the best proof of progress [J].
 - **After that:** the first duet, as soon as a song goes well on Normal (section 8).
 
 **Say the goal: make the branch bloom.** This goes into the present game at once, with the repairs of step 1. It does not wait for the new first minute.
@@ -98,23 +98,42 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 
 **The path: collect scales and techniques.** This is the progression of the whole game. Scales are unlocked today, with a seal, a card and a tuning. Techniques get the same: a seal, a card with one sentence and the Japanese name, and an exercise of about ten seconds in place of the tuning. Then the song starts and uses it at once.
 
-| Stop | Song | New scale | New technique |
-|---|---|---|---|
-| 1 | Sakura, Easy | 平 Hirajōshi | 長 Long note, 流 Slide (tried in the first minute) |
-| 2 | Kagome Kagome | 乃 Nogijōshi | None, but a slide the other way |
-| 3 | Hotaru no Hikari, Normal | | 合 Two together |
-| 4 | Usagi | 都 Miyako-bushi | 押 Push |
-| 5 | Sakura, Normal | | 引 Pull |
-| 6 | Tōryanse, Normal | 通 Miyako-bushi from A | 先 Push before the pluck |
-| 7 | Furusato, Normal | 洋 Do re mi | 低 Low notes against the tune |
-| 8 | Mushi no Koe, Normal | 四 Skip four and seven | 鈴 Harmonic |
-| 9 | Tetsudō Shōka, Normal | | 擦 Scrape |
-| 10 | Sōran Bushi, Normal | | 震 Tremolo. The scrape again |
-| 11 | Zui Zui Zukkorobashi, Normal | 明 Light and shade | None. The fast test of what you have |
-| 12 | Kōjō no Tsuki, Normal | 月 Castle minor | None. Harmonics again, and on Every note the scrape too |
-| 13 | Edo Lullaby, Every note | | 揺 Vibrato, the last and hardest one |
+The path has six groups of three songs, sorted by technique and scale. Decided on 20 December 2026: several songs in a row use the same techniques, so that nobody is overwhelmed and nobody gets bored. Which songs go where is a proposal [J]. The notes and techniques are counted in our files [C].
 
-That makes 8 scales and 12 techniques with the two-finger tremolo (双) on Every note, so 20 seals. "Sakura, long" and Ode to Joy bring nothing new and are there for more practice and for fun. Mushi no Koe, Tetsudō Shōka, Sōran Bushi and Kōjō no Tsuki, with two new scales, are built and in the game [C]. Duets open along the way (section 8), and Rokudan is the far goal.
+| Group | Stop | Song | Level | New scale | New technique | What keeps it fresh |
+|---|---|---|---|---|---|---|
+| 1 First blossoms | 1 | Sakura | Easy | 平 | 長 Long note, 流 Slide | |
+| | 2 | Kagome Kagome | Easy | 乃 | | A slide the other way |
+| | 3 | Tetsudō Shōka | Easy | | | A quick march, taps only |
+| 2 The left hand | 4 | Hotaru no Hikari | Easy | | 押 Push | Slow, so there is time to push |
+| | 5 | Usagi | Easy | 都 | | The pushed note is part of the tune |
+| | 6 | Edo Lullaby | Easy | | | Six pushes, long notes |
+| 3 Two together | 7 | Kagome Kagome | Normal | | 合 Two together | A song you know grows |
+| | 8 | Furusato | Normal | 洋 | | Pairs and pushes, calm |
+| | 9 | Ode to Joy | Normal | | | The same, faster, and a tune everybody knows |
+| 4 Bells and pulls | 10 | Sakura | Normal | | 引 Pull, 鈴 Harmonic | The first song opens up |
+| | 11 | Mushi no Koe | Normal | 四 | | 36 harmonics, like insects |
+| | 12 | Kōjō no Tsuki | Normal | 月 | | Harmonics and pushes together |
+| 5 Rough and shimmering | 13 | Tetsudō Shōka | Normal | | 擦 Scrape | The steam train |
+| | 14 | Sōran Bushi | Normal | | 震 Tremolo | Scrapes and tremolos together |
+| | 15 | Tōryanse | Normal | 通 | | Its four scrapes, today only on Every note |
+| 6 Everything you have | 16 | Zui Zui Zukkorobashi | Normal | 明 | | A fast test |
+| | 17 | Sōran Bushi | Every note | | 双 Tremolo with two fingers | |
+| | 18 | Sakura, long | Normal | | | The showpiece, all techniques but the two-finger tremolo and the scrape |
+
+**Rules for a group**
+
+- One new technique for each group, two at most. The first song shows it, the other two practise it.
+- A new scale and a new technique never come at the same stop, except at the very first one. Today that happens at Usagi.
+- The techniques stay the same in a group, but tune, speed, mood or scale change. A song returns on a harder level when it has something new to show.
+- The left hand opens after three songs, so exactly when group 2 begins.
+- A finished group gets its own moment: the seals of its scales and techniques together.
+
+**What the old order did** [C]: after Sakura on Normal came three songs with three new scales and no new technique. The pull came once and then not again for eight stops.
+
+**Gaps to fill with our own arrangements** [J]: only the two Sakuras have pulls, and only Sōran Bushi and "Sakura, long" have tremolos. Kōjō no Tsuki could get a few pulls, and Tōryanse a tremolo. The techniques that are not built yet fit in later: 先 Push before the pluck in group 4, 低 Low notes in group 3, 揺 Vibrato in group 6.
+
+That makes 8 scales and 9 techniques, and 12 with the three not built yet, so 20 seals. The store of passed songs stays as it is, because it keeps "song and level". Nobody loses a stop. Duets open along the way (section 8), and Rokudan is the far goal.
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
 - **Nothing is locked away.** Any song can be picked at any time, as now. Whoever jumps ahead meets the new scale or technique there. "Unlock" means: you met it, tried it, and it is yours. The path only decides what "Next" offers.
@@ -287,6 +306,35 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 - **Tōryanse without its G string.** Our scale card calls G a guest. In a second version the guest string is gone, and the player gets that note by pushing F. This shows why koto players push: the missing notes live between the strings.
 - **Push until the blossoms stand still.** Row 7 reuses the strobe tuner. Finding the exact depth is the real skill in pushing.
+
+**Songs that koto players really learn.** Searched on 20 December 2026. No school publishes how many people play a piece, so popularity is only an estimate: views of up to 30 YouTube results for each title, added up. Famous artists and television push some numbers up. Sources for the order: the [grade test of a koto school in Australia](https://satsukikoto.com.au/the-koto-music-institute-of-australia/grade-test-en/) (grades 1 to 10), a [teacher in Tokyo](https://shamisen.info/instrument/practice-list/) who sorts old pieces by diploma, a [player's own list](http://harmonyis.o.oo7.jp/newpage3.nanidobetulist.html) in four levels, and the [exam of the Tōdō association](https://todo-ongakukai.jp/wp/wp-content/uploads/77d38e805937367d084842e70700d38c.pdf) [S]. Where they disagree I chose [J].
+
+| Level | Piece | Where the sources put it | Views | Main techniques [J] | May we use it? |
+|---|---|---|---|---|---|
+| 1 | Sakura Sakura | First lessons | 0.6 million | Neighbouring strings | Yes, in the game |
+| 1 | Children's songs: Kagome, Furusato, Usagi | Lesson books | 0.03 to 0.2 million | Thumb, two together | Yes, in the game |
+| 1 | Sandan no Shirabe, two kotos | Before grade 1 | 0.15 million | No pushes | No |
+| 2 | Hanaikada, two kotos | Grade 1 | 0.08 million | Parts that answer each other | No |
+| 2 | Maritsuki, two kotos | Grade 2 | few | Tune and second part | In Japan yes, in the EU from 2027. First page is in the piece player |
+| 2 | Tsuchi Ningyō, two kotos | Grade 2 | 0.15 million | Modern rhythm | No |
+| 3 | **Rokudan no Shirabe** | Grade 3, first diploma, and again in grade 8 | 2.3 million | Push after, pull, シャシャテン, コーロリン | Yes |
+| 3 | Kurokami, Yachiyo Jishi | First lessons to first diploma | 0.2 and 0.1 million | With singing and shamisen | Yes |
+| 3 | Hiyaku, two kotos | Easy, "a little hard" | 0.3 million | Fast, modern | No |
+| 4 | Chidori no Kyoku | First diploma, middle level | 1.0 million | Waves and wind with the picks, often with shakuhachi | Yes |
+| 4 | Taka, two kotos | Grade 4 | few counted | Fast answers between the two | No |
+| 4 | Hachidan, Midare | Second diploma, middle level | 0.07 and 0.3 million | Like Rokudan, longer; Midare is freer | Yes |
+| 5 | OKOTO, two kotos | Grade 5 | 0.14 million | Rock rhythm | No |
+| 5 | Haru no Kyoku, Aki no Kyoku | Upper middle | 0.06 and 0.04 million | Long, with singing | Yes |
+| 5 | Sakura Variations (Miyagi) | Second diploma | 1.4 million | Slides, harmonics, arpeggios | In Japan yes, elsewhere check |
+| 5 | Sarashi-fū Tegoto, two kotos | Grade 6, fourth diploma | 0.2 million | Fast dialogue | In Japan yes, elsewhere check |
+| 6 | Godan Ginuta, two kotos | Among the hardest | 0.1 million | Two equal parts | Yes |
+| 6 | **Haru no Umi**, koto and shakuhachi | Fourth diploma, advanced | 3.3 million | Everything; the New Year piece | In Japan yes, elsewhere check |
+| 6 | Tegoto, Seoto, London no Yoru no Ame | Fourth diploma | 1.8, 0.7 and 0.1 million | Solo showpieces | In Japan yes, elsewhere check |
+
+- **School clubs play something else:** modern pieces for three or more players with a bass koto. At the national festival from 2015 to 2023 one piece was played [23 times](https://www.youtube.com/watch?v=jFIwa8KOk1o), according to a video that counted the programmes [S]. The most watched koto piece of all comes from the manga and anime "Kono Oto Tomare!": [Tenkyū](https://www.youtube.com/watch?v=u5LDoMHlqHw), 18 million views [S]. All are protected.
+- **Pop songs** such as Senbonzakura and Lemon are watched by millions on the koto [S]. Protected too.
+- **"Yes" means the old tune is free.** The notes must still come from an old source or our own ears, never from a modern printed edition. Before any Miyagi piece goes in, check the rules of each country: he died in 1956.
+- **What this means for the game** [J]: after group 6 the first section of Rokudan is the next song, because every player learns it and it is free. Then Chidori no Kyoku. Both need a clean note list first.
 
 **Where the game differs from a real koto.** The lesson should say the first one out loud, and that long notes are counted, not held.
 
@@ -692,7 +740,17 @@ One rule keeps this clear: **in a duet, your own koto never plays by itself.** E
 | 4 | Furusato, second voice | Slow, and its scale has all seven notes, so there is room for a real second tune [J] | New second voice, written by us |
 | Far goal | Rokudan, two sections at once | The real tradition | A clean note list. Ours comes from recordings and has gaps |
 
-Only free tunes, and only second voices we write ourselves. A teacher should hear them before release.
+**Real pieces for two kotos, later in the game.** Each has two full parts, so switching makes sense: first you play one part and the computer the other, then the other way round. Levels and sources are in the table in section 4.
+
+| Order | Piece | Why | What is missing |
+|---|---|---|---|
+| 1 | Maritsuki | Grade 2, short, a real duet | The rest of the notes and the second part. Free in the EU only from 2027 |
+| 2 | Rokudan with its old second part, [Kumoi Rokudan](https://ja.wikipedia.org/wiki/%E5%85%AD%E6%AE%B5%E3%81%AE%E8%AA%BF) | Everybody learns Rokudan, and the second part is old too [S] | A clean note list of both |
+| 3 | Godan Ginuta | The classical koto duet, both parts equal. Very hard | Both parts |
+
+The second part of Rokudan has more pushes and plays off the beat, so it is [harder than the first](https://ameblo.jp/koto-shamiman/entry-12697999085.html) [S]. It opens after the first part. Most modern duets that students play are protected: Sandan no Shirabe, Hiyaku, Hanaikada, Taka, OKOTO. They would need permission.
+
+Only free tunes. Second voices are old ones or written by ourselves. A teacher should hear them before release.
 
 **Sound.** The player's koto stays in the middle. The second sits to one side, at about half the loudness, a little darker and with more room sound, as if a few steps away. One setting: soft, equal, off. On a phone speaker the two sides hardly differ, so loudness and tone must do the work [J].
 
@@ -829,6 +887,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Harmonics need both hands: the left one only touches, the right one plucks. This replaces the single press, which stays for "Play with one hand" |
 | 20 December 2026 | Two notes at the same time get an exercise before the first song that needs it. The phone lies down, and thumb and index finger of the right hand play them |
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
+| 20 December 2026 | The path is sorted into groups by technique and scale. Several songs in a row use the same techniques, with enough change not to get dull. The six groups in section 3 are a proposal |
+| 20 December 2026 | Later in the game come real pieces for two kotos. The computer plays the other part, and the player can switch parts. The same works with a friend later. The pieces in section 8 are a proposal |
 | 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 
