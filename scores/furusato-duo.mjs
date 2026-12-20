@@ -1,0 +1,27 @@
+// Furusato (故郷) for two kotos. A piece of about a minute and three quarters in three-four time, written for this project.
+import { piece } from './notation.mjs';
+// The tune: Teiichi Okano, printed in 1914 in the school songbook; he died in 1941. It is the one in docs/game-core.js. Everything else is ours.
+// Koto 1 keeps the tuning of the game's Furusato. Koto 2 is tuned lower, with the notes its chords need: D3 E3 G3 A3 B3 C4 D4 E4 F#4 G4 A4 B4 D5.
+// From far away (koto 2 opens, harmonics answer) · the tune, plain, over rolling chords · a slide · the tune again in running notes with a second voice under it, then koto 2 takes the tune and koto 1 plays above, and the last line together · the last words once more, and the end.
+const HOME = [62, 55, 57, 59, 62, 66, 67, 69, 71, 72, 74, 76, 79], LOWER = [50, 52, 55, 57, 59, 60, 62, 64, 66, 67, 69, 71, 74];
+export default piece({ id: 'furusato-duo', title: 'Furusato, duet', by: 'Tune: Teiichi Okano, 1914. Arrangement for two kotos written for this project.', about: 'Five parts: from far away, the tune, a slide, the tune again with the kotos changing places, and the last words once more.', strings: HOME, second: LOWER, bar: 3, taste: [1, 0, 11], sections: [
+  { name: 'far', title: 'From far away', about: 'Koto 2 opens alone. Koto 1 answers with a long G and harmonics, then the last words of the song, C C A G.', bpm: 76,
+    one: ['r 3|G4 3|C5 1,C5 1,A4 1|G4+n:G3 3', 'r 3|n:D5° 1,n:B4° 1,n:D5° 1|r 3|r 3'],
+    two: 'G3 1,D4 1,G4 1|B3 1,G4 1,D4 1|C4 1,G4 1,F#4 1|G3 1,D4 1,B4 1' },
+  { name: 'tune', title: 'The tune', about: 'Okano\'s tune as it is sung. Twice the left hand reaches the next note with a push (F♯ up to G, A up to B), and the last G sinks and comes back with a pull. Normal adds a bass note in each bar, Every note the two notes after it. Koto 2 rolls its chords up and down.', bpm: 80,
+    one: ['G4 1,G4 1,G4 1|A4 1.5,B4 .5,A4 1|B4 1,B4 1,C5 1|D5 2,r 1|C5 1,D5 1,E5 1|B4 1.5,C5 .5,B4 1|A4 1,A4 1,F#4^1@1 1 3|r 3|A4 .5,G4 .5,A4 1,D4 1|G4 .5,A4 .5,B4 1,B4 1|C5 .5,B4 .5,C5 1.5,E5 .5|D5 .5,C5 .5,B4 1,r 1|D5 1,D5 1,D5 1|G4 1.5,A4^2@.5 1.5|C5 1,C5 1,A4 1|G4v1 2,r 1',
+      'n:G3_ 1,f:B3_ 1,f:D4_ 1|n:A3_ 1,f:D4_ 1,f:F#4_ 1|n:G3_ 1,f:D4_ 1,r 1|n:B3_ 1,f:D4_ 1,f:G4_ 1|n:G3_ 1,r 2|n:B3_ 1,f:D4_ 1,f:G4_ 1|n:A3_ 1,r 2|n:G3_ 1,f:B3_ 1,f:D4_ 1|n:A3_ 1,f:F#4_ 1,r 1|n:G3_ 1,f:D4_ 1,f:D4_ 1|n:G3_ 1,r 2|n:B3_ 1,f:D4_ 1,f:G4_ 1|n:G3_ 1,f:B3_ 1,f:D4_ 1|n:B3_ 1,r 2|n:A3_ 1,r 1,f:D4_ 1|n:G3_ 1,f:B3_ 1,f:D4_ 1'],
+    two: 'G3 .5,B3 .5,D4 .5,G4 .5,D4 .5,B3 .5|D3 .5,A3 .5,D4 .5,F#4 .5,D4 .5,A3 .5|G3 .5,B3 .5,D4 .5,G4 .5,C4 .5,E4 .5|G3 .5,B3 .5,D4 .5,G4 .5,B4 .5,G4 .5|C4 .5,E4 .5,G4 .5,E4 .5,C4 .5,E4 .5|G3 .5,D4 .5,B3 .5,E4 .5,D4 .5,B3 .5|D3 .5,A3 .5,C4 .5,F#4 .5,D4 .5,A3 .5|G3 .5,B3 .5,D4 .5,G4 .5,B4 .5,D5 .5|D3 .5,B3 .5,D4 .5,F#4 .5,A3 .5,F#4 .5|G3 .5,D4 .5,B3 .5,D4 .5,G3 .5,D4 .5|C4 .5,G4 .5,E4 .5,G4 .5,C4 .5,G4 .5|G3 .5,E4 .5,D4 .5,G4 .5,B4 .5,G4 .5|G3 .5,B3 .5,D4 .5,G4 .5,B4 .5,G4 .5|E3 .5,B3 .5,E4 .5,C4 .5,E4 .5,B3 .5|A3 .5,E4 .5,C4 .5,E4 .5,D4 .5,F#4 .5|G3 .5,D4 .5,B3 .5,D4 .5,G4 1' },
+  { name: 'slide', title: 'A breath', about: 'Three harmonics over a low G, and a slide up over all strings.', bpm: 80,
+    one: ['G3 3|>1-13 2,r 1', 'n:G4° 1,n:B4° 1,n:D5° 1|r 3'],
+    two: 'G3 1,D4 1,G4 1|D3 1,A3 1,F#4 1' },
+  { name: 'again', title: 'The tune again', about: 'Bars 1 to 8: the tune in koto 1 with a note between each of its notes (Normal) and a low note under each bar (Every note), while koto 2 sings a second voice a third or sixth below. Bars 9 to 12: the kotos change places; koto 2 has the tune an octave lower, koto 1 climbs above it to its highest string. Bars 13 to 16: the last line together, koto 1 in octaves.', bpm: 84,
+    one: ['G4+f:G3 .5,n:D4_ .5,G4 .5,n:B3_ .5,G4 .5,n:D4_ .5|A4+f:A3 .5,n:F#4_ .5,n:D4_ .5,B4 .5,A4 .5,n:F#4_ .5|B4+f:B3 .5,n:G4_ .5,B4 .5,n:D4_ .5,C5 .5,n:G4_ .5|D5+f:D4 .5,n:B4_ .5,n:G4_ .5,n:D4_ .5,n:G4_ .5,n:B4_ .5|C5+f:G3 .5,n:G4_ .5,D5 .5,n:G4_ .5,E5 .5,n:G4_ .5|B4+f:B3 .5,n:G4_ .5,n:D4_ .5,C5 .5,B4 .5,n:G4_ .5|A4+f:A3 .5,n:F#4_ .5,A4 .5,n:D4_ .5,F#4 .5,n:D4_ .5|G4+f:G3 .5,n:D4_ .5,n:B3_ .5,n:G3_ .5,n:B3_ .5,n:D4_ .5'
+      + '|F#4 .5,n:D4_ .5,A4 .5,n:F#4_ .5,D5 .5,n:A4_ .5|B4 .5,n:D4_ .5,D5 .5,n:B4_ .5,G5 .5,n:D5_ .5|E5 .5,n:G4_ .5,C5 .5,n:G4_ .5,E5 .5,n:G4_ .5|D5 .5,n:G4_ .5,B4 .5,n:G4_ .5,D5 .5,n:B4_ .5|D5+n:D4+f:G4 1,D5 1,D5+n:B4 1|G4+n:B3 1.5,A4 .5,B4+n:G3 1|C5+n:A3 1,C5 1,A4+n:D4 1|G4+n:G3 3',
+      'r 3|r 3|r 3|r 2.25,f:A4_ .25,r .25,f:D5_ .25|r 3|r 3|r 3|r 2.75,f:G4_ .25|r 3|r 3|r 3|r 2.25,f:C5_ .25,r .25,f:C5_ .25|r 3|r 3|r 3|r 3'],
+    two: 'G3+B3 2,D4 1|D3+F#4 1.5,G4 .5,F#4 1|G3+G4 1,D4 1,E4 1|G3+B4 1,G4 1,D4 1|C4+E4 1,F#4 1,G4 1|G3+G4 1.5,E4 .5,D4 1|D3+F#4 1,C4 1,D4 1|G3+B3 1,D4 1,G3 1'
+      + '|A3! .5,G3! .5,A3! 1,D3! 1|G3! .5,A3! .5,B3! 1,B3! 1|C4! .5,B3! .5,C4! 1.5,E4! .5|D4! .5,C4! .5,B3! 1,r 1|G3 .5,D4 .5,G4 .5,B4 .5,D5 .5,B4 .5|E3 .5,B3 .5,E4 .5,C4 .5,E4 .5,B3 .5|A3 .5,E4 .5,C4 .5,E4 .5,D4 .5,F#4 .5|G3 .5,D4 .5,B3 .5,D4 .5,G4 1' },
+  { name: 'home', title: 'Once more', about: 'The last words again, slower: C C A, the G as a tremolo, harmonics like an echo, a slide down, and the last chord.', bpm: 72,
+    one: ['C5+n:A3 1,C5 1,A4+n:D4 1|G3 3|B3 3|>13-1 2,r 1|G4+n:G3+f:B3 3|r 3', 'r 3|n:*G4 3|n:B4° 1,n:G4° 1,n:B4° 1|r 3|r 3|n:D5° 3'],
+    two: 'C4 1,E4 1,F#4 1|G3 .5,B3 .5,D4 .5,G4 .5,B4 .5,D5 .5|E3 1,B3 1,E4 1|C4 1,A3 1,D3 1|G3 .5,D4 .5,G4 .5,B4 .5,D5 1|G3+G4 3' },
+] });
