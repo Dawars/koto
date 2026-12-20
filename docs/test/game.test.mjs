@@ -87,4 +87,10 @@ for (const level in LEVELS) {      // songs made for one technique: on Easy the 
   ok(first('kojo', 13, 7.5) === '0 0 5 7 8 7 5 1 1 0 -1 0 0' && first('mushi', 7) === '0 -3 2 2 0 0 -3' && first('tetsudo', 8) === '0 0 0 2 4 4 4 2', 'Kōjō no Tsuki, Mushi no Koe and Tetsudō Shōka begin as printed');
 }
 for (const p of SONGS.slice(1)) { const last = [], hit = p.notes.slice().sort((a, b) => a.t - b.t).filter(n => { const was = last[n.s] ?? -9; last[n.s] = n.t; return n.t - was < .1; }); ok(!hit.length, `${p.title}: no string is needed twice at once${hit.length ? `, but at ${hit.map(n => n.t.toFixed(2))}` : ''}`); }
+{ // a new technique comes with a song started fresh, never with "Play again"
+  const { TECHS, newTech } = await import('../techniques.js'), k = SONGS.find(p => p.id === 'kagome'), right = chart(k, 'easy', false), left = chart(k, 'easy', false, undefined, undefined, undefined, true), have = new Set(['long']), page = readFileSync(new URL('../play.js', import.meta.url), 'utf8');
+  ok(Object.keys(TECHS).join(' ') === 'long push pull bell rub roll' && newTech(right, have) === null && newTech(left, have) === 'push' && newTech(left, new Set()) === 'push' && newTech(left, new Set(['push'])) === null, 'Kagome Kagome on Easy brings the push once the left hand is the player\'s, and only once');
+  ok(newTech(left, have, true) === null && newTech(left, new Set(), true) === null, '"Play again" brings no new technique');
+  ok(/\$\('again'\)\.onclick = \$\('retry'\)\.onclick = \(\) => st\.daily \? daily\(\) : begin\(st\.auto, true\)/.test(page) && /st\.leftWas = !auto && \(same \? !!st\.leftWas : leftHand\(\)\)/.test(page) && /newTech\(c, tricks, same\)/.test(page), '"Play again" and "Start over" repeat the try before: the left hand stays whose it was');
+}
 console.log(fails ? `${fails} failed` : 'all checks passed'); process.exit(fails ? 1 : 0);
