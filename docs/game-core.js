@@ -121,6 +121,11 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.bell || !x.notes[0].low)).map(x => x.t)), V.speed); if (L.room / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.room).length <= 2) b.long = L; }
   return { ...q, level, speed: V.speed, left: left && !one && blossoms.some(b => b.push || b.pull), blossoms: blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane), auto };
 }
+// The first seconds of a song, for choosing one: all its notes up to the longest rest between 3 and 5.5 seconds, so that it stops where the tune takes a breath. The last notes ring out by themselves.
+export function opening(c, from = 3, to = 5.5) {
+  const all = [...c.auto, ...c.blossoms.flatMap(b => b.notes)].sort((a, b) => a.t - b.t); let end = to * c.speed, most = 0;
+  all.forEach((n, i) => { const rest = (all[i + 1]?.t ?? Infinity) - n.t, at = n.t / c.speed; if (at >= from && at <= to && rest > most + .01) { most = rest; end = n.t; } }); return all.filter(n => n.t <= end);
+}
 // The blossom that the left hand bends now: plucked, and its tail is not over. Pressing right after the pluck counts too, although the note then rises before the tail does: that is what "pluck, then press and hold" asks for. Only a press that comes NEARLY seconds after the rise is too late for the points.
 export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
