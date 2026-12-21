@@ -134,6 +134,17 @@ export function opening(c) { const [from, to] = TUNE[c.id]; return { from, notes
 export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
+// Sung syllables (唱歌, shōga): koto players sing what they play, and teachers teach a song that way. Played from the numbers, each blossom of a song in SUNG gets its syllable under its number. Sakura is the example; others follow when their syllables are checked. The rules, from the table of sung words in the design report: two strings at once are シャン (shan), three neighbouring strings one after another going down, each at most 3/4 of a beat after the last, are コ ロ リン (ko ro rin), and every other pluck is テン (ten). Only what the player plays counts: where the koto takes one of two strings, the other is ten.
+export const SUNG = new Set(['sakura']);
+export function sung(c) {
+  const words = new Map(), times = [...new Set(c.blossoms.map(b => b.t))].sort((a, b) => a - b), at = i => c.blossoms.filter(b => b.t === times[i]), near = .75 * (c.quarter ?? .5);
+  for (let i = 0; i < times.length; i++) {
+    const g = at(i); if (g.length > 1) { for (const b of g) words.set(b, 'shan'); continue; }
+    const [a, b2, b3] = [g, at(i + 1), at(i + 2)]; if (b2.length === 1 && b3.length === 1 && b2[0].lane === a[0].lane - 1 && b3[0].lane === a[0].lane - 2 && times[i + 1] - times[i] <= near && times[i + 2] - times[i + 1] <= near) { words.set(a[0], 'ko').set(b2[0], 'ro').set(b3[0], 'rin'); i += 2; continue; }
+    words.set(a[0], 'ten');
+  }
+  return words;
+}
 // How loud a tap sounds that catches nothing at time t: like the blossom nearest to it. A wrong string is heard as clearly as the right one.
 export const loudAt = (c, t) => c.blossoms.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a, c.blossoms[0] ?? { t: 0, notes: [] }).notes[0]?.vel ?? .62;
 export const FREE = 10;      // blossoms for each stray tap that costs nothing

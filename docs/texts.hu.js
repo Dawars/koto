@@ -256,6 +256,8 @@ export default {
   'play.goal': 'Borítsd virágba az ágat! Ha a fele kinyílik, érvényes a dal.',
   'play.read.touch': 'Figyeld a számsort: minden szám egy húr. Koppints a húrra, amikor a száma a piros jelhez ér',
   'play.read.mouse': 'Figyeld a sort: minden jel egy húr billentyűje. Nyomd meg, amikor a jel a piros vonalhoz ér',
+  'play.sung': 'Minden jel alatt: amit a kotósok énekelnek hozzá (唱歌, sóga)',
+  'sung.ten': 'ten', 'sung.shan': 'shan', 'sung.ko': 'ko', 'sung.ro': 'ro', 'sung.rin': 'rin',
   'play.tip.touch': 'Koppints a húrra, amikor a [virága|hangja] a karikához ér',
   'play.tip.mouse': 'Amikor megjön a [virág|hang], nyomd meg a karikára írt billentyűt, vagy kattints a húrra',
   'play.tip.long': '{tip}. Ha hosszú csíkja van: tartsd, amíg véget nem ér',

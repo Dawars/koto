@@ -256,6 +256,8 @@ export default {
   'play.goal': 'Bring deinen Zweig zum Blühen! Ab der Hälfte zählt das Lied.',
   'play.read.touch': 'Lies die Zahlenreihe: Jede Zahl ist eine Saite. Tippe die Saite an, wenn ihre Zahl die rote Marke erreicht',
   'play.read.mouse': 'Lies die Reihe: Jedes Zeichen ist die Taste einer Saite. Drück sie, wenn das Zeichen die rote Marke erreicht',
+  'play.sung': 'Unter jedem Zeichen: was Koto-Spieler dazu singen (唱歌, Shōga)',
+  'sung.ten': 'ten', 'sung.shan': 'shan', 'sung.ko': 'ko', 'sung.ro': 'ro', 'sung.rin': 'rin',
   'play.tip.touch': 'Tippe eine Saite an, wenn ihre [Blüte|Note] den Ring erreicht',
   'play.tip.mouse': 'Wenn die [Blüte|Note] ankommt, drück die Taste, die auf dem Ring steht, oder klick die Saite an',
   'play.tip.long': '{tip}. Langer Schweif: halten, bis er zu Ende ist',

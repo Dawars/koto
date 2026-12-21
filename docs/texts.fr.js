@@ -256,6 +256,8 @@ const FR = {
   'play.goal': 'Fais fleurir ta branche ! À partir de la moitié, la chanson compte.',
   'play.read.touch': 'Lis la ligne de numéros : chacun désigne une corde. Touche-la quand son numéro atteint le repère rouge',
   'play.read.mouse': 'Lis la ligne : chaque signe est la touche d’une corde. Appuie dessus quand le signe atteint le repère rouge',
+  'play.sung': 'Sous chaque signe : ce que chantent les joueurs de koto (唱歌, shōga)',
+  'sung.ten': 'ten', 'sung.shan': 'shan', 'sung.ko': 'ko', 'sung.ro': 'ro', 'sung.rin': 'rin',
   'play.tip.touch': 'Touche une corde quand sa [fleur|note] atteint l’anneau',
   'play.tip.mouse': 'Quand la [fleur|note] arrive, appuie sur la touche écrite sur l’anneau, ou clique sur la corde',
   'play.tip.long': '{tip}. Longue traîne : tiens jusqu’au bout',

@@ -260,6 +260,9 @@ export const EN = {
   'play.goal': 'Make your branch bloom: half of it, and the song counts.',
   'play.read.touch': 'Read the line of numbers: each one names a string. Tap that string when its number reaches the red mark',
   'play.read.mouse': 'Read the line: each sign is the key of a string. Press it when the sign reaches the red mark',
+  // sung syllables (唱歌, shōga) under the numbers: what koto players sing for what they play. In Latin letters, as they sound in Japanese; Japanese has them in katakana
+  'play.sung': 'Under each sign: what koto players sing for it (唱歌, shōga)',
+  'sung.ten': 'ten', 'sung.shan': 'shan', 'sung.ko': 'ko', 'sung.ro': 'ro', 'sung.rin': 'rin',
   'play.tip.touch': 'Tap a string when its blossom reaches the ring',
   'play.tip.mouse': 'Press the key written on a ring, or click the string, when its blossom arrives',
   'play.tip.long': '{tip}. Long tail: hold until it ends',

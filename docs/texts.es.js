@@ -256,6 +256,8 @@ export default {
   'play.goal': '¡Haz florecer tu rama! Con la mitad, la canción cuenta.',
   'play.read.touch': 'Lee la fila de números: cada uno es una cuerda. Tócala cuando su número llegue a la marca roja',
   'play.read.mouse': 'Lee la fila: cada signo es la tecla de una cuerda. Púlsala cuando el signo llegue a la marca roja',
+  'play.sung': 'Bajo cada signo: lo que cantan los intérpretes de koto (唱歌, shōga)',
+  'sung.ten': 'ten', 'sung.shan': 'shan', 'sung.ko': 'ko', 'sung.ro': 'ro', 'sung.rin': 'rin',
   'play.tip.touch': 'Toca una cuerda cuando su [flor|nota] llegue al aro',
   'play.tip.mouse': 'Cuando llegue la [flor|nota], pulsa la tecla escrita en el aro o haz clic en la cuerda',
   'play.tip.long': '{tip}. Estela larga: mantén hasta que acabe',
