@@ -654,6 +654,7 @@ export default {
   'details.why.slow': 'JavaScript va lento aquí: {step} ns por paso, el límite es {limit}. Seguramente su compilador (JIT) está apagado.',
   'details.why.changed': 'El sonido en vivo iba demasiado lento, así que el juego ha pasado a notas guardadas.',
   'details.why.battery': 'Para ahorrar batería se calculan menos resonancias.',
+  'details.why.picture': 'El sonido en vivo necesitaba el tiempo del dispositivo, así que el koto se dibuja como imagen fija.',
   'details.why.late': 'El sonido tardaba demasiado, así que se calculan menos resonancias.',
   'details.why.no3d': 'La vista 3D en vivo no pudo empezar.',
   'details.why.webgpu': 'Este navegador no tiene WebGPU para la vista 3D en vivo.',

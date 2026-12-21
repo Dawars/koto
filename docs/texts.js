@@ -662,6 +662,7 @@ export const EN = {
   'details.why.slow': 'JavaScript is slow here: {step} ns per step, the limit is {limit}. Its compiler (JIT) is probably off.',
   'details.why.changed': 'The live sound was too slow, so the game changed to stored notes.',
   'details.why.battery': 'To save battery, fewer resonances are calculated.',
+  'details.why.picture': 'The live sound needed the device’s time, so the koto is drawn as a still picture.',
   'details.why.late': 'The sound took too long, so fewer resonances are calculated.',
   'details.why.no3d': 'The live 3D view could not start.',
   'details.why.webgpu': 'This browser has no WebGPU for the live 3D view.',

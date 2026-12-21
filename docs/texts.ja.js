@@ -655,6 +655,7 @@ const JA = {
   'details.why.slow': 'JavaScriptの動作が遅めです。1ステップ{step} ns、上限は{limit}です。コンパイラー（JIT）がオフになっているようです。',
   'details.why.changed': 'リアルタイムの音が間に合わなかったので、保存ずみの音に切り替えました。',
   'details.why.battery': 'バッテリーを節約するため、計算する共鳴を減らしています。',
+  'details.why.picture': 'ライブの音の計算に端末の時間が必要なので、琴を静止画で表示しています。',
   'details.why.late': '音の計算に時間がかかりすぎたので、共鳴を減らしています。',
   'details.why.no3d': '動く3D表示を始められませんでした。',
   'details.why.webgpu': 'このブラウザには、動く3D表示に必要なWebGPUがありません。',

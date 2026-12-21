@@ -654,6 +654,7 @@ const FR = {
   'details.why.slow': 'JavaScript est lent ici : {step} ns par pas, la limite est {limit}. Son compilateur (JIT) est sans doute coupé.',
   'details.why.changed': 'Le son en direct était trop lent, alors le jeu est passé aux notes préparées.',
   'details.why.battery': 'Pour ménager la batterie, moins de résonances sont calculées.',
+  'details.why.picture': 'Le son calculé en direct avait besoin du temps de l’appareil, alors le koto est dessiné en image fixe.',
   'details.why.late': 'Le son prenait trop de temps, alors moins de résonances sont calculées.',
   'details.why.no3d': 'La vue 3D animée n’a pas pu démarrer.',
   'details.why.webgpu': 'Ce navigateur n’a pas WebGPU pour la vue 3D animée.',

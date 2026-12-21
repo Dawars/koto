@@ -10,6 +10,7 @@ export const ALL = 718, REASONS = {
   stopped: s => tr('details.why.stopped', { where: place(s.where) }),
   'stopped twice': s => tr('details.why.twice', { where: place(s.where) }),
   'slow JavaScript': s => tr('details.why.slow', { step: s.step.toFixed(0), limit: SLOW }),
+  'for the sound': () => tr('details.why.picture'),
 };
 // s: what is in use; why and whySound: the reasons from quick.js. Gives [level, words] for graphics and sound, and the reasons for anything that is not high quality.
 export function describe(s) {

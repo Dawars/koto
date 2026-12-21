@@ -654,6 +654,7 @@ export default {
   'details.why.slow': 'JavaScript ist hier langsam: {step} ns pro Schritt, die Grenze ist {limit}. Vermutlich ist sein Compiler (JIT) aus.',
   'details.why.changed': 'Der Live-Ton war zu langsam, darum nimmt das Spiel jetzt gespeicherte Töne.',
   'details.why.battery': 'Um den Akku zu schonen, werden weniger Resonanzen berechnet.',
+  'details.why.picture': 'Der live berechnete Ton brauchte die Zeit des Geräts, darum wird die Koto als Standbild gezeichnet.',
   'details.why.late': 'Der Ton hat zu lange gebraucht, darum werden weniger Resonanzen berechnet.',
   'details.why.no3d': 'Das lebendige 3D-Bild konnte nicht starten.',
   'details.why.webgpu': 'Diesem Browser fehlt WebGPU für das lebendige 3D-Bild.',

@@ -654,6 +654,7 @@ export default {
   'details.why.slow': 'A JavaScript itt lassú: {step} ns lépésenként, a határ {limit}. Valószínűleg ki van kapcsolva a fordítója (JIT).',
   'details.why.changed': 'Az élő hang túl lassú volt, ezért a játék tárolt hangokra váltott.',
   'details.why.battery': 'Az akku kímélésére kevesebb rezonanciát számol.',
+  'details.why.picture': 'Az élőben számolt hangnak kellett a készülék ideje, ezért a koto állóképként jelenik meg.',
   'details.why.late': 'A hang túl sokáig készült, ezért kevesebb rezonanciát számol.',
   'details.why.no3d': 'Az élő 3D-s kép nem tudott elindulni.',
   'details.why.webgpu': 'Ebben a böngészőben nincs WebGPU az élő 3D-s képhez.',
