@@ -580,7 +580,7 @@ int32_t koto_look_strings(Koto *k, float *a, int32_t o) {
   for (int32_t q = 0; q < NW; q++) { const double *B = B_(k, q); double P = k->per[q], t = k->turn[q]; for (int32_t j = 0; j < WAVE; j++) { double r = t - (double)j / WAVE; r -= k_floor(r); double x = r * P; int32_t i = (int32_t)k_floor(x); double f = x - i; a[o++] = (float)((1 - f) * B[(k->w - 1 - i) & MASK] + f * B[(k->w - 2 - i) & MASK]); } }
   for (int32_t q = 0; q < NW; q++) a[o++] = (float)k->per[q]; for (int32_t s = 0; s < NS; s++) a[o++] = (float)k->L[s]; for (int32_t s = 0; s < NS; s++) a[o++] = (float)k->bend[s]; return o;
 }
-int32_t koto_look_size(Koto *k, int32_t K) { return BURST * K + NW * WAVE + NW + 2 * NS; }
+int32_t koto_look_size(Koto *k, int32_t K) { (void)k; return BURST * K + NW * WAVE + NW + 2 * NS; }
 double koto_energy(Koto *k) {                           // joules stored in the waveguides
   double e = 0; for (int32_t q = 0; q < NW; q++) { const double *B = B_(k, q); for (int32_t j = 1; j <= (int32_t)k_floor(k->d[q]); j++) { double v = B[(k->w - j) & MASK]; e += v * v; } } return e * Z0 / k->fs;
 }

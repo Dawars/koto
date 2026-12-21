@@ -1,0 +1,5 @@
+// Copy to Local.xcconfig (git leaves that one out) and fill in. Xcode > Settings > Accounts shows your team; its ID is
+// also in Signing & Capabilities once you pick it there. A free Apple account works: the app then runs for 7 days at a time.
+DEVELOPMENT_TEAM = ABCDE12345
+// An app id of your own, if Xcode says that me.dawars.koto is taken:
+// KOTO_BUNDLE_ID = com.yourname.koto

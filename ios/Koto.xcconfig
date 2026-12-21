@@ -1,0 +1,31 @@
+// Settings of the app. Your own (the signing team, another app id) go in Local.xcconfig next to this file, which git leaves out:
+// copy Local.xcconfig.example to Local.xcconfig and fill it in.
+PRODUCT_NAME = Koto
+KOTO_BUNDLE_ID = me.dawars.koto
+PRODUCT_BUNDLE_IDENTIFIER = $(KOTO_BUNDLE_ID)
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+SDKROOT = iphoneos
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+TARGETED_DEVICE_FAMILY = 1,2
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+SWIFT_VERSION = 5.0
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = Koto
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UIStatusBarHidden = YES
+INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+SWIFT_OBJC_BRIDGING_HEADER = Koto/Koto-Bridging-Header.h
+HEADER_SEARCH_PATHS = $(SRCROOT)/Koto $(SRCROOT)/../docs/engine
+// the engine must keep up even in a Debug build, and round as the website's WebAssembly does
+GCC_OPTIMIZATION_LEVEL = 3
+OTHER_CFLAGS = -ffp-contract=off
+OTHER_LDFLAGS = -framework Accelerate -framework AudioToolbox -framework AVFoundation -framework WebKit
+CLANG_ENABLE_MODULES = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
+CODE_SIGN_STYLE = Automatic
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+#include? "Local.xcconfig"

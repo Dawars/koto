@@ -49,12 +49,14 @@ compare('on a stand', 1.5, all(at(0, e => e.useBody(placeBody(mesh, file('body-s
   else for (const [name, scene] of [
     ['all 718 resonances: pluck, push, slide, fall and stand', 'body mesh 718\npluck 6 0.8\nrun 40\npress 6 2 0.1\nrun 60\nmove 3 0.5\npluck 3 0.7\nrun 50\nfall 9 0.6\nrun 80\nstand 9\nrun 120'],
     ['289 resonances: pick, finger, scrape, harmonic', 'body mesh 289\nhit 4 0.8\nrun 20\nhit 13 1\nland 5\nrun 40\npluck 5 0.75\nrun 40\nlift 5\nrub 8 0.9 0.2 0.03 0.25 0\nrun 100\nstill 8\nrun 40'],
+    ['on a stand, then a desk, 289 resonances', `body mesh 289\npluck 6 0.8\nrun 30\nplace ${eng('../body-stand.bin')}\npluck 6 0.8\nrun 60\nplace ${eng('../body-desk.bin')}\npluck 3 0.8\nrun 60`],
     ['the sketched body, other settings', 'body sketch\nset 0.5 1 1\npluck 7 0.8 0.03\nrun 120\nset 0.681 0 0\npluck 2 0.8\nrun 100'],
   ]) {
     const raw = execFileSync(bin, [eng('../body-mesh.bin'), eng('../order.json')], { input: scene, maxBuffer: 1 << 28 }), c = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4);
-    let e = null, o = 0, peak = 0, diff = 0; const L = new Float32Array(N), R = new Float32Array(N);
+    let e = null, K0 = 718, o = 0, peak = 0, diff = 0; const L = new Float32Array(N), R = new Float32Array(N);
     for (const line of scene.split('\n')) { const [cmd, ...a] = line.split(' '), v = a.map(Number);
-      if (cmd === 'body') { const body = a[0] === 'sketch' ? sketchBody() : v[1] < 718 ? few(v[1]) : mesh; e = new WasmKoto(fs, { body }); }
+      if (cmd === 'body') { const body = a[0] === 'sketch' ? sketchBody() : v[1] < 718 ? few(v[1]) : mesh; e = new WasmKoto(fs, { body }); K0 = v[1]; }
+      else if (cmd === 'place') { const b = placeBody(mesh, file(a[0].replace(/.*\/docs\//, ''))); e.useBody(K0 < 718 ? { ...b, modes: order.slice(0, K0).map(k => b.modes[k]) } : b); }
       else if (cmd === 'run') for (let i = 0; i < v[0]; i++) { e.process(L, R, N); for (let j = 0; j < N; j++) for (const [x, y] of [[L[j], c[o++]], [R[j], c[o++]]]) { peak = Math.max(peak, Math.abs(x)); diff = Math.max(diff, Math.abs(x - y)); } }
       else if (cmd === 'pluck') e.pluck(v[0], v[1], v.length > 2 ? { pluckPos: v[2] } : {}); else if (cmd === 'press') e.press(v[0], v[1], v[2]); else if (cmd === 'move') e.moveBridge(v[0], v[1]);
       else if (cmd === 'fall') e.fall(v[0], v[1]); else if (cmd === 'stand') e.stand(v[0]); else if (cmd === 'hit') e.hit(v[0], v[1]); else if (cmd === 'land') e.land(v[0]); else if (cmd === 'lift') e.lift(v[0]); else if (cmd === 'still') e.still(v[0]);
