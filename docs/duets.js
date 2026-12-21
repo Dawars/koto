@@ -1,7 +1,7 @@
-// Concert pieces for two kotos: our own arrangements of old tunes, loaded after the menu works (play.js), so the first page stays small.
+// The songs that come after the menu works (play.js), so that the first page stays small: concert pieces for two kotos, our own arrangements of old tunes, and two pieces of the piece player.
 // Koto 1 is the player's part. Koto 2 accompanies on a second instrument with its own tuning (partner, at the end of this file).
 // Every note here was written for this game from the bare tunes; no arrangement, recording or score of anyone else was used.
-import { SONGS, TUNE, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js';
+import { SONGS, TUNE, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js'; import { CLASSICS } from './classics.js';
 // ---- how a part is written ----
 // Bars are separated by |, notes by commas: "F#4 .5" is a note of half a beat, "r 1" a rest, "s1 2" string 1 whatever it is tuned to.
 // "B3+B4 1" two strings at once. "B4° 1" a harmonic. "F4^1 2" a push (押): plucked, then pressed up one half tone half way through ("F4^1@.5 2": after half a beat; "F#4^1@1 1 3": the pushed note is held for three beats, into the next bar). "F#4v1 1" a pull (ヒ): it sinks one half tone and comes back.
@@ -137,6 +137,14 @@ const FURUSATO = piece({ id: 'furusato-duo', title: 'Furusato, duet', strings: H
     one: ['C5+n:A3 1,C5 1,A4+n:D4 1|G3 3|B3 3|>13-1 2,r 1|G4+n:G3+f:B3 3|r 3', 'r 3|n:*G4 3|n:B4° 1,n:G4° 1,n:B4° 1|r 3|r 3|n:D5° 3'],
     two: 'C4 1,E4 1,F#4 1|G3 .5,B3 .5,D4 .5,G4 .5,B4 .5,D5 .5|E3 1,B3 1,E4 1|C4 1,A3 1,D3 1|G3 .5,D4 .5,G4 .5,B4 .5,D5 1|G3+G4 3' },
 ] });
+// ---- two pieces of the piece player ----
+// Maritsuki and the first dan of Rokudan, note for note as pieces/ has them (classics.js, made by tools/make_classics.mjs, which also says from which level on each note is the player's). No second koto.
+const TECH = { p: 'push', q: 'pushed', l: 'pull' };
+function classic({ id, title, quarter, taste, strings, seconds, notes }) {
+  const times = [...new Set(notes.map(n => n[0]))]; TUNE[id] = taste;
+  return { id, title, quarter, tuning: { strings }, seconds, notes: notes.map(([t, s, g, lv, tech, start = 0, curve = []]) => ({ t, s, g, start, tech: TECH[tech] ?? 'plain', curve, beats: Math.min(8, ((times[times.indexOf(t) + 1] ?? t + 4 * quarter) - t) / quarter), ...(lv ? { koto: KOTO[lv] } : {}) })) };
+}
+export const CLASSIC = CLASSICS.map(classic);
 // ---- into the game ----
 // Each piece: where it stands on the map (after the songs that are there), its scale, its scene, and its own number in challenge links (replay.js). The numbers start at 40 and never change, so that songs added to the first list later do not move them.
 // Their words in English are here; the other languages have them in their lists. scores/ (beside docs/) has each piece as a page to read, its story, and a script that plays it into a file.
@@ -144,9 +152,12 @@ export const DUETS = [KOJO, NIGHT, FURUSATO], WORDS = {
   'song.kojo-duo.title': KOJO.title, 'song.kojo-duo.by': 'Rentarō Taki, 1901, arranged for this page', 'song.kojo-duo.about': 'A concert piece in six parts. A second koto plays along with you.',
   'song.kojo-night.title': NIGHT.title, 'song.kojo-night.by': 'Rentarō Taki, 1901, arranged for this page', 'song.kojo-night.about': 'A night at the ruin, for two kotos. The whole tune comes only at the end.',
   'song.furusato-duo.title': FURUSATO.title, 'song.furusato-duo.by': 'Teiichi Okano, 1914, arranged for this page', 'song.furusato-duo.about': 'For two kotos. Half way through they change places, and you play above the tune.',
+  'song.maritsuki.title': 'Maritsuki', 'song.maritsuki.by': 'Michio Miyagi', 'song.maritsuki.about': 'Bouncing a ball: the first page of a piece for children.',
+  'song.rokudan.title': 'Rokudan, first dan', 'song.rokudan.by': 'Attributed to Yatsuhashi Kengyō, 17th century', 'song.rokudan.about': 'The most famous piece for koto alone has six parts, called dan. This is the first.',
 };
-const PLACE = { 'kojo-duo': ['kyushu', 'castle', 'castle', 40], 'kojo-night': ['kyushu', 'castle', 'castle', 41], 'furusato-duo': ['centre', 'major', 'alps', 42] };
-for (const p of DUETS) if (!SONGS.includes(p)) { const [region, scale, scene, n] = PLACE[p.id]; SONGS.push(p); IDS[n] = p.id; REGIONS.find(r => r.id === region).songs.push(p.id); PATH.push(p.id); SCALES[scale].songs.push(p.id); SONG_SCENE[p.id] = scene; }
+const PLACE = { 'kojo-duo': ['kyushu', 'castle', 'castle', 40], 'kojo-night': ['kyushu', 'castle', 'castle', 41], 'furusato-duo': ['centre', 'major', 'alps', 42], maritsuki: ['kansai', 'hira', 'sakura', 43], rokudan: ['kansai', 'hira', 'kyoto', 44] };      // Miyagi was born in Kobe, and Yatsuhashi worked in Kyoto
+export const LATE = [...DUETS, ...CLASSIC];      // late: the phrase of the day is never taken from them, so it is the same before and after they have loaded
+for (const p of LATE) if (!SONGS.includes(p)) { const [region, scale, scene, n] = PLACE[p.id]; p.late = true; SONGS.push(p); IDS[n] = p.id; REGIONS.find(r => r.id === region).songs.push(p.id); PATH.push(p.id); SCALES[scale].songs.push(p.id); SONG_SCENE[p.id] = scene; }
 Object.assign(EN, WORDS);
 // ---- the second koto in the game ----
 // It listens to what the first koto is told. play.js sends everything through sound.later: a song that starts (a try, a part of one after a pause, or the line the menu plays), "stop", "silence" and how loud. So the game needs no word about duets, and a piece without a second part leaves the second koto silent.

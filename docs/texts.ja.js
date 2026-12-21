@@ -147,6 +147,8 @@ const JA = {
   'song.kojo-duo.title': '荒城の月（二面の箏）', 'song.kojo-duo.by': '瀧 廉太郎 作曲、1901年、このゲームのための編曲', 'song.kojo-duo.about': '六つの部分からなる演奏会用の曲。もう一面の箏がいっしょに弾きます。',      // duets.js
   'song.kojo-night.title': '荒城の月（夜）', 'song.kojo-night.by': '瀧 廉太郎 作曲、1901年、このゲームのための編曲', 'song.kojo-night.about': '荒れた城の一夜を、二面の箏で。メロディーがすべてそろうのは最後です。',
   'song.furusato-duo.title': 'ふるさと（二面の箏）', 'song.furusato-duo.by': '岡野貞一 作曲、1914年、このゲームのための編曲', 'song.furusato-duo.about': '二面の箏で。途中で役が入れかわり、あなたがメロディーの上を弾きます。',
+  'song.maritsuki.title': 'まりつき', 'song.maritsuki.by': '宮城道雄 作曲', 'song.maritsuki.about': 'まりつき遊び。子どものための曲の、最初の1ページです。',
+  'song.rokudan.title': '六段の調（初段）', 'song.rokudan.by': '八橋検校 作曲と伝わる、17世紀', 'song.rokudan.about': '箏だけで弾く曲のなかで、いちばん有名な曲。六つの段のうち、最初の段です。',
   'song.sakura-long.title': 'さくらさくら（長い版）', 'song.sakura-long.by': '日本古謡、このゲームのための編曲', 'song.sakura-long.about': '和音とハーモニクスの入った2分間。',
   'song.ode.title': '歓びの歌', 'song.ode.by': 'ベートーヴェン、1824年', 'song.ode.about': '日本の曲ではありませんが、12月になると日本中で合唱される「第九」です。',
   // ---- scales ----

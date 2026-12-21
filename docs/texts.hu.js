@@ -146,6 +146,8 @@ export default {
   'song.kojo-duo.title': 'Kōjō no Tsuki, duett', 'song.kojo-duo.by': 'Rentarō Taki, 1901, a játékhoz átdolgozva', 'song.kojo-duo.about': 'Koncertdarab hat részben. Egy második koto játszik veled.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, éjjel', 'song.kojo-night.by': 'Rentarō Taki, 1901, a játékhoz átdolgozva', 'song.kojo-night.about': 'Egy éjszaka a romoknál, két kotóra. A teljes dallam csak a végén szólal meg.',
   'song.furusato-duo.title': 'Furusato, duett', 'song.furusato-duo.by': 'Teiichi Okano, 1914, a játékhoz átdolgozva', 'song.furusato-duo.about': 'Két kotóra. A közepén szerepet cserélnek, és te a dallam fölött játszol.',
+  'song.maritsuki.title': 'Maritsuki', 'song.maritsuki.by': 'Michio Miyagi', 'song.maritsuki.about': 'Labdázás: egy gyerekeknek írt darab első oldala.',
+  'song.rokudan.title': 'Rokudan, első dan', 'song.rokudan.by': 'Yatsuhashi Kengyōnak tulajdonítják, 17. század', 'song.rokudan.about': 'A legismertebb szóló kotodarab hat részből áll, ezeket dannak hívják. Ez az első.',
   'song.sakura-long.title': 'Sakura, hosszan', 'song.sakura-long.by': 'Japán népdal, a játékhoz átdolgozva', 'song.sakura-long.about': 'Két perc, akkordokkal és üveghangokkal.',
   'song.ode.title': 'Örömóda', 'song.ode.by': 'Beethoven, 1824', 'song.ode.about': 'Nem japán dal, de Japánban minden decemberben kórusok éneklik.',
   // ---- scales ----

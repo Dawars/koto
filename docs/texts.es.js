@@ -146,6 +146,8 @@ export default {
   'song.kojo-duo.title': 'Kōjō no Tsuki, dúo', 'song.kojo-duo.by': 'Rentarō Taki, 1901, con arreglo para este juego', 'song.kojo-duo.about': 'Una pieza de concierto en seis partes. Un segundo koto toca contigo.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, de noche', 'song.kojo-night.by': 'Rentarō Taki, 1901, con arreglo para este juego', 'song.kojo-night.about': 'Una noche en las ruinas, para dos kotos. La melodía entera llega solo al final.',
   'song.furusato-duo.title': 'Furusato, dúo', 'song.furusato-duo.by': 'Teiichi Okano, 1914, con arreglo para este juego', 'song.furusato-duo.about': 'Para dos kotos. A la mitad cambian de papel, y tú tocas por encima de la melodía.',
+  'song.maritsuki.title': 'Maritsuki', 'song.maritsuki.by': 'Michio Miyagi', 'song.maritsuki.about': 'Botar la pelota: la primera página de una pieza para niños.',
+  'song.rokudan.title': 'Rokudan, primer dan', 'song.rokudan.by': 'Atribuida a Yatsuhashi Kengyō, siglo XVII', 'song.rokudan.about': 'La pieza más famosa para koto solo tiene seis partes, llamadas dan. Esta es la primera.',
   'song.sakura-long.title': 'Sakura, larga', 'song.sakura-long.by': 'Canción tradicional, con arreglo para este juego', 'song.sakura-long.about': 'Dos minutos, con acordes y armónicos.',
   'song.ode.title': 'Himno de la alegría', 'song.ode.by': 'Beethoven, 1824', 'song.ode.about': 'No es japonesa, pero en Japón los coros la cantan cada diciembre.',
   // ---- scales ----

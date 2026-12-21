@@ -146,6 +146,8 @@ export default {
   'song.kojo-duo.title': 'Kōjō no Tsuki, Duett', 'song.kojo-duo.by': 'Rentarō Taki, 1901, für dieses Spiel bearbeitet', 'song.kojo-duo.about': 'Ein Konzertstück in sechs Teilen. Eine zweite Koto spielt mit dir.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, bei Nacht', 'song.kojo-night.by': 'Rentarō Taki, 1901, für dieses Spiel bearbeitet', 'song.kojo-night.about': 'Eine Nacht an der Ruine, für zwei Kotos. Die ganze Melodie kommt erst am Schluss.',
   'song.furusato-duo.title': 'Furusato, Duett', 'song.furusato-duo.by': 'Teiichi Okano, 1914, für dieses Spiel bearbeitet', 'song.furusato-duo.about': 'Für zwei Kotos. In der Mitte tauschen sie die Rollen, und du spielst über der Melodie.',
+  'song.maritsuki.title': 'Maritsuki', 'song.maritsuki.by': 'Michio Miyagi', 'song.maritsuki.about': 'Ballspiel: die erste Seite eines Stücks für Kinder.',
+  'song.rokudan.title': 'Rokudan, erster Dan', 'song.rokudan.by': 'Yatsuhashi Kengyō zugeschrieben, 17. Jahrhundert', 'song.rokudan.about': 'Das bekannteste Stück für Koto allein hat sechs Teile, die Dan heißen. Dies ist der erste.',
   'song.sakura-long.title': 'Sakura, lang', 'song.sakura-long.by': 'Japanisches Volkslied, für dieses Spiel bearbeitet', 'song.sakura-long.about': 'Zwei Minuten, mit Akkorden und Flageoletts.',
   'song.ode.title': 'Ode an die Freude', 'song.ode.by': 'Beethoven, 1824', 'song.ode.about': 'Nicht japanisch, aber in Japan singen Chöre sie jedes Jahr im Dezember.',
   // ---- scales ----
