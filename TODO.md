@@ -46,9 +46,10 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and vibrato on the pink long notes (see "Vibrato" below)
 - [ ] The left hand pushes and pulls on the right string, or one close to it, and for the whole length of the tail. Let go early, the note sinks back but still sounds (that part is built). Today a finger anywhere on the left works. The keys ↓ and ↑ may go on finding the string by themselves (plan, section 4, "The left hand on its own string")
 - [ ] A string that is pressed bends every note plucked on it, also one that needs no push. Such a note counts as caught, with slightly fewer points. Today the hand waits and leaves plain blossoms alone
-- [ ] Touching a string on the right side, but left of where the blossoms are tapped, mutes it. Plucked while touched, it sounds as a harmonic, also when no white blossom is coming. Today such a touch plucks the string
-- [ ] The border between the two hands: no longer the middle of the screen, but a slanted line along the bridges. Where a bridge lies outside the picture, the line moves from the bridge towards the middle of the string, so that every string has room on both sides
-- [ ] Which strings may be pushed and pulled? Beyond string 6 or 7 it is rare and difficult on a real koto. The user looks into it. Today pushes go up to string 10 (`HARD` in `docs/game-core.js`), and "Sakura, long" has one pull on string 11
+- [x] Touching a string on the right side, but left of where the blossoms are tapped, mutes it, with the sound of the fingertip. Plucked while touched, it sounds as a harmonic, also when no white blossom is coming
+- [ ] Try the muting on a phone: do thumbs that pluck far from the rings now mute by mistake? On Easy it starts only when the left hand is the player's (from Usagi on, or after three songs)
+- [x] The border between the two hands: no longer the middle of the screen, but a slanted line from the bridge of string 13 to the upper left corner. Strings 1 to 4 are not pushed, so they need no room there
+- [ ] Which strings may be pushed and pulled? Not 1 to 4 (the user, 21 December 2026). Beyond string 6 or 7 it is rare and difficult on a real koto. The user looks into it. Today pushes go up to string 10 (`HARD` in `docs/game-core.js`), and "Sakura, long" has one pull on string 11
 - [ ] Vibrato: the pink long notes of the right hand are the places for it. New levels put them where a player would let the note sway, not on every note that is long; the songs we have are checked for that too
 - [ ] Skins that belong to a song: while it plays, its koto replaces the one the player chose. Perhaps this is how custom skins are introduced (plan, section 6)
 - [ ] Try on a phone: harmonics with both hands (left rests on the white blossom, right taps the ring). Do the hands hide too much, and is Mushi no Koe with 36 harmonics still playable? (`rest` and `rightHand` in `docs/play.js`)
@@ -57,6 +58,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Sound of a loose pick: a little rattle on every pluck
 - [ ] A bridge can fall while tuning, from the fourth scale on: only after two hard knocks into the neighbour, and one tap stands it up where it was. Never in songs (plan, section 4)
 - [ ] Player feedback: Japanese figures that cheer along as the run grows, like in Taiko no Tatsujin, with clouds (plan, section 6). The petal storm is built, with its test scenes "Long runs"; it still has to be tried on a phone
+- [ ] Special sounds in certain songs at their points of highest tension, for example a roar (plan, section 6)
 - [ ] A gust along a slide that was played well, and a gust that blows the clouds away after a song with 85% in bloom (plan, section 6)
 - [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)
 - [ ] Show and explain the three picks (tsume). The pick flies off as a small prize after a great performance on "Every note", once for each song, never during a song (plan, section 4). The 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`)

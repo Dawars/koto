@@ -81,9 +81,9 @@ export class KotoEngine {
   rest(s, touch, time) { const h = this.touch[s], P = 2 * this.L[s] / waveSpeed(this.bend[s]) * this.fs, gap = P * (1 - touch); h.a = Math.max(0, Math.min(P * touch / 2, Math.min(this.d[s], this.d[NS + s]) - gap - 5)); h.b = h.a + gap; h.rho = 0.5; h.fade = Math.round(0.02 * this.fs); h.n = Math.round(time * this.fs); }
   // A finger of the left hand lands on string s at `speed` m/s, `at` of the way along the plucked side, and stays there until `lift` (or `time` seconds). Nobody
   // plucks: only the landing sounds, a soft tap in which both halves of the string ring, an octave higher when it is the middle. A pluck meanwhile gives a harmonic.
-  land(s, speed = TIP.speed, { at = 0.5 + TIP.off / this.L[s], time = 0, hard = TIP.hard, drag = TIP.drag } = {}) {
+  land(s, speed = TIP.speed, { at = 0.5 + TIP.off / this.L[s], time = 0, hard = TIP.hard, drag = TIP.drag, mute = false } = {}) {
     if (this.down[s]) return; if (!this.tips[s]) this.tipped++;
-    this.rest(s, 0.5, 0.15);      // it stops a string that still rings, all but the octave
+    if (mute) this.still(s); else this.rest(s, 0.5, 0.15);      // it stops a string that still rings: all of it, or all but the octave
     this.tips[s] = { at: Math.min(0.8, Math.max(0.15, at)), v: speed, deep: 0, hard, drag, left: time ? Math.round(time * this.fs) : -1 }; this.asleep = false; this.quiet = 0;
   }
   lift(s) { const h = this.tips[s]; if (h) h.left = 0; }
