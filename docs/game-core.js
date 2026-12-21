@@ -137,8 +137,8 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
 // What plays when a song is chosen: the line everybody knows, not the introduction or a scrape before it. From and to in seconds of the song, as in its notes; the end falls where the sung line takes a breath. Sakura: "sakura, sakura". Kojo no Tsuki: "haru koro no hana no en".
 export const TUNE = { sakura: [7.4, 13.1], 'sakura-long': [7.4, 13.1], usagi: [0, 2.9], kagome: [0, 3.1], edo: [0, 6.4], toryanse: [0, 3.6], zuizui: [0, 3.1], furusato: [0, 6.8], hotaru: [0, 5.5], mushi: [0, 4.5], tetsudo: [2.5, 6.5], soran: [2.4, 5.9], kojo: [7.4, 12.7], ode: [0, 5] };
 export function opening(c) { const [from, to] = TUNE[c.id]; return { from, notes: [...c.auto, ...c.blossoms.flatMap(b => b.notes)].filter(n => n.t >= from && n.t <= to).sort((a, b) => a.t - b.t) }; }
-// The blossom that the left hand bends now: plucked, and its tail is not over. Pressing right after the pluck counts too, although the note then rises before the tail does: that is what "pluck, then press and hold" asks for. Only a press that comes NEARLY seconds after the rise is too late for the points.
-export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
+// The blossom that the left hand bends now: plucked, and its tail is not over. Pressing right after the pluck counts too, although the note then rises before the tail does: that is what "pluck, then press and hold" asks for. A press that comes more than NEARLY seconds after the rise only gets points for the rest of the tail (loosen): NEARLY is what a hand is allowed to be late, and no more, because many of these tails last less than half a second.
+export const NEARLY = .15, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
 // Sung figures (唱歌, shōga): koto players sing what they play, and teachers teach a song that way. Played from the numbers, a song in SUNG has the name of each figure under its notes; a plain pluck (テン) gets none. Sakura is the example; others follow when their figures are checked. From the table of sung words in the design report: two strings at once are シャン (shan), three neighbouring strings one after another going down, each at most 3/4 of a beat after the last, コロリン (kororin). シャシャテン and the others need figures the game does not have yet. Only what the player plays counts: where the koto takes one of two strings, there is no shan.
@@ -161,14 +161,16 @@ export const stepsOf = (streak, times) => times >= 4 ? 10 : streak % 10;
 // A run you can see: how many pale petals drift across at ×1 to ×4. None with less motion, half to save battery or on a slow device.
 export const windFor = (times, { calm = false, easy = false } = {}) => calm ? 0 : Math.round([0, 0, 5, 12, 26][Math.min(4, Math.max(1, times))] * (easy ? .5 : 1));
 export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 === 0;
-// Points come from a list that a link can carry: for each blossom whether it was caught and how early or late, whether its long press was done too, and where the wrong taps fell. STEP: taps are rounded to this many seconds, and one letter of a link holds -31 to 31 steps.
+// Points come from a list that a link can carry: for each blossom whether it was caught and how early or late, how much of its long press was held, and where the wrong taps fell. STEP: taps are rounded to this many seconds, and one letter of a link holds -31 to 31 steps.
 export const STEP = .008, MOST = 31;
+// A tail (long note, push, pull) is worth 50 points, given in PARTS steps by the share of it that was held. All of them only when it was held to its end, or as good as (FULL); letting go LAST seconds early is the end. The other techniques are done or not done: all steps or none. b.part: how many steps, b.held: all of them.
+export const PARTS = 5, FULL = .95, LAST = .12, tailOf = b => b.long ?? b.push ?? b.pull;
 // Counts a performance, blossom by blossom in the order of the song, so that the result never depends on which of two taps arrived first. strays: for each wrong tap the number of the blossom it came before. A blossom that is still to come is left out.
 export function tally(blossoms, strays, strict) {
   let points = 0, streak = 0, longest = 0, k = 0; const at = [...strays].sort((a, b) => a - b);
   for (let i = 0; i <= blossoms.length; i++) {
-    while (k < at.length && at[k] <= i) { k++; if (strict) streak = 0; } const b = blossoms[i]; if (!b || !b.state) continue; if (b.state === 'missed') { streak = 0; continue; }
-    const times = 1 + Math.min(3, Math.floor(streak / 10)); points += ((b.state === 'perfect' ? 100 : 50) + (b.held ? 50 : 0)) * times; streak++; longest = Math.max(longest, streak);
+    while (k < at.length && at[k] <= i) { k++; if (strict) streak = 0; } const b = blossoms[i]; if (!b || !b.state) continue; if (b.state === 'missed') { streak = 0; points += 50 / PARTS * (b.part ?? 0); continue; }      // a long note that was only taken up later
+    const times = 1 + Math.min(3, Math.floor(streak / 10)); points += ((b.state === 'perfect' ? 100 : 50) + 50 / PARTS * (b.part ?? 0)) * times; streak++; longest = Math.max(longest, streak);
   }
   return { points, streak, longest };
 }
@@ -201,7 +203,13 @@ export class Game {
   // A note that was bent although no tail asked for it is good at best. It counts as caught a little too early or late, so that a link needs no word for it.
   soften(b) { if (b.state !== 'perfect') return; this.perfect--; this.good++; b.state = 'good'; b.off = (b.off < 0 ? -1 : 1) * (Math.floor(this.V.perfect / STEP + 1e-6) + 1); this.sum = null; }
   // The technique was done too: a long note or a push held to its end, the swipe along the string, a zigzag that lasted, or a slide over most of its strings. Extra points, no penalty without it. Returns the points it gave.
-  held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
+  held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; b.part = PARTS; b.grip = null; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
+  // A tail in the hand. grip: from now on it is held; first: the hand was there in time, so it counts from where the tail starts. loosen: let go, or over; what was held before is added. Returns the points that brings. open: can the tail still be taken up? A long note also when its blossom was missed; a push or pull only bends a string that was plucked.
+  reach(b) { const p = tailOf(b), from = p.rise ?? 0; return [from, Math.max(from + .01, p.end - LAST * this.c.speed)]; }
+  open(b, t) { if (!tailOf(b) || b.held || !(b.state === 'missed' ? b.long : b.state)) return false; const at = t - b.t; return at > 0 && at < this.reach(b)[1]; }
+  grip(b, t, first = false) { const [from, to] = this.reach(b); b.grip = first ? from : Math.max(from, Math.min(to, t - b.t)); }
+  loosen(b, t) { if (b.grip == null) return 0; const [from, to] = this.reach(b); b.stay = (b.stay ?? 0) + Math.max(0, Math.min(to, t - b.t) - b.grip); b.grip = null; return this.share(b, b.stay / (to - from)); }
+  share(b, x) { if (x >= FULL && b.state !== 'missed') return this.held(b); const n = Math.min(PARTS - 1, Math.round(x * PARTS)); if (b.held || n <= (b.part ?? 0)) return 0; const was = this.points; b.part = n; this.sum = null; return this.points - was; }
   get toHold() { return this.c.blossoms.filter(b => b.long).length; }
   get toRoll() { return this.c.blossoms.filter(b => b.roll).length; }
   get toSlide() { return this.c.blossoms.filter(b => b.slide).length; }
