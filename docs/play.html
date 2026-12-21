@@ -34,7 +34,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
   <section class="stage" id="stage" data-t-aria-label="stage.label" aria-label="Koto game">
     <canvas id="sky" aria-hidden="true"></canvas><div id="koto3d" aria-hidden="true"></div>
     <canvas id="game" data-t-aria-label="stage.canvas" aria-label="A koto lying across in front of you. Blossoms glide along its strings toward the plucking end on the right."></canvas>
-    <div class="past" aria-hidden="true"><i id="pastBar"></i></div>
+    <div class="past" aria-hidden="true"><i><i id="pastBar"></i></i><div id="parts"></div></div>
     <div class="hud" id="hud" hidden>
       <div class="score" data-in="play"><div class="num"><b id="points">0</b><span id="pointsText" data-t="hud.points">points</span></div><div class="num"><b id="bloomPct">0%</b><span data-t="hud.bloom">in bloom</span><svg id="twig" viewBox="0 0 110 24" aria-hidden="true"></svg></div></div><div class="num" data-in="play"><b id="streak">0</b><span id="times" data-t="hud.row">in a row</span><i class="steps" id="steps" aria-hidden="true"></i></div><div class="num time" data-in="play"><b id="left">0:00</b><span data-t="hud.left">left</span></div>
       <p class="chip" id="watching" hidden data-t="hud.byItself">The koto plays by itself</p>

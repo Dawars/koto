@@ -26,6 +26,12 @@ function song({ tune, bass, more, bar = 4, pickup = 0, bpm, strings, times = 1, 
   if (notes.some(n => n.s < 0)) throw new Error(`${rest.title}: a note has no string`); pushes(notes, strings); return { ...rest, quarter: beat, tuning: { strings }, notes, seconds: 0.3 + t * beat + 1 };
 }
 // How much of a song is over (0 to 1, in steps of a thousandth) and the time left as it passes for the player, so a slower level has more of it.
+// Where the parts of a song start, as shares of its length: I, II, III over the bar at the top. A song says so itself (parts), or has the sections it was written in (starts, duets.js). Of those, one shorter than LEAST of the song belongs to the part before it.
+// A song that is one tune from start to end, or the same verse again, has none: a number promises something new.
+const LEAST = .12, ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+export function partsOf({ parts, starts, seconds }) {
+  const at = parts ?? (starts ?? []).reduce((all, { t }, i) => !i || t - all.at(-1) >= LEAST * seconds && seconds - t >= LEAST * seconds ? [...all, i ? t : 0] : all, []); return at.length > 1 ? at.map((t, i) => ({ t, share: t / seconds, name: ROMAN[i] })) : [];
+}
 // Practice: the same blossoms and the same time to catch each one, only further apart.
 export const SLOWLY = .6, slowed = c => ({ ...c, speed: c.speed * SLOWLY, slow: true });
 export function timeLeft(t, { seconds, speed }) { const s = Math.ceil(Math.max(0, seconds - Math.max(0, t)) / speed - 1e-6); return { share: Math.round(1000 * Math.min(1, Math.max(0, t / seconds))) / 1000, text: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }; }
@@ -72,8 +78,9 @@ export const SONGS = [
   song({ id: 'soran', title: 'Sōran Bushi', rub: true, bpm: 104, bar: 2, strings: [60, 55, 57, 60, 62, 64, 67, 69, 71, 72, 74, 76, 79],
     tune: '~G3 4 2|G4,A4 .5,C5 .5|E5,D5 .5,C5 .5|E5,D5 .5,C5 .5|D5,C5 .5,G4 .5|A4,C5 .5,G4 .5|*A4 4|~G3 4 2|r .5,D5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,D5 .5,C5 .5,A4 .5|r .5,E4 .5,G4 .5,E4 .5|G4 .5,A4 .5,D5 .5,C5 1.5|D5 .5,E5 .5|C5 .5,D5 .25,C5 .25,A4 .5,G4 .5|~G3 4 2|A4,G4 .5,G4 .5|A4 .5,C5 .5,E5|E5 1.5,G5 .5|D5 .5,C5,G4 .5|*A4 4|~G3 4 2|A4 .5,A4 .5,A4 .75,A4 .25|A4 .5,A4 .5,*D4+A4 4',
     bass: '-|-|C4 G3|A3 E4|A3 E4|G3 C4|A3 E4|A3 A3|A3 A3|-|-|A3 E4|A3 E4|A3 E4|D4 A3|A3 E4|G3 A3|A3 E4|D4 G3|-|-|A3 E4|A3 E4|A3 E4|G3 C4|A3 A3|A3 A3|-|-|A3 E4|A3 A3' }),
+  // parts: when part I, II and III start, in seconds. Here: the moon rises over a plain verse; wind in the empty castle; the verse with running notes, and the moon sets.
   // The tune of the first print of 1901, with its E sharp and its short notes: 中学唱歌, page 75, seen at ne.jp/asahi/sayuri/home/doyobook/doyo00taki.htm on 2026-12-19. Taki died in 1903. Everything around the tune is ours: the moon rises, a plain verse, wind in the empty castle (rubbing), a verse with running notes and bells, and the moon sets.
-  song({ id: 'kojo', title: 'Kōjō no Tsuki', bpm: 66, strings: [59, 54, 55, 59, 61, 62, 64, 65, 66, 67, 71, 73, 74],
+  song({ id: 'kojo', title: 'Kōjō no Tsuki', bpm: 66, parts: [0, 36.6, 43.9], strings: [59, 54, 55, 59, 61, 62, 64, 65, 66, 67, 71, 73, 74],
     tune: `B3 .5,D4 .5,F#4 .5,B4 .5,D5 2|G4 .5,F4 .5,F#4 3|${CASTLE}|r 4|D5 .5,C#5 .5,B4 .5,G4 .5,F#4 .5,F4 .5,F#4|${CASTLE}|B4 .5,F#4 .5,D4 .5,C#4 .5,B3 2|B3 .25,F#4 .25,B4 .25,D5 3.25`,
     more: [
       'r 3,B4 .5,F#4 .5|r 2,B4° .5,F#4° .5,r 1',
@@ -90,7 +97,7 @@ export const SONGS = [
 export function addSakura(p) {
   const quarter = 60 / 66, times = [...new Set(p.notes.map(n => n.t))].sort((a, b) => a - b); for (const n of p.notes) n.beats = Math.round(((times[times.indexOf(n.t) + 1] ?? n.t + 4 * quarter) - n.t) / quarter * 2) / 2; p.quarter = quarter;      // the arrangement only says when notes start
   const end = p.notes.find(n => n.t > 20 && n.tech === 'harmonic').t, copy = f => p.notes.filter(f).map(n => ({ ...n })), last = Math.max(...p.notes.map(n => n.t)), close = slideNote(end - 2 * quarter, 12, 0, .95), ode = SONGS.findIndex(s => s.id === 'ode');
-  SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', notes: [...copy(() => true), { ...close }, { t: last + 2 * quarter, s: 9, strings: [6, 9], g: .4, tech: 'tremolo', len: 1.7 }, slideNote(last + 4.5 * quarter, 12, 0, .95), slideNote(last + 6 * quarter, 0, 12, .95)], seconds: last + 6 * quarter + 3 });      // the showpiece at its end: a tremolo with two fingers, then over the whole koto and back
+  SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', notes: [...copy(() => true), { ...close }, { t: last + 2 * quarter, s: 9, strings: [6, 9], g: .4, tech: 'tremolo', len: 1.7 }, slideNote(last + 4.5 * quarter, 12, 0, .95), slideNote(last + 6 * quarter, 0, 12, .95)], seconds: last + 6 * quarter + 3, parts: [0, 58.4, 80.2] /* the tune; its echo in harmonics; the tune in quick notes, then the showpiece */ });      // the showpiece at its end: a tremolo with two fingers, then over the whole koto and back
   SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', notes: [...copy(n => n.t < end), close], seconds: end + 1 });      // the slide after the last note: new players have just done one in their first minute
 }
 // A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.

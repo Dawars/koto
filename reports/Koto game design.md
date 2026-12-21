@@ -258,6 +258,15 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 
 In row 10 the low note is tapped at its ring, not in the tinted half.
 
+**The left hand on its own string** (from the user, 21 December 2026; not built).
+
+- **The right string.** A push or pull counts on the string of the blossom, or one close to it. How close is open; one string to either side is a proposal [J]. Today any place on the left works. The keys ↓ and ↑ have no place, so there the game may go on finding the string.
+- **The whole tail.** Whoever lets go early hears the note sink back while it still sounds. The sound does this already, and the extra points already need the whole tail [C].
+- **Pressed strings bend every note.** If a plain blossom is plucked on a string that is still pressed, its note is bent as well. It counts as caught, with slightly fewer points. How many is open. Today the hand waits for its own blossom and leaves the others alone.
+- **Muting and harmonics.** The part of the string between the border and the place of the blossoms belongs to the left hand too. A touch there mutes a string that sounds. If the string is plucked while it is touched, it gives a harmonic, whether a white blossom is coming or not. Today a tap there plucks the string, so beginners who tap a blossom before it arrives would suddenly mute it. A test on a phone should show from which level on this makes sense [J].
+- **The border between the hands** follows the bridges instead of the middle of the screen, because on a koto pushing happens left of the bridge and plucking right of it. The bridges of the far strings lie outside the picture on a phone. There the border moves from the bridge towards the middle of the string, just far enough that every string has room on both sides. The white marks are squeezed into the picture in the same way (`A.mark` in `game-stage.js`), and free play already has a slanted border along them (`A.middle`). The special rule for the lower corner may then go [J].
+- **Which strings.** Beyond string 6 or 7, pushing and pulling is rare and difficult. The user looks into it. If 7 becomes the limit, pushes or pulls on strings 8 to 11 have to move in both versions of Sakura, in Usagi, Kagome Kagome, Tōryanse, Zui Zui Zukkorobashi, Furusato, Kōjō no Tsuki, Ode to Joy and the three duets: one to four notes in each [C].
+
 **Long notes.** The length of a note shows on its blossom. A quarter note or anything shorter is a single tap, with no tail. A longer note has a pink tail, drawn like the tail of the push today. Tap when the blossom reaches the ring, stay down while the tail runs through, let go at its end. The tail covers only the first part of the note (55% of it, between 0.45 and 1.5 seconds); then the string rings on and the hand is free for the next one.
 
 | Written note | In the game | In Sakura on Easy [C] |
@@ -324,6 +333,8 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - The arrangement goes further: one finger moves to a new string while the other keeps going, and both climb over the strings while they roll. That is for "Sakura, storm", if at all [J].
 
 **Zigzag with the left hand: vibrato, as decoration.** The same movement on the other side bends the note instead of plucking it, which fits the rule "right hand plucks, left hand bends". Letting go and pushing again quickly after the pluck is [揺り色](https://mm5musics.com/koto/) [S]. It is very advanced, for the ear and for the fingers. So it comes last, on Every note only, gives a bonus and never costs anything. More free decoration could follow in free play.
+
+**Vibrato and the pink long notes** (from the user, 21 December 2026). The pink notes that are held stand for vibrato. So a new level puts one where a player would let the note sway, not simply where a note is long. Today the game makes them from the length alone: 13 in Hotaru no Hikari, 8 in Edo Lullaby, 7 in Ode to Joy, none in Zui Zui Zukkorobashi and Mushi no Koe (Normal) [C]. Still open: what the hand does during the hold, and what is heard. On a real koto the left hand makes the vibrato.
 
 **The slide in more detail.** Many strings sound one after the other in one movement. Built and in the game, with five slides in three songs and an exercise [C].
 
@@ -707,6 +718,7 @@ Embers is in the game now, for the live koto and the light version [C]. To switc
 - **It can be turned off** in the settings ("Tune by hand before a song"). Then the button "Auto tuner" shows while tuning, and all bridges slide home by themselves.
 - **Never real money.** Petals come only from playing.
 - **Skins for the koto** since 20 December 2026, built [C]: three woods, four pictures, three bridge and three string colours, 2 to 6 petals each. They can be tried on before buying. Prices and designs are a proposal [J]. All free woods and pictures stay free, and everything in the store together costs 57 of the 70 petals.
+- **A skin that belongs to a song** (from the user, 21 December 2026, not built). While the song plays, its koto replaces the one the player chose; afterwards the player's own koto is back. Songs already bring their own scene in this way (`SONG_SCENE` in `looks.js`). Perhaps this is how custom skins are introduced: first seen in a song, then for the player's own koto. Open: can the player keep it, for petals or for playing the song well, and does Settings get a switch "Always my own koto"?
 - **The game shows the skins by itself** since 20 December 2026, built [C]. Without this, only players who open the store would find them. The numbers are a proposal [J]:
   - The first time is the result page where the player has 4 petals to spend. That is after about two songs. Then again after every 6 more petals earned.
   - It shows up to three skins of different kinds. All can be paid at once, and none is owned already.
@@ -1028,6 +1040,11 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Later in the game come real pieces for two kotos. The computer plays the other part, and the player can switch parts. The same works with a friend later. The pieces in section 8 are a proposal |
 | 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
+| 21 December 2026 | The left hand has to be on the right string, or close to it, for the whole tail. A pressed string bends plain notes too, which costs them a few points. This replaces "the hand waits and bends no other note". Planned, see section 4 |
+| 21 December 2026 | Right of the border, a touch left of the blossoms' place mutes the string or makes a harmonic. The border follows the bridges, not the middle of the screen. Planned, see section 4 |
+| 21 December 2026 | The pink long notes stand for vibrato, and new levels are designed that way. This replaces "the long press stands for the length of a note" |
+| 21 December 2026 | Songs can bring their own skin, which replaces the player's while they play. Planned, see section 6 |
+| 21 December 2026 | Songs with parts that differ show I, II, III on the time bar, so that a slow start promises more. Built |
 
 **Open**
 
