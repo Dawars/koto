@@ -317,7 +317,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Built and in the game:** one press, marks squeezed to fit, from Normal on, with four waiting blossoms before the first song [C]. One difference: a press too far beside the mark does not count there, instead of sounding dull.
 - **Say it once:** "On a real koto, the right hand plucks at the same moment."
 - **Both hands, the rules** [J], built and tried with simulated fingers and keys [C]:
-  - The left hand may come early and stay. If one hand follows the other within 0.15 seconds, that counts too. The moment of the right hand is judged.
+  - The left hand may come early, but it has to be down when the right hand plucks (the user, 21 December 2026, built). Lifted, it counts no more, and the string sounds open. Only landing together is allowed for: the left finger may come 0.05 seconds after the right one. The moment of the right hand is judged.
   - A resting finger also covers the strings beside it. In Mushi no Koe harmonics come every 0.34 seconds and jump between neighbouring strings [C], too fast for a finger to hop.
   - A right hand without the left one is not a wrong tap. The note can still be caught until its time is over.
   - On a computer the space bar is the left hand that touches; ↓ and ↑ push and pull. With the mouse: click the mark, then the string on the right within two seconds. On a piano keyboard the bend wheel is the left hand.
@@ -1053,6 +1053,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 | 21 December 2026 | The left hand has to be on the right string, or on the one beside it, for the whole tail. A bent string bends plain notes too, which then are Good at best. This replaces "the hand waits and bends no other note". Built, see section 4 |
+| 21 December 2026 | A harmonic needs the left hand on the string, or the space bar held, at the moment of the pluck. This replaces "a finger that came early and has gone again still counts". Built, see section 4 |
 | 21 December 2026 | Glissandi, pushes and pulls work everywhere in songs, as in free play. Close to a blossom that asks for one (one string), the hand is taken to it. Built, see section 4 |
 | 21 December 2026 | Right of the border, a touch left of the blossoms' place mutes the string or makes a harmonic. The border runs from the bridge of string 13 to the upper left corner, because strings 1 to 4 can't be pushed. Built, see section 4 |
 | 21 December 2026 | White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked. Planned, see section 3 |
