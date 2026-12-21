@@ -157,7 +157,9 @@ The songs in the game, by scale [C]:
 | Castle minor | Only Kōjō no Tsuki, with its duets |
 
 - **Three scales have one song each.** They need a second one, or they come last. When new songs are chosen, a scale that is short of songs counts as much as a region that is.
-- **The map can stay** [J]. The scale decides which songs are next, the region where they stand: a new scale lights up its songs on the map, wherever they are, and the next scale opens when they are played. The price: fewer paths are open side by side than today.
+- **The map stays, and the player jumps around on it** (decided by the user, 21 December 2026). The scale decides which songs are next, the region where they stand: a new scale lights up its songs on the map, wherever they are, and the next scale opens when they are played [J]. "Next" then follows the scale and travels to another region, instead of staying in one as today. The price: fewer paths are open side by side.
+- **Small changes to a famous scale belong to that scale** (the user, 21 December 2026). Example: Hirajōshi as it is changed a little for the solo Sakura, "(C)" in the user's words; which string that means is still to be asked. Such a variant stands in the group of the main scale and shares its seal. Before the song the player moves only the strings that differ, and a line says which [J]. My proposal for the limit: one or two strings; with more it is a scale of its own [J].
+- **None of today's eight scales is such a variant** [calculated]. Compared string by string with Hirajōshi, moved up or down to fit best, Nogijōshi is the closest with 4 strings different; the others differ in 7 to 10. So the rule counts for new pieces, and the three scales with one song each stay on their own.
 - **Techniques fill the gap.** Inside a group the scale stays the same, so something else may be new: a technique, a second string, a faster tune.
 - **Less tuning in between.** The koto is already in the right scale for the next song of the group, so the big tuning belongs to the start of a group.
 - **What else moves with it:** the shared start, the rounds above, and the steps of tuning in section 5, which count scales.
@@ -1092,7 +1094,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 21 December 2026 | The border is a curve that follows the bridges, with more room to push the upper strings. A slide along the middle mutes every string it crosses. Built |
 | 21 December 2026 | The notes of the koto, wrong taps and free notes follow the tune and its p and f, and are never louder than the blossoms. Built; only "Sakura, long" has marks so far |
 | 21 December 2026 | Every screen plays and draws strings with the same code. The game pauses when the iPhone covers it with "iPhone Is Too Close". Built, the pause not yet confirmed on a phone |
-| 21 December 2026 | Songs are grouped by scale first, so that one scale is practised several times before the next one comes. How this fits the map of regions is open. Planned, see section 3 |
+| 21 December 2026 | Songs are grouped by scale first, so that one scale is practised several times before the next one comes. The map of regions stays, and the player jumps around on it. Small changes to a famous scale, such as Hirajōshi for the solo Sakura, count as that scale. Planned, see section 3 |
 | 21 December 2026 | Late in the game, tuning starts with crowded bridges that have to push each other, so that one falls over more easily. Planned, see section 5 |
 | 21 December 2026 | White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked. Planned, see section 3 |
 | 21 December 2026 | Muting may become a technique of its own, right after the slide. First to check: whether any piece needs it, and whether it belongs before or after the harmonic (section 3) |
@@ -1104,8 +1106,6 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 21 December 2026 | Songs with parts that differ show I, II, III on the time bar, so that a slow start promises more. Built |
 
 **Open**
-
-Songs by scale and the map of regions: does the map stay, with each new scale lighting up its songs across the regions, or do groups by scale replace the paths? My proposal: the map stays (section 3). This also decides the next question.
 
 Should the help with tuning shrink by round instead of by scale? All eight scales are in round 1, and from the sixth one on the player tunes by ear [C]. So the hardest tuning comes before the first pair of strings. My proposal: full help and the octave in round 1, only blossoms in round 2, by ear from round 3 on.
 
