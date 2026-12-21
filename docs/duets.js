@@ -1,7 +1,7 @@
 // Concert pieces for two kotos: our own arrangements of old tunes, loaded after the menu works (play.js), so the first page stays small.
 // Koto 1 is the player's part. Koto 2 accompanies on a second instrument with its own tuning (partner, at the end of this file).
 // Every note here was written for this game from the bare tunes; no arrangement, recording or score of anyone else was used.
-import { SONGS, TUNE, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js';
+import { SONGS, TUNE, FLOORS, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { feel } from './feel.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js';
 // ---- how a part is written ----
 // Bars are separated by |, notes by commas: "F#4 .5" is a note of half a beat, "r 1" a rest, "s1 2" string 1 whatever it is tuned to.
 // "B3+B4 1" two strings at once. "B4° 1" a harmonic. "F4^1 2" a push (押): plucked, then pressed up one half tone half way through ("F4^1@.5 2": after half a beat; "F#4^1@1 1 3": the pushed note is held for three beats, into the next bar). "F#4v1 1" a pull (ヒ): it sinks one half tone and comes back.
@@ -38,6 +38,7 @@ function piece({ id, title, strings, second, sections, taste, bar = 4, ...rest }
     if ([...all, ...two].some(l => l.beats !== n)) throw new Error(`${title}, part ${i + 1}: the lines have ${[...all, ...two].map(l => l.beats)} beats`);
     notes.push(...all.flatMap(l => l.notes)); other.push(...two.flatMap(l => l.notes)); starts.push({ t: t0, beat, name: S.name, bar: o.bar }); t0 += n * beat;
   }
+  feel([notes, other], { id, quarter, pitch: (n, part) => (part ? second : strings)[n.s], floors: FLOORS });      // both kotos by one map of time, so they stay together
   const [k, from, to] = taste, at = b => starts[k].t + b * starts[k].beat; TUNE[id] = [at(from) - .02, at(to) - .1];
   return { ...rest, id, title, quarter, tuning: { strings }, notes, seconds: t0 + 1.2, starts, second: prepare({ tuning: { strings: second }, notes: other }) };
 }

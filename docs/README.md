@@ -21,6 +21,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `players.js` | Visits, songs played and "3 others are playing now", from the small counter in [`../counter`](../counter/README.md). Only on dawars.me, or on localhost with `?counter`; elsewhere nothing is sent and nothing shows |
 | `concerts.json/.js/.css` | Koto concerts in Hungary: a panel in the game, opened from one line under a good result (50% or more, once per visit). Only for players in Hungary, guessed from the time zone in the browser; the guess is not sent or stored. On localhost the line always shows, `?concerts=no` hides it. Edit `concerts.json` by hand: `hu` and `en` are needed, a missing `de`, `es`, `fr` or `ja` shows the English; its `contact` is where tips go |
 | `ji.js`, `ji-shape.js`, `ji-draw.js` | Real bridge (ji): outline, weight, springs (`body_fem/ji.py`), smooth curve, flat drawing, and solid bridges drawn without WebGL for the setting "No 3D" (coarse while something moves, fine when all is still) |
+| `feel.js` | Times the notes of the game's songs as koto players do, measured on recordings |
 | `note-events.js` | What the hands do for one note, shared by the player and the game |
 | `rub-sound.js` | Scraping the strings (散らし爪): the sound for the light version. The scrape is taught by the warm-up before its first song |
 | `tremolo.js` | Fast repeated strokes and left-hand plucks, in the player and the game: uneven like a hand, another variant every time |
@@ -116,7 +117,7 @@ The seven recordings used so far were tuning helpers, lessons and a microphone d
 
 ## Timing in real playing (2026-12-21)
 
-With `calibration/detect.mjs` and `calibration/timing.py`: measured on 90 s of each of the 30 usable playlist performances, and checked on 60 similar ones, which agree. The note detector finds the notes; each onset is then placed to 1 ms where the note's own overtones rise fastest. On the simulated koto, with known timing, onsets come out within about 2 ms of each other and pairs within about 8 ms. The songs in the game put every note exactly on the beat, and pairs at exactly the same moment.
+With `calibration/detect.mjs` and `calibration/timing.py`: measured on 90 s of each of the 30 usable playlist performances, and checked on 60 similar ones, which agree. The note detector finds the notes; each onset is then placed to 1 ms where the note's own overtones rise fastest. On the simulated koto, with known timing, onsets come out within about 2 ms of each other and pairs within about 8 ms. The songs of the game were written exactly on the beat; since then `feel.js` times them like this (below).
 
 - **Two strings together.** Octave pairs (合せ爪) really are together: half within 2 ms, two thirds within 5 ms. Neighbouring strings are not: they are a median 16 ms apart, 43% over 20 ms, and the nearer string comes first more often (52% against 33%). Other pairs are about 11 ms apart.
 - **Even notes are not even.** Two gaps that are meant to be equal differ by about 7% each way. Long-short (2:1) is played softer, about 1.85:1, and short-long the same way. Dotted rhythms (3:1) are rare.
@@ -125,6 +126,8 @@ With `calibration/detect.mjs` and `calibration/timing.py`: measured on 90 s of e
 - **Pauses:** 4% of gaps are over three times the usual gap. The notes before a pause are only about 5% slower.
 - **Pace over a piece:** from one stretch of ten notes to the next the usual gap changes by a median 15% (this includes changes of rhythm). Rokudan speeds up about fourfold from start to end, the slow-fast shape called jo-ha-kyū (序破急): the usual gap falls from 1.6 s to 0.35 s.
 - **The technique clips** (knowledge base, Hasegawa Aiko) are slow demonstrations with seconds between strokes, so they show how a figure is played, not its rhythm in a piece. Two patterns can be read: *kororin* is one long note, then two quick ones about 0.19 s apart; in *sārarin* the repeated string starts at about 70 ms per stroke and slows to 0.3-0.4 s before the run (the onsets of that scrape are uncertain).
+
+**In the game (`feel.js`).** The songs stay as written; `chart` times them when they are set up for playing, the same way every time and on every level. Each moment is a little early or late, 2:1 is softened, the pace wanders slowly around the beat, and the strings of a chord are spread. Measured like the recordings: even gaps are uneven by 0.033 (recordings 0.037), 2:1 is 0.656 (0.65), octave pairs are 1 ms apart and neighbouring strings 13 ms. A moment is typically 60 ms from its written time, at most 350 ms. Both kotos of a duet follow one map. Which notes the player gets is decided in written time, and no gap that a level needs is played shorter (`FLOORS`). Not used: the quick notes before a note, which would be new notes, and speeding up over a piece. Challenge links made before this compare only the points: the game says that the song has changed.
 
 ## Why real playing sounds fuller (2026-12-21)
 
