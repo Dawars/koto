@@ -26,11 +26,11 @@ export function bendingHand({ st, now, push, stage, score }) {
     },
     // String s is plucked without a bend: a hand that still lay on it from the note before lets go of it.
     plain(s) { for (const h of down.values()) if (h.on && h.s === s) { h.on = false; stage.push[s] = 0; } },
-    // What there is to see of each hand (left-show.js). pads: the fingers on the left, with their places. A hand that bends nothing yet shows what the next tail asks for; swipe: the finger is there, and the pull still needs its swipe.
+    // What there is to see of each hand (left-show.js). pads: the fingers on the left, with their places. A hand that bends nothing yet shows what the next tail asks for; swipe: the finger is there, and the pull still needs its swipe; ready: the hand is already down the way that tail wants, so its bar lights up before the pluck. b: the blossom it is for.
     seen(pads) {
       const t = now(), c = st.game.c, next = c.blossoms.find(b => (b.push || b.pull) && (!b.state || A.due('push') === b || A.due('pull') === b)); return [...new Set([...pads.keys(), ...down.keys()])].flatMap(id => {
-        const h = down.get(id), p = pads.get(id), at = p && { x: p.x1, y: p.y1 }; if (h?.on) { const b = h.b, end = b && b.t + b[h.kind].end; return [{ ...at, kind: h.kind, s: h.s, on: true, done: h.won, part: b ? Math.max(0, Math.min(1, (t - h.from) / Math.max(.05, end - .12 * c.speed - h.from))) : 0 }]; }
-        if (!next) return []; const kind = next.push ? 'push' : 'pull'; return p || h.kind === kind ? [{ ...at, kind, s: next[kind].s, on: false, swipe: kind === 'pull' && !!p && !p.pulled }] : [];
+        const h = down.get(id), p = pads.get(id), at = p && { x: p.x1, y: p.y1 }; if (h?.on) { const b = h.b, end = b && b.t + b[h.kind].end; return [{ ...at, kind: h.kind, s: h.s, b: h.b, on: true, done: h.won, part: b ? Math.max(0, Math.min(1, (t - h.from) / Math.max(.05, end - .12 * c.speed - h.from))) : 0 }]; }
+        if (!next) return []; const kind = next.push ? 'push' : 'pull'; return p || h.kind === kind ? [{ ...at, kind, s: next[kind].s, b: next, on: false, swipe: kind === 'pull' && !!p && !p.pulled, ready: h?.kind === kind }] : [];
       });
     },
     bends: s => [...down.values()].some(h => h.on && h.s === s),

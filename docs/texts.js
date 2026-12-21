@@ -557,7 +557,7 @@ export const EN = {
   'art.none': 'Plain wood', 'art.blossom': 'Blossoms', 'art.waves': 'Waves', 'art.moon': 'Moon', 'art.maple': 'Maple', 'art.fuji': 'Mountain', 'art.wisteria': 'Wisteria', 'art.cranes': 'Cranes', 'art.koi': 'Koi', 'art.geese': 'Geese over the sandbanks', 'art.pine': 'Pine wind', 'art.sleeves': 'Layered sleeves', 'art.hemp': 'Hemp leaf cloth', 'art.arrows': 'Arrow feather cloth', 'art.brocade': 'Gold brocade', 'art.own': 'Your picture',
   // ---- scenes: some songs have their own, and a scene without flowers has its own words ----
   'dress.scene': 'Scene',
-  'dress.push': 'Drag the koto sideways to see all of it, or up and down to see the light on it change.',
+  'dress.push': 'Drag the koto sideways to see all of it, or up and down to turn it and see the light on it change.',
   'dress.all': 'Back',
   'dress.scenePrev': 'Previous scene',
   'dress.sceneNext': 'Next scene',
