@@ -44,8 +44,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [x] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
 - [x] A push or pull held before the pluck bends the note from its first moment (plan, section 4)
 - [ ] More techniques, one at a time: pushing before the pluck, exact depth, and vibrato on the pink long notes (see "Vibrato" below)
-- [ ] The left hand pushes and pulls on the right string, or one close to it, and for the whole length of the tail. Let go early, the note sinks back but still sounds (that part is built). Today a finger anywhere on the left works. The keys ↓ and ↑ may go on finding the string by themselves (plan, section 4, "The left hand on its own string")
-- [ ] A string that is pressed bends every note plucked on it, also one that needs no push. Such a note counts as caught, with slightly fewer points. Today the hand waits and leaves plain blossoms alone
+- [ ] Try pushes, pulls and glissandi of one's own on a phone: is one string of help enough for a thumb, does the finger that plucks start a glissando by mistake, and is Good for a note bent without need fair?
 - [x] Touching a string on the right side, but left of where the blossoms are tapped, mutes it, with the sound of the fingertip. Plucked while touched, it sounds as a harmonic, also when no white blossom is coming
 - [ ] White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked, also in free play. Today the touch goes by level (plan, section 3, "Touching the strings opens with its technique")
 - [ ] Check whether muting is needed anywhere: in our songs, the planned pieces, koto lessons and sheet music. Does it come before or after the harmonic there, and what is it called?

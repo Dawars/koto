@@ -187,9 +187,9 @@ export class Game {
   due(b, t) { const d = (t - b.t) / this.c.speed; return d >= -this.V.good - 1e-9 && d <= this.V.late + 1e-9; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
-  tap(lane, t, reach = this.V.reach, bells = true) {
+  tap(lane, t, reach = this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
     const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : b.roll ? Math.min(...b.roll.strings.map(s => Math.abs(s - lane))) : b.slide ? Math.max(0, Math.abs(b.lane - lane) - 1) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
-    return best ? this.take(best, t) : this.miss(t, lane);
+    return best ? this.take(best, t) : count ? this.miss(t, lane) : null;
   }
   // A wrong tap: it counts where it fell in the song, before the first blossom that comes later.
   miss(t = this.c.blossoms[this.next]?.t ?? 1e9, lane = 0) { this.strays++; let i = this.next; while (i < this.total && this.c.blossoms[i].t <= t) i++; this.where.push(i); this.lanes.push(lane); this.sum = null; return null; }
@@ -198,6 +198,8 @@ export class Game {
   set(best, off) {
     if (best.bell) this.rung++; best.off = off; best.state = Math.abs(off) * STEP <= this.V.perfect + 1e-9 ? 'perfect' : 'good'; this[best.state]++; this.sum = null; return best;
   }
+  // A note that was bent although no tail asked for it is good at best. It counts as caught a little too early or late, so that a link needs no word for it.
+  soften(b) { if (b.state !== 'perfect') return; this.perfect--; this.good++; b.state = 'good'; b.off = (b.off < 0 ? -1 : 1) * (Math.floor(this.V.perfect / STEP + 1e-6) + 1); this.sum = null; }
   // The technique was done too: a long note or a push held to its end, the swipe along the string, a zigzag that lasted, or a slide over most of its strings. Extra points, no penalty without it. Returns the points it gave.
   held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
   get toHold() { return this.c.blossoms.filter(b => b.long).length; }
