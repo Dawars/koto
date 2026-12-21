@@ -105,11 +105,12 @@ export const pullOf = n => { if (n.tech !== 'pull' || n.start || !n.curve?.lengt
 export const STAY = { share: .55, least: .45, most: 1.5 };
 const longOf = (n, quarter, until, speed) => { const room = Math.min(n.t + n.beats * quarter, n.next ?? 1e9, until) - n.t; return { s: n.s, room: room - .12, end: Math.min(room - .12, Math.max(STAY.least * speed, Math.min(STAY.most * speed, STAY.share * room))) }; };
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
+// koto: levels on which the koto plays this note by itself, like 'easynormal' (the pieces of duets.js say for each note from which level on it is the player's).
 // one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest. Only here a long press pushes the string (押). Otherwise a long press is a long note.
 // left: the player's left hand pushes, and from Normal on pulls too (ヒ): the right hand plucks, then the left side of the screen or the space bar bends the note. Without it the koto bends by itself.
 export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more, rolls = LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
-  const V = LEVELS[level], alone = one || !V.twin, q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = [], mine = [], rubs = q.notes.filter(n => n.tech === 'rub'), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
-  if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Every note. Below it, and with one hand, the player rolls one string and the koto the other
+  const V = LEVELS[level], alone = one || !V.twin, q = prepare({ ...p, notes: p.notes.map(n => ({ ...n })) }), groups = [], auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub'), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
+  q.notes = q.notes.filter(n => !auto.includes(n)); if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Every note. Below it, and with one hand, the player rolls one string and the koto the other
   if (sliding) mine.push(...slides.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, slide: slideOf(n) }))); else auto.push(...slides);
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
   if (rolls) mine.push(...trems.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, roll: rollOf(n) }))); else auto.push(...trems);
@@ -133,8 +134,8 @@ export function opening(c) { const [from, to] = TUNE[c.id]; return { from, notes
 export const NEARLY = .35, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
-// The left hand bends the string it lies on. A thumb on a small screen may be up to two strings off the golden blossom, a mouse one; on Easy the whole left half counts.
-export const onString = (c, s, at, touch) => at === undefined || c.level === 'easy' || Math.abs(s - at) <= (touch ? 2 : 1);
+// How loud a tap sounds that catches nothing at time t: like the blossom nearest to it. A wrong string is heard as clearly as the right one.
+export const loudAt = (c, t) => c.blossoms.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a, c.blossoms[0] ?? { t: 0, notes: [] }).notes[0]?.vel ?? .62;
 export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
 // How far to the next step of the points: small petals beside the number, 0 to 10. At ×4 all of them are full.

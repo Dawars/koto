@@ -20,18 +20,52 @@ function rope(c, W, H, rnd, buds, cord = '#3a2a1c') {
 // a lantern that is lit: drawn at 0,0, k is its height from the middle
 function lit(g, k) { const glow = g.createRadialGradient(0, 0, k * .3, 0, 0, k * 2.6); glow.addColorStop(0, 'rgba(255,176,70,.5)'); glow.addColorStop(1, 'rgba(255,176,70,0)'); g.fillStyle = glow; g.beginPath(); g.arc(0, 0, k * 2.6, 0, 7); g.fill(); const body = g.createRadialGradient(0, 0, k * .1, 0, 0, k); body.addColorStop(0, '#fff0b8'); body.addColorStop(1, '#f08a2c'); g.fillStyle = body; g.strokeStyle = '#8a3a12'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(0, 0, k * .78, k, 0, 0, 7); g.fill(); g.stroke();
   g.strokeStyle = 'rgba(138,58,18,.45)'; g.lineWidth = 1; for (const d of [-.45, 0, .45]) { g.beginPath(); g.ellipse(0, d * k, k * .78 * Math.sqrt(1 - d * d), k * .12, 0, 0, Math.PI); g.stroke(); } g.fillStyle = '#2a140c'; g.fillRect(-k * .4, -k - 1.5, k * .8, 3); g.fillRect(-k * .4, k - 1.5, k * .8, 3); }
-// ---- castle ruin: an autumn evening, what is left of the walls in front of a low moon, wild geese, and a vine whose leaves come out (the song: only vines are left on the wall) ----
+// What stands in front of the moon in the castle scene: a keep (天守) of three storeys with tiled roofs, gables and golden fish on the ridge, and a corner tower on the long wall. A ruin: part of the top roof is gone, two lower ones are damaged, the walls have gaps. k: one unit, x: the middle of the keep, y: the ground line. Drawn on a canvas of its own, so that broken places can be cut out and the sky shows through.
+function keep(c, x, y, k) {
+  const m = c.getTransform(), u = k * .88, o = document.createElement('canvas'), g = o.getContext('2d'); o.width = Math.ceil(80 * u * m.a); o.height = Math.ceil(36 * u * m.d); g.setTransform(u * m.a, 0, 0, u * m.d, 46 * u * m.a, 30 * u * m.d); g.lineCap = 'round'; g.lineJoin = 'round';      // room for 46 units to the left of x, 34 to the right, 30 above y and 6 below
+  const TILE = '#2a1838', RIM = '#553354', WALL = '#b98a8e', SHADE = '#8f6475', WOOD = '#43273f', STONE = '#4a3049', JOINT = 'rgba(236,170,140,.28)';
+  const poly = (col, ...p) => { g.fillStyle = col; g.beginPath(); p.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.fill(); };
+  // a stone base: its sides are flat at the foot and steep at the top
+  const base = (l, r, top, foot, flare) => { const s = h => flare * (1 - h) ** 1.7; g.fillStyle = STONE; g.beginPath(); g.moveTo(l - s(0), foot); for (let h = .1; h <= 1.001; h += .1) g.lineTo(l - s(h), foot + (top - foot) * h); for (let h = 1; h >= -.001; h -= .1) g.lineTo(r + s(h), foot + (top - foot) * h); g.closePath(); g.fill();
+    g.strokeStyle = JOINT; g.lineWidth = .16; const n = Math.round((foot - top) / 1.9); for (let q = 0; q < n; q++) { const h0 = 1 - q / n, h1 = 1 - (q + 1) / n, a = top + (foot - top) * q / n, b = top + (foot - top) * (q + 1) / n, L = l - s(h1), R = r + s(h1); g.beginPath(); if (q) { g.moveTo(l - s(h0), a); for (let X = l - s(h0); X < r + s(h0); X += 2.2) g.lineTo(Math.min(r + s(h0), X + 2.2), a + Math.sin(X * 2.3 + q) * .16); } for (let X = L + 1.2 + (q % 2) * 1.3; X < R - .8; X += 2.5 + Math.sin(X * 3.1 + q) * .5) { g.moveTo(X, a); g.lineTo(X + Math.sin(X * 5) * .3, b); } g.stroke(); } };
+  // one storey: white wall, dark boards at its foot, a row of barred windows
+  const storey = (m, half, foot, h, wins) => { poly(WALL, [m - half, foot], [m - half, foot - h], [m + half, foot - h], [m + half, foot]); poly(SHADE, [m - half, foot - h], [m + half, foot - h], [m + half, foot - h + .7], [m - half, foot - h + .7]); poly(WOOD, [m - half, foot], [m - half, foot - h * .3], [m + half, foot - h * .3], [m + half, foot]); for (const d of wins) poly(TILE, [m + d - .5, foot - h * .42], [m + d - .5, foot - h * .78], [m + d + .5, foot - h * .78], [m + d + .5, foot - h * .42]); };
+  // a tiled roof: wide eaves, the corners turn up, the slopes sag
+  const roof = (m, eave, edge, top, rise) => { g.fillStyle = TILE; g.beginPath(); g.moveTo(m - eave, edge - .95); g.quadraticCurveTo(m - top - (eave - top) * .42, edge - rise * .34, m - top, edge - rise); g.lineTo(m + top, edge - rise); g.quadraticCurveTo(m + top + (eave - top) * .42, edge - rise * .34, m + eave, edge - .95); g.quadraticCurveTo(m + eave * .8, edge + .25, m + eave * .55, edge + .3); g.lineTo(m - eave * .55, edge + .3); g.quadraticCurveTo(m - eave * .8, edge + .25, m - eave, edge - .95); g.fill();
+    g.strokeStyle = RIM; g.lineWidth = .26; g.beginPath(); g.moveTo(m - eave, edge - .95); g.quadraticCurveTo(m - eave * .8, edge + .25, m - eave * .55, edge + .3); g.lineTo(m + eave * .55, edge + .3); g.quadraticCurveTo(m + eave * .8, edge + .25, m + eave, edge - .95); g.stroke(); };
+  // a gable: a small pointed roof with a white field
+  const gable = (m, half, foot, h) => { const side = (w, f, t) => { g.beginPath(); g.moveTo(m - w, f); g.quadraticCurveTo(m - w * .32, f - (f - t) * .38, m, t); g.quadraticCurveTo(m + w * .32, f - (f - t) * .38, m + w, f); g.closePath(); g.fill(); }; g.fillStyle = TILE; side(half, foot, foot - h); g.fillStyle = WALL; side(half * .56, foot - .1, foot - h * .62); };
+  // a golden fish on the end of the ridge, its tail in the air
+  const fish = (m, b, d) => { g.fillStyle = '#b86f1e'; g.beginPath(); g.moveTo(m - d * .55, b); g.quadraticCurveTo(m + d * .75, b - .1, m + d * .5, b - 1.3); g.quadraticCurveTo(m + d * .45, b - 1.9, m + d * 1.05, b - 2.4); g.lineTo(m + d * .25, b - 2.3); g.lineTo(m - d * .3, b - 2.65); g.quadraticCurveTo(m - d * .1, b - 1.6, m - d * .35, b - 1); g.closePath(); g.fill(); };
+  // the long wall on the left, with a tiled top and a gap, and a small corner tower on it
+  base(-39, -9, -4.4, 4, 3.4); base(13, 23, -4.4, 4, 4);
+  for (const [a, b] of [[-38, -33], [-25, -17.5], [13, 19]]) { poly(WALL, [a, -4.4], [a, -6.6], [b, -6.6], [b, -4.4]); for (let q = a + 1; q < b - .6; q += 1.7) poly(TILE, [q, -5.2], [q, -5.9], [q + .4, -5.9], [q + .4, -5.2]); poly(TILE, [a - .5, -6.4], [a, -7.3], [b, -7.3], [b + .5, -6.4]); }
+  poly(WALL, [-17.5, -4.4], [-17.5, -6.4], [-16.8, -5.8], [-16.2, -6], [-15.6, -4.4]); poly(WALL, [19, -4.4], [19, -6.6], [19.7, -5.6], [20.4, -5.8], [21, -4.4]);
+  storey(-29, 3.7, -4.4, 3.2, [-1.8, 0, 1.8]); roof(-29, 5.6, -7.5, 2.8, 2); storey(-29, 2.6, -9.3, 2.3, [-.9, .9]); roof(-29, 4.6, -11.5, 2.2, 1.7); gable(-29, 2.3, -11.5, 2.6);
+  // the keep: three storeys, each smaller than the one below
+  base(-8.6, 12.6, -7.6, 4, 6);
+  storey(2, 9.4, -7.6, 3.7, [-7, -4.2, -1.4, 1.4, 4.2, 7]); roof(2, 12.4, -11.2, 6.9, 2.8); gable(2, 4.6, -11.1, 3.9);
+  storey(2, 6.6, -13.9, 3, [-5, -3, 3, 5]); roof(2, 9.4, -16.8, 4.7, 2.4);
+  storey(2, 4.4, -19.1, 2.8, [-2.6, -.9, .9, 2.6]); roof(2, 7.2, -21.8, 4.4, 1.6); poly(TILE, [-2.4, -23.3], [-1.6, -25.8], [5.6, -25.8], [6.4, -23.3]); gable(2, 2.9, -22.6, 2.7); poly(RIM, [-1.9, -25.7], [-1.9, -26.3], [5.9, -26.3], [5.9, -25.7]); fish(5.6, -26.2, 1); fish(-1.6, -26.2, -1);
+  // what time took: holes cut through to the sky, with bare beams in them
+  g.globalCompositeOperation = 'destination-out'; for (const p of HOLES) poly('#000', ...p); g.globalCompositeOperation = 'source-over'; g.strokeStyle = TILE; for (const [a, b, e, f, w] of BEAMS) { g.lineWidth = w; g.beginPath(); g.moveTo(a, b); g.lineTo(e, f); g.stroke(); }
+  g.fillStyle = 'rgba(255,207,130,.95)'; g.fillRect(4.5, -16.24, 1, 1.08);
+  c.drawImage(o, x - 46 * u, y - 30 * u, o.width / m.a, o.height / m.d);
+}
+const HOLES = [
+  [[-9, -30], [-.4, -30], [.2, -26.1], [-.7, -25.2], [-.1, -24.4], [-1.4, -23.6], [-1, -22.7], [-2.6, -22.2], [-2.2, -21.2], [-9, -20.6]],
+  [[8.9, -17.1], [9.9, -18.2], [12.5, -18.5], [12.5, -15.8], [8.6, -16.2], [8, -16.6]],
+  [[-8.2, -12.9], [-6.6, -12.2], [-5.6, -12.6], [-4.9, -11.9], [-6.2, -11.35], [-7.6, -11.6]],
+];
+const BEAMS = [[-2.3, -19.6, -2.3, -24.2, .42], [-2.3, -21.9, -5.2, -21.5, .34], [-.3, -25.4, -3.4, -22.7, .34], [-.2, -24.1, -4.4, -22, .28], [8.2, -17, 10.6, -16.9, .3], [-7.6, -12.6, -6.4, -11.5, .2], [-6.6, -12.5, -5.4, -11.6, .2]];
+// ---- castle ruin: an autumn evening, what is left of a castle in front of a low moon, wild geese, and a vine whose leaves come out (the song: only vines are left on the wall) ----
 function castle(c, W, H, rnd, buds) {
   const u = Math.max(W, 700), k = Math.min(W * .62, H) * .01, f = c.createLinearGradient(0, 0, 0, H * .36); f.addColorStop(0, '#2a2050'); f.addColorStop(.55, '#8a4a66'); f.addColorStop(1, '#f0a066'); c.fillStyle = f; c.fillRect(0, 0, W, H);
   c.fillStyle = '#ffffff'; for (let i = 0; i < 30; i++) { const x = rnd() * W, y = rnd() * H * .14, r = .5 + rnd() * .8; c.globalAlpha = .25 + rnd() * .4; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } c.globalAlpha = 1;
   const mx = W * .7, my = H * .215, mr = 12.5 * k, halo = c.createRadialGradient(mx, my, mr * .9, mx, my, mr * 2.2); halo.addColorStop(0, 'rgba(255,226,170,.4)'); halo.addColorStop(1, 'rgba(255,226,170,0)'); c.fillStyle = halo; c.fillRect(mx - mr * 2.5, my - mr * 2.5, mr * 5, mr * 5); c.fillStyle = '#ffe9bd'; c.beginPath(); c.arc(mx, my, mr, 0, 7); c.fill();
   c.strokeStyle = '#2a1a3a'; c.lineWidth = Math.max(1.4, .28 * k); c.lineCap = 'round'; for (let i = 0; i < 9; i++) { const side = i % 2 ? 1 : -1, n = Math.ceil(i / 2), x = W * .24 + (n * 3.6 + (side > 0 ? 0 : .8)) * k * 1.1, y = H * .19 + side * n * 1.25 * k, w = 1.5 * k; c.beginPath(); c.moveTo(x - w, y - w * .45); c.quadraticCurveTo(x - w * .3, y - w * .5, x, y); c.quadraticCurveTo(x + w * .3, y - w * .5, x + w, y - w * .45); c.stroke(); }
   hill(c, W, H, u, H * .33, H * .07, '#8d5068', .6); hill(c, W, H, u, H * .345, H * .05, '#64395a', 3.4);
-  // the stone base, steep and curved as Japanese castle walls are, a tower that has broken off at a slant, and pieces of wall with gaps
-  const x = W * .7, y = H * .36, ruin = (...p) => { c.beginPath(); p.forEach(([a, b], i) => i ? c.lineTo(x + a * k, y + b * k) : c.moveTo(x + a * k, y + b * k)); c.fill(); }; c.fillStyle = '#2b1a38';
-  ruin([-40, 4], [-34, -1], [-31, -6], [-29.5, -10], [-24, -10], [-24, -13], [-21.5, -13.6], [-20, -11], [-17, -11], [-17, -9], [-12, -9], [-12, -11], [-6, -11], [-6, -19.5], [-4.6, -22.8], [-2.6, -21], [-1, -25.2], [2.2, -22], [3, -17.6], [5.4, -16], [6, -11], [11, -11], [11, -8.6], [15, -8.6], [15, -12.6], [18, -14], [19.6, -11.4], [22, -11.4], [23, -7], [26, -2], [32, 4]);
-  c.fillStyle = '#ffd99a'; ruin([-3.6, -17.6], [-1.6, -17.6], [-1.6, -14.6], [-3.6, -14.6]); c.fillStyle = '#f0a066'; ruin([16, -11.4], [17.4, -11.4], [17.4, -9.8], [16, -9.8]);
-  c.strokeStyle = 'rgba(240,170,130,.2)'; c.lineWidth = Math.max(1, .18 * k); for (let row = 0; row < 4; row++) { const b = -8 + row * 2.7, from = -29.5 - row * 1.8, to = 22.5 + row * 1.5; c.beginPath(); c.moveTo(x + from * k, y + b * k); c.lineTo(x + to * k, y + b * k); for (let a = from + 2 + row % 2 * 1.6; a < to - 1; a += 3.4) { c.moveTo(x + a * k, y + b * k); c.lineTo(x + (a + .3) * k, y + (b + 2.5) * k); } c.stroke(); }
+  keep(c, W * .7, H * .36, k);
   const q = c.createLinearGradient(0, H * .35, 0, H); q.addColorStop(0, '#472a4b'); q.addColorStop(1, '#170d22'); c.fillStyle = q; c.fillRect(0, H * .362, W, H);
   // the vine, from the right edge to the left; a bud on both sides of every bend
   const y0 = W < 720 ? H * .13 : H * .085, n = Math.max(12, Math.min(26, Math.round(W / 54))), at = i => [W + 10 - (W * .9 + 10) * i / n, y0 * (.5 + .55 * i / n) + Math.sin(i * 2.1) * 8]; c.strokeStyle = '#3b2430'; c.lineWidth = 4; c.beginPath(); c.moveTo(...at(0)); for (let i = 1; i <= n; i++) { const [a, b] = at(i - 1), [X, Y] = at(i); c.quadraticCurveTo((a + X) / 2 + 6, (b + Y) / 2 + (i % 2 ? 9 : -9), X, Y); } c.stroke();

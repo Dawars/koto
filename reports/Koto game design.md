@@ -204,7 +204,7 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | Swipe to the right | Pull: the note sinks, and comes back when you let go | ↑ |
 | Slide up or down while holding | Deeper or lighter push, only in its own exercise | To be decided |
 
-**One set of keys, in songs and in free play.** Decided on 20 December 2026: a key does the same everywhere.
+**One set of keys, in songs and in free play.** Decided on 20 December 2026: a key does the same everywhere. Built the same day.
 
 | Key | Technique |
 |---|---|
@@ -216,14 +216,13 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | ← → ← → | Tremolo |
 | The keys of the strings in a row | Slide |
 
-- **Until this is built** the space bar pushes in free play, as ↓ does, and only H makes harmonics there. In songs the space bar makes harmonics when a white blossom is in sight, and pushes otherwise [C].
-- **Space stays down.** One press is enough for any number of harmonics in a row, however early it comes. Today that works only if the space bar goes down while a white blossom is in sight, about 1.9 seconds ahead. In a test in Mushi no Koe, space pressed in time and held caught every harmonic, also after a gap of six seconds. Pressed 0.7 seconds too early, it caught none of the first seven [C].
+- **Space stays down.** One press is enough for any number of harmonics in a row, however early it comes. Before, space pressed too early caught none.
 - **In a song** the blossom decides: while space is held, white blossoms are harmonics and pink ones sound normal, as today [C]. In free play every string plucked while space is held is a harmonic.
-- **The slide has no key of its own.** It is the keys of the strings one after the other, like running a finger across the koto: from 1 to ⌫ or back, the way the ribbon points. That works today [C]. All slides in the game cross 13 strings; 10 of them are enough for the bonus, and there are about 2.4 to 2.7 seconds for it [C]. Today ↑ and ↓ play the slide too. That goes, so the arrows up and down are only the left hand.
+- **The slide has no key of its own.** It is the keys of the strings one after the other, like running a finger across the koto: from 1 to ⌫ or back, the way the ribbon points. That works today [C]. All slides in the game cross 13 strings; 10 of them are enough for the bonus, and there are about 2.4 to 2.7 seconds for it [C]. ↑ and ↓ do not play it: they are only the left hand.
 - **H** may keep working, but the texts name only the space bar [J].
 
-- **Every pluck sounds, right or wrong.** Decided on 20 December 2026: a tap on the wrong string, too early or too late plays the string that was touched, as loud as the notes of the tune. Until then such a tap sounds at about a third of the strength [C]. The judging stays the same: it is still a wrong tap. A harmonic touched beside its mark stays dull, but not quieter.
-- **The left hand may be there first.** Decided on 20 December 2026: if it already pushes or pulls when the string is plucked, the note is bent from its first moment, however long the hand has been waiting. Until this is built, a push less than 0.35 seconds early bends the note just after the pluck; an earlier push, and every early pull, does nothing [C]. Proposal for the details [J]:
+- **Every pluck sounds, right or wrong.** Decided on 20 December 2026: a tap on the wrong string, too early or too late plays the string that was touched, as loud as the notes of the tune. Built the same day: it is as loud as the nearest note of the tune, before that it had about a third of the strength [C]. The judging stays the same: it is still a wrong tap. A harmonic touched beside its mark stays dull, but not quieter.
+- **The left hand may be there first.** Decided on 20 December 2026: if it already pushes or pulls when the string is plucked, the note is bent from its first moment, however long the hand has been waiting. Built the same day [C]. The details were my proposal [J]:
   - A hand that comes down early waits for the next blossom with a tail. Plain notes in between sound normal.
   - Held to the end of the tail, it gives the bonus. One press counts for one tail, so holding the key through the whole song does not collect them all.
   - In our tunes the rise is the second note. Whoever pushes early hears the high note at once and misses the low one. The exercise therefore still teaches: pluck, then push.
@@ -579,6 +578,35 @@ First proposal, for comparison [J]: **the wind rises while you play well.** In J
 - **On a phone** the right end of the koto is the free place. A small branch grows there, next to points and run, and shows the bloom of the song.
 - **Never in the way:** petals pass behind strings, blossoms and rings, and are paler. With "less motion" only the edges and the number change. On slow phones there are fewer petals.
 
+**Figures that cheer along, and more wind.** Decided on 20 December 2026: to be built, with more wind and clouds for long runs. The details are my proposal [J]. A player asked for Japanese things that join in and get excited while the combo grows, as in Taiko no Tatsujin. There, the faces and the number of the characters [change with the gauge and the combo](https://www.bandainamcoent.co.jp/corporate/bnours/nours/vol33/pdf/33_25.pdf), and a voice calls out [at 50 and 100](https://wikiwiki.jp/taiko-fumen/%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0/AC%E3%81%AE%E6%AD%B4%E5%8F%B2/AC1%EF%BD%9EAC14) [S, from search summaries]. We take the idea, not their characters.
+
+| Run | Who comes | What they call | Wind and clouds |
+|---|---|---|---|
+| 10, ×2 | A daruma looks over the far edge of the koto and rocks in time | よっ！ (Yo!) | A breeze: pale petals, one gust drawn as a line with a curl |
+| 20, ×3 | A lucky cat and a rabbit join in | いいぞ！ (Nice!) | A gust full of petals blows over. Small clouds come up behind the koto |
+| 30, ×4 | A kokeshi doll and a raccoon dog too. They hop and wave fans | お見事！ (Splendid!) | A dense petal storm with a whirl, again about every 9 seconds. Big clouds with curls, as on old prints, from both sides |
+| 50, then every 25 | All jump once, together with the light on the strings that exists already | 日本一！ (Best in Japan!) | **The tempest:** thousands of petals, nearly solid, swirl across the whole koto once. Behind it the clouds open for a moment |
+
+- **On a computer** they stand behind the koto, between its far edge and the hills, where nothing has to be read or tapped.
+- **On a phone** the koto fills the screen. There, two small ones stand on top of the points box at the right.
+- **In time with the song,** so they also show the beat.
+- **Losing a run:** the wind drops, the clouds fade and the figures duck behind the koto. No sad faces. They come back with the next run.
+- **Gusts for single moments too** [J], not built yet: a slide played well sends one along its direction. A song that ends with 85% in bloom blows the clouds away.
+- **Each scene has its own wind:** petals, snow, leaves, sparks or spray, in the pale colour that stands for a long run. The clouds take the colour of the sky.
+- **Easy to read all the same.** Clouds and figures stay behind the koto. Only petals and gusts cross the wood.
+- **The storm comes in waves** (decided on 20 December 2026). A petal storm, 桜吹雪 (sakura fubuki), is dense and solid while it blows over and swirls around, and about five seconds later the view is clear again. Between two waves only a few petals fly.
+  - Blossoms, rings and the numbers are always drawn on top of the petals.
+  - It blows from the upper right to the lower left, against the way the blossoms glide, so nobody takes a petal for a note.
+  - **Built** on 20 December 2026: 160 petals at 10 in a row, 900 at 20, 2,600 for a wave from 30 on, 5,200 for the tempest. Phones get about a third, and larger ones. A picture took 1 to 3 milliseconds on a fast computer, painting by the graphics chip not included [C]. Tried on a phone-sized screen, but not yet on a phone.
+- **Test scenes** (built, "Long runs") show each step alone: 10, 20, 30, 50 and the end of a run.
+- **On a phone** there is no sky, so the gusts cross the wood faintly, and one small cloud carries the two figures.
+- **Light for slow phones:** clouds and figures are painted once and then only moved. When the game saves power there are fewer petals and no gusts. With "Less motion" nothing drifts.
+- **No voices and no drums** at first, only words in bubbles: the koto should be heard alone.
+- **Switch "Cheering figures"** in the settings, on at first. With "Less motion" they stand still.
+- **Later, each scene its own:** rabbits for Usagi, crickets for Mushi no Koe, fishers for Sōran Bushi.
+
+A sketch over real game pictures exists.
+
 **Keep practicing: a daily phrase and the days in a row.** One phrase of 20 to 30 seconds, chosen from the date, the same for everybody. Three tries, best one counts. Wordle asked for [three minutes a day and that's it](https://www.gamedeveloper.com/marketing/josh-wardle-reflects-on-the-the-unconventional-road-to-wordle-s-success), and its author found that this gave people something to talk about [S]. A calendar marks days played and leaves the others blank, without comment.
 
 The days in a row are counted since 20 December 2026, under the name "Keep practicing". I had first advised against a count, because Duolingo users describe pressure and compulsion from such mechanics ([interviews and forum study](https://arxiv.org/pdf/2203.16175.pdf)) [S]. So this one is kept gentle. Built [C], the rules are my proposal [J]:
@@ -625,7 +653,7 @@ What I learned:
 - **On a computer a scene works very well. On a phone it can hardly be seen,** because the koto fills the screen. There only the notes, what flies off and the edge change. So the scene fills the whole screen for two or three seconds before the song starts, and again behind the result (decided). A tap skips it, and "Play again" goes straight to the song.
 - **Built so far** (20 December 2026) [C]: cherry blossoms, the moon night, the castle ruin and the fireflies. Each has its own sky, its own thing that opens and its own words.
 - **Kōjō no Tsuki** is about a ruined castle, and its text has vines on the walls. At first its scene used the sky, moon and lanterns of Usagi, and the two looked the same. Now it is evening, the walls are broken, and a vine grows.
-- **The castle has to look Japanese.** Decided on 20 December 2026: the top of the ruin is only a few jagged points today and could stand anywhere. What makes it a Japanese castle: a keep of three storeys, each smaller than the one below; wide tiled roofs whose corners turn up; a pointed gable; white walls with dark boards; golden fish on the ridge; a steep stone base; a small corner tower. It stays a ruin: one side of the top roof is gone and shows its beams, the lower roofs have holes, and the wall has a gap. A sketch exists; it still has to be built into the game.
+- **The castle has to look Japanese.** Decided on 20 December 2026: the top of the ruin is only a few jagged points today and could stand anywhere. What makes it a Japanese castle: a keep of three storeys, each smaller than the one below; wide tiled roofs whose corners turn up; a pointed gable; white walls with dark boards; golden fish on the ridge; a steep stone base; a small corner tower. It stays a ruin: one side of the top roof is gone and shows its beams, the lower roofs have holes, and the wall has a gap. Built the same day from the sketch, a little smaller and with darker fish, because golden ones were lost against the moon.
 - **The branch overlaps the number of the run,** as today. The fix in "On a phone" above is needed for computers too.
 **Petal colours.** Decided on 20 December 2026. No new colours for the notes: there are six already, and with red-green blindness pink and green, or gold and orange, are hard to tell apart [calculated]. Instead each colour gets one meaning.
 
@@ -989,6 +1017,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | Slides across the strings are in the songs, on every level |
 | 20 December 2026 | The game has no singing. Pieces that need a singer are left out, or only their instrumental parts are used |
 | 20 December 2026 | Songs are grouped by region and difficulty. Regions are separate paths, and inside a region the difficulty builds up step by step. This replaces the groups by technique and scale of the same day. Which song belongs where, the shared start and the open map were a proposal (section 3), and the user said: build it |
+| 20 December 2026 | Japanese figures cheer along when a run grows, as a player asked, and wind and clouds grow with it, up to a dense petal tempest that blows over. It gets a test scene (section 6) |
 | 20 December 2026 | The keys are the same in songs and in free play: space with a string is a harmonic, ↓ pushes, ↑ pulls, ← scrapes, ← → by turns is a tremolo, the string keys in a row are a slide. Space can stay down for several harmonics (section 4). The space bar no longer pushes |
 | 20 December 2026 | The castle ruin behind Kōjō no Tsuki must look like a Japanese castle (section 6) |
 | 20 December 2026 | Wrong and badly timed taps sound as loud as right ones. A push or pull that is already held bends the note from the pluck on (section 4) |
