@@ -118,6 +118,16 @@ Each version of a song belongs to the first round that has all its techniques. S
 
 Later techniques, such as the push before the pluck and vibrato, become rounds of their own after the fourth.
 
+**Touching the strings opens with its technique** (from the user, 21 December 2026, not built). Until harmonics are unlocked, the player sees nothing of them and can't set one off: no white rings in free play, no circles in songs, and no harmonic from a string that is touched while it is plucked. Today free play shows the white rings from the start, and the touch works by level, not by what was unlocked: always on Normal and Every note, on Easy as soon as the left hand is the player's [C].
+
+**Muting as a technique of its own, right after the slide** (idea from the user, 21 December 2026). It is very simple: put a finger on the string, and the sound stops. That would place it in round 1, long before the harmonic in round 3. Then the touch opens in two steps: first it only stops a string, later it also gives harmonics [J]. To check first:
+
+- **Is muting needed anywhere?** Look for it in the songs we have, in the pieces planned in section 8, and in lessons and sheet music for the koto. Does a rest ask for silence, or does the string usually ring on? No song in the game asks for it today [C]. If none needs it, it needs a song or a short passage where the silence is worth hearing, or it stays a free extra.
+- **Before or after the harmonic?** See which of the two comes first where koto is taught, and where the first piece that needs muting stands.
+- **What it is called.** 消し爪 (keshizume) in the table in section 4 is something else: a finger at the bridge that makes the string buzz. Muting needs its proper name for the seal and the card.
+- **How it would be shown** in a song: when to touch, which string, and how that differs at first glance from a white blossom.
+- **What a pluck does on a touched string** before harmonics are unlocked. My proposal: it sounds like any other pluck [J].
+
 **Rules for the rounds.** The idea is the user's, these details are a proposal [J]:
 
 - **Played through is enough.** A song counts when half of it is in bloom, as today. Nobody needs a high score or a perfect technique to go on. Petals stay for those who want more.
@@ -263,7 +273,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **The right string.** A push or pull counts on the string of the blossom, or one close to it. How close is open; one string to either side is a proposal [J]. Today any place on the left works. The keys ↓ and ↑ have no place, so there the game may go on finding the string.
 - **The whole tail.** Whoever lets go early hears the note sink back while it still sounds. The sound does this already, and the extra points already need the whole tail [C].
 - **Pressed strings bend every note.** If a plain blossom is plucked on a string that is still pressed, its note is bent as well. It counts as caught, with slightly fewer points. How many is open. Today the hand waits for its own blossom and leaves the others alone.
-- **Muting and harmonics** (built). The part of the string between the border and the place of the blossoms belongs to the left hand too. A touch there stops a string that sounds, with the soft tap of a fingertip. If the string is plucked while it is touched, it gives a harmonic, whether a white blossom is coming or not. It starts where the left hand is the player's: on Normal and Every note, on Easy from Usagi on or after three songs. Before that a touch still plucks, so nobody's first song goes silent [J]. A blossom touched on its way gets the words "Tap it at its ring". Still to try on a phone: thumbs that pluck far from the rings.
+- **Muting and harmonics** (built). The part of the string between the border and the place of the blossoms belongs to the left hand too. A touch there stops a string that sounds, with the soft tap of a fingertip. If the string is plucked while it is touched, it gives a harmonic, whether a white blossom is coming or not. It starts where the left hand is the player's: on Normal and Every note, on Easy from Usagi on or after three songs. Before that a touch still plucks, so nobody's first song goes silent [J]. A blossom touched on its way gets the words "Tap it at its ring". Still to try on a phone: thumbs that pluck far from the rings. Planned: the touch opens with its technique, and muting may come right after the slide (section 3).
 - **The border between the hands** (built) runs from the bridge of string 13 to the upper left corner. Strings 1 to 4 can't be pushed, so they need no room there (the user, 21 December 2026). On a koto pushing happens left of the bridge and plucking right of it; where the bridges lie outside the picture, the line gives strings 5 to 12 a place on both sides. The white marks all lie right of it, so the special rule for the lower corner is gone. Free play has the same border.
 - **Which strings.** Strings 1 to 4 can't be pushed. Beyond string 6 or 7, pushing and pulling is rare and difficult. The user looks into it. If 7 becomes the limit, pushes or pulls on strings 8 to 11 have to move in both versions of Sakura, in Usagi, Kagome Kagome, Tōryanse, Zui Zui Zukkorobashi, Furusato, Kōjō no Tsuki, Ode to Joy and the three duets: one to four notes in each [C].
 
@@ -1043,6 +1053,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 | 21 December 2026 | The left hand has to be on the right string, or close to it, for the whole tail. A pressed string bends plain notes too, which costs them a few points. This replaces "the hand waits and bends no other note". Planned, see section 4 |
 | 21 December 2026 | Right of the border, a touch left of the blossoms' place mutes the string or makes a harmonic. The border runs from the bridge of string 13 to the upper left corner, because strings 1 to 4 can't be pushed. Built, see section 4 |
+| 21 December 2026 | White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked. Planned, see section 3 |
+| 21 December 2026 | Muting may become a technique of its own, right after the slide. First to check: whether any piece needs it, and whether it belongs before or after the harmonic (section 3) |
 | 21 December 2026 | Certain songs get special sounds, such as a roar, at their points of highest tension. Planned, see section 6 |
 | 21 December 2026 | The pink long notes stand for vibrato, and new levels are designed that way. This replaces "the long press stands for the length of a note" |
 | 21 December 2026 | Songs can bring their own skin, which replaces the player's while they play. Planned, see section 6 |
