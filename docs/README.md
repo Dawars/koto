@@ -71,7 +71,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (18 MB, all 718 resonances; the game uses `body-glow`, the 119 strongest and only the sides that are seen, 0.40 MB packed) |
 | `body-under.js` | The underside in the 3D view: rims of the two holes, carved ceiling, bars, strips and legs. `test/under.test.mjs` checks it against the solver's holes |
 | `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
-| `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`), Maritsuki (Michio Miyagi, died 1956: free in Japan since 2007, elsewhere 70 years after death from 2027; first page only) |
+| `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`), Maritsuki (Michio Miyagi, died 1956: free in Japan since 2007, elsewhere 70 years after death from 2027; first page only), Kōjō no Tsuki solo (Rentarō Taki, died 1903; arranged by 織姫, 2023, read from [the arranger's sheet](https://olihimestar.blogspot.com/2023/04/blog-post.html), loudness our own). The arrangement belongs to its arranger: it is in the player only, with credit, for non-commercial use, and comes out if the arranger asks |
 | `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `docs/tools/even_loudness.mjs` |
 | `room.html/.js`, `room-sound.js` | Tatami room read from a video picture, echoes by mirror images |
 
@@ -284,7 +284,7 @@ The left hand comes to the middle of a string for a harmonic and the right hand 
 
 ## Note detector
 - Simulated music: 93-100% of notes found, 97-100% of the written ones real. Real Sakura recording against a printed score (section B only): 83% of written notes heard, 88% of detected ones in the score. Weak at doubled low octaves, at recordings with talking, and at guessing the tuning there (the page lets you set it).
-- Copyrighted pieces from the linked videos are not included as note data; the player can open the user's own files instead. On localhost it also lists `pieces/private/`, which must stay out of git.
+- Except for the Kōjō no Tsuki solo (see `pieces/` above), copyrighted pieces from the linked videos are not included as note data; the player can open the user's own files instead. On localhost it also lists `pieces/private/`, which must stay out of git.
 
 ## The real underside, the ridges, and what the koto stands on (2026-12-20)
 - **Holes and bars** now follow photos and a published survey (above). Against recordings the new body scores slightly worse than the old one: 9.88 (fitted) and 10.06 (held back), before 9.57 and 9.51; lower is better. Taking 1 to 2 mm of wood away or adding it moves the score by 0.15. So the shape is right, but something else in the model is not yet.

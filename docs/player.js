@@ -17,7 +17,7 @@ const lengths = (p, t = 0) => tuningAt(p, t).map(m => Math.min(GEOM.maxL, Math.m
 function choose(id) {
   const p = pieces.get(id); if (!p) return; stop(); st.piece = p; $('piece').value = id; st.pos = 0; st.L = lengths(p); $('duet-row').hidden = !partner(p); $('duet-name').textContent = `Also play ${partner(p)?.part ?? 'the other part'}`; st.L.forEach((L, s) => sound.later({ type: 'move', s, L })); if (!sound.ctx) vib.lengths(st.L);
   const c = {}; for (const n of p.notes) c[n.tech] = (c[n.tech] ?? 0) + 1; const bits = [[c.push, 'push', 'pushes'], [c.pushed, 'note already pushed', 'notes already pushed'], [c.pull, 'pull', 'pulls'], [c.harmonic, 'harmonic', 'harmonics'], [c.rub, 'scrape', 'scrapes'], [p.moves?.length, 'bridge moved on the way', 'bridges moved on the way']].filter(b => b[0]).map(b => `${b[0]} ${b[0] > 1 ? b[2] : b[1]}`);
-  say(`${p.title}: ${p.notes.length} notes${bits.length ? `, with ${bits.join(', ')}` : ''}. Tuning: ${p.tuning.name}.${p.lost ? ` ${p.lost} notes do not fit on a koto and were left out.` : ''}`); $('about').textContent = p.about ?? ''; $('remove').hidden = !p.mine; $('total').textContent = time(p.seconds); moved();
+  say(`${p.title}: ${p.notes.length} notes${bits.length ? `, with ${bits.join(', ')}` : ''}. Tuning: ${p.tuning.name}.${p.lost ? ` ${p.lost} notes do not fit on a koto and were left out.` : ''}`); $('about').textContent = p.about ?? ''; if (/^https:\/\//.test(p.source ?? '')) $('about').append(' ', Object.assign(document.createElement('a'), { href: p.source, rel: 'noopener', textContent: 'The arranger’s page' })); $('remove').hidden = !p.mine; $('total').textContent = time(p.seconds); moved();
 }
 
 // ---- playing ----
@@ -109,5 +109,6 @@ await listed('pieces/index.json', builtGroup);
 if (['localhost', '127.0.0.1'].includes(location.hostname)) await listed('pieces/private/index.json', localGroup);   // pieces that must not go online: git ignores that folder
 for (const p of await store('readonly', s => s.getAll()).catch(() => [])) addPiece(p, true);
 if (pieces.size) choose(pieces.keys().next().value); else say('No pieces yet. Open a recording or type some tablature.');
+if (!pieces.has('private/kojoexpr.1') && /piece=private(%2F|\/)kojoexpr\.1/i.test(location.hash)) history.replaceState(history.state, '', '#piece=kojo-solo');      // the address this piece had before it went online
 choices({ piece: $('piece'), speed: $('speed'), duet: $('duet') });      // the chosen piece, its speed and the second part stand in the address, so a refresh keeps them (places.js)
 window.player = { vib, st, sound, second, pieces, choose, play, stop, open, schedule };   // for testing in the console
