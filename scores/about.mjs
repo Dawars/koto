@@ -104,5 +104,36 @@ export default {
   "by": "Tune: Teiichi Okano, 1914. Arrangement for two kotos written for this project.",
   "about": "Five parts: from far away, the tune, a slide, the tune again with the kotos changing places, and the last words once more.",
   "title": "Furusato, duet"
+ },
+ "ameagari": {
+  "title": "Ameagari (雨上がり, after the rain)",
+  "by": "Written for this project, tune and all, for two kotos.",
+  "about": "In a mixed tuning: Hirajōshi with B♭ raised to C, so one of its two half steps is opened and one stays (scores/scales.md). Loudness is even throughout; the life is in the ornaments. Six parts.",
+  "parts": {
+   "drops": [
+    "The last drops",
+    "Single harmonics, like drops from the leaves. A rolled chord, and the half step E♭ to D with a pull: still a cloud. Then the open steps A C D, a push that lifts E♭ up to F, and steps upward with a back-stroke after each note."
+   ],
+   "sky": [
+    "The sky opens",
+    "The tune. It falls through the open notes D C A G, sighs on E♭ at the top, and twice the left hand pushes A up to B♭ and lets it go again: the old dark note is only touched. In the fourth bar E♭ is pushed up to F, the brightest moment. Normal adds a bass, Every note the back-strokes. Koto 2 rolls chords in eighths and meets the pushed B♭ with its own."
+   ],
+   "puddles": [
+    "Puddles",
+    "Fast and hopping. A bar of koto 1, an answer of koto 2 while koto 1 keeps the bass and adds two harmonics; then runs of three neighbouring strings, down and up, and rolled chords with a plip of koto 2 after each. The hopping again with koto 2 a beat behind, a run to the top string, a tremolo and a slide down."
+   ],
+   "cloud": [
+    "A last cloud",
+    "Slow. E♭ with a pull, A pushed to B♭ low down, and a tremolo on the two strings D and E♭ that lie a half step apart, while koto 2 steps down to B♭. Then A C D rises again."
+   ],
+   "after": [
+    "After the rain",
+    "The tune again, a little faster. Koto 2 now answers in harmonics. The last note is a tremolo."
+   ],
+   "last": [
+    "The last drop",
+    "A rolled chord of open fifths, the half step once more, the last chord, and one harmonic of koto 2."
+   ]
+  }
  }
 };

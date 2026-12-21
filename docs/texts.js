@@ -162,10 +162,11 @@ export const EN = {
   'scale.gate.name': 'Miyako-bushi from A', 'scale.gate.about': 'Same city, different gate. The dark melody now starts from A, and G sneaks through as a guest. The song says going in is easy and coming back is scary. Tuning is a bit like that.',
   'scale.shade.name': 'Light and shade', 'scale.shade.about': 'Set just for this song. Two notes come twice, once dark and once bright: C with C sharp, F with F sharp. Mix them up and the mouse in the song will hear you.',
   'scale.castle.name': 'Castle minor', 'scale.castle.about': 'Western minor with one stranger: E sharp. It stood in the first print of 1901. Later editions took it out, because, as the story goes, Europeans would have thought the song was Hungarian.',
+  'scale.clear.name': 'Clearing sky', 'scale.clear.about': 'Hirajōshi with one note raised: B flat becomes C. One of its two half steps is gone, the other stays. Many newer koto pieces are tuned like this: brighter than the old tuning, and still a little sad.',
   'scale.skip.name': 'Skip four and seven', 'scale.skip.about': 'Do re mi without fa and ti, the pet scale of old Japanese school songs. But one string here is a ti: in the insect song it slips in anyway, like a cricket into the house.',
   'scale.major.name': 'Do re mi', 'scale.major.about': 'Seven different notes instead of the usual five. The major scale came to Japan with Western music, and school songs fell in love with it.',
   // beside the name, in small letters (the same as in scales.js and techniques.js): the Japanese name, or in Japanese how to read it
-  'scale.hira.small': '平調子', 'scale.miyako.small': '都節', 'scale.nogi.small': '乃木調子', 'scale.gate.small': '都節', 'scale.shade.small': '明暗', 'scale.castle.small': '荒城', 'scale.skip.small': '四七抜き', 'scale.major.small': '長音階',
+  'scale.hira.small': '平調子', 'scale.miyako.small': '都節', 'scale.nogi.small': '乃木調子', 'scale.gate.small': '都節', 'scale.shade.small': '明暗', 'scale.clear.small': '晴れ間', 'scale.castle.small': '荒城', 'scale.skip.small': '四七抜き', 'scale.major.small': '長音階',
   'tech.long.small': '', 'tech.two.small': '合せ爪', 'tech.push.small': '後押し', 'tech.pull.small': '引き色', 'tech.bell.small': '', 'tech.rub.small': '散らし爪', 'tech.roll.small': 'トレモロ',
   'scale.new': 'New scale found!',
   'scale.yours': 'Your scales',
