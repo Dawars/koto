@@ -167,7 +167,7 @@ With `calibration/detect_whole.mjs`, `note_sound.py`, `figures.py`, `figures_tab
 - So the audible differences found are the scoop in slow teaching, the soft quick note of kōrorin, and the spread of neighbouring strings (4-5 ms in classical playing and with this one player, 8-12 ms in the mixed groups).
 
 **Four lesson and demonstration videos, added on request.** A 13-minute lesson by a professional teacher, a 2-minute research film that shows each technique by name, a 42 s lesson on octave pairs, and one film of the Sawai school. They are slow and clean, so they show how a stroke is made, not how it is timed in a piece.
-- **Sha-sha-ten, slowly:** 0.87 then 1.02 s in the lesson, 0.86 then 1.00 s in the archive. When demonstrated slowly the thumb comes about 16% late; at playing speed (Rokudan, above) the two gaps are equal.
+- **Sha-sha-ten, slowly:** 0.87 then 1.02 s in the lesson, 0.86 then 1.00 s in the archive: the thumb comes about 16% late (more cases below); at playing speed (Rokudan, above) the two gaps are equal.
 - **Scoop:** softer in all three demonstrations, but by different amounts: 0 to 3 dB in the lesson (the teacher calls it "a little bit lighter", with a slight scrape of the pick), 4 and 8 dB in the research film, 2 to 6 dB in the archive. Its colour is not the same from player to player: more click in the archive, duller in the research film.
 - **Octave pairs:** 0-4 ms apart in the lesson (nine pairs), a median 2 ms in the short lesson (44 pairs, 89% under 5 ms), 0-6 ms in the research film.
 - **Two neighbouring strings with one finger (かき手):** 0-4 ms in the lesson, "in one fell swoop"; 40-59 ms in the research film, played slowly. Performances lie between, 4-12 ms.
@@ -183,6 +183,27 @@ With `calibration/detect_whole.mjs`, `note_sound.py`, `figures.py`, `figures_tab
 - **Left hand:** a half press is a half step; a full press goes all the way down. The pull (*hikiiro*) pinches the string with thumb and index finger and pulls it to the right. The poke (*tsukiiro*) is a press so quick that it is an accent with a slightly rising pitch, "like bouncing a ball". Staccato: the left hand stops the string right after the pluck. Harmonics: the left index finger lies lightly on the string and searches for the place, which players mark with a coloured pencil.
 - **Scrape (*shū*):** the side of the index pick glides along the first string or the first few.
 - Fits what was measured: the thumb going back and forth on quick repeats in the film from above, and sweeps without one fixed speed. Not in the simulation: a stroke that touches the neighbouring string where it comes to rest.
+
+**How the figures are written, and played against that** (a music college's lesson film on thirteen right-hand techniques, 9fBiHQWU7lM: each is shown in staff notation with the string names underneath, explained and played; the explanations are from automatic Japanese captions).
+
+| Technique | Written as | Played in the film |
+|---|---|---|
+| Scoop, スクイ爪 | A V over the note. Stroke and scoop as even eighth notes, then a quarter note | Eighths 0.29-0.34 s apart, even. Scoop against the stroke before: -2, +2, -6, -6 dB. The quarter note after comes 0.43-0.44 s later, about 40% late |
+| Sha-sha-ten, 割り爪 | Two eighth-note chords with an arpeggio wave, then a quarter note one octave above the lower string (五六 then 十, 一二 then 五): 1:1:2 | Sha-sha 0.48-0.53 s, sha-ten 0.55-0.61 s: the thumb 4-22% late. Between two figures 1.4-1.7 s where 1.05 is written. The two strings of a sha 0-2 ms apart, twice 9-15 ms |
+| かき爪 | A two-note chord with a down arrow or an arpeggio wave: the middle finger takes two neighbouring strings towards the player | 0-2 ms apart, or 18-27 ms when played slowly |
+| 合せ爪 | A plain octave, no sign | |
+| 押し合せ | Two noteheads on one pitch with the press sign: the lower string pressed up to its neighbour, the thumb plays both | |
+| Sweep away, 流し爪 | A long note, a slanting line, then a small grace note tied to the last note | 1.3-1.4 s from first to last note. The top two or three strings come quickly (70-170 ms), the middle ones are hardly heard, the last is clear |
+| Sweep towards, 引き連 | A two-note chord with an arrow, a line upwards, a grace note, the last note. Said: the middle strings are sometimes played and sometimes not | 1.55-2.0 s from the chord to the top note; the grace note 40-60 ms before it |
+| 裏連 | A tremolo sign on a long note, then a falling line to the last note. Said: three actions, tremolo, a sweep with the backs of two picks, and the thumb on the last two or three strings | 2.6-3.3 s in all; the tremolo 1.2-1.8 s at about 85 ms a stroke |
+| かけ爪 | Four eighth notes and a quarter note: index, middle, thumb | Even: 0.82-0.88 s slowly, 0.38-0.40 s faster |
+| 半かけ爪 | Two eighths, a quarter, then a grace note tied to the last note. Said: it can also be played bouncing | The grace note 136 ms before the last note |
+| すり爪, 散し爪, 輪連 | A hatched bar, a curved arrow, a straight arrow above the note | |
+
+- **Small notes are not a share of the beat.** A grace note written before the last note of a figure is played a fixed short time before it: 136 ms here, 129-160 ms for the middle note of kōrorin in Rokudan, 40-60 ms inside a sweep.
+- **The long note that ends a figure comes late when the figure is shown slowly.** Sha-sha-ten: the thumb about 16% late in seven slow demonstrations by four teachers (this film, 0.86 then 1.00 s in the archive, 0.87 then 1.02 and 0.51 then 0.60 in the two lessons). After the scoop figure about 40%. At playing speed in Rokudan the gaps of sha-sha-ten are equal.
+- **The second beginner's lesson, measured** (6G2PrdCUgJw, camera sound under speech): the scoop 7 dB softer and duller than the stroke before it; kororin as a chain of threes with all notes even, about 0.5 s each (the plain kororin, not the long-short-short kōrorin); tremolo about 80-110 ms a stroke; its sweeps could not be resolved.
+- **Scoop, all five demonstrations together:** softer by 0 to 8 dB, most often 4 to 7.
 
 **Limits.** The detector hears too many notes in chords (40-45% of all moments have more than one string, too many for Rokudan), so pairs a minute are upper bounds, and sha-sha-ten is found far too rarely (the semitone pair of strings 3 and 4 is hard for it): its timing stands on ten cases. Not measured across the recordings, only in the demonstrations above: sweeps and tremolo (a detector by the clicks of the pick was fooled by the beating of close strings), the left hand (bends are unreliable in dense music), and which finger played. Nothing of this is in the game yet.
 
