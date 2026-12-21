@@ -154,10 +154,11 @@ for (const p of SONGS.slice(1)) { const last = [], hit = p.notes.slice().sort((a
   ok(all.every((N, i) => N.length === 13 && N.every((n, s) => /^[A-G][♯♭]?\d$/.test(n) && noteStrings(SONGS[i].tuning.strings[s], SONGS[i].tuning.strings).includes(s))), 'every string of every song has a name of at most three signs');
   ok(rowNames().join(' ') === 'C3 D3 E3 F3 G3 A3 B3 C4 D4 E4 F4 G4 A4' && rowNames().every((n, s) => rowString(48 + [0, 2, 4, 5, 7, 9, 11][s % 7] + 12 * Math.floor(s / 7)) === s) && keyNames('row', hira).join() === rowNames().join() && keyNames('note', hira).join() === names.join(), 'in the row of white keys the rings name those keys');
 }
-{ // sung syllables (唱歌): Sakura is the example. Two at once are shan, three neighbouring strings going down quickly ko ro rin, every other pluck ten
-  const c = chart(SONGS[0], 'normal', false, false, false, false), w = sung(c), all = c.blossoms.map(b => w.get(b)), ko = c.blossoms.filter(b => w.get(b) === 'ko');
-  ok(SUNG.has('sakura') && all.every(x => ['ten', 'shan', 'ko', 'ro', 'rin'].includes(x)) && c.blossoms.every(b => (w.get(b) === 'shan') === (c.blossoms.filter(x => x.t === b.t).length > 1)), 'Sakura: every blossom has a syllable, and shan is just where two come at once');
-  ok(ko.length === 5 && ko.every(b => { const i = c.blossoms.indexOf(b), [r, n] = [c.blossoms[i + 1], c.blossoms[i + 2]]; return w.get(r) === 'ro' && w.get(n) === 'rin' && r.lane === b.lane - 1 && n.lane === b.lane - 2; }), 'Sakura has five ko ro rin, each on three neighbouring strings going down');
-  const e = chart(SONGS[0], 'easy', false, false, false, false); ok(!new Set(sung(e).values()).has('shan'), 'on Easy, where the player takes one of two strings, there is no shan');
+{ // sung figures (唱歌): Sakura is the example. Two at once are shan, three neighbouring strings going down quickly kororin; a plain pluck has no name
+  const c = chart(SONGS[0], 'normal', false, false, false, false), f = sung(c), shan = f.filter(x => x.w === 'shan'), ko = f.filter(x => x.w === 'kororin');
+  ok(SUNG.has('sakura') && f.every(x => x.w === 'shan' || x.w === 'kororin') && shan.length === c.blossoms.filter((b, i, all) => all.findIndex(x => x.t === b.t) === i && all.filter(x => x.t === b.t).length > 1).length && shan.every(x => x.of.length > 1 && x.of.every(b => b.t === x.of[0].t)), 'Sakura: shan just where two come at once, and nothing for a plain pluck');
+  ok(ko.length === 5 && ko.every(({ of: [a, b, n] }) => b.lane === a.lane - 1 && n.lane === a.lane - 2 && a.t < b.t && b.t < n.t), 'Sakura has five kororin, each on three neighbouring strings going down');
+  ok(!sung(chart(SONGS[0], 'easy', false, false, false, false)).some(x => x.w === 'shan'), 'on Easy, where the player takes one of two strings, there is no shan');
+  const page = readFileSync(new URL('../play.js', import.meta.url), 'utf8'); ok(/sung: st\.figures && st\.mode === 'play' && !st\.lesson && !st\.reading/.test(page) && /figures: keep\.get\('game-figures', 'yes'\) !== 'no'/.test(readFileSync(new URL('../settings.js', import.meta.url), 'utf8')), 'the line of figures is in songs, not in lessons or from the numbers, and Settings can turn it off (on at first)');
 }
 console.log(fails ? `${fails} failed` : 'all checks passed'); process.exit(fails ? 1 : 0);

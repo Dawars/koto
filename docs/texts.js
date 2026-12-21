@@ -260,9 +260,8 @@ export const EN = {
   'play.goal': 'Make your branch bloom: half of it, and the song counts.',
   'play.read.touch': 'Read the line of numbers: each one names a string. Tap that string when its number reaches the red mark',
   'play.read.mouse': 'Read the line: each sign is the key of a string. Press it when the sign reaches the red mark',
-  // sung syllables (唱歌, shōga) under the numbers: what koto players sing for what they play. In Latin letters, as they sound in Japanese; Japanese has them in katakana
-  'play.sung': 'Under each sign: what koto players sing for it (唱歌, shōga)',
-  'sung.ten': 'ten', 'sung.shan': 'shan', 'sung.ko': 'ko', 'sung.ro': 'ro', 'sung.rin': 'rin',
+  // sung figures (唱歌, shōga) in the line at the top: what koto players sing for what they play. In Latin letters, as they sound in Japanese; Japanese has them in katakana
+  'sung.shan': 'shan', 'sung.kororin': 'kororin',
   'play.tip.touch': 'Tap a string when its blossom reaches the ring',
   'play.tip.mouse': 'Press the key written on a ring, or click the string, when its blossom arrives',
   'play.tip.long': '{tip}. Long tail: hold until it ends',
@@ -605,6 +604,8 @@ export const EN = {
   'set.mishapsText': 'A bridge can fall over while you tune, and a pick can fly off after a song played very well. Nothing is lost.',
   'set.friends': 'Cheering figures',
   'set.friendsText': 'In a long run a daruma, a lucky cat and their friends look over the koto and cheer you on.',
+  'set.figures': 'Names of figures',
+  'set.figuresText': 'A line at the top names what koto players sing for the notes coming up, such as shan for two strings at once (唱歌, shōga). Only in songs that have them, for now Sakura.',
   'set.demo': 'Perfect-score demo',
   'set.demoText': '“Listen first” then shows points and effects, as if nobody could miss. Nothing is saved.',
   'set.volume': 'Volume',
