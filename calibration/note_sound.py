@@ -9,18 +9,18 @@ def spec(x, a, b, n, hop):
     a = max(0, int(a * SR) - n); b = min(len(x), int(b * SR) + n)
     if b - a < 2 * n: return None
     f, t, Z = stft(x[a:b], SR, nperseg=n, noverlap=n - hop, boundary=None, padded=False); return f, t + a / SR, np.abs(Z) ** 2
-def bands(f, f0, K=12):
+def bands(f, f0, K=12, odd=False):
     out = []
-    for k in range(1, K + 1):
+    for k in range(1, K + 1, 2 if odd else 1):
         c = k * f0 * np.sqrt(1 + 1.5e-4 * k * k)
         if c > 9000: break
         out.append(np.abs(f - c) < max(14, .022 * c))
     return out
-def feat(x, t, m, cents=0):
+def feat(x, t, m, cents=0, odd=False):
     "t: rough onset (within 60 ms), m: midi pitch. Returns dict or None"
     f0 = 440 * 2 ** ((m - 69 + cents / 100) / 12); S = spec(x, t - .1, t + .42, 1024, 48)
     if S is None: return None
-    f, tt, P = S; B = bands(f, f0); H = np.array([P[b].sum(0) for b in B]); e = (H / np.arange(1, len(B) + 1)[:, None] ** .5).sum(0)
+    f, tt, P = S; B = bands(f, f0, 12, odd); H = np.array([P[b].sum(0) for b in B]); e = (H / np.arange(1, len(B) + 1)[:, None] ** .5).sum(0)   # odd: only the overtones an octave above does not share
     d = np.convolve(np.diff(10 * np.log10(e + 1e-12)), np.ones(5) / 5, 'same'); w = (tt[1:] > t - .06) & (tt[1:] < t + .06)
     if not w.any(): return None
     i = np.where(w)[0][np.argmax(d[w])]; T = float(tt[1:][i]); rise = float(d[i])

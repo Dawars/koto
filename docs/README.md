@@ -131,7 +131,7 @@ With `calibration/detect.mjs` and `calibration/timing.py`: measured on 90 s of e
 
 ## Techniques in real playing (2026-12-21)
 
-With `calibration/detect_whole.mjs`, `note_sound.py`, `figures.py` and `figures_table.py`. The note detector ran over whole recordings: 299 short videos of one player (pop covers), the 30 playlist performances, 7 classical ones (Rokudan by six players, Midare once), and 100 other performances. Every note then got its onset to 1 ms, its level, the centre of its overtones and the click of the pick against the tone, each compared with what is usual for its string in that stretch. Figures are found from the strings alone: one string again, two strings at once, three strings in a row, a thick moment twice and then a string 4-5 nearer. The archive's technique clips (one player, one take each) show the named strokes.
+With `calibration/detect_whole.mjs`, `note_sound.py`, `figures.py`, `figures_table.py` and `octaves.py`. The note detector ran over whole recordings: 299 short videos of one player (pop covers), the 30 playlist performances, 7 classical ones (Rokudan by six players, Midare once), and 100 other performances. Every note then got its onset to 1 ms, its level, the centre of its overtones and the click of the pick against the tone, each compared with what is usual for its string in that stretch. Figures are found from the strings alone: one string again, two strings at once, three strings in a row, a thick moment twice and then a string 4-5 nearer. The archive's technique clips (one player, one take each) show the named strokes.
 
 | | Classical | Short videos | Playlist | Others |
 |---|---|---|---|---|
@@ -152,7 +152,7 @@ With `calibration/detect_whole.mjs`, `note_sound.py`, `figures.py` and `figures_
 **Timing of the figures**
 - **Sha-sha-ten (割り爪).** Straight short-short-long, 1:1:2. In the ten clean cases from Rokudan the two gaps are equal (median share 0.50, seven within 45-55%), each half of the gap before and after: for example 0.85, 0.85, then 1.67 s; 0.37, 0.37, 0.76; 0.46, 0.44, 0.87. The archive's slow demonstration: 0.86 and 1.00 s. Two neighbouring strings played together are 4 ms apart in the classical recordings.
 - **Kōrorin.** Not three even notes and not a dotted rhythm: a long first note, then the second only about 150 ms before the third, at any pace. Four of the six Rokudan players: 129, 150, 150 and 160 ms, while the first note lasts 0.6 to 1.2 s. That second note is also much softer, 2 to 15 dB below what is usual for its string (median 6). The archive clip: 0.19 s and 12 dB. One player plays it on the beat (0.41 s, not softer) and one much faster (0.06 s). In pop covers the figure hardly occurs: three strings in a row are even there.
-- **Sha-ten (かき爪), shan (合せ爪):** nothing special. The thumb note comes one usual gap after the pair; an octave pair is together within 1-2 ms and is not followed by a longer wait than a single note.
+- **Sha-ten (かき爪), shan (合せ爪):** nothing special. The thumb note comes one usual gap after the pair; an octave pair is together within 2-3 ms and is not followed by a longer wait than a single note. (The table's 1-2 ms is a little too tight: the upper string's overtones lie on the lower string's. Timed by the lower string's odd overtones alone, `octaves.py`, clear pairs are a median 2 ms apart in the classical recordings and the short videos, 3 ms in the playlist.)
 - **One string again and again:** 130 to 210 ms between strokes, even (about 10% difference from stroke to stroke). The dragging weak strokes that Miki describes for the *kinuta* rhythm did not show: too few long chains to tell.
 
 **When they are used**
@@ -161,12 +161,20 @@ With `calibration/detect_whole.mjs`, `note_sound.py`, `figures.py` and `figures_
 - Looked at by eye in the one video filmed from above (Rokudan, 55 pictures a second): on the nearest string, repeated 70 to 150 ms apart, the thumb goes back and forth across the string; two notes 187 ms apart on string 6 are two strokes in the same direction with the thumb returning in between. Three places only. The short videos are filmed from the tail, too far to see the pick.
 
 **How they sound**
-- Thumb and middle finger on the same string (teaching clips, D4): within 2 dB, same overtones. Not a different sound.
+- Thumb against middle and index finger on the same strings: the thumb is louder, by 1 dB in the archive clips and 1 to 5 dB in a teacher's lesson (most on the two highest strings), with the same overtones within 0.4 of a partial. Louder, not a different colour.
 - A quick note (after less than a third of the usual gap) is about 1 dB softer and a little duller. A note after a pause is not accented; in the modern groups it is about 3 dB softer. A note in a chord sounds like the same string alone (within 1 dB).
 - In an octave pair neither string is brought out: against what is usual for each, the nearer one (thumb) is 0.5 to 0.8 dB below the farther one.
 - So the audible differences found are the scoop in slow teaching, the soft quick note of kōrorin, and the spread of neighbouring strings (4-5 ms in classical playing and with this one player, 8-12 ms in the mixed groups).
 
-**Limits.** The detector hears too many notes in chords (40-45% of all moments have more than one string, too many for Rokudan), so pairs a minute are upper bounds, and sha-sha-ten is found far too rarely (the semitone pair of strings 3 and 4 is hard for it): its timing stands on ten cases. Not measured across the recordings: sweeps and tremolo (a detector by the clicks of the pick was fooled by the beating of close strings), the left hand (bends are unreliable in dense music), and which finger played. Nothing of this is in the game yet.
+**Four lesson and demonstration videos, added on request.** A 13-minute lesson by a professional teacher, a 2-minute research film that shows each technique by name, a 42 s lesson on octave pairs, and one film of the Sawai school. They are slow and clean, so they show how a stroke is made, not how it is timed in a piece.
+- **Sha-sha-ten, slowly:** 0.87 then 1.02 s in the lesson, 0.86 then 1.00 s in the archive. When demonstrated slowly the thumb comes about 16% late; at playing speed (Rokudan, above) the two gaps are equal.
+- **Scoop:** softer in all three demonstrations, but by different amounts: 0 to 3 dB in the lesson (the teacher calls it "a little bit lighter", with a slight scrape of the pick), 4 and 8 dB in the research film, 2 to 6 dB in the archive. Its colour is not the same from player to player: more click in the archive, duller in the research film.
+- **Octave pairs:** 0-4 ms apart in the lesson (nine pairs), a median 2 ms in the short lesson (44 pairs, 89% under 5 ms), 0-6 ms in the research film.
+- **Two neighbouring strings with one finger (かき手):** 0-4 ms in the lesson, "in one fell swoop"; 40-59 ms in the research film, played slowly. Performances lie between, 4-12 ms.
+- **Tremolo** (research film, slow): 23 strokes 153 ms apart, even within 5%, no long-short swing, a little faster towards the end (161 to 149 ms), then five strokes that die away. In its *uraren* the tremolo is 17 strokes about 120 ms apart for 1.9 s before the sweep.
+- **Sweep** (Sawai film): after a pair, nine strings in 0.67 s, about 80 ms a string and about 105 ms for the last two.
+
+**Limits.** The detector hears too many notes in chords (40-45% of all moments have more than one string, too many for Rokudan), so pairs a minute are upper bounds, and sha-sha-ten is found far too rarely (the semitone pair of strings 3 and 4 is hard for it): its timing stands on ten cases. Not measured across the recordings, only in the demonstrations above: sweeps and tremolo (a detector by the clicks of the pick was fooled by the beating of close strings), the left hand (bends are unreliable in dense music), and which finger played. Nothing of this is in the game yet.
 
 ## Why real playing sounds fuller (2026-12-21)
 
