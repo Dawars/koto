@@ -172,3 +172,5 @@ export function partner({ st, sound, loud, touch = false }) {
   };
   return { get on() { return !!(two?.node || soft); }, get light() { return !!soft; } };
 }
+// Test levels from other people's sheets, only on this computer (test-levels.js). They join SONGS before play.js adds the new songs to the menu.
+if (['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) await import('./test-levels.js').then(m => m.addTests()).catch(() => {});

@@ -6,7 +6,7 @@ const labels = touch.matches ? KANJI : [...US]; let eased = false; const still =
 const keep = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 migrate({ get: k => keep.get(k, null), set: keep.set });      // saved data of an older version is brought up to date before anything reads it
 try { addSakura(await fetch('pieces/sakura.json').then(r => r.json())); } catch { /* the other songs still work */ }
-const late = import('./duets.js').catch(() => {}); if (location.hash || /-duo/.test(keep.get('game-song', ''))) await late;      // the pieces for two kotos come after the menu, unless the address or the song played last may need them
+const late = import('./duets.js').catch(() => {}); if (location.hash || /-duo|-solo/.test(keep.get('game-song', ''))) await late;      // the pieces for two kotos come after the menu, unless the address or the song played last may need them
 
 // ---- modes: 'menu' (a silent preview runs behind it), 'play', 'pause', 'done', 'free', 'lesson' (free strings with a task) ----
 const st = { mode: 'menu', auto: true, song: keep.get('game-song', SONGS[0].id), level: keep.get('game-level', 'easy'), from: 0, at: 0, pos: 0, game: null, L: null, mute: false, last: 6, tuning: 'hirajoshi', lesson: null, wait: false, tuner: null, tuned: '', set: false, ear: false, ...readSettings(keep) }; if (!SONGS.some(s => s.id === st.song)) st.song = SONGS[0].id; if (!LEVELS[st.level]) st.level = 'easy';
