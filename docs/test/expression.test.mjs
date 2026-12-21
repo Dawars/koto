@@ -4,6 +4,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
 addSakura(JSON.parse(read('pieces/sakura.json'))); const plain = SONGS.map(p => structuredClone({ ...p, second: p.second && { ...p.second } })), tune0 = structuredClone(TUNE);
 const { DUETS } = await import('../duets.js'), { express, phrases, vibrato, EXPR, STRICT } = await import('../expression.js');
 const written = id => plain.find(q => q.id === id);      // the songs of the first page as written; the pieces for two kotos are checked with their expression in duets.test.mjs
+const OURS = SONGS.filter(p => !p.played);      // Maritsuki and Rokudan are read from people's playing (duets.js): they keep the timing and loudness they were played with
 ok(!STRICT && SONGS.every(p => p.expressed), `all ${SONGS.length} songs have their expression once the pieces for two kotos are loaded`);
 { const p = SONGS[0], t = p.notes.map(n => n.t).join(); express(p); ok(p.notes.map(n => n.t).join() === t, 'a song is given its expression only once'); }
 // ---- time ----
@@ -22,15 +23,15 @@ for (const p of SONGS) { const q = written(p.id); if (!q) continue; const n = c 
 ok(true, 'every song has as many blossoms on every level as written, with the same techniques');
 for (const p of DUETS) { const W = p.warp, two = p.second.notes, one = p.notes; ok(W && two.every(n => n.t > 0) && Math.abs(W(p.starts[1].written) - p.starts[1].t) < 1e-9 && p.starts.every((s, i) => !i || s.t > p.starts[i - 1].t), `${p.title}: the second koto keeps time with the first, part by part`); }
 // ---- loudness ----
-{ const all = SONGS.flatMap(p => p.notes.filter(n => n.tech !== 'rub')); ok(all.every(n => n.v >= .15 && n.v <= 1), 'every note has a loudness of its own, between 0.15 and 1');
-  let up = 0, k = 0; for (const p of SONGS) for (const q of phrases(written(p.id) ?? p)) { const pick = (u0, u1) => p.notes.filter(n => !n.low && n.tech !== 'rub' && n.t >= p.warp(q.a + u0 * (q.z - q.a)) - .01 && n.t <= p.warp(q.a + u1 * (q.z - q.a)) + .01).map(n => n.v), m = x => x.reduce((a, v) => a + v, 0) / x.length, mid = pick(.35, .65), edge = [...pick(0, .12), ...pick(.88, 1)]; if (mid.length && edge.length) { k++; if (m(mid) > m(edge)) up++; } }
+{ const all = OURS.flatMap(p => p.notes.filter(n => n.tech !== 'rub')); ok(all.every(n => n.v >= .15 && n.v <= 1), 'every note has a loudness of its own, between 0.15 and 1');
+  let up = 0, k = 0; for (const p of OURS) for (const q of phrases(written(p.id) ?? p)) { const pick = (u0, u1) => p.notes.filter(n => !n.low && n.tech !== 'rub' && n.t >= p.warp(q.a + u0 * (q.z - q.a)) - .01 && n.t <= p.warp(q.a + u1 * (q.z - q.a)) + .01).map(n => n.v), m = x => x.reduce((a, v) => a + v, 0) / x.length, mid = pick(.35, .65), edge = [...pick(0, .12), ...pick(.88, 1)]; if (mid.length && edge.length) { k++; if (m(mid) > m(edge)) up++; } }
   ok(up / k > .75, `a phrase is louder in its middle than at its ends: ${up} of ${k} phrases`);
   const kojo = SONGS.find(p => p.id === 'kojo'), lead = kojo.notes.filter(n => !n.low && (n.tech ?? 'plain') === 'plain'), low = kojo.notes.filter(n => n.low && n.tech !== 'rub'), m = x => x.reduce((a, n) => a + n.v, 0) / x.length; ok(m(low) < m(lead) * .85, `the notes under the tune stay under it (Kōjō no Tsuki: ${m(low).toFixed(2)} against ${m(lead).toFixed(2)})`);
   const v = new Set(SONGS[0].notes.map(n => n.v.toFixed(3))); ok(v.size > SONGS[0].notes.length * .6, 'no two strokes are quite the same'); }
 // ---- vibrato ----
-{ const c = vibrato(2), shaky = SONGS.flatMap(p => p.notes.filter(n => (n.tech ?? 'plain') === 'plain' && n.curve?.length).map(n => [p, n, Math.min(p.seconds, ...p.notes.filter(m => m.s === n.s && m.t > n.t + .01).map(m => m.t))]));
+{ const c = vibrato(2), shaky = OURS.flatMap(p => p.notes.filter(n => (n.tech ?? 'plain') === 'plain' && n.curve?.length).map(n => [p, n, Math.min(p.seconds, ...p.notes.filter(m => m.s === n.s && m.t > n.t + .01).map(m => m.t))]));
   ok(c[0][1] === 0 && c.at(-1)[1] === 0 && Math.max(...c.map(q => q[1])) <= EXPR.depth + 1e-9 && c[1][0] >= .2 && c.at(-1)[0] < 2 && vibrato(.4) === null, 'vibrato: it starts after a moment, presses at most a third of a half tone, ends at rest, and a short note has none');
   ok(shaky.length >= 40 && shaky.every(([, n, next]) => !n.low && n.curve.every(([t]) => n.t + t < next)), `${shaky.length} held notes of the tune have vibrato, each before its string sounds again`);
-  ok(SONGS.every(p => p.notes.filter(n => n.tech === 'push' || n.tech === 'pull').every(n => Math.max(...n.curve.map(q => Math.abs(q[1]))) >= 1)), 'pushes and pulls stay what they were');
+  ok(OURS.every(p => p.notes.filter(n => n.tech === 'push' || n.tech === 'pull').every(n => Math.max(...n.curve.map(q => Math.abs(q[1]))) >= 1)), 'pushes and pulls stay what they were');
   const [p, n, next] = shaky[0], ev = noteEvents({ ...n, vel: n.v, start: 0, next }, t => t - n.t), press = ev.filter(e => e.type === 'press'); ok(press.length >= 6 && press.some(e => e.semis > .2) && press.at(-1).semis === 0, `the left hand presses again and again: ${press.length} presses on one note of ${p.title}`); }
 console.log(fails ? `${fails} FAILED` : 'all checks passed'); process.exit(fails ? 1 : 0);

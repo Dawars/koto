@@ -172,9 +172,9 @@ const AME = piece({ id: 'ameagari', title: 'Ameagari', even: true, strings: CLEA
 // ---- two pieces of the piece player ----
 // Maritsuki and the first dan of Rokudan, note for note as pieces/ has them (classics.js, made by tools/make_classics.mjs, which also says from which level on each note is the player's). No second koto.
 const TECH = { p: 'push', q: 'pushed', l: 'pull' };
-function classic({ id, title, quarter, taste, strings, seconds, notes }) {
+function classic({ id, title, quarter, taste, strings, seconds, notes }) {      // expressed, played: these are read from a person's playing, so expression.js leaves their timing and loudness as they are
   const times = [...new Set(notes.map(n => n[0]))]; TUNE[id] = taste;
-  return { id, title, quarter, tuning: { strings }, seconds, notes: notes.map(([t, s, g, lv, tech, start = 0, curve = []]) => ({ t, s, g, start, tech: TECH[tech] ?? 'plain', curve, beats: Math.min(8, ((times[times.indexOf(t) + 1] ?? t + 4 * quarter) - t) / quarter), ...(lv ? { koto: KOTO[lv] } : {}) })) };
+  return { id, title, quarter, tuning: { strings }, seconds, expressed: true, played: true, notes: notes.map(([t, s, g, lv, tech, start = 0, curve = []]) => ({ t, s, g, start, tech: TECH[tech] ?? 'plain', curve, beats: Math.min(8, ((times[times.indexOf(t) + 1] ?? t + 4 * quarter) - t) / quarter), ...(lv ? { koto: KOTO[lv] } : {}) })) };
 }
 export const CLASSIC = CLASSICS.map(classic);
 // ---- into the game ----
