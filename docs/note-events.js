@@ -2,8 +2,9 @@ import { roll } from './tremolo.js';
 // A scrape: the sides of two picks flick along two strings that lie next to each other. The whoosh is always short, about 0.09 s, however slow the piece is: it only lasts while the hand races.
 export const rubPair = s => s > 11 ? [11, 12] : [s, s + 1];
 // A slide (流し爪 away from the player, 引き連 towards): one pick runs over all strings from n.s to n.to in n.len seconds. It starts and ends a little slower, and the first and last strings sound louder than those between, as koto teachers describe it.
-export const slideStrings = n => Array.from({ length: Math.abs(n.to - n.s) + 1 }, (_, i) => n.s + i * Math.sign(n.to - n.s)), slideTime = u => u + .5 * Math.sin(2 * Math.PI * u) / (2 * Math.PI), slideForce = (i, n) => .72 + .28 * Math.max(0, 1 - Math.min(i, n - 1 - i) / 3);
-export const slideNotes = n => slideStrings(n).map((s, i, all) => ({ s, t: n.t + n.len * slideTime(i / (all.length - 1)), vel: n.vel * slideForce(i, all.length), tech: 'plain', curve: [], start: 0, next: Infinity }));
+export const slideStrings = n => n.run ? n.run.map(q => q.s) : Array.from({ length: Math.abs(n.to - n.s) + 1 }, (_, i) => n.s + i * Math.sign(n.to - n.s)), slideTime = u => u + .5 * Math.sin(2 * Math.PI * u) / (2 * Math.PI), slideForce = (i, n) => .72 + .28 * Math.max(0, 1 - Math.min(i, n - 1 - i) / 3);
+// A run of quick notes that became a slide (glissandi in game-core.js) keeps their times. k: how strong each is against the strongest.
+export const slideNotes = n => n.run ? n.run.map(q => ({ ...q, vel: n.vel * q.k })) : slideStrings(n).map((s, i, all) => ({ s, t: n.t + n.len * slideTime(i / (all.length - 1)), vel: n.vel * slideForce(i, all.length), tech: 'plain', curve: [], start: 0, next: Infinity }));
 // What the two hands do for one note: set the press, pluck, then bend the string along its curve. at(t) turns piece time into seconds from now. Shared by the piece player and the game.
 // n.play (tremolo.js, only in the player): dt = earlier or later, gain, opt = how the string is touched, bend = the left hand sways a long tremolo, held = it does so already when this stroke comes.
 export function noteEvents(n, at, soonest = 0.03) {

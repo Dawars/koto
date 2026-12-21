@@ -251,7 +251,7 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 
 - **Space stays down.** One press is enough for any number of harmonics in a row, however early it comes. Before, space pressed too early caught none.
 - **In a song** the blossom decides: while space is held, white blossoms are harmonics and pink ones sound normal, as today [C]. In free play every string plucked while space is held is a harmonic.
-- **The slide has no key of its own.** It is the keys of the strings one after the other, like running a finger across the koto: from 1 to ⌫ or back, the way the ribbon points. That works today [C]. All slides in the game cross 13 strings; 10 of them are enough for the bonus, and there are about 2.4 to 2.7 seconds for it [C]. ↑ and ↓ do not play it: they are only the left hand.
+- **The slide has no key of its own.** It is the keys of the strings one after the other, like running a finger across the koto: from 1 to ⌫ or back, the way the ribbon points. That works today [C]. The big slides cross 13 strings; 10 of them are enough for the bonus, and there are about 2.4 to 2.7 seconds for it [C]. ↑ and ↓ do not play it: they are only the left hand.
 - **H** may keep working, but the texts name only the space bar [J].
 
 - **Every pluck sounds, right or wrong.** Decided on 20 December 2026: a tap on the wrong string, too early or too late plays the string that was touched, as loud as the notes of the tune. Built the same day: it is as loud as the nearest note of the tune, before that it had about a third of the strength [C]. The judging stays the same: it is still a wrong tap. A harmonic touched beside its mark stays dull, but not quieter.
@@ -1104,6 +1104,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 21 December 2026 | The pink long notes stand for vibrato, and new levels are designed that way. This replaces "the long press stands for the length of a note" |
 | 21 December 2026 | Songs can bring their own skin, which replaces the player's while they play. Planned, see section 6 |
 | 21 December 2026 | Songs with parts that differ show I, II, III on the time bar, so that a slow start promises more. Built |
+| 22 December 2026 | Quick notes on neighbouring strings are played as a short slide, also four quick notes that skip strings. The finger stays down into the tremolo or long note that follows. Built for all songs |
+| 22 December 2026 | "Practice slowly" is in the pause menu too. Polished kotos mirror the petals of the wind. Built |
 
 **Open**
 

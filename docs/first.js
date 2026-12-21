@@ -2,7 +2,7 @@
 // Steps 1 to 5 can be skipped; the bridge cannot, everybody tunes once. After that the scale is theirs and the whole song waits.
 import { t as tr, tw as trw } from './texts.js';
 // The first phrase of a song as a little song of its own: the notes from `from` to `to` seconds, starting after `lead` seconds. No long notes yet: tails come with the whole song.
-export const phrase = (p, from = 7.5, to = 22, lead = 1.2) => { const notes = p.notes.filter(n => n.t >= from && n.t < to).map(({ beats, ...n }) => ({ ...n })), t0 = Math.min(...notes.map(n => n.t)) - lead; for (const n of notes) n.t -= t0; return { title: 'first phrase', tuning: p.tuning, quarter: p.quarter, notes, seconds: Math.max(...notes.map(n => n.t)) + 1.2 }; };
+export const phrase = (p, from = 7.5, to = 22, lead = 1.2) => { const notes = p.notes.filter(n => n.t >= from && n.t < to).map(({ beats, ...n }) => ({ ...n })), t0 = Math.min(...notes.map(n => n.t)) - lead; for (const n of notes) n.t -= t0; return { title: 'first phrase', tuning: p.tuning, notes, seconds: Math.max(...notes.map(n => n.t)) + 1.2 }; };
 // What to say after a tap that caught nothing. b: the blossom that is due, lane: the string that was tapped (13 is nearest to the player), w, late: how far off in time still counts, before and after its moment.
 export const hintFor = (b, lane, t, w, late = w) => !b ? '' : Math.abs(b.lane - lane) > 1 ? lane < b.lane ? 'first.closer' : 'first.farther' : t < b.t - w ? 'first.later' : t > b.t + late ? 'first.earlier' : lane !== b.lane ? lane < b.lane ? 'first.closer' : 'first.farther' : '';
 export function firstMinute({ st, say, play, chart, tune, song, touch, loose, bridge, buttons }) {

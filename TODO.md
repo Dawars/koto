@@ -41,6 +41,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] A clean note list of the first section of Rokudan, then of both parts (plan, sections 4 and 8)
 - [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
+- [x] Quick notes on neighbouring strings are short slides, and a slide runs on into a tremolo, a long note or another slide without lifting the finger. For all songs, also the solo Sakura and 織姫 when they come
+- [ ] Try on a phone: is a short slide of two or three strings easy to hit, and does the finger stay down into the next note? No song has a quick run right before a tremolo yet, so that is only tested with made-up notes
+- [ ] "Practice slowly" in the pause menu starts the song again. Should it go on from where the player stopped?
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [x] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo, the string keys in a row for the slide (no more ↑ ↓ for it). Space may be held from any time on (key table in the plan, section 4)
 - [x] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
