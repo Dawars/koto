@@ -223,7 +223,7 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | ↓ held | Push |
 | ↑ held | Pull |
 | ← | Scrape |
-| ← → ← → | Tremolo |
+| The key of a string held, and ← → ← → | Tremolo (since 21 December 2026 the arrows alone are not enough) |
 | The keys of the strings in a row | Slide |
 
 - **Space stays down.** One press is enough for any number of harmonics in a row, however early it comes. Before, space pressed too early caught none.
@@ -256,8 +256,8 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap ↓ again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
 | 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
-| 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
-| 12b. Tremolo with two fingers | Index and middle finger, each on its own string, both zigzag | The keys of both strings by turns, or ← → | Two green blossoms joined by a line, each with a zigzag tail | One finger on each, and zigzag with both. | Bonus for the time in which both move | Built: the end of Sōran Bushi and of "Sakura, long", on Every note only |
+| 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | The string's key held, ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
+| 12b. Tremolo with two fingers | Index and middle finger, each on its own string, both zigzag | The keys of both strings by turns, or both held and ← → | Two green blossoms joined by a line, each with a zigzag tail | One finger on each, and zigzag with both. | Bonus for the time in which both move | Built: the end of Sōran Bushi and of "Sakura, long", on Every note only |
 
 **Two together in more detail.** Every song on Normal and Every note has pairs, from 4 to 54 of them, and no song on Easy does [C]. So the exercise comes with the first song a player starts on Normal, whichever it is.
 
@@ -276,7 +276,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Glissando anywhere** (from the user, 21 December 2026, built). In songs a finger may run on across the strings at any time, and so may the keys. Near an orange blossom it is taken to that slide. It costs nothing, also when it starts or ends on a blossom. Running over a blossom and further than the next string is one wrong tap: otherwise sweeping back and forth would catch every blossom [J].
 - **Muting and harmonics** (built). The part of the string between the border and the place of the blossoms belongs to the left hand too. A touch there stops a string that sounds, with the soft tap of a fingertip. If the string is plucked while it is touched, it gives a harmonic, whether a white blossom is coming or not. It starts where the left hand is the player's: on Normal and Every note, on Easy from Usagi on or after three songs. Before that a touch still plucks, so nobody's first song goes silent [J]. A blossom touched on its way gets the words "Tap it at its ring". Still to try on a phone: thumbs that pluck far from the rings. Planned: the touch opens with its technique, and muting may come right after the slide (section 3).
 - **The border between the hands** (built) runs from the bridge of string 13 to the upper left corner. Strings 1 to 4 can't be pushed, so they need no room there (the user, 21 December 2026). On a koto pushing happens left of the bridge and plucking right of it; where the bridges lie outside the picture, the line gives strings 5 to 12 a place on both sides. The white marks all lie right of it, so the special rule for the lower corner is gone. Free play has the same border.
-- **Which strings.** Strings 1 to 4 can't be pushed. Beyond string 6 or 7, pushing and pulling is rare and difficult. The user looks into it. If 7 becomes the limit, pushes or pulls on strings 8 to 11 have to move in both versions of Sakura, in Usagi, Kagome Kagome, Tōryanse, Zui Zui Zukkorobashi, Furusato, Kōjō no Tsuki, Ode to Joy and the three duets: one to four notes in each [C].
+- **Which strings.** Strings 1 to 4 can't be pushed. The key ↑ pulls them (since 21 December 2026; before, it did nothing there). Beyond string 6 or 7, pushing and pulling is rare and difficult. The user looks into it. If 7 becomes the limit, pushes or pulls on strings 8 to 11 have to move in both versions of Sakura, in Usagi, Kagome Kagome, Tōryanse, Zui Zui Zukkorobashi, Furusato, Kōjō no Tsuki, Ode to Joy and the three duets: one to four notes in each [C].
 
 **Long notes.** The length of a note shows on its blossom. A quarter note or anything shorter is a single tap, with no tail. A longer note has a pink tail, drawn like the tail of the push today. Tap when the blossom reaches the ring, stay down while the tail runs through, let go at its end. The tail covers only the first part of the note (55% of it, between 0.45 and 1.5 seconds); then the string rings on and the hand is free for the next one.
 
@@ -334,7 +334,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 **Zigzag: tremolo with the right hand.** The right hand moves back and forth, and the koto plays the fast strokes. They sound as long as the hand keeps moving. Every time the koto draws another variant (how it swells, its pace and colour), so no two tremolos are alike. Built and in the game, with three places in Sōran Bushi and a short exercise. On Easy the koto plays them [C].
 
 - **Telling it apart.** In songs the green blossom decides. In free play, one way to the left is a scrape, and turning back within 0.6 seconds starts a tremolo. Across the strings, two quick turns over at most about two strings are a tremolo, anything wider is a slide [C].
-- **On a keyboard** ← → by turns is the tremolo and ← alone the scrape, see the key table above.
+- **On a keyboard** ← → by turns, with the string's key held, is the tremolo and ← alone the scrape, see the key table above.
 
 **Tremolo on two strings: two fingers, not one.** One finger cannot play a tremolo across several strings, so every string gets its own finger [decided]. A printed solo arrangement for koto shows how far this goes in real life [S]:
 
@@ -1053,6 +1053,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 | 21 December 2026 | The left hand has to be on the right string, or on the one beside it, for the whole tail. A bent string bends plain notes too, which then are Good at best. This replaces "the hand waits and bends no other note". Built, see section 4 |
+| 21 December 2026 | On a keyboard a tremolo needs the key of its string held, besides ← and → by turns. Escape no longer leaves a tutorial or an exercise; its button does. Built |
 | 21 December 2026 | Long presses give points by the share that was held, also when started late or taken up again. This replaces "all or nothing". Built, see section 4 |
 | 21 December 2026 | A harmonic needs the left hand on the string, or the space bar held, at the moment of the pluck. This replaces "a finger that came early and has gone again still counts". Built, see section 4 |
 | 21 December 2026 | Glissandi, pushes and pulls work everywhere in songs, as in free play. Close to a blossom that asks for one (one string), the hand is taken to it. Built, see section 4 |

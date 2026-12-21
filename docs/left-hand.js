@@ -3,7 +3,7 @@
 // A key and the bend wheel have no place. They find the tail by themselves, wait for one that is in sight, and otherwise bend the string that sounded last.
 // Pressed after the pluck, the note bends when the hand does. Already down when the string is plucked, the note is bent from its first moment. Held to the end of the tail it gives all the extra points, for a part of it a share of them, also when it came late or was let go and pressed anew (Game.loosen). One press gives them for one tail only; a hand that stays down still bends the next one, and is told to press anew.
 import { toBend, bentInTime, asks } from './game-core.js'; import { t as tr } from './texts.js';
-export const BESIDE = 1, SOON = 1, SIGHT = 2.5, OPEN = { push: 2, pull: -1 }, FIRST = 4, SWIPED = 80, SPARE = .35;      // BESIDE: strings a finger may be off. SOON, SIGHT: a tail comes so many seconds after now: a finger is taken to it, a key waits for it. OPEN: half tones without a tail. FIRST: strings 1 to 4 can't be pushed. SWIPED: ms in which a press may still become a swipe. SPARE: a hand that leaves its tail so many seconds late bends nothing more
+export const BESIDE = 1, SOON = 1, SIGHT = 2.5, OPEN = { push: 2, pull: -1 }, FIRST = 4, SWIPED = 80, SPARE = .35;      // BESIDE: strings a finger may be off. SOON, SIGHT: a tail comes so many seconds after now: a finger is taken to it, a key waits for it. OPEN: half tones without a tail. FIRST: strings 1 to 4 can't be pushed, and a finger has no room there; a key or the wheel pulls them all the same. SWIPED: ms in which a press may still become a swipe. SPARE: a hand that leaves its tail so many seconds late bends nothing more
 export function bendingHand({ st, now, push, stage, score, free = () => false }) {      // free: strings may be bent without a tail; not in lessons
   const down = new Map();      // h: kind, own: the string under the finger (null: a key), b: the blossom it bends, s: the string it bends, on: it is bent now, d: how far, first: it was there in time, paid: this press has had its points, over: when its tail ended
   const sign = (h, b) => { h.told = b; h.up = performance.now(); };      // its sign floats up once for each tail (left-show.js)
@@ -16,7 +16,7 @@ export function bendingHand({ st, now, push, stage, score, free = () => false })
     const g = st.game, p = b[h.kind], t = now(); clearTimeout(h.timer); Object.assign(h, { b, s: p.s, d: p.up ?? p.down, on: true, over: null, first: bentInTime(g.c, b, h.kind, t) && b.stay === undefined }); if (!h.paid) g.grip(b, t, h.first); stage.holding.add(b); if (h.told !== b) sign(h, b); if (!h.first && b.stay === undefined) stage.burst(h.s, 'good', tr('mark.pressSooner'));
     h.timer = setTimeout(() => { if (h.b === b && g === st.game) held(h); }, Math.max(0, (b.t + p.end - t) / g.c.speed - .12) * 1000);
   }
-  function bend(h, s, d) { if (s < FIRST) return; Object.assign(h, { s, d, on: true }); if (h.up === undefined) sign(h, null); push(s, d, .09); }      // without a tail
+  function bend(h, s, d) { if (s < FIRST && (h.kind === 'push' || h.own !== null)) return; Object.assign(h, { s, d, on: true }); if (h.up === undefined) sign(h, null); push(s, d, .09); }      // without a tail
   const A = {
     due: kind => toBend(st.game.c, kind, now()),
     has: id => down.has(id),
