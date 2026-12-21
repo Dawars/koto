@@ -109,6 +109,18 @@ The seven recordings used so far were tuning helpers, lessons and a microphone d
 - **New settings, not in use yet** (3.4 cm, release 0.46 ms): ten check players 10.10 -> 9.95 (-0.15 +- 0.04, better for nine), base tone within 0.3 dB, loudness after 1 s -17 dB (recordings -19, now -16), after 2 s -33 (recordings -29, now -30). Kept out of the game for now: no clear difference by ear. The settings are in `calibration/candidate_pluck.json`.
 - **Why tones fade:** most of it is air drag on the string, which follows from its thickness and weight alone (7-15 dB/s for the base tone). The loss inside the string adds 2-7 dB/s (fitted 0.0003, about what is published for other plucked strings), bending only matters above about 3 kHz. High strings lose much of their start into the body through the bridge. The wood's damping is measured paulownia (0.0072 along the grain); today's settings add 0.03 for joints on top, about three times the wood itself, the new ones 0.002. Not explained by materials: the bridge's own damping, and why real tones fade more slowly after about 2 s.
 
+## Timing in real playing (2026-12-21)
+
+With `calibration/detect.mjs` and `calibration/timing.py`: measured on 90 s of each of the 30 usable playlist performances, and checked on 60 similar ones, which agree. The note detector finds the notes; each onset is then placed to 1 ms where the note's own overtones rise fastest. On the simulated koto, with known timing, onsets come out within about 2 ms of each other and pairs within about 8 ms. The songs in the game put every note exactly on the beat, and pairs at exactly the same moment.
+
+- **Two strings together.** Octave pairs (合せ爪) really are together: half within 2 ms, two thirds within 5 ms. Neighbouring strings are not: they are a median 16 ms apart, 43% over 20 ms, and the nearer string comes first more often (52% against 33%). Other pairs are about 11 ms apart.
+- **Even notes are not even.** Two gaps that are meant to be equal differ by about 7% each way. Long-short (2:1) is played softer, about 1.85:1, and short-long the same way. Dotted rhythms (3:1) are rare.
+- **Quick notes before a note:** about 50 ms before it (quartiles 36-66 ms), most often on the same string, about 7 a minute.
+- **Runs and repeated notes are even.** Three to six quick notes in a row, or one string played again and again, keep their gaps within about 5%. They do not speed up or slow down by themselves.
+- **Pauses:** 4% of gaps are over three times the usual gap. The notes before a pause are only about 5% slower.
+- **Pace over a piece:** from one stretch of ten notes to the next the usual gap changes by a median 15% (this includes changes of rhythm). Rokudan speeds up about fourfold from start to end, the slow-fast shape called jo-ha-kyū (序破急): the usual gap falls from 1.6 s to 0.35 s.
+- **The technique clips** (knowledge base, Hasegawa Aiko) are slow demonstrations with seconds between strokes, so they show how a figure is played, not its rhythm in a piece. Two patterns can be read: *kororin* is one long note, then two quick ones about 0.19 s apart; in *sārarin* the repeated string starts at about 70 ms per stroke and slows to 0.3-0.4 s before the run (the onsets of that scrape are uncertain).
+
 ## How long tones ring (2026-12-20)
 All fits above used only the first 0.3-0.6 s of a note. Now 409 lone tones from 20 recordings were followed until the next note, 1-6 s later. Up to 0.4 s the koto faded like them, after that too fast: the lowest partial by 14-17 dB/s, on recordings by 9-11.
 

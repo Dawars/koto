@@ -1,0 +1,4 @@
+// FROM=15 SECS=90 node calibration/detect.mjs out_dir a.wav b.wav ...: the note detector on each file, notes as json
+const D = new URL('../docs/', import.meta.url).href; const { transcribe } = await import(D+'transcribe.js'); const { load } = await import(D+'tools/audio.mjs'); import fs from 'fs';
+const [out, ...files] = process.argv.slice(2);
+for (const f of files) { const id = f.split('/').pop().replace(/\.[^.]+$/, ''), o = `${out}/${id}.json`; if (fs.existsSync(o)) continue; try { const q = transcribe(load(f, +(process.env.FROM||0), +(process.env.SECS||0))); fs.writeFileSync(o, JSON.stringify({ off: q.off, tuning: q.tuning?.strings, notes: q.notes.map(n => ({ t: +n.t.toFixed(4), m: n.m, s: n.s, g: +n.g.toFixed(4), tech: n.tech })) })); console.log(id, q.notes.length); } catch (e) { console.log(id, 'failed', e.message); } }
