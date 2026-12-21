@@ -1,16 +1,42 @@
-// What the left hand does, to be seen: the moment it pushes or pulls, the sign of the bend (押 push, ヒ pull, 揺 vibrato) floats up from the finger and fades. No ring and no disc: the bar of the blossom shows the rest.
+import { GEOM } from './koto-model.js'; import { freeEnd } from './strings.js';
+// Light along the swinging part of string s: pushed, pulled, swaying, or the one being tuned. strokes: [colour, width, strength]. The round end stays right of the bridge's edge. from: where it starts, metres from the right end; L: its length, if not the one in the picture; k: strength of all strokes.
+export function litString(o, A, s, strokes, { from = GEOM.headX, L = A.L[s], dash = [], k = 1 } = {}) {
+  const a = A.at(s, from), b = A.at(s, freeEnd(L)), far = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; o.lineCap = 'round'; o.setLineDash(dash);
+  for (const [colour, w, alpha = 1] of strokes) { const u = w / 2 / far; o.globalAlpha = alpha * k; o.strokeStyle = colour; o.lineWidth = w; o.beginPath(); o.moveTo(...a); o.lineTo(b[0] + (a[0] - b[0]) * u, b[1] + (a[1] - b[1]) * u); o.stroke(); } o.setLineDash([]); o.globalAlpha = 1;
+}
+// ---- the divider between the hands ----
+// Left of it the left hand pushes and pulls. On a koto that happens left of the bridges, so the line runs along their right side as one smooth curve, down to the bridge of string 13. Strings 1 to 4 can't be pushed, so it starts at the left edge just below string 1; from there it swings out to the right, because the bridges of strings 5 to 8 often lie outside the picture and a thumb needs room there.
+// START: where it leaves the edge, as a part of the way from string 1 to string 13. SWING: 1 is a straight line. It keeps CLEAR points away from the ring of every harmonic, and a fingertip from that of string 13.
+const START = .05, SWING = 2, CLEAR = 16, TIP = 36;
+function curve(A) {
+  const last = A.L.length - 1, x0 = Math.max(0, A.at(0, GEOM.headX + GEOM.total)[0]), y0 = A.at(0, A.alongAt(x0))[1], y1 = A.at(last, GEOM.headX + A.L[last])[1], x1 = Math.max(A.W * .3, Math.min(A.at(last, freeEnd(A.L[last]) - .02)[0], A.at(last, A.mark(last))[0] - TIP));
+  const part = y => Math.max(0, Math.min(1, ((y - y0) / (y1 - y0) - START) / (1 - START))); let p = SWING; for (let s = 1; s < last; s++) { const [x, y] = A.at(s, A.mark(s)), v = part(y), free = (x - CLEAR - x0) / (x1 - x0); if (v > 0 && v < 1 && free < 1) p = Math.min(p, Math.log(1 - Math.max(.01, free)) / Math.log(1 - v)); } p = Math.max(1, p);
+  return Object.assign(y => x0 + (x1 - x0) * (1 - (1 - part(y)) ** p), { top: y0 + START * (y1 - y0) });
+}
+// How far right the line is at height y.
+export function divider(A) {
+  let key = '', line = null; const now = () => { const { s, x, y, a, p } = A.look, k = `${A.L} ${s} ${x} ${y} ${a} ${p} ${A.W} ${A.H}`; if (k !== key) { key = k; line = curve(A); } return line; };
+  return Object.assign(y => now()(y), { top: () => now().top });
+}
+// The left hand's side is a little lighter, and golden or blue while it bends a string.
+export function showZone(o, A, hands, H) {
+  const lit = hands?.find(h => h.on)?.kind, top = A.border.top?.() ?? 0, line = Array.from({ length: 41 }, (_, i) => top + (H - top) * i / 40).map(y => [A.border(y), y]), draw = q => { o.beginPath(); q.forEach(p => o.lineTo(...p)); };
+  o.fillStyle = lit === 'push' ? 'rgba(255,212,94,.15)' : lit ? 'rgba(143,188,240,.18)' : 'rgba(255,225,170,.14)'; draw([[0, top], ...line, [0, H]]); o.fill(); draw(line); o.strokeStyle = 'rgba(255,240,215,.3)'; o.lineWidth = 2; o.lineJoin = 'round'; o.stroke();
+}
+// ---- the hand itself ----
+// What the left hand does, to be seen, on every screen: the moment it pushes or pulls, the sign of the bend (押 push, ヒ pull, 揺 vibrato) floats up from the finger and fades. No ring and no disc: the bar of the blossom shows the rest.
 // The bent string glows. Keys, the bend wheel and the koto itself have no finger: for them the sign rises from the string near its bridge, or further right on the string where the bridge is outside the picture or close to its edge.
 const COLOUR = { push: { fill: '#ffd45e', line: '#7d1630', sign: '押' }, pull: { fill: '#8fbcf0', line: '#16335f', sign: 'ヒ' }, sway: { fill: '#ff9fb8', line: '#7d1630', sign: '揺' } }, FINGER = 38, LIFE = 900, RISE = 44, SIZE = 34;
 // Where the sign starts beside a finger: above it, or at its right where there is no room above.
 export const signAt = (x, y, r = 18) => y > FINGER + 2 * r + 8 ? [x, y - FINGER - r + 4] : [x + FINGER + r - 4, y];
 const shown = new Map(); let signs = [];      // shown: which bend of each hand or string has had its sign already
-export function showHands(o, A, { ms, gap, ring, font, calm, hands = [], free = false }) {
+export function showHands(o, A, { ms, gap, ring, font, calm, hands = [], signs: named = false }) {
   const near = s => { const least = A.W * .28; let q = A.at(s, A.headX + A.L[s] + .05); if (q[0] < least) q = [least, A.at(s, A.alongAt(least))[1]]; return [q[0], Math.max(SIZE * .7, q[1] - gap * .5)]; }, seen = new Set();
   const once = (key, bend, kind, s, x, y) => { seen.add(key); if (shown.get(key) === bend) return; shown.set(key, bend); signs.push({ kind, t: ms, at: x === undefined ? near(s) : signAt(x, y) }); };
   A.push.forEach((bend, s) => {
-    const v = bend || A.sway[s]; if (!v) return; const kind = !bend ? 'sway' : v < 0 ? 'pull' : 'push', k = calm ? 1 : Math.min(1, Math.max(0, ms - Math.abs(v)) / 130) * (bend ? 1 : .7 + .3 * Math.sin((ms - v) * Math.PI / 100)) /* a string that sways glows by turns */, a = A.at(s, ring), b = A.at(s, A.free(s)), far = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;      // the glow ends at the right edge of the bridge, its round end included
-    for (const [c, w, t] of [[COLOUR[kind].fill, 9, .38], ['#fffbe9', 2.5, .95]]) { o.globalAlpha = t * k; o.strokeStyle = c; o.lineWidth = w; o.lineCap = 'round'; o.beginPath(); o.moveTo(...a); o.lineTo(b[0] + (a[0] - b[0]) * w / 2 / far, b[1] + (a[1] - b[1]) * w / 2 / far); o.stroke(); } o.globalAlpha = 1;
-    if (bend ? !hands.some(h => h.on && h.s === s) : free) /* in songs the pink bar shows the vibrato, and a sign would cover other blossoms */ once(`s${s}`, kind, kind, s);
+    const v = bend || A.sway[s]; if (!v) return; const kind = !bend ? 'sway' : v < 0 ? 'pull' : 'push', k = calm ? 1 : Math.min(1, Math.max(0, ms - Math.abs(v)) / 130) * (bend ? 1 : .7 + .3 * Math.sin((ms - v) * Math.PI / 100)) /* a string that sways glows by turns */;
+    litString(o, A, s, [[COLOUR[kind].fill, 9, .38], ['#fffbe9', 2.5, .95]], { from: ring, k });
+    if (bend ? !hands.some(h => h.on && h.s === s) : named) /* in songs the pink bar shows the vibrato, and a sign would cover other blossoms */ once(`s${s}`, kind, kind, s);
   });
   for (const h of hands) {
     if (h.on || h.ready) once(h.id ?? `s${h.s}`, h.up ?? h.kind, h.kind, h.s, h.x, h.y);

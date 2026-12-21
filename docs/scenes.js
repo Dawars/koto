@@ -35,7 +35,7 @@ export const SHAKE = .45, TIP = .95, RAM = .4;
 export const inTheWay = (L, s, dir) => [1, -1, 2, -2].map(d => s + d).filter(k => { const gap = (L[k] - L[s]) * dir; return gap > 0 && gap < (Math.abs(k - s) === 1 ? .066 : .03); });
 export { leanAt } from './loose.js'; import { flight } from './mishaps.js';
 
-export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, touch, calm, cheerRun }) {
+export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, touch, calm, cheerRun, ring, strike: pl, letAllGo }) {      // ring, pl, letAllGo: a string sounds and is let go as on every other screen
   let gl = createLoose(stage.plain);
   const me = { id: null, slow: 1, tour: false, style: 'square' }, send = m => sound.later(m), right = () => [...st.L], late = () => { const c = sound.ctx; return 1000 * ((c?.outputLatency || c?.baseLatency || 0) + st.lag); };
   let rests = new Map(), due = [], L = [], place = null, hands = [], marks = [], fallen = new Map(), wobble = new Map(), drag = null, pick = null, off = null, look = { yaw: .5, pitch: .5, spin: 0 }, aim = null, T = null;
@@ -57,7 +57,7 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
   const ended = turn => { if (me.tour) { const i = SCENES.findIndex(s => s.id === me.id); later(() => { if (i + 1 < SCENES.length) open(SCENES[i + 1].id); else { me.tour = false; open(SCENES[0].id, false); } }, .9); } else your(turn); };
 
   // ---- opening and closing ----
-  function reset() { clear(); me.song = null; stage.heat = 1; release(); send({ type: 'silence' }); for (const s of fallen.keys()) send({ type: 'stand', s, L: st.L[s] }); fallen.clear(); wobble.clear(); hidden.gone.clear(); hidden.down.clear(); hands = []; marks = []; off?.stop(); off = swipe = null; rests.clear(); drag = pick = aim = null; tune(strings); L = right(); place = sharing(L, right()); }
+  function reset() { clear(); me.song = null; stage.heat = 1; letAllGo(); marks = []; led(0); send({ type: 'silence' }); for (const s of fallen.keys()) send({ type: 'stand', s, L: st.L[s] }); fallen.clear(); wobble.clear(); hidden.gone.clear(); hidden.down.clear(); hands = []; off?.stop(); off = swipe = null; rests.clear(); drag = pick = aim = null; tune(strings); L = right(); place = sharing(L, right()); }
   function open(id, play = true) {
     const was = me.id; T = SCENES.find(s => s.id === id) ?? SCENES[0]; id = me.id = T.id; reset(); stage.part = T.part; box.classList.toggle('slim', T.group === 'Long runs'); if (was === null || !['part', 'play'].includes(stage.name)) { box.hidden = false; show(); } say('');
     for (const k in B) B[k].setAttribute('aria-pressed', k === id); choose.value = id; title.replaceChildren(T.name, ' ', Object.assign(el('small', T.kanji), { lang: 'ja' })); about.textContent = T.text ?? TEXT[id]; buttons(); me.may = T.may ?? ''; clear_(was === null || calm());
@@ -88,19 +88,17 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
   function lift(id) { for (const [s, r] of rests) if (r.id === id && !r.up) { r.up = performance.now(); send({ type: 'lift', s }); wake(); } }
   function chime(s) { const r = rests.get(s), still = r && !r.up; hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; pl(s, .75, still ? { touch: .5 } : {}); if (still) { r.up = performance.now() + 90; say('The harmonic. The left hand leaves as soon as it sings.'); } }
   function demo() { T.demo.forEach((s, i) => later(() => perform(s, .7, .16), i * (T.gap ?? .62))); later(() => ended(T.turn), T.demo.length * (T.gap ?? .62) + .5); }
-  me.strum = (s, vel) => { release(); if (me.id === 'tsume') { send({ type: 'pluck', s, vel: .7, opt: pick.at === 'hand' ? {} : THUMB }); ring(s); return true; } if (T.group === 'Long runs' || ['bridge', 'flight', 'model'].includes(me.id)) { send({ type: 'pluck', s, vel: .6, opt: off ? THUMB : {} }); ring(s); return true; } halt(); if (T.id === 'touch') { chime(s); return true; } if (T.once) { hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; return false; } if (T.may) { if (T.hand === 'pluck') { hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; marks = []; } return false; } perform(s, vel); return true; };
-  const ring = s => { stage.shake[s] = performance.now(); wake(); };
+  me.strum = (s, vel) => { if (me.id === 'tsume') { pl(s, .7, pick.at === 'hand' ? {} : THUMB); return true; } if (T.group === 'Long runs' || ['bridge', 'flight', 'model'].includes(me.id)) { pl(s, .6, off ? THUMB : {}); return true; } halt(); if (T.id === 'touch') { chime(s); return true; } if (T.once) { hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; return false; } if (T.may) { if (T.hand === 'pluck') { hands = [{ kind: 'pluck', s, t0: performance.now() + late() }]; marks = []; } return false; } perform(s, vel); return true; };
 
   // ---- a bridge that falls over ----
   const bridges = () => { stage.lengths([...L]); wake(); }, tell = (s, was) => { if (L[s] !== was) send({ type: 'move', s, L: L[s] }); };
   function fall(s, dir, vel) { if (fallen.has(s)) return; wobble.delete(s); const wait = late(), T0 = performance.now() + wait; fallen.set(s, { dir, t0: T0, up: 0 }); later(() => { if (fallen.has(s)) for (const k of inTheWay(L, s, dir)) fall(k, dir, .85 * vel); }, .03 * me.slow); hidden.gone.add(s); send({ type: 'add', notes: [{ type: 'fall', s, vel, t: Math.max(0, .04 * me.slow - .02) }] }); later(() => { if (!fallen.has(s)) return; hidden.down.add(s); bridges(); ring(s); stage.burst(s, 'missed', ['Boom!', 'Gotón!', 'Clonk!'][s % 3], GEOM.headX + L[s]); }, (.04 * me.slow) + wait / 1000); bridges(); }
-  function rise(s) { const f = fallen.get(s); if (!f || f.up) return; f.up = performance.now(); hidden.down.delete(s); send({ type: 'stand', s, L: L[s] }); bridges(); later(() => { fallen.delete(s); hidden.gone.delete(s); bridges(); send({ type: 'pluck', s, vel: .5, opt: {} }); ring(s); }, .3); }
+  function rise(s) { const f = fallen.get(s); if (!f || f.up) return; f.up = performance.now(); hidden.down.delete(s); send({ type: 'stand', s, L: L[s] }); bridges(); later(() => { fallen.delete(s); hidden.gone.delete(s); bridges(); pl(s, .5); }, .3); }
   function slide(s, x, v, dir) {      // v: how fast the hand goes; true when the bridge has fallen
     const before = [...L]; place(s, x); const hit = L.map((l, j) => j !== s && l !== before[j] && !fallen.has(j) ? j : -1).filter(j => j >= 0); L.forEach((_, j) => tell(j, before[j])); for (const j of hit) if (v > RAM) fall(j, dir, Math.min(1, v / 1.6)); if (v > TIP) { fall(s, dir, Math.min(1, v / 2)); return true; }      // it falls the way it was pushed
     const w = Math.max(0, (v - SHAKE) / (TIP - SHAKE)); if (w) { wobble.set(s, { w, t: performance.now() }); hidden.gone.add(s); } bridges(); return false;
   }
   function glide(s, to, sec, then) { const from = L[s], t0 = performance.now(), step = () => { const u = Math.min(1, (performance.now() - t0) / 1000 / sec), x = from + (to - from) * ease(u), v = Math.abs(to - from) * 6 * u * (1 - u) / sec; if (slide(s, x, v, Math.sign(to - from)) || u >= 1) then?.(); else later(step, .016); }; step(); }
-  const pl = (s, vel = .6, opt = {}) => { send({ type: 'pluck', s, vel, opt }); ring(s); };
   const DEMO = { ...Object.fromEntries(RUNS.map(r => [r.id, () => runs(r.run)])),
     bridge() { const s = 6, home = st.L[s]; say('Slowly: the note glides.'); pl(s); later(() => glide(s, home + .06, 1.1, () => { pl(s); later(() => { say('Faster: it wobbles.'); pl(s); glide(s, home - .015, .16, () => later(() => { say('Too fast!'); glide(s, home + .11, .14, () => { later(() => say('Without its bridge the string is long and slack, so it sounds very low.'), .5); later(() => pl(s), 2.2); later(() => { say('Flicked up again.'); [...fallen.keys()].forEach(rise); }, 4); later(() => { if (L[s] !== home) glide(s, home, .8, () => { pl(s); later(() => ended(TURN.bridge), 1); }); }, 4.9); }); }, .7)); }, .9); }), .5); },
     tsume() { let_go(() => { const tune_ = [7, 8, 9, 7]; say(pick.drop.end === 'off the koto' ? 'It fell off the koto. Now only the bare thumb is left.' : `It lies ${pick.drop.end}. Now only the bare thumb is left.`); tune_.forEach((s, i) => later(() => pl(s, .7, THUMB), .9 + i * .45)); later(() => back(() => { say('With the pick again.'); tune_.forEach((s, i) => later(() => pl(s, .7), .3 + i * .45)); later(() => ended(TURN.tsume), 2.6); }), 3.2); }); },
@@ -152,11 +150,15 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
     if (T?.may === 'zig' || T?.may === 'rub') { if (what === 'up') hands = []; else { halt(); carry(x, y); } } return false;
   };
   const fingersAway = () => false;
-  // holding a string pushes it, only where that is the technique; any finger or key that goes up lets go
-  let held = null; const release = () => { if (!held) return; clearTimeout(held.id); if (held.on) press(held.s, 0); held = null; }, press = (s, semis) => { send({ type: 'press', s, semis, time: .07 }); stage.push[s] = semis ? performance.now() : 0; wake(); };
-  me.hold = s => { release(); if (me.id !== 'push') return; const h = held = { s, on: false }; h.id = setTimeout(() => { h.on = true; press(s, 2); }, 300); }; for (const t of ['pointerup', 'pointercancel', 'keyup', 'blur']) addEventListener(t, release, true);
   me.perform = perform; me.allows = k => me.id !== null && (me.may ?? '').includes(k);
   me.across = () => !!T && T.id !== 'model';
+
+  // A technique of the left hand that the koto shows by itself bends its string like the player's own hand: with the light and the sign of songs and free play (left-show.js). since: when each string was bent, up (1) or down (-1)
+  const BENDING = ['push', 'before', 'dip', 'pull'], since = new Map(), at = (m, a) => { const i = m.curve.findLastIndex(q => q[0] <= a); return m.start + (i < 0 ? 0 : m.curve[i][1]); };
+  function led(ms) {
+    const now = new Map(); for (const m of marks) { const a = (ms - m.t0) / 1000; if (a < (m.start ? -.1 : 0) || a > (m.curve.at(-1)?.[0] ?? 1) + .1) continue; if (m.kind === 'sway') { if (a >= m.curve[0][0]) now.set(m.s, 'sway'); } else if (BENDING.includes(m.kind)) { const v = at(m, a); if (Math.abs(v) > .15) now.set(m.s, Math.sign(v)); } }
+    for (const s of since.keys()) if (!now.has(s)) { since.delete(s); stage.push[s] = stage.sway[s] = 0; } for (const [s, way] of now) if (since.get(s) !== way) { since.set(s, way); if (way === 'sway') stage.sway[s] = ms; else stage.push[s] = way * ms; }
+  }
 
   // ---- one picture ----
   const orbit = () => { const d = .30, e = [0, -d, 0], f = 1 / Math.tan(.2), N = .05, R = 3, A = stage.W / stage.H; return { e, m: [f / A, 0, 0, 0, 0, 0, R / (R - N), 1, 0, f, 0, 0, 0, 0, -N * R / (R - N) + d * R / (R - N), d] }; };
@@ -174,9 +176,9 @@ export function scenes({ st, stage, sound, el, say, strings, tune, show, wake, t
     // the left hand, or a bare finger, as a round sign on the string
     const sign = (s, x, glyph, deep, fade = 1) => { const [u, v] = A.at(s, x), r = Math.max(13, A.look.s * GEOM.stringPitch * .75); o.globalAlpha = fade; o.lineWidth = 3; o.strokeStyle = '#7d1630'; o.fillStyle = '#ffd45e'; o.beginPath(); o.arc(u, v - r * .9 * (1 - deep), r, 0, 7); o.fill(); o.stroke(); o.fillStyle = '#4a1020'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.font = `700 ${Math.round(r * 1.1)}px ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif`; o.fillText(glyph, u, v - r * .9 * (1 - deep) + 1); o.globalAlpha = 1; };
     for (const h of hands) if (h.kind === 'skin') { const a = (ms - h.t0) / 1000; if (a > -.15 && a < .8) sign(h.s, GEOM.headX + PLACE, '指', a < 0 ? 1 + a / .15 : 1 - ease(a / .2), Math.min(1, (.8 - a) * 5)); }
-    stage.push.forEach((t, s) => { if (t) sign(s, GEOM.headX + L[s] + .06, '押', ease((ms - t) / 100)); });
     for (const [s, r] of rests) { const a = (ms - r.t0) / 1000, b = r.up ? (ms - r.up) / 250 : 0; if (b > 1) { rests.delete(s); continue; } sign(s, GEOM.headX + L[s] / 2, '触', (a < 0 ? 0 : ease(a / .04)) * (1 - ease(b)), b > 0 ? 1 - b : 1); }
-    for (const m of marks) { const a = (ms - m.t0) / 1000, long = m.kind === 'harmonic' ? .5 : m.kind === 'lefty' ? .6 : Math.max(1.2, (m.curve.at(-1)?.[0] ?? 1) + .25); if (a > long || a < -.4) continue; const i = m.curve.findLastIndex(q => q[0] <= a), v = m.start + (i < 0 ? 0 : m.curve[i][1]), fade = Math.min(1, (long - a) * 6, (a + .4) * 8), pulled = m.kind === 'pull' ? Math.abs(v) * .02 : 0; sign(m.s, GEOM.headX + (m.kind === 'harmonic' ? L[m.s] / 2 : m.kind === 'lefty' ? FINGER.pluckPos : L[m.s] + .06 - pulled), m.glyph, m.kind === 'harmonic' ? (a < .06 ? 1 : 1 - ease((a - .06) / .2)) : m.kind === 'lefty' ? (a < 0 ? 1 : 1 - ease(a / .2)) : m.kind === 'pull' ? 1 : Math.min(1, v / (m.kind === 'sway' ? .9 : 1.8)), fade); }
+    led(ms);
+    for (const m of marks) { if (m.kind !== 'harmonic' && m.kind !== 'lefty') continue; const a = (ms - m.t0) / 1000, harmonic = m.kind === 'harmonic', long = harmonic ? .5 : .6; if (a > long || a < -.4) continue; const fade = Math.min(1, (long - a) * 6, (a + .4) * 8); sign(m.s, GEOM.headX + (harmonic ? L[m.s] / 2 : FINGER.pluckPos), m.glyph, harmonic ? (a < .06 ? 1 : 1 - ease((a - .06) / .2)) : a < 0 ? 1 : 1 - ease(a / .2), fade); }
   };
   me.seen = { get ways() { return [...fallen].map(([s, f]) => [s, f.dir]); }, get fallen() { return [...fallen.keys()]; }, get pick() { return pick; }, get L() { return [...L]; }, glide, fall, rise, let_go, back, get hands() { return hands; } };
   return me;

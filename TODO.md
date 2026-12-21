@@ -51,7 +51,14 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] If so, muting becomes a technique of its own near the start, right after the slide: seal, card, exercise and a place in a song (plan, section 3)
 - [x] In free play a string is plucked only right of its white ring; on the ring and left of it a touch mutes it, for short notes (staccato). In songs a touch plucks only near the rings, as before
 - [ ] Try the muting on a phone: do thumbs that pluck far from the rings now mute by mistake? On Easy it starts only when the left hand is the player's (from Usagi on, or after three songs)
-- [x] The border between the two hands: no longer the middle of the screen, but a slanted line from the bridge of string 13 to the upper left corner. Strings 1 to 4 are not pushed, so they need no room there
+- [x] The border between the two hands: no longer the middle of the screen, but a smooth curve from the upper left corner to the bridge of string 13, with more room to push strings 5 to 8. Strings 1 to 4 are not pushed, so they need no room there
+- [x] One way to play, bend and draw a string on every screen (`docs/strings.js`, `docs/left-show.js`)
+- [x] A slide along the places for harmonics and muting stops every string it crosses
+- [x] Loudness: the notes of the koto, wrong taps and free notes follow the tune and its p and f (`docs/dynamics.js`)
+- [ ] p and f for more songs. Only "Sakura, long" has marks; all others are mf throughout. Kōjō no Tsuki first
+- [ ] Listen on a phone: are the blossoms clearly in front of the koto's own notes now, and are p and f in "Sakura, long" strong enough?
+- [ ] Try on an iPhone with Screen Distance on: does "iPhone Is Too Close" pause the song (`docs/away.js`)? Built from the signs a page may get, not confirmed
+- [ ] Try the curved border on a phone: enough room to push strings 5 to 8, and no harmonic or mute caught by mistake?
 - [ ] Which strings may be pushed and pulled? Not 1 to 4 (the user, 21 December 2026). Beyond string 6 or 7 it is rare and difficult on a real koto. The user looks into it. Today pushes go up to string 10 (`HARD` in `docs/game-core.js`), and "Sakura, long" has one pull on string 11
 - [ ] Does free play sound better than songs on a phone? The user thought so, then doubted it (21 December 2026). Measured on the computer: same engine, same commands, the same ten notes of Sakura at most 1.6 dB apart. A busy phone calculates fewer resonances until the page is loaded again: under 1 dB in every band even at the fewest (60), the last seconds of the ringing up to 2.5 dB softer. Below that it changes to stored notes, where strings no longer ring along. If it comes up again: settings, "Show graphics and sound details", and compare the sound line in a song and in free play. Also to try: a finger left of the rings mutes the string, and in songs that area is wider
 - [x] A long press sways (vibrato), on the pink notes and in free play on any string (`swaying` in `docs/left-hand.js`)

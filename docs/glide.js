@@ -1,3 +1,4 @@
+import { crossed } from './strings.js';
 // Glissandi in songs where nobody asked for one: a finger that runs across the strings, or keys pressed one after the other. play.js makes the sound; here is what it costs.
 // A tap that catches nothing is a wrong tap. The first strings of a glissando look just like one, so such a tap waits a moment: when the hand runs on, it was none. A glissando is free, and may start on a blossom or end on one. One that runs over a blossom and further than the string beside it counts as one wrong tap, or a hand that sweeps back and forth would catch the whole song.
 export const SETTLE = 250, KEYS = 160, RUN = 3;      // ms a tap waits; ms from key to key; so many keys in a row are a glissando (a finger shows it by moving)
@@ -18,4 +19,19 @@ export function createGlide({ stray, clock = () => performance.now() }) {      /
     clear() { [...hands.keys()].forEach(A.up); },
   };
   return A;
+}
+// The silent glissando: a hand that touches the strings, left of where they are plucked, runs on across them and stops every string it meets, in songs and in free play. A finger that only rolls a little stays on its string.
+// lay(id, s, x, all): the finger lies on string s and stops it. on(id, s, moved): it lies there now; play.js looks whether a white blossom waits there. gap(x): from string to string, in points.
+export function wiping({ stage, lay, on, gap }) {
+  const hands = new Map();      // y: where it was, s: its string, run: it is on its way
+  return {
+    down(id, s, y) { hands.set(id, { s, y, run: false }); },
+    // True when this finger is one of these hands.
+    to(id, x, y) {
+      const h = hands.get(id); if (!h) return false; if (!h.run && Math.abs(y - h.y) < Math.max(14, .8 * gap(x))) return true;
+      const hit = crossed(stage, x, h.y, y).filter(s => s !== h.s); if (!hit.length) { if (h.run) h.y = y; return true; }
+      if (!h.run) { h.run = true; lay(id, h.s, x, true); } h.y = y; for (const s of hit) lay(id, s, x, true); h.s = hit.at(-1); on(id, h.s); return true;
+    },
+    up(id) { hands.delete(id); }, clear() { hands.clear(); },
+  };
 }

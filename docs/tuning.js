@@ -1,8 +1,8 @@
 // Tuning before a song: one bridge after another stands wrong, and the player slides it until the string is right, as koto players do before every piece.
 // The feedback works like a strobe tuner: a row of blossoms drifts one way when the string is too low, the other way when it is too high, and stands still when it is in tune.
 // Bridges cannot pass through each other: one is 17 mm deep and its feet stand 49 mm apart, so with strings 17.5 mm apart it meets the bridges of the next two strings on either side. Pushed against one, it shoves it along and out of tune.
-import { GEOM } from './koto-model.js'; import { t as tr, tw as trw } from './texts.js';
-const DEPTH = .017, REACH = 2;
+import { GEOM } from './koto-model.js'; import { JI } from './ji.js'; import { litString } from './left-show.js'; import { t as tr, tw as trw } from './texts.js';
+const REACH = 2;
 const OFF = { easy: 10, normal: 7, full: 5 }, EAR = { easy: 20, normal: 15, full: 10 }, COUNT = { easy: 3, normal: 4, full: 6 };      // cents that still count as in tune, with the tuner and without it; strings to tune
 // How much the game helps. It fades slowly, and the ears get their work before the eyes lose theirs:
 // 'full': a gold ring where the bridge belongs, drifting blossoms, an arrow, a bar from too low to too high, gold when right, and the game itself says when the string is in tune.
@@ -16,7 +16,7 @@ export const partner = (midi, s, busy = []) => { for (const [gap, still] of [[12
 // How bridges share the board: gives place(j, x), which moves bridge j to length x, and everything in its way with it, and returns how far it got: the ends of the koto stop the whole row. L changes; right: their usual places, which tell who stands on which side.
 export const sharing = (L, right) => function place(j, x, way = Math.sign(x - L[j])) {
   x = Math.min(GEOM.maxL, Math.max(GEOM.minL, x)); if (!way) return x;
-  for (let k = Math.max(0, j - REACH); k <= Math.min(12, j + REACH); k++) { const far = (right[k] - right[j]) * way; if (k === j || far <= 0) continue; const room = Math.min(DEPTH, .9 * far), to = x + way * room; if ((to - L[k]) * way > 1e-9) x = place(k, to, way) - way * room; }
+  for (let k = Math.max(0, j - REACH); k <= Math.min(12, j + REACH); k++) { const far = (right[k] - right[j]) * way; if (k === j || far <= 0) continue; const room = Math.min(JI.depth, .9 * far), to = x + way * room; if ((to - L[k]) * way > 1e-9) x = place(k, to, way) - way * room; }
   L[j] = x; return x;
 };
 // count: how many strings stand wrong (the level decides otherwise). only: which ones may. words: { start, moved } instead of the usual first hint, and a second one once the bridge has moved.
@@ -57,9 +57,9 @@ export function tuning({ c, level, right, stage, sound, say, pluck, done, calm, 
       L.forEach((v, j) => { if (j === s) return; const h = hit.get(j), age = h ? (ms - h.t) / 550 : 9, bad = tells(help) && Math.abs(off(j)) > tol; if (!bad && age > 1) return; const [x, y] = A.at(j, GEOM.headX + v), q = Math.max(16, A.look.s * .026); o.fillStyle = '#fff7ee'; o.strokeStyle = '#d8342c'; if (bad) { o.beginPath(); o.arc(x, y - 13, 6.5, 0, 7); o.fill(); o.fillStyle = '#d8342c'; o.beginPath(); o.arc(x, y - 13, 4.5, 0, 7); o.fill(); } if (age < 1) { o.globalAlpha = 1 - Math.max(0, age); o.lineWidth = 4; o.beginPath(); o.ellipse(x, y + q * .4, q * (1 + (calm ? 0 : .35 * age)), q * 1.15 * (1 + (calm ? 0 : .35 * age)), 0, 0, 7); o.stroke(); o.globalAlpha = 1; } });
       risk?.draw(o, A, ms); if (risk?.down) return;      // a bridge lies there: nothing else to look at
       // the string and its bridge
-      const [x, y] = A.at(s, GEOM.headX + L[s]), [x0, y0] = A.at(s, GEOM.headX), col = gold ? '#ffd45e' : '#fff7ee', far = Math.max(18, A.look.s * .030); o.lineCap = 'round'; o.strokeStyle = col; o.globalAlpha = .9; o.lineWidth = 4; o.beginPath(); o.moveTo(x0, y0); o.lineTo(x, y); o.stroke(); o.globalAlpha = 1;
+      const [x, y] = A.at(s, GEOM.headX + L[s]), col = gold ? '#ffd45e' : '#fff7ee', far = Math.max(18, A.look.s * .030); litString(o, A, s, [[col, 4, .9]], { L: L[s] });
       o.lineWidth = 4; o.strokeStyle = 'rgba(38,16,40,.75)'; for (const pass of [0, 1]) { if (pass) { o.lineWidth = 2.4; o.strokeStyle = col; } o.beginPath(); o.ellipse(x, y + far * .35, far, far * 1.15, 0, 0, 7); o.stroke(); if (!good && full) { const d = cents < 0 ? 1 : -1, a = x + d * (far + 12), b = a + d * 34; o.beginPath(); o.moveTo(a, y); o.lineTo(b, y); o.moveTo(b - d * 11, y - 9); o.lineTo(b, y); o.lineTo(b - d * 11, y + 9); o.stroke(); } }
-      if (mate) { const [mx, my] = A.at(mate.k, GEOM.headX), [nx, ny] = A.at(mate.k, GEOM.headX + right[mate.k]); o.globalAlpha = .55; o.strokeStyle = '#fff7ee'; o.lineWidth = 3; o.setLineDash([3, 7]); o.beginPath(); o.moveTo(mx, my); o.lineTo(nx, ny); o.stroke(); o.setLineDash([]); o.globalAlpha = 1; }      // the string to compare with, dotted
+      if (mate) litString(o, A, mate.k, [['#fff7ee', 3, .55]], { L: right[mate.k], dash: [3, 7] });      // the string to compare with, dotted
       if (lvl === 'ear') return;      // nothing but the koto
       if ((level === 'easy' || help === 'full') && !good && full) { const [tx, ty] = A.at(s, GEOM.headX + right[s]); o.globalAlpha = .55 + .3 * Math.sin(ms / 260); o.setLineDash([5, 6]); o.strokeStyle = '#ffd45e'; o.lineWidth = 2.4; o.beginPath(); o.ellipse(tx, ty + far * .35, far, far * 1.15, 0, 0, 7); o.stroke(); o.setLineDash([]); o.globalAlpha = 1; }
       // the tuner
