@@ -121,6 +121,15 @@ With `calibration/detect.mjs` and `calibration/timing.py`: measured on 90 s of e
 - **Pace over a piece:** from one stretch of ten notes to the next the usual gap changes by a median 15% (this includes changes of rhythm). Rokudan speeds up about fourfold from start to end, the slow-fast shape called jo-ha-kyū (序破急): the usual gap falls from 1.6 s to 0.35 s.
 - **The technique clips** (knowledge base, Hasegawa Aiko) are slow demonstrations with seconds between strokes, so they show how a figure is played, not its rhythm in a piece. Two patterns can be read: *kororin* is one long note, then two quick ones about 0.19 s apart; in *sārarin* the repeated string starts at about 70 ms per stroke and slows to 0.3-0.4 s before the run (the onsets of that scrape are uncertain).
 
+## Why real playing sounds fuller (2026-12-21)
+
+The simulated koto played the notes the detector found in 30 playlist performances, 90 s each, with the strings tuned as found, and was measured like the recordings.
+
+- **Ringing between notes:** with the room on, the simulated koto matches the recordings: 0.5 s after a note -7.9 dB against -8.3, and the quietest moments of every 3 s are as loud (-13.4 dB against -12.2 below the loudest). Without the room it is 2 dB thinner at 0.5 s.
+- **Strings that ring along:** strings that share an overtone with the plucked note stand out of their surroundings by about 1 dB, the same in recordings and simulation. Unrelated strings are about 1.4 dB stronger in the recordings, which may also be older notes or noise.
+- **More notes:** real performances play about 5 notes a second, and about 7.5 notes have started in the last 1.5 s. The game's songs have 1.1-4.2 notes a second (median about 2.9), and 1.7-6.5 notes from the last 1.5 s. So the main difference found is how much music there is, not how the koto rings.
+- Not tested: studio reverb, several kotos, and the short videos the user means; none of the 30 playlist videos is shorter than 100 s.
+
 ## How long tones ring (2026-12-20)
 All fits above used only the first 0.3-0.6 s of a note. Now 409 lone tones from 20 recordings were followed until the next note, 1-6 s later. Up to 0.4 s the koto faded like them, after that too fast: the lowest partial by 14-17 dB/s, on recordings by 9-11.
 
