@@ -1,7 +1,7 @@
 // The songs that come after the menu works (play.js), so that the first page stays small: concert pieces for two kotos, our own arrangements of old tunes, and two pieces of the piece player.
 // Koto 1 is the player's part. Koto 2 accompanies on a second instrument with its own tuning (partner, at the end of this file).
 // Every note here was written for this game from the bare tunes; no arrangement, recording or score of anyone else was used.
-import { SONGS, TUNE, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js'; import { express } from './expression.js'; import { CLASSICS } from './classics.js';
+import { SONGS, TUNE, FLOORS, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { feel } from './feel.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js'; import { express } from './expression.js'; import { CLASSICS } from './classics.js';
 // ---- how a part is written ----
 // Bars are separated by |, notes by commas: "F#4 .5" is a note of half a beat, "r 1" a rest, "s1 2" string 1 whatever it is tuned to.
 // "B3+B4 1" two strings at once. "B4° 1" a harmonic. "F4^1 2" a push (押): plucked, then pressed up one half tone half way through ("F4^1@.5 2": after half a beat; "F#4^1@1 1 3": the pushed note is held for three beats, into the next bar). "F#4v1 1" a pull (ヒ): it sinks one half tone and comes back.
@@ -220,3 +220,5 @@ export function partner({ st, sound, loud, touch = false }) {
 if (['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) await import('./test-levels.js').then(m => m.addTests()).catch(() => {});
 // Every song, ours and these, gets the time, loudness and vibrato a person would give it (expression.js); ?strict=1 plays them as written.
 SONGS.forEach(express);
+// Then the unevenness of a player's hands (feel.js), on the time expression.js made. A song for one koto gets it in chart (game-core.js); here both kotos of a duet get it by one map of time, so they stay together.
+for (const p of SONGS) if (p.second && !p.played) { feel([p.notes, p.second.notes], { id: p.id, quarter: p.quarter, pitch: (n, part) => (part ? p.second : p).tuning.strings[n.s], floors: FLOORS }); prepare(p.second); }

@@ -4,12 +4,13 @@
 // - Time: towards the end of a phrase the music holds back (ritardando) on its longer notes, and the time it takes is the breath before the next phrase. The last phrase slows down most. A song grows by one or two hundredths. The blossoms move with the notes, so the player follows the same time.
 // - Loudness, in dB, because that is how it is heard (the koto sounds twice as strong, +6 dB, at twice the `v`): each phrase starts softly, swells towards its middle and lands softly. The whole song grows too: its loudest phrase comes after about two thirds. Higher notes stand out a little, notes under the tune stay under it, and no two strokes are quite the same.
 // - Vibrato (揺り色, yuri): on a held note the left hand pushes the string behind the bridge soon after the pluck, first by a good half tone, then less each time, and is still after four pushes. Measured on a clip of a player of the Sawai school (B flat 4: +114, +68, +48, +28 cents, 4.9 times a second, the first at its top 0.26 s after the pluck). One note of one player: another recording shakes by only 10 cents. Pushes, pulls, harmonics, tremolos and slides are left as they are.
+// The small unevenness of a player's hands comes on top of this: feel.js, in chart (game-core.js), and for duets in duets.js.
 // ?strict=1 in the address plays every song as written, to compare.
-import { prepare } from './note-events.js'; import { TUNE } from './game-core.js';
+import { prepare } from './note-events.js'; import { TUNE } from './game-core.js'; import { STRICT } from './feel.js';
 export const EXPR = { hold: .25, last: .6, wide: .45,
   swell: 9, top: 4, song: 5, height: 1.5, land: -2.5, close: -5, under: -2, vary: .8,      // dB: how much a phrase grows, how far its middle lies above the written loudness, how much the song grows, ...
   depth: 1.33, fall: .62, rest: .22, rate: 4.9, after: .15, times: 4 };      // semitones: the pushes are so short that a pitch meter shows less, about +110, +70, +45, +30 cents
-export const STRICT = /[?&]strict=1(&|$)/.test(globalThis.location?.search ?? '');
+export { STRICT };
 const own = n => n.tech !== 'rub' && n.tech !== 'tremolo' && n.tech !== 'slide', luck = (t, k) => { let h = Math.imul(Math.round(t * 1000) + 7, 0x9e3779b1) ^ Math.imul(k + 3, 0x85ebca6b); h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h ^= h >>> 13; return (h >>> 0) / 4294967296 * 2 - 1; };
 // The phrases of a song: [{ a, z, b }] with its first and last tune note and where the next phrase starts. A phrase ends where the tune waits clearly longer than it usually does, and lasts at least five and a half beats (2.2 s at the least); one longer than sixteen beats is cut at its longest wait. Parts of a piece (p.starts) always begin a phrase.
 export function phrases(p) {
