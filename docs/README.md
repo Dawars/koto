@@ -129,6 +129,45 @@ With `calibration/detect.mjs` and `calibration/timing.py`: measured on 90 s of e
 
 **In the game (`feel.js`).** The songs stay as written; `chart` times them when they are set up for playing, the same way every time and on every level. Each moment is a little early or late, 2:1 is softened, the pace wanders slowly around the beat, and the strings of a chord are spread. Measured like the recordings: even gaps are uneven by 0.033 (recordings 0.037), 2:1 is 0.656 (0.65), octave pairs are 1 ms apart and neighbouring strings 13 ms. A moment is typically 60 ms from its written time, at most 350 ms. Both kotos of a duet follow one map. Which notes the player gets is decided in written time, and no gap that a level needs is played shorter (`FLOORS`). Not used: the quick notes before a note, which would be new notes, and speeding up over a piece. Challenge links made before this compare only the points: the game says that the song has changed.
 
+## Techniques in real playing (2026-12-21)
+
+With `calibration/detect_whole.mjs`, `note_sound.py`, `figures.py` and `figures_table.py`. The note detector ran over whole recordings: 299 short videos of one player (pop covers), the 30 playlist performances, 7 classical ones (Rokudan by six players, Midare once), and 90 s each of 60 other performances. Every note then got its onset to 1 ms, its level, the centre of its overtones and the click of the pick against the tone, each compared with what is usual for its string in that stretch. Figures are found from the strings alone: one string again, two strings at once, three strings in a row, a thick moment twice and then a string 4-5 nearer. The archive's technique clips (one player, one take each) show the named strokes.
+
+| | Classical | Short videos | Playlist | Others |
+|---|---|---|---|---|
+| Minutes measured | 56 | 182 | 162 | 82 |
+| Notes a second | 3.0 | 4.9 | 5.6 | 4.7 |
+| Octave pairs a minute | 1.1 | 3.4 | 5.0 | 3.6 |
+| ... their two strings apart | 1 ms | 1 ms | 2 ms | 2 ms |
+| Pairs of neighbouring strings a minute | 2.4 | 6.1 | 7.5 | 5.6 |
+| ... apart | 4 ms | 5 ms | 12 ms | 12 ms |
+| One string again within 0.25 s, a minute | 1.0 | 2.8 | 4.8 | 2.5 |
+| ... second stroke against the first | +0.7 dB | +0.4 dB | 0.0 dB | +0.6 dB |
+| One string three times or more, a minute | 0.2 | 0.9 | 1.2 | 0.3 |
+| ... time between strokes | 129 ms | 207 ms | 173 ms | 209 ms |
+| Three strings in a row away from the player, a minute | 2.0 | 1.5 | 0.9 | 1.2 |
+| ... long, then two quick | 27% | 7% | 4% | 13% |
+| ... even | 44% | 42% | 50% | 46% |
+
+**Timing of the figures**
+- **Sha-sha-ten (割り爪).** Straight short-short-long, 1:1:2. In the ten clean cases from Rokudan the two gaps are equal (median share 0.50, seven within 45-55%), each half of the gap before and after: for example 0.85, 0.85, then 1.67 s; 0.37, 0.37, 0.76; 0.46, 0.44, 0.87. The archive's slow demonstration: 0.86 and 1.00 s. Two neighbouring strings played together are 4 ms apart in the classical recordings.
+- **Kōrorin.** Not three even notes and not a dotted rhythm: a long first note, then the second only about 150 ms before the third, at any pace. Four of the six Rokudan players: 129, 150, 150 and 160 ms, while the first note lasts 0.6 to 1.2 s. That second note is also much softer, 2 to 15 dB below what is usual for its string (median 6). The archive clip: 0.19 s and 12 dB. One player plays it on the beat (0.41 s, not softer) and one much faster (0.06 s). In pop covers the figure hardly occurs: three strings in a row are even there.
+- **Sha-ten (かき爪), shan (合せ爪):** nothing special. The thumb note comes one usual gap after the pair; an octave pair is together within 1-2 ms and is not followed by a longer wait than a single note.
+- **One string again and again:** 130 to 210 ms between strokes, even (about 10% difference from stroke to stroke). The dragging weak strokes that Miki describes for the *kinuta* rhythm did not show: too few long chains to tell.
+
+**When they are used**
+- Classical pieces have 3 notes a second, few pairs, and the old figures. Pop covers have 5 or more notes a second, three to five times as many octave pairs, two to five times as many quick repeats of one string, and almost no kōrorin or sha-sha-ten.
+- **One string twice: up and down stroke?** Sound does not show it. In the teaching clips the scoop (スクイ爪) is 2 to 6 dB softer than the stroke before it (five pairs), and in four of the five it has more click against the tone (about 4 dB), while the middle finger twice (トトン) is equal. In real playing the second of two quick strokes is as loud as the first in all four groups, three strokes do not go loud-soft-loud (0.75 to 1.08, where 0.75 means no alternation), and the click is the same. So players either even the scoop out or use it less than the name of the technique suggests; these recordings cannot say which.
+- Looked at by eye in the one video filmed from above (Rokudan, 55 pictures a second): on the nearest string, repeated 70 to 150 ms apart, the thumb goes back and forth across the string; two notes 187 ms apart on string 6 are two strokes in the same direction with the thumb returning in between. Three places only. The short videos are filmed from the tail, too far to see the pick.
+
+**How they sound**
+- Thumb and middle finger on the same string (teaching clips, D4): within 2 dB, same overtones. Not a different sound.
+- A quick note (after less than a third of the usual gap) is about 1 dB softer and a little duller. A note after a pause is not accented. A note in a chord sounds like the same string alone (within 1 dB).
+- In an octave pair neither string is brought out: against what is usual for each, the nearer one (thumb) is 0.5 to 0.8 dB below the farther one.
+- So the audible differences found are the scoop in slow teaching, the soft quick note of kōrorin, and the spread of neighbouring strings (4-5 ms in classical playing and with this one player, 12 ms in the mixed groups).
+
+**Limits.** The detector hears too many notes in chords (40-45% of all moments have more than one string, too many for Rokudan), so pairs a minute are upper bounds, and sha-sha-ten is found far too rarely (the semitone pair of strings 3 and 4 is hard for it): its timing stands on ten cases. Not measured across the recordings: sweeps and tremolo (a detector by the clicks of the pick was fooled by the beating of close strings), the left hand (bends are unreliable in dense music), and which finger played. Nothing of this is in the game yet.
+
 ## Why real playing sounds fuller (2026-12-21)
 
 The simulated koto played the notes the detector found in 30 playlist performances, 90 s each, with the strings tuned as found, and was measured like the recordings.

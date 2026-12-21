@@ -1,0 +1,7 @@
+// node calibration/detect_whole.mjs out_dir a.wav ...: the note detector on each whole file, in pieces of 120 s (each with its own tuning), notes as json
+const D = new URL('../docs/', import.meta.url).href; const { transcribe } = await import(D + 'transcribe.js'); const { load } = await import(D + 'tools/audio.mjs'); import fs from 'fs'; import { execFileSync } from 'node:child_process';
+const [out, ...files] = process.argv.slice(2), STEP = 120;
+for (const f of files) { const id = f.split('/').pop().replace(/\.[^.]+$/, ''), o = `${out}/${id}.json`; if (fs.existsSync(o)) continue;
+  try { const dur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }), parts = [];
+    for (let a = 0; a < dur - 3; a += STEP) { try { const q = transcribe(load(f, a, Math.min(STEP, dur - a))); parts.push({ from: a, off: q.off, tuning: q.tuning?.strings, notes: q.notes.map(n => ({ t: +(n.t + a).toFixed(4), m: n.m, s: n.s, g: +n.g.toFixed(4), tech: n.tech, start: n.start || 0, curve: n.curve?.length ? n.curve.map(c => [+c[0].toFixed(3), +c[1].toFixed(2)]) : undefined, len: n.len ?? n.dur })) }); } catch (e) { parts.push({ from: a, failed: e.message }); } }
+    fs.writeFileSync(o, JSON.stringify({ dur, parts })); console.log(id, parts.reduce((s, p) => s + (p.notes?.length ?? 0), 0)); } catch (e) { console.log(id, 'failed', e.message); } }
