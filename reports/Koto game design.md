@@ -141,6 +141,29 @@ Later techniques, such as the push before the pluck and vibrato, become rounds o
 - **A friend's challenge** can be played even when its song is still locked, as today.
 - **No region waits for songs that do not exist.** Okinawa does not count until it has some.
 
+**Songs in groups by scale** (from the user, 21 December 2026, not built). The player should practise one scale in several songs before the next one comes, instead of meeting a new scale all the time. Today it is the other way round [C]: each of the first three songs brings a new scale (Sakura, Hotaru no Hikari, Usagi), and the Tokyo and Kantō path has three scales in four songs. All eight come in round 1.
+
+The songs in the game, by scale [C]:
+
+| Scale | Songs |
+|---|---|
+| Hirajōshi | Sakura; "Sakura, long" |
+| Nogijōshi | Hotaru no Hikari, Kagome Kagome, Tetsudō Shōka |
+| Miyako-bushi | Usagi, Edo Lullaby |
+| Skip four and seven | Mushi no Koe, Sōran Bushi |
+| Do re mi | Furusato, Ode to Joy |
+| Miyako-bushi from A | Only Tōryanse |
+| Light and shade | Only Zui Zui Zukkorobashi |
+| Castle minor | Only Kōjō no Tsuki, with its duets |
+
+- **Three scales have one song each.** They need a second one, or they come last. When new songs are chosen, a scale that is short of songs counts as much as a region that is.
+- **The map stays, and the player jumps around on it** (decided by the user, 21 December 2026). The scale decides which songs are next, the region where they stand: a new scale lights up its songs on the map, wherever they are, and the next scale opens when they are played [J]. "Next" then follows the scale and travels to another region, instead of staying in one as today. The price: fewer paths are open side by side.
+- **Small changes to a famous scale belong to that scale** (the user, 21 December 2026). Example: Hirajōshi for the solo Sakura, with one string tuned to C, as far as the user knows. Our Hirajōshi on D has no C [C]; the nearest strings are the B flats and the Ds, each a whole step away [calculated]. Which string it is has to be checked in a source before the piece is built. Such a variant stands in the group of the main scale and shares its seal. Before the song the player moves only the strings that differ, and a line says which [J]. My proposal for the limit: one or two strings; with more it is a scale of its own [J].
+- **None of today's eight scales is such a variant** [calculated]. Compared string by string with Hirajōshi, moved up or down to fit best, Nogijōshi is the closest with 4 strings different; the others differ in 7 to 10. So the rule counts for new pieces, and the three scales with one song each stay on their own.
+- **Techniques fill the gap.** Inside a group the scale stays the same, so something else may be new: a technique, a second string, a faster tune.
+- **Less tuning in between.** The koto is already in the right scale for the next song of the group, so the big tuning belongs to the start of a group.
+- **What else moves with it:** the shared start, the rounds above, and the steps of tuning in section 5, which count scales.
+
 **Where the rounds are still thin.** "All regions again" is only true for rounds 1 and 5 today [C]. Round 2 has nothing in the North and in Kyūshū. Round 3 reaches only Tokyo and Kantō, Kyūshū and the Inland Sea, round 4 only "All of Japan" and the North. The new songs can fill this [J]:
 
 | Round | New songs that would help most |
@@ -538,6 +561,14 @@ Rules for both [J]:
 | 6. Skip four and seven, Mushi no Koe | Changing the scale by ear | Three strings change. Hear the new scale once, then find them |
 | 7. Light and shade, Zui Zui Zukkorobashi | Economy | Four strings with as few plucks as you can. No clock |
 | 8. Castle minor, Kōjō no Tsuki | The whole koto | One tone to start from. The player tunes six strings, the koto does the other seven |
+
+**Crowded bridges, late in the game** (from the user, 21 December 2026, not built). Later tunings start with the bridges standing so close that one has to push another to get to its place. Knocks become likely, and so does a bridge that falls over. That makes tuning harder and more fun. What exists: slow bridges already push each other along, and two hard knocks within two seconds tip one over, from the fourth scale on (section 4) [C]. Details to try [J]:
+
+- **The start is laid out on purpose:** two or three groups of bridges close together, and at least one string whose place lies behind its neighbour's. Today a few strings are only put out of tune by 60 to 150 cents, on Easy rather where there is room [C].
+- **The order becomes a puzzle.** Pushing a neighbour puts its string out of tune too, so it pays to think which bridge goes first.
+- **Fair:** whoever pushes slowly never tips one over. It must always be possible to solve it without a fall, and a fallen bridge still costs only a tap.
+- **When:** not before the player has seen a bridge fall once, and not on Easy. With "Mishaps" off, the crowd stays but nothing falls.
+- **To decide:** from which scale or round on, and whether a falling bridge may take its neighbour along here. Until now the rule is one bridge only, no dominoes.
 
 **How skill counts, without locking anybody out**
 
@@ -1063,6 +1094,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 21 December 2026 | The border is a curve that follows the bridges, with more room to push the upper strings. A slide along the middle mutes every string it crosses. Built |
 | 21 December 2026 | The notes of the koto, wrong taps and free notes follow the tune and its p and f, and are never louder than the blossoms. Built; only "Sakura, long" has marks so far |
 | 21 December 2026 | Every screen plays and draws strings with the same code. The game pauses when the iPhone covers it with "iPhone Is Too Close". Built, the pause not yet confirmed on a phone |
+| 21 December 2026 | Songs are grouped by scale first, so that one scale is practised several times before the next one comes. The map of regions stays, and the player jumps around on it. Small changes to a famous scale, such as Hirajōshi for the solo Sakura, count as that scale. Planned, see section 3 |
+| 21 December 2026 | Late in the game, tuning starts with crowded bridges that have to push each other, so that one falls over more easily. Planned, see section 5 |
 | 21 December 2026 | White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked. Planned, see section 3 |
 | 21 December 2026 | Muting may become a technique of its own, right after the slide. First to check: whether any piece needs it, and whether it belongs before or after the harmonic (section 3) |
 | 21 December 2026 | Certain songs get special sounds, such as a roar, at their points of highest tension. Planned, see section 6 |
