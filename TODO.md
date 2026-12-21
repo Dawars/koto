@@ -23,7 +23,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Late in the game, tuning starts with crowded bridges that have to push each other, so that one falls over more easily: harder and more fun (plan, section 5)
 - [ ] Try the slower steps of tuning on a phone: is the second string a help while the blossoms are still there, and do two scales with everything feel right? Built: all help for scales 1 and 2, with the octave for 3 and 4, only blossoms for 5, by ear from 6 (plan, section 5)
 - [ ] Listen to some daily phrases ("Keep practicing"): do the calculated variations sound like koto music, and is the tune still easy to recognise? (`vary` in `docs/daily.js`; plan, section 6)
-- [ ] On a phone, the tuner bar covers half of the bridge when one of the farthest strings is tuned; the picture should sit lower there
+- [x] While tuning on a phone, the bridge in hand is always in the picture, below the tuner bar and above the words, also after it was pushed far away (`framing` in `docs/tuning.js`)
 - [ ] On a phone, the small twig beside the numbers still shows blossoms in the other scenes; it should show lanterns, vine leaves or fireflies
 - [ ] Two together (合) on a real phone lying flat: are the rings far enough apart for thumb and index finger, is 0.15 s the right limit, and does the picture stay upright when the phone lies down? (`docs/warm-up.js`)
 - [ ] On a phone, "points" sticks out of its box from 10,000 points on
