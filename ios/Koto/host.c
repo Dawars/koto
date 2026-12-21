@@ -98,7 +98,7 @@ static void run(const HostMsg *m) {
     case HM_RUB: koto_rub(k, s, m->a, m->b, m->c, m->d, m->e); break;
     case HM_PRESS: koto_press(k, s, m->a, m->b); break;
     case HM_STILL: koto_still(k, s, NAN); break;
-    case HM_LAND: koto_land(k, s, m->a, m->b, m->c, m->d, m->e); break;
+    case HM_LAND: koto_land(k, s, m->a, m->b, m->c, m->d, m->e); if (m->hasOpt) koto_still(k, s, NAN); break;      // hasOpt: the finger mutes the string, as in koto-wasm-engine.js
     case HM_LIFT: koto_lift(k, s); break;
     case HM_MOVE: koto_move(k, s, m->a, 0); break;
     case HM_FALL: koto_fall(k, s, m->a); break;

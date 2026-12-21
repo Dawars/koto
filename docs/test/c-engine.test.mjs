@@ -18,6 +18,7 @@ function compare(name, seconds, act, opt = {}, tol = 1e-4) {
 }
 const at = (t, f) => (e, i) => { if (i === Math.round(t * fs / N)) f(e); }, all = (...fs) => (e, i) => fs.forEach(f => f(e, i));
 compare('one pluck, the 3D body', 1.5, at(0, e => e.pluck(6, 0.8)));
+compare('a string stopped by a fingertip, whole or all but its octave', 1.2, all(at(0, e => e.pluck(4, .75)), at(.1, e => e.pluck(7, .75)), at(.4, e => e.land(4, 1, { time: .3, mute: true })), at(.5, e => e.land(7, 1, { time: .3 }))));
 compare('all 13 strings, one after another', 2, (e, i) => { if (i % 20 === 0 && i < 260) e.pluck(i / 20, 0.7); });
 compare('the 289 resonances of a phone', 1.5, at(0, e => e.pluck(3, 0.9)), { body: few(289) });
 compare('the sketched body', 1.5, at(0, e => e.pluck(9, 0.8)), { body: sketchBody() });

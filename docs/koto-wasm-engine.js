@@ -54,7 +54,7 @@ export class WasmKoto {
   }
   press(s, semis, time = 0.025) { this.x.koto_press(this.k, s, semis, time); }
   moveBridge(s, L, now = false) { this.x.koto_move(this.k, s, L, now ? 1 : 0); }
-  land(s, speed = NaN, { at = NaN, time = NaN, hard = NaN, drag = NaN } = {}) { this.x.koto_land(this.k, s, speed, at, time, hard, drag); }
+  land(s, speed = NaN, { at = NaN, time = NaN, hard = NaN, drag = NaN, mute = false } = {}) { this.x.koto_land(this.k, s, speed, at, time, hard, drag); if (mute) this.still(s); }
   lift(s) { this.x.koto_lift(this.k, s); }
   still(s, time = NaN) { this.x.koto_still(this.k, s, time); }
   rub(s, vel = 1, { time = NaN, from = NaN, to = NaN, speed = NaN } = {}) { this.x.koto_rub(this.k, s, vel, time, from, to, speed); }

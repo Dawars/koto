@@ -89,7 +89,7 @@ final class KotoBridge {
     case "rub": m.type = Int32(HM_RUB); m.a = or(d["vel"], 1); m.b = num(opt["time"]); m.c = num(opt["from"]); m.d = num(opt["to"]); m.e = num(opt["speed"])
     case "press": m.type = Int32(HM_PRESS); m.a = or(d["semis"], 0); m.b = or(d["time"], 0.025)
     case "still": m.type = Int32(HM_STILL)
-    case "land": m.type = Int32(HM_LAND); m.a = num(d["speed"]); m.b = num(opt["at"]); m.c = num(opt["time"]); m.d = num(opt["hard"]); m.e = num(opt["drag"])
+    case "land": m.type = Int32(HM_LAND); m.a = num(d["speed"]); m.b = num(opt["at"]); m.c = num(opt["time"]); m.d = num(opt["hard"]); m.e = num(opt["drag"]); m.hasOpt = (opt["mute"] as? Bool) == true ? 1 : 0
     case "lift": m.type = Int32(HM_LIFT)
     case "move": m.type = Int32(HM_MOVE); m.a = num(d["L"]); if m.a.isNaN { return nil }
     case "fall": m.type = Int32(HM_FALL); m.a = num(d["vel"])
