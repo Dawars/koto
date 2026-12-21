@@ -98,7 +98,7 @@ export const SONGS = [
 export function addSakura(p) {
   const quarter = 60 / 66, times = [...new Set(p.notes.map(n => n.t))].sort((a, b) => a - b); for (const n of p.notes) n.beats = Math.round(((times[times.indexOf(n.t) + 1] ?? n.t + 4 * quarter) - n.t) / quarter * 2) / 2; p.quarter = quarter;      // the arrangement only says when notes start
   const end = p.notes.find(n => n.t > 20 && n.tech === 'harmonic').t, copy = f => p.notes.filter(f).map(n => ({ ...n })), last = Math.max(...p.notes.map(n => n.t)), close = slideNote(end - 2 * quarter, 12, 0, .95), ode = SONGS.findIndex(s => s.id === 'ode');
-  SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', notes: [...copy(() => true), { ...close }, { t: last + 2 * quarter, s: 9, strings: [6, 9], g: .4, tech: 'tremolo', len: 1.7 }, slideNote(last + 4.5 * quarter, 12, 0, .95), slideNote(last + 6 * quarter, 0, 12, .95)], seconds: last + 6 * quarter + 3, parts: [0, 58.4, 80.2] /* the tune; its echo in harmonics; the tune in quick notes, then the showpiece */ });      // the showpiece at its end: a tremolo with two fingers, then over the whole koto and back
+  SONGS.splice(ode, 0, { ...p, id: 'sakura-long', title: 'Sakura, long', notes: [...copy(() => true), { ...close }, { t: last + 2 * quarter, s: 9, strings: [6, 9], g: .4, tech: 'tremolo', len: 1.7 }, slideNote(last + 4.5 * quarter, 12, 0, .95), slideNote(last + 6 * quarter, 0, 12, .95)], seconds: last + 6 * quarter + 3, dynamics: [[0, 'mp'], [58.4, 'p'], [80.2, 'mp', true], [last, 'f']], parts: [0, 58.4, 80.2] /* the tune; its echo in harmonics; the tune in quick notes, then the showpiece */ });      // the showpiece at its end: a tremolo with two fingers, then over the whole koto and back
   SONGS.unshift({ ...p, id: 'sakura', title: 'Sakura', notes: [...copy(n => n.t < end), close], seconds: end + 1 });      // the slide after the last note: new players have just done one in their first minute
 }
 // A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.
@@ -160,8 +160,8 @@ export function sung(c) {
   }
   return figures;
 }
-// How loud a tap sounds that catches nothing at time t: like the blossom nearest to it. A wrong string is heard as clearly as the right one.
-export const loudAt = (c, t) => c.blossoms.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a, c.blossoms[0] ?? { t: 0, notes: [] }).notes[0]?.vel ?? .62;
+// How loud a tap on string s sounds that catches nothing at time t: like the petals around it (dynamics.js), or simply as strong as the nearest one.
+export const loudAt = (c, t, s) => c.tone?.(t, s) ?? c.blossoms.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a, c.blossoms[0] ?? { t: 0, notes: [] }).notes[0]?.vel ?? .62;
 export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
 // How far to the next step of the points: small petals beside the number, 0 to 10. At ×4 all of them are full.

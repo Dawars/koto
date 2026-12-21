@@ -40,4 +40,5 @@ for (const p of DUETS) { const W = p.warp, two = p.second.notes, one = p.notes; 
   ok(shaky.length >= 40 && shaky.every(([, n, next]) => !n.low && n.curve.every(([t]) => n.t + t < next)), `${shaky.length} held notes of the tune have vibrato, each before its string sounds again`);
   ok(OURS.every(p => p.notes.filter(n => n.tech === 'push' || n.tech === 'pull').every(n => Math.max(...n.curve.map(q => Math.abs(q[1]))) >= 1)), 'pushes and pulls stay what they were');
   const [p, n, next] = shaky[0], ev = noteEvents({ ...n, vel: n.v, start: 0, next }, t => t - n.t), press = ev.filter(e => e.type === 'press'); ok(press.length >= 6 && press.some(e => e.semis > .2) && press.at(-1).semis === 0, `the left hand presses again and again: ${press.length} presses on one note of ${p.title}`); }
+{ const p = SONGS.find(q => q.id === 'sakura-long'); ok(p.parts[1] > 58.5 && [1, 2].every(i => Math.abs(p.dynamics[i][0] - p.parts[i]) < .01) && p.dynamics.at(-1)[0] < p.seconds, 'the marks p and f move with the music, as its parts do'); }
 console.log(fails ? `${fails} FAILED` : 'all checks passed'); process.exit(fails ? 1 : 0);

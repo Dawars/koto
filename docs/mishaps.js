@@ -19,7 +19,7 @@ export function knocks() {
 let layer = null; const loose3d = (stage, shape) => { if (!layer || layer.lost) { layer = createLoose(stage.plain); if (shape) layer.warm(shape); } return layer; },      // one layer for both, made and warmed up before it is needed
   ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 // seen(what): true the first time this player meets it. stood(j, home): the bridge is on its feet again, put it there. late: ms from asking for a sound to hearing it, so that the picture waits for it.
-export function bridges({ stage, sound, say, calm, touch, seen, stood, ring = () => {}, late = () => 0, view = loose3d }) {
+export function bridges({ stage, sound, say, calm, touch, seen, stood, ring = () => {}, strike = () => {}, late = () => 0, view = loose3d }) {
   let gl = view(stage, 'ji normal'); const feel = knocks(), due = new Set(); let down = null, shaky = null, spoke = -1e9; const later = (f, ms) => { const id = setTimeout(() => { due.delete(id); f(); }, ms); due.add(id); }, show = L => stage.lengths([...L]);
   function rattle(j, v) { const at = Math.max(.1, stage.L?.[j] - .02 || .4); sound.later({ type: 'add', notes: [0, .055, .12, .2].map((t, i) => ({ type: 'hit', s: j, speed: Math.min(.8, v) * .72 ** i, opt: { at }, t })) }); }
   function fall({ j, home }, v, dir, L) {
@@ -38,7 +38,7 @@ export function bridges({ stage, sound, say, calm, touch, seen, stood, ring = ()
     tap(x, y) { if (!down || down.up) return; const { j, dir, L } = down, z = onString(j, L[j], GEOM.headX + L[j])[2] - .01, near = Math.min(...[0, .03, .055].map(d => { const [a, b] = stage.project([GEOM.headX + L[j] + dir * d, stringAcross(j), z]); return Math.hypot(a - x, b - y); })); if (near < (touch ? 56 : 42)) me.stand(); },
     stand() {
       if (!down || down.up) return; const { j, home } = down; down.up = performance.now(); hidden.down.delete(j); sound.later({ type: 'stand', s: j, L: home }); stood(j, home); feel.forget(); say(''); if (down) down.L = [...(stage.L ?? down.L)];
-      later(() => { hidden.gone.delete(j); down = null; stage.lengths([...stage.L]); sound.later({ type: 'pluck', s: j, vel: .45, opt: {} }); ring(j); }, calm ? 0 : 280);
+      later(() => { hidden.gone.delete(j); down = null; stage.lengths([...stage.L]); strike(j, .45); }, calm ? 0 : 280);
     },
     clear() { for (const id of due) clearTimeout(id); due.clear(); if (down && !down.up) sound.later({ type: 'stand', s: down.j, L: down.home }); const any = down || shaky; down = shaky = null; hidden.gone.clear(); hidden.down.clear(); feel.forget(); if (any && stage.L) stage.lengths([...stage.L]); },
     draw(o, A, ms) {
