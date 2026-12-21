@@ -57,7 +57,7 @@ Taki's tune in these words: its lower half moves on B C♯ D E, plain minor. Its
 
 - The tune fixes the G while it sings. The freedom is around it: in koto 2, between the lines, in introductions. There an A in place of the G (F♯ A B, the folk kind) is the brighter sound, and going back to G is the shadow.
 - `kojo-night` already does a little of this: koto 2 has both G and A in its low octave and only A above, and the banquet scene leans on the A. It was done by ear for the major colour, not by this rule.
-- A piece of our own that is not tied to a seven-note tune can take a mixed tuning from the table in section 2 for both kotos, for example A B♭ D E G or A C D E F, and will sound like the modern pieces at once.
+- A piece of our own that is not tied to a seven-note tune can take a mixed tuning from the table in section 2. `ameagari` is that piece: Hirajōshi with B♭ raised to C, which is the row "miyako + min'yō" with D E♭ G and A C D. Its pushes bring back what the tuning left out: A pushed up to B♭ is the old dark note, now only touched, and E♭ pushed up to F opens the second half step for a moment.
 
 ## Hearing it
 

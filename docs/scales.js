@@ -7,6 +7,7 @@ export const SCALES = {
   gate: { name: 'Miyako-bushi from A', kanji: '都節', seal: '通', songs: ['toryanse'] },
   shade: { name: 'Light and shade', kanji: '明暗', seal: '明', songs: ['zuizui'] },
   castle: { name: 'Castle minor', kanji: '荒城', seal: '月', songs: ['kojo'] },
+  clear: { name: 'Clearing sky', kanji: '晴れ間', seal: '晴', songs: ['ameagari'] },      // Hirajōshi with one note raised; the piece loads after the menu (duets.js)
   skip: { name: 'Skip four and seven', kanji: '四七抜き', seal: '四', songs: ['mushi', 'soran'] },
   major: { name: 'Do re mi', kanji: '長音階', seal: '洋', songs: ['furusato', 'ode'] },
 };
