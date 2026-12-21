@@ -14,6 +14,7 @@ The tunes of Taki and Okano are the ones `docs/game-core.js` already has. Every 
 ## Reading, hearing and checking a piece
 - **Read:** `kojo-duo.html`, `kojo-night.html`, `furusato-duo.html` and `ameagari.html` show both parts bar by bar in string numbers, with koto 1 in three colours for the three levels. `node scores/sheet.mjs kojo-duo` writes the page again after a change.
 - **Hear:** `node scores/render.mjs kojo-duo out.wav` plays both parts on two calculated kotos (the engine of `docs/`) and writes a WAV file; about half a minute of work for each minute of music. Add `one` or `two` for a single koto, or two numbers for a stretch in seconds.
+- **Hear how it grew:** add `stage=1` to `stage=5` to the same command for the tune alone, then with koto 2, the right hand's ornaments, the left hand's, and everything. `composing.md` says what each stage is for and how a piece is to be written stage by stage.
 - **Check:** `node scores/check.mjs` reads every piece and says whether both kotos can play what is written, whether each level is playable under the game's rules, and whether the two parts fit.
 
 How a part is written is explained at the top of `docs/duets.js`. What the pages say about each piece and its parts is in `about.mjs`. In short: `F#4 .5` is a note of half a beat, `n:` before a note gives it to the player from Normal on, `f:` only on Every note, and what a level leaves out the koto plays by itself.
