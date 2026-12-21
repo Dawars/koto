@@ -3,7 +3,25 @@
 // A key and the bend wheel have no place. They find the tail by themselves, wait for one that is in sight, and otherwise bend the string that sounded last.
 // Pressed after the pluck, the note bends when the hand does. Already down when the string is plucked, the note is bent from its first moment. Held to the end of the tail it gives all the extra points, for a part of it a share of them, also when it came late or was let go and pressed anew (Game.loosen). One press gives them for one tail only; a hand that stays down still bends the next one, and is told to press anew.
 import { toBend, bentInTime, asks } from './game-core.js'; import { t as tr } from './texts.js';
-export const BESIDE = 1, SOON = 1, SIGHT = 2.5, OPEN = { push: 2, pull: -1 }, FIRST = 4, SWIPED = 80, SPARE = .35;      // BESIDE: strings a finger may be off. SOON, SIGHT: a tail comes so many seconds after now: a finger is taken to it, a key waits for it. OPEN: half tones without a tail. FIRST: strings 1 to 4 can't be pushed, and a finger has no room there; a key or the wheel pulls them all the same. SWIPED: ms in which a press may still become a swipe. SPARE: a hand that leaves its tail so many seconds late bends nothing more
+export const BESIDE = 1, SOON = 1, SIGHT = 2.5, OPEN = { push: 2, pull: -1 }, FIRST = 4, SPARE = .35;      // BESIDE: strings a finger may be off. SOON, SIGHT: a tail comes so many seconds after now: a finger is taken to it, a key waits for it. OPEN: half tones without a tail. FIRST: strings 1 to 4 can't be pushed, and a finger has no room there; a key or the wheel pulls them all the same. SPARE: a hand that leaves its tail so many seconds late bends nothing more
+// Vibrato (揺り色): whoever stays on a string after the pluck makes it sway, in free play and on the pink long notes. The string is pushed a little and let go, five times a second, after a moment of rest, first shallow and then deeper. A string that is pushed or pulled at the time does not sway as well.
+// AFTER: seconds of rest, fewer on a pink note, whose tail may be short. TURN: seconds up, and as many down. DEEP: half tones. LONGEST: seconds, after them the string has faded and the hand rests.
+export const SWAY = { AFTER: .35, TURN: .1, DEEP: .6, LONGEST: 7 };
+export function swaying({ press, stage, bent = () => false, wake = () => {} }) {
+  const on = new Map();      // id of the finger or key: { s, n: turns so far, up, timer }
+  const rest = h => { clearTimeout(h.timer); if (![...on.values()].some(q => q !== h && q.s === h.s && q.n)) stage.sway[h.s] = 0; if (h.up && !bent(h.s)) press(h.s, 0, .05); h.up = false; wake(); };
+  const turn = h => {
+    if (h.n * SWAY.TURN > SWAY.LONGEST) { rest(h); return; } if (!h.n) { stage.sway[h.s] = performance.now(); wake(); }
+    const free = !bent(h.s); if (h.up) { if (free) press(h.s, 0, .035); h.up = false; } else if (free) { press(h.s, SWAY.DEEP * Math.min(1, .5 + h.n / 8), .035); h.up = true; }
+    h.n++; h.timer = setTimeout(turn, SWAY.TURN * 1000, h);
+  };
+  const A = {
+    start(id, s, after = SWAY.AFTER) { A.stop(id); for (const [k, h] of on) if (h.s === s) A.stop(k); const h = { s, n: 0, up: false, timer: 0 }; on.set(id, h); h.timer = setTimeout(turn, after * 1000, h); },
+    stop(id) { const h = on.get(id); if (!h) return; on.delete(id); rest(h); },
+    clear() { [...on.keys()].forEach(A.stop); },
+  };
+  return A;
+}
 export function bendingHand({ st, now, push, stage, score, free = () => false }) {      // free: strings may be bent without a tail; not in lessons
   const down = new Map();      // h: kind, own: the string under the finger (null: a key), b: the blossom it bends, s: the string it bends, on: it is bent now, d: how far, first: it was there in time, paid: this press has had its points, over: when its tail ended
   const sign = (h, b) => { h.told = b; h.up = performance.now(); };      // its sign floats up once for each tail (left-show.js)
@@ -20,17 +38,17 @@ export function bendingHand({ st, now, push, stage, score, free = () => false })
   const A = {
     due: kind => toBend(st.game.c, kind, now()),
     has: id => down.has(id),
-    // The hand comes down, a finger on string `own`, a key without one.
+    // The hand bends: a finger that has swiped on string `own` (down: push, right: pull), or a key, without one.
     press(id, kind, own = null) {
       A.lift(id); const c = st.game.c, open = free(); if (!open && !asks(c, kind)) return; const h = { kind, own, b: null, s: -1, d: 0, on: false, paid: false, first: false, over: null, timer: 0 }; down.set(id, h);
       const b = own === null ? A.due(kind) : near(own); if (b?.state && b[kind]) { take(h, b); push(h.s, h.d); return; }
       if (own === null) { const n = next(); if (n?.[kind] && (!open || within(n, SIGHT))) { sign(h, n); return; } if (open && st.last !== undefined) bend(h, st.last, OPEN[kind]); return; }
-      if (b) { if (b[kind]) { sign(h, b); bend(h, partOf(b).s, b[kind].up ?? b[kind].down); } return; }      // the tail wants the other kind: the finger waits for its swipe
+      if (b) { if (b[kind]) { sign(h, b); bend(h, partOf(b).s, b[kind].up ?? b[kind].down); } else down.delete(id); return; }      // the tail wants the other kind: the finger still has to make that swipe
       const lost = A.due(kind), g = st.game, n = next(); if (sure(own, n, kind) && within(n, SIGHT)) sign(h, n); if (lost && (g.lost ?? 0) < 3) { g.lost = (g.lost ?? 0) + 1; stage.burst(lost[kind].s, 'missed', tr('mark.thisString'), stage.alongAt(stage.W * .37)); /* no petals; right of the finger and its sign */ }
-      if (kind === 'push') h.timer = setTimeout(() => bend(h, own, OPEN.push), SWIPED); else bend(h, own, OPEN.pull);
+      bend(h, own, OPEN[kind]);
     },
-    // A finger that has moved to the right: does it pull now? Not when it lies on a string that wants a push.
-    swipes(id, own) { const h = down.get(id), b = h?.b ?? near(own); return b ? !!b.pull && !h?.b?.pull : free() || asks(st.game.c, 'pull'); },
+    // Which bend the tail near string `own` asks for, or null: a slanted swipe counts as that one.
+    wants(own) { const b = near(own); return b ? b.push ? 'push' : 'pull' : null; },
     lift(id) { const h = down.get(id); if (!h) return false; down.delete(id); clearTimeout(h.timer); if (h.b) { stage.holding.delete(h.b); if (!h.paid) { const more = st.game?.loosen(h.b, now()); if (more && !st.lesson) stage.gain(h.s, more); else stage.burst(h.s, 'good', tr('mark.holdLonger')); if (more) score(); } } loose(h); return true; },
     clear() { [...down.keys()].forEach(A.lift); },
     // Blossom b has just been caught. How far its note is bent already, in half tones: 0 when no hand is there, or only one that lies further off.
@@ -39,11 +57,11 @@ export function bendingHand({ st, now, push, stage, score, free = () => false })
     },
     // String s is plucked, and no tail asks for a bend. How far a hand that lies there bends it all the same. One that has only just finished its tail lets go of it.
     bent(s) { for (const h of down.values()) if (h.on && h.s === s) { if (h.over !== null && now() - h.over < SPARE * st.game.c.speed) { h.on = false; stage.push[s] = 0; continue; } return h.d; } return 0; },
-    // What there is to see of each hand (left-show.js). pads: the fingers on the left, with their places. A hand that bends nothing yet shows what the next tail asks for; swipe: the finger is there, and the pull still needs its swipe; up: when its sign began to float up; ready: the hand is already down the way that tail wants, so its bar lights up before the pluck. b: the blossom it is for.
+    // What there is to see of each hand (left-show.js). pads: the fingers on the left, with their places. A hand that bends nothing yet shows what the next tail asks for; swipe: the finger is there and still has to swipe, down or to the right; up: when its sign began to float up; ready: the hand is already down the way that tail wants, so its bar lights up before the pluck. b: the blossom it is for.
     seen(pads) {
       const n = next(), kind = n?.push ? 'push' : 'pull'; return [...new Set([...pads.keys(), ...down.keys()])].flatMap(id => {
         const h = down.get(id), p = pads.get(id), at = p && { x: p.x1, y: p.y1 }, mine = !!n && sure(h ? h.own : p?.s ?? null, n, kind); if (h?.on) return [{ ...at, id, up: h.up, kind: h.kind, s: h.s, b: h.b ?? (mine && h.kind === kind ? n : null), on: true }];
-        return mine && (h?.kind === kind || p && within(n, SIGHT)) ? [{ ...at, id, up: h?.kind === kind ? h.up : undefined, kind, s: n[kind].s, b: n, on: false, swipe: kind === 'pull' && !!p && !p.pulled, ready: h?.kind === kind }] : [];
+        return mine && (h?.kind === kind || p && within(n, SIGHT)) ? [{ ...at, id, up: h?.kind === kind ? h.up : undefined, kind, s: n[kind].s, b: n, on: false, swipe: !!p && !p.kind, ready: h?.kind === kind }] : [];
       });
     },
     bends: s => [...down.values()].some(h => h.on && h.s === s),

@@ -210,8 +210,8 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 
 | Left thumb | What happens | PC |
 |---|---|---|
-| Press and hold | Push: the note rises and stays up until you let go | ↓ |
-| Swipe to the right | Pull: the note sinks, and comes back when you let go | ↑ |
+| Swipe down and hold | Push: the note rises and stays up until you let go. A finger that only lies there does nothing (since 21 December 2026) | ↓ |
+| Swipe to the right and hold | Pull: the note sinks, and comes back when you let go | ↑ |
 | Slide up or down while holding | Deeper or lighter push, only in its own exercise | To be decided |
 
 **One set of keys, in songs and in free play.** Decided on 20 December 2026: a key does the same everywhere. Built the same day.
@@ -237,7 +237,7 @@ The open map gives a choice, and the path in a region shows progress. A sense of
   - Held to the end of the tail, it gives the bonus. One press counts for one tail, so holding the key through the whole song does not collect them all.
   - In our tunes the rise is the second note. Whoever pushes early hears the high note at once and misses the low one. The exercise therefore still teaches: pluck, then push.
 - **You make the second note.** In Usagi the pushed note is part of the tune. With the left hand it sounds when you press, so its timing is yours. Press any time from the pluck until shortly after the tail rises, and hold it to its end for the bonus (until 20 December 2026 a press right after the pluck raised the note but did not count). Without a push that note is missing, as now.
-- **A thumb that presses always drifts a little.** In songs the blossom decides: a golden tail only pushes, a blue one only pulls. In free play the game waits about 80 ms and looks for a clear swipe before it pushes [J].
+- **A thumb that presses always drifts a little.** So a push is a swipe down and a pull a swipe to the right, in songs and in free play (the user, 21 December 2026: a press could not be told from the start of a pull). Near a tail a slanted swipe counts as the one it asks for.
 - **The long press of the right hand no longer pushes** once this is built. Two gestures for one sound would confuse people. It now stands for the length of a note, see below.
 - **For one hand:** a setting "Play with one hand" keeps the long press as the push, on blossoms with a golden tail and in free play.
 - **Which strings get pushed.** On a real koto, pushing the high strings is very hard (from the user, no source found yet, ask the teacher). Today our songs push only strings 3 to 10 [C], and it stays like that: no pushes on strings 11 to 13 in our own songs. Old pieces do have them: our note list of Rokudan has 20 [C], though it comes from recordings and may contain errors. There they count as the hard part. The card for 押 says: "On a real koto, the high strings are the hardest to push."
@@ -248,7 +248,7 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | 1b. Long note | Tap and stay down | Hold the key or the mouse button | Pink tail, as long as the note | Long tail? Hold until it ends. | Bonus for holding to the end | Sakura (13 on Easy) |
 | 2. Slide, 流し爪 / 引き連 | Swipe across the strings | Drag, or roll along the keys | Orange ribbon across the strings | Sweep across, along the ribbon. | Start in time, then bonus for 70% of the strings | Built: at the end of Sakura and of Kagome Kagome, three in "Sakura, long" |
 | 3. Two together, 合せ爪 | Thumb and index finger of the right hand | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | The first song on Normal. Built |
-| 4. Push after, 後押し | Right thumb taps, then left thumb holds | Key, then ↓ | Golden tail | Pluck, then push with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
+| 4. Push after, 後押し | Right thumb taps, then left thumb swipes down | Key, then ↓ | Golden tail | Pluck, then swipe down with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then ↑ | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
 | 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold ↓, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | To be decided | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
@@ -276,6 +276,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Glissando anywhere** (from the user, 21 December 2026, built). In songs a finger may run on across the strings at any time, and so may the keys. Near an orange blossom it is taken to that slide. It costs nothing, also when it starts or ends on a blossom. Running over a blossom and further than the next string is one wrong tap: otherwise sweeping back and forth would catch every blossom [J].
 - **Muting and harmonics** (built). The part of the string between the border and the place of the blossoms belongs to the left hand too. A touch there stops a string that sounds, with the soft tap of a fingertip. If the string is plucked while it is touched, it gives a harmonic, whether a white blossom is coming or not. It starts where the left hand is the player's: on Normal and Every note, on Easy from Usagi on or after three songs. Before that a touch still plucks, so nobody's first song goes silent [J]. A blossom touched on its way gets the words "Tap it at its ring". Still to try on a phone: thumbs that pluck far from the rings. Planned: the touch opens with its technique, and muting may come right after the slide (section 3).
 - **The border between the hands** (built) runs from the bridge of string 13 to the upper left corner. Strings 1 to 4 can't be pushed, so they need no room there (the user, 21 December 2026). On a koto pushing happens left of the bridge and plucking right of it; where the bridges lie outside the picture, the line gives strings 5 to 12 a place on both sides. The white marks all lie right of it, so the special rule for the lower corner is gone. Free play has the same border.
+- **Own tunings** (planned, the user, 21 December 2026). Free play offers three tunings today. A menu saves the way the 13 bridges stand under a name of the player's own, and loads, renames and deletes it. To decide: whether the player moves the bridges by hand, as when tuning before a song, or starts from one of the scales they have; whether it needs a scale or petals first; and whether a recording of one's own remembers its tuning [J].
 - **Which strings.** Strings 1 to 4 can't be pushed. The key ↑ pulls them (since 21 December 2026; before, it did nothing there). Beyond string 6 or 7, pushing and pulling is rare and difficult. The user looks into it. If 7 becomes the limit, pushes or pulls on strings 8 to 11 have to move in both versions of Sakura, in Usagi, Kagome Kagome, Tōryanse, Zui Zui Zukkorobashi, Furusato, Kōjō no Tsuki, Ode to Joy and the three duets: one to four notes in each [C].
 
 **Long notes.** The length of a note shows on its blossom. A quarter note or anything shorter is a single tap, with no tail. A longer note has a pink tail, drawn like the tail of the push today. Tap when the blossom reaches the ring, stay down while the tail runs through, let go at its end. The tail covers only the first part of the note (55% of it, between 0.45 and 1.5 seconds); then the string rings on and the hand is free for the next one.
@@ -328,7 +329,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 **The scrape in more detail.** The side of a pick rubs along the string and makes a rushing sound. Koto players know two kinds ([notation guide](https://jonkara.com/wagaku_manual/instrument/koto/)) [S]: 散爪, one quick rub on one string, usually from right to left, and 擦爪, slower, on two neighbouring strings, to the left and then back.
 
 - **Always short.** The sound lasts about a tenth of a second, because it only exists while the pick races over the ridges of the twisted string. So every violet blossom is one quick swipe to the left and one flick. A song that wants more has more blossoms: the steam engine in Tetsudō Shōka puffs on every beat.
-- **Five movements for the right hand, all different:** tap, hold, swipe across the strings (slide), swipe along a string to the left (scrape), zigzag on one string (tremolo). The left hand has press (push), swipe right (pull) and, much later, its own zigzag (vibrato).
+- **Five movements for the right hand, all different:** tap, hold, swipe across the strings (slide), swipe along a string to the left (scrape), zigzag on one string (tremolo). The left hand has swipe down (push), swipe right (pull) and, much later, its own zigzag (vibrato).
 - **Built** with the swipe to the left, in four songs and with a lesson [C].
 
 **Zigzag: tremolo with the right hand.** The right hand moves back and forth, and the koto plays the fast strokes. They sound as long as the hand keeps moving. Every time the koto draws another variant (how it swells, its pace and colour), so no two tremolos are alike. Built and in the game, with three places in Sōran Bushi and a short exercise. On Easy the koto plays them [C].
@@ -345,7 +346,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 **Zigzag with the left hand: vibrato, as decoration.** The same movement on the other side bends the note instead of plucking it, which fits the rule "right hand plucks, left hand bends". Letting go and pushing again quickly after the pluck is [揺り色](https://mm5musics.com/koto/) [S]. It is very advanced, for the ear and for the fingers. So it comes last, on Every note only, gives a bonus and never costs anything. More free decoration could follow in free play.
 
-**Vibrato and the pink long notes** (from the user, 21 December 2026). The pink notes that are held stand for vibrato. So a new level puts one where a player would let the note sway, not simply where a note is long. Today the game makes them from the length alone: 13 in Hotaru no Hikari, 8 in Edo Lullaby, 7 in Ode to Joy, none in Zui Zui Zukkorobashi and Mushi no Koe (Normal) [C]. Still open: what the hand does during the hold, and what is heard. On a real koto the left hand makes the vibrato.
+**Vibrato and the pink long notes** (from the user, 21 December 2026). The pink notes that are held stand for vibrato. So a new level puts one where a player would let the note sway, not simply where a note is long. Today the game makes them from the length alone: 13 in Hotaru no Hikari, 8 in Edo Lullaby, 7 in Ode to Joy, none in Zui Zui Zukkorobashi and Mushi no Koe (Normal) [C]. Decided the same day: the long press is the vibrato, in songs and in free play (built). The finger that plucked stays down, and the string sways about five times a second, up to 60 cents upwards. On a real koto the left hand makes the vibrato, and the card of the long note says so. This takes the place of the zigzag for the left hand and of technique 9 [J].
 
 **The slide in more detail.** Many strings sound one after the other in one movement. Built and in the game, with five slides in three songs and an exercise [C].
 
@@ -1053,6 +1054,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 20 December 2026 | A sung word such as "Kārarin" stands for a rhythm. The game no longer uses it for a plain slide |
 | 20 December 2026 | A tremolo on several strings needs several fingers, one on each string: index and middle finger, at most three strings apart. Only on Every note, because it is extreme already |
 | 21 December 2026 | The left hand has to be on the right string, or on the one beside it, for the whole tail. A bent string bends plain notes too, which then are Good at best. This replaces "the hand waits and bends no other note". Built, see section 4 |
+| 21 December 2026 | On a touch screen and with a mouse the push is a swipe down, not a press, so that it cannot be mistaken for the start of a pull. Built |
 | 21 December 2026 | On a keyboard a tremolo needs the key of its string held, besides ← and → by turns. Escape no longer leaves a tutorial or an exercise; its button does. Built |
 | 21 December 2026 | Long presses give points by the share that was held, also when started late or taken up again. This replaces "all or nothing". Built, see section 4 |
 | 21 December 2026 | A harmonic needs the left hand on the string, or the space bar held, at the moment of the pluck. This replaces "a finger that came early and has gone again still counts". Built, see section 4 |
@@ -1061,6 +1063,8 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 21 December 2026 | White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked. Planned, see section 3 |
 | 21 December 2026 | Muting may become a technique of its own, right after the slide. First to check: whether any piece needs it, and whether it belongs before or after the harmonic (section 3) |
 | 21 December 2026 | Certain songs get special sounds, such as a roar, at their points of highest tension. Planned, see section 6 |
+| 21 December 2026 | Vibrato is the long press, on pink notes and on any string in free play. It replaces the zigzag of the left hand |
+| 21 December 2026 | In free play a string is plucked only right of the harmonic circles. On them and left of them a touch mutes, for short notes (staccato) |
 | 21 December 2026 | The pink long notes stand for vibrato, and new levels are designed that way. This replaces "the long press stands for the length of a note" |
 | 21 December 2026 | Songs can bring their own skin, which replaces the player's while they play. Planned, see section 6 |
 | 21 December 2026 | Songs with parts that differ show I, II, III on the time bar, so that a slow start promises more. Built |
