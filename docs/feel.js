@@ -1,15 +1,16 @@
-// How a koto player times the notes of a written song, measured on 30 performances (README, "Timing in real playing"): no note falls exactly on the beat.
+// How a koto player times the notes of a written song, measured on 30 performances (README, "Timing in real playing"). Of what was measured, the game uses only the strings of a chord, struck a few milliseconds apart.
+// The rhythm stays even: the user wants the music to breathe between phrases (expression.js) but not to be uneven, so even, soften and drift are 0. The measured values stand beside them.
 // One map turns written time into played time, the same for every voice and for both kotos of a duet, so they stay together. Then the strings of one chord are spread a little.
 // The same song always comes out the same (the dice are seeded by its id). n.on: the moment of the whole chord, before its strings are spread: when its blossom falls. n.at keeps the written time: the rules of the game (chart in game-core.js) count gaps in it, so a level never gets harder or easier by chance.
 // ?strict=1 in the address plays every song as written, to compare: no timing from here, no expression (expression.js).
 export const STRICT = /[?&]strict=1(&|$)/.test(globalThis.location?.search ?? '');
 const FREE = new Set(['tremolo', 'slide', 'rub']);      // their own timing is in tremolo.js and note-events.js
 export const FEEL = {
-  even: .06,       // each moment is off by this share of the shorter gap next to it (about 7% between two gaps that are written the same)
+  even: 0,         // measured .06: each moment is off by this share of the shorter gap next to it (about 7% between two gaps that are written the same)
   most: .12,       // and never more
-  soften: .1,      // long-short (2:1) is played as about 1.85:1: the note between moves this share of the way towards the middle
+  soften: 0,       // measured .1: long-short (2:1) is played as about 1.85:1: the note between moves this share of the way towards the middle
   tied: .1,        // notes closer than this (seconds) to the next one lead into it, as the run-up to a rolled chord does: they move with it and keep their distance
-  drift: .03,      // the pace wanders slowly, over about two bars, by about this much each way
+  drift: 0,        // .03 was a guess: the pace wanders slowly, over about two bars, by about this much each way
   spread: { octave: .002, next: [.008, .024], other: [.0, .018], nearFirst: .6, most: .025 },      // seconds between the strings of a chord; under the 0.03 s in which the game counts notes as one chord
 };
 export function dice(text) { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }

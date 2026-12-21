@@ -220,5 +220,5 @@ export function partner({ st, sound, loud, touch = false }) {
 if (['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) await import('./test-levels.js').then(m => m.addTests()).catch(() => {});
 // Every song, ours and these, gets the time, loudness and vibrato a person would give it (expression.js); ?strict=1 plays them as written.
 SONGS.forEach(express);
-// Then the unevenness of a player's hands (feel.js), on the time expression.js made. A song for one koto gets it in chart (game-core.js); here both kotos of a duet get it by one map of time, so they stay together.
+// Then the strings of each chord are struck a little apart (feel.js), on the time expression.js made. A song for one koto gets it in chart (game-core.js); here both kotos of a duet get it by one map of time, so they stay together.
 for (const p of SONGS) if (p.second && !p.played) { feel([p.notes, p.second.notes], { id: p.id, quarter: p.quarter, pitch: (n, part) => (part ? p.second : p).tuning.strings[n.s], floors: FLOORS }); prepare(p.second); }

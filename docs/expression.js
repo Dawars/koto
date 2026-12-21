@@ -4,7 +4,7 @@
 // - Time: towards the end of a phrase the music holds back (ritardando) on its longer notes, and the time it takes is the breath before the next phrase. The last phrase slows down most. A song grows by one or two hundredths. The blossoms move with the notes, so the player follows the same time.
 // - Loudness, in dB, because that is how it is heard (the koto sounds twice as strong, +6 dB, at twice the `v`): each phrase starts softly, swells towards its middle and lands softly. The whole song grows too: its loudest phrase comes after about two thirds. Higher notes stand out a little, notes under the tune stay under it, and no two strokes are quite the same.
 // - Vibrato (揺り色, yuri): on a held note the left hand pushes the string behind the bridge soon after the pluck, first by a good half tone, then less each time, and is still after four pushes. Measured on a clip of a player of the Sawai school (B flat 4: +114, +68, +48, +28 cents, 4.9 times a second, the first at its top 0.26 s after the pluck). One note of one player: another recording shakes by only 10 cents. Pushes, pulls, harmonics, tremolos and slides are left as they are.
-// The small unevenness of a player's hands comes on top of this: feel.js, in chart (game-core.js), and for duets in duets.js.
+// This is all that changes the rhythm. On top of it only the strings of a chord are struck a few milliseconds apart: feel.js, in chart (game-core.js), and for duets in duets.js.
 // ?strict=1 in the address plays every song as written, to compare.
 import { prepare } from './note-events.js'; import { TUNE } from './game-core.js'; import { STRICT } from './feel.js';
 export const EXPR = { hold: .25, last: .6, wide: .45,
