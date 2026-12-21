@@ -21,9 +21,9 @@ export const played = (passed, song) => passed.some(x => x.split(' ')[0] === son
 export const regionDone = (passed, region) => region.songs.length > 0 && playedIn(passed, region) === region.songs.length;
 // The map opens after three different songs, whichever they are. A path on which something was played already is open anyway.
 export const OPENS = 3, mapOpen = passed => songsPassed(passed) >= OPENS, regionOpen = (passed, region) => region === REGIONS[0] || mapOpen(passed) || playedIn(passed, region) > 0;
-// What is open. The first song of a path is open with its path. Every other song opens when the one before it on its path was passed, on any level. A harder level opens when the one below it was passed. What was passed once stays open.
+// What is open. The first song of a path is open with its path. Every other song opens when the one before it on its path was passed, on any level. A harder level opens when the one below it was passed. A song on no path (a test level) is open. What was passed once stays open.
 export function isOpen(passed, song, level) {
-  if (passed.includes(`${song} ${level}`)) return true; const l = ORDER.indexOf(level); if (l > 0) return passed.includes(`${song} ${ORDER[l - 1]}`);
+  if (!PATH.includes(song)) return true; if (passed.includes(`${song} ${level}`)) return true; const l = ORDER.indexOf(level); if (l > 0) return passed.includes(`${song} ${ORDER[l - 1]}`);
   const home = regionOf(song), { songs } = home, i = songs.indexOf(song); return i < 1 ? regionOpen(passed, home) : played(passed, song) || played(passed, songs[i - 1]);
 }
 // What has to be passed first, as [song, level], or null when it is open. For a locked song that is the song before it, whichever level was asked for; on a path that is still closed, the next song of the start.
