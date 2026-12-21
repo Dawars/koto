@@ -43,7 +43,14 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [x] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo, the string keys in a row for the slide (no more ↑ ↓ for it). Space may be held from any time on (key table in the plan, section 4)
 - [x] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
 - [x] A push or pull held before the pluck bends the note from its first moment (plan, section 4)
-- [ ] More techniques, one at a time: pushing before the pluck, exact depth, and last vibrato as a zigzag of the left hand
+- [ ] More techniques, one at a time: pushing before the pluck, exact depth, and vibrato on the pink long notes (see "Vibrato" below)
+- [ ] The left hand pushes and pulls on the right string, or one close to it, and for the whole length of the tail. Let go early, the note sinks back but still sounds (that part is built). Today a finger anywhere on the left works. The keys ↓ and ↑ may go on finding the string by themselves (plan, section 4, "The left hand on its own string")
+- [ ] A string that is pressed bends every note plucked on it, also one that needs no push. Such a note counts as caught, with slightly fewer points. Today the hand waits and leaves plain blossoms alone
+- [ ] Touching a string on the right side, but left of where the blossoms are tapped, mutes it. Plucked while touched, it sounds as a harmonic, also when no white blossom is coming. Today such a touch plucks the string
+- [ ] The border between the two hands: no longer the middle of the screen, but a slanted line along the bridges. Where a bridge lies outside the picture, the line moves from the bridge towards the middle of the string, so that every string has room on both sides
+- [ ] Which strings may be pushed and pulled? Beyond string 6 or 7 it is rare and difficult on a real koto. The user looks into it. Today pushes go up to string 10 (`HARD` in `docs/game-core.js`), and "Sakura, long" has one pull on string 11
+- [ ] Vibrato: the pink long notes of the right hand are the places for it. New levels put them where a player would let the note sway, not on every note that is long; the songs we have are checked for that too
+- [ ] Skins that belong to a song: while it plays, its koto replaces the one the player chose. Perhaps this is how custom skins are introduced (plan, section 6)
 - [ ] Try on a phone: harmonics with both hands (left rests on the white blossom, right taps the ring). Do the hands hide too much, and is Mushi no Koe with 36 harmonics still playable? (`rest` and `rightHand` in `docs/play.js`)
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
 - [x] Listen to the falling bridge and the dropped pick: liked, and merged with the 3D pick and the test scenes (README, "Test scenes and the 3D pick")
