@@ -24,7 +24,7 @@ function song({ tune, bass, more, bar = 4, pickup = 0, bpm, strings, times = 1, 
   };
   if (more) { words(more).forEach(w => sing(w, true)); t = 0; } words(tune).forEach(w => sing(w));
   bass.split('|').forEach((b, i) => b.trim().split(/\s+/).forEach((q, k) => { if (q !== '-') notes.push({ t: 0.3 + (pickup + i * bar + k * bar / 2) * beat, s: at(midi(q), true), g: 0.3, low: true }); }));
-  if (notes.some(n => n.s < 0)) throw new Error(`${rest.title}: a note has no string`); pushes(notes, strings); return { ...rest, quarter: beat, tuning: { strings }, notes, seconds: 0.3 + t * beat + 1 };
+  if (notes.some(n => n.s < 0)) throw new Error(`${rest.title}: a note has no string`); pushes(notes, strings); return { ...rest, bar, pickup, quarter: beat, tuning: { strings }, notes, seconds: 0.3 + t * beat + 1 };
 }
 // How much of a song is over (0 to 1, in steps of a thousandth) and the time left as it passes for the player, so a slower level has more of it.
 // Where the parts of a song start, as shares of its length: I, II, III over the bar at the top. A song says so itself (parts), or has the sections it was written in (starts, duets.js). Of those, one shorter than LEAST of the song belongs to the part before it.

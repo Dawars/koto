@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song editor</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+// Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive away binary body-inside body-under body-view cheers classics concerts daily delay duets dynamics expression feel first game-core game-stage glide ji ji-draw ji-shape keys koto-engine koto-model koto-partials koto-wasm koto-wasm-engine kotos lacquer language left-hand left-show light-sound looks loose makie map midi mishaps modal-kernel native-koto note-events own-song pace places players progress quality quick replay room-sound rub-sound saved saver scales scenery scenes score second-koto settings skins song-file sound still-view storm strings tail techniques test-levels texts texts.de texts.es texts.fr texts.hu texts.ja transcribe tremolo tsume tuning tutorial warm-up zigzag'.split(' ');
+  const page = { css: 'style editor', main: 'editor', first: '' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+  document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
+</script>
+</head>
+<body class="editor">
+<header>
+  <h1>Song editor</h1>
+  <div class="tools"><a class="button" href="play.html">Play the game</a><a class="button" href="player.html">Hear whole pieces</a><a class="button" href="lab.html">Koto lab</a></div>
+</header>
+<div class="ed-row">
+  <label class="inline">Song <select id="song"></select></label>
+  <button id="new" type="button">New song</button>
+  <label class="button file">Open a file<input id="file" type="file" accept=".json,.mid,.midi,.xml,.musicxml"></label>
+  <button id="download" type="button">Save as a file</button>
+  <button id="delete" type="button" hidden>Delete my version</button>
+  <span class="ed-gap"></span>
+  <button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button>
+</div>
+<div class="ed-row">
+  <button id="play" type="button" class="main">Play</button><span id="clock" class="ed-clock">0:00</span>
+  <fieldset class="seg ed-seg"><legend>Sound</legend><label><input type="radio" name="how" value="game" checked><span>As in the game</span></label><label><input type="radio" name="how" value="written"><span>As written</span></label></fieldset>
+  <fieldset class="seg ed-seg"><legend>Level</legend><label><input type="radio" name="level" value="easy"><span>Easy</span></label><label><input type="radio" name="level" value="normal" checked><span>Normal</span></label><label><input type="radio" name="level" value="full"><span>Every note</span></label></fieldset>
+  <label class="inline">Volume <input id="volume" type="range" min="0" max="2" step="0.01" value="1"></label>
+  <span class="ed-gap"></span>
+  <button id="try" type="button" class="main">Try it in the game</button>
+</div>
+<main class="ed-main">
+  <section class="ed-stage" aria-label="The song">
+    <div class="ed-row ed-tools">
+      <fieldset class="seg ed-seg"><legend>Tool</legend><label><input type="radio" name="tool" value="pick" checked><span>Choose</span></label><label><input type="radio" name="tool" value="draw"><span>Draw</span></label></fieldset>
+      <label class="inline">Draw a <select id="drawTech"></select></label>
+      <label class="inline">Grid <select id="grid"><option value="1">1 beat</option><option value="0.5">½ beat</option><option value="0.25" selected>¼ beat</option><option value="0.125">⅛ beat</option><option value="0.3333333333333333">⅓ beat</option><option value="0">off</option></select></label>
+      <span class="ed-gap"></span>
+      <button id="out" type="button" aria-label="Smaller">−</button><button id="in" type="button" aria-label="Larger">+</button><button id="fit" type="button">Whole song</button>
+    </div>
+    <canvas id="over" role="img" aria-label="The whole song. Drag to move through it"></canvas>
+    <canvas id="roll" tabindex="0" role="application" aria-label="The notes on the 13 strings. Page Up and Page Down choose the note before or after, the arrow keys move it, Delete removes it, the space bar plays"></canvas>
+    <p class="hint" id="state" aria-live="polite">Loading…</p>
+    <ul class="ed-legend" id="legend"></ul>
+  </section>
+  <aside class="ed-side">
+    <section class="panel" aria-labelledby="h-note"><h2 id="h-note">Nothing chosen</h2><div id="note"></div></section>
+    <section class="panel" aria-labelledby="h-levels"><h2 id="h-levels">What each level asks</h2><div id="levels"></div><div id="problems"></div></section>
+  </aside>
+  <section class="panel ed-song" aria-labelledby="h-song"><h2 id="h-song">The song</h2><div id="info"></div></section>
+</main>
+<footer>
+  <p>The songs of the game are never changed. The first change makes a version of your own, kept in this browser until you delete it. “Save as a file” keeps it for good or gives it to someone else. Click a note to choose it, drag it to move it, drag its right end to make it longer, double-click an empty place to add one. With Shift you choose several, with Alt you drag a copy.</p>
+</footer>
+</body>
+</html>

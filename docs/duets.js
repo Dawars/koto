@@ -219,6 +219,9 @@ export function partner({ st, sound, loud, touch = false }) {
 }
 // Test levels from other people's sheets, only on this computer (test-levels.js). They join SONGS before play.js adds the new songs to the menu.
 if (['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) await import('./test-levels.js').then(m => m.addTests()).catch(() => {});
+// A song from the editor, only when the address asks for it (?draft=<id>, song-file.js). And the editor itself wants the songs as they are written.
+{ const id = /[?&]draft=([\w-]+)/.exec(globalThis.location?.search ?? '')?.[1]; if (id) await import('./song-file.js').then(m => m.addDraft(id)).catch(e => console.warn('draft left out:', e.message)); }
+globalThis.KOTO_WRITTEN?.(SONGS, TUNE);
 // Every song, ours and these, gets the time, loudness and vibrato a person would give it (expression.js); ?strict=1 plays them as written.
 SONGS.forEach(express);
 // Then the strings of each chord are struck a little apart (feel.js), on the time expression.js made. A song for one koto gets it in chart (game-core.js); here both kotos of a duet get it by one map of time, so they stay together.
