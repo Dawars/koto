@@ -1,6 +1,6 @@
 import { crossed } from './strings.js'; import { slideNotes } from './note-events.js'; import { loudAt } from './game-core.js';
 // Glissandi in songs where nobody asked for one: a finger that runs across the strings, or keys pressed one after the other. play.js makes the sound; here is what it costs.
-// A tap that catches nothing is a wrong tap. The first strings of a glissando look just like one, so such a tap waits a moment: when the hand runs on, it was none. A glissando is free, and may start on a blossom or end on one. One that runs over a blossom and further than the string beside it counts as one wrong tap, or a hand that sweeps back and forth would catch the whole song.
+// A tap that catches nothing is a wrong tap. The first strings of a glissando look just like one, so such a tap waits a moment: when the hand runs on, it was none. A glissando is free. A finger that slides onto a string sounds it, but catches no blossom there: only an orange ribbon asks for sliding, everything else for a touch of its own. Keys are touches, so they do catch: a run of keys over a blossom and further than the string beside it counts as one wrong tap.
 export const SETTLE = 250, KEYS = 160, RUN = 3;      // ms a tap waits; ms from key to key; so many keys in a row are a glissando (a finger shows it by moving)
 export function createGlide({ stray, back = () => {}, clock = () => performance.now() }) {      // stray(q): q is a wrong tap after all. back(q): it was none, the hand has started a tremolo
   const hands = new Map();      // h: s: its string, open: taps that wait, run: it is a glissando, hit: the blossom it has just run over, since: strings after that
@@ -13,7 +13,6 @@ export function createGlide({ stray, back = () => {}, clock = () => performance.
     wait(id) { const h = hands.get(id); if (h?.open.length) wait(h); },      // the hand moves: a moment more to see what it does
     // A tremolo of the player's own has started: the tap before it was none, also when it was counted already. s: on this string only.
     free(id, s) { const h = hands.get(id); if (!h || s !== undefined && h.s !== s) return; clearTimeout(h.timer); h.open = []; h.paid?.forEach(back); h.paid = null; h.run = true; },
-    cross(id, q, caught) { const h = hands.get(id); if (h) over(h, q, caught); },
     key(q, caught) {
       const h = hands.get('keys'), way = h ? q.s - h.s : 0, ms = clock(); if (!h || ms - h.at > KEYS || Math.abs(way) !== 1 || h.dir && way !== h.dir) { A.down('keys', q, caught); return; }
       Object.assign(h, { s: q.s, dir: way, at: ms }); h.n++; if (!caught && !h.run) { h.open.push(q); wait(h); } if (!h.run && h.n >= RUN && h.open.length) A.runs('keys'); if (h.run) over(h, q, caught);
@@ -43,8 +42,8 @@ export function wiping({ stage, lay, on, gap }) {
 // A short slide (a run of quick notes, glissandi in game-core.js) may also be tapped string by string, as it is written.
 // Where the ribbon runs into the next blossom (slide.then), the finger stays down: it catches that one when it reaches its string, and goes on with whatever it asks for, a zigzag, a long press or a slide further on. A finger that is there too early waits, and the note sounds in its time.
 // A slide goes one way only, away from the player or towards them. A finger that turns back has left it (turned) and needs a new touch for the next blossom: until it lifts, the strings under it sound, but it catches nothing (back in run).
-// Any finger that plucks may also run on across the strings on its own, and what that costs stands at the top. Within one string of an orange blossom, in its time and direction, it is on that slide.
-export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, letGo, score, tr, gapAt, rubs, runs, holds, pressed, glide, tapped, zig }) {
+// Any finger that plucks may also run on across the strings on its own, and what that costs stands at the top. Within one string of an orange blossom, in its time and direction, it is on that slide. Any other blossom it only passes: the string sounds, the blossom still waits for its touch.
+export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, letGo, score, tr, gapAt, rubs, runs, holds, pressed, glide, zig }) {
   const spot = b => ({ b, far: 0, ripe: true }), over = b => now() > b.t + b.slide.end + 1.5 * st.game.c.speed;
   const S = {
     sound(b, s, force = 1) { strike(s, Math.min(.9, slideNotes(b.notes[0])[b.slide.strings.indexOf(s)].vel * force)); },
@@ -81,10 +80,9 @@ export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, let
       if (!q.on) { if (!hit.length) return; q.on = true; letGo(id); glide.runs(id); } Object.assign(q, { y, t: ms, first: -1 });
       for (const [i, s] of hit.entries()) {
         if (q.way && (s - q.top) * q.way < 0) q.back = true; else { q.way ??= dir; q.top = s; }
-        const t = now(), due = q.back ? [] : g.c.blossoms.filter(b => !b.state && g.due(b, t)), slide = due.find(b => b.slide && b.slide.dir === dir && Math.abs(b.lane - s) <= 1); q.hit = s; q.hitAt = ms;
+        const t = now(), slide = q.back ? null : g.c.blossoms.find(b => b.slide && !b.state && g.due(b, t) && b.slide.dir === dir && Math.abs(b.lane - s) <= 1); q.hit = s; q.hitAt = ms;
         if (slide) { tap(slide.lane, ms, 0, spot(slide)); takeUp(id, slide, x, y); runs.delete(id); glide.up(id); hit.slice(i).forEach(k => S.hit(rubs.get(id), k, 1)); return; }
-        const b = due.find(b => b.lane === s && !b.bell && !(b.rub || b.roll || b.slide)); if (b) tap(s, ms, 0, spot(b)); else { strike(s, loudAt(g.c, t, s) * Math.min(1, .7 + .3 * v)); stage.down[s] = performance.now(); }
-        glide.cross(id, tapped(s), !!b);
+        strike(s, loudAt(g.c, t, s) * Math.min(1, .7 + .3 * v)); stage.down[s] = performance.now();
       }
     },
     key(l, code) {

@@ -46,6 +46,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
 - [x] Only really quick notes are glissandi (at most 0.32 s apart); slow eighths, as in Kōjō no Tsuki and Sakura, are taps again. The grace notes of 織姫's Sakura (1-2-3-4, 2-3-4-5) are slides now
 - [x] A slide goes one way only. Where the direction changes, the ribbon ends and the next note or slide needs a new touch
+- [x] Without an orange ribbon, a finger that slides onto a string sounds it but does not catch the blossom there
 - [ ] Is 0.32 s the right limit? Just above it lie Mushi no Koe (0.34 s), Furusato (0.36 s), Usagi (0.42 s) and Edo Lullaby (0.43 s), now taps
 - [ ] Try on a phone: is a short slide of two or three strings easy to hit, and does the finger stay down into the next note? A glissando into a tremolo: tried in the browser in the solo Sakura of the test levels, where it comes twice (2 to 12, then 13, and 10-11-12, then 13); no song of the game itself has one yet
 - [x] "Practice slowly" in the pause menu starts the song from the beginning, not from where the player stopped (decided 22 December 2026)
