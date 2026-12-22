@@ -126,8 +126,8 @@ export function glissandi({ notes, quarter = 0 }, V, level, rolls) {
   }
   return [...out].sort((a, b) => a.t - b.t);
 }
-// What a slide runs into without the finger lifting: the blossom of its last note, a tremolo that waits there or beside it, or a slide that turns back.
-const follows = (b, x, quarter) => { const { to, dir, end } = b.slide, d = (x.t - b.t - end) / quarter, on = x.roll?.strings ?? [x.lane]; return x.notes.includes(b.notes[0].last) || !!x.roll && d <= 1.3 && (on.includes(to) || on.includes(to + dir)) || !!x.slide && Math.abs(x.lane - to) <= (d <= .3 ? 4 : d <= .55 ? 1 : -1); };
+// What a slide runs into without the finger lifting: the blossom of its last note, a tremolo that waits there or on the next string, or a slide that goes on the same way. Never back: where the direction changes, the hand lifts and touches again.
+const follows = (b, x, quarter) => { const { to, dir, end } = b.slide, d = (x.t - b.t - end) / quarter, on = x.roll?.strings ?? [x.lane]; return x.notes.includes(b.notes[0].last) || !!x.roll && d <= 1.3 && (on.includes(to) || on.includes(to + dir)) || x.slide?.dir === dir && (x.lane - to) * dir > 0 && Math.abs(x.lane - to) <= (d <= .3 ? 4 : d <= .55 ? 1 : -1); };
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
 // koto: levels on which the koto plays this note by itself, like 'easynormal' (the pieces of duets.js say for each note from which level on it is the player's).
 // one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest. Only here a long press pushes the string (押). Otherwise a long press is a long note.

@@ -1107,6 +1107,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 22 December 2026 | Quick notes on neighbouring strings are played as a short slide, also four quick notes that skip strings. The finger stays down into the tremolo or long note that follows. Built for all songs |
 | 22 December 2026 | A tremolo sounds on any string in a song, also where none is asked for, and costs nothing. A green blossom that was missed can still be taken up while its band runs, for a share of the points. Built |
 | 22 December 2026 | A glissando is only for notes too quick to tap: at most 0.32 s apart. Slower ones, far apart in the picture, are single taps. Quick grace notes of the accompaniment are glissandi too. Built |
+| 22 December 2026 | A slide goes one way only, away from the player or towards them. When the direction changes, the finger lifts and touches again. Built |
 | 22 December 2026 | "Practice slowly" is in the pause menu too, and starts the song from the beginning. Polished kotos mirror the petals of the wind. Built |
 
 **Open**
