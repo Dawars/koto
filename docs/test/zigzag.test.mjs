@@ -1,0 +1,55 @@
+// Checks of the tremolo by hand (zigzag.js): on a green blossom, late on one that was missed or let go, and on any other string of a song. node test/zigzag.test.mjs
+import { chart, Game, SONGS, PARTS } from '../game-core.js'; import { zigzags } from '../zigzag.js'; import { createGlide, sliding } from '../glide.js';
+let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
+// A clock of our own, in ms, for the timers and for performance.now
+let clock = 0, jobs = [], n = 0; const add = (f, ms, every) => { const j = { id: ++n, at: clock + ms, f, every }; jobs.push(j); return j.id; }, drop = id => { jobs = jobs.filter(j => j.id !== id); };
+globalThis.setTimeout = (f, ms = 0) => add(f, ms); globalThis.clearTimeout = drop; globalThis.setInterval = (f, ms) => add(f, ms, ms); globalThis.clearInterval = drop; Object.defineProperty(performance, 'now', { value: () => clock, configurable: true });
+const until = t => { t *= 1000; for (;;) { const j = jobs.filter(j => j.at <= t + 1e-6).sort((a, b) => a.at - b.at || a.id - b.id)[0]; if (!j) break; clock = Math.max(clock, j.at); if (j.every) j.at += j.every; else drop(j.id); j.f(); } clock = t; };
+const GAP = 20, strings = SONGS[0].tuning.strings;
+// The hand at a koto whose strings lie 20 points apart. list: time, string, more. One beat is a second.
+function world(list, level = 'normal') {
+  clock = 0; jobs = []; const c = chart({ id: 'x', quarter: 1, tuning: { strings }, seconds: 30, notes: list.map(([t, s, o]) => ({ t, s: s - 1, g: .5, beats: .5, vel: .5, ...o })) }, level); c.speed = 1;
+  const g = new Game(c), st = { mode: 'play', game: g }, now = () => clock / 1000, rubs = new Map(), runs = new Map(), holds = new Map(), fingers = new Map(), pressed = new Map(), said = [], plucks = [], strokes = [], gains = [];
+  const stage = { holding: new Set(), down: [], shake: [], burst(s, state, text) { if (text) said.push(text); }, gain(s, n) { gains.push(n); }, alongAt: () => .5, rows: () => Array.from({ length: 13 }, (_, s) => GAP * s), stringAt: (x, y) => ({ s: Math.max(0, Math.min(12, Math.round(y / GAP))), near: true }) };
+  const rub = (id, s, b, x = null, y = 0) => { const r = { s, b, x, from: x, far: x, y, dir: 0, up: 0, t: clock, began: 0 }; rubs.set(id, r); if (b) stage.holding.add(b); return r; }, turn = (r, dir, ms) => { r.dir = dir; r.began = ms; }, nearest = (S, l) => S.reduce((a, s) => Math.abs(s - l) < Math.abs(a - l) ? s : a);
+  const takeUp = (id, b, x = null, y = 0, lane = null) => { if (!b?.roll) return false; const r = rub(id, b.roll.s, b, x, y); if (id === 'keys') r.strings = b.roll.strings; else if (lane !== null) r.s = nearest(b.roll.strings, lane); return true; };
+  const tap = (l, ms, r, q) => { const near = g.c.blossoms.filter(b => !b.state && g.due(b, now()) && (b.roll?.strings ?? [b.lane]).some(s => Math.abs(s - l) <= g.V.reach))[0], b = q ? g.take(q.b, now()) : near && g.take(near, now()); if (b) plucks.push(b.lane + 1); return b; }, stray = ({ s, t }) => g.miss(t, s), tapped = s => ({ s, t: now(), g }), glide = createGlide({ stray, back({ s }) { g.forgive(s); }, clock: () => clock });
+  const letGo = id => { const r = rubs.get(id); if (r?.b && stage.holding.has(r.b)) { stage.holding.delete(r.b); if (!r.b.held && !Z.done(r.b)) said.push('zigzag'); } rubs.delete(id); holds.delete(id); };
+  const Z = zigzags({ st, now, stage, sound: { ctx: { get currentTime() { return clock / 1000; } }, later(m) { if (m.type === 'add') strokes.push(...m.notes.filter(n => n.type === 'pluck').map(n => ({ ...n, at: now() }))); } }, pluck: N => plucks.push(`${N[0].s + 1}+`), press() {}, tap, takeUp, swiped() {}, scrape() {}, rub, turn, letGo, score() {}, tr: k => k, gapAt: () => GAP, rubs, runs, holds, fingers, pressed, glide, sways: { clear() {} }, wake() {}, nearest, TURN: 9 });
+  const S = sliding({ st, now, stage, strike: s => plucks.push(`${s + 1}~`), tap, takeUp, pickUp() {}, hold() {}, letGo, score() {}, tr: k => k, gapAt: () => GAP, rubs, runs, holds, pressed, glide, tapped, zig: Z });
+  const W = { st, g, c, Z, rubs, runs, stage, said, plucks, strokes, gains, pressed, B: c.blossoms,
+    down(id, s, x = 100) { const y = GAP * (s - 1), l = s - 1; if (Z.late(id, l, 1, x, y)) return; const b = tap(l); if (takeUp(id, b, x, y, l)) return; holds.set(id, { b }); runs.set(id, { y, y0: y, t: clock, first: l, on: false }); glide.down(id, tapped(l), !!b); },
+    move(id, x, y) { const r = rubs.get(id); if (r?.b) Z.to(id, r, x, y); else if (runs.has(id)) S.run(id, x, y, clock); },
+    up(id) { runs.delete(id); glide.up(id); letGo(id); },
+    // back and forth from now to t, `wide` points to each side, along the string (dx) or across it
+    zigzag(id, s, t, wide = 14, along = true, y = GAP * (s - 1)) { for (let k = 0, i = 0; clock / 1000 < t; i++) { until(clock / 1000 + .02); k = [0, 1, 0, -1][Math.floor(i / 2) % 4] * wide; W.move(id, along ? 100 + k : 100, along ? y : y + k); } },
+    press(code, s) { pressed.set(code, [s - 1]); if (Z.again(s - 1) || Z.late(code, s - 1, 0)) return; const b = tap(s - 1); glide.key(tapped(s - 1), !!b); rubs.delete('keys'); takeUp('keys', b); }, lift(code) { pressed.delete(code); },
+    arrows(t, dir = -1) { while (clock / 1000 < t) { Z.key(dir); dir = -dir; until(clock / 1000 + .1); } } };
+  return W;
+}
+const TREM = [[2, 8, { tech: 'tremolo', len: 3 }], [9, 3]], on = (w, s) => w.strokes.filter(k => k.s === s - 1).length;
+
+// in time, as before
+{ const w = world(TREM); until(2); w.down(1, 8); w.zigzag(1, 8, 5); w.up(1); ok(w.B[0].held && w.B[0].state === 'perfect' && w.g.points === 150 && on(w, 8) > 15 && !w.g.strays, `a green blossom in time: all the points (${w.g.points}), ${on(w, 8)} strokes`); }
+{ const w = world(TREM); until(2); w.down(1, 8); w.zigzag(1, 8, 2.8); w.up(1); const a = w.B[0].part; until(3.2); w.down(1, 8); w.zigzag(1, 8, 4.6); w.up(1); ok(a > 0 && a < PARTS && w.gains.length && w.B[0].held && !w.g.strays, `let go after ${a} of ${PARTS} parts and taken up again: the parts add up to the whole`); }
+// late
+{ const w = world(TREM); until(3); w.g.pass(3); const lost = w.B[0].state; w.down(1, 8); w.zigzag(1, 8, 4); w.up(1); ok(lost === 'missed' && w.B[0].state === 'missed' && on(w, 8) > 6 && w.B[0].part >= 2 && w.B[0].part < PARTS && w.g.points === 10 * w.B[0].part && !w.g.strays && w.g.missed === 1, `missed, and taken up one second late: it sounds (${on(w, 8)} strokes), ${w.g.points} points, no wrong tap, and the blossom stays missed`); }
+{ const w = world(TREM); until(2.6); w.g.pass(2.6); w.down(1, 8); w.zigzag(1, 8, 5.2); if (w.stage.holding.delete(w.B[0])) w.Z.done(w.B[0]); /* as play.js does when the band is over */ ok(w.B[0].part === PARTS - 1 && !w.B[0].held, `to its end: most of the points (${w.B[0].part} of ${PARTS} parts), never all`); }
+{ const w = world(TREM); until(3); w.g.pass(3); w.down(1, 9); w.zigzag(1, 9, 4); w.up(1); const x = world(TREM); until(3); x.g.pass(3); x.down(1, 11); x.zigzag(1, 11, 4); x.up(1); ok(on(w, 8) > 6 && !on(w, 9) && on(x, 11) > 4 && !on(x, 8) && !x.B[0].part, 'a finger one string beside it is on it; further away it plays its own string'); }
+{ const w = world(TREM); until(4.9); w.g.pass(4.9); ok(!w.Z.late(1, 7, 1, 100, 140), 'not in its last moments'); }
+{ const w = world(TREM); until(3); w.g.pass(3); w.press('Digit8', 8); w.arrows(4); const sounded = on(w, 8); w.lift('Digit8'); until(4.4); const after = on(w, 8); w.arrows(4.9); ok(sounded > 6 && on(w, 8) <= after + 1 && w.B[0].part === undefined | w.B[0].part < PARTS, `on a keyboard: its key and the arrows (${sounded} strokes), silent without the key`); }
+// anywhere else
+for (const along of [true, false]) { const w = world(TREM); until(5.5); w.g.pass(5.5); w.down(1, 5); w.zigzag(1, 5, 7, along ? 14 : 12, along); w.up(1); const k = w.strokes; until(8); ok(on(w, 5) > 10 && k.length === on(w, 5) && !w.g.strays && w.g.points === 0 && !w.said.length, `where none is coming, ${along ? 'along' : 'across'} the string: a tremolo on string 5 (${on(w, 5)} strokes), no wrong tap, no points, no word`); }
+{ const loud = v => { let sum = 0, n = 0; for (let i = 0; i < 6; i++) { const w = world(TREM); w.c.tone = () => v; until(5.5); w.g.pass(5.5); w.down(1, 5); w.zigzag(1, 5, 8); for (const k of w.strokes) { sum += k.vel; n++; } } return sum / n; }, a = loud(.2), b = loud(.8); ok(a < .6 * b, `as loud as its place in the song: ${a.toFixed(2)} in a soft one, ${b.toFixed(2)} in a loud one`); }
+{ const w = world(TREM); until(5.5); w.g.pass(5.5); w.down(1, 5); until(6.2); const paid = w.g.strays; w.zigzag(1, 5, 7); ok(paid === 1 && w.g.strays === 0 && on(w, 5) > 4, 'the tap was counted as wrong already: that is taken back when the tremolo starts'); }
+{ const w = world(TREM); until(5.5); w.g.pass(5.5); w.down(1, 5); w.move(1, 104, 81); until(5.6); w.move(1, 97, 79); until(7); w.up(1); ok(!w.strokes.length && w.g.strays === 1, 'a thumb that only rolls a little starts none, and its tap stays a wrong one'); }
+{ const w = world(TREM); until(5.5); w.g.pass(5.5); w.down(1, 3); for (let i = 0; i < 60; i++) { until(clock / 1000 + .02); w.move(1, 100, 40 + 100 * Math.abs((i / 12) % 2 - 1) * -1 + 100); } ok(!w.strokes.length && w.plucks.length > 12, 'wide sweeps up and down stay a glissando'); }
+{ const w = world(TREM); until(5.5); w.g.pass(5.5); w.down(1, 5); w.zigzag(1, 5, 7); const k = on(w, 5); until(7.6); const rest = on(w, 5); until(9); ok(rest - k < 8 && on(w, 5) === rest, 'it ends when the hand rests'); }
+{ const w = world(TREM); until(5.5); w.g.pass(5.5); w.Z.key(-1); until(5.6); w.arrows(6.4); const none = w.strokes.length; w.press('Digit5', 5); w.arrows(8); const some = on(w, 5); w.lift('Digit5'); until(8.7); ok(!none && some > 10 && !w.g.strays && !w.rubs.has('keys'), `keys: the arrows alone do nothing, with the key of a string they play it (${some} strokes)`); }
+// one that began too early is on the green blossom when its time comes
+{ const w = world(TREM); until(1); w.down(1, 8); w.zigzag(1, 8, 5); w.up(1); ok(w.B[0].state && w.B[0].state !== 'missed' && w.B[0].held && !w.g.strays, `begun one second too early on its string: caught when it comes (${w.B[0].state})`); }
+{ const w = world(TREM); until(1); w.down(1, 9); w.zigzag(1, 9, 5); w.up(1); const x = world(TREM); until(1); x.down(1, 11); x.zigzag(1, 11, 4); x.g.pass(4); ok(w.B[0].held && on(w, 8) > 10 && x.B[0].state === 'missed', 'also from the string beside it, not from further away'); }
+{ const w = world([[2, 5], [9, 3]]); until(2); w.down(1, 5); w.zigzag(1, 5, 3.5); w.up(1); ok(w.B[0].state === 'perfect' && w.g.points === 100 && on(w, 5) > 8, 'a plain note may be played as one: it counts as ever'); }
+{ const w = world([[2, 5, { beats: 4 }], [12, 3]]); until(2); w.down(1, 5); w.stage.holding.add(w.B[0]); w.zigzag(1, 5, 3); ok(w.B[0].long && !w.strokes.length, 'a finger on a long note keeps holding it'); }
+{ const w = world(TREM); w.st.auto = true; until(3); w.g.pass(3); ok(!w.Z.late(1, 7, 1, 0, 0), 'not while the koto plays by itself'); }
+console.log(fails ? `${fails} FAILED` : 'all checks passed'); process.exit(fails ? 1 : 0);

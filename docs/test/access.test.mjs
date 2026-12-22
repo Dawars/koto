@@ -1,7 +1,7 @@
 // Checks of what makes the game usable without a mouse, without sharp eyes and with a screen reader: contrast of the colours, names for every control, keys for everything. node test/access.test.mjs
 import { readFileSync } from 'node:fs'; import { EN } from '../texts.js';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; }, read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const css = read('play.css'), html = read('play.html'), js = read('play.js') + read('keys.js');
+const css = read('play.css'), html = read('play.html'), js = read('play.js') + read('keys.js') + read('zigzag.js');
 // contrast as WCAG counts it: 4.5 for text, 3 for large text and for the edges of controls. A see-through colour is laid over what is behind it first.
 const rgb = c => { const m = c.match(/^#([0-9a-f]{6})$/i); if (m) return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)); const q = c.match(/rgba?\(([^)]+)\)/)[1].split(',').map(Number); return q; }, over = (top, under) => { const [r, g, b, a = 1] = rgb(top), u = rgb(under); return [r, g, b].map((v, i) => v * a + u[i] * (1 - a)); };
 const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; }, ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
