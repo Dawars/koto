@@ -2,14 +2,17 @@ import { crossed } from './strings.js'; import { slideNotes } from './note-event
 // Glissandi in songs where nobody asked for one: a finger that runs across the strings, or keys pressed one after the other. play.js makes the sound; here is what it costs.
 // A tap that catches nothing is a wrong tap. The first strings of a glissando look just like one, so such a tap waits a moment: when the hand runs on, it was none. A glissando is free, and may start on a blossom or end on one. One that runs over a blossom and further than the string beside it counts as one wrong tap, or a hand that sweeps back and forth would catch the whole song.
 export const SETTLE = 250, KEYS = 160, RUN = 3;      // ms a tap waits; ms from key to key; so many keys in a row are a glissando (a finger shows it by moving)
-export function createGlide({ stray, clock = () => performance.now() }) {      // stray(q): q is a wrong tap after all
+export function createGlide({ stray, back = () => {}, clock = () => performance.now() }) {      // stray(q): q is a wrong tap after all. back(q): it was none, the hand has started a tremolo
   const hands = new Map();      // h: s: its string, open: taps that wait, run: it is a glissando, hit: the blossom it has just run over, since: strings after that
-  const settle = h => { clearTimeout(h.timer); h.open.splice(0).forEach(stray); }, wait = h => { clearTimeout(h.timer); h.timer = setTimeout(() => settle(h), SETTLE); };
+  const settle = h => { clearTimeout(h.timer); const q = h.open.splice(0); if (q.length) h.paid = q; q.forEach(stray); }, wait = h => { clearTimeout(h.timer); h.timer = setTimeout(() => settle(h), SETTLE); };
   const over = (h, q, caught) => { if (caught) { h.hit = q; h.since = 0; } else if (h.hit && ++h.since > 1) { stray(h.hit); h.hit = null; } };
   const A = {
     // q: the string and the moment, kept for stray. caught: this tap has caught a blossom.
     down(id, q, caught) { A.up(id); const h = { s: q.s, open: caught ? [] : [q], run: false, hit: null, since: 0, dir: 0, n: 1, at: clock() }; hands.set(id, h); if (!caught) wait(h); return h; },
     runs(id) { const h = hands.get(id); if (h) { clearTimeout(h.timer); h.open = []; h.run = true; } },
+    wait(id) { const h = hands.get(id); if (h?.open.length) wait(h); },      // the hand moves: a moment more to see what it does
+    // A tremolo of the player's own has started: the tap before it was none, also when it was counted already. s: on this string only.
+    free(id, s) { const h = hands.get(id); if (!h || s !== undefined && h.s !== s) return; clearTimeout(h.timer); h.open = []; h.paid?.forEach(back); h.paid = null; h.run = true; },
     cross(id, q, caught) { const h = hands.get(id); if (h) over(h, q, caught); },
     key(q, caught) {
       const h = hands.get('keys'), way = h ? q.s - h.s : 0, ms = clock(); if (!h || ms - h.at > KEYS || Math.abs(way) !== 1 || h.dir && way !== h.dir) { A.down('keys', q, caught); return; }
@@ -40,7 +43,7 @@ export function wiping({ stage, lay, on, gap }) {
 // A short slide (a run of quick notes, glissandi in game-core.js) may also be tapped string by string, as it is written.
 // Where the ribbon runs into the next blossom (slide.then), the finger stays down: it catches that one when it reaches its string, and goes on with whatever it asks for, a zigzag, a long press or a slide back. A finger that is there too early waits, and the note sounds in its time.
 // Any finger that plucks may also run on across the strings on its own, and what that costs stands at the top. Within one string of an orange blossom, in its time and direction, it is on that slide.
-export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, letGo, score, tr, gapAt, rubs, runs, holds, pressed, glide, tapped }) {
+export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, letGo, score, tr, gapAt, rubs, runs, holds, pressed, glide, tapped, zig }) {
   const spot = b => ({ b, far: 0, ripe: true }), over = b => now() > b.t + b.slide.end + 1.5 * st.game.c.speed;
   const S = {
     sound(b, s, force = 1) { strike(s, Math.min(.9, slideNotes(b.notes[0])[b.slide.strings.indexOf(s)].vel * force)); },
@@ -57,7 +60,7 @@ export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, let
     land(id, r, s, code, over = true) {
       const b = r.b, n = b.slide.then, g = st.game; if (!n || !r.seen.has(b.slide.to)) return false; const on = n.roll?.strings ?? [n.lane]; r.there = on.includes(s); if (!r.there) return false;
       const go = () => {
-        r.wait = 0; if (rubs.get(id) !== r || !r.there || st.game !== g || st.mode !== 'play' || code && !pressed.has(code)) return; if (n.state) { stage.holding.delete(b); if (n.state === 'missed') pickUp(code ?? id, n.lane); return; } if (!g.due(n, now())) return;
+        r.wait = 0; if (rubs.get(id) !== r || !r.there || st.game !== g || st.mode !== 'play' || code && !pressed.has(code)) return; if (n.state) { stage.holding.delete(b); if (n.state === 'missed') pickUp(code ?? id, n.lane, 0, false, r.x, r.y); return; } if (!g.due(n, now())) return;
         stage.holding.delete(b); rubs.delete(id); stage.down[n.lane] = performance.now(); if (tap(s, performance.now(), 0, spot(n)) && !takeUp(id, n, r.x, r.y, s)) hold(code ?? id, n.lane, n);
       };
       if (now() >= n.t || over && g.due(n, now()) && !on.includes(b.slide.to)) go(); else r.wait ||= setTimeout(go, (n.t - now()) / g.c.speed * 1000 + 4); return true;
@@ -68,7 +71,7 @@ export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, let
       takeUp(id, b, x, y); const r = rubs.get(id); S.hit(r, s, 1); return true;
     },
     run(id, x, y, ms) {
-      const q = runs.get(id), g = st.game; if (!q.on) { const h = holds.get(id); if (Math.abs(y - q.y0) < Math.max(14, .8 * gapAt(x)) || h?.b && stage.holding.has(h.b)) return; }      // a finger that only rolls a little, or holds a long note, stays where it is
+      const q = runs.get(id), g = st.game; if (zig?.song(id, q, x, y, ms)) return; if (!q.on) { const h = holds.get(id); if (Math.abs(y - q.y0) < Math.max(14, .8 * gapAt(x)) || h?.b && stage.holding.has(h.b)) return; }      // a finger that only rolls a little, or holds a long note, stays where it is
       const v = Math.abs(y - q.y) / Math.max(1, ms - q.t), dir = Math.sign(y - q.y), hit = crossed(stage, x, q.y, y).filter(s => s !== q.first && !(s === q.hit && ms - q.hitAt < 150));
       if (!q.on) { if (!hit.length) return; q.on = true; letGo(id); glide.runs(id); } Object.assign(q, { y, t: ms, first: -1 });
       for (const [i, s] of hit.entries()) {

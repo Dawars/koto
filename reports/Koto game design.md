@@ -357,7 +357,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 **Zigzag: tremolo with the right hand.** The right hand moves back and forth, and the koto plays the fast strokes. They sound as long as the hand keeps moving. Every time the koto draws another variant (how it swells, its pace and colour), so no two tremolos are alike. Built and in the game, with three places in Sōran Bushi and a short exercise. On Easy the koto plays them [C].
 
-- **Telling it apart.** In songs the green blossom decides. In free play, one way to the left is a scrape, and turning back within 0.6 seconds starts a tremolo. Across the strings, two quick turns over at most about two strings are a tremolo, anything wider is a slide [C].
+- **Telling it apart.** In songs a green blossom asks for it. On any other string a clear zigzag, with two quick turns, is a tremolo as well: free, without points [C]. In free play, one way to the left is a scrape, and turning back within 0.6 seconds starts a tremolo. Across the strings, two quick turns over at most about two strings are a tremolo, anything wider is a slide [C].
 - **On a keyboard** ← → by turns, with the string's key held, is the tremolo and ← alone the scrape, see the key table above.
 
 **Tremolo on two strings: two fingers, not one.** One finger cannot play a tremolo across several strings, so every string gets its own finger [decided]. A printed solo arrangement for koto shows how far this goes in real life [S]:
@@ -1105,6 +1105,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 21 December 2026 | Songs can bring their own skin, which replaces the player's while they play. Planned, see section 6 |
 | 21 December 2026 | Songs with parts that differ show I, II, III on the time bar, so that a slow start promises more. Built |
 | 22 December 2026 | Quick notes on neighbouring strings are played as a short slide, also four quick notes that skip strings. The finger stays down into the tremolo or long note that follows. Built for all songs |
+| 22 December 2026 | A tremolo sounds on any string in a song, also where none is asked for, and costs nothing. A green blossom that was missed can still be taken up while its band runs, for a share of the points. Built |
 | 22 December 2026 | "Practice slowly" is in the pause menu too. Polished kotos mirror the petals of the wind. Built |
 
 **Open**

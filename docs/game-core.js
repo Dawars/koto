@@ -180,7 +180,7 @@ export const windFor = (times, { calm = false, easy = false } = {}) => calm ? 0 
 export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 === 0;
 // Points come from a list that a link can carry: for each blossom whether it was caught and how early or late, how much of its long press was held, and where the wrong taps fell. STEP: taps are rounded to this many seconds, and one letter of a link holds -31 to 31 steps.
 export const STEP = .008, MOST = 31;
-// A tail (long note, push, pull) is worth 50 points, given in PARTS steps by the share of it that was held. All of them only when it was held to its end, or as good as (FULL); letting go LAST seconds early is the end. The other techniques are done or not done: all steps or none. b.part: how many steps, b.held: all of them.
+// A tail (long note, push, pull) is worth 50 points, given in PARTS steps by the share of it that was held. All of them only when it was held to its end, or as good as (FULL); letting go LAST seconds early is the end. A tremolo counts the same way, by how long it sounded (zigzag.js). The other techniques are done or not done: all steps or none. b.part: how many steps, b.held: all of them.
 export const PARTS = 5, FULL = .95, LAST = .12, tailOf = b => b.long ?? b.push ?? b.pull;
 // Counts a performance, blossom by blossom in the order of the song, so that the result never depends on which of two taps arrived first. strays: for each wrong tap the number of the blossom it came before. A blossom that is still to come is left out.
 export function tally(blossoms, strays, strict) {
@@ -212,6 +212,7 @@ export class Game {
   }
   // A wrong tap: it counts where it fell in the song, before the first blossom that comes later.
   miss(t = this.c.blossoms[this.next]?.t ?? 1e9, lane = 0) { this.strays++; let i = this.next; while (i < this.total && this.c.blossoms[i].t <= t) i++; this.where.push(i); this.lanes.push(lane); this.sum = null; return null; }
+  forgive(lane) { const i = this.lanes.lastIndexOf(lane); if (i < 0) return; this.strays--; this.where.splice(i, 1); this.lanes.splice(i, 1); this.sum = null; }      // the last wrong tap on this string was none
   // How early or late, in steps of STEP seconds as the player hears them. Perfect and good are judged from the rounded number, the one a link carries.
   take(best, t) { return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
   set(best, off) {
