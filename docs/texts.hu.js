@@ -14,6 +14,7 @@ export default {
   'menu.watch': 'Meghallgatom',
   'menu.learn': 'Tanulás',
   'menu.free': 'Szabad játék',
+  'menu.together': 'Játék együtt',
   'menu.daily': 'Napi gyakorlás',
   'menu.dailyRow': 'Napi gyakorlás: {row}',
   'menu.path': 'Az útjaid: {n} / {all}',

@@ -1,0 +1,100 @@
+// "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
+import { SONGS, LEVELS, FLOORS, chart } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
+export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel'], VOICES = ['phones', 'screen'];
+// MOST: players in a room. LETTERS: no I and no O, which look like 1 and 0. LEAD: ms from "Start" to the song. GRACE: seconds a player who comes back has before the first blossom is theirs again. TAIL: seconds from the end of a song to its result (as in play.js). SILENT: ms without a word from a phone until the koto takes its part.
+export const room = (random = Math.random) => Array.from({ length: CODE }, () => LETTERS[Math.floor(random() * LETTERS.length)]).join('');
+export const isRoom = s => typeof s === 'string' && s.length === CODE && [...s].every(c => LETTERS.includes(c));
+// A name is plain text of one line. What cannot be seen, or turns the writing direction, goes.
+export const nameOf = s => [...String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').replace(/\p{C}/gu, '').trim()].slice(0, NAME).join('').trim();
+
+// ---- the parts ----
+// A duet has two parts already: koto 1 and koto 2, each with its own tuning. Any other song is shared phrase by phrase: one koto plays the tune of a phrase and the other the notes below it, and with the next phrase they change places. So both have the tune half of the time.
+// Both parts come from one song whose notes have their final times (expression.js, feel.js), so they keep one common map of time.
+export const songOf = id => SONGS.find(p => p.id === id);
+const timed = p => p.played || p.notes.some(n => n.at != null) ? p.notes : (() => { const notes = p.notes.map(n => ({ ...n })); feel([notes], { id: p.id, quarter: p.quarter ?? .9, pitch: n => p.tuning.strings[n.s], floors: FLOORS }); return notes; })();
+const written = n => n.was ?? n.at ?? n.t;
+// Where the kotos change places: with each phrase, and also at the longest wait inside a phrase that lasts more than ALONE seconds and has no notes below its tune, or the other player would sit there for too long.
+const ALONE = 6;
+function turns(p, notes) {
+  const at = n => n.at ?? n.t; return (p.phrases ?? phrases(p)).flatMap(q => { const cut = (a, b) => { const on = notes.filter(n => at(n) >= a - .02 && at(n) < b - .02), T = on.map(at); if (b - a <= ALONE || on.some(n => n.low)) return [a]; let k = -1; for (let i = 1; i < T.length; i++) if (T[i] - a > .3 * (b - a) && T[i] - a < .7 * (b - a) && (k < 0 || T[i] - T[i - 1] > T[k] - T[k - 1] + .02)) k = i; return k < 0 ? [a] : [...cut(a, T[k]), ...cut(T[k], b)]; }; return cut(q.a, q.b); });
+}
+// Koto 2 of a duet was written as an accompaniment that nobody plays, without levels. On Easy the player has only its notes on the beat, and none closer than EASY seconds to the last one; the koto plays the others.
+export const EASY = .8;
+function easier(p) {
+  const starts = p.starts ?? [], notes = p.second.notes.map(n => ({ ...n })); let last = -9, chord = -9;
+  for (const n of [...notes].sort((a, b) => written(a) - written(b))) {
+    const t = written(n), S = starts.findLast(s => (s.written ?? s.t) <= t + .07), at = S ? (t - (S.written ?? S.t)) / S.beat : 0, on = Math.abs(at - Math.round(at)) < .05;
+    if (Math.abs(t - chord) < .03) continue; if (on && t - last >= EASY - .01) { last = chord = t; continue; } if (!n.tech || n.tech === 'plain') n.koto = 'easy';
+  } return notes;
+}
+// part: 0 or 1; null: the whole song for one koto, as in a duel.
+const made = new Map();
+export function partOf(id, part = null) {
+  const key = `${id} ${part}`; if (made.has(key)) return made.get(key); const p = songOf(id); if (!p) return null; let q;
+  if (part === null) q = { ...p, second: undefined, notes: timed(p) };
+  else if (p.second) q = part ? { ...p, second: undefined, rub: false, tuning: p.second.tuning, notes: easier(p) } : { ...p, second: undefined };
+  else { const all = timed(p), T = turns(p, all), of = n => Math.max(0, T.findLastIndex(a => a <= (n.at ?? n.t) + .02)); q = { ...p, notes: all.filter(n => (of(n) + part) % 2 ? n.low : !n.low).map(n => ({ ...n, low: undefined })) }; }
+  made.set(key, q); return q;
+}
+export const parts = (id, mode) => mode === 'duel' ? [null] : [0, 1];
+// The blossoms of one player. Everybody in the room follows one speed, that of the easiest level among them, so nobody has less time than their level gives.
+// Every blossom has its number (n), by which phones and screen speak of it. From Normal on the player's left hand pushes and pulls, as in the game.
+export const speedOf = levels => Math.min(...levels.map(l => LEVELS[l].speed));
+export function chartOf(id, part, { level = 'easy', one = false }, speed) {
+  const c = chart(partOf(id, part), level, one, undefined, undefined, undefined, level !== 'easy'); if (speed) c.speed = speed; shade(c); c.blossoms.forEach((b, n) => { b.n = n; }); return c;
+}
+// All notes of a part, one by one, as loud as they sound in the song: what the koto plays where nobody does. nth: the number of a note in its part.
+const whole = new Map();
+export function allNotes(id, part) { const key = `${id} ${part}`; if (!whole.has(key)) { const c = shade(chart(partOf(id, part), 'full', false, true, true, true, false, false)); whole.set(key, { notes: [...c.auto, ...c.blossoms.flatMap(b => b.notes)].filter(n => !n.split).sort((a, b) => a.t - b.t), strings: c.tuning.strings }); } return whole.get(key); }
+export const mineOf = c => new Map(c.blossoms.flatMap(b => b.notes.flatMap(n => (n.run ?? [n]).map(q => [q.nth, b]))));
+// The notes the koto plays on one part now. hands: [{ chart, away(t) }], the players on it. A note is a player's when the blossom it belongs to is; of a tremolo with two strings the koto keeps the one that the player does not have.
+export function kotoPlays(id, part, hands) {
+  const { notes } = allNotes(id, part), own = hands.map(h => ({ ...h, mine: mineOf(h.chart) })), rest = new Map(); for (const h of hands) for (const n of h.chart.auto) if (n.split) rest.set(`${n.nth}`, n);
+  return notes.flatMap(n => { const b = own.map(h => [h, h.mine.get(n.nth)]).filter(([h, b]) => b && !h.away(b.t)); return !b.length ? [n] : b.some(([, b]) => (b.roll?.strings.length ?? 2) > 1) || !rest.has(`${n.nth}`) ? [] : [rest.get(`${n.nth}`)]; });
+}
+// ---- who sits where ----
+// Together: two kotos. The first two players have one each; from the third on kotos are doubled, as in a koto orchestra (合奏), always the one with fewer players. So everybody plays the whole time. want: the koto a player asked for, given as long as it is not fuller than half of the players, rounded up.
+export function seats(players, mode) {
+  if (mode === 'duel') return players.map(() => null); const out = new Array(players.length).fill(-1), n = [0, 0], most = Math.ceil(players.length / 2);
+  players.forEach((p, i) => { if ((p.want === 0 || p.want === 1) && n[p.want] < most) n[out[i] = p.want]++; }); players.forEach((p, i) => { if (out[i] < 0) n[out[i] = n[1] < n[0] ? 1 : 0]++; }); return out;
+}
+// ---- whose blossom is it? ----
+// gone: spans of song time in which a player was away, [from, to]; to is null while they are. The koto has the blossoms in them.
+export const awayAt = (gone, t) => gone.some(([a, z]) => t >= a && (z === null || t < z));
+// Takes the koto's blossoms out of a player's game, so that they count neither for nor against. What was caught before the connection broke stays.
+// A time away that has not ended yet takes nothing: nobody knows how much it will be.
+export function giveUp(game, spans) {
+  const gone = spans.filter(([, z]) => z !== null);
+  const all = game.c.blossoms, was = all.length; for (let i = all.length - 1; i >= 0; i--) if (!all[i].state && awayAt(gone, all[i].t)) { all.splice(i, 1); if (i < game.next) game.next--; game.where = game.where.map(w => w > i ? w - 1 : w); } if (all.length !== was) game.sum = null; return was - all.length;
+}
+// ---- what happened to a blossom, as five numbers ---- [n, state (0 none, 1 perfect, 2 good, 3 missed), off (steps of game-core.js), part of its tail, held and in the hand (1: held to the end, 2: in the hand now)]
+const STATE = ['', 'perfect', 'good', 'missed'];
+export const markOf = (b, holding = false) => [b.n, STATE.indexOf(b.state || ''), b.off ?? 0, b.part ?? 0, (b.held ? 1 : 0) + (holding ? 2 : 0)];
+export const isMark = m => Array.isArray(m) && m.length === 5 && m.every(Number.isInteger) && m[0] >= 0 && m[0] < 5000 && m[1] >= 0 && m[1] <= 3 && Math.abs(m[2]) <= 99 && m[3] >= 0 && m[3] <= 9 && m[4] >= 0 && m[4] <= 3;
+// Puts a mark into a game: for the big screen, and for a phone that starts again in the middle. Returns the blossom and what is new about it, or null.
+export function mark(game, [n, state, off, part, how], find = game.byN ??= new Map(game.c.blossoms.map(b => [b.n, b]))) {
+  const b = find.get(n), want = STATE[state]; if (!b) return null; const news = { b, state: '', held: false, more: 0 };
+  if (want && b.state !== want) { if (b.state) game[b.state]--; if (b.bell && want !== 'missed' && (!b.state || b.state === 'missed')) game.rung++; b.state = want; if (want !== 'missed') b.off = off; game[want]++; news.state = want; } if (part > (b.part ?? 0)) { news.more = part; b.part = part; }
+  if (how & 1 && !b.held) { news.held = true; b.held = true; game[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; } news.holding = !!(how & 2); game.sum = null; return news;
+}
+// ---- the clock ----
+// The big screen's clock is the one of the room. A device asks for the time again and again: the answer s was written about half way between asking (c) and hearing (r). The quicker the round trip, the surer that is, so the quickest of the last KEEP ms counts. Its error is at most half that trip.
+// A better answer moves the clock by a few ms a second, never with a jump that eyes or ears could notice, unless it was far off.
+export const KEEP = 40000, SLEW = .02, FAR = 150;
+export function createClock(now = () => performance.now()) {
+  let all = [], off = null, at = 0; const best = () => all.reduce((a, b) => b.trip < a.trip ? b : a);
+  const settle = t => { if (off === null || !all.length) return; const want = best().off, d = want - off, step = SLEW * Math.max(0, t - at); off = Math.abs(d) > FAR ? want : off + Math.max(-step, Math.min(step, d)); at = t; };
+  return {
+    heard(c, s, r = now()) { if (!(r >= c) || !Number.isFinite(s)) return; settle(r); all = all.filter(q => r - q.at < KEEP); all.push({ off: s - (c + r) / 2, trip: r - c, at: r }); if (off === null || all.length < 6) { off = best().off; at = r; } },
+    get ready() { return all.length > 2; }, get trip() { return all.length ? best().trip : null; },
+    room(t = now()) { settle(t); return t + (off ?? 0); }, here: s => s - (off ?? 0),      // room: what the room's clock shows now. here: when on this device's clock the room's clock shows s
+  };
+}
+// Song time in seconds at the room's time s (ms). t0: when the song starts.
+export const songTime = (s, t0, speed) => (s - t0) / 1000 * speed;
+// ---- the result ----
+// Together there is one number: how much of all blossoms was caught, whoever had them. In a duel the points say who won; equal points share a place.
+export function result(players, mode) {
+  const on = players.filter(p => p.all > 0), caught = on.reduce((a, p) => a + p.caught, 0), all = on.reduce((a, p) => a + p.all + p.extra, 0), bloom = all ? caught / all : 0, points = on.reduce((a, p) => a + p.points, 0);
+  const list = mode === 'duel' ? [...on].sort((a, b) => b.points - a.points) : on; return { bloom, points, list: list.map(p => ({ ...p, place: mode === 'duel' ? 1 + on.filter(q => q.points > p.points).length : 0 })) };
+}

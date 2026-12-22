@@ -24,6 +24,7 @@ export const EN = {
   'menu.watch': 'Listen first',
   'menu.learn': 'Learn how',
   'menu.free': 'Free play',
+  'menu.together': 'Play together',
   'menu.daily': 'Keep practicing',
   'menu.dailyRow': 'Keep practicing: {row}',
   'menu.path': 'Your paths: {n} of {all}',

@@ -1,3 +1,3 @@
 # GitHub Pages runs the website through its own publisher (Jekyll) for one reason: it writes the commit into version.json, which the settings of the game show.
 # It only changes files that start with two lines of ---, and that is version.json alone. Everything else goes online byte for byte; texts for developers stay out.
-exclude: ["*.md", "test", "tools", "package.json", "serve.mjs"]
+exclude: ["*.md", "test", "tools", "package.json", "serve.mjs", "serve-lan.mjs"]

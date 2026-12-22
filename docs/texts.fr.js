@@ -14,6 +14,7 @@ const FR = {
   'menu.watch': 'Écouter d’abord',
   'menu.learn': 'Apprendre',
   'menu.free': 'Jeu libre',
+  'menu.together': 'Jouer ensemble',
   'menu.daily': 'Chaque jour',
   'menu.dailyRow': 'Chaque jour : {row}',
   'menu.path': 'Tes chemins : {n} sur {all}',

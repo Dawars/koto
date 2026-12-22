@@ -14,6 +14,7 @@ export default {
   'menu.watch': 'Escuchar antes',
   'menu.learn': 'Aprender',
   'menu.free': 'Modo libre',
+  'menu.together': 'Tocar juntos',
   'menu.daily': 'Práctica diaria',
   'menu.dailyRow': 'Práctica diaria: {row}',
   'menu.path': 'Tus caminos: {n} de {all}',

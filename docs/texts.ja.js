@@ -15,6 +15,7 @@ const JA = {
   'menu.watch': 'まず聴いてみる',
   'menu.learn': '弾き方を習う',
   'menu.free': '自由に弾く',
+  'menu.together': 'いっしょに弾く',
   'menu.daily': '毎日の練習',
   'menu.dailyRow': '毎日の練習：{row}',
   'menu.path': 'あなたの道：{n}／{all}',
