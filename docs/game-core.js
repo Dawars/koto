@@ -203,12 +203,12 @@ export function tally(blossoms, strays, strict) {
   }
   return { points, streak, longest };
 }
-// The most points a chart can bring: every blossom perfect and held to its end, in one run. A chart with a `worth` has its points multiplied by it (evened in together-core.js).
+// The most points a chart can bring: every blossom perfect and held to its end, in one run. A chart with a `worth` has its points multiplied by it (evened in together-core.js). `bonus`: points for playing at the same moment as others (createSame there).
 export const mostOf = c => tally(c.blossoms.map(b => ({ state: 'perfect', part: canHold(b) ? PARTS : 0 })), [], false).points;
 export class Game {
   constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.slid = this.kept = this.strays = 0; this.next = 0; this.where = []; this.lanes = []; this.sum = null; }      // where, lanes: for each wrong tap the blossom it came before, and its string
   get count() { return this.sum ??= tally(this.c.blossoms, this.where, this.V.strict); }
-  get points() { return Math.round(this.count.points * (this.c.worth ?? 1)); } get streak() { return this.count.streak; } get longest() { return this.count.longest; }
+  get points() { return Math.round(this.count.points * (this.c.worth ?? 1)) + (this.c.bonus ?? 0); } get streak() { return this.count.streak; } get longest() { return this.count.longest; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
   get total() { return this.c.blossoms.length; }
   get caught() { return this.perfect + this.good; }

@@ -7,7 +7,7 @@ export function createTape(start) {      // copies, as the page goes on counting
     run, get good() { return end !== null && notes > 0; }, get size() { return all.length; },
     // m: what the room told the screen. A phone writes down when something happened (a, on the room's clock), so the Wi-Fi leaves no trace in the recording.
     add(m, now) {
-      if (end !== null || all.length >= MOST) return; if (m.k === 'room') { last = structuredClone(m); all.push({ at: now - t0, m: last }); return; } if (m.k !== 'str' && m.k !== 'hits') return; notes++; all.push({ at: (m.a > 0 ? Math.max(now - LATE, Math.min(now, m.a)) : now) - t0, m });
+      if (end !== null || all.length >= MOST) return; if (m.k === 'room') { last = structuredClone(m); all.push({ at: now - t0, m: last }); return; } if (m.k !== 'str' && m.k !== 'hits' && m.k !== 'same') return; notes++; all.push({ at: (m.a > 0 ? Math.max(now - LATE, Math.min(now, m.a)) : now) - t0, m });
     },
     close(m, now) { if (end !== null) return; end = now - t0; const gone = new Map(m.players.map(p => [p.id, p.gone])); for (const p of last.players) if (gone.get(p.id)?.length) p.gone = gone.get(p.id); },
     // The film: the room at the start, what happened in order (at: ms from its beginning), and how long it is. The silence before the first note of free style is left out.

@@ -1,7 +1,7 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
 import { SONGS, LEVELS, FLOORS, chart, opening, freeScales, mostOf } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
-// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), and one from before `evened` would count other points (3).
-export const SPEAKS = 3;
+// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), and one from before the points for playing at the same moment would show fewer (4).
+export const SPEAKS = 4;
 // The koto somebody has made under "Your koto": { wood, art, ji, cord }, names from skins.js. A picture of their own comes apart from it, in pieces of PIECE characters, all together at most PICTURE.
 export const PIECE = 7000, PICTURE = 400000, skinOf = s => { const k = ['wood', 'art', 'ji', 'cord']; return s && typeof s === 'object' && k.every(k => typeof s[k] === 'string' && /^[a-z]{1,16}$/.test(s[k])) ? Object.fromEntries(k.map(k => [k, s[k]])) : null; };
 export const isPicture = s => typeof s === 'string' && s.length <= PICTURE && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
@@ -50,6 +50,21 @@ export function chartOf(id, part, { level = 'easy', one = false }, speed) {
 }
 // Together everybody can earn the same: a perfect performance is worth BEST points, whichever part and level it is. An easy blossom is worth more, as there are fewer of them. In a duel all play the same notes, so the points stay those of the game.
 export const BEST = 100000, evened = c => { const most = mostOf(c); if (most) c.worth = BEST / most; return c; };
+// ---- at the same moment ---- Players who catch a note within SAME ms of each other have played at the same moment. That brings extra points, the same for everybody on the stage, so it never favours a part and never decides a duel.
+// Together all such moments of a song share GIFT points, but none brings more than DEAR; in a duel each brings FLAT. A third player who joins in belongs to the moment and brings nothing more.
+export const SAME = 50, GIFT = 20000, DEAR = 500, FLAT = 50;
+// hit: player id has caught note n at the time `at` (ms). Returns null, or the moment it belongs to, whose `who` lists [id, n] of everybody in it; `who.length` is 2 when it has just come about. The times may arrive a little out of order.
+export function createSame() {
+  let all = []; return { hit(id, n, at) {
+    const c = { id, n, at, m: null }, far = q => Math.abs(q.at - at), with_ = all.filter(q => q.id !== id && far(q) <= SAME && (!q.m || Math.abs(q.m.at - at) <= SAME && q.m.who.every(([w]) => w !== id))).sort((a, b) => far(a) - far(b))[0]; all.push(c); if (all.length > 600) all = all.slice(-300); if (!with_) return null;
+    if (!with_.m) with_.m = { at: with_.at, who: [[with_.id, with_.n]] }; c.m = with_.m; c.m.who.push([id, n]); return c.m;
+  } };
+}
+// What one moment brings. charts: those of the players, whose own notes tell how many moments there can be.
+export function worthOf(charts, mode) {
+  const S = createSame(); let n = 0; for (const [b, i, c] of charts.flatMap((c, i) => c.blossoms.map(b => [b, i, c])).sort((a, b) => a[0].t - b[0].t)) if (S.hit(i, b.n, b.t / c.speed * 1000)?.who.length === 2) n++;
+  return { most: n, worth: !n || mode === 'free' ? 0 : mode === 'duel' ? FLAT : Math.min(DEAR, Math.round(GIFT / n)) };
+}
 // ---- free style ---- No song, no blossoms, no points and no end of its own: everybody plays what they like on a koto of their own, all in one scale. Who comes later plays at once.
 export const freeChart = scale => ({ id: '', level: 'easy', speed: 1, quarter: .9, seconds: 0, blossoms: [], auto: [], tuning: { strings: freeScales()[scale] } });
 // Choosing a scale plays it: once up all the strings, from the lowest note.

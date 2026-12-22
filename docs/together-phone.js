@@ -15,7 +15,7 @@ export async function join({ st, sound, stage, open, play, jam, mode, preview, s
   // ---- the blossoms ---- compared with what was told last
   function marks() {
     if (!playing() || !told || !st.game) return; const G = st.game, h = []; for (const b of G.c.blossoms) { const m = markOf(b, stage.holding.has(b)), s = m.join(); if (told.get(b.n) !== s && !(m[1] === 0 && !told.has(b.n) && !m[4])) { told.set(b.n, s); h.push(m); } }
-    const p = [G.points, G.streak, G.caught, G.total, G.extra, G.longest], s = p.join(); if (!h.length && s === told.p) return; told.p = s; do send({ k: 'hits', run, h: h.splice(0, 250), p, a: Math.round(clock.room()) }); while (h.length);
+    const p = [G.points - (G.c.bonus ?? 0), G.streak, G.caught, G.total, G.extra, G.longest], s = p.join(); if (!h.length && s === told.p) return; told.p = s; do send({ k: 'hits', run, h: h.splice(0, 250), p, a: Math.round(clock.room()) }); while (h.length);
   }
   const watch = () => { if (!playing()) return; marks(); requestAnimationFrame(watch); };
   // ---- free style ---- the game's own free play, in the scale of the room. The first player ends it for everybody, the others only leave.
@@ -26,7 +26,7 @@ export async function join({ st, sound, stage, open, play, jam, mode, preview, s
   const door = () => { at('leave').textContent = tr(S?.lead === id ? 'together.free.stop' : 'together.leave'); };
   // ---- the song ----
   function begin() {
-    if (free()) return freely(); const p = me(); run = S.run; screen = 'play'; st.auto = st.wait = st.reading = st.slow = st.demo = st.plain = st.mishaps = false; st.lesson = st.rival = st.daily = null; st.song = S.song; st.level = p.level; st.one = p.one; const c = chartOf(S.song, p.koto, p, S.speed); c.auto = []; c.second = undefined; if (S.mode === 'together') evened(c); told = new Map(); bent.fill(0);
+    if (free()) return freely(); const p = me(); run = S.run; screen = 'play'; st.auto = st.wait = st.reading = st.slow = st.demo = st.plain = st.mishaps = false; st.lesson = st.rival = st.daily = null; st.song = S.song; st.level = p.level; st.one = p.one; const c = chartOf(S.song, p.koto, p, S.speed); c.auto = []; c.second = undefined; if (S.mode === 'together') evened(c); c.bonus = S.bonus; told = new Map(); bent.fill(0);
     st.clock = () => frozen ?? time(); whole(); play(c); for (const m of kept) { mark(st.game, m); told.set(m[0], m.join()); } kept = []; yield_(); score(); say(`${p.koto === null ? tr('together.whole') : tr('together.yours', { n: p.koto + 1 })}. ${tr('together.goes')}`, 4500); { const r = run, left = [(wants(c, 'push') || wants(c, 'pull')) && 'play.tip.left', wants(c, 'bell') && 'play.tip.bell.both'].filter(Boolean); if (left.length && !p.one) setTimeout(() => { if (run === r && playing()) say(left.map(k => trw(k, touch)).join(tr('join.tips')), 4500); }, 4600); }      /* what the left hand does, as before a song played alone */ show(); requestAnimationFrame(watch); wake();
   }
   const yield_ = () => { const p = me(); if (p && st.game && playing() && giveUp(st.game, p.gone)) { score(); wake(); } };      // blossoms of the time away are the koto's
@@ -48,13 +48,15 @@ export async function join({ st, sound, stage, open, play, jam, mode, preview, s
   function end(w) { over = true; why = w; const l = link; link = null; l?.close(); if (onStage()) leaveSong(); say(''); screen = 'form'; show(); over = false; S = null; run = 0; }
   function hear(l, m) {
     if (l !== link) return; if (m.k === 'pong') { l.clock.heard(m.c, m.s); if (l.clock.ready && clock !== l.clock) { clock = l.clock; news(); } return; }
-    if (m.k === 'welcome') { id = m.id; keep.set(store(), m.token); kept = m.marks[0]?.[1] ?? []; if (told) told = new Map(); /* what happened while the connection was down is told now */ page.classList.remove('off'); awake(); portrait(l); } else if (m.k === 'no') { if (m.why === 'old' && renew()) return; if (m.why === 'old' || m.why === 'full' || m.why === 'twice') end(m.why); else end('code'); } else if (m.k === 'song') borrow(l, m); else if (m.k === 'room') { l.next = m; if (!l.busy) { S = m; news(); } }
+    if (m.k === 'welcome') { id = m.id; keep.set(store(), m.token); kept = m.marks[0]?.[1] ?? []; if (told) told = new Map(); /* what happened while the connection was down is told now */ page.classList.remove('off'); awake(); portrait(l); } else if (m.k === 'no') { if (m.why === 'old' && renew()) return; if (m.why === 'old' || m.why === 'full' || m.why === 'twice') end(m.why); else end('code'); } else if (m.k === 'same') same(m); else if (m.k === 'song') borrow(l, m); else if (m.k === 'room') { l.next = m; if (!l.busy) { S = m; news(); } }
   }
   // A song that only the big screen's computer has comes in pieces. The news about the room wait until it is in.
   async function borrow(l, { i, n, s }) {
     if (typeof s !== 'string' || !Number.isInteger(n) || n < 1 || n > 60 || i !== (i ? lent.length : 0)) return; if (!i) lent = []; lent.push(s); if (lent.length < n) return; const text = lent.join(''); lent = []; l.busy = true;
     try { (await import('./test-levels.js')).admit(JSON.parse(text)); } catch (e) { console.warn('song from the room:', e.message); } l.busy = false; if (l === link && l.next) { S = l.next; news(); }
   }
+  // Played at the same moment as somebody else: everybody gets the points, and whoever did it sees them at their string.
+  function same(m) { if (!playing() || m.run !== run || !st.game) return; st.game.c.bonus = m.bonus; score(); for (const w of m.who) { const n = w.find(([who]) => who === id)?.[1], b = n === undefined ? null : st.game.c.blossoms.find(b => b.n === n); if (b) stage.gain(b.notes[0].s, m.worth); } wake(); }
   function news() {
     const p = me(); if (!p) return; if (S.phase === 'play' && p.seated) { if (run !== S.run && clock === link?.clock) { if (onStage()) leaveSong(); begin(); return; } yield_(); if (free() && screen === 'play') door(); } else if (screen === 'play') { marks(); leaveSong(); screen = S.phase === 'done' ? 'done' : 'wait'; } else if (S.phase === 'lobby' || screen === 'find') screen = 'wait'; if (screen !== 'play') show();
   }
@@ -79,7 +81,7 @@ export async function join({ st, sound, stage, open, play, jam, mode, preview, s
   }
   function lobby() {
     const d = el('div', undefined, { className: 'box2' }), p = me(); if (!p) return d; const done = screen === 'done', ended = S.phase === 'done' && p.score.all > 0, lead = S.players.find(q => q.id === S.lead), all = S.players.filter(q => q.on), set = o => { Object.assign(mine, o); send({ k: 'set', ...o }); };
-    d.append(el('h1', !link ? tr('together.title') : done && free() ? tr('together.free.thanks') : done || ended ? S.mode === 'duel' && S.phase === 'done' ? wins() : tr('together.line', { points: num(p.score.points), pct: pct(p.score) }) : p.seated ? free() ? tr('together.free.yours') : p.koto === null ? tr('together.whole') : tr('together.yours', { n: p.koto + 1 }) : tr('together.title')));
+    d.append(el('h1', !link ? tr('together.title') : done && free() ? tr('together.free.thanks') : done || ended ? S.mode === 'duel' && S.phase === 'done' ? wins() : tr('together.line', { points: num(p.score.points + S.bonus), pct: pct(p.score) }) : p.seated ? free() ? tr('together.free.yours') : p.koto === null ? tr('together.whole') : tr('together.yours', { n: p.koto + 1 }) : tr('together.title')));
     if (!link) { d.append(el('p', tr(free() ? 'together.free.lost' : 'together.lost'), { className: 'why' })); return d; } d.append(el('p', S.phase === 'play' && !p.seated ? tr('together.late') : done ? tr('together.done') : `${free() ? tr(`free.${S.scale}`) : song()} · ${tr(`together.mode.${S.mode}`)}`, { className: 'lead' })); if (S.phase === 'play') return d;
     const ul = el('ul', undefined, { className: 'who' }); for (const q of all) { const li = el('li', q.name); if (q.id === id) li.className = 'me'; if (q.koto !== null) li.append(el('span', tr('together.koto', { n: q.koto + 1 }))); ul.append(li); } d.append(ul);
     if (S.mode === 'together') { const g = el('div', undefined, { className: 'pick' }); g.setAttribute('role', 'group'); g.setAttribute('aria-label', tr('together.level')); for (const k of Object.keys(LEVELS)) { const b = el('button', tr(`level.${k}.name`), { type: 'button', id: `tL${k}`, onclick: () => set({ level: k }) }); b.setAttribute('aria-pressed', p.level === k); g.append(b); } d.append(g); }
