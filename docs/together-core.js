@@ -1,5 +1,5 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
-import { SONGS, LEVELS, FLOORS, chart } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
+import { SONGS, LEVELS, FLOORS, chart, opening } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
 export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel'], VOICES = ['screen', 'phones'];      // VOICES: where the taps sound; the first is the usual one
 // MOST: players in a room. LETTERS: no I and no O, which look like 1 and 0. LEAD: ms from "Start" to the song. GRACE: seconds a player who comes back has before the first blossom is theirs again. TAIL: seconds from the end of a song to its result (as in play.js). SILENT: ms without a word from a phone until the koto takes its part.
 export const room = (random = Math.random) => Array.from({ length: CODE }, () => LETTERS[Math.floor(random() * LETTERS.length)]).join('');
@@ -52,6 +52,9 @@ export function kotoPlays(id, part, hands) {
   const { notes } = allNotes(id, part), own = hands.map(h => ({ ...h, mine: mineOf(h.chart) })), rest = new Map(); for (const h of hands) for (const n of h.chart.auto) if (n.split) rest.set(`${n.nth}`, n);
   return notes.flatMap(n => { const b = own.map(h => [h, h.mine.get(n.nth)]).filter(([h, b]) => b && !h.away(b.t)); return !b.length ? [n] : b.some(([, b]) => (b.roll?.strings.length ?? 2) > 1) || !rest.has(`${n.nth}`) ? [] : [rest.get(`${n.nth}`)]; });
 }
+// The line of a song that everybody knows (opening in game-core.js), on both kotos as the room will hear them: played when the song is chosen. from: where it starts, in song time.
+export const voicesOf = (id, mode) => mode === 'duel' ? [null, ...songOf(id).second ? [1] : []] : [0, 1];
+export function lineOf(id, mode) { const all = voicesOf(id, mode).map(part => { const { notes, strings } = allNotes(id, part); return { part, strings, ...opening({ id, auto: notes, blossoms: [] }) }; }); return { from: Math.min(...all.map(v => v.from)), voices: all.map(({ part, strings, notes }) => ({ part, strings, notes })) }; }
 // ---- who sits where ----
 // Together: two kotos. The first two players have one each; from the third on kotos are doubled, as in a koto orchestra (合奏), always the one with fewer players. So everybody plays the whole time. want: the koto a player asked for, given as long as it is not fuller than half of the players, rounded up.
 export function seats(players, mode) {

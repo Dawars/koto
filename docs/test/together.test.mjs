@@ -18,6 +18,11 @@ ok(Array.from({ length: 200 }, () => C.room()).every(C.isRoom) && !C.isRoom('AB1
   const off = []; for (const p of SONGS) { const T = new Map(); for (const part of [0, 1]) for (const n of C.partOf(p.id, part).notes) { const w = (n.was ?? n.t).toFixed(3); T.set(w, [...(T.get(w) ?? []), at(n)]); } for (const [w, a] of T) if (Math.max(...a) - Math.min(...a) > .06) off.push(`${p.id} ${w}`); } ok(!off.length, `both parts keep one map of time: what is written together sounds together ${off.slice(0, 5)}`);
   ok(C.speedOf(['full', 'easy', 'normal']) === LEVELS.easy.speed, 'the room follows the easiest level');
 }
+// ---- the demo of a song ----
+{
+  const lame = []; for (const p of SONGS) for (const mode of C.MODES) { if (p.draft) continue; const { from, voices } = C.lineOf(p.id, mode), all = voices.flatMap(v => v.notes), end = Math.max(...all.map(n => n.t)); if (voices.length !== (mode === 'duel' && !p.second ? 1 : 2) || voices.some(v => !v.notes.length || v.strings.length !== 13) || all.some(n => n.t < from) || Math.min(...all.map(n => n.t)) - from > .6 || end - from > 12) lame.push(`${p.id} ${mode} ${(end - from).toFixed(1)}`); }
+  ok(!lame.length, `the line everybody knows is there for every song, on every koto that will play it, and starts at once ${lame}`);
+}
 // ---- seats ----
 {
   const s = (w, m = 'together') => C.seats(w.map(want => ({ want })), m).join(); ok(s([null, null]) === '0,1' && s([1, null]) === '1,0' && s([1, 1]) === '1,0' && s([null, null, null]) === '0,1,0' && s([0, 0, 0, null]) === '0,0,1,1', 'one koto each for two; from three on kotos are doubled, and wishes count as long as the kotos stay even'); ok(C.seats([{}, {}], 'duel').every(x => x === null), 'in a duel everybody has the whole song');
