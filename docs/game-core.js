@@ -193,7 +193,7 @@ export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 
 // Points come from a list that a link can carry: for each blossom whether it was caught and how early or late, how much of its long press was held, and where the wrong taps fell. STEP: taps are rounded to this many seconds, and one letter of a link holds -31 to 31 steps.
 export const STEP = .008, MOST = 31;
 // A tail (long note, push, pull) is worth 50 points, given in PARTS steps by the share of it that was held. All of them only when it was held to its end, or as good as (FULL); letting go LAST seconds early is the end. A tremolo counts the same way, by how long it sounded (zigzag.js). The other techniques are done or not done: all steps or none. b.part: how many steps, b.held: all of them.
-export const PARTS = 5, FULL = .95, LAST = .12, tailOf = b => b.long ?? b.push ?? b.pull;
+export const PARTS = 5, FULL = .95, LAST = .12, tailOf = b => b.long ?? b.push ?? b.pull, canHold = b => !!(b.long || b.push || b.pull || b.rub || b.roll || b.slide);      // canHold: is there anything beyond the tap that brings points?
 // Counts a performance, blossom by blossom in the order of the song, so that the result never depends on which of two taps arrived first. strays: for each wrong tap the number of the blossom it came before. A blossom that is still to come is left out.
 export function tally(blossoms, strays, strict) {
   let points = 0, streak = 0, longest = 0, k = 0; const at = [...strays].sort((a, b) => a - b);
@@ -203,10 +203,12 @@ export function tally(blossoms, strays, strict) {
   }
   return { points, streak, longest };
 }
+// The most points a chart can bring: every blossom perfect and held to its end, in one run. A chart with a `worth` has its points multiplied by it (evened in together-core.js).
+export const mostOf = c => tally(c.blossoms.map(b => ({ state: 'perfect', part: canHold(b) ? PARTS : 0 })), [], false).points;
 export class Game {
   constructor(c) { this.c = c; this.V = LEVELS[c.level]; this.perfect = this.good = this.missed = this.pushed = this.rung = this.rubbed = this.rolled = this.slid = this.kept = this.strays = 0; this.next = 0; this.where = []; this.lanes = []; this.sum = null; }      // where, lanes: for each wrong tap the blossom it came before, and its string
   get count() { return this.sum ??= tally(this.c.blossoms, this.where, this.V.strict); }
-  get points() { return this.count.points; } get streak() { return this.count.streak; } get longest() { return this.count.longest; }
+  get points() { return Math.round(this.count.points * (this.c.worth ?? 1)); } get streak() { return this.count.streak; } get longest() { return this.count.longest; }
   get times() { return 1 + Math.min(3, Math.floor(this.streak / 10)); }
   get total() { return this.c.blossoms.length; }
   get caught() { return this.perfect + this.good; }

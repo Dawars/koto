@@ -1,7 +1,7 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
-import { SONGS, LEVELS, FLOORS, chart, opening, freeScales } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
-// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it.
-export const SPEAKS = 2;
+import { SONGS, LEVELS, FLOORS, chart, opening, freeScales, mostOf } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
+// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), and one from before `evened` would count other points (3).
+export const SPEAKS = 3;
 export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel', 'free'], SCALES = Object.keys(freeScales()), VOICES = ['screen', 'phones'];      // VOICES: where the taps sound; the first is the usual one
 // MOST: players in a room. LETTERS: no I and no O, which look like 1 and 0. LEAD: ms from "Start" to the song. GRACE: seconds a player who comes back has before the first blossom is theirs again. TAIL: seconds from the end of a song to its result (as in play.js). SILENT: ms without a word from a phone until the koto takes its part.
 export const room = (random = Math.random) => Array.from({ length: CODE }, () => LETTERS[Math.floor(random() * LETTERS.length)]).join('');
@@ -45,6 +45,8 @@ export const speedOf = levels => Math.min(...levels.map(l => LEVELS[l].speed));
 export function chartOf(id, part, { level = 'easy', one = false }, speed) {
   const c = chart(partOf(id, part), level, one, undefined, undefined, undefined, true); if (speed) c.speed = speed; shade(c); c.blossoms.forEach((b, n) => { b.n = n; }); return c;
 }
+// Together everybody can earn the same: a perfect performance is worth BEST points, whichever part and level it is. An easy blossom is worth more, as there are fewer of them. In a duel all play the same notes, so the points stay those of the game.
+export const BEST = 100000, evened = c => { const most = mostOf(c); if (most) c.worth = BEST / most; return c; };
 // ---- free style ---- No song, no blossoms, no points and no end of its own: everybody plays what they like on a koto of their own, all in one scale. Who comes later plays at once.
 export const freeChart = scale => ({ id: '', level: 'easy', speed: 1, quarter: .9, seconds: 0, blossoms: [], auto: [], tuning: { strings: freeScales()[scale] } });
 // Choosing a scale plays it: once up all the strings, from the lowest note.

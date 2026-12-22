@@ -3,7 +3,7 @@
 //   format 1 (1: every long press was done or not, 2: some were held for a part) | song 1 | level and flags 1 (played with fingers, with one hand, with the left hand pushing) | fingerprint of the blossoms 3 | points 4 | in bloom 2 | tries 1 | rounds 2
 //   blossoms 2 + one letter each (missed, or how early or late in steps of 8 ms) | long presses: format 1, done or not, 6 blossoms a letter; format 2, held for 0 to 5 fifths, 2 blossoms a letter | wrong taps 2 + 3 each (before which blossom, which string) | name 1 + its bytes, three in four letters
 // Sakura on Easy needs 75 letters, the longest song about 290; a name adds up to 49.
-import { Game, tally, MOST, PARTS } from './game-core.js';
+import { Game, tally, MOST, PARTS, canHold } from './game-core.js';
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', WHOLE = 1, SHARED = 2, WRONG = 60, NAME = 12;      // WRONG: so many wrong taps are written down one by one; more are only counted
 // The songs, in an order that never changes: a new song goes to the end.
 export const IDS = ['sakura', 'usagi', 'kagome', 'edo', 'toryanse', 'zuizui', 'furusato', 'hotaru', 'mushi', 'tetsudo', 'soran', 'kojo', 'sakura-long', 'ode'], LEVEL = ['easy', 'normal', 'full'];
@@ -13,7 +13,6 @@ export const fingerprint = c => { let h = 2166136261; for (const b of c.blossoms
 const clean = name => [...String(name ?? '').replace(/[\u0000-\u001f<>]/g, '').trim()].slice(0, NAME).join('');      // a name is shown as plain text, at most 12 letters
 // bytes as letters, three bytes in four
 const letters = bytes => { let s = '', bits = 0, n = 0; for (const b of bytes) { bits = bits << 8 | b; n += 8; while (n >= 6) { n -= 6; s += ABC[bits >> n & 63]; } } return n ? s + ABC[bits << 6 - n & 63] : s; }, bytesOf = (q, count) => { const out = new Uint8Array(count); let bits = 0, n = 0; for (let i = 0; i < count; i++) { while (n < 8) { bits = (bits & 1023) << 6 | q.get(1); n += 6; } n -= 8; out[i] = bits >> n & 255; } return out; };
-const canHold = b => !!(b.long || b.push || b.pull || b.rub || b.roll || b.slide);
 // What a finished game gives to a link. touch: played with fingers. tries: how often the song was started for it. rounds: [mine, theirs], games won so far in this exchange.
 export const record = (g, { song, touch = false, one = false, tries = 1, rounds = [0, 0], name = '' } = {}) => ({ song, level: g.c.level, touch, one, left: !!g.c.left, print: fingerprint(g.c), points: g.points, bloom: Math.round(g.bloom * 100), tries: Math.min(63, tries), rounds: rounds.map(n => Math.min(63, n)),
   hits: g.c.blossoms.map(b => b.state === 'perfect' || b.state === 'good' ? b.off : null), held: g.c.blossoms.filter(canHold).map(b => b.part ?? 0), wrong: g.where.slice(0, WRONG).map((at, i) => [at, g.lanes?.[i] ?? 0]), wrongs: g.strays, name: clean(name) });
