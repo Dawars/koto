@@ -1,5 +1,5 @@
 // Rules of the koto game: songs, which notes the player gets, timing and points. No drawing or sound here, so node can test it.
-import { prepare, slideStrings, slideNotes } from './note-events.js'; import { feel } from './feel.js';
+import { prepare, slideStrings, slideNotes } from './note-events.js'; import { feel } from './feel.js'; import { TUNINGS } from './koto-model.js';
 // Names of levels and songs are repeated in texts.js, where the words about them are too (level.easy.about, song.usagi.by, song.usagi.about).
 // Every level uses all 13 strings: string 1 is farthest away, string 13 nearest to the player. reach: how many strings a tap may be off. long: from how many beats on a note is held (a quarter note is one beat, and always a single tap).
 // perfect, good: how many seconds a tap may be off. late: how long a blossom waits on its ring after its moment, so that there is time to find the string; whoever searches is late, not early. On Easy and Normal it stays below the shortest time to the next blossom (0.42 and 0.27 s).
@@ -181,6 +181,8 @@ export function sung(c) {
 }
 // How loud a tap on string s sounds that catches nothing at time t: like the petals around it (dynamics.js), or simply as strong as the nearest one.
 export const loudAt = (c, t, s) => c.tone?.(t, s) ?? c.blossoms.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a, c.blossoms[0] ?? { t: 0, notes: [] }).notes[0]?.vel ?? .62;
+// The scales of free play, as the notes of the thirteen strings. Free style in a room (together-core.js) has the same ones.
+export const freeScales = () => ({ hirajoshi: TUNINGS.hirajoshi.steps.map(s => 62 + s), kumoi: TUNINGS.kumoi.steps.map(s => 62 + s), bright: SONGS.find(s => s.id === 'hotaru').tuning.strings });
 export const FREE = 10;      // blossoms for each stray tap that costs nothing
 // Long runs without a miss are celebrated: each time the points multiply, then at every 25.
 // How far to the next step of the points: small petals beside the number, 0 to 10. At ×4 all of them are full.

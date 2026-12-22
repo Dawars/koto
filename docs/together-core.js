@@ -1,6 +1,8 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
-import { SONGS, LEVELS, FLOORS, chart, opening } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
-export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel'], VOICES = ['screen', 'phones'];      // VOICES: where the taps sound; the first is the usual one
+import { SONGS, LEVELS, FLOORS, chart, opening, freeScales } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
+// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it.
+export const SPEAKS = 2;
+export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel', 'free'], SCALES = Object.keys(freeScales()), VOICES = ['screen', 'phones'];      // VOICES: where the taps sound; the first is the usual one
 // MOST: players in a room. LETTERS: no I and no O, which look like 1 and 0. LEAD: ms from "Start" to the song. GRACE: seconds a player who comes back has before the first blossom is theirs again. TAIL: seconds from the end of a song to its result (as in play.js). SILENT: ms without a word from a phone until the koto takes its part.
 export const room = (random = Math.random) => Array.from({ length: CODE }, () => LETTERS[Math.floor(random() * LETTERS.length)]).join('');
 export const isRoom = s => typeof s === 'string' && s.length === CODE && [...s].every(c => LETTERS.includes(c));
@@ -36,13 +38,20 @@ export function partOf(id, part = null) {
   else { const all = timed(p), T = turns(p, all), of = n => Math.max(0, T.findLastIndex(a => a <= (n.at ?? n.t) + .02)); q = { ...p, notes: all.filter(n => (of(n) + part) % 2 ? n.low : !n.low).map(n => ({ ...n, low: undefined })) }; }
   made.set(key, q); return q;
 }
-export const parts = (id, mode) => mode === 'duel' ? [null] : [0, 1];
+export const parts = (id, mode) => mode === 'together' ? [0, 1] : [null];
 // The blossoms of one player. Everybody in the room follows one speed, that of the easiest level among them, so nobody has less time than their level gives.
 // Every blossom has its number (n), by which phones and screen speak of it. The player's left hand pushes on every level, and from Normal on pulls and plays harmonics, as in the game for somebody who knows them; with one hand the chart leaves them to the koto.
 export const speedOf = levels => Math.min(...levels.map(l => LEVELS[l].speed));
 export function chartOf(id, part, { level = 'easy', one = false }, speed) {
   const c = chart(partOf(id, part), level, one, undefined, undefined, undefined, true); if (speed) c.speed = speed; shade(c); c.blossoms.forEach((b, n) => { b.n = n; }); return c;
 }
+// ---- free style ---- No song, no blossoms, no points and no end of its own: everybody plays what they like on a koto of their own, all in one scale. Who comes later plays at once.
+export const freeChart = scale => ({ id: '', level: 'easy', speed: 1, quarter: .9, seconds: 0, blossoms: [], auto: [], tuning: { strings: freeScales()[scale] } });
+// Choosing a scale plays it: once up all the strings, from the lowest note.
+export function runOf(scale) { const strings = freeScales()[scale], up = strings.map((m, s) => [m, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), step = .16, notes = up.map(([, s], i) => ({ t: i * step, s, tech: 'plain', vel: .55, curve: [], start: 0, next: i * step + 2.5 })); return { from: 0, voices: [{ part: null, strings, notes }] }; }
+// How warm the audience is for one player in free style: it rises with every pluck and falls again in a few seconds. A sweep across the strings is one thing to hear, so plucks closer than GAP ms count once, and hammering brings no more than playing.
+export const WARM = { gap: 110, fades: 6000, most: 24, steps: [4, 9, 15] };
+export const cooled = (w, ms) => w ? w.v * Math.exp((w.t - ms) / WARM.fades) : 0, warmed = (w, ms) => w && ms - w.t < WARM.gap ? w : { v: Math.min(WARM.most, cooled(w, ms) + 1), t: ms }, stepOf = v => WARM.steps.filter(s => v >= s).length;
 // All notes of a part, one by one, as loud as they sound in the song: what the koto plays where nobody does. nth: the number of a note in its part.
 const whole = new Map();
 export function allNotes(id, part) { const key = `${id} ${part}`; if (!whole.has(key)) { const c = shade(chart(partOf(id, part), 'full', false, true, true, true, false, false)); whole.set(key, { notes: [...c.auto, ...c.blossoms.flatMap(b => b.notes)].filter(n => !n.split).sort((a, b) => a.t - b.t), strings: c.tuning.strings }); } return whole.get(key); }
@@ -53,12 +62,12 @@ export function kotoPlays(id, part, hands) {
   return notes.flatMap(n => { const b = own.map(h => [h, h.mine.get(n.nth)]).filter(([h, b]) => b && !h.away(b.t)); return !b.length ? [n] : b.some(([, b]) => (b.roll?.strings.length ?? 2) > 1) || !rest.has(`${n.nth}`) ? [] : [rest.get(`${n.nth}`)]; });
 }
 // The line of a song that everybody knows (opening in game-core.js), on both kotos as the room will hear them: played when the song is chosen. from: where it starts, in song time.
-export const voicesOf = (id, mode) => mode === 'duel' ? [null, ...songOf(id).second ? [1] : []] : [0, 1];
+export const voicesOf = (id, mode) => mode === 'free' ? [] : mode === 'duel' ? [null, ...songOf(id).second ? [1] : []] : [0, 1];
 export function lineOf(id, mode) { const all = voicesOf(id, mode).map(part => { const { notes, strings } = allNotes(id, part); return { part, strings, ...opening({ id, auto: notes, blossoms: [] }) }; }); return { from: Math.min(...all.map(v => v.from)), voices: all.map(({ part, strings, notes }) => ({ part, strings, notes })) }; }
 // ---- who sits where ----
 // Together: two kotos. The first two players have one each; from the third on kotos are doubled, as in a koto orchestra (合奏), always the one with fewer players. So everybody plays the whole time. want: the koto a player asked for, given as long as it is not fuller than half of the players, rounded up.
 export function seats(players, mode) {
-  if (mode === 'duel') return players.map(() => null); const out = new Array(players.length).fill(-1), n = [0, 0], most = Math.ceil(players.length / 2);
+  if (mode !== 'together') return players.map(() => null); const out = new Array(players.length).fill(-1), n = [0, 0], most = Math.ceil(players.length / 2);
   players.forEach((p, i) => { if ((p.want === 0 || p.want === 1) && n[p.want] < most) n[out[i] = p.want]++; }); players.forEach((p, i) => { if (out[i] < 0) n[out[i] = n[1] < n[0] ? 1 : 0]++; }); return out;
 }
 // ---- whose blossom is it? ----
