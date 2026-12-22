@@ -29,3 +29,4 @@ body.big { height: 100vh; overflow: hidden; font-size: clamp(17px, 1.35vw, 30px)
 
 .concert #rec, .concert .chip[data-in=free] { display: none; }      /* free style on a phone: the room has chosen the scale, and nothing is recorded */
 .sheet .pick.close button { padding-inline: .7em; }      /* three ways to play in one row */
+@media (max-aspect-ratio: 3/2) { .staged .lobby .col:first-child { grid-template-columns: minmax(0, 1fr); } .staged .lobby .col:first-child .qr svg { width: min(100%, 24vh); } }      /* a window that is nearly square: the code to scan above its words, or the room's letters do not fit */
