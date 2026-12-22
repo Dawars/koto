@@ -8,7 +8,7 @@ const EVENTS = { p: e => e.length === 5 && real(e[2], 0, 1.5) && real(e[3], 0, 1
 export const isString = e => Array.isArray(e) && int(e[1], 0, 12) && typeof e[0] === 'string' && Object.hasOwn(EVENTS, e[0]) && EVENTS[e[0]](e);
 const isLevel = l => typeof l === 'string' && Object.hasOwn(LEVELS, l), NONE = { points: 0, row: 0, caught: 0, all: 0, extra: 0, longest: 0 }, isScore = p => Array.isArray(p) && p.length === 6 && int(p[0], 0, 1e7) && p.slice(1).every(v => int(v, 0, 9999));
 export function createRoom({ now, code = newCode() }) {
-  const S = { code, mode: 'together', song: 'furusato-duo', level: 'easy', voice: 'phones', phase: 'lobby', run: 0, t0: 0, speed: 1, seconds: 0 }, players = [], links = new Set(); let ids = 0;
+  const S = { code, mode: 'together', song: 'furusato-duo', level: 'easy', voice: VOICES[0], phase: 'lobby', run: 0, t0: 0, speed: 1, seconds: 0 }, players = [], links = new Set(); let ids = 0;
   const on = p => !!p.link && !p.hidden, time = (s = now()) => songTime(s, S.t0, S.speed), say = (l, m) => l.link.send(JSON.stringify(m)), screens = () => [...links].filter(l => l.role === 'screen'), all = m => { const s = JSON.stringify(m); for (const l of links) if (l.role) l.link.send(s); };
   const lead = () => players.find(on)?.id ?? null, main = () => screens()[0]?.id ?? null;
   const view = () => ({ k: 'room', ...S, lead: lead(), main: main(), players: players.map(p => ({ id: p.id, name: p.name, level: p.level, one: p.one, koto: p.koto, seated: p.seated, ready: p.ready, on: on(p), trip: p.trip, gone: p.gone, score: p.score })) }), tell = () => all(view());

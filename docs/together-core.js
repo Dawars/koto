@@ -1,6 +1,6 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
 import { SONGS, LEVELS, FLOORS, chart } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
-export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel'], VOICES = ['phones', 'screen'];
+export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel'], VOICES = ['screen', 'phones'];      // VOICES: where the taps sound; the first is the usual one
 // MOST: players in a room. LETTERS: no I and no O, which look like 1 and 0. LEAD: ms from "Start" to the song. GRACE: seconds a player who comes back has before the first blossom is theirs again. TAIL: seconds from the end of a song to its result (as in play.js). SILENT: ms without a word from a phone until the koto takes its part.
 export const room = (random = Math.random) => Array.from({ length: CODE }, () => LETTERS[Math.floor(random() * LETTERS.length)]).join('');
 export const isRoom = s => typeof s === 'string' && s.length === CODE && [...s].every(c => LETTERS.includes(c));
