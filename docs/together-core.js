@@ -38,10 +38,10 @@ export function partOf(id, part = null) {
 }
 export const parts = (id, mode) => mode === 'duel' ? [null] : [0, 1];
 // The blossoms of one player. Everybody in the room follows one speed, that of the easiest level among them, so nobody has less time than their level gives.
-// Every blossom has its number (n), by which phones and screen speak of it. From Normal on the player's left hand pushes and pulls, as in the game.
+// Every blossom has its number (n), by which phones and screen speak of it. The player's left hand pushes on every level, and from Normal on pulls and plays harmonics, as in the game for somebody who knows them; with one hand the chart leaves them to the koto.
 export const speedOf = levels => Math.min(...levels.map(l => LEVELS[l].speed));
 export function chartOf(id, part, { level = 'easy', one = false }, speed) {
-  const c = chart(partOf(id, part), level, one, undefined, undefined, undefined, level !== 'easy'); if (speed) c.speed = speed; shade(c); c.blossoms.forEach((b, n) => { b.n = n; }); return c;
+  const c = chart(partOf(id, part), level, one, undefined, undefined, undefined, true); if (speed) c.speed = speed; shade(c); c.blossoms.forEach((b, n) => { b.n = n; }); return c;
 }
 // All notes of a part, one by one, as loud as they sound in the song: what the koto plays where nobody does. nth: the number of a note in its part.
 const whole = new Map();

@@ -1,11 +1,11 @@
 // "Together" on a phone: one player's own koto. The game is the one of play.js, with its touch controls, rings and points; from here it gets the blossoms of this player's part, the clock of the room, and a page to join on. The big screen (together.js) shows everybody.
 // Taps are judged here, on this phone's own picture, so the Wi-Fi never costs points. What happened is told to the big screen at once.
-import { t as tr, num } from './texts.js'; import { LEVELS } from './game-core.js'; import { chartOf, createClock, songTime, giveUp, mark, markOf, isRoom, nameOf, result, CODE, NAME, GRACE } from './together-core.js'; import { call } from './together-link.js'; import { wearWords } from './together-words.js';
+import { t as tr, tw as trw, num } from './texts.js'; import { LEVELS, asks as wants } from './game-core.js'; import { chartOf, createClock, songTime, giveUp, mark, markOf, isRoom, nameOf, result, CODE, NAME, GRACE } from './together-core.js'; import { call } from './together-link.js'; import { wearWords } from './together-words.js';
 const el = (tag, text, more = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, more), GAP = 20, OWN = new Set(['pluck', 'add', 'rub', 'land', 'press']);      // GAP: ms between two messages about strings at least; what comes in between goes together. OWN: what the player's hands do to the strings
 export async function join({ st, sound, stage, open, play, mode, preview, score, letAllGo, whole, wake, say, keep, touch }) {
   await wearWords(); st.live = false; const css = el('link', undefined, { rel: 'stylesheet', href: `together.css${globalThis.VERSION ?? ''}` }), page = el('div', undefined, { id: 'together', className: 'join' }); page.setAttribute('role', 'dialog'); page.setAttribute('aria-label', tr('together.title')); document.head.append(css); document.body.append(page);
   const asks = new URLSearchParams(location.search), as = asks.get('as') ?? '', asked = (asks.get('room') ?? '').toUpperCase();      // as: tells players apart who share one browser, for trying it out on one computer
-  let code = isRoom(asked) ? asked : '', S = null, id = '', link = null, clock = createClock(), trying = 0, over = false, run = 0, kept = [], told = null, frozen = null, hidAt = null, wait = 0, lock = null, screen = 'form', why = '', once = 0;
+  let code = isRoom(asked) ? asked : '', S = null, id = '', link = null, clock = createClock(), trying = 0, over = false, run = 0, kept = [], told = null, frozen = null, hidAt = null, lent = [], wait = 0, lock = null, screen = 'form', why = '', once = 0;
   const store = () => `together-${code}${as}`, me = () => S?.players.find(p => p.id === id), send = m => link?.send(JSON.stringify(m)), playing = () => S?.phase === 'play' && run === S.run && st.mode === 'play', time = () => songTime(clock.room(), S.t0, S.speed), mine = { name: nameOf(keep.get(`together-name${as}`, '')), level: LEVELS[st.level] ? st.level : 'easy', one: !!st.one };
   // ---- the strings, told to the big screen ---- and silent here when the sound comes from there
   let strings = [], due = 0, last = 0; const bent = new Array(13).fill(0), r3 = v => Math.round(v * 1000) / 1000;
@@ -21,7 +21,7 @@ export async function join({ st, sound, stage, open, play, mode, preview, score,
   // ---- the song ----
   function begin() {
     const p = me(); run = S.run; screen = 'play'; st.auto = st.wait = st.reading = st.slow = st.demo = st.plain = st.mishaps = false; st.lesson = st.rival = st.daily = null; st.song = S.song; st.level = p.level; st.one = p.one; const c = chartOf(S.song, p.koto, p, S.speed); c.auto = []; c.second = undefined; told = new Map(); bent.fill(0);
-    st.clock = () => frozen ?? time(); whole(); play(c); for (const m of kept) { mark(st.game, m); told.set(m[0], m.join()); } kept = []; yield_(); score(); say(`${p.koto === null ? tr('together.whole') : tr('together.yours', { n: p.koto + 1 })}. ${tr('together.goes')}`, 4500); show(); requestAnimationFrame(watch); wake();
+    st.clock = () => frozen ?? time(); whole(); play(c); for (const m of kept) { mark(st.game, m); told.set(m[0], m.join()); } kept = []; yield_(); score(); say(`${p.koto === null ? tr('together.whole') : tr('together.yours', { n: p.koto + 1 })}. ${tr('together.goes')}`, 4500); { const r = run, left = [(wants(c, 'push') || wants(c, 'pull')) && 'play.tip.left', wants(c, 'bell') && 'play.tip.bell.both'].filter(Boolean); if (left.length && !p.one) setTimeout(() => { if (run === r && playing()) say(left.map(k => trw(k, touch)).join(tr('join.tips')), 4500); }, 4600); }      /* what the left hand does, as before a song played alone */ show(); requestAnimationFrame(watch); wake();
   }
   const yield_ = () => { const p = me(); if (p && st.game && playing() && giveUp(st.game, p.gone)) { score(); wake(); } };      // blossoms of the time away are the koto's
   function leaveSong() { letAllGo(); st.clock = null; frozen = null; mode('menu'); preview(S.song, me()?.level ?? 'easy'); }
@@ -38,7 +38,12 @@ export async function join({ st, sound, stage, open, play, mode, preview, score,
   function end(w) { over = true; why = w; const l = link; link = null; l?.close(); if (st.mode === 'play') leaveSong(); say(''); screen = 'form'; show(); over = false; S = null; run = 0; }
   function hear(l, m) {
     if (l !== link) return; if (m.k === 'pong') { l.clock.heard(m.c, m.s); if (l.clock.ready && clock !== l.clock) { clock = l.clock; news(); } return; }
-    if (m.k === 'welcome') { id = m.id; keep.set(store(), m.token); kept = m.marks[0]?.[1] ?? []; if (told) told = new Map(); /* what happened while the connection was down is told now */ page.classList.remove('off'); awake(); } else if (m.k === 'no') { if (m.why === 'full' || m.why === 'twice') end(m.why); else end('code'); } else if (m.k === 'room') { S = m; news(); }
+    if (m.k === 'welcome') { id = m.id; keep.set(store(), m.token); kept = m.marks[0]?.[1] ?? []; if (told) told = new Map(); /* what happened while the connection was down is told now */ page.classList.remove('off'); awake(); } else if (m.k === 'no') { if (m.why === 'full' || m.why === 'twice') end(m.why); else end('code'); } else if (m.k === 'song') borrow(l, m); else if (m.k === 'room') { l.next = m; if (!l.busy) { S = m; news(); } }
+  }
+  // A song that only the big screen's computer has comes in pieces. The news about the room wait until it is in.
+  async function borrow(l, { i, n, s }) {
+    if (typeof s !== 'string' || !Number.isInteger(n) || n < 1 || n > 60 || i !== (i ? lent.length : 0)) return; if (!i) lent = []; lent.push(s); if (lent.length < n) return; const text = lent.join(''); lent = []; l.busy = true;
+    try { (await import('./test-levels.js')).admit(JSON.parse(text)); } catch (e) { console.warn('song from the room:', e.message); } l.busy = false; if (l === link && l.next) { S = l.next; news(); }
   }
   function news() {
     const p = me(); if (!p) return; if (S.phase === 'play' && p.seated) { if (run !== S.run && clock === link?.clock) { if (st.mode === 'play') leaveSong(); begin(); return; } yield_(); } else if (screen === 'play') { marks(); leaveSong(); screen = S.phase === 'done' ? 'done' : 'wait'; } else if (S.phase === 'lobby' || screen === 'find') screen = 'wait'; if (screen !== 'play') show();
@@ -50,16 +55,17 @@ export async function join({ st, sound, stage, open, play, mode, preview, score,
     const from = hidAt, start = performance.now(), r = run, go = () => { if (run !== r || !st.clock) { frozen = null; return; } if (clock !== link?.clock && performance.now() - start < 9000) return setTimeout(go, 50); if (giveUp(st.game, [[from, time() + GRACE * S.speed]])) score(); frozen = null; wake(); }; hidAt = null; go();
   });
   addEventListener('pagehide', () => link?.close());
+  if (touch) matchMedia('(orientation: portrait)').addEventListener('change', () => { if (S && screen !== 'form' && screen !== 'play') show(); });      // "Turn your phone sideways" goes once it lies sideways
   // ---- what the page shows ----
   const button = (key, f, main) => el('button', tr(key), { type: 'button', className: main ? 'main' : '', onclick: f }), song = () => tr(`song.${S.song}.title`); let shown = '';
   function show() {
-    page.hidden = screen === 'play'; if (page.hidden) { shown = ''; return; } const key = JSON.stringify([screen, why, S, link && 1, mine]); if (key === shown) return; shown = key; const had = page.contains(document.activeElement) ? document.activeElement.id : '';
+    page.hidden = screen === 'play'; if (page.hidden) { shown = ''; return; } const key = JSON.stringify([screen, why, S, link && 1, mine, innerHeight > innerWidth]); if (key === shown) return; shown = key; const had = page.contains(document.activeElement) ? document.activeElement.id : '';
     page.replaceChildren(screen === 'form' ? form() : screen === 'find' ? el('p', tr('together.finding'), { className: 'lead' }) : lobby()); if (had) document.getElementById(had)?.focus({ preventScroll: true });
   }
   function form() {
     const f = el('form', undefined, { className: 'box2' }), field = (key, o) => { const l = el('label', tr(key)), i = el('input', undefined, { autocomplete: 'off', required: true, ...o }); l.append(i); return [l, i]; }, [a, c] = field('together.code', { id: 'tCode', value: code, maxLength: CODE, autocapitalize: 'characters', spellcheck: false }), [b, n] = field('together.name', { id: 'tName', value: mine.name, maxLength: 2 * NAME, enterKeyHint: 'go' });
     f.append(el('h1', tr('together.title'))); if (why) { const p = el('p', tr(`together.no.${why}`), { className: 'why' }); p.setAttribute('role', 'alert'); f.append(p); } if (!code || why) f.append(a); f.append(b); const go = el('button', tr('together.join'), { type: 'submit', className: 'main' }), foot = el('a', tr('together.back'), { href: 'play.html', className: 'quiet' }); f.append(go, foot);
-    f.onsubmit = async e => { e.preventDefault(); const want = c.value.trim().toUpperCase(); if (!isRoom(want)) { why = 'code'; shown = ''; return show(); } code = want; mine.name = nameOf(n.value); if (!mine.name) return n.focus(); keep.set(`together-name${as}`, mine.name); n.blur(); why = ''; go.disabled = true; whole(); try { await open(); } catch { go.disabled = false; return; } say(''); screen = 'find'; show(); connect(true); }; return f;
+    f.onsubmit = async e => { e.preventDefault(); const want = c.value.trim().toUpperCase(); if (!isRoom(want)) { why = 'code'; shown = ''; return show(); } code = want; mine.name = nameOf(n.value); if (!mine.name) return n.focus(); keep.set(`together-name${as}`, mine.name); n.blur(); why = ''; go.disabled = true; whole(); try { await open(); } catch { go.disabled = false; let p = f.querySelector('.why'); if (!p) { p = el('p', '', { className: 'why' }); p.setAttribute('role', 'alert'); f.insertBefore(p, b); } p.textContent = tr('play.soundFailed'); /* the game's own line lies behind this page */ return; } say(''); screen = 'find'; show(); connect(true); }; return f;
   }
   function lobby() {
     const d = el('div', undefined, { className: 'box2' }), p = me(); if (!p) return d; const done = screen === 'done', ended = S.phase === 'done' && p.score.all > 0, lead = S.players.find(q => q.id === S.lead), all = S.players.filter(q => q.on), set = o => { Object.assign(mine, o); send({ k: 'set', ...o }); };
