@@ -171,8 +171,10 @@ int host_open(double fs, const void *mesh, const int32_t *order, int32_t norder,
 #ifndef KOTO_HOST_NO_AUDIO
 // ---- the phone's output: RemoteIO, 32-bit floats, two separate channels ----
 static AudioUnit unit;
+static _Atomic uint32_t calls;
+uint32_t host_audio_calls(void) { return atomic_load_explicit(&calls, memory_order_relaxed); }
 static OSStatus render(void *ref, AudioUnitRenderActionFlags *flags, const AudioTimeStamp *ts, UInt32 bus, UInt32 n, AudioBufferList *io) {
-  (void)ref; (void)flags; (void)ts; (void)bus; float *L = io->mBuffers[0].mData, *R = io->mNumberBuffers > 1 ? io->mBuffers[1].mData : L;
+  atomic_fetch_add_explicit(&calls, 1, memory_order_relaxed); (void)ref; (void)flags; (void)ts; (void)bus; float *L = io->mBuffers[0].mData, *R = io->mNumberBuffers > 1 ? io->mBuffers[1].mData : L;
   if (R == L) { static float spare[4096]; if (n > 4096) n = 4096; host_render(L, spare, (int32_t)n); } else host_render(L, R, (int32_t)n);
   return noErr;
 }

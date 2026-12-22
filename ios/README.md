@@ -38,5 +38,7 @@ Settings and songs played are kept apart from the website's, as with another bro
 
 ## Not yet
 
+- No sound? Run the app from Xcode and look in its console (View > Debug Area) for lines that start with `Koto:`. They say when the sound output did not start, stood still and was started again, or when iOS refused the audio settings.
+
 - High graphics shows the koto still: the body's moving glow comes from pictures of the vibration that the app's sound does not send yet.
 - The delay has not been measured on a phone. The app asks iOS for a 5 ms buffer; the game's delay setting may want a fresh run of its wizard in the app.

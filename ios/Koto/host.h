@@ -34,4 +34,5 @@ void host_render(float *L, float *R, int32_t n);  // the audio thread (or a test
 // The phone's audio output (RemoteIO), calling host_render. Not in tests built with KOTO_HOST_NO_AUDIO.
 int host_audio_start(double fs);
 void host_audio_stop(void);
+uint32_t host_audio_calls(void);      // how often the phone has asked for sound: stands still when the output was stopped
 #endif
