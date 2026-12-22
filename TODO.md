@@ -45,7 +45,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [x] A tremolo works anywhere in a song, and on a green blossom that was missed or let go, for a share of the points
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
 - [ ] Try on a phone: is a short slide of two or three strings easy to hit, and does the finger stay down into the next note? A glissando into a tremolo: tried in the browser in the solo Sakura of the test levels, where it comes twice (2 to 12, then 13, and 10-11-12, then 13); no song of the game itself has one yet
-- [ ] "Practice slowly" in the pause menu starts the song again. Should it go on from where the player stopped?
+- [x] "Practice slowly" in the pause menu starts the song from the beginning, not from where the player stopped (decided 22 December 2026)
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
 - [x] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo, the string keys in a row for the slide (no more ↑ ↓ for it). Space may be held from any time on (key table in the plan, section 4)
 - [x] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
