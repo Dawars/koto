@@ -559,6 +559,7 @@ new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) w
 // A skin from the store can be tried on before it is bought: it is then worn, but not kept, and comes off when the page "Your koto" is left.
 const FREE_SKIN = { wood: 'flat', art: 'blossom', ji: 'white', cord: 'cream' }, BOXES = { wood: 'woods', ji: 'jis', cord: 'cords', art: 'arts' }, owned = () => bought(keep.get('game-bought', '')), dress = { own: null };
 const keptSkin = k => { const id = keep.get(`koto-${k}`, FREE_SKIN[k]); return SKINS[k][id] && mayWear(owned(), k, id) ? id : FREE_SKIN[k]; }; for (const k in FREE_SKIN) dress[k] = keptSkin(k);
+const worn = () => Object.keys(FREE_SKIN).some(k => keep.get(`koto-${k}`, '')) ? { ...Object.fromEntries(Object.keys(FREE_SKIN).map(k => [k, keptSkin(k)])), own: dress.own } : null;      // the koto the player has made, for the big screen of a room; null: never changed
 const wear = () => { stage.dress(dress, dress.own); $('ownText').hidden = dress.art !== 'own'; wake(); };
 // Puts a skin on. A free or bought one is kept at once.
 function putOn(k, id) { lastOn = k; stage.show(k === 'ji' ? 'dressJi' : 'dress'); dress[k] = id; if (mayWear(owned(), k, id)) keep.set(`koto-${k}`, id); wear(); trying(); spot(); }
@@ -601,4 +602,4 @@ late.then(m => { m?.partner({ st, sound, loud, touch: touch.matches }); SONGS.fo
 import('./concerts.js').then(m => m.concerts({ box: $('concerts'), hint: $('concertsHint'), lang: document.documentElement.lang })).then(f => { st.concerts = f; if (st.hint && st.mode === 'done') f(st.hint); }).catch(e => console.warn('concerts:', e.message));      // the game works without it
 import('./players.js').then(m => { if (!m.counted(location)) return; st.players = m.players({ total: $('total'), others: [$('menuOthers'), $('doneOthers')] }); present(); }).catch(e => console.warn('players:', e.message));
 // A room on a big screen (together.html): the address says which, and then this phone is one player's koto.
-if (/[?&]room\b/.test(location.search)) late.then(() => import('./together-phone.js')).then(m => m.join({ st, sound, stage, open, play, jam, mode, preview, score, letAllGo, whole, wake, say, keep, touch: touch.matches })).catch(e => console.warn('together:', e.message));
+if (/[?&]room\b/.test(location.search)) late.then(() => import('./together-phone.js')).then(m => m.join({ st, sound, stage, open, play, jam, mode, preview, score, letAllGo, whole, wake, say, keep, touch: touch.matches, worn })).catch(e => console.warn('together:', e.message));

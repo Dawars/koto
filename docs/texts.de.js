@@ -548,7 +548,7 @@ export default {
   'dress.cord': 'Saiten',
   'dress.art': 'Bild oder Stoff am rechten Ende',
   'dress.pick': 'Bild auswählen',
-  'dress.stays': 'Es bleibt auf diesem Gerät.',
+  'dress.stays': 'Es bleibt auf diesem Gerät. Nur bei „Zusammen spielen“ zeigt es auch der große Bildschirm.',
   'dress.notPicture': 'Diese Datei ist kein Bild. Nimm eine andere',
   'dress.done': 'Fertig',
   'dress.share': 'Bild teilen',

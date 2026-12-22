@@ -548,7 +548,7 @@ const FR = {
   'dress.cord': 'Cordes',
   'dress.art': 'Image ou tissu au bout droit',
   'dress.pick': 'Choisir une image',
-  'dress.stays': 'Elle reste sur cet appareil.',
+  'dress.stays': 'Elle reste sur cet appareil. Seul « Jouer ensemble » la montre aussi sur le grand écran.',
   'dress.notPicture': 'Ce fichier n’est pas une image. Choisis-en un autre',
   'dress.done': 'Terminé',
   'dress.share': 'Partager une image',

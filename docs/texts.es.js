@@ -548,7 +548,7 @@ export default {
   'dress.cord': 'Cuerdas',
   'dress.art': 'Imagen o tela en el extremo derecho',
   'dress.pick': 'Elegir una imagen',
-  'dress.stays': 'Se queda en este dispositivo.',
+  'dress.stays': 'Se queda en este dispositivo. Solo en «Tocar juntos» se ve también en la pantalla grande.',
   'dress.notPicture': 'Ese archivo no es una imagen. Elige otro',
   'dress.done': 'Listo',
   'dress.share': 'Compartir una imagen',

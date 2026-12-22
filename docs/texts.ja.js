@@ -549,7 +549,7 @@ const JA = {
   'dress.cord': '弦',
   'dress.art': '右はしの絵や布',
   'dress.pick': '写真や絵を選ぶ',
-  'dress.stays': 'この端末の中だけに残ります。',
+  'dress.stays': 'この端末の中だけに残ります。「いっしょに弾く」のときだけ、大きな画面にも映ります。',
   'dress.notPicture': '画像ではないようです。別のものを選ぶ',
   'dress.done': '完了',
   'dress.share': '画像を共有',

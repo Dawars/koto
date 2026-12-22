@@ -551,7 +551,7 @@ export const EN = {
   'dress.cord': 'Strings',
   'dress.art': 'Picture or cloth at the right end',
   'dress.pick': 'Choose a picture',
-  'dress.stays': 'It stays on this device.',
+  'dress.stays': 'It stays on this device. Only in “Play together” does the big screen show it too.',
   'dress.notPicture': 'That file is not a picture. Choose another',
   'dress.done': 'Done',
   'dress.share': 'Share a picture',

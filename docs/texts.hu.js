@@ -548,7 +548,7 @@ export default {
   'dress.cord': 'Húrok',
   'dress.art': 'Kép vagy szövet a jobb végén',
   'dress.pick': 'Kép választása',
-  'dress.stays': 'Ezen az eszközön marad.',
+  'dress.stays': 'Ezen az eszközön marad. Csak a „Játék együtt” módban látszik a nagy képernyőn is.',
   'dress.notPicture': 'Ez a fájl nem kép. Válassz másikat',
   'dress.done': 'Kész',
   'dress.share': 'Kép megosztása',
