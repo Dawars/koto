@@ -67,32 +67,47 @@ static void conv_run(Conv *c, const float *in, float *out, int ch) {      // one
 }
 void host_conv_run(Conv *c, const float *in, float *out, int32_t ch) { conv_run(c, in, out, ch); }
 
-// ---- the koto and its queue (koto-processor.js) ----
+// ---- the kotos and their queues (koto-processor.js): the player's, and in duets a second one beside it (second-koto.js) ----
+struct Player {
+  Koto *k; void *mem; const void *place; int32_t kind, want, most, wider; double volume, pan;
+  HostMsg q[QMAX]; int32_t qh, qn; float eL[B], eR[B];
+};
 static struct {
-  Koto *k; void *mem; double fs; _Atomic int ready;
-  const void *mesh, *place; const int32_t *order; int32_t norder, kind, want, most, wider, report, bad, tick;
-  HostMsg q[QMAX]; int32_t qh, qn;
-  double volume, busy; int32_t blocks; uint64_t frames;
-  float eL[B], eR[B], fL[B], fR[B]; int32_t have;            // fL, fR: a block made, of which `have` samples are still to give
+  double fs; _Atomic int ready; const void *mesh; const int32_t *order; int32_t norder, report, bad, tick;
+  Player one, *two; double busy; int32_t blocks; uint64_t frames;
+  float fL[B], fR[B]; int32_t have;            // fL, fR: a block made, of which `have` samples are still to give
   Conv *room, *tone; double wet, wetT, trim, trimT, toneG, toneT, step;
   float t1[B], t2[B], t3[B], t4[B];
 } H;
+#define EACH(p) for (Player *p = &H.one; p; p = p == &H.one ? H.two : NULL)
 static _Atomic uint64_t clockFrames, clockMach; static double tick_s;
 static double soft(double x) { double a = fabs(x); return a < 0.7 ? x : copysign(0.7 + 0.28 * tanh((a - 0.7) / 0.28), x); }
-static int32_t nowK(void) { return (int32_t)koto_get(H.k, KG_K, 0); }
-static int32_t aim(void) { int32_t K = H.norder; if (H.want && H.want < K) K = H.want; if (H.most && H.most < K) K = H.most; return K; }
-static void meshOf(int32_t K) { if (H.place) koto_fill_place(H.k, H.mesh, H.place, H.order, K); else koto_fill_mesh(H.k, H.mesh, H.order, K); koto_use_body(H.k, K, KOTO_MESH); }
-static void fit(void) {      // as many resonances as wanted and as the phone can do: fewer at once, more only while no string sounds
-  if (!H.order || H.kind != KOTO_MESH) return; int32_t K = aim(), was = nowK(); H.wider = K > was; if (K == was || (H.wider && !koto_get(H.k, KG_ASLEEP, 0))) return;
-  if (H.wider) meshOf(K); else koto_shrink(H.k, K); H.wider = 0;
+static int32_t nowK(Player *p) { return (int32_t)koto_get(p->k, KG_K, 0); }
+static int asleep(Player *p) { return koto_get(p->k, KG_ASLEEP, 0) != 0; }
+static int32_t aim(Player *p) { int32_t K = H.norder; if (p->want && p->want < K) K = p->want; if (p->most && p->most < K) K = p->most; return K; }
+static void meshOf(Player *p, int32_t K) { if (p->place) koto_fill_place(p->k, H.mesh, p->place, H.order, K); else koto_fill_mesh(p->k, H.mesh, H.order, K); koto_use_body(p->k, K, KOTO_MESH); }
+static void fit(Player *p) {      // as many resonances as wanted and as the phone can do: fewer at once, more only while no string sounds
+  if (!H.order || p->kind != KOTO_MESH) return; int32_t K = aim(p), was = nowK(p); p->wider = K > was; if (K == was || (p->wider && !asleep(p))) return;
+  if (p->wider) meshOf(p, K); else koto_shrink(p->k, K); p->wider = 0;
 }
 static void balance(void) {
   double load = H.busy / (H.blocks * B / H.fs); H.busy = 0; H.blocks = 0; HostOut *o;
-  if (H.report && (o = say(HO_WORK))) { o->work = load; o->K = nowK(); said(); }
-  if (!H.order || load < .6) { H.bad = 0; return; } int32_t K = nowK(); if (K > 60) { double f = .5 / load; H.most = (int32_t)fmax(60, round(K * fmin(.7, f))); fit(); }
+  if (H.report && (o = say(HO_WORK))) { o->work = load; o->K = nowK(&H.one); said(); }
+  if (!H.order || load < .6) { H.bad = 0; return; }
+  EACH(p) { int32_t K = nowK(p); if (K > 60) { p->most = (int32_t)fmax(60, round(K * fmin(.7, .5 / load))); fit(p); } }
 }
+static Player *whose(const HostMsg *m) { return m->who ? H.two : &H.one; }
 static void run(const HostMsg *m) {
-  Koto *k = H.k; int32_t s = m->s; HostOut *o;
+  HostOut *o;
+  switch (m->type) {      // the room, the microphone and the output: one for both kotos
+    case HM_REPORT: H.report = m->s; H.busy = 0; H.blocks = 0; return;
+    case HM_ROOM: if (H.room && (o = say(HO_FREE))) { o->ptr = H.room; said(); } H.room = (Conv *)m->ptr; return;
+    case HM_TONE: if (m->ptr) { if (H.tone && (o = say(HO_FREE))) { o->ptr = H.tone; said(); } H.tone = (Conv *)m->ptr; H.toneT = 1; } else H.toneT = 0; return;
+    case HM_WET: H.wetT = m->a; return;
+    case HM_TRIM: H.trimT = m->a; return;
+    case HM_SECOND: if (H.two && (o = say(HO_DROP))) { o->ptr = H.two; said(); } H.two = (Player *)m->ptr; return;      // made by host_second_new, or NULL: gone
+  }
+  Player *p = whose(m); if (!p) return; Koto *k = p->k; int32_t s = m->s;
   switch (m->type) {
     case HM_PLUCK: koto_pluck(k, s, m->a, m->hasOpt ? &m->pk : NULL); break;
     case HM_RUB: koto_rub(k, s, m->a, m->b, m->c, m->d, m->e); break;
@@ -105,34 +120,38 @@ static void run(const HostMsg *m) {
     case HM_STAND: koto_stand(k, s, m->a); break;
     case HM_HIT: koto_hit(k, s, m->a, m->b); break;
     case HM_SET: koto_set(k, &m->p); break;
-    case HM_BODY: koto_silence(k); H.kind = s; if (s == KOTO_MESH && H.mesh) meshOf(aim()); else { H.kind = KOTO_SKETCH; koto_fill_sketch(k, 64); koto_use_body(k, 64, KOTO_SKETCH); } break;
-    case HM_PLACE: H.place = m->ptr; if (H.kind == KOTO_MESH && H.mesh) { koto_silence(k); meshOf(nowK()); } break;      // on the floor, a stand or a desk
-    case HM_VOLUME: H.volume = m->a; break;
-    case HM_FEW: H.want = s; fit(); break;
-    case HM_SILENCE: H.qn = 0; koto_silence(k); break;
-    case HM_STOP: H.qn = 0; break;
-    case HM_REPORT: H.report = s; H.busy = 0; H.blocks = 0; break;
-    case HM_ROOM: if (H.room && (o = say(HO_FREE))) { o->ptr = H.room; said(); } H.room = (Conv *)m->ptr; break;
-    case HM_TONE: if (m->ptr) { if (H.tone && (o = say(HO_FREE))) { o->ptr = H.tone; said(); } H.tone = (Conv *)m->ptr; H.toneT = 1; } else H.toneT = 0; break;
-    case HM_WET: H.wetT = m->a; break;
-    case HM_TRIM: H.trimT = m->a; break;
+    case HM_BODY: koto_silence(k); p->kind = s; if (s == KOTO_MESH && H.mesh) meshOf(p, aim(p)); else { p->kind = KOTO_SKETCH; koto_fill_sketch(k, 64); koto_use_body(k, 64, KOTO_SKETCH); } break;
+    case HM_PLACE: p->place = m->ptr; if (p->kind == KOTO_MESH && H.mesh) { koto_silence(k); meshOf(p, nowK(p)); } break;      // on the floor, a stand or a desk
+    case HM_VOLUME: p->volume = m->a; break;
+    case HM_PAN: p->pan = fmax(-1, fmin(1, m->a)); break;
+    case HM_FEW: p->want = s; fit(p); break;
+    case HM_SILENCE: p->qn = 0; koto_silence(k); break;
+    case HM_STOP: p->qn = 0; break;
   }
 }
-static void enqueue(const HostMsg *m) {      // in time order; songs come in order, so this is nearly always at the end
-  if (H.qn >= QMAX) return; int32_t j = H.qn++;
-  while (j > 0 && H.q[(H.qh + j - 1) & (QMAX - 1)].at > m->at) { H.q[(H.qh + j) & (QMAX - 1)] = H.q[(H.qh + j - 1) & (QMAX - 1)]; j--; }
-  H.q[(H.qh + j) & (QMAX - 1)] = *m;
+static void enqueue(Player *p, const HostMsg *m) {      // in time order; songs come in order, so this is nearly always at the end
+  if (p->qn >= QMAX) return; int32_t j = p->qn++;
+  while (j > 0 && p->q[(p->qh + j - 1) & (QMAX - 1)].at > m->at) { p->q[(p->qh + j) & (QMAX - 1)] = p->q[(p->qh + j - 1) & (QMAX - 1)]; j--; }
+  p->q[(p->qh + j) & (QMAX - 1)] = *m;
 }
 static void block(void) {
-  HostMsg m; HostOut *o; while (take(&m)) { if (m.queued) enqueue(&m); else run(&m); }
-  if (H.wider && koto_get(H.k, KG_ASLEEP, 0)) fit();
-  const double now = (double)H.frames / H.fs;
-  while (H.qn && H.q[H.qh].at <= now) { const HostMsg *n = &H.q[H.qh]; run(n); H.qh = (H.qh + 1) & (QMAX - 1); H.qn--; if ((o = say(HO_PLAYED))) { o->s = n->s; o->left = H.qn; said(); } }
-  const uint64_t t0 = mach_absolute_time(); koto_process(H.k, H.eL, H.eR, B); const int busy = !koto_get(H.k, KG_ASLEEP, 0);
-  if (++H.tick % 12 == 0 && (o = say(HO_LEVEL))) { const double *lv = koto_addr(H.k, KA_LEVEL), *bd = koto_addr(H.k, KA_BEND); for (int s = 0; s < KOTO_NS; s++) { o->level[s] = (float)lv[s]; o->bend[s] = (float)bd[s]; } said(); }
-  // the graph of sound.js: volume and limit (the processor), trim, microphone tone or straight, + room, then the soft limit of the output
-  float *dL = H.t1, *dR = H.t2;
-  for (int i = 0; i < B; i++) { H.trim += (H.trimT - H.trim) * H.step; dL[i] = (float)(soft(H.eL[i] * H.volume) * H.trim); dR[i] = (float)(soft(H.eR[i] * H.volume) * H.trim); }
+  HostMsg m; HostOut *o; while (take(&m)) { if (!m.queued) run(&m); else if (whose(&m)) enqueue(whose(&m), &m); }
+  const double now = (double)H.frames / H.fs; const uint64_t t0 = mach_absolute_time(); int busy = 0;
+  // each koto with the volume and limit of its processor, then the panner of second-koto.js (a StereoPannerNode on two channels), together
+  float *dL = H.t1, *dR = H.t2; memset(dL, 0, sizeof H.t1); memset(dR, 0, sizeof H.t2);
+  EACH(p) {
+    if (p->wider && asleep(p)) fit(p);
+    while (p->qn && p->q[p->qh].at <= now) { const HostMsg *n = &p->q[p->qh]; run(n); p->qh = (p->qh + 1) & (QMAX - 1); p->qn--; if (p == &H.one && (o = say(HO_PLAYED))) { o->s = n->s; o->left = p->qn; said(); } }
+    koto_process(p->k, p->eL, p->eR, B); busy |= !asleep(p);
+    const double x = p->pan <= 0 ? p->pan + 1 : p->pan, gl = cos(x * M_PI / 2), gr = sin(x * M_PI / 2);
+    for (int i = 0; i < B; i++) {
+      const float l = (float)soft(p->eL[i] * p->volume), r = (float)soft(p->eR[i] * p->volume);
+      if (p->pan == 0) { dL[i] += l; dR[i] += r; } else if (p->pan < 0) { dL[i] += (float)(l + r * gl); dR[i] += (float)(r * gr); } else { dL[i] += (float)(l * gl); dR[i] += (float)(r + l * gr); }
+    }
+  }
+  if (++H.tick % 12 == 0 && (o = say(HO_LEVEL))) { const double *lv = koto_addr(H.one.k, KA_LEVEL), *bd = koto_addr(H.one.k, KA_BEND); for (int s = 0; s < KOTO_NS; s++) { o->level[s] = (float)lv[s]; o->bend[s] = (float)bd[s]; } said(); }
+  // the graph of sound.js: trim, microphone tone or straight, + room, then the soft limit of the output
+  for (int i = 0; i < B; i++) { H.trim += (H.trimT - H.trim) * H.step; dL[i] = (float)(dL[i] * H.trim); dR[i] = (float)(dR[i] * H.trim); }
   if (H.tone) {
     conv_run(H.tone, dL, H.t3, 0); conv_run(H.tone, dR, H.t4, 1);
     for (int i = 0; i < B; i++) { H.toneG += (H.toneT - H.toneG) * H.step; dL[i] += (float)(H.toneG * (H.t3[i] - dL[i])); dR[i] += (float)(H.toneG * (H.t4[i] - dR[i])); }
@@ -155,15 +174,24 @@ double host_now(void) {
   if (!H.fs) return 0; const double since = (mach_absolute_time() - atomic_load_explicit(&clockMach, memory_order_relaxed)) * tick_s;
   return atomic_load_explicit(&clockFrames, memory_order_relaxed) / H.fs + fmin(fmax(since, 0), 0.1);
 }
+static int setUp(Player *p, const double *lengths, int32_t kind, int32_t want) {      // a koto, its strings and body, with nothing yet to play
+  const int32_t Kmax = 718; free(p->mem); p->mem = calloc(1, koto_size(Kmax)); if (!p->mem) return 0; p->k = koto_init(p->mem, Kmax, H.fs);
+  p->place = NULL; p->want = want; p->most = 0; p->wider = 0; p->qh = p->qn = 0; p->volume = 1; p->pan = 0;
+  koto_lengths(p->k, lengths); p->kind = H.mesh && kind == KOTO_MESH ? KOTO_MESH : KOTO_SKETCH;
+  if (p->kind == KOTO_MESH) meshOf(p, aim(p)); else { koto_fill_sketch(p->k, 64); koto_use_body(p->k, 64, KOTO_SKETCH); }
+  return 1;
+}
+void host_player_free(Player *p) { if (!p) return; free(p->mem); free(p); }
+Player *host_second_new(const double *lengths, int32_t kind, int32_t want) {
+  if (!atomic_load(&H.ready)) return NULL; Player *p = calloc(1, sizeof *p); if (!p || !setUp(p, lengths, kind, want)) { host_player_free(p); return NULL; } return p;
+}
 int host_open(double fs, const void *mesh, const int32_t *order, int32_t norder, const double *lengths, int32_t kind, int32_t want) {
   atomic_store(&H.ready, 0); if (!tick_s) { mach_timebase_info_data_t tb; mach_timebase_info(&tb); tick_s = (double)tb.numer / tb.denom * 1e-9; }
-  const int32_t Kmax = 718; free(H.mem); H.mem = calloc(1, koto_size(Kmax)); if (!H.mem) return 0; H.k = koto_init(H.mem, Kmax, fs); H.fs = fs;
-  H.mesh = mesh; H.order = order; H.norder = order ? norder : Kmax; H.place = NULL; H.want = want; H.most = 0; H.wider = 0; H.report = 0; H.bad = 0; H.tick = 0;
-  H.qh = H.qn = 0; H.volume = 1; H.busy = 0; H.blocks = 0; H.have = 0; H.frames = 0;
+  H.fs = fs; H.mesh = mesh; H.order = order; H.norder = order ? norder : 718; host_player_free(H.two); H.two = NULL;
+  if (!setUp(&H.one, lengths, kind, want)) return 0;
+  H.report = 0; H.bad = 0; H.tick = 0; H.busy = 0; H.blocks = 0; H.have = 0; H.frames = 0;
   if (H.room) host_conv_free(H.room); if (H.tone) host_conv_free(H.tone); H.room = H.tone = NULL; H.wet = H.wetT = 0.55; H.trim = H.trimT = 1; H.toneG = H.toneT = 0; H.step = 1 - exp(-1 / (fs * 0.02));      // setTargetAtTime(v, t, 0.02)
   atomic_store(&inbox.head, 0); atomic_store(&inbox.tail, 0); atomic_store(&outbox.head, 0); atomic_store(&outbox.tail, 0);
-  koto_lengths(H.k, lengths); H.kind = mesh && kind == KOTO_MESH ? KOTO_MESH : KOTO_SKETCH;
-  if (H.kind == KOTO_MESH) meshOf(aim()); else { koto_fill_sketch(H.k, 64); koto_use_body(H.k, 64, KOTO_SKETCH); }
   atomic_store_explicit(&clockFrames, 0, memory_order_relaxed); atomic_store_explicit(&clockMach, mach_absolute_time(), memory_order_relaxed);
   atomic_store_explicit(&H.ready, 1, memory_order_release); return 1;
 }

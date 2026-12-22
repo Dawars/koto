@@ -8,15 +8,17 @@
 
 enum {      // what a message does, as in koto-processor.js
   HM_PLUCK = 1, HM_RUB, HM_PRESS, HM_STILL, HM_LAND, HM_LIFT, HM_MOVE, HM_FALL, HM_STAND, HM_HIT, HM_SET, HM_BODY, HM_PLACE, HM_VOLUME, HM_FEW, HM_SILENCE,
-  HM_STOP, HM_REPORT, HM_ROOM, HM_TONE, HM_WET, HM_TRIM
+  HM_STOP, HM_REPORT, HM_ROOM, HM_TONE, HM_WET, HM_TRIM,
+  HM_SECOND, HM_PAN      // the second koto of duets: ptr from host_second_new (NULL: gone); where a koto sits, -1 left to 1 right
 };
 typedef struct {
   int32_t type, s, queued, hasOpt;      // queued: played at `at` (seconds of the audio clock), as a note of a song
+  int32_t who;                          // 0: the player's koto, 1: the second koto of a duet
   double at, a, b, c, d, e;              // the numbers of each type: see host_run in host.c
   KotoPluck pk; KotoParams p; const void *ptr;
 } HostMsg;
 
-enum { HO_PLAYED = 1, HO_LEVEL, HO_WORK, HO_FREE };
+enum { HO_PLAYED = 1, HO_LEVEL, HO_WORK, HO_FREE, HO_DROP };      // HO_FREE: a Conv to free, HO_DROP: a second koto (host_player_free)
 typedef struct { int32_t type, s, left, K; double work; float level[KOTO_NS], bend[KOTO_NS]; void *ptr; } HostOut;
 
 typedef struct Conv Conv;      // a convolution with a stereo impulse response (the room, the microphone tone)
@@ -27,6 +29,10 @@ void host_conv_run(Conv *c, const float *in, float *out, int32_t ch);  // one bl
 // mesh: body-mesh.bin, order: order.json, both kept by the caller for as long as the koto plays. lengths: 13; kind: KOTO_MESH or KOTO_SKETCH;
 // want: how many resonances (0: all). Call with the sound stopped.
 int host_open(double fs, const void *mesh, const int32_t *order, int32_t norder, const double *lengths, int32_t kind, int32_t want);
+typedef struct Player Player;      // a koto with its own queue of notes
+// The second koto of a duet, on the main thread after host_open; send it with HM_SECOND (who 1). want: how many resonances (0: all).
+Player *host_second_new(const double *lengths, int32_t kind, int32_t want);
+void host_player_free(Player *p);                 // when HO_DROP gives one back
 int host_post(const HostMsg *m);                  // from one thread only (Swift's main thread); 0 when the ring is full
 int host_poll(HostOut *o);                        // the same thread: 1 while there is something
 double host_now(void);                            // seconds of the audio clock, now

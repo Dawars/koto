@@ -20,5 +20,8 @@ export function appNode(c, o, q) {
   const wet = () => send({ type: 'wet', value: q.room }), trim = () => send({ type: 'trim', value: q.trim ?? 1 });
   for (const [k, f] of [['setRoom', wet], ['setRoomShape', room], ['setTrim', trim], ['setTone', tone]]) { const was = q[k]; q[k] = v => { was(v); f(); }; }
   send({ type: 'open', lengths: [...o.lengths], body: o.body }); room(); wet(); trim(); tone();
-  return { app: true, port, connect() {}, disconnect() {} };
+  // The second koto of a duet (second-koto.js), also from the app: its messages say who:1, and 'quit' takes it away.
+  const second = (lengths, body) => { const tell = m => send({ ...m, who: 1 }); tell({ type: 'second', lengths: [...lengths], body });
+    return { app: true, connect() {}, disconnect() {}, port: { onmessage: null, postMessage(m) { if (LOOK.has(m.type) || m.type === 'place') return; tell(m.type === 'quit' ? { type: 'second' } : m); } } }; };
+  return { app: true, port, second, connect() {}, disconnect() {} };
 }

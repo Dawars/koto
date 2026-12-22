@@ -3,7 +3,7 @@
 The same game as the website, with better sound on the iPhone:
 
 - **The screen is the website itself.** The app carries a copy of `docs/` and shows it in a web view at `koto://app/play.html`, so every change to the game is in the app at its next build.
-- **The koto's sound comes from the app.** `docs/engine/koto.c` runs on the phone's real-time audio thread with a 5 ms buffer. It calculates all 718 resonances, where the phone's browser manages 289 or falls back to stored notes. The website runs the same C, built into WebAssembly (`docs/koto-wasm.js`), so both play one engine.
+- **The koto's sound comes from the app.** `docs/engine/koto.c` runs on the phone's real-time audio thread with a 5 ms buffer. It calculates all 718 resonances, where the phone's browser manages 289 or falls back to stored notes. The website runs the same C, built into WebAssembly (`docs/koto-wasm.js`), so both play one engine. In duets the second koto also plays from the app's sound thread, on the same clock, with up to 289 resonances.
 
 What is where:
 
