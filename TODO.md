@@ -44,6 +44,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [x] Quick notes on neighbouring strings are short slides, and a slide runs on into a tremolo, a long note or another slide without lifting the finger. For all songs, also the solo Sakura and 織姫 when they come
 - [x] A tremolo works anywhere in a song, and on a green blossom that was missed or let go, for a share of the points
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
+- [x] Only really quick notes are glissandi (at most 0.32 s apart); slow eighths, as in Kōjō no Tsuki and Sakura, are taps again. The grace notes of 織姫's Sakura (1-2-3-4, 2-3-4-5) are slides now
+- [ ] Is 0.32 s the right limit? Just above it lie Mushi no Koe (0.34 s), Furusato (0.36 s), Usagi (0.42 s) and Edo Lullaby (0.43 s), now taps
 - [ ] Try on a phone: is a short slide of two or three strings easy to hit, and does the finger stay down into the next note? A glissando into a tremolo: tried in the browser in the solo Sakura of the test levels, where it comes twice (2 to 12, then 13, and 10-11-12, then 13); no song of the game itself has one yet
 - [x] "Practice slowly" in the pause menu starts the song from the beginning, not from where the player stopped (decided 22 December 2026)
 - [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
