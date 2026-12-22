@@ -4,9 +4,9 @@
 const { sin, cos, PI, min, max, abs, floor, round, hypot, sqrt } = Math, mix = (a, b, f) => a + (b - a) * f, dice = s => () => (s = s * 48271 % 2147483647) / 2147483647;
 const INK = '#2b2636', PAPER = '#f1e6cd', BLUE = '#1d3f6b', DEEP = '#142a4e', SKY = '#7fafc2', RED = '#c2432f', PINK = '#efbfc0', ROSE = '#dd8f9c', GOLD = '#dfb25a', GREEN = '#3c6a55', MOSS = '#7d9466', WOOD = '#9a6240', DARK = '#3b2630', GREY = '#8d96a0', LIT = '#ffdc8c';
 // A soft curve through points.
-const curve = (p, closed = false, n = 7) => { const m = p.length, at = i => closed ? p[(i + m) % m] : p[max(0, min(m - 1, i))], out = []; for (let i = 0; i < (closed ? m : m - 1); i++) { const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2); for (let k = 0; k < n; k++) { const t = k / n; out.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3))); } } if (!closed) out.push(p.at(-1)); return out; };
+export const curve = (p, closed = false, n = 7) => { const m = p.length, at = i => closed ? p[(i + m) % m] : p[max(0, min(m - 1, i))], out = []; for (let i = 0; i < (closed ? m : m - 1); i++) { const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2); for (let k = 0; k < n; k++) { const t = k / n; out.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3))); } } if (!closed) out.push(p.at(-1)); return out; };
 
-function sheet(x0, x1, z0, z1, k) {
+export function sheet(x0, x1, z0, z1, k) {
   const c = document.createElement('canvas'); c.width = round((x1 - x0) * k); c.height = round((z1 - z0) * k); const g = c.getContext('2d'), roll = dice(77); g.setTransform(k, 0, 0, -k, -x0 * k, z1 * k); g.lineJoin = g.lineCap = 'round';
   const path = p => { g.beginPath(); for (const [x, z] of p) g.lineTo(x, z); }, P = { c, g, x0, x1, z0, z1, roll };
   P.fade = (a, b, ...cols) => { const f = g.createLinearGradient(0, a, 0, b); cols.forEach((v, i) => Array.isArray(v) ? f.addColorStop(v[0], v[1]) : f.addColorStop(i / (cols.length - 1), v)); return f; };
@@ -51,7 +51,7 @@ function sheet(x0, x1, z0, z1, k) {
   P.print = (much = 1) => { const n = document.createElement('canvas'), w = n.width = 512, h = n.height = 256, q = n.getContext('2d'), im = q.createImageData(w, h), r = dice(913), rows = Array.from({ length: h }, (_, i) => .5 + .5 * sin(i * .9 + 2.2 * sin(i * .13)) * (.5 + .5 * r())); for (let y = 0; y < h; y++) { let run = 0; for (let x = 0; x < w; x++) { run = run * .93 + (r() - .5) * .5; const v = rows[floor(y + 3 * sin(x * 2 * PI / w) + h) % h] * .62 + .38 * r() + run * .25, i = 4 * (y * w + x), a = v - .5; im.data[i] = im.data[i + 1] = im.data[i + 2] = a > 0 ? 255 : 20; im.data[i + 3] = abs(a) * 74 * much; } } q.putImageData(im, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = g.createPattern(n, 'repeat'); g.fillRect(0, 0, c.width, c.height); g.restore(); return c; };
   return P;
 }
-const mixed = (a, b, f) => { const n = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), p = n(a), q = n(b); return `#${p.map((v, i) => round(mix(v, q[i], f)).toString(16).padStart(2, '0')).join('')}`; };
+export const mixed = (a, b, f) => { const n = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), p = n(a), q = n(b); return `#${p.map((v, i) => round(mix(v, q[i], f)).toString(16).padStart(2, '0')).join('')}`; };
 
 // ---- the festival at night ----
 function river(k) {      // far away: the sky, the mountain, and the other bank with its lights

@@ -1,7 +1,7 @@
 // The big screen of "Together" as one stage, seen from the players' side: their kotos lie next to each other, and beyond them sits the audience. Three settings: a Japanese concert hall, a summer festival (matsuri) and a Zen garden.
 // Each player has a colour. Their petals, their part of the audience and what the setting does for a long run (a spotlight, fireworks, cranes) are theirs alone, so everybody in the room sees who is playing well.
 // Only together.js loads this file. It adds scenes of its own to looks.js: the kotos have no sky there, only what opens above each one, because the backdrop is shared.
-import { SCENES, PALE } from './looks.js'; import { OPEN } from './scenery.js';
+import { SCENES, PALE } from './looks.js'; import { OPEN } from './scenery.js'; import { sheet } from './together-prints.js'; import { figure, COATS } from './together-crowd.js';
 export const SETTINGS = ['hall', 'matsuri', 'garden'];
 // main: fans and light. mid, light: petals. deep: the mat under the koto
 export const COLOURS = [
@@ -103,15 +103,8 @@ export function backdrop(canvas, setting, W, H, D, mats = []) {
 }
 
 // ---- the audience ---- They sit across from the players. Each player has the part of it that sits behind their koto: more and more of them wave as the run grows, and all jump up when it reaches ten, twenty, thirty.
-const FOLK = { hall: { coats: ['#5b3a4c', '#3c4668', '#6a4a35', '#47584f', '#7a3b3b', '#54486e'], dim: .14 }, matsuri: { coats: ['#3f5fa8', '#c9465a', '#e7e0ef', '#4b8b83', '#d98b3a', '#7d5bb0'], dim: .06 }, garden: { coats: ['#6f7fa8', '#a86f7f', '#7f9a78', '#b89468', '#8d7aa8', '#5f8a94'], dim: 0 } };
-const HAIR = ['#241a22', '#3a2620', '#241a22', '#8c8790', '#2c1f1c'], INK = '#2b1a38';
-function folk(setting, r, D, glad = false) {      // glad: with an open mouth, while they cheer
-  const { coats, dim } = FOLK[setting], pics = []; for (let v = 0; v < 12; v++) { const s = document.createElement('canvas'); s.width = Math.ceil(r * 5 * D); s.height = Math.ceil(r * 6 * D); const c = s.getContext('2d'); c.setTransform(r * D, 0, 0, r * D, 2.5 * r * D, 2 * r * D);      // one unit is the radius of a head; its middle is at 0,0
-    c.fillStyle = coats[v % coats.length]; c.beginPath(); c.moveTo(-1.75, 4); c.quadraticCurveTo(-1.8, 1.25, -.6, 1); c.lineTo(.6, 1); c.quadraticCurveTo(1.8, 1.25, 1.75, 4); c.fill(); c.fillStyle = '#fff4e6'; c.beginPath(); c.moveTo(-.42, .95); c.lineTo(0, 1.9); c.lineTo(.42, .95); c.fill(); c.fillStyle = ['#f6d3b4', '#efc4a0', '#fadcc2'][v % 3]; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill();
-    c.fillStyle = HAIR[v % 5]; c.beginPath(); c.arc(0, -.12, 1.06, Math.PI * .98, Math.PI * 2.02); c.quadraticCurveTo(.5, -.62, 0, -.5); c.quadraticCurveTo(-.5, -.62, -1.05, -.05); c.fill(); if (v % 4 === 1) { c.beginPath(); c.arc(0, -1.18, .42, 0, 7); c.fill(); } if (v % 4 === 3) for (const k of [-1, 1]) { c.beginPath(); c.ellipse(k * .98, .25, .24, .7, 0, 0, 7); c.fill(); } if (setting === 'matsuri' && v % 3 === 0) { c.fillStyle = '#fff'; c.fillRect(-1, -.62, 2, .24); c.fillStyle = '#d23a2c'; c.beginPath(); c.arc(0, -.5, .14, 0, 7); c.fill(); }
-    c.strokeStyle = INK; c.lineWidth = .13; c.lineCap = 'round'; for (const k of [-.38, .38]) { c.beginPath(); c.arc(k, .16, .17, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } c.beginPath(); if (glad) { c.moveTo(-.34, .36); c.quadraticCurveTo(0, .3, .34, .36); c.quadraticCurveTo(.26, .84, 0, .84); c.quadraticCurveTo(-.26, .84, -.34, .36); c.fillStyle = '#8c2f3a'; c.fill(); } else { c.arc(0, .32, .24, .25, Math.PI - .25); c.stroke(); } c.fillStyle = 'rgba(240,120,120,.4)'; for (const k of [-.62, .62]) { c.beginPath(); c.ellipse(k, .4, .18, .11, 0, 0, 7); c.fill(); }
-    if (dim) { c.globalCompositeOperation = 'source-atop'; c.fillStyle = `rgba(30,10,16,${dim})`; c.fillRect(-3, -3, 6, 9); } pics.push(s); } return pics;
-}
+// The figures of together-crowd.js, from the head to the lap. glad: they laugh
+const folk = (setting, r, D, glad = false) => Array.from({ length: 12 }, (_, v) => { const m = .13, P = sheet(-2.5 * m, 2.5 * m, .80 - 4 * m, .80 + 2 * m, r * D / m); figure(P, v, { coats: COATS[setting], glad, arm: false }); return P.print(); });
 // what they wave, in the colour of the player: folding fans, at the festival round ones
 function fanPic(setting, colour, r, D) { const s = document.createElement('canvas'); s.width = s.height = Math.ceil(r * 5 * D); const c = s.getContext('2d'); c.setTransform(r * D, 0, 0, r * D, 2.5 * r * D, 4 * r * D); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = '#fff8ee'; c.lineWidth = .16; if (setting === 'matsuri') { c.fillStyle = '#c99a5b'; c.fillRect(-.1, -1, .2, 1.4); c.fillStyle = colour.main; c.beginPath(); c.ellipse(0, -1.95, 1.05, 1.1, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff8ee'; c.beginPath(); c.arc(0, -1.95, .42, 0, 7); c.fill(); } else { c.fillStyle = colour.main; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 2.3, -Math.PI * .84, -Math.PI * .16); c.closePath(); c.fill(); c.stroke(); c.lineWidth = .07; c.strokeStyle = 'rgba(255,255,255,.75)'; for (let i = 1; i < 6; i++) { const a = -Math.PI * (.16 + .68 * i / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 2.3, Math.sin(a) * 2.3); c.stroke(); } c.fillStyle = colour.light; c.beginPath(); c.arc(0, 0, .7, -Math.PI * .84, -Math.PI * .16); c.lineTo(0, 0); c.fill(); } return s; }
 
