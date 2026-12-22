@@ -3,7 +3,7 @@
 The same game as the website, with better sound on the iPhone:
 
 - **The screen is the website itself.** The app carries a copy of `docs/` and shows it in a web view at `koto://app/play.html`, so every change to the game is in the app at its next build.
-- **The koto's sound comes from the app.** `docs/engine/koto.c` runs on the phone's real-time audio thread with a 5 ms buffer. It calculates all 718 resonances, where the phone's browser manages 289 or falls back to stored notes. The website runs the same C, built into WebAssembly (`docs/koto-wasm.js`), so both play one engine.
+- **The koto's sound comes from the app.** `docs/engine/koto.c` runs on the phone's real-time audio thread with a 5 ms buffer. It calculates all 718 resonances, where the phone's browser manages 289 or falls back to stored notes. The website runs the same C, built into WebAssembly (`docs/koto-wasm.js`), so both play one engine. In duets the second koto also plays from the app's sound thread, on the same clock, with up to 289 resonances.
 
 What is where:
 
@@ -37,6 +37,8 @@ Settings and songs played are kept apart from the website's, as with another bro
 - `node docs/test/c-engine.test.mjs` (part of `npm test` in `docs/`): the C engine against `koto-engine.js` in 19 scenes, and the native build against the WebAssembly.
 
 ## Not yet
+
+- No sound? Run the app from Xcode and look in its console (View > Debug Area) for lines that start with `Koto:`. They say when the sound output did not start, stood still and was started again, or when iOS refused the audio settings.
 
 - High graphics shows the koto still: the body's moving glow comes from pictures of the vibration that the app's sound does not send yet.
 - The delay has not been measured on a phone. The app asks iOS for a 5 ms buffer; the game's delay setting may want a fresh run of its wizard in the app.

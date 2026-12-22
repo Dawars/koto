@@ -201,7 +201,8 @@ export const secondNotes = (c, from, to = Infinity, heard = -9) => c.second.note
 export function partner({ st, sound, loud, touch = false }) {
   let two = null, soft = null, turn = 0; const lengths = m => m.map(v => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((v - 69) / 12))))), post = m => { if (soft) soft.post(m); else two?.later(m); }, later = sound.later;
   async function ready(L) {
-    if (soft) return; if (sound.light || touch || !sound.node) { if (two) { two.later({ type: 'quit' }); two.node.disconnect(); two = null; } const { loadNotes, lightKoto } = await import('./light-sound.js'), notes = await loadNotes(sound.ctx); if (soft) return; const out = new StereoPannerNode(sound.ctx, { pan: PAN }); out.connect(sound.bus); soft = lightKoto(sound.ctx, notes, out, L, () => {}); soft.post({ type: 'volume', value: loud() * QUIET }); return; }
+    if (soft) return; if (sound.light || touch && !sound.node?.app || !sound.node) {      // phones: stored notes, but not in the iPhone app, whose own sound thread has the time
+     if (two) { two.later({ type: 'quit' }); two.node.disconnect(); two = null; } const { loadNotes, lightKoto } = await import('./light-sound.js'), notes = await loadNotes(sound.ctx); if (soft) return; const out = new StereoPannerNode(sound.ctx, { pan: PAN }); out.connect(sound.bus); soft = lightKoto(sound.ctx, notes, out, L, () => {}); soft.post({ type: 'volume', value: loud() * QUIET }); return; }
     if (!two) { const { secondKoto } = await import('./second-koto.js'); two ??= secondKoto(sound, { params: () => ({ ...DEFAULTS }), volume: () => loud() * QUIET }); } await two.begin(L);
   }
   async function start(c, from, to, at0) {

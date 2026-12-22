@@ -11,14 +11,15 @@ final class KotoBridge {
   var stopAudio: () -> Void = {}
   private let mesh: UnsafeMutableRawPointer, order: UnsafeMutablePointer<Int32>, orderCount: Int32
   private var places: [UnsafeMutableRawPointer] = []     // every place the koto stood on: the sound thread may still read them
-  private var params = KotoParams(), seen: [(at: Double, off: Double)] = [], pageLatency = 0.0, timer: Timer?, opened: (d: [String: Any], fs: Double)?
+  private(set) var seconds = 0                      // how many second kotos the page has asked for (duets)
+  private var params = [KotoParams(), KotoParams()], twoOpened: [String: Any]?, seen: [(at: Double, off: Double)] = [], pageLatency = 0.0, timer: Timer?, opened: (d: [String: Any], fs: Double)?
 
   init(files: URL) {
     let m = (try? Data(contentsOf: files.appendingPathComponent("body-mesh.bin"))) ?? Data()
     mesh = .allocate(byteCount: max(m.count, 1), alignment: 16); m.copyBytes(to: mesh.assumingMemoryBound(to: UInt8.self), count: m.count)
     let o = ((try? JSONSerialization.jsonObject(with: Data(contentsOf: files.appendingPathComponent("order.json")))) as? [NSNumber] ?? []).map { $0.int32Value }
     order = .allocate(capacity: max(o.count, 1)); order.initialize(from: o, count: o.count); orderCount = Int32(o.count)
-    koto_defaults(&params)
+    koto_defaults(&params[0]); params[1] = params[0]
     timer = Timer.scheduledTimer(withTimeInterval: 1 / 60, repeats: true) { [weak self] _ in self?.answer() }
   }
 
@@ -36,12 +37,13 @@ final class KotoBridge {
     switch type {
     case "open": open(d)
     case "song", "add": notes(d, add: type == "add")
+    case "second": second(d)
     default: if var m = message(type, d) { _ = host_post(&m) }
     }
   }
   private func open(_ d: [String: Any]) {
     let lengths = (d["lengths"] as? [Double]) ?? []; guard lengths.count == Int(KOTO_NS) else { return }
-    stopAudio(); seen = []; koto_defaults(&params); let fs = sampleRate(); opened = (d, fs)
+    stopAudio(); seen = []; koto_defaults(&params[0]); params[1] = params[0]; twoOpened = nil; let fs = sampleRate(); opened = (d, fs)
     let kind = (d["body"] as? String) == "mesh" ? Int32(KOTO_MESH) : Int32(KOTO_SKETCH)
     _ = lengths.withUnsafeBufferPointer { host_open(fs, mesh, orderCount > 0 ? UnsafePointer(order) : nil, orderCount, $0.baseAddress, kind, 0) }      // 0: all resonances
     startAudio(fs)
@@ -50,13 +52,24 @@ final class KotoBridge {
   func restart() {
     stopAudio(); guard let (d, fs) = opened else { startAudio(sampleRate()); return }
     if fs == sampleRate() { startAudio(fs); return }
-    let kept = params; open(d); params = kept; var m = HostMsg(); m.type = Int32(HM_SET); m.p = kept; _ = host_post(&m)
+    let kept = params, two = twoOpened; open(d); params = kept; var m = HostMsg(); m.type = Int32(HM_SET); m.p = kept[0]; _ = host_post(&m)
+    if let two { second(two); params[1] = kept[1]; m.who = 1; m.p = kept[1]; _ = host_post(&m) }
+  }
+  // The second koto of a duet (second-koto.js): with lengths it comes, without it goes. Fewer resonances than the player's, which keeps all.
+  private func second(_ d: [String: Any]) {
+    var m = HostMsg(); m.type = Int32(HM_SECOND); m.who = 1; koto_defaults(&params[1]); twoOpened = nil
+    if let lengths = d["lengths"] as? [Double], lengths.count == Int(KOTO_NS) {
+      let kind = (d["body"] as? String) == "mesh" ? Int32(KOTO_MESH) : Int32(KOTO_SKETCH)
+      guard let p = lengths.withUnsafeBufferPointer({ host_second_new($0.baseAddress, kind, 289) }) else { return }
+      m.ptr = UnsafeRawPointer(p); twoOpened = d; seconds += 1
+    }
+    _ = host_post(&m)
   }
   private func notes(_ d: [String: Any], add: Bool) {
-    let now = host_now(), at0 = num(d["at0"]), list = ((d["notes"] as? [[String: Any]]) ?? []).sorted { num($0["t"]) < num($1["t"]) }
+    let who = Int32(or(d["who"], 0)), now = host_now(), at0 = num(d["at0"]), list = ((d["notes"] as? [[String: Any]]) ?? []).sorted { num($0["t"]) < num($1["t"]) }
     let t0 = add ? max(now, at0.isNaN ? now : onAppClock(at0)) : at0.isNaN ? now + 0.1 : onAppClock(at0)
-    if !add { var stop = HostMsg(); stop.type = Int32(HM_STOP); _ = host_post(&stop) }
-    for n in list { guard let type = n["type"] as? String, var m = message(type, n) else { continue }; m.queued = 1; m.at = t0 + (num(n["t"]).isNaN ? 0 : num(n["t"])); _ = host_post(&m) }
+    if !add { var stop = HostMsg(); stop.type = Int32(HM_STOP); stop.who = who; _ = host_post(&stop) }
+    for n in list { guard let type = n["type"] as? String, var m = message(type, n) else { continue }; m.who = who; m.queued = 1; m.at = t0 + (num(n["t"]).isNaN ? 0 : num(n["t"])); _ = host_post(&m) }
   }
 
   private func num(_ v: Any?) -> Double { (v as? NSNumber)?.doubleValue ?? .nan }
@@ -77,7 +90,7 @@ final class KotoBridge {
 
   // One message of koto-processor.js as the sound thread's HostMsg. Missing numbers are NaN, the engine's "as usual", as in koto-wasm-engine.js.
   private func message(_ type: String, _ d: [String: Any]) -> HostMsg? {
-    var m = HostMsg(); m.s = Int32(or(d["s"], 0)); m.a = .nan; m.b = .nan; m.c = .nan; m.d = .nan; m.e = .nan
+    var m = HostMsg(); m.who = Int32(or(d["who"], 0)) == 1 ? 1 : 0; m.s = Int32(or(d["s"], 0)); m.a = .nan; m.b = .nan; m.c = .nan; m.d = .nan; m.e = .nan
     let opt = d["opt"] as? [String: Any] ?? [:]
     switch type {
     case "pluck":
@@ -97,15 +110,17 @@ final class KotoBridge {
     case "hit": m.type = Int32(HM_HIT); m.a = num(d["speed"]); m.b = num(opt["at"])
     case "set":
       let p = d["params"] as? [String: Any] ?? [:]
-      for (k, v) in p { if let path = Self.paramKeys[k], let x = v as? NSNumber { params[keyPath: path] = x.doubleValue } }
-      if let ji = p["ji"] as? String { params.ji = ji == "ivory" ? Int32(KOTO_JI_IVORY) : Int32(KOTO_JI_PLASTIC) }
-      if let path = p["path"] as? String { params.path = path == "string" ? Int32(KOTO_PATH_STRING) : path == "one" ? Int32(KOTO_PATH_ONE) : Int32(KOTO_PATH_TWO) }
-      m.type = Int32(HM_SET); m.p = params
+      let w = Int(m.who)
+      for (k, v) in p { if let path = Self.paramKeys[k], let x = v as? NSNumber { params[w][keyPath: path] = x.doubleValue } }
+      if let ji = p["ji"] as? String { params[w].ji = ji == "ivory" ? Int32(KOTO_JI_IVORY) : Int32(KOTO_JI_PLASTIC) }
+      if let path = p["path"] as? String { params[w].path = path == "string" ? Int32(KOTO_PATH_STRING) : path == "one" ? Int32(KOTO_PATH_ONE) : Int32(KOTO_PATH_TWO) }
+      m.type = Int32(HM_SET); m.p = params[w]
     case "body": m.type = Int32(HM_BODY); m.s = (d["body"] as? String) == "mesh" ? Int32(KOTO_MESH) : Int32(KOTO_SKETCH)
     case "place":
       m.type = Int32(HM_PLACE)
       if let s = d["data"] as? String, let data = Data(base64Encoded: s) { let p = UnsafeMutableRawPointer.allocate(byteCount: data.count, alignment: 16); data.copyBytes(to: p.assumingMemoryBound(to: UInt8.self), count: data.count); places.append(p); m.ptr = UnsafeRawPointer(p) }
     case "volume": m.type = Int32(HM_VOLUME); m.a = or(d["value"], 1)
+    case "pan": m.type = Int32(HM_PAN); m.a = or(d["value"], 0)
     case "few": m.type = Int32(HM_FEW); m.s = Int32(or(d["n"], 0))
     case "silence": m.type = Int32(HM_SILENCE)
     case "stop": m.type = Int32(HM_STOP)
@@ -131,6 +146,7 @@ final class KotoBridge {
       case Int(HO_LEVEL): list.append(["level": withUnsafeBytes(of: o.level) { Array($0.bindMemory(to: Float.self)) }, "bend": withUnsafeBytes(of: o.bend) { Array($0.bindMemory(to: Float.self)) }])
       case Int(HO_WORK): list.append(["work": o.work, "K": o.K])
       case Int(HO_FREE): host_conv_free(OpaquePointer(o.ptr))
+      case Int(HO_DROP): host_player_free(OpaquePointer(o.ptr))
       default: break
       }
     }

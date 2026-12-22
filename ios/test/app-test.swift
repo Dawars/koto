@@ -44,7 +44,16 @@ DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
       let s = v as? String ?? "{}"; print("listen first:", s.prefix(400))
       let d = (try? JSONSerialization.jsonObject(with: Data(s.utf8))) as? [String: Any] ?? [:], seen = d["seen"] as? [String: Int] ?? [:]
       ok((seen["played"] ?? 0) >= 3, "the song's notes are played by the app and told back (\(seen["played"] ?? 0))")
-      pump.stop(); print(failed == 0 ? "all checks passed" : "\(failed) FAILED"); exit(failed == 0 ? 0 : 1)
+      // a game of Furusato for two kotos (opened for this test): the second koto plays its part beside the player's, also from the app
+      web.evaluateJavaScript("localStorage.setItem('game-path', 'furusato-duo easy'); localStorage.setItem('game-first', 'menu'); location.hash = '#/song/furusato-duo/easy'; location.reload(); 0", completionHandler: nil)
+      DispatchQueue.main.asyncAfter(deadline: .now() + 5) { web.evaluateJavaScript("document.getElementById('tuneIt').click(); 0", completionHandler: nil) }      // the card of the song: play
+      DispatchQueue.main.asyncAfter(deadline: .now() + 13) {
+        js("const g = window.kotoGame; return location.hash + ' ' + JSON.stringify({ mode: g?.st.mode, game: !!g?.st.game, second: !!g?.st.game?.c?.second, light: g?.sound.light, app: !!g?.sound.node?.app, say: document.getElementById('say')?.innerText, card: [...document.querySelectorAll('dialog[open], .card:not([hidden])')].map(e => e.id).join() })") { v in
+          print("game:", v as? String ?? "?")
+          ok(bridge.seconds >= 1, "Furusato for two kotos: the second koto also comes from the app (\(bridge.seconds))")
+          pump.stop(); print(failed == 0 ? "all checks passed" : "\(failed) FAILED"); exit(failed == 0 ? 0 : 1)
+        }
+      }
     }
   }
 }

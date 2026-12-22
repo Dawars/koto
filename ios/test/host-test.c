@@ -1,5 +1,6 @@
 // Runs the app's sound thread (ios/Koto/host.c) on a Mac, for host.test.mjs. Commands on stdin, sound (left, right, 32-bit floats) on stdout.
-//   conv n: a convolution test, see host.test.mjs | open K | room file.f32 (n left, then n right) | wet v | trim v | volume v | pluck s vel | queue at s vel | press s semis | render frames
+// A command starting with + is for the second koto (who 1).
+//   conv n: a convolution test, see host.test.mjs | open K | second K | pan v | room file.f32 (n left, then n right) | wet v | trim v | volume v | pluck s vel | queue at s vel | press s semis | render frames
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,6 +16,7 @@ int main(int argc, char **argv) {
   int chunk = 0; const int sizes[4] = { 100, 156, 256, 37 };
   while (fgets(line, sizeof line, stdin)) {
     double a = NAN, b = NAN, c = NAN; if (sscanf(line, "%31s", cmd) != 1) continue; sscanf(line, "%*s %lf %lf %lf", &a, &b, &c); HostMsg m; memset(&m, 0, sizeof m);
+    if (cmd[0] == '+') { m.who = 1; memmove(cmd, cmd + 1, strlen(cmd)); }
     if (!strcmp(cmd, "conv")) {      // a random response of a taps, random sound of b blocks: the convolution, then the exact sum, both to stdout
       int taps = (int)a, blocks = (int)b; float *ir = malloc(2 * taps * 4), *x = malloc(2 * blocks * 128 * 4), y[128]; srand(7); for (int i = 0; i < 2 * taps; i++) ir[i] = rand() / (float)RAND_MAX - .5f; for (int i = 0; i < 2 * blocks * 128; i++) x[i] = rand() / (float)RAND_MAX - .5f;
       Conv *cv = host_conv_new(ir, ir + taps, taps); double worst = 0, peak = 0;
@@ -24,6 +26,8 @@ int main(int argc, char **argv) {
     if (!strcmp(cmd, "open")) { if (!host_open(48000, mesh, order, no, lengths, KOTO_MESH, (int)a)) return 1; continue; }
     if (!strcmp(cmd, "room")) { long k; sscanf(line, "%*s %399s", path); float *f = (float *)slurp(path, &k); m.type = HM_ROOM; m.ptr = host_conv_new(f, f + k / 8, (int32_t)(k / 8)); free(f); }
     else if (!strcmp(cmd, "wet")) { m.type = HM_WET; m.a = a; } else if (!strcmp(cmd, "trim")) { m.type = HM_TRIM; m.a = a; } else if (!strcmp(cmd, "volume")) { m.type = HM_VOLUME; m.a = a; }
+    else if (!strcmp(cmd, "second")) { m.type = HM_SECOND; m.who = 1; m.ptr = host_second_new(lengths, KOTO_MESH, (int)a); if (!m.ptr) return 1; }
+    else if (!strcmp(cmd, "pan")) { m.type = HM_PAN; m.a = a; }
     else if (!strcmp(cmd, "pluck")) { m.type = HM_PLUCK; m.s = (int)a; m.a = b; }
     else if (!strcmp(cmd, "queue")) { m.type = HM_PLUCK; m.queued = 1; m.at = a; m.s = (int)b; m.a = c; }
     else if (!strcmp(cmd, "press")) { m.type = HM_PRESS; m.s = (int)a; m.a = b; m.b = 0.025; }
