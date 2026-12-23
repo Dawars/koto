@@ -16,25 +16,35 @@ precision highp float; in vec3 w; in vec3 n; in vec3 rest; in vec4 c; in vec3 na
 // Knuckles, so that one sees where a finger bends. k: how far this spot lies beyond the middle joint and beyond the last joint, how far beside the middle of the finger (m), and whether it is on the back (1) or inside (-1).
 float line(float u, float at, float thick) { float t = max(thick, .75 * fwidth(u)); u = (u - at) / t; return exp(-u * u) * min(1., 1.6 * thick / t + .25); }      // a crease; far away it gets paler, not thicker
 float spot(float u, float v, float a, float b) { return exp(-u * u / (a * a) - v * v / (b * b)); }
+float back() { return smoothstep(.0, .55, k.w); }
+// The relief of the back of the hand, in metres: knuckles, the hollows between them, the sinews behind them, and the folds over the joints. It is only seen by its light and shade, as on a real hand.
+float relief() {
+  float v = k.z, m = k.x, e = k.y, bow = 16. * v * v, side = smoothstep(.0090, .0040, abs(v)), h = 0., near = step(m, -.012);
+  h += .00130 * spot(m, v, .0060, .0062) + .00060 * spot(e, v, .0042, .0060);
+  h -= side * .00009 * (line(m + bow, -.0036, .0007) + 1.2 * line(m + .5 * bow, -.0012, .0007) + 1.2 * line(m - .5 * bow, .0012, .0007) + line(m - bow, .0036, .0007) + .9 * line(e + .5 * bow, -.0009, .0006) + .7 * line(e - .5 * bow, .0012, .0006));
+  for (int i = 1; i < 5; i++) { vec2 d = rest.xy - fist[i].xy, a = normalize(fist[i].xy - vec2(-.010, .3 * fist[i].y)); float along = dot(d, a), off = d.x * a.y - d.y * a.x; h += near * (.0030 * exp(-dot(d, d) / .000060) + .00075 * exp(-off * off / .0000075) * smoothstep(-.058, -.025, along) * smoothstep(.004, -.006, along)); }
+  return h * back();
+}
+vec3 bumped(vec3 q) {      // the direction of the skin with this relief (after M. Mikkelsen, 2010)
+  float h = relief(); vec3 a = dFdx(w), b = dFdy(w), r = cross(b, q), s = cross(q, a); float d = dot(a, r); return normalize(abs(d) * q - sign(d) * (dFdx(h) * r + dFdy(h) * s) + q * 1e-12);
+}
+float hollow() {      // less light reaches the hollows: around the joints and between the knuckles
+  float v = k.z, m = k.x, e = k.y, o = .70 * (spot(m, v, .0120, .02) - spot(m, v, .0068, .02)) + .30 * (spot(e, v, .0080, .02) - spot(e, v, .0046, .02)), n = 0., g = 0.; for (int i = 1; i < 5; i++) { vec2 d = rest.xy - fist[i].xy; n = max(n, exp(-dot(d, d) / .000075)); g += exp(-dot(d, d) / .000230); }
+  return back() * clamp(max(o, 0.) + step(m, -.012) * .95 * max(0., min(g, 1.) - n), 0., 1.);
+}
 vec3 skinOf(vec3 s) {
-  float back = smoothstep(.0, .55, k.w), palm = smoothstep(.05, .55, -k.w), v = k.z, wave = .00016 * sin(v * 900. + 1.) + 16. * v * v, side = smoothstep(.0085, .0045, abs(v)), red = 0., ink = 0., shade = 0., m = k.x, e = k.y;
-  red += back * (1.1 * spot(m, v, .0065, .0080) + .75 * spot(e, v, .0042, .0070)) + palm * (.40 * spot(m, v, .0030, .02) + .35 * spot(e, v, .0026, .02));
-  ink += back * side * (line(m + wave, -.0034, .00042) * .7 + line(m + .5 * wave, -.0012, .0005) + line(m - .5 * wave, .0010, .0005) + line(m - wave, .0031, .00042) * .7 + .8 * line(e + .5 * wave, -.0008, .00032) + .6 * line(e - .5 * wave, .0011, .0003));
-  ink += palm * (line(m, -.0009, .00040) + .8 * line(m, .0011, .00036) + line(e, 0., .00040));
-  vec3 h = rest - fist[0]; float thumb = exp(-dot(h, h) / .0005); ink *= 1. - .75 * thumb; red *= 1. - .5 * thumb;      // the base of the thumb is smoother
-  for (int i = 1; i < 5; i++) { vec3 d = rest - fist[i]; float z = back * step(m, -.012), r = dot(d.xy, d.xy); red += .55 * z * exp(-r / .000095); shade += z * (exp(-r / .000260) - 1.15 * exp(-r / .000060)); }
-  red += .35 * smoothstep(.010, .022, e);      // the fingertips
-  shade += back * (spot(m, v, .0125, .02) - 1.2 * spot(m, v, .0060, .02));      // a little darker beside a knuckle, lighter on it
-  s *= 1. - .17 * clamp(shade, -.35, 1.); s = mix(s, vec3(.66, .175, .115), .29 * clamp(red, 0., 1.)); return mix(s, vec3(.24, .070, .050), .40 * clamp(ink, 0., 1.));
+  float palm = smoothstep(.05, .55, -k.w), v = k.z, m = k.x, e = k.y, red = back() * (.8 * spot(m, v, .0065, .0080) + .5 * spot(e, v, .0042, .0070)) + palm * (.40 * spot(m, v, .0030, .02) + .35 * spot(e, v, .0026, .02)) + .30 * smoothstep(.010, .022, e), ink = palm * (line(m, -.0009, .00040) + .8 * line(m, .0011, .00036) + line(e, 0., .00040));
+  for (int i = 1; i < 5; i++) { vec2 d = rest.xy - fist[i].xy; red += .5 * back() * step(m, -.012) * exp(-dot(d, d) / .000095); }
+  s = mix(s, vec3(.66, .175, .115), .16 * clamp(red, 0., 1.)); return mix(s, vec3(.24, .070, .050), .34 * clamp(ink, 0., 1.));
 }
 void main() {
   float a = smoothstep(-.092, -.034, rest.x);
   if (how.x == 0. && a < .97 != how.z > .5) discard;      // first the solid part, then the fading wrist over it
   if (how.x == 2.) { if (abs(w.y) > .124 || w.x < 0. || w.x > 1.82) discard; o = vec4(vec3(.05, .02, .03) * a, a); return; }
   if (how.x == 1.) { vec3 ink = c.w < .5 ? vec3(.30, .13, .10) : c.w < 1.5 ? vec3(.36, .27, .16) : vec3(.20, .02, .04); a = .8 * smoothstep(-.050, -.012, rest.x); o = vec4(ink * a, a); return; }
-  vec3 q = normalize(n), v = normalize(eye - w), sun = normalize(vec3(-.45, .35, .85)); if (dot(q, v) < 0.) q = -q; float l = dot(q, sun), up = .5 + .5 * q.z, rim = pow(1. - max(dot(q, v), 0.), 3.), gloss = max(dot(q, normalize(sun + v)), 0.); vec3 s;
+  vec3 q = normalize(n), v = normalize(eye - w), sun = normalize(vec3(-.45, .35, .85)); if (dot(q, v) < 0.) q = -q; if (c.w < .5) q = bumped(q); float l = dot(q, sun), up = .5 + .5 * q.z, rim = pow(1. - max(dot(q, v), 0.), 3.), gloss = max(dot(q, normalize(sun + v)), 0.); vec3 s;
   if (c.w < .5) { float day = smoothstep(-.45, .85, l), half_ = smoothstep(-.05, .30, l); vec3 skin = skinOf(c.rgb); float on = smoothstep(.0, .10, nail.x) * smoothstep(1.03, .97, nail.x) * smoothstep(1., .82, abs(nail.y)) * smoothstep(.25, .5, nail.z);
-    skin = mix(skin, vec3(.86, .56, .47), .75 * on); s = skin * mix(vec3(.42, .27, .27), vec3(1.10, 1.05, 1.), .55 * day + .45 * half_) * (.80 + .20 * up); s += vec3(.30, .10, .06) * rim * .35 + vec3(1., .95, .9) * (.05 * pow(gloss, 18.) + .22 * on * pow(gloss, 40.)); }
+    skin = mix(skin, vec3(.86, .56, .47), .75 * on); s = skin * mix(vec3(.42, .27, .27), vec3(1.10, 1.05, 1.), .55 * day + .45 * half_) * (.80 + .20 * up); s *= mix(vec3(1.), vec3(.60, .46, .44), hollow()); s += vec3(.30, .10, .06) * rim * .35 + vec3(1., .95, .9) * (.05 * pow(gloss, 18.) + .22 * on * pow(gloss, 40.)); }
   else { float hard = c.w < 1.5 ? 1. : 0.; s = c.rgb * (.40 + .22 * hard + .55 * smoothstep(-.4, .9, l)) + vec3(1., .97, .9) * mix(.06 * pow(gloss, 14.), .45 * pow(gloss, 60.), hard) + .10 * rim * hard; }
   o = vec4(pow(s, vec3(1. / 2.2)) * a, a);
 }`;
