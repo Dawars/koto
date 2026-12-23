@@ -1,11 +1,11 @@
 // Real-time koto: 13 strings x 2 directions x 2 segments (digital waveguides) joined to a modal body.
 // The bridge equations are solved exactly on every sample, so the body cannot add energy to the strings.
-import { FALL, PICK, TIP, bridgeLoad, jiBody, NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
+import { WAVE, FALL, PICK, TIP, bridgeLoad, jiBody, NS, NP, GEOM, DEFAULTS, Z0, G_HIGH, F_HIGH, sketchBody, modeQ, portShape, lossFilter, stiffFilter, waveSpeed, freqFor, tuningLengths } from './koto-model.js';
 import { kernel } from './modal-kernel.js';
 
 const SIZE = 4096, MASK = SIZE - 1, NW = NP * 2;   // waveguides: plucked side 0..25, far side 26..51
 
-export const WAVE = 96, BURST = 256;
+export { WAVE }; export const BURST = 256;
 const inc2 = (v, p) => v[p] + v[NP + p];
 
 export class KotoEngine {

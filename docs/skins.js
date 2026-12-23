@@ -28,6 +28,7 @@ export const CORDS = {
   rose: { name: 'Rose', rgb: [1, .79, .80] },
   sky: { name: 'Sky blue', rgb: [.70, .89, 1] },
 };
+export const FREE_SKIN = { wood: 'flat', art: 'blossom', ji: 'white', cord: 'cream' };      // the koto of somebody who has never changed theirs
 export const SKINS = { wood: WOODS, ji: BRIDGES, cord: CORDS };      // and art: PICTURES, below
 // Everything the 3D view and the still picture need to know, from a choice like { wood: 'red', ji: 'gold', cord: 'cream' }.
 // A bridge too much like the wood, such as black on black lacquer, is lightened until it stands out: tuning needs to see it.

@@ -3,6 +3,7 @@
 // [F] fitted to four recorded kotos at once (calibration/fit_multi.py); several settings trade off, so each single value is uncertain.
 
 import { JI } from './ji.js';
+export const WAVE = 96;      // points of a wave on a string that the engine hands to the picture (koto-engine.js, KOTO_WAVE in engine/koto.c). Here, so that the picture does not need the engine
 export const NS = 13;                 // strings
 export const NP = 26;                 // bridge ports: 13 up-down, then 13 sideways
 

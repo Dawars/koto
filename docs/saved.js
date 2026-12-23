@@ -1,4 +1,4 @@
-// What the game keeps in this browser, and how it survives updates. Everything is plain text under names that begin with "game-" or "koto-" (localStorage); nothing of it is sent anywhere.
+// What the game keeps in this browser, and how it survives updates. Everything is plain text under names that begin with "game-", "koto-" or "together-" (localStorage); nothing of it is sent anywhere.
 // `game-data` holds the number of the format. A later version that stores something in another way adds one step to STEPS, which rewrites the old entries, and raises DATA by one. Data from a newer version than this code is left alone.
 export const DATA = 3;
 // In groups a person can read (about.html shows them). prefix: names that go on, like the best score of each song and level.
@@ -9,6 +9,7 @@ export const GROUPS = [
   { id: 'settings', name: 'Settings', keys: ['game-lang', 'game-one', 'game-eyes', 'game-demo', 'game-mishaps', 'game-friends', 'game-figures', 'game-saver', 'game-save', 'game-calm', 'game-large', 'game-volume', 'game-lag', 'game-midi', 'game-keys', 'game-graphics', 'game-sound', 'game-details', 'game-open', 'game-data'], prefix: [] },
   { id: 'look', name: 'Your koto', keys: ['koto-wood', 'koto-art', 'koto-ji', 'koto-cord', 'koto-own', 'koto-scene'], prefix: [] },
   { id: 'songs', name: 'Songs from the editor', keys: ['koto-songs'], prefix: [] },
+  { id: 'together', name: 'Play together', keys: [], prefix: ['together-'] },      // on a phone the name and the place in a room; on the big screen its choices, the sound delay and the high scores with their names
   { id: 'lab', name: 'Koto lab and room', keys: ['koto', 'ji', 'vib', 'room', 'room-own'], prefix: [] },
   { id: 'visit', name: 'Until this tab is closed', keys: ['game-result', 'game-tuned'], prefix: [] },      // not in localStorage but in sessionStorage: the last result page and the tuning of the koto, so that a refresh brings them back
 ];

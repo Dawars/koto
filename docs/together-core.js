@@ -1,11 +1,13 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
 import { SONGS, LEVELS, FLOORS, chart, opening, freeScales, mostOf } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
-// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), and one from before the points for playing at the same moment would show fewer (4).
-export const SPEAKS = 4;
+// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), one from before the points for playing at the same moment would show fewer (4), and one from before playing alone would take somebody else's piece for the open room (5).
+export const SPEAKS = 8;
 // The koto somebody has made under "Your koto": { wood, art, ji, cord }, names from skins.js. A picture of their own comes apart from it, in pieces of PIECE characters, all together at most PICTURE.
 export const PIECE = 7000, PICTURE = 400000, skinOf = s => { const k = ['wood', 'art', 'ji', 'cord']; return s && typeof s === 'object' && k.every(k => typeof s[k] === 'string' && /^[a-z]{1,16}$/.test(s[k])) ? Object.fromEntries(k.map(k => [k, s[k]])) : null; };
 export const isPicture = s => typeof s === 'string' && s.length <= PICTURE && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
-export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel', 'free'], SCALES = Object.keys(freeScales()), VOICES = ['screen', 'phones'];      // VOICES: where the taps sound; the first is the usual one
+export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel', 'free'], SCALES = Object.keys(freeScales()), VOICES = ['screen', 'phones'], SETTINGS = ['hall', 'matsuri', 'garden', 'sakura', 'moon', 'castle', 'firefly', 'edo', 'alps', 'kyoto', 'snow', 'coral', 'ship'], BY_SONG = 'song', LAG = 800;      // SETTINGS: the concert hall, the festival and the garden, then the backgrounds of "Your koto" (looks.js). BY_SONG: the background that belongs to the song. VOICES: where the taps sound; the first is the usual one. LAG: ms, the most the sound of the big screen can be moved
+// From where the big screen sees a song: from the players' side, or from the audience, as the open room always is.
+export const SIDES = ['stage', 'front'];
 // MOST: players in a room. LETTERS: no I and no O, which look like 1 and 0. LEAD: ms from "Start" to the song. GRACE: seconds a player who comes back has before the first blossom is theirs again. TAIL: seconds from the end of a song to its result (as in play.js). SILENT: ms without a word from a phone until the koto takes its part.
 export const room = (random = Math.random) => Array.from({ length: CODE }, () => LETTERS[Math.floor(random() * LETTERS.length)]).join('');
 export const isRoom = s => typeof s === 'string' && s.length === CODE && [...s].every(c => LETTERS.includes(c));
@@ -64,6 +66,16 @@ export function createSame() {
 export function worthOf(charts, mode) {
   const S = createSame(); let n = 0; for (const [b, i, c] of charts.flatMap((c, i) => c.blossoms.map(b => [b, i, c])).sort((a, b) => a[0].t - b[0].t)) if (S.hit(i, b.n, b.t / c.speed * 1000)?.who.length === 2) n++;
   return { most: n, worth: !n || mode === 'free' ? 0 : mode === 'duel' ? FLAT : Math.min(DEAR, Math.round(GIFT / n)) };
+}
+// ---- one player alone ---- (together-solo.js) What the big screen shows of them. Their blossoms come as text, as the first steps and exercises are made up on the phone; only numbers and short words are let in.
+export const KINDS = ['learn', 'song', 'demo', 'tune', 'free', 'done']; const SKIP = new Set(['next', 'on', 'was', 'g', 'm', 'vel', 'nth', 'told', 'off', 'part', 'held', 'state', 'n', 'koto', 'busy']);
+export const packChart = c => JSON.stringify({ level: c.level, speed: c.speed, seconds: c.seconds, quarter: c.quarter ?? .9, strings: c.tuning.strings, blossoms: c.blossoms }, (k, v) => SKIP.has(k) ? undefined : typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v).replaceAll('"', "'");      // with ' for ", as " takes two characters inside a message, and the room refuses long ones
+export function chartFrom(text) {
+  const no = () => { throw new Error('not a chart'); }, within = (v, a, b) => Number.isFinite(v) && v >= a && v <= b, string = v => Number.isInteger(v) && v >= 0 && v <= 12;
+  const plain = (v, d = 0) => v === null || typeof v === 'boolean' ? v : typeof v === 'number' ? Math.abs(v) < 1e5 ? v : no() : typeof v === 'string' ? /^[\w-]{0,24}$/.test(v) ? v : no() : d > 10 ? no() : Array.isArray(v) ? v.length > 5000 ? no() : v.map(x => plain(x, d + 1)) : Object.fromEntries(Object.entries(v).map(([k, x]) => /^[a-z]\w{0,15}$/i.test(k) && (k !== 's' || string(x)) ? [k, plain(x, d + 1)] : no()));
+  try { const { level, speed, seconds, quarter, strings, blossoms } = plain(JSON.parse(text.replaceAll("'", '"'))); if (!Object.hasOwn(LEVELS, level) || !within(speed, .1, 3) || !within(seconds, 0, 3600) || !within(quarter, .05, 9) || !Array.isArray(strings) || strings.length !== 13 || !strings.every(v => within(v, 20, 110)) || !Array.isArray(blossoms)) return null;
+    let last = -99; for (const [n, b] of blossoms.entries()) { if (!b || !within(b.t, last - .001, 3700) || !string(b.lane) || !Array.isArray(b.notes) || !b.notes.length || !b.notes.every(q => q && string(q.s))) return null; last = b.t; b.n = n; b.state = ''; } return { id: '', level, speed, seconds, quarter, tuning: { strings }, blossoms, auto: [] };
+  } catch { return null; }
 }
 // ---- free style ---- No song, no blossoms, no points and no end of its own: everybody plays what they like on a koto of their own, all in one scale. Who comes later plays at once.
 export const freeChart = scale => ({ id: '', level: 'easy', speed: 1, quarter: .9, seconds: 0, blossoms: [], auto: [], tuning: { strings: freeScales()[scale] } });
