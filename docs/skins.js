@@ -3,11 +3,10 @@ import { jiCurve } from './ji-shape.js';
 export const ART = { W: 378, H: 1024, x: [0, .087], y: .1177 };               // picture in pixels, and where it lies: metres from the right end, half its width across. It covers all the wood from under the end bridge to the edges, and runs on over them down the sides
 export const BOARD = { W: 4096, H: 512, x: [0, 1.82] };      // the same for a picture over the whole koto
 // rgb: the colour; of plain wood, that of the bare wood. sear: the colour of the char on it, which the bridges rub off where they stand (lacquer.js). kind: how the board is cut from the log. grain: how strong the figure is. shine: polish. coat: a polished coat that mirrors the sky (lacquer.js). dust: gold flakes strewn into the lacquer. board: a picture over the whole koto (makie.js).
-const RUBBED = 'linear-gradient(155deg, #0000 40%, #bd8f58d0 62% 82%, #0000 104%)';      // on the button of a seared wood: where the bridges have rubbed it light
 export const WOODS = {
-  flat: { name: 'Flat cut', kind: 0, rgb: [.36, .178, .060], sear: [.056, .024, .010], grain: 1, shine: .04, swatch: `${RUBBED}, repeating-radial-gradient(ellipse 60% 26% at 10% 50%, #8a6440 0 4px, #46301f 6px 9px, #8a6440 11px)` },
-  straight: { name: 'Straight grain', kind: 1, rgb: [.365, .184, .068], sear: [.088, .040, .017], grain: .9, shine: .04, swatch: `${RUBBED}, repeating-linear-gradient(#94703f 0 3px, #573c26 4px 6px, #94703f 7px)` },
-  swirl: { name: 'Swirling grain', kind: 2, rgb: [.36, .170, .053], sear: [.048, .019, .008], grain: 1.15, shine: .07, swatch: `${RUBBED}, repeating-radial-gradient(ellipse 70% 55% at 34% 38%, #86592f 0 3px, #3d2717 5px 8px, #86592f 10px)` },
+  flat: { name: 'Flat cut', kind: 0, rgb: [.36, .178, .060], sear: [.056, .024, .010], grain: 1, shine: .04, swatch: 'repeating-radial-gradient(ellipse 60% 26% at 10% 50%, #a9703f 0 5px, #7e4c28 6px 7px)' },
+  straight: { name: 'Straight grain', kind: 1, rgb: [.365, .184, .068], sear: [.088, .040, .017], grain: .9, shine: .04, swatch: 'repeating-linear-gradient(#bf8a55 0 4px, #98673a 5px 6px)' },
+  swirl: { name: 'Swirling grain', kind: 2, rgb: [.36, .170, .053], sear: [.048, .019, .008], grain: 1.15, shine: .07, swatch: 'repeating-radial-gradient(circle at 30% 60%, #9c5a30 0 4px, #6d3719 5px 6px)' },
   lacquer: { name: 'Black lacquer', kind: 0, rgb: [.0065, .0048, .0062], grain: .35, shine: .17, coat: 1, swatch: 'linear-gradient(160deg, #57505a 0 8%, #17131a 30% 100%)' },
   red: { name: 'Red lacquer', kind: 0, rgb: [.27, .014, .010], grain: .3, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #e58a78 0 8%, #9c2a20 30% 100%)' },
   indigo: { name: 'Indigo lacquer', kind: 0, rgb: [.014, .034, .115], grain: .35, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #7f93c4 0 8%, #1f3566 30% 100%)' },
