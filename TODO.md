@@ -98,6 +98,15 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
   - **Must not happen:** one big party (many phones, one evening) or a weekly evening among friends brings up the question. Both belong into `test/where.test.mjs`.
   - **Said openly:** the sentence under the question (`where.kept`) and the About page name the phones too, and the form where one joins says that this screen recognises the phone again.
   - The version of the messages (`SPEAKS`) goes up only if an older phone would misunderstand something; a phone without a number simply does not count.
+- [ ] "Play together": keep track of free trials agreed with bars, cafés and event places. Needs the server for joining rooms first; until then a private table does.
+  - **For each place:** name, town, contact, when we first wrote, what was agreed and when, first day, length, last day, number of screens, notes. State: contacted, agreed, running, ending soon, ended, going on, declined.
+  - **How a trial starts:** the place gets a code and enters it once on each big screen. The days count from the first evening with a room, not from the day of the agreement, so nobody loses days before they begin.
+  - **Overview for us only, behind a login:** what runs, how many days are left, evenings and songs played for each place, and what needs an answer. A trial can be made longer, paused or ended by hand.
+  - **Reminders:** to us 7 days before the last day; on the big screen a friendly note in the open room in the last week. Never during a song, and nothing changes in the middle of an evening: a trial ends at six in the morning after its last evening.
+  - **After the end** the screen goes back to the setup for friends and keeps its high scores.
+  - **Privacy:** the place is told what is counted (evenings, songs, screens; no guests, no names of players) before it enters the code, and the page and the About page say so. Contacts of places that declined are deleted after 6 months (first guess).
+  - **Not in this repository, which is public:** the list itself, contacts, agreements, codes and the overview. They belong in a private one. Here only the part of the big screen that takes a code.
+  - Tests: end of a month, change of the clocks, longer and paused trials, a screen without internet, two screens with one code.
 
 ## 3. Final polish
 
