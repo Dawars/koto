@@ -1,10 +1,14 @@
 // The audience of "Together" as figures of a Japanese woodblock print: long faces seen from half the side, eyes like slits, a brushed nose, small red lips, hair as people wore it in Edo, and kimono with the patterns of the time. No existing print is copied.
-// Each figure is drawn twice, listening and cheering, like the paper people of a toy theatre; together-world.js stands them up on their seats and gives those who cheer a fan.
+// They are paper people of a toy theatre: a body in four poses (listening, one arm up, hands apart, hands together) and a head of its own with three faces (calm, laughing, eyes closed). together-world.js puts them together on their seats, moves them, and gives those who cheer a fan.
 // In metres, x to the right and z up from the seat (or from the ground, for people who stand).
 import { sheet, mixed, curve } from './together-prints.js';
 const { sin, cos, PI, floor } = Math, dice = s => () => (s = s * 48271 % 2147483647) / 2147483647;
 const INK = '#2b2636', HAIR = '#26222e', GREY = '#9a98a0', PAPER = '#f3e9d2', RED = '#c2432f', GOLD = '#dfb25a', NIGHT = '#263d63';
-export const COUNT = 20, COLS = 8, ROWS = 5, WIDE = 1.04, LEGS = .62, tall = stand => 1.12 + (stand ? LEGS : 0);
+export const COUNT = 20, COLS = 10, WIDE = 1.04, LEGS = .62, tall = stand => 1.12 + (stand ? LEGS : 0);
+// The heads stand in rows below the bodies, one row for each face. NECK: the middle of a head above the seat; BELOW: how much of its field lies below that middle.
+export const POSES = 4, FACES = 3, HEAD = [WIDE * COLS / COUNT, .54], NECK = .80, BELOW = .24, high = stand => POSES * COUNT / COLS * tall(stand) + FACES * HEAD[1];
+// To which side a figure looks as it is drawn: 1 to the right of the picture, -1 to the left.
+export const facing = v => (v * 7 + 2) % 5 < 2 ? -1 : 1;
 // Which hand holds the fan (-1: on the left of the picture), and where that hand is while they cheer.
 export const sideOf = v => v % 3 === 1 ? -1 : 1, HAND = [.36, .985], sizeOf = v => WHO[v].endsWith('child') ? .8 : 1;
 const WHO = ['maiden', 'man', 'wife', 'man', 'child', 'oldman', 'maiden', 'band', 'wife', 'man', 'oldwoman', 'band', 'maiden', 'monk', 'wife', 'man', 'maiden', 'oldman', 'boychild', 'scarf'];
@@ -28,8 +32,9 @@ const NAMES = Object.keys(PATTERNS);
 // A piece of cloth: colour, pattern, outline.
 function cloth(P, p, col, name, ink, w = .0125) { const { g } = P; P.cut(p, col, w); if (name === 'plain') return; g.save(); g.beginPath(); for (const [x, z] of p) g.lineTo(x, z); g.closePath(); g.clip(); PATTERNS[name](g, ink, P); g.restore(); P.line(p, w, INK, true); }
 
-// ---- the head ---- its middle at 0, 0; one unit is half its width or height. f: 1 looks to the right of the picture, -1 to the left
-function head(P, x, z, f, who, glad, skin, roll) {
+// ---- the head ---- its middle at 0, 0; one unit is half its width or height. f: 1 looks to the right of the picture, -1 to the left. face: 0 calm, 1 laughing, 2 with closed eyes
+function head(P, x, z, f, who, face3, skin, roll) {
+  const glad = face3 === 1, shut = face3 > 0;
   const A = .112, B = .148, at = ([a, b]) => [x + f * a * A, z + b * B], C = (p, closed = true) => curve(p.map(at), closed, 5), line = (p, w, col = INK) => P.line(C(p, false), w, col), man = isMan(who), old = who.startsWith('old'), hair = old ? GREY : HAIR, comb = old ? '#6f6d78' : '#59536a';
   const face = C([[.60, .56], [.66, .22], [.75, -.06], [.64, -.46], [.30, -.93], [-.14, -.90], [-.60, -.50], [-.82, -.05], [-.84, .50], [-.46, .96], [.18, 1.0]]), woman = !man && who !== 'child' && who !== 'scarf';
   if (woman) { P.cut(C([[-.95, -.62], [-1.32, -.2], [-1.34, .45], [-.8, 1.02], [.3, 1.06], [1.02, .62], [1.08, .12], [.7, -.1], [-.5, -.5]]), hair, .01); }
@@ -37,7 +42,7 @@ function head(P, x, z, f, who, glad, skin, roll) {
   P.cut(face, skin, .0115); P.cut(C([[-.80, .14], [-1.0, .16], [-1.02, -.12], [-.86, -.28], [-.74, -.2]]), skin, .008); line([[-.94, .06], [-.86, -.04], [-.9, -.14]], .005);
   // eyes, brows, nose, mouth
   const brow = man ? .017 : .0125; line([[.10, .33], [-.12, .43], [-.40, .36]], brow, hair === GREY ? '#77747e' : HAIR); line([[.36, .34], [.50, .42], [.63, .34]], brow * .85, hair === GREY ? '#77747e' : HAIR);
-  const e = glad ? .06 : 0; for (const [a, b, up] of [[.10, -.38, .07], [.37, .61, .05]]) { const m = (a + b) / 2, d = (b - a) / 2; line([[a, .02], [m, .09 + e], [b, .03 + up]], .0105); if (!glad) { line([[a, .01], [m + d * .1, -.03], [b, .04 + up]], .0055); P.fill(C([[m - .052, .08], [m + .052, .08], [m + .042, -.005], [m - .042, -.005]]), HAIR); } }
+  const e = shut ? .06 : 0; for (const [a, b, up] of [[.10, -.38, .07], [.37, .61, .05]]) { const m = (a + b) / 2, d = (b - a) / 2; line([[a, .02], [m, .09 + e], [b, .03 + up]], .0105); if (!shut) { line([[a, .01], [m + d * .1, -.03], [b, .04 + up]], .0055); P.fill(C([[m - .052, .08], [m + .052, .08], [m + .042, -.005], [m - .042, -.005]]), HAIR); } }
   line([[.24, .24], [.34, .0], [.42, -.22], [.30, -.31], [.20, -.27]], .0085);
   if (glad) { P.cut(C([[.02, -.47], [.24, -.50], [.44, -.47], [.38, -.68], [.24, -.74], [.10, -.68]]), '#7c2430', .007); P.fill(C([[.08, -.50], [.24, -.52], [.39, -.50], [.24, -.55]]), PAPER); } else { P.fill(C([[.10, -.55], [.19, -.49], [.25, -.52], [.31, -.49], [.40, -.55], [.25, -.65]]), man ? '#a8503f' : RED); line([[.08, -.55], [.25, -.565], [.41, -.55]], .005); }
   if (old) for (const p of [[[-.18, -.3], [-.12, -.42], [-.16, -.54]], [[-.5, .0], [-.6, .04]], [[-.1, .6], [.2, .64], [.45, .6]]]) line(p, .005, '#8a6a5c'); if (who === 'oldman') P.cut(C([[-.02, -.86], [.52, -.86], [.42, -1.2], [.24, -1.42], [.1, -1.2]]), '#d9d6d2', .007);
@@ -58,10 +63,12 @@ function head(P, x, z, f, who, glad, skin, roll) {
   }
 }
 
-// ---- the whole figure ---- arm: one hand is up. glad: they laugh
-export function figure(P, v, { coats, stand = false, arm = false, glad = arm }) {
-  const { g } = P, roll = dice(v * 97 + 5), who = WHO[v % COUNT], man = isMan(who), s = sideOf(v), L = stand ? LEGS : 0, up = p => p.map(([x, z]) => [x, z + L]), C = (p, n = 5) => curve(up(p), true, n), f = (v * 7 + 2) % 5 < 2 ? -1 : 1, small = sizeOf(v % COUNT); g.save(); g.scale(small, small);
-  const coat = mixed(coats[v % coats.length], '#8f7f6d', .2), light = mixed(coat, PAPER, .72), deep = mixed(coat, INK, .5), pale = parseInt(coat.slice(3, 5), 16) > 150, ink = pale ? mixed(coat, NIGHT, .75) : v % 4 === 1 ? deep : light, name = who === 'monk' ? 'plain' : man ? ['stripes', 'plain', 'bars', 'hemp', 'checks', 'plain', 'waves'][v % 7] : NAMES[(v * 5 + 5) % 6], sash = who === 'monk' ? '#a88640' : [RED, GOLD, NIGHT, '#5f7f6a', '#a45a6a', '#e4d6b4'][(v * 5 + 1) % 6], lining = man ? PAPER : ['#d46a5a', '#e8b4b0'][v % 2], skin = man ? ['#e9c39c', '#dfb48c', '#eccba8'][v % 3] : ['#f5e2cb', '#f2dac0'][v % 2];
+const skinOf = v => isMan(WHO[v % COUNT]) ? ['#e9c39c', '#dfb48c', '#eccba8'][v % 3] : ['#f5e2cb', '#f2dac0'][v % 2], headOf = (P, v, x, z, face) => head(P, x, z, facing(v), WHO[v % COUNT], face, skinOf(v), dice(v * 97 + 5));
+// ---- the whole figure ---- pose: 0 listening, 1 one hand is up, 2 clapping, hands apart, 3 clapping, hands together. face: as above, or null for a body without its head
+export function figure(P, v, { coats, stand = false, pose = 0, face = null }) {
+  const arm = pose === 1, claps = pose > 1;
+  const { g } = P, roll = dice(v * 97 + 5), who = WHO[v % COUNT], man = isMan(who), s = sideOf(v), L = stand ? LEGS : 0, up = p => p.map(([x, z]) => [x, z + L]), C = (p, n = 5) => curve(up(p), true, n), small = sizeOf(v % COUNT); g.save(); g.scale(small, small);
+  const coat = mixed(coats[v % coats.length], '#8f7f6d', .2), light = mixed(coat, PAPER, .72), deep = mixed(coat, INK, .5), pale = parseInt(coat.slice(3, 5), 16) > 150, ink = pale ? mixed(coat, NIGHT, .75) : v % 4 === 1 ? deep : light, name = who === 'monk' ? 'plain' : man ? ['stripes', 'plain', 'bars', 'hemp', 'checks', 'plain', 'waves'][v % 7] : NAMES[(v * 5 + 5) % 6], sash = who === 'monk' ? '#a88640' : [RED, GOLD, NIGHT, '#5f7f6a', '#a45a6a', '#e4d6b4'][(v * 5 + 1) % 6], lining = man ? PAPER : ['#d46a5a', '#e8b4b0'][v % 2], skin = skinOf(v);
   // below the sash
   if (stand) { for (const k of [-1, 1]) { P.cut([[k * .03, .0], [k * .15, .0], [k * .15, .055], [k * .10, .10], [k * .04, .10]], PAPER, .01); P.rect(Math.min(k * .02, k * .16), -.0, .14, .02, '#6a4630'); } cloth(P, C([[-.17, .38], [-.215, .12], [-.225, -.2], [-.205, -.52], [0, -.545], [.205, -.52], [.225, -.2], [.215, .12], [.17, .38]]), coat, name, ink); P.line(curve(up([[.06, .3], [.0, -.1], [-.09, -.53]])), .011); P.line(curve(up([[-.12, .1], [-.13, -.2], [-.15, -.46]])), .007); }
   else { cloth(P, C([[-.17, .38], [-.26, .23], [-.35, .10], [-.34, .012], [0, .006], [.34, .012], [.35, .10], [.26, .23], [.17, .38]]), coat, name, ink); P.line(curve([[.05, .3], [-.02, .12], [-.10, .01]]), .011); P.line(curve([[-.12, .2], [-.22, .12], [-.31, .1]]), .007); P.line(curve([[.12, .2], [.22, .12], [.31, .1]]), .007); }
@@ -75,12 +82,15 @@ export function figure(P, v, { coats, stand = false, arm = false, glad = arm }) 
   for (const k of [-s, s]) {
     const lifted = arm && k === s, X = p => p.map(([x, z]) => [k * x, z]);
     if (lifted) { P.limb(up(X([[.31, .72], [.345, .84], [HAND[0], HAND[1] - .01]])), .10, skin, .010); P.cut(C(X([[.322, .94], [.312, .985], [.330, 1.03], [.372, 1.036], [.404, 1.0], [.398, .945]]), 4), skin, .009); for (const z of [.985, 1.004]) P.line(up(X([[.33, z], [.375, z + .002]])), .005); cloth(P, C(X([[.12, .625], [.20, .665], [.30, .80], [.345, .835], [.405, .80], [.455, .60], [.435, .46], [.345, .43], [.255, .50], [.20, .44], [.15, .46]])), coat, name, ink); P.cut(C(X([[.300, .795], [.345, .84], [.408, .80], [.392, .765], [.345, .79]]), 4), lining, .008); P.line(curve(up(X([[.19, .56], [.25, .60], [.29, .68]]))), .007); }
+    else if (claps) { const h = pose === 3 ? .002 : .105, B = h + .055; P.cut(C(X([[h, .545], [h - .004, .61], [h + .014, .655], [h + .04, .62], [h + .058, .55], [h + .04, .52]]), 4), skin, .008); cloth(P, C(X([[.135, .625], [.225, .55], [.285, .42], [.27, .27], [.20, .19], [.12, .25], [B - .01, .40], [B - .015, .50], [B + .01, .555], [.15, .50]])), coat, name, ink); P.cut(C(X([[B - .02, .49], [B - .005, .56], [B + .02, .55], [B + .005, .45]]), 4), lining, .007); P.line(curve(up(X([[.16, .40], [.215, .42], [.235, .48]]))), .007); }
     else { cloth(P, C(X([[.135, .625], [.225, .54], [.292, .37], [.30, .20], [.265, .075], [.15, .065], [.085, .16], [.055, .225], [.075, .285], [.155, .33], [.165, .45]])), coat, name, ink); P.cut(C(X([[.055, .225], [.075, .285], [.108, .30], [.112, .20], [.088, .155]]), 4), lining, .008); P.line(curve(up(X([[.17, .33], [.215, .38], [.225, .46]]))), .007); if (!arm || man) P.cut(C(X([[.062, .275], [.0, .268], [-.028, .24], [-.01, .212], [.06, .222]]), 4), skin, .008); }
   }
-  head(P, .012 * f, .80 + L, f, who, glad, skin, roll); g.restore();
+  if (face !== null) headOf(P, v, 0, NECK + L, face); g.restore();
 }
 
-// All figures on one sheet: COLS beside each other, first all who listen, then all who cheer.
+// All figures on one sheet: COLS bodies beside each other, pose after pose, and below them the heads, face after face.
 export function crowdSheet({ coats, stand }, k) {
-  const h = tall(stand), P = sheet(0, COLS * WIDE, 0, ROWS * h, k), { g } = P; for (let i = 0; i < 2 * COUNT; i++) { const col = i % COLS, row = floor(i / COLS); g.save(); g.translate((col + .5) * WIDE, (ROWS - 1 - row) * h + .012); figure(P, i % COUNT, { coats, stand, arm: i >= COUNT }); g.restore(); } return P.print();
+  const h = tall(stand), T = high(stand), P = sheet(0, COLS * WIDE, 0, T, k), { g } = P;
+  for (let i = 0; i < POSES * COUNT; i++) { g.save(); g.translate((i % COLS + .5) * WIDE, T - (floor(i / COLS) + 1) * h + .012); figure(P, i % COUNT, { coats, stand, pose: floor(i / COUNT) }); g.restore(); }
+  for (let f = 0; f < FACES; f++) for (let v = 0; v < COUNT; v++) headOf(P, v, (v + .5) * HEAD[0], (FACES - 1 - f) * HEAD[1] + BELOW, f); return P.print();
 }

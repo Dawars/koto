@@ -85,7 +85,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] A bridge can fall while tuning, from the fourth scale on: only after two hard knocks into the neighbour, and one tap stands it up where it was. Never in songs (plan, section 4)
 - [ ] Player feedback: Japanese figures that cheer along as the run grows, like in Taiko no Tatsujin, with clouds (plan, section 6). The petal storm is built, with its test scenes "Long runs"; it still has to be tried on a phone
 - [x] "Play together": replace the 3D people in the audience, who looked too much like the figures of a well-known game maker. They are now flat figures in the manner of woodblock prints (`docs/together-crowd.js`)
-- [ ] The small cheering friends behind the kotos (`docs/cheers.js`): check whether they too look like the figures of a well-known game maker
+- [ ] The small cheering friends behind the koto (`docs/cheers.js`; no longer on the big screen of "Play together", but on the phones and when playing alone): check whether they too look like the figures of a well-known game maker
 - [ ] Special sounds in certain songs at their points of highest tension, for example a roar (plan, section 6)
 - [ ] A gust along a slide that was played well, and a gust that blows the clouds away after a song with 85% in bloom (plan, section 6)
 - [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)

@@ -34,8 +34,8 @@ export function showWhere(where, { room, sheet, first }) {
     change: then => el('button', `${tr('together.where.set')}: ${where.kind === 'venue' ? where.name || tr('together.where.venue') : tr('together.where.home')}`, { type: 'button', className: 'quiet', onclick: then }),
     // The line along the lower edge of the open room in a bar. key: the list of the chosen song, null in free style, undefined for no line at all.
     line(key) {
-      if (where.kind !== 'venue' || key === undefined) { bar?.remove(); bar = null; return; } if (!bar) { bar = el('div', undefined, { className: 'venue' }); document.body.append(bar); }
-      const top = key ? first(key, 3) : []; bar.replaceChildren(...where.name ? [el('b', where.name)] : [], ...key ? [el('span', tr(top.length ? 'together.best' : 'together.best.none'), { className: 'small' })] : [], ...top.map((e, i) => { const s = el('span'); s.append(el('i', `${i + 1}.`), ` ${e.names} `, el('strong', e.points)); return s; })); bar.hidden = !bar.childNodes.length;
+      if (where.kind !== 'venue' || key === undefined) { bar?.remove(); bar = null; document.body.classList.remove('lined'); return; } if (!bar) { bar = el('div', undefined, { className: 'venue' }); document.body.append(bar); }
+      const top = key ? first(key, 3) : []; bar.replaceChildren(...where.name ? [el('b', where.name)] : [], ...key ? [el('span', tr(top.length ? 'together.best' : 'together.best.none'), { className: 'small' })] : [], ...top.map((e, i) => { const s = el('span'); s.append(el('i', `${i + 1}.`), ` ${e.names} `, el('strong', e.points)); return s; })); bar.hidden = !bar.childNodes.length; document.body.classList.toggle('lined', !bar.hidden);
     },
   };
 }
