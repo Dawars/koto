@@ -91,6 +91,13 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Show and explain the three picks (tsume). The pick flies off as a small prize after a great performance on "Every note", once for each song, never during a song (plan, section 4). The 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`)
 - [ ] Try a real MIDI keyboard (Chrome, Edge or Firefox on a computer): Settings, "Connect a keyboard". Built and tried with a pretend keyboard only: keys by note or 13 white keys in a row, the bend wheel pushes and pulls, and the rings show note names (`docs/midi.js`). Challenge links do not say "with a MIDI keyboard" yet. Best scores stay shared by computer keyboard, touch screen and MIDI keyboard, though the three are not equally hard (decided 2026-12-20)
 - [ ] Seasons, class page, short video of a performance
+- [ ] "Play together": let the number of different phones help to tell a bar from friends, so that "You play here often!" comes at the right time (`docs/together-where.js`). Today only evenings count: 8 within 31 days.
+  - **What is missing:** a phone gets a new number (`token`) in every room, so the big screen cannot tell today whether it has seen a phone on another evening. A phone needs a random number for each big screen that it keeps and sends when it joins. One for each screen, so that nobody can follow a phone from place to place. The screen needs a random number of its own for that.
+  - **What the screen keeps:** for each phone that number and the last evening, for 31 days, at most 200, in its own browser. No names, no addresses, nothing sent.
+  - **When it asks** (first guess, to be tried): from the 3rd evening on, if at least 15 different phones came within 31 days and more than half of them on one evening only. The same few friends are then not asked, however often they play. The 8 evenings stay as the second way, but only with at least 10 different phones. After "Just us friends" it rests for 90 days, as now.
+  - **Must not happen:** one big party (many phones, one evening) or a weekly evening among friends brings up the question. Both belong into `test/where.test.mjs`.
+  - **Said openly:** the sentence under the question (`where.kept`) and the About page name the phones too, and the form where one joins says that this screen recognises the phone again.
+  - The version of the messages (`SPEAKS`) goes up only if an older phone would misunderstand something; a phone without a number simply does not count.
 
 ## 3. Final polish
 
