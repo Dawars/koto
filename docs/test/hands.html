@@ -16,8 +16,10 @@ const p = (t, s, x = 0) => [t, ['p', s, .6, x, 0]], blossom = (t, s, more = {}) 
 const DO = {
   rest: { len: 4, b: [], e: [] },
   pluck: { len: 5, b: [6, 7, 9, 8, 5].map((s, i) => blossom(.8 + .8 * i, s)), e: [6, 7, 9, 8, 5].map((s, i) => p(.8 + .8 * i, s)) },
+  steady: { len: 6.2, b: [8, 9, 8, 7, 8, 9, 10, 9, 8].map((s, i) => blossom(1 + .5 * i, s)), e: [8, 9, 8, 7, 8, 9, 10, 9, 8].map((s, i) => p(1 + .5 * i, s)) },      // near strings: the little finger stays on the end bridge
   pairs: { len: 5, b: [[10, 5], [9, 7], [12, 7]].flatMap(([a, b], i) => [blossom(1 + 1.2 * i, a), blossom(1 + 1.2 * i, b)]), e: [[10, 5], [9, 7], [12, 7]].flatMap(([a, b], i) => [p(1 + 1.2 * i, a), p(1.01 + 1.2 * i, b)]) },
-  roll: { len: 4, b: [blossom(1, 8, { roll: { s: 8, strings: [8], end: 2 } })], e: Array.from({ length: 26 }, (_, i) => p(1 + .078 * i, 8)) },
+  roll: { len: 4, b: [blossom(1, 8, { roll: { s: 8, strings: [8], end: 2 } })], e: Array.from({ length: 21 }, (_, i) => p(1 + .1 * i, 8)) },
+  trill: { len: 4, b: [blossom(1, 9, { roll: { s: 9, strings: [7, 9], end: 2 } })], e: Array.from({ length: 21 }, (_, i) => p(1 + .1 * i, i % 2 ? 9 : 7)) },
   push: { len: 5, b: [blossom(1.2, 7, { push: { s: 7, up: 2, rise: .3, end: 1.5 } }), blossom(3.4, 5, { push: { s: 5, up: 1, rise: .2, end: 1 } })], e: [p(1.2, 7), [1.5, ['b', 7, 2, .12, 0]], [2.7, ['b', 7, 0, .1, 0]], p(3.4, 5), [3.6, ['b', 5, 1, .1, 0]], [4.4, ['b', 5, 0, .1, 0]]] },
   pull: { len: 4, b: [blossom(1.2, 8, { pull: { s: 8, down: -1, rise: .3, end: 1.5 } })], e: [p(1.2, 8), [1.5, ['b', 8, -1, .12, 0]], [2.7, ['b', 8, 0, .1, 0]]] },
   slide: { len: 4, b: [blossom(1, 12, { slide: { s: 12, to: 0, dir: -1, strings: [], end: .9 } })], e: Array.from({ length: 13 }, (_, i) => p(1 + .07 * i, 12 - i)) },
