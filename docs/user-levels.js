@@ -94,7 +94,7 @@ export function userLevels({ keep, song1, show, first, inMenu, say }) {
   // Its own levels stand first in the list. "Remove" asks once more in its own words before it does anything.
   function put(p) {
     label(p.id)?.remove(); song1(p); const l = label(p.id), b = el('button', tr('mine.remove')); b.type = 'button'; b.className = 'quiet'; let sure = 0;
-    b.onclick = () => { if (!sure) { b.textContent = tr('mine.sure'); sure = setTimeout(() => { sure = 0; b.textContent = tr('mine.remove'); }, 4000); return; } clearTimeout(sure); l.remove(); remove(keep, p.id); $('mineText').textContent = ''; show(first()); }; l.append(b); $('mineText').after(l);
+    b.onclick = () => { if (!sure) { b.textContent = tr('mine.sure'); sure = setTimeout(() => { sure = 0; b.textContent = tr('mine.remove'); }, 4000); return; } clearTimeout(sure); l.remove(); remove(keep, p.id); $('mineText').textContent = ''; show(first()); }; l.append(b); $('songs').prepend(l);
   }
   [...list].reverse().forEach(put);
   async function add(files) {

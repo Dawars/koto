@@ -8,6 +8,8 @@ export const LEVELS = {
   normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, late: 0.24, reach: 0, strict: true, more: true },
   full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, late: 0.13, reach: 0, strict: true, more: true, rub: true, twin: true },
 };
+// Harmonics do not glide, so nothing but the yellow ring tells when to pluck. It starts so many seconds before the note, about as long as it takes to see a colour and tap: whoever reacts to it plucks on the beat. From then on the pluck counts.
+export const REACT = .3;
 export const FLOORS = Object.values(LEVELS).flatMap(v => [Math.max(v.gap, v.late + 1e-4) * v.speed, .6 * v.speed + .121]);      // for feel.js, in song time: no gap written longer than one of these is played shorter than it. The second is the room a long note needs
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1);
 // A scrape (散らし爪, chirashizume): one short flick along two strings. busy: seconds in which the hand has nothing else to do.
@@ -217,11 +219,11 @@ export class Game {
   get extra() { return Math.max(0, this.strays - this.free); }
   get bloom() { return this.total ? this.caught / (this.total + this.extra) : 0; }
   // Can blossom b be caught at t?
-  due(b, t) { const d = (t - b.t) / this.c.speed; return d >= -this.V.good - 1e-9 && d <= this.V.late + 1e-9; }
+  due(b, t) { const d = (t - b.t) / this.c.speed; return d >= -(b.bell ? Math.max(REACT, this.V.good) : this.V.good) - 1e-9 && d <= this.V.late + 1e-9; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
   tap(lane, t, reach = this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
-    const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + w; i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : b.roll ? Math.min(...b.roll.strings.map(s => Math.abs(s - lane))) : b.slide ? Math.max(0, Math.abs(b.lane - lane) - 1) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
+    const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + Math.max(w, REACT * this.c.speed); i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : b.roll ? Math.min(...b.roll.strings.map(s => Math.abs(s - lane))) : b.slide ? Math.max(0, Math.abs(b.lane - lane) - 1) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
     return best ? this.take(best, t) : count ? this.miss(t, lane) : null;
   }
   // A wrong tap: it counts where it fell in the song, before the first blossom that comes later.
