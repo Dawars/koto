@@ -34,6 +34,8 @@ How the tier is chosen at page load (`quick.js` `decide()`):
 - The body's 718 resonances come from the finite-element model (`body-mesh.bin`, 1.8 MB packed). It is loaded after the game starts and is not part of the 250 kB first load.
 - `koto-engine.js` is the same engine in JavaScript, kept line by line in step, for the tests.
 
+**Where the finger plucks** (`pluckAt` in `docs/strings.js`, 2026-12-23): in free play and in songs a finger plucks the string at the place it touched. At the rings it plucks where the pick always did, 1.15 cm from the end; further along it plucks as much further along, at most a little short of the middle, and between the rings and the end down to 6 mm. Keys, MIDI and the koto's own notes use the usual place. The same force plucks louder further along (19 dB from 1 to 15 cm), so the strength is made up for (`evenly`) and only the colour changes: at 15 cm the sound is rounder and less bright (brightness 371 Hz against 971 Hz at the rings), as loud within 1 dB.
+
 **After the engine** (`sound.js`): a convolution room (`ConvolverNode`), a tone filter, a soft limiter and the volume. The duet partner shares the room and the clock.
 
 **Cost:** the work grows roughly as 176 + K, for K resonances (timed in Safari's and Chrome's engines).
@@ -60,7 +62,7 @@ How the tier is chosen at page load (`quick.js` `decide()`):
 `light-sound.js` plays notes worked out beforehand by the same simulation (`tools/make_notes.mjs`), through the browser's own sound player. It takes the same messages as the audio thread, so the game doesn't know the difference.
 - The whole set is 506 kB, loaded only for this tier.
 - Loudness was matched to the live koto (1.5 dB), and so was plucking without the pick.
-- Missing: strings that ring along with each other, and the pick's tone changing with strength.
+- Missing: strings that ring along with each other, the pick's tone changing with strength, and where the finger plucks.
 - The live glow on the wood comes from the live sound, so stored notes always come with the glow worked out beforehand (`glow-bake.js`).
 
 ## Duets and together mode
@@ -77,6 +79,7 @@ How the tier is chosen at page load (`quick.js` `decide()`):
 - The sound plays either on the big screen or on each phone (`VOICES = ['screen', 'phones']`), chosen in the room's setup on any phone.
 - The big screen also plays what nobody plays: the koto's own notes and the parts of players who are away.
 - The big screen uses the same tier choice as the game (`way.sound`). On a TV with slow JavaScript, that means stored notes.
+- The phones don't send where a finger plucked, so with the sound on the big screen every note is plucked at the usual place.
 
 ## Delay
 
