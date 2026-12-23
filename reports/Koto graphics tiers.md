@@ -114,4 +114,12 @@ The order to try in each view: WebGPU, then WebGL 2, then WebGL 1, then 2D canva
 - Which TV models have WebGL 2, and which WebGL 1 extensions they offer (`ANGLE_instanced_arrays`, `OES_vertex_array_object`, `WEBGL_depth_texture`, `EXT_shader_texture_lod`, high-precision fragment shaders).
 - Frame rates of the painted stage and of a WebGL 1 hall on a real TV, with 1, 2 and 4 players.
 - Whether the Xbox's Edge has WebGPU.
-- Status: the together-mode session (branch `claude/concert-lan-ded967`) started on the WebGL 1 hall on 2026-12-23.
+- Whether TV browsers can start the pages at all: they use top-level `await` and `.at()`, which need about Chrome 92 or later, whatever the WebGL.
+
+## Status
+
+- 2026-12-23: the WebGL 1 tier is built on branch `claude/concert-lan-ded967`, commit c467bd3, not yet merged. Each view tries WebGL 2, then WebGL 1, then the painted stage; `?webgl=1` forces WebGL 1 on any computer. `docs/old-gl.js` maps the WebGL 2 calls to the WebGL 1 extensions and rewrites the shaders in GLSL 100; the still koto uses it too.
+- On the WebGL 1 tier: no mirror in the polish; a 1024 shadow map compared in the shader, and no shadows without `WEBGL_depth_texture`; at most one dot per CSS pixel for the hall; what stands still is drawn once and kept.
+- Checked on this Mac with `?webgl=1` at 1920 × 1080: the hall and both kotos drew on WebGL 1 contexts and the picture was complete. Not measured: frame rates, and anything on a real TV.
+- Not changed: the note layers (`.fly`) and the painted audience.
+- The first load of `play.html` is 249 kB of the 250 kB allowed.
