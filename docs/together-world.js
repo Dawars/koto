@@ -283,6 +283,7 @@ export function createWorld(canvas, { calm = () => false } = {}) {
   // The song is over: many clap, each at their own pace.
   A.applaud = (ms = performance.now()) => { applause = ms + 6500; };
   // picture: how far from the right end it is painted, in metres
+  Object.defineProperty(A, 'weak', { get: () => shrink <= .5 });      // still too slow with as few dots as there may be
   A.polish = (i, coat, cloth = 0, picture = 0, dust = 0, shake = null) => { const c = A.coats?.[i]; if (c && (c[0] !== coat || c[1] !== cloth || c[2] !== picture || c[3] !== dust || c[4] !== shake)) { A.coats[i] = [coat, cloth, picture, dust, shake]; stale = true; } };
   A.redo = () => { stale = true; }; return A;
 }
