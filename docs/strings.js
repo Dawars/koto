@@ -1,8 +1,15 @@
 // What happens on a string, the same on every screen. A screen says what is played; how a string sounds and swings is here and nowhere else, and the light along it in left-show.js (strings.test.mjs looks for copies).
-import { GEOM, DEFAULTS } from './koto-model.js'; import { JI } from './ji.js'; import { noteEvents, slideNotes } from './note-events.js';
+import { GEOM, DEFAULTS, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { noteEvents, slideNotes } from './note-events.js';
 // ---- the picture ----
 // The part of a string that swings goes from its right end to the right edge of its bridge. freeEnd: that edge, for a string of length L.
 export const freeEnd = L => GEOM.headX + L - JI.depth / 2;
+// Left of the bridge the hand pushes (押) and makes a string sway: there it gives way under the finger. leftEnd: the left edge of the bridge, where that begins; pressAt: where the finger is.
+// giveWay(L, x, semis): how far it has moved there, from 0 to 1, when it is bent by so many half tones. A pull (ヒ) moves it along itself, which nobody can see. TOWARDS, DOWN: the whole way in metres, across the koto and to the wood.
+// Made up: a real push goes 2 to 3 cm straight down, about 15 cm from the bridge. Seen from above that is hardly more than the width of the string, and on a phone the place is often outside the picture.
+export const leftEnd = L => GEOM.headX + L + JI.depth / 2, pressAt = L => leftEnd(L) + Math.min(.1, (GEOM.headX + GEOM.total - leftEnd(L)) / 2), TOWARDS = .0085 * Math.sign(stringY(0) - stringY(12)), DOWN = .012;
+export const giveWay = (L, x, semis) => { if (!(semis > 0)) return 0; const a = leftEnd(L), m = pressAt(L), b = GEOM.headX + GEOM.total; return x <= a || x >= b ? 0 : (1 - Math.exp(-semis / .8)) * (x < m ? (x - a) / (m - a) : (b - x) / (b - m)); };
+// How far the hand bends string s at this moment, for the picture: push, sway: since when it does (Stage.push, Stage.sway), or 0. A string that sways goes with the sound, five times a second (SWAY in left-hand.js); calm: it only stays a little lower.
+export const handAt = (push, sway, ms, calm = false) => push > 0 ? 2 : push < 0 || !sway ? 0 : calm ? .3 : .3 - .3 * Math.cos((ms - sway) * Math.PI / 100);
 // The strings a finger at x has crossed on its way from y0 to y1, in the order it met them.
 export const crossed = (stage, x, y0, y1) => { const hit = stage.rows(Math.max(GEOM.headX + .01, stage.alongAt(x))).flatMap((r, s) => r !== y0 && (r - y0) * (r - y1) <= 0 ? [s] : []); return y1 < y0 ? hit.reverse() : hit; };
 // Where a finger at screen x plucks string s: at the rings as always, left of them as much further, past the end bridge 6 mm from it.
