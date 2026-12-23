@@ -1,8 +1,8 @@
 // The big screen of "Together" as one stage, seen from the players' side: their kotos lie next to each other, and beyond them sits the audience. Three settings: a Japanese concert hall, a summer festival (matsuri) and a Zen garden.
 // Each player has a colour. Their petals, their part of the audience and what the setting does for a long run (a spotlight, fireworks, cranes) are theirs alone, so everybody in the room sees who is playing well.
 // Only together.js loads this file. It adds scenes of its own to looks.js: the kotos have no sky there, only what opens above each one, because the backdrop is shared.
-import { SCENES, PALE } from './looks.js'; import { OPEN } from './scenery.js'; import { SKINS, FREE_SKIN } from './skins.js'; import { sheet } from './together-prints.js'; import { figure, COATS } from './together-crowd.js';
-export const SETTINGS = ['hall', 'matsuri', 'garden'];
+import { SCENES, PALE } from './looks.js'; import { OPEN } from './scenery.js'; import { SETTINGS } from './together-core.js'; import { SKINS, FREE_SKIN } from './skins.js'; import { sheet } from './together-prints.js'; import { figure, COATS } from './together-crowd.js';
+export { SETTINGS };
 // main: fans and light. mid, light: petals. deep: the mat under the koto
 export const COLOURS = [
   { main: '#ff5f86', mid: '#ff9db4', light: '#ffdbe4', deep: '#9c2340' }, { main: '#27bfd0', mid: '#86e0e8', light: '#dcf8fa', deep: '#125a72' }, { main: '#ffa02e', mid: '#ffc987', light: '#ffeed6', deep: '#96510f' }, { main: '#a57bf0', mid: '#c9b0f8', light: '#eee6ff', deep: '#4c2f86' },
