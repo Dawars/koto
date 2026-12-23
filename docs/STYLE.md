@@ -41,7 +41,9 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 ## Buttons
 
 - **One red button on a screen**: what most people should do next. Everything else has an ink outline on a clear ground.
-- In the menu the two lower rows are quieter still: a thin, half-clear outline and a lighter weight.
+- **Order:** the red button first, then the other ways on, and the way back last and quietest (underlined). On a page that is opened to change something, "Done" is the red one, at the top right.
+- **The start screen** has one card, the chosen song with its level and "Start", and below it eight equal tiles without an outline for everything else. What few people need is behind "More options". On a phone held sideways this fits without scrolling, and the songs are a page of their own ("All songs").
+- **One of a few** (levels, together or duel, the view) is one row without gaps on a pink ground, the chosen one in ink. Buttons with an outline do something; they are never a choice.
 - A choice that leads away quietly ("All songs") is underlined text in the soft colour.
 - Buttons over the picture (Pause, Sound) are pale plates without an outline.
 - A button says what it does in one to three words. No icon stands alone, except the four corners for full screen, which has a label for screen readers.

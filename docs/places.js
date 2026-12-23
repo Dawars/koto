@@ -7,9 +7,9 @@
 //   #/vs/<performance>               a song against a friend's challenge
 //   #/path[/<region>]   #/daily   #/learn   #/free/<tuning>   #/koto[/<skin>...]   #/scale/<id>   #/tech/<id>   #/scenes   #/result/<n>   #/own/<song>
 //   #c<performance>   #m<song>       the links friends send, as they always were (replay.js, own-song.js)
-//   ...?settings  ?delay  ?store  ?send    what lies over the screen
+//   ...?settings  ?delay  ?store  ?songs  ?send    what lies over the screen
 // A place is a plain object: { screen, song, level, slow, step, text, tuning, id, n, skins, over }, with only the fields its screen has.
-export const OVER = ['settings', 'delay', 'store', 'send'], STEPS = ['scale', 'tune', 'tech'];
+export const OVER = ['settings', 'delay', 'store', 'songs', 'send'], STEPS = ['scale', 'tune', 'tech'];
 const WORD = /^[\w-]+$/, SONG = ['song', 'listen', 'slow'];
 // Reads an address. Returns null for one that is not ours; whether a song or a scale of that name exists is for the page to say.
 export function read(hash) {
