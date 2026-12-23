@@ -31,51 +31,91 @@ export function skeleton(rig) {
   const finger = (f, a) => { let F = HOME; return bend(f, a).map((m, k) => F = frame(F, off[1 + 3 * f + k], mul(rot[1 + 3 * f + k], m))); };
   // where a finger touches: the edge of its pick, or the pad of a bare finger
   const touch = (F, f, pick) => { const P = pick && PICKS[FINGERS[f]], p = P ? [REACH - .002, 0, -(P.R * .93 + P.T)] : [tips[f][0] * .86, 0, -.0065 * SIZE]; return add(add(add(F[0], F[1], p[0]), F[2], p[1]), F[3], p[2]); };
+  const block = (F, c, h) => ({ c: add(add(add(F[0], F[1], c[0]), F[2], c[1]), F[3], c[2]), u: [F[1], F[2], F[3]], h }), solid = (f, a) => { const P = PICKS[FINGERS[f]], F = finger(f, a.slice(...own(f))).at(-1); return [block(F, [REACH - P.L / 2, 0, -(P.T / 2 + P.R * .93)], [P.L / 2, P.W / 2, P.T / 2]), block(F, [.012, 0, -.001], [.013, .0075, .0065])]; };      // the plate of its pick, and the end of the finger
   const S = { own, bones: a => [HOME, ...[0, 1, 2, 3, 4].flatMap(f => finger(f, a.slice(...own(f))))], tip: (a, f, pick) => touch(finger(f, a.slice(...own(f))).at(-1), f, pick),
     // Bends one finger so that it touches the point p of its hand; gives the angles. least: how much each angle may change easily.
     reach(a, f, p, pick) {
       const [i0, i1] = own(f), mine = a.slice(i0, i1), start = [...mine], free = f ? [0, 1, 2] : [0, 1, 3], low = f ? [-.4, -.3, 0] : [-.3, -.3, -.2], high = f ? [1.4, .3, 1.6] : [1, .7, .9], set = q => { free.forEach((k, i) => { mine[k] = clamp(q[i], low[i], high[i]); }); if (f) mine[3] = start[3] + .5 * (mine[2] - start[2]); return S.tip([...a.slice(0, i0), ...mine, ...a.slice(i1)], f, pick); };
       let q = free.map(k => mine[k]); for (let n = 0; n < 9; n++) { const at = set(q), e = add(p, at, -1); if (Math.hypot(...e) < 4e-4) break; const J = q.map((v, i) => { const w = [...q]; w[i] += .01; return add(set(w), at, -1).map(x => x / .01); }), A = J.map((r, i) => J.map((c, j) => dot(r, c) + (i === j ? 6e-5 : 0))), b = J.map(r => dot(r, e)), d = cross(A[1], A[2]), det = dot(A[0], d) || 1e-12, inv = [d, cross(A[2], A[0]), cross(A[0], A[1])]; q = q.map((v, i) => clamp(v + clamp((inv[0][i] * b[0] + inv[1][i] * b[1] + inv[2][i] * b[2]) / det, -.5, .5), low[i], high[i])); }
       set(q); return [...a.slice(0, i0), ...mine, ...a.slice(i1)];
-    } }; return S;
+    },
+    // Picks do not pass through each other, nor through the other fingers. Bends fingers aside until there is a little air; plays: the fingers that touch a string, which give way least. gap(a): the least distance, below 0 inside each other.
+    apart(a, plays = []) {
+      const q = [...a], i = plays.includes(1), m = plays.includes(2), lack = (i && m ? .05 : .16) - q[6] + q[10]; if (lack > 0) { q[6] += i === m ? lack / 2 : m ? lack : 0; q[10] -= i === m ? lack / 2 : i ? lack : 0; }      // index and middle finger lie side by side, like a fan, and never crossed
+      const B = [0, 1, 2].map(f => solid(f, q)); for (let n = 0; n < 14; n++) {
+        let worst = null; for (const [f, g] of [[0, 1], [0, 2], [1, 2]]) for (const [i, j, air] of [[0, 0, .0008], [0, 1, .0003], [1, 0, .0003]]) { const e = gap(B[f][i], B[g][j]) - air; if (e < -5e-5 && (!worst || e < worst.e)) worst = { e, f, g, i, j, air }; } if (!worst) break;
+        const { e, f, g, i, j, air } = worst, J = []; for (const k of [f, g]) for (const m of k ? [0, 1, 2] : [0, 1, 3]) { const at = own(k)[0] + m, was = q[at]; q[at] += .01; const C = solid(k, q), d = ((k === f ? gap(C[i], B[g][j]) : gap(B[f][i], C[j])) - air - e) / .01; q[at] = was; J.push([at, d, (plays.includes(k) ? .08 : 1) * (f === 1 ? [.15, 2, .1][m] : m === 1 ? .7 : 1), k, m]); }
+        const sum = J.reduce((s, [, d, w]) => s + w * d * d, 0); if (sum < 1e-9) break; for (const [at, d, w, k, m] of J) q[at] = clamp(q[at] + clamp(-1.1 * e * w * d / sum, -.12, .12), k ? [-.5, -.42, 0][m] : [-.5, -.45, 0, -.3][m], k ? [1.5, .42, 1.7][m] : [1.1, .8, 0, 1][m]); B[f] = solid(f, q); B[g] = solid(g, q);
+      } return q; },
+    gap: a => { const B = [0, 1, 2].map(f => solid(f, a)); return Math.min(...[[0, 1], [0, 2], [1, 2]].flatMap(([f, g]) => [gap(B[f][0], B[g][0]), gap(B[f][0], B[g][1]), gap(B[f][1], B[g][0])])); } }; return S;
 }
+// Two boxes { c: middle, u: directions, h: half sizes }: how far they are apart, or how deep one is in the other (below 0).
+const gap = (A, B) => { const d = add(B.c, A.c, -1); let most = -1; const look = n => { const l = Math.hypot(...n); if (l < 1e-3) return; let r = Math.abs(dot(d, n)); for (let k = 0; k < 3; k++) r -= Math.abs(dot(A.u[k], n)) * A.h[k] + Math.abs(dot(B.u[k], n)) * B.h[k]; if (r / l > most) most = r / l; }; A.u.forEach(look); B.u.forEach(look); for (const p of A.u) for (const q of B.u) look(cross(p, q)); return most; };
 
 // ---- a hand on its way ---- 30 numbers: place of the wrist, pointing, back, angles. Each follows its goal without swinging over; w: how fast (1/s).
 const pack = (T, f, d, a) => [...T, ...f, ...d, ...a];
 export const placed = (v, left) => { const x = unit(v.slice(3, 6)), d = v.slice(6, 9), z = unit(add(d, x, -dot(d, x))), y = cross(z, x); return [v.slice(0, 3), x, left ? y.map(q => -q) : y, z]; };      // the frame of the wrist
-function follower() {
+// How fast a hand can be: metres per second, and per second squared. Measured in five videos of one player, 29 000 pictures (reports/Hands on the big screen.md): right hand hardly over 1 m/s, the left one up to 1.6 in leaps of 30 cm; 5 cm take at least .12 s, 10 cm .2 s. BEND: radians per second for a joint, TURN: for the whole hand.
+export const FAST = { right: [1.0, 14], left: [1.5, 12] }, BEND = 13, TURN = 7;
+export const least = (d, [V, A]) => d < V * V / A ? 2 * Math.sqrt(d / A) : d / V + V / A;      // the shortest time for a way of d metres
+function follower(limit) {
   let x = null, v = null, last = 0; return { get now() { return x; }, step(goal, w, ms) {
-    if (!x) { x = [...goal]; v = goal.map(() => 0); last = ms; return x; } const dt = clamp((ms - last) / 1000, 0, .1); last = ms; const e = Math.exp(-w * dt); for (let i = 0; i < x.length; i++) { const d = x[i] - goal[i], k = (v[i] + w * d) * dt; x[i] = goal[i] + (d + k) * e; v[i] = (v[i] - w * k) * e; } return x; } };
+    if (!x) { x = [...goal]; v = goal.map(() => 0); last = ms; return x; } const dt = clamp((ms - last) / 1000, 0, .1); last = ms; const e = Math.exp(-w * dt); for (let i = limit ? 3 : 0; i < x.length; i++) { const d = x[i] - goal[i], k = (v[i] + w * d) * dt, was = x[i], most = limit ? (i < 9 ? TURN : BEND) * dt : 1e9; x[i] = goal[i] + (d + k) * e; v[i] = (v[i] - w * k) * e; if (Math.abs(x[i] - was) > most) { x[i] = was + Math.sign(x[i] - was) * most; v[i] = Math.sign(x[i] - was) * most / dt; } }
+    // the wrist speeds up and slows down no faster than an arm can, and so sets out in time to stop at its goal
+    if (limit && dt) { const [V, A] = limit, n = Math.ceil(dt / .003), h = dt / n; for (let i = 0; i < n; i++) { const to = [goal[0] - x[0], goal[1] - x[1], goal[2] - x[2]], d = Math.hypot(...to) || 1e-9, go = Math.min(V, Math.sqrt(1.5 * A * d), .6 * w * d) / d, by = to.map((q, k) => q * go - v[k]), much = Math.hypot(...by), k = Math.min(1, A * h / (much || 1), 4 * w * h); for (let j = 0; j < 3; j++) { v[j] += k * by[j]; x[j] += h * v[j]; } } }
+    return x; } };
+}
+
+// ---- which finger ---- The cheapest way through all notes: a finger that already lies near the string, or the whole hand in the time there is. events: [{ t, ways: [{ cost, ... }] }], way(a, b): metres the hand has to go between two of them.
+const EASY = d => d < .004 ? 0 : .05 + 3.3 * d;      // seconds in which players go d metres without hurry
+export function fingering(events, way) {
+  let last = null; const back = []; events.forEach(({ t, ways }, i) => { const from = ways.map(b => { let best = 0, least = 0; if (last) { least = 1e9; events[i - 1].ways.forEach((a, k) => { const c = last[k] + Math.min(40, (EASY(way(a, b)) / Math.max(.08, t - events[i - 1].t)) ** 2); if (c < least) { least = c; best = k; } }); } return [least + b.cost, best]; }); back.push(from.map(q => q[1])); last = from.map(q => q[0]); });
+  const out = []; let k = last ? last.indexOf(Math.min(...last)) : 0; for (let i = events.length - 1; i >= 0; i--) { out[i] = events[i].ways[k]; k = back[i][k]; } return out;
 }
 
 // ---- the two hands of a player ----
 // place: { lengths: L, mark: s => where a harmonic is touched }. Then: touch(e, ms) for every touch as phones report it ('p', 'b', 'r', 't', together.js), and at(ms, song) for the two hands now. song: { blossoms, t, speed } or nothing.
 const AHEAD = 1.3, EVERY = 175, SAME = 60, STAY = 190, IDLE = 2600, MID = 6;      // AHEAD: seconds before a blossom at which the hand sets out. EVERY: ms between touches of one movement (tremolo, slide). SAME: ms within which strings are plucked together. STAY: how long a pick rests on the next string after its stroke
 export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2, calm = () => false, style = 'square' }) {
-  const S = skeleton(rig), P = (s, x) => onString(s, lengths()[s], x), R = follower(), L = follower(), elbows = [follower(), follower()], right = { group: null, fired: new Map(), t: -1e9, kind: 'rest', side: 1 }, left = { kind: 'rest', s: MID, t: -1e9, semis: 0 };
+  const S = skeleton(rig), P = (s, x) => onString(s, lengths()[s], x), R = follower(FAST.right), L = follower(FAST.left), elbows = [follower(), follower()], right = { group: null, fired: new Map(), t: -1e9, kind: 'rest', side: 1 }, left = { kind: 'rest', s: MID, t: -1e9, semis: 0 };
   // The whole hand so that its first finger touches a point, and the others theirs. touches: [finger, point]
   // Body: the player behind them. The hand turns about the point it touches until its wrist is at ease (posture.js).
   const Body = createPosture({ style }), wrists = [[.06, .01, .19], [.62, .12, .2]];
-  const stand = (p, touches, pick, mirror) => {
+  const strain = (W, left) => Body.over(Body.arm(left ? Body.trunk(wrists[0], W[0]) : Body.trunk(W[0], wrists[1]), W, !!left));      // how far a wrist is from easy
+  const stand = (p, touches, pick, mirror, clear = mirror ? -.004 : .001) => {
     let a = p.a; const [f0, p0] = touches[0], out = S.tip(a, f0, pick), put = r => { const W = placed([0, 0, 0, ...Body.spin(p.f, r), ...Body.spin(p.d, r)], mirror); W[0] = add(add(add(p0, W[1], -out[0]), W[2], -out[1]), W[3], -out[2]); return W; }; let r = Body.ease(put, !!mirror, wrists[mirror ? 0 : 1]), W = put(r), T = W[0];
     const into = q => { const d = add(q, T, -1); return [dot(d, W[1]), dot(d, W[2]), dot(d, W[3])]; }, world = q => add(add(add(T, W[1], q[0]), W[2], q[1]), W[3], q[2]);
     // a wide stretch: the hand turns about its first finger until the other one reaches its string
-    const wide = touches[1] && Math.hypot(...add(touches[1][1], p0, -1)) > .05; if (wide) for (let n = 0; n < 5; n++) { const [f, q] = touches[1], at = add(world(S.tip(S.reach(p.a, f, into(q), pick), f, pick)), p0, -1), to = add(q, p0, -1); if (Math.hypot(...add(at, to, -1)) < .003) break; const x = cross(unit(at), unit(to)), turned = v => Body.spin(v, x); p = { ...p, f: turned(Body.spin(p.f, r)), d: turned(Body.spin(p.d, r)) }; r = [0, 0, 0]; W = put(r); T = W[0]; }
+    let room = pick ? .75 : 3; const wide = touches[1] && (pick && !touches[0][0] && Math.hypot(...add(touches[1][1], p0, -1)) > .03 || Math.hypot(...add(touches[1][1], p0, -1)) > .05); if (wide) for (let n = 0; n < 5; n++) { const [f, q] = touches[1], at = add(world(S.tip(pick ? p.a : S.reach(p.a, f, into(q), pick), f, pick)), p0, -1), to = add(q, p0, -1); if (Math.hypot(...add(unit(at), unit(to), -1)) < .03) break; let x = cross(unit(at), unit(to)); const l = Math.hypot(...x), much = Math.min(l, room); if (much < .01) break; room -= much; x = x.map(v => v * much / l); const turned = v => Body.spin(v, x); p = { ...p, f: turned(Body.spin(p.f, r)), d: turned(Body.spin(p.d, r)) }; r = [0, 0, 0]; W = put(r); T = W[0]; }
     // and then only about the line through both, as far as the wrist is easier so
-    if (wide && Body.over(Body.arm(Body.trunk(T, wrists[1]), W)) > .03) { const u = unit(add(touches[1][1], p0, -1)); let least = 1e9, best = W; for (let k = -6; k <= 6; k++) { const V = put(u.map(v => v * k * .1)), e = Body.over(Body.arm(Body.trunk(V[0], wrists[1]), V)) + .012 * Math.abs(k); if (e < least) { least = e; best = V; } } W = best; T = W[0]; }
+    if (wide && strain(W, mirror) > .03) { const u = unit(add(touches[1][1], p0, -1)); let least = 1e9, best = W; for (let k = -6; k <= 6; k++) { const V = put(u.map((v, i) => r[i] + v * k * .1)), e = strain(V, mirror) + .012 * Math.abs(k); if (e < least) { least = e; best = V; } } W = best; T = W[0]; }
     wrists[mirror ? 1 : 0] = T;
     for (const [f, q] of touches.slice(1)) a = S.reach(a, f, into(q), pick);
     // the other fingers lie on the strings, not in them
-    for (let f = 0; f < 5; f++) if (!touches.some(q => q[0] === f)) { const q = S.tip(a, f, pick && f < 3), at = world(q), s = clamp(Math.round(MID + at[1] / .0175), 0, 12); if (Math.abs(at[1]) > .115 || at[0] < .02) continue; const h = P(s, at[0])[2] + (mirror ? -.004 : .001) - at[2]; if (h > 0) a = S.reach(a, f, into([at[0], at[1], at[2] + h]), pick && f < 3); }
-    return pack(T, W[1], W[3], a);
+    for (let f = 0; f < 5; f++) if (!touches.some(q => q[0] === f)) { const q = S.tip(a, f, pick && f < 3), at = world(q), s = clamp(Math.round(MID + at[1] / .0175), 0, 12); if (Math.abs(at[1]) > .115 || at[0] < .02) continue; const h = P(s, at[0])[2] + clear - at[2]; if (h > 0) { a = [...a]; const k = S.own(f)[0]; for (let n = 0, up = h; n < 4 && up > 3e-4; n++) { a[k] = Math.max(-.5, a[k] - clamp(up / .075, 0, .3)); up = P(s, at[0])[2] + clear - world(S.tip(a, f, pick && f < 3))[2]; } } }
+    return pack(T, W[1], W[3], pick ? S.apart(a, touches.map(q => q[0])) : a);
   };
   const lifted = (v, h) => { const w = [...v]; w[2] += h; return w; };
 
   // Which finger plays which strings when they sound together: the thumb the nearest, for the others index or middle finger, whichever is closer by.
   const deal = strings => { const q = [...strings].sort((a, b) => b - a).slice(0, 3); return q.map((s, i) => ({ s, f: i === 0 ? 0 : q.length === 3 ? i : q[0] - s > 3 ? 2 : 1 })); };
+  // The plan for a song, made once. Right hand: the thumb where it can, index or middle finger where the thumb would come too late. Left hand: the places of harmonics lie from near right to far left, as thumb, index, middle and ring finger do.
+  const plain = b => !b.roll && !b.slide && !b.rub, NEAR = .0175, LIES = [[-.037, .056], [0, 0], [.023, -.005], [.040, .011]], CAN = [.030, .012, .016, .016];      // LIES: where the fingers of the left hand lie, from its index finger; CAN: how far each reaches from there
+  let plan = { of: null, right: new Map(), left: new Map() }; const planned = song => {
+    const of = song.blossoms, key = lengths().join(); if (plan.of === of && plan.key === key && plan.n === of.length) return plan; plan = { of, key, n: of.length, right: new Map(), left: new Map() };
+    const E = []; for (const b of of) { const l = E.at(-1); if (l && Math.abs(b.t - l.t) < .03 && plain(b) && plain(l.b[0])) l.b.push(b); else E.push({ t: b.t, b: [b] }); }
+    for (const e of E) { const q = plain(e.b[0]) ? [...new Set(e.b.flatMap(b => b.notes.map(n => n.s)))] : [e.b[0].lane]; e.ways = q.length > 1 || !plain(e.b[0]) ? [{ cost: 0, items: deal(q), y: [Math.max(...q) * NEAR, Math.max(...q) * NEAR] }] : [0, 1, 2].map(f => ({ cost: [0, .5, .4][f], items: [{ s: q[0], f }], y: f ? [(q[0] + 3) * NEAR, (q[0] + 8) * NEAR] : [q[0] * NEAR, q[0] * NEAR] })); }      // y: where the thumb may be meanwhile
+    fingering(E, (a, b) => Math.max(0, a.y[0] - b.y[1], b.y[0] - a.y[1])).forEach((w, i) => { const e = E[i]; for (const b of e.b) plan.right.set(b, { t: e.t, items: w.items, next: E[i + 1] }); e.items = w.items; e.free = plain(e.b[0]); });
+    const B = of.filter(b => b.bell).map(b => ({ t: b.t / (song.speed || 1), b, ways: [0, 1, 2, 3].map(f => ({ cost: [.3, 0, .05, .25][f], f, s: b.lane, p: P(b.lane, mark(b.lane)) })) }));
+    fingering(B, (a, b) => { const d = Math.hypot(b.p[0] - a.p[0] - LIES[b.f][0] + LIES[a.f][0], b.p[1] - a.p[1] - LIES[b.f][1] + LIES[a.f][1]); return Math.max(0, d - (a.f === b.f ? .004 : CAN[a.f] + CAN[b.f])); }).forEach((w, i) => { B[i].w = w; plan.left.set(B[i].b, { w, next: B[i + 1] }); }); return plan;
+  };
+  // What the right hand gets ready for: the next strings, and the ones after them if other fingers can wait there already.
+  const aims = (b, song) => { const p = planned(song).right.get(b); if (!p) return deal([b.lane]); const m = p.next, q = [...p.items]; if (m?.free && (m.t - p.t) / (song.speed || 1) < .7 && q.length + m.items.length < 4 && m.items.every(i => q.every(j => i.f !== j.f && (i.f < j.f ? i.s - j.s : j.s - i.s) >= (i.f && j.f ? 1 : 3) && Math.abs(i.s - j.s) < 10))) q.push(...m.items); return q.sort((i, j) => i.f - j.f); };
   const before = ({ s, f }) => add(P(s, RING), f ? [0, -.006, .002] : [0, .006, .003]), after = ({ s, f }) => f ? add(P(s, RING), [-.004, .016, .013]) : add(P(Math.max(0, s - 1), RING), [.004, s ? .004 : -.014, .001]);
-  const mix = (p, q, k) => ({ f: p.f.map((v, i) => v + k * (q.f[i] - v)), d: p.d.map((v, i) => v + k * (q.d[i] - v)), a: p.a.map((v, i) => v + k * (q.a[i] - v)) }), opened = (p, group) => group.length > 1 ? mix(p, POSES.wide, clamp((group[0].s - group.at(-1).s - 2) / 7, 0, 1)) : p;
-  const ready = (group, fired = new Map()) => stand(opened(fired.has(group[0].s) && !group[0].f ? POSES.struck : group[0].f ? POSES.finger : POSES.thumb, group), group.map(g => [g.f, fired.has(g.s) ? after(g) : before(g)]), true);
+  const mix = (p, q, k) => ({ f: p.f.map((v, i) => v + k * (q.f[i] - v)), d: p.d.map((v, i) => v + k * (q.d[i] - v)), a: p.a.map((v, i) => v + k * (q.a[i] - v)) }), opened = (p, [a, b], fired) => {      // opened so far that thumb and finger lie as far apart as their strings: then no finger has to curl up or stretch
+    if (!b) return p; const at = g => fired.has(g.s) ? after(g) : before(g), far = Math.hypot(...add(at(b), at(a), -1)), wide = q => Math.hypot(...add(S.tip(q.a, b.f, true), S.tip(q.a, a.f, true), -1)); if (a.f) return p; const to = wide(p) < far ? POSES.wide : POSES.struck; let lo = 0, hi = 1; for (let n = 0; n < 7; n++) { const k = (lo + hi) / 2; if ((wide(mix(p, to, k)) < far) === (to === POSES.wide)) lo = k; else hi = k; } return mix(p, to, hi);
+  };
+  const ready = (all, fired = new Map(), group = all.length > 2 ? [all[0], all.at(-1), ...all.slice(1, -1)] : all) => stand(opened(group.length < 2 && fired.has(group[0].s) && !group[0].f ? POSES.struck : group[0].f ? POSES.finger : POSES.thumb, group, fired), group.map(g => [g.f, fired.has(g.s) ? after(g) : before(g)]), true);
   const rolling = (s, side) => stand(POSES.roll, [[1, add(P(s, RING), [0, .0055 * side, .0005])]], true);
   const sweeping = (s, dir) => stand(dir > 0 ? POSES.finger : POSES.thumb, [[dir > 0 ? 1 : 0, add(P(s, RING), [0, .003 * dir, .0015])]], true);
   const scraping = (s, u) => stand(POSES.finger, [[1, add(P(s, RING + .02 + .15 * u), [0, 0, .001])], [2, add(P(Math.max(0, s - 1), RING + .02 + .15 * u), [0, 0, .001])]], true);
@@ -85,13 +125,11 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
   const due = (song, need, far) => { if (!song) return null; const z = b => (b.t - song.t) / song.speed; for (const b of song.blossoms) { const d = z(b); if (d > far) return null; if (d > -.16 && !b.state && need(b)) return { b, wait: Math.max(0, d) }; } return null; };
   function goalR(ms, song) {
     const g = right, age = ms - g.t; if (calm()) { const m = due(song, () => true, AHEAD); return [lifted(ready(deal([m?.b.lane ?? g.s ?? MID])), .012), 5]; }
-    const n = due(song, () => true, AHEAD), stay = (long, least) => age < (n && n.wait < .32 ? least : long);      // where the next note comes soon, the hand leaves at once
+    const n = due(song, () => true, AHEAD); g.soon = n?.b; let to = null; if (n) { const { b } = n, items = plain(b) ? aims(b, song) : null, v = b.roll ? lifted(rolling(b.lane, 1), .004) : b.slide ? sweeping(b.lane, b.slide.dir) : b.rub ? lifted(scraping(b.lane + 1, 0), .004) : ready(items), d = R.now ? over(R.now, v) : 0; to = { b, items, v, d, wait: n.wait }; }
+    const stay = (long, short) => age < short || age < long && !(to && to.wait < 1.25 * least(to.d, FAST.right) + .06);      // the hand leaves in time for the next note
     if (g.kind === 'roll' && stay(EVERY + 60, 110)) return [rolling(g.s, g.side), 75]; if (g.kind === 'sweep' && stay(EVERY, 90)) return [sweeping(g.s, g.dir), 70];
     if (g.kind === 'scrape' && stay(260, 120)) return [scraping(g.s, Math.min(1, age / 110)), 60]; if (g.kind === 'pluck' && stay(STAY, 55)) return [ready(g.group, g.fired), 80];
-    g.next = g.wait = null; if (n) {
-      const { b, wait } = n; let v; if (b.roll) v = lifted(rolling(b.lane, 1), .004); else if (b.slide) v = sweeping(b.lane, b.slide.dir); else if (b.rub) v = lifted(scraping(b.lane + 1, 0), .004); else { g.wait = [...new Set(song.blossoms.filter(x => !x.state && !x.roll && !x.slide && !x.rub && Math.abs(x.t - b.t) < .03).flatMap(x => x.notes.map(q => q.s)))]; v = ready(deal(g.wait)); }
-      g.next = b; const d = R.now ? over(R.now, v) : 0; return [lifted(v, wait > .05 && d > .012 ? Math.min(.02, .4 * d) : 0), clamp(5 / (wait + .03), 11, 70)];
-    }
+    g.next = g.items = null; if (to) { g.next = to.b; g.items = to.items; return [lifted(to.v, to.wait > .05 && to.d > .012 ? Math.min(.02, .4 * to.d) : 0), clamp(7 / (to.wait + .03), 14, 70)]; }
     if (age < IDLE && g.s !== undefined) return [lifted(ready(deal([g.s])), .010 + .0012 * Math.sin(ms / 700)), 14]; return [lifted(resting(), .0015 * Math.sin(ms / 900)), 6];
   }
   // left of its bridge, where a string is pressed; a hand's breadth away, but never on the end of the koto
@@ -99,26 +137,31 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
   const flat = s => stand(POSES.flat, [[2, add(P(s, spot(s) + .02), [0, 0, .003])]], false, true);
   const pressing = (s, deep) => stand(POSES.press, [[1, add(P(s, spot(s)), [0, .002, .003 - deep])], [2, add(P(s, spot(s) + .017), [0, -.001, .003 - deep])]], false, true);
   const pulling = (s, deep) => stand(POSES.pinch, [[1, add(P(s, spot(s) - deep), [.004, -.004, .001])], [0, add(P(s, spot(s) - deep), [-.006, .004, .001])]], false, true);
-  const grazing = s => stand(POSES.graze, [[1, add(P(s, mark(s)), [0, 0, .002])]], false, true);
+  // A harmonic, touched by one finger; another finger may wait over the next one, or go as far towards it as the wrist allows.
+  const graze = (s, up = .002) => add(P(s, mark(s)), [0, 0, up]), grazing = (s, f = 1, more = []) => stand(POSES.graze, [[f, graze(s)], ...more], false, true, .010);
+  const bell = (b, song) => {
+    const p = planned(song).left.get(b); if (!p) return grazing(b.lane); if (p.v) return p.v; const m = p.next, one = p.v = grazing(b.lane, p.w.f), gap = m ? m.t - b.t / (song.speed || 1) : 9; if (gap > .7 || m.w.f === p.w.f || m.w.s === b.lane) return one;
+    const W = placed(one, true), q = S.tip(one.slice(9), m.w.f, false), from = [0, 1, 2].map(k => W[0][k] + W[1][k] * q[0] + W[2][k] * q[1] + W[3][k] * q[2]), to = graze(m.w.s, gap < .05 ? .002 : .008), much = Math.max(.2, strain(placed(one, true), true)); for (const k of [1, .8, .6, .4, .2]) { const v = grazing(b.lane, p.w.f, [[m.w.f, add(from, add(to, from, -1), k)]]); if (strain(placed(v, true), true) <= much) return p.v = v; } return one;
+  };
   function goalL(ms, song) {
     const g = left, age = ms - g.t; if (!calm()) {
       if (g.kind === 'press') { if (g.semis) return [g.semis > 0 ? pressing(g.s, .006 + .005 * g.semis) : pulling(g.s, .010 - .004 * g.semis), g.w]; if (age < 260) return [g.pulled ? pulling(g.s, 0) : pressing(g.s, 0), 30]; }
-      if (g.kind === 'graze') { if (age < 70) return [grazing(g.s), 60]; if (age < 420) return [lifted(grazing(g.s), .030), 24]; } if (g.kind === 'mute' && age < 500) return [flat(g.s), 40];
-      const n = due(song, b => b.push || b.pull || b.bell, 1.6); if (n) { const s = n.b.bell ? n.b.lane : n.b.push?.s ?? n.b.pull.s, v = n.b.bell ? grazing(s) : n.b.push ? pressing(s, 0) : pulling(s, 0), d = L.now ? over(L.now, v) : 0; g.home = s; return [lifted(v, n.wait > .05 && d > .015 ? Math.min(.03, .4 * d) : 0), clamp(5 / (n.wait + .05), 9, 45)]; }
+      if (g.kind === 'graze') { if (age < 60) return [g.held ?? grazing(g.s), 60]; if (age < 420 && !(song && due(song, b => b.bell, .9))) return [lifted(g.held ?? grazing(g.s), .030), 24]; } if (g.kind === 'mute' && age < 500) return [flat(g.s), 40];
+      const n = due(song, b => b.push || b.pull || b.bell, 1.6); if (n) { const s = n.b.bell ? n.b.lane : n.b.push?.s ?? n.b.pull.s, v = n.b.bell ? bell(n.b, song) : n.b.push ? pressing(s, 0) : pulling(s, 0), d = L.now ? over(L.now, v) : 0; g.home = s; g.soon = n.b.bell ? { s, v } : null; return [lifted(v, n.wait > .05 && d > .015 ? Math.min(.03, .4 * d) : 0), clamp(7 / (n.wait + .04), 10, 60)]; }
     }
     const v = flat(clamp(g.home ?? MID, 3, 9)), d = L.now ? over(L.now, v) : 0; return [lifted(v, d > .015 ? Math.min(.025, .4 * d) : 0), 6];
   }
   return { S, Body,
     touch([what, s, v, x], ms) {
       s = clamp(s, 0, 12); const g = right, d = ms - g.t; if (what === 'p') {
-        const n = g.next; if (x > 0) Object.assign(left, { kind: 'graze', s, t: ms });
+        const n = g.next, known = g.kind !== 'roll' && g.soon && plain(g.soon) && g.soon.notes.some(q => q.s === s); if (x > 0) Object.assign(left, { kind: 'graze', s, t: ms, held: left.soon?.s === s ? left.soon.v : null });
         if (d < SAME && g.kind === 'pluck' && g.s !== s) { if (!g.group.some(q => q.s === s)) g.group = deal([...g.group.map(q => q.s), s]); g.fired.set(s, ms); g.s = s; }      // together with the last one
-        else if (n?.roll?.strings.includes(s) || d < EVERY && g.s === s) Object.assign(g, { kind: 'roll', side: -g.side, s, t: ms });
-        else if (n?.slide && n.lane === s || d < EVERY && Math.abs(s - g.s) <= 3 && g.kind !== 'roll') Object.assign(g, { kind: 'sweep', dir: n?.slide?.dir ?? (Math.sign(s - g.s) || 1), s, t: ms });
-        else Object.assign(g, { kind: 'pluck', group: deal(g.wait?.includes(s) ? g.wait : [s]), fired: new Map([[s, ms]]), s, t: ms });
+        else if (n?.roll?.strings.includes(s) || !known && d < EVERY && g.s === s) Object.assign(g, { kind: 'roll', side: -g.side, s, t: ms });
+        else if (n?.slide && n.lane === s || !known && d < EVERY && Math.abs(s - g.s) <= 3 && g.kind !== 'roll') Object.assign(g, { kind: 'sweep', dir: n?.slide?.dir ?? (Math.sign(s - g.s) || 1), s, t: ms });
+        else Object.assign(g, { kind: 'pluck', group: g.items?.some(q => q.s === s) ? g.items : deal([s]), fired: new Map([[s, ms]]), s, t: ms });
       } else if (what === 'r') { if (!(g.kind === 'scrape' && d < 200)) Object.assign(g, { kind: 'scrape', s: Math.max(1, s), t: ms }); } else if (what === 'b') { if (v || left.kind === 'press') Object.assign(left, { kind: 'press', s, semis: v, pulled: v ? v < 0 : left.pulled, home: s, t: ms, w: clamp(3 / Math.max(.05, x || .1), 14, 45) }); } else if (what === 't') Object.assign(left, { kind: 'mute', s, t: ms });
     },
     // elbow: where the arm comes from, in the directions of the hand; hands-view.js bends the wrist that way
-    at(ms, song) { const [a, wa] = goalR(ms, song), [b, wb] = goalL(ms, song), v = [R.step(a, wa, ms), L.step(b, wb, ms)], T = Body.trunk(v[0], v[1]); return v.map((v, i) => { const W = placed(v, !!i), d = add(elbows[i].step(Body.arm(T, W, !!i).elbow, 16, ms), W[0], -1); return { W, bones: S.bones(v.slice(9)), a: v.slice(9), left: !!i, elbow: unit([1, 2, 3].map(k => dot(d, W[k]))) }; }); },
+    at(ms, song) { const [a, wa] = goalR(ms, song), [b, wb] = goalL(ms, song), v = [R.step(a, wa, ms), L.step(b, wb, ms)], T = Body.trunk(v[0], v[1]); return v.map((v, i) => { if (!i) S.apart(v.slice(9), (right.kind === 'pluck' && ms - right.t < STAY ? right.group : right.items)?.map(q => q.f)).forEach((q, k) => { v[9 + k] = q; }); const W = placed(v, !!i), d = add(elbows[i].step(Body.arm(T, W, !!i).elbow, 16, ms), W[0], -1); return { W, bones: S.bones(v.slice(9)), a: v.slice(9), left: !!i, elbow: unit([1, 2, 3].map(k => dot(d, W[k]))) }; }); },
   };
 }

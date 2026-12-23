@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Hands, a trial</title>
-<!-- One koto and the hands of its player, for looking at the movements: node docs/serve.mjs, then /test/hands.html. ?do=pluck,roll …  ?slow=4  ?near=1 (close-up)  ?hands=round  ?body=1 (the player behind the hands, as lines)  -->
+<!-- One koto and the hands of its player, for looking at the movements: node docs/serve.mjs, then /test/hands.html. ?do=pluck,roll …  ?slow=4  ?near=1 (right hand), 2 (left hand), 3 (both, for harmonics)  ?hands=round  ?body=1 (the player behind the hands, as lines)  -->
 <style>body{margin:0;background:#2b2230;color:#f3e9dc;font:15px system-ui;overflow:hidden}#box,#box>*{position:absolute;inset:0;width:100%;height:100%}#box canvas{width:100%;height:100%}nav{position:absolute;left:12px;top:10px;z-index:9;display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;padding:5px 11px;border:1px solid #c9b79c;background:#3b3040;color:inherit;border-radius:6px}button[aria-pressed=true]{background:#c9b79c;color:#2b2230}#say{position:absolute;right:12px;top:14px;z-index:9}</style></head>
 <body><div id="box"><canvas id="sky"></canvas><div id="koto"></div><canvas id="top"></canvas></div><nav id="nav"></nav><div id="say"></div>
 <script type="module">
@@ -8,7 +8,7 @@ history.replaceState(null, '', location.href); const ask = new URLSearchParams(l
 const base = document.createElement('base'); base.href = new URL('../', import.meta.url).href; document.head.append(base);
 const A = await createStage({ sky: $('sky'), koto: $('koto'), top: $('top'), sound: { silent: true }, calm, light: true }), H = await handsView({ calm: () => calm.matches, style: ask.get('hands') === 'round' ? 'round' : 'square' });
 let near = +(ask.get('near') ?? 0), slow = +(ask.get('slow') ?? 1);
-const OUT = [[-.03, .125], [1.84, .125], [1.84, -.125], [-.03, -.125]], VIEWS = [[OUT, .86], [[[.02, .12], [.34, .12], [.34, -.12], [.02, -.12]], .62], [[[.35, .12], [.95, .12], [.95, -.12], [.35, -.12]], .62]];
+const OUT = [[-.03, .125], [1.84, .125], [1.84, -.125], [-.03, -.125]], VIEWS = [[OUT, .86], [[[.02, .12], [.34, .12], [.34, -.12], [.02, -.12]], .62], [[[.35, .12], [.95, .12], [.95, -.12], [.35, -.12]], .62], [[[.04, .12], [.52, .12], [.52, -.12], [.04, -.12]], .66]];
 A.frame = () => { const was = A.look, v = { s: 1000, p: .86, q: .15, d: 1.25, a: .16, x: 0, y: 0, m: .75, n: 0 }, [area, share] = VIEWS[near]; A.look = v; const P = area.map(([x, y]) => A.project([x, y, .08])); A.look = was; const [x0, x1, y0, y1] = [0, 1].flatMap(k => [Math.min(...P.map(p => p[k])), Math.max(...P.map(p => p[k]))]), k = Math.min(.92 * A.W / (x1 - x0), share * A.H / (y1 - y0)); return { ...v, s: 1000 * k, big: 32 * k, x: A.W / 2 - k * (x0 + x1) / 2, y: A.H * .56 - k * (y0 + y1) / 2 }; };
 // scripts: [seconds, touch]; blossoms with them, so that the hands know what comes
 const p = (t, s, x = 0) => [t, ['p', s, .6, x, 0]], blossom = (t, s, more = {}) => ({ t, lane: s, notes: [{ s, t }], state: '', ...more });
@@ -21,6 +21,8 @@ const DO = {
   pull: { len: 4, b: [blossom(1.2, 8, { pull: { s: 8, down: -1, rise: .3, end: 1.5 } })], e: [p(1.2, 8), [1.5, ['b', 8, -1, .12, 0]], [2.7, ['b', 8, 0, .1, 0]]] },
   slide: { len: 4, b: [blossom(1, 12, { slide: { s: 12, to: 0, dir: -1, strings: [], end: .9 } })], e: Array.from({ length: 13 }, (_, i) => p(1 + .07 * i, 12 - i)) },
   scrape: { len: 3, b: [blossom(1, 3, { rub: { s: 3, end: .3 } })], e: [[1, ['r', 3, .6, 0]], [1.01, ['r', 4, .6, 0]]] },
+  leaps: { len: 5.4, b: [9, 4, 9, 4, 10, 5, 10, 5, 7, 6, 5].map((s, i) => blossom(1 + .32 * i, s)), e: [9, 4, 9, 4, 10, 5, 10, 5, 7, 6, 5].map((s, i) => p(1 + .32 * i, s)) },      // thumb and middle finger in turn
+  bells: { len: 6, b: [6, 7, 6, 7, 6, 9, 6, 8, 10].map((s, i) => blossom(1.2 + .34 * i, s, { bell: true })), e: [6, 7, 6, 7, 6, 9, 6, 8, 10].map((s, i) => p(1.2 + .34 * i, s, .5)) },      // harmonics too close in time for the whole hand
   harmonic: { len: 4, b: [blossom(1.2, 6, { bell: true }), blossom(2.6, 8, { bell: true })], e: [p(1.2, 6, .5), p(2.6, 8, .5)] },
 };
 let list = (ask.get('do') ?? Object.keys(DO).join()).split(',').filter(k => DO[k]), at = 0, t = 0, next = 0, clock = 0, last = 0, fixed = null, key = {}, bare = ask.has('bare'), body = ask.has('body');
