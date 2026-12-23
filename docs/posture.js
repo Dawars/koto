@@ -32,9 +32,9 @@ export function createPosture({ style = 'square' } = {}) {
   // Where the wrist would have to bend too far, the elbow moves outwards instead.
   const arm = (body, W, isLeft) => { let best = null, least = 1e9; for (const wide of [.45, .8, 1.3, 2.2]) { const q = held(body, W, isLeft, wide), cost = beyond(q) + .06 * (wide - .45); if (cost < least) { least = cost; best = q; } if (!beyond(q)) break; } return best; };
   return { trunk, arm, over: beyond, get load() { return load; }, set load(v) { load = v; },
-    // Turns a hand no further than its wrist needs. frame(r): the hand turned by r (axis times angle); other: the other wrist. Gives r.
-    ease(frame, isLeft, other) {
-      const miss = r => { const W = frame(r), q = arm(isLeft ? trunk(other, W[0]) : trunk(W[0], other), W, isLeft); return [...['bent', 'leans', 'turned'].map(k => over(q[k], EASY[k])), .22 * r[0], .22 * r[1], .22 * r[2]]; };
+    // Turns a hand no further than its wrist needs. frame(r): the hand turned by r (axis times angle); stiff: how unwillingly about each axis; other: the other wrist. Gives r.
+    ease(frame, isLeft, other, stiff = [.22, .22, .22]) {
+      const miss = r => { const W = frame(r), q = arm(isLeft ? trunk(other, W[0]) : trunk(W[0], other), W, isLeft); return [...['bent', 'leans', 'turned'].map(k => over(q[k], EASY[k])), ...r.map((v, i) => stiff[i] * v)]; };
       let r = [0, 0, 0], e = miss(r); if (Math.max(...e.map(Math.abs)) < .01) return r;
       for (let n = 0; n < 4; n++) { const J = r.map((_, i) => { const q = [...r]; q[i] += .02; return miss(q).map((v, k) => (v - e[k]) / .02); }), A = J.map((p, i) => J.map((q, j) => p.reduce((s, v, k) => s + v * q[k], 0) + (i === j ? .02 : 0))), b = J.map(p => p.reduce((s, v, k) => s + v * e[k], 0)), d = cross(A[1], A[2]), det = dot(A[0], d) || 1e-9, inv = [d, cross(A[2], A[0]), cross(A[0], A[1])]; const by = [0, 1, 2].map(i => clamp(-(inv[0][i] * b[0] + inv[1][i] * b[1] + inv[2][i] * b[2]) / det, -.35, .35)); r = add(r, by); e = miss(r); }
       const a = len(r); return a > 1 ? r.map(v => v / a) : r;
