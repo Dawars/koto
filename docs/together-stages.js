@@ -1,7 +1,7 @@
 // The big screen of "Together" as one stage, seen from the players' side: their kotos lie next to each other, and beyond them sits the audience. Three settings: a Japanese concert hall, a summer festival (matsuri) and a Zen garden.
 // Each player has a colour. Their petals, their part of the audience and what the setting does for a long run (a spotlight, fireworks, cranes) are theirs alone, so everybody in the room sees who is playing well.
 // Only together.js loads this file. It adds scenes of its own to looks.js: the kotos have no sky there, only what opens above each one, because the backdrop is shared.
-import { SCENES, PALE } from './looks.js'; import { OPEN } from './scenery.js'; import { sheet } from './together-prints.js'; import { figure, COATS } from './together-crowd.js';
+import { SCENES, PALE } from './looks.js'; import { OPEN } from './scenery.js'; import { SKINS, FREE_SKIN } from './skins.js'; import { sheet } from './together-prints.js'; import { figure, COATS } from './together-crowd.js';
 export const SETTINGS = ['hall', 'matsuri', 'garden'];
 // main: fans and light. mid, light: petals. deep: the mat under the koto
 export const COLOURS = [
@@ -15,7 +15,7 @@ const KOTOS = {
   matsuri: [{ wood: 'red', art: 'fuji', ji: 'white', cord: 'gold' }, { wood: 'indigo', art: 'waves', ji: 'white', cord: 'sky' }, { wood: 'gold', art: 'koi', ji: 'gold', cord: 'gold' }, { wood: 'swirl', art: 'arrows', ji: 'white', cord: 'cream' }],
   garden: [{ wood: 'flat', art: 'maple', ji: 'white', cord: 'cream' }, { wood: 'swirl', art: 'wisteria', ji: 'black', cord: 'cream' }, { wood: 'lacquer', art: 'pine', ji: 'white', cord: 'cream' }, { wood: 'red', art: 'moon', ji: 'black', cord: 'cream' }],
 };
-const AIR = { hall: { air: [1, .62, .34], lamp: [1, .80, .50] }, matsuri: { air: [.62, .34, .62], lamp: [1, .55, .22] }, garden: { air: [.86, .92, .84], lamp: [1, .94, .78] } };
+const LIGHT = { air: [.27, .28, .30], lamp: [.85, .75, .60] };      // the light on the kotos, the same in every setting, so that the place does not change their colours; the place itself is mirrored by together-world.js
 const rose = (g, k, stamps) => g.drawImage(stamps.plain, -k * 1.25, -k * 1.25, 2.5 * k, 2.5 * k);
 // ---- what opens above a koto ---- lanterns on a rope, or blossoms on a branch. They are the player's own: as many as they have caught.
 function rope(c, W, H, rnd, buds) {
@@ -29,9 +29,11 @@ function branch(c, W, H, rnd, buds) {
   const limb = (x, y, dx, dy, w, n) => { for (let i = 0; i < n; i++) { const X = x + dx, Y = y + dy + (rnd() - .5) * 12 * u; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo((x + X) / 2, (y + Y) / 2 + (rnd() - .5) * 12 * u, X, Y); c.stroke(); for (let k = 0; k < 2; k++) buds.push([x + dx * rnd(), Math.max(8, y + dy * .5 + (rnd() - .5) * 30 * u), (8 + rnd() * 6) * u, rnd() * 7]); if (w > 3 * u && i % 2) limb(X, Y, dx * .5, (.15 + rnd() * .5) * 26 * u, w * .45, 2); x = X; y = Y; w *= .84; } };
   limb(W * .98, -6, -W / 9.5, H * .012, 12 * u, 8); for (const [x, y, r] of buds) { c.fillStyle = '#b8506a'; c.beginPath(); c.ellipse(x, y, r * .3, r * .42, .3, 0, 7); c.fill(); }
 }
+// What a koto wears: always its player's own, the same in every setting, and never anything of the setting. Who has not told theirs has the one everybody starts with. Only a koto nobody sits at gets one of the setting's. drawn: has the player's own picture come?
+export const suitOf = (player, look, drawn) => { const s = player?.skin; return !player ? look : !s || !Object.keys(FREE_SKIN).every(k => Object.hasOwn(SKINS[k], s[k])) ? FREE_SKIN : s.art === 'own' && !drawn ? { ...s, art: 'none' } : s; };
 // The scene and the koto of player i. place: a name for where they sit. span: over which part of their picture the lanterns hang; none in the front row, where they would hang in front of the row behind.
 export function dressing(setting, i, place = `${i}`, span = [0, 1]) {
-  const name = `${setting}-${place}`, p = colourOf(i), garden = setting === 'garden'; SCENES[name] = { ...AIR[setting], back: (c, W, H, rnd, buds) => { if (!span) return; const mine = [], x = span[0] * W; c.save(); c.translate(x, 0); (garden ? branch : rope)(c, (span[1] - span[0]) * W, H, rnd, mine); c.restore(); for (const [a, ...b] of mine) buds.push([a + x, ...b]); }, open: garden ? rose : OPEN.lit, note: SCENES.sakura.note, flake: [p.mid, PALE, 8, 5], storm: ['#ffffff', p.light, p.mid, p.main], ink: SCENES.sakura.ink };
+  const name = `${setting}-${place}`, p = colourOf(i), garden = setting === 'garden'; SCENES[name] = { ...LIGHT, back: (c, W, H, rnd, buds) => { if (!span) return; const mine = [], x = span[0] * W; c.save(); c.translate(x, 0); (garden ? branch : rope)(c, (span[1] - span[0]) * W, H, rnd, mine); c.restore(); for (const [a, ...b] of mine) buds.push([a + x, ...b]); }, open: garden ? rose : OPEN.lit, note: SCENES.sakura.note, flake: [p.mid, PALE, 8, 5], storm: ['#ffffff', p.light, p.mid, p.main], ink: SCENES.sakura.ink };
   return { scene: name, koto: KOTOS[setting][i % 4], colour: p };
 }
 
