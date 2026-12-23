@@ -85,6 +85,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Player feedback: Japanese figures that cheer along as the run grows, like in Taiko no Tatsujin, with clouds (plan, section 6). The petal storm is built, with its test scenes "Long runs"; it still has to be tried on a phone
 - [x] "Play together": replace the 3D people in the audience, who looked too much like the figures of a well-known game maker. They are now flat figures in the manner of woodblock prints (`docs/together-crowd.js`)
 - [ ] The small cheering friends behind the koto (`docs/cheers.js`; no longer on the big screen of "Play together", but on the phones and when playing alone): check whether they too look like the figures of a well-known game maker
+- [ ] Idea, "Play together" with paid content (no payments, paid songs or bar trial exist yet): what one has bought, the whole room can play. If the bar or at least one player in the room has bought a song or other paid content, everybody there can play it for as long as the buyer is in the room. So a bar whose trial has run out can still play the songs its guests have bought
+  - Open: what happens when the buyer leaves or loses the connection in the middle of a song (finish the song?), and how a phone proves a purchase to the room, as the big screen is the host and there is no server of ours
 - [ ] Special sounds in certain songs at their points of highest tension, for example a roar (plan, section 6)
 - [ ] A gust along a slide that was played well, and a gust that blows the clouds away after a song with 85% in bloom (plan, section 6)
 - [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)
