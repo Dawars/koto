@@ -2,13 +2,14 @@
 
 As of 2026-12-23. Code read: `docs/` on branch `claude/mobile-quality-034d6d` (the game) and `claude/concert-lan-ded967` at 7e5111f (the "Together" big screen).
 
-**In short:** only the moving glow of the live 3D koto really needs WebGPU (a compute pass over all 718 resonance shapes). Everything else that is drawn in 3D today uses WebGL 2. None of it uses WebGL 1, though most of it could: the still koto, the falling bridges and picks, and a simple version of the Together hall. Without WebGL 2 the game falls back to flat 2D canvas pictures. Those work everywhere, but cost a lot of pixel drawing on weak graphics chips.
+**In short:** the only thing that really uses WebGPU's extra power is the live glow of the koto: a compute pass that, every frame, adds up the shapes of the resonances sounding just then (up to all 718) at each of the body's 8252 points. In the game the koto itself stands still: that pass only colours it. The body moves only in the lab's 3D view. Everything else that is drawn in 3D today uses WebGL 2. None of it uses WebGL 1, though most of it could: the still koto, the falling bridges and picks, and a simple version of the Together hall. Without WebGL 2 the game falls back to flat 2D canvas pictures. Those work everywhere, but cost a lot of pixel drawing on weak graphics chips.
 
 ## The pictures today
 
 | Picture | File | Uses now | Without it |
 |---|---|---|---|
-| Live 3D koto with moving glow ("High quality") | `body-view.js` | WebGPU: compute shader, storage buffers, depth compare | still koto |
+| Live 3D koto with the live colour glow ("High quality") | `body-view.js`, `rigid: true` | WebGPU: compute shader, storage buffers, depth compare. The koto is drawn once and kept; each frame only the glow is laid over it | still koto |
+| The lab's 3D view: the body moves and glows | `body-view.js` (`foldView`, lab page) | WebGPU, as above, and the pass also moves the mesh | no 3D view |
 | Still 3D koto, simple glow ("Optimized") | `still-view.js` | WebGL 2, drawn once when the camera, a bridge or the look changes | flat koto |
 | Flat koto, bridges from plain faces ("Minimal") | `game-stage.js`, `ji-draw.js` | 2D canvas | always works |
 | Falling bridges and picks | `loose.js` | WebGL 2 with depth (hidden behind the koto); 2D faces without it | 2D faces |
@@ -22,7 +23,8 @@ The order of fallback for the koto is in `game-stage.js` `start3d()`: WebGPU liv
 
 | Feature | Uses now | Least it could need | Why |
 |---|---|---|---|
-| Moving glow: every resonance's shape moves the body's points each frame | WebGPU compute (718 shapes × points, signed bytes in a storage buffer) | WebGL 2 (integer textures and `texelFetch` in the vertex shader, or transform feedback) | WebGL 1 has no integer textures or `texelFetch`. Float textures in the vertex shader are an optional extension, and a TV chip would be far too slow anyway |
+| Live colour glow (game): how much each range moves each point | WebGPU compute over 718 shapes × 8252 points (5.9 million signed bytes, 18 MB). Only resonances loud enough are summed | WebGL 2: the same sums in a fragment pass into a small texture (8252 points × 5 ranges, one amplitude each), read by the glow pass with `texelFetch` | WebGL 1 can do it too, with vertex texture reads (optional, though most chips have them), loops with a fixed upper bound, and 8-bit textures in place of signed ones. Precision is often only medium. The real limit is speed: up to 5.9 million texture reads a frame, too much for a TV chip. Summing only the 30–60 loudest resonances, or doing it 15 times a second, would fit |
+| Moving mesh (lab only) | Same pass, the 3D movement as well | WebGL 2, as above, with a float texture of positions | WebGL 1 only with float textures in the vertex shader; not worth it for the lab |
 | Lacquer gloss and glittering gold dust (moving light) | WebGPU | WebGL 2; WebGL 1 with care | The shader is long; `lacquer.js` already turns the WGSL into GLSL 300 es for the still koto. GLSL 100 lacks `flat`, integer maths and loops of unknown length |
 | Lacquer and gold dust, light standing still | WebGL 2 (still koto) | WebGL 1 | A one-off picture: speed matters little |
 | Paulownia grain, wood light, bridges, string ends | WebGL 2 (still koto) | WebGL 1 | Ordinary shading; the vertex array object is the only WebGL 2 call (`OES_vertex_array_object`, or bind each draw) |
