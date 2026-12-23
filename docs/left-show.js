@@ -40,7 +40,7 @@ export function showHands(o, A, { ms, gap, ring, font, calm, hands = [], signs: 
   });
   for (const h of hands) {
     if (h.on || h.ready) once(h.id ?? `s${h.s}`, h.up ?? h.kind, h.kind, h.s, h.x, h.y);
-    if (h.swipe) { const d = calm ? 5 : 10 * (ms / 700 % 1), far = h.x + FINGER + 12, push = h.kind === 'push', p = push ? (a, b) => [far + 10 + b, h.y - 13 + d + a] : (a, b) => [far + d + a, h.y + b];      /* the arrow of the swipe that is asked for: down for a push, right for a pull */ o.lineCap = o.lineJoin = 'round'; for (const [c, w] of [[COLOUR[h.kind].line, 9], [COLOUR[h.kind].fill, 5]]) { o.strokeStyle = c; o.lineWidth = w; o.beginPath(); o.moveTo(...p(0, 0)); o.lineTo(...p(26, 0)); o.moveTo(...p(16, -10)); o.lineTo(...p(26, 0)); o.lineTo(...p(16, 10)); o.stroke(); } }
+    if (h.swipe) { const d = calm ? 5 : 10 * (ms / 700 % 1), far = h.x + FINGER + 12, push = h.kind === 'push', y = Math.min(h.y, (A.H ?? 1e9) - 26) /* the whole arrow stays in the picture */, p = push ? (a, b) => [far + 10 + b, y - 13 + d + a] : (a, b) => [far + d + a, h.y + b];      /* the arrow of the swipe that is asked for: down for a push, right for a pull */ o.lineCap = o.lineJoin = 'round'; for (const [c, w] of [[COLOUR[h.kind].line, 9], [COLOUR[h.kind].fill, 5]]) { o.strokeStyle = c; o.lineWidth = w; o.beginPath(); o.moveTo(...p(0, 0)); o.lineTo(...p(26, 0)); o.moveTo(...p(16, -10)); o.lineTo(...p(26, 0)); o.lineTo(...p(16, 10)); o.stroke(); } }
   }
   for (const key of shown.keys()) if (!seen.has(key)) shown.delete(key);
   signs = signs.filter(q => ms - q.t < LIFE); o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round'; o.font = `800 ${SIZE}px ${font}`;

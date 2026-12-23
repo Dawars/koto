@@ -3,12 +3,13 @@ import { meshFile } from './sound.js';
 export function secondKoto(sound, { params, volume }) {
   let node = null, ready = null, here = null, there = null; const q = { get node() { return node; } };
   q.begin = lengths => ready ??= new Promise(ok => {
-    const c = sound.ctx; node = new AudioWorkletNode(c, 'koto', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { lengths, body: meshFile ? 'mesh' : 'sketch', mesh: meshFile } });
+    if (sound.node.app) { node = sound.node.second(lengths, meshFile ? 'mesh' : 'sketch'); ok(); }      // in the iPhone app: from the app's own sound thread, as the first
+    else { const c = sound.ctx; node = new AudioWorkletNode(c, 'koto', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { lengths, body: meshFile ? 'mesh' : 'sketch', mesh: meshFile } });
     here = new StereoPannerNode(c); there = new StereoPannerNode(c); sound.node.disconnect(); sound.node.connect(here).connect(sound.bus); node.connect(there).connect(sound.bus);
-    node.port.onmessage = () => { node.port.onmessage = null; ok(); };                    // its first message: it is built and running
+    node.port.onmessage = () => { node.port.onmessage = null; ok(); }; }                  // its first message: it is built and running
     q.later({ type: 'set', params: params() }); q.later({ type: 'volume', value: volume() });
   });
   q.later = m => { node?.port.postMessage(m); };
-  q.apart = on => { if (node) { here.pan.value = on ? -0.35 : 0; there.pan.value = 0.35; } };      // sit the two kotos side by side
+  q.apart = on => { if (!node) return; if (node.app) { sound.node.port.postMessage({ type: 'pan', value: on ? -0.35 : 0 }); q.later({ type: 'pan', value: 0.35 }); } else { here.pan.value = on ? -0.35 : 0; there.pan.value = 0.35; } };      // sit the two kotos side by side
   return q;
 }

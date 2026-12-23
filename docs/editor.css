@@ -1,0 +1,24 @@
+.editor { padding-top: 14px; } .editor header { margin-bottom: 8px; }
+.ed-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; } .ed-gap { flex: 1; } .ed-row .file { margin: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; min-height: 36px; align-items: center; font-size: .94rem; } .ed-row .file:hover { border-color: var(--soft); } .ed-row .check { margin: 0; }
+.ed-seg { display: flex; width: fit-content; margin: 0; padding: 0; min-width: 0; background: var(--sheet); } .ed-seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ed-seg span { padding: 6px 12px; white-space: nowrap; }
+.ed-clock { font-variant-numeric: tabular-nums; min-width: 9.5em; font-size: .94rem; }
+.ed-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; } .ed-stage { min-width: 0; } .ed-side { display: grid; gap: 16px; min-width: 0; } .ed-song { grid-column: 1 / -1; }
+#over { height: 44px; border-radius: var(--radius) var(--radius) 0 0; background: #33211a; cursor: grab; touch-action: none; }
+#roll { height: 500px; border-radius: 0 0 var(--radius) var(--radius); background: #4a2f1d; touch-action: pan-y; cursor: default; } #roll:focus-visible { outline-offset: -2px; outline-color: #ffd45e; }
+.ed-stage .hint { margin: 8px 0; max-width: none; min-height: 3em; }
+.ed-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .88rem; color: var(--soft); } .ed-legend li { display: inline-flex; align-items: center; gap: 6px; } .ed-legend canvas { width: 26px; height: 22px; border-radius: 4px; background: #4a2f1d; }
+.ed-f { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 8px 10px; align-items: center; font-size: .92rem; margin: 0 0 10px; } .ed-f > label, .ed-f > .l { color: var(--soft); }
+.ed-f input[type=number], .ed-f input[type=text], .ed-song input[type=text], .ed-song input[type=number] { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 5px 8px; min-height: 36px; min-width: 0; width: 100%; } .ed-f select { width: 100%; min-width: 0; }
+.ed-two { display: flex; gap: 8px; align-items: center; } .ed-two span { white-space: nowrap; color: var(--soft); } .ed-two output { min-width: 5.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.ed-techs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; } .ed-techs button { padding: 4px 2px; font-size: .84rem; line-height: 1.2; display: grid; justify-items: center; gap: 2px; min-height: 52px; } .ed-techs i { font-style: normal; font-weight: 700; font-size: 1.05rem; } .ed-techs button[aria-pressed=true], .ed-from button[aria-pressed=true] { border-color: var(--indigo); box-shadow: inset 0 0 0 1px var(--indigo); background: #fff; }
+.ed-from { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .ed-from button { padding: 5px 4px; font-size: .86rem; }
+#curve { height: 120px; background: #4a2f1d; border-radius: var(--radius); touch-action: none; margin: 4px 0 6px; } .ed-side p { font-size: .88rem; margin: 0 0 10px; }
+.ed-go { display: flex; flex-wrap: wrap; gap: 8px; }
+.ed-slips { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; } .ed-slips button { width: 100%; text-align: left; font-size: .88rem; } .ed-slips .bad { border-color: var(--rust); }
+.ed-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 32px; } .ed-tuning { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; } .ed-tuning label { display: grid; gap: 2px; font-size: .84rem; color: var(--soft); } .ed-tuning select { padding: 4px 6px; width: 100%; }
+.editor button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 960px) { .ed-main { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse) { .editor button, .editor select, .editor a.button, .editor .file, .ed-seg span { min-height: 44px; } .ed-seg span { padding-top: 11px; } }
+.ed-levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .9rem; } .ed-levels li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 0 8px; } .ed-levels span + span { grid-column: 2; color: var(--soft); }
+#problems { margin-top: 12px; } @media (max-width: 560px) { .editor .tools { gap: 6px; } .editor .tools a.button, .ed-row button, .ed-row .file { padding: 5px 9px; font-size: .88rem; } .ed-row { gap: 6px 8px; margin-bottom: 8px; } }
+.ed-two input[type=number] { appearance: textfield; -moz-appearance: textfield; padding: 5px 6px; } .ed-two input[type=number]::-webkit-inner-spin-button { display: none; }

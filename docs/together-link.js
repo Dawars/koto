@@ -1,0 +1,57 @@
+// How a phone and the big screen find each other and talk (together.html). There is no server: the page on the big screen is the host, and each phone has a WebRTC data channel straight to it, over the Wi-Fi.
+// Only the introduction needs a place that both can reach, as two browsers cannot call each other by address: one message there (the offer) and one back (the answer). That place is BROKER, the free one of the PeerJS project. It sees a room's number and how the two devices can be reached, never names, notes or taps: those go through the encrypted channel.
+// On this computer alone (localhost) tabs of one browser introduce each other by BroadcastChannel, so tests and development reach nobody outside; ?meet=net asks for the broker there too.
+export const BROKER = 'wss://0.peerjs.com/peerjs', PLACE = 'd4c1e09b7a52-', LONGEST = 8192, HELPER = [{ urls: 'stun:stun.cloudflare.com:3478' }], GATHER = 1500, WAIT = 7000, BEHIND = 1 << 20, CALLS = 12;
+// PLACE: comes before the room's code, so that no other page's rooms get in the way. LONGEST: characters in a message from a phone. HELPER: tells a device its address outside the Wi-Fi; asked only when the two did not find each other inside it (some browsers and routers do not pass on the .local names by which they do). GATHER, WAIT: ms for one's own addresses, and for the channel to open. CALLS: phones that may be on their way in at the same moment.
+const word = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+const local = () => typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&](meet=net\b|at=)/.test(location.search);
+// ---- the place to meet ---- on(what, from, data): a message came. what: OFFER, ANSWER, or EXPIRE (nobody has that number). state('open' | 'lost' | 'taken')
+function near(id, { on, state }) {
+  const c = new BroadcastChannel('koto-together'); c.onmessage = ({ data: m }) => { if (m.dst === id) on(m.type, m.src, m.payload); }; const t = setTimeout(() => state('open'), 0); return { send: (type, dst, payload) => c.postMessage({ type, src: id, dst, payload }), close() { clearTimeout(t); c.close(); } };
+}
+// The broker hangs up on messages that do not have the form of its own protocol, so ours are put into it here: n is their connectionId, and wide goes as metadata.
+const packed = (type, m) => ({ sdp: { type: type.toLowerCase(), sdp: m.sdp }, type: 'data', connectionId: `dc_${m.n}`, ...(type === 'OFFER' ? { label: `dc_${m.n}`, reliable: true, serialization: 'json', metadata: { wide: !!m.wide } } : {}) }), unpacked = p => p && typeof p === 'object' ? { sdp: p.sdp?.sdp, n: String(p.connectionId ?? '').slice(3), wide: p.metadata?.wide === true } : null;
+export function far(id, { on, state, token = word(), Socket = WebSocket, again = true }) {
+  let ws, beat, retry, over = false, tries = 0;
+  const go = () => {
+    ws = new Socket(`${BROKER}?key=peerjs&id=${encodeURIComponent(id)}&token=${token}&version=1.5.4`); const mine = ws, lost = () => { if (mine !== ws) return; ws = null; clearInterval(beat); if (over) return; state('lost'); if (again) retry = setTimeout(go, Math.min(15000, 1000 * 2 ** tries++)); };
+    mine.onmessage = ({ data }) => { let m; try { m = JSON.parse(data); } catch { return; } if (m?.type === 'OPEN') { tries = 0; clearInterval(beat); beat = setInterval(() => mine.readyState === 1 && mine.send('{"type":"HEARTBEAT"}'), 5000); state('open'); } else if (m?.type === 'ID-TAKEN') { over = true; mine.close(); state('taken'); } else if (typeof m?.src === 'string') on(m.type, m.src, unpacked(m.payload)); }; mine.onclose = mine.onerror = lost;
+  }; go();
+  return { send(type, dst, payload) { if (ws?.readyState === 1) ws.send(JSON.stringify({ type, dst, payload: packed(type, payload) })); }, close() { over = true; clearInterval(beat); clearTimeout(retry); ws?.close(); } };
+}
+const meet = (id, o) => local() ? near(id, o) : far(id, o);
+// ---- the channel ----
+// All of a device's addresses go in one message, so one there and one back are enough.
+const gathered = pc => new Promise(done => { const end = () => { clearTimeout(t); done(pc.localDescription.sdp); }, t = setTimeout(end, GATHER); if (pc.iceGatheringState === 'complete') end(); else pc.addEventListener('icegatheringstatechange', () => pc.iceGatheringState === 'complete' && end()); });
+// What the rest of the program sees of a connection: send(text), close(), open. onmessage and onclose may be set later; what comes before that waits.
+function wire(pc, ch) {
+  let done = false, hear = null, end = null; const early = [];
+  const over = () => { if (done) return; done = true; end?.(); setTimeout(() => pc.close(), 200); };      // a last word ("room full") still has to leave
+  ch.onmessage = ({ data }) => { if (done) return; if (typeof data !== 'string') return over(); hear ? hear(data) : early.length < 50 && early.push(data); }; ch.onclose = ch.onerror = over; pc.addEventListener('connectionstatechange', () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') over(); });
+  return { get open() { return !done; }, send(s) { if (done || ch.readyState !== 'open') return; if (ch.bufferedAmount > BEHIND) return over(); try { ch.send(s); } catch { over(); } }, close: over, set onmessage(f) { hear = f; early.splice(0).forEach(s => f(s)); }, set onclose(f) { end = f; if (done) f(); } };
+}
+const opened = (pc, ch, ms) => new Promise((yes, no) => { const t = setTimeout(() => no(new Error('time')), ms); if (ch.readyState === 'open') { clearTimeout(t); return yes(); } ch.addEventListener('open', () => { clearTimeout(t); yes(); }); pc.addEventListener('connectionstatechange', () => { if (pc.connectionState === 'failed') { clearTimeout(t); no(new Error('failed')); } }); });
+// ---- the big screen ---- Opens the room and waits for phones. onlink(link): a phone is connected. state: as above.
+export function host(code, { token, onlink, state }) {
+  const calls = new Set();
+  const place = meet(PLACE + code, { token, state, async on(type, src, m) {
+    if (type !== 'OFFER' || typeof m?.sdp !== 'string' || m.sdp.length > 20000 || typeof m.n !== 'string' || calls.size >= CALLS) return; const pc = new RTCPeerConnection({ iceServers: m.wide ? HELPER : [] }); calls.add(pc);
+    try { const ch = new Promise(yes => { pc.ondatachannel = e => yes(e.channel); }), late = new Promise((_, no) => setTimeout(() => no(new Error('time')), WAIT + GATHER)); late.catch(() => {}); await pc.setRemoteDescription({ type: 'offer', sdp: m.sdp }); await pc.setLocalDescription(await pc.createAnswer()); place.send('ANSWER', src, { sdp: await gathered(pc), n: m.n }); const c = await Promise.race([ch, late]), link = wire(pc, c); await opened(pc, c, WAIT); onlink(link); }
+    catch { pc.close(); } finally { calls.delete(pc); }
+  } }); return { close: () => place.close() };
+}
+// ---- the phone ---- Resolves to a link, or fails with an Error whose message says why: 'code' (no such room), 'net' (the meeting place cannot be reached), 'far' (they met, but have no way to each other), 'wall' (this browser lets no page connect directly: Vanadium on GrapheneOS as it comes, and others with WebRTC restricted; it then offers no address, and no screen could ever answer).
+// It tries inside the Wi-Fi first. If that has not worked after HEAD ms, a second try with the helper runs beside it, and the first of the two that is open counts.
+export const HEAD = 1200, REPLY = 3500;      // REPLY: ms within which the big screen has answered, if there is one
+export async function call(code) {
+  let tell = () => {}; const waits = new Map(), ready = new Promise((yes, no) => { const t = setTimeout(() => no(new Error('net')), WAIT); tell = s => { clearTimeout(t); s === 'open' ? yes() : no(new Error('net')); }; });
+  const place = meet('p' + word(), { again: false, state: s => tell(s), on(type, src, m) { if (type === 'EXPIRE') for (const w of waits.values()) w.no(new Error('code')); else if (type === 'ANSWER' && src === PLACE + code && typeof m?.sdp === 'string') waits.get(m.n)?.yes(m.sdp); } });
+  let won = false, met = false; const tries = []; const once = async wide => {
+    const pc = new RTCPeerConnection({ iceServers: wide ? HELPER : [] }), ch = pc.createDataChannel('koto'), n = word(), link = wire(pc, ch); tries.push(pc);
+    try {
+      await pc.setLocalDescription(await pc.createOffer()); const sdp = await gathered(pc); if (!/^a=candidate:\S+ \d+ udp /im.test(sdp)) throw new Error('wall'); const answer = new Promise((yes, no) => { const t = setTimeout(() => no(new Error('code')), REPLY); waits.set(n, { yes: v => { clearTimeout(t); yes(v); }, no: e => { clearTimeout(t); no(e); } }); }); if (won) throw new Error('late');
+      place.send('OFFER', PLACE + code, { sdp, n, wide }); await pc.setRemoteDescription({ type: 'answer', sdp: await answer }); met = true; await opened(pc, ch, WAIT); if (won) throw new Error('late'); won = true; for (const q of tries) if (q !== pc) q.close(); return link;
+    } catch (e) { pc.close(); throw e; }
+  };
+  try { await ready; let t; const later = new Promise((yes, no) => { t = setTimeout(() => won ? no(new Error('late')) : once(true).then(yes, no), HEAD); }), first = once(false); try { return await Promise.any([first, later]); } catch (e) { const all = (e.errors ?? []).map(q => q.message); throw new Error(met ? 'far' : all.includes('code') ? 'code' : all.length && all.every(w => w === 'wall') ? 'wall' : 'far'); } finally { clearTimeout(t); } } finally { place.close(); }
+}

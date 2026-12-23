@@ -8,6 +8,7 @@ export const GROUPS = [
   { id: 'levels', name: 'Levels you added', keys: ['game-levels'], prefix: [] },
   { id: 'settings', name: 'Settings', keys: ['game-lang', 'game-one', 'game-eyes', 'game-demo', 'game-mishaps', 'game-friends', 'game-figures', 'game-saver', 'game-save', 'game-calm', 'game-large', 'game-volume', 'game-lag', 'game-midi', 'game-keys', 'game-graphics', 'game-sound', 'game-details', 'game-open', 'game-data'], prefix: [] },
   { id: 'look', name: 'Your koto', keys: ['koto-wood', 'koto-art', 'koto-ji', 'koto-cord', 'koto-own', 'koto-scene'], prefix: [] },
+  { id: 'songs', name: 'Songs from the editor', keys: ['koto-songs'], prefix: [] },
   { id: 'lab', name: 'Koto lab and room', keys: ['koto', 'ji', 'vib', 'room', 'room-own'], prefix: [] },
   { id: 'visit', name: 'Until this tab is closed', keys: ['game-result', 'game-tuned'], prefix: [] },      // not in localStorage but in sessionStorage: the last result page and the tuning of the koto, so that a refresh brings them back
 ];

@@ -83,8 +83,8 @@ export class KotoEngine {
   // plucks: only the landing sounds, a soft tap in which both halves of the string ring, an octave higher when it is the middle. A pluck meanwhile gives a harmonic.
   land(s, speed = TIP.speed, { at = 0.5 + TIP.off / this.L[s], time = 0, hard = TIP.hard, drag = TIP.drag, mute = false } = {}) {
     if (this.down[s]) return; if (!this.tips[s]) this.tipped++;
-    if (mute) this.still(s); else this.rest(s, 0.5, 0.15);      // it stops a string that still rings: all of it, or all but the octave
-    this.tips[s] = { at: Math.min(0.8, Math.max(0.15, at)), v: speed, deep: 0, hard, drag, left: time ? Math.round(time * this.fs) : -1 }; this.asleep = false; this.quiet = 0;
+    this.rest(s, 0.5, 0.15);      // it stops a string that still rings, all but the octave
+    this.tips[s] = { at: Math.min(0.8, Math.max(0.15, at)), v: speed, deep: 0, hard, drag, left: time ? Math.round(time * this.fs) : -1 }; this.asleep = false; this.quiet = 0; if (mute) this.still(s);      // mute: the octave as well
   }
   lift(s) { const h = this.tips[s]; if (h) h.left = 0; }
   // A hand rests on string s and stops it, like the finger of a harmonic, but at a spot where none of the strong partials stands still.

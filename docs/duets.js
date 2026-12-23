@@ -1,17 +1,19 @@
-// Concert pieces for two kotos: our own arrangements of old tunes, loaded after the menu works (play.js), so the first page stays small.
+// The songs that come after the menu works (play.js), so that the first page stays small: concert pieces for two kotos, our own arrangements of old tunes, and two pieces of the piece player.
 // Koto 1 is the player's part. Koto 2 accompanies on a second instrument with its own tuning (partner, at the end of this file).
 // Every note here was written for this game from the bare tunes; no arrangement, recording or score of anyone else was used.
-import { SONGS, TUNE, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js';
+import { SONGS, TUNE, FLOORS, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { feel } from './feel.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js'; import { express } from './expression.js'; import { CLASSICS } from './classics.js';
 // ---- how a part is written ----
 // Bars are separated by |, notes by commas: "F#4 .5" is a note of half a beat, "r 1" a rest, "s1 2" string 1 whatever it is tuned to.
 // "B3+B4 1" two strings at once. "B4° 1" a harmonic. "F4^1 2" a push (押): plucked, then pressed up one half tone half way through ("F4^1@.5 2": after half a beat; "F#4^1@1 1 3": the pushed note is held for three beats, into the next bar). "F#4v1 1" a pull (ヒ): it sinks one half tone and comes back.
+// "G3/D4/D5 1" a rolled chord: the last note falls on the beat and is the player's, the others run up to it just before and are always the koto's. "B4- .25" a soft stroke, as a back-stroke after the same note is (すくい爪).
+// "A4^1~ 2" a push that is let go again before the note ends. "A4t1 1" a quick touch of the left hand right after the pluck (突き色): the note jumps up a half tone and falls back. "G4w 3" the left hand sways a long note (ゆり). These two are done by the koto, the player only plucks.
 // "*B4 4" a tremolo of four beats, "*F#4+B4 4" one on two strings. ">13-1 2" a slide from string 13 to string 1. "~G3 4 4" four scrapes spread over four beats.
 // A note ending in _ is accompaniment inside the part (soft, and never the one a long press holds; where two strings have its pitch it takes the far one, so the tune keeps its own), one ending in ! is stressed.
 // Levels, koto 1 only: a plain word is played on every level. "n:" before it: from Normal on. "f:" only on Every note. Below that the koto plays the note by itself, so the piece always sounds whole (`koto` on the note, read by chart in game-core.js).
 // A part may be several lines that sound together, each with the same number of beats.
-const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1), KOTO = ['', 'easy', 'easynormal'];
-const PUSH = (d, up, end) => [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]], PULL = (len, down) => [[0, 0], [.25, 0], [.32, -.7 * down], [.37, -down], [.75, -down], [.83, -.3 * down], [.89, 0]].map(([t, v]) => [t * Math.min(1, len), v]);
-function line(text, { t0, beat, strings, bar, second, quarter, name }) {
+const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1), KOTO = ['', 'easy', 'easynormal', 'easynormalfull'];
+const PUSH = (d, up, end) => [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]], ROLL = .06, TOUCH = up => [[0, 0], [.07, 0], [.11, up], [.17, up], [.25, 0]], SWAY = len => Array.from({ length: Math.max(0, Math.floor((len - .45) / .1)) }, (_, i) => [.3 + .1 * i, i % 2 ? .3 : 0]), PULL = (len, down) => [[0, 0], [.25, 0], [.32, -.7 * down], [.37, -down], [.75, -down], [.83, -.3 * down], [.89, 0]].map(([t, v]) => [t * Math.min(1, len), v]);
+function line(text, { t0, beat, strings, bar, second, quarter, name, even }) {
   const notes = [], level = w => /^[nf]:/.test(w) ? [w[0] === 'n' ? 1 : 2, w.slice(2)] : [0, w]; let t = 0, bars = 0; const at = (q, low) => q[0] === 's' ? +q.slice(1) - 1 : low ? strings.indexOf(midi(q)) : strings.lastIndexOf(midi(q)), when = () => t0 + t * beat;
   for (const b of text.split('|')) {
     const from = t; for (const word of b.split(',').map(x => x.trim()).filter(Boolean)) {
@@ -19,22 +21,25 @@ function line(text, { t0, beat, strings, bar, second, quarter, name }) {
       if (q[0] === '*') { const on = q.slice(1).split('+').map(x => at(x)); put({ t: when(), s: on.at(-1), g: second ? .3 : .45, tech: 'tremolo', len: len - .12, ...(on.length > 1 ? { strings: on } : {}) }); }
       else if (q[0] === '>') { const [a, z] = q.slice(1).split('-'); put({ ...slideNote(when(), a - 1, z - 1, len - .1), ...(second ? { g: .3 } : {}) }); }
       else if (q[0] === '~') for (let i = 0; i < +k; i++) put(rubNote(t0 + (t + i * d / k) * beat, at(q.slice(1)), d / k * beat * .8), lv || 2);
-      else if (q !== 'r') q.split('+').forEach((member, i) => {
-        const [own, x] = level(member), m = /^(s\d+|[A-G]#?\d)(°?)(?:\^(\d)(?:@([\d.]+))?)?(?:v(\d))?([_!]?)$/.exec(x); if (!m) throw new Error(`${name}: cannot read "${word}"`);
-        const [, p, bell, up, rise, down, mark] = m, soft = mark === '_', low = !second && (soft || i > 0), n = { t: when(), s: at(p, soft), beats: len / quarter, g: second ? (soft ? .26 : mark ? .5 : .36) : soft ? .32 : mark ? .72 : low ? .4 : (t - from) % bar === 0 ? .62 : .5, ...(low ? { low } : {}) };
-        if (bell) n.tech = 'harmonic'; if (up) { n.tech = 'push'; n.curve = PUSH((rise ? +rise : +d / 2) * beat, +up, (w.split(/\s+/)[2] ?? d) * beat - .12); } if (down) { n.tech = 'pull'; n.curve = PULL(len, +down); } put(n, own || lv);
-      });
+      else if (q !== 'r') { const rolled = q.split('/'); rolled.slice(0, -1).forEach((x, i) => put({ t: when() - (rolled.length - 1 - i) * ROLL, s: at(x), beats: .25, g: second ? .3 : .4, ...(second ? {} : { low: true }) }, 3));
+        rolled.at(-1).split('+').forEach((member, i) => {
+        const [own, x] = level(member), m = /^(s\d+|[A-G]#?\d)(°?)(?:\^(\d)(~?)(?:@([\d.]+))?)?(?:v(\d))?(?:t(\d))?(w?)([_!-]?)$/.exec(x); if (!m) throw new Error(`${name}: cannot read "${word}"`);
+        const [, p, bell, up, back, rise, down, touch, sway, mark] = m, soft = mark === '_', low = !second && (soft || i > 0), n = { t: when(), s: at(p, soft), beats: len / quarter, g: second ? (soft ? .26 : mark === '!' ? .5 : .36) : soft ? .32 : mark === '-' ? .38 : mark ? .72 : low ? .4 : !even && (t - from) % bar === 0 ? .62 : .5, ...(low ? { low } : {}) };
+        if (bell) n.tech = 'harmonic'; if (up) { const hold = (w.split(/\s+/)[2] ?? d) * beat - .12; n.tech = 'push'; n.curve = PUSH((rise ? +rise : +d / 2) * beat, +up, back ? hold - .2 : hold); if (back) n.curve.push([hold - .1, 0]); } if (down) { n.tech = 'pull'; n.curve = PULL(len, +down); }
+        if (touch) { n.curve = TOUCH(+touch); n.orn = 'touch'; } if (sway) { n.curve = SWAY(len); n.orn = 'sway'; } put(n, own || lv);
+      }); }
       t += +d;
     }
     if (Math.abs(t - from - bar) > 1e-9) throw new Error(`${name}: bar ${bars + 1} of a line has ${t - from} beats, not ${bar}: ${b.trim().slice(0, 40)}`); bars++;
   }
   return { notes, beats: t };
 }
+// even: all notes of the tune are equally strong, as a player reads a sheet that gives no loudness; a piece without it stresses the first beat of each bar.
 // A piece from its sections: each has a speed and both parts. Returns the song as the game wants it, with koto 2 in `second` (its own tuning, its notes ready to play).
 function piece({ id, title, strings, second, sections, taste, bar = 4, ...rest }) {
   const notes = [], other = [], quarter = 60 / sections[taste[0]].bpm, starts = []; let t0 = .3;
   for (const [i, S] of sections.entries()) {
-    const beat = 60 / S.bpm, o = { t0, beat, bar: S.bar ?? bar, quarter }, all = [].concat(S.one).map(x => line(x, { ...o, strings, name: `${title}, part ${i + 1}, koto 1` })), two = [].concat(S.two).map(x => line(x, { ...o, strings: second, second: true, name: `${title}, part ${i + 1}, koto 2` })), n = all[0].beats;
+    const beat = 60 / S.bpm, o = { t0, beat, bar: S.bar ?? bar, quarter, even: rest.even }, all = [].concat(S.one).map(x => line(x, { ...o, strings, name: `${title}, part ${i + 1}, koto 1` })), two = [].concat(S.two).map(x => line(x, { ...o, strings: second, second: true, name: `${title}, part ${i + 1}, koto 2` })), n = all[0].beats;
     if ([...all, ...two].some(l => l.beats !== n)) throw new Error(`${title}, part ${i + 1}: the lines have ${[...all, ...two].map(l => l.beats)} beats`);
     notes.push(...all.flatMap(l => l.notes)); other.push(...two.flatMap(l => l.notes)); starts.push({ t: t0, beat, name: S.name, bar: o.bar }); t0 += n * beat;
   }
@@ -137,16 +142,55 @@ const FURUSATO = piece({ id: 'furusato-duo', title: 'Furusato, duet', strings: H
     one: ['C5+n:A3 1,C5 1,A4+n:D4 1|G3 3|B3 3|>13-1 2,r 1|G4+n:G3+f:B3 3|r 3', 'r 3|n:*G4 3|n:B4° 1,n:G4° 1,n:B4° 1|r 3|r 3|n:D5° 3'],
     two: 'C4 1,E4 1,F#4 1|G3 .5,B3 .5,D4 .5,G4 .5,B4 .5,D5 .5|E3 1,B3 1,E4 1|C4 1,A3 1,D3 1|G3 .5,D4 .5,G4 .5,B4 .5,D5 1|G3+G4 3' },
 ] });
+// ---- Ameagari (雨上がり, after the rain), for two kotos ----
+// Our own piece, tune and all, in a mixed tuning (scores/scales.md): Hirajōshi with B♭ raised to C. A C D is then the open kind of three notes, D E♭ G keeps its half step. Pushes bring back what the tuning left out: A up to B♭ is the old dark note, E♭ up to F opens the other half step too.
+// Koto 2 has both forms in the middle, B♭ and C, E♭ and F: D3 G3 A3 B♭3 C4 D4 E♭4 F4 G4 A4 C5 D5 G5.
+// Written the way players shape such a piece: hardly any difference in loudness (even), and the life in the ornaments: rolled chords, back-strokes, pushes that are let go, quick touches of the left hand, pulls, harmonics, tremolos.
+// The last drops · the sky opens (the tune) · puddles (hopping, the two kotos in turn, runs of three strings) · a last cloud · after the rain (the tune again, koto 2 in harmonics) · the last drop.
+const CLEAR = [62, 55, 57, 60, 62, 63, 67, 69, 72, 74, 75, 79, 81], UNDER = [50, 55, 57, 58, 60, 62, 63, 65, 67, 69, 72, 74, 79];
+const AME = piece({ id: 'ameagari', title: 'Ameagari', even: true, strings: CLEAR, second: UNDER, taste: [1, 0, 7.9], sections: [
+  { name: 'drops', bpm: 60,
+    one: ['G3 4|G3/D4/D5 2,D#4v1 2|A3w 2,C4 1,D4 1|D#4^2 2,D4t1 2|G4 .75,f:G4- .25,A4 .75,f:A4- .25,C5 .75,f:C5- .25,D5 1|D#5 1,D5 1,G3 2', 'n:D5° 1,r 1,n:G4° .5,n:D5° .5,r 1|r 4|r 1,n:A4° .5,n:A4° .5,r 2|r 4|r 4|r 2,n:*D5 2'],
+    two: 'r 1.5,A4° .5,r 1,D5° 1|G3 1,D4 1,r 1,G4° 1|r 2,C5° .5,r .5,D5° 1|C4 1,A3 1,D3 2|G3 .5,D4 .5,A3 .5,F4 .5,C4 .5,G4 .5,D4 .5,A4 .5|C4 1,G3 1,>1-13 2' },
+  { name: 'sky', bpm: 72,
+    one: ['G3/D4/D5 1.5,C5 .5,A4t1 .75,f:A4- .25,G4 1|A4 .5,C5 .5,D5t1 .75,f:D5- .25,D#5 1,D5+n:D4 1|G4t2 1,A4^1~ 1.5,G4 .5,D4w 1|D#4^2 2,D4 1,n:D5° .5,n:G4° .5|G3/D4/D5 1.5,C5t2 .5,A4 .75,f:A4- .25,C5w 1|D5 .5,D#5 .5,G4/D5/G5 1,D#5 .5,D5w 1.5|C5t2 .75,f:C5- .25,A4 .5,G4 .5,A4^1~ 1.5,G4 .5|D4 .5,D#4 .5,G4w+n:G3 3', 'r 2,n:D4_ 1,r 1|n:C4_ 2,n:G3_ 2|n:G3_ 2,r 2|n:C4_ 2,n:G3_ 2|r 2,n:D4_ 1,r 1|n:G3_ 2,n:C4_ 2|n:C4_ 1,r 1,n:G3_ 2|r 4'],
+    two: 'G3 .5,D4 .5,G4 .5,C4 .5,D3 .5,A3 .5,G3 .5,D4 .5|F4 1,D4 .5,A3 .5,C4 .5,G4 .5,G3 .5,D4 .5|G3 .5,D4 .5,D4 .5,G3 .5,A#3 .5,D4 .5,G3 .5,D3 .5|C4 .5,G3 .5,F4 .5,A3 .5,D3 .5,A3 .5,D4 .5,G3 .5|G3 .5,D4 .5,G4 .5,C4 .5,D3 .5,A3 .5,F4 .5,C4 .5|G3 1,D#4 .5,G4 .5,C4 .5,G3 .5,D4 .5,G4 .5|F4 1,F4 .5,D4 .5,D4 .5,A#3 .5,G3 .5,D4 .5|D3 .5,C4 .5,G3 .5,D4 .5,G4 .5,D4 .5,G3 1' },
+  { name: 'puddles', bpm: 100,
+    one: ['G4 .25,f:G4- .25,n:A4 .5,C5 .25,f:C5- .25,n:D5 .5,C5 .25,f:C5- .25,n:A4 .5,G4t2 1|G3 1,C4 1,G3 1,n:D5° .5,n:G4° .5|A4 .25,f:A4- .25,n:C5 .5,D5 .25,f:D5- .25,n:D#5 .5,D5 .25,f:D5- .25,n:C5 .5,A4t1 1|D4 1,A3 1,D4 1,n:A4° .5,n:D5° .5|D5 .5,f:D#5 .25,f:D5 .25,C5+n:C4 .5,f:D5 .25,f:C5 .25,A4+n:A3 .5,f:C5 .25,f:A4 .25,G4t2+n:G3 1|G4 .5,f:G4- .25,f:A4 .25,C5 .5,f:A4 .25,f:C5- .25,D5 .5,f:C5 .25,f:D5- .25,D#5 1|G3/D4/D5 1,A4+f:A3 .5,n:D5 .5,G3/D4/C5 1,G4+f:G3 .5,n:C5 .5|A3/D4/A4 1,C5+f:C4 .5,n:A4 .5,G3/D4/G4w 2|G4 .25,f:G4- .25,n:A4 .5,C5 .25,f:C5- .25,n:D5 .5,C5 .25,f:C5- .25,n:A4 .5,G4t2 1|A4 .25,f:A4- .25,n:C5 .5,D5 .25,f:D5- .25,n:D#5 .5,D5 .25,f:D5- .25,n:C5 .5,A4t1 1|G4 .25,f:A4 .25,n:C5 .25,f:D5 .25,D#5 .25,f:G5 .25,n:A5 .5,G5 1,D#5 .5,n:D5 .5|G3 2,>13-1 2',
+      'r 4|r 4|r 4|r 4|r 4|r 4|r 4|r 4|r 4|r 4|r 4|n:*D5 2,r 2'],
+    two: 'G3 .75,D4 .25,G3 .75,D4 .25,C4 .75,G4 .25,G3 1|G4 .5,A4 .5,C5 .5,D5 .5,C5 .5,A4 .5,G4 1|F4 .75,C4 .25,D4 .75,A3 .25,G3 .75,D4 .25,F4 1|A4 .5,C5 .5,D5 .5,C5 .5,D5 .5,C5 .5,A4 1|G3 .75,D4 .25,C4 .75,G3 .25,D4 .75,A3 .25,G3 1|G3 .75,D4 .25,F4 .75,C4 .25,G3 .75,D4 .25,C4 1|G3 1,D5° .5,r .5,F4 1,C5° .5,r .5|D3 1,A4° .5,r .5,G3 .5,D4 .5,G4 .5,D5 .5|r 1,G3 .5,A3 .5,C4 .5,D4 .5,C4 .5,A3 .5|A3 1,D4 .75,A3 .25,G3 .75,D4 .25,F4 1|G3 .5,C4 .5,G3 .5,C4 .5,D#4 .5,G4 .5,C4 .5,G3 .5|D3 .5,A3 .5,D4 .5,A4 .5,D5 1,r 1' },
+  { name: 'cloud', bpm: 56,
+    one: ['D#4v1 2,D4t1 2|A3^1~ 2,G3 2|s1 4|A3 1,C4 1,D4w 2', 'r 4|r 4|n:*D4+D#4 3,r 1|r 4'],
+    two: 'A#3 2,G3 1,D3 1|r 1,D#4 1,D4 2|G3 1,C4 1,A#3 1,A3 1|D3 2,D5° 1,G4° 1' },
+  { name: 'after', bpm: 76,
+    one: ['G3/D4/D5 1.5,C5 .5,A4t1 .75,f:A4- .25,G4 1|A4 .5,C5 .5,D5t1 .75,f:D5- .25,D#5 1,D5+n:D4 1|G4t2 1,A4^1~ 1.5,G4 .5,D4w 1|D#4^2 2,D4 1,n:D5° .5,n:G4° .5|G3/D4/D5 1.5,C5t2 .5,A4 .75,f:A4- .25,C5w 1|D5 .5,D#5 .5,G4/D5/G5 1,D#5 .5,D5w 1.5|C5t2 .75,f:C5- .25,A4 .5,G4 .5,A4^1~ 1.5,G4 .5|D4 .5,D#4 .5,G3 3', 'r 2,n:D4_ 1,r 1|n:C4_ 2,n:G3_ 2|n:G3_ 2,r 2|n:C4_ 2,n:G3_ 2|r 2,n:D4_ 1,r 1|n:G3_ 2,n:C4_ 2|n:C4_ 1,r 1,n:G3_ 2|r 1,n:*G4 3'],
+    two: 'G3 1,D5° .5,C5° .5,D3 1,G4° 1|F4 1,D5° 1,C4 1,G3 .5,D4 .5|G3 1,D4 1,A#3 1,G3 .5,D3 .5|C4 1,F4 1,D3 1,D4 .5,G3 .5|G3 1,D5° .5,C5° .5,D3 1,F4 1|G3 .5,C4 .5,D#4 1,C4 1,G3 1|F4 1,D4 1,D4 .5,A#3 .5,G3 1|D3 .5,C4 .5,G3 1,D4 1,G4 1' },
+  { name: 'last', bpm: 60,
+    one: ['G3/D4/A4 2,r 2|D#4v1 2,D4w 2|G3/D4/G4+n:D5+f:A4 4', 'r 2,n:D5° 1,r 1|r 4|r 4'],
+    two: 'D3 2,A4° 1,D5° 1|C4 2,G3 2|r 2,D5° 2' },
+] });
+// ---- two pieces of the piece player ----
+// Maritsuki and the first dan of Rokudan, note for note as pieces/ has them (classics.js, made by tools/make_classics.mjs, which also says from which level on each note is the player's). No second koto.
+const TECH = { p: 'push', q: 'pushed', l: 'pull' };
+function classic({ id, title, quarter, taste, strings, seconds, notes }) {      // expressed, played: these are read from a person's playing, so expression.js leaves their timing and loudness as they are
+  const times = [...new Set(notes.map(n => n[0]))]; TUNE[id] = taste;
+  return { id, title, quarter, tuning: { strings }, seconds, expressed: true, played: true, notes: notes.map(([t, s, g, lv, tech, start = 0, curve = []]) => ({ t, s, g, start, tech: TECH[tech] ?? 'plain', curve, beats: Math.min(8, ((times[times.indexOf(t) + 1] ?? t + 4 * quarter) - t) / quarter), ...(lv ? { koto: KOTO[lv] } : {}) })) };
+}
+export const CLASSIC = CLASSICS.map(classic);
 // ---- into the game ----
 // Each piece: where it stands on the map (after the songs that are there), its scale, its scene, and its own number in challenge links (replay.js). The numbers start at 40 and never change, so that songs added to the first list later do not move them.
 // Their words in English are here; the other languages have them in their lists. scores/ (beside docs/) has each piece as a page to read, its story, and a script that plays it into a file.
-export const DUETS = [KOJO, NIGHT, FURUSATO], WORDS = {
+export const DUETS = [KOJO, NIGHT, FURUSATO, AME], WORDS = {
   'song.kojo-duo.title': KOJO.title, 'song.kojo-duo.by': 'Rentarō Taki, 1901, arranged for this page', 'song.kojo-duo.about': 'A concert piece in six parts. A second koto plays along with you.',
   'song.kojo-night.title': NIGHT.title, 'song.kojo-night.by': 'Rentarō Taki, 1901, arranged for this page', 'song.kojo-night.about': 'A night at the ruin, for two kotos. The whole tune comes only at the end.',
   'song.furusato-duo.title': FURUSATO.title, 'song.furusato-duo.by': 'Teiichi Okano, 1914, arranged for this page', 'song.furusato-duo.about': 'For two kotos. Half way through they change places, and you play above the tune.',
+  'song.ameagari.title': AME.title, 'song.ameagari.by': 'Written for this page', 'song.ameagari.about': 'After the rain, for two kotos: the last drops, the sky opening, puddles to jump in.',
+  'song.maritsuki.title': 'Maritsuki', 'song.maritsuki.by': 'Michio Miyagi', 'song.maritsuki.about': 'Bouncing a ball: the first page of a piece for children.',
+  'song.rokudan.title': 'Rokudan, first dan', 'song.rokudan.by': 'Attributed to Yatsuhashi Kengyō, 17th century', 'song.rokudan.about': 'The most famous piece for koto alone has six parts, called dan. This is the first.',
 };
-const PLACE = { 'kojo-duo': ['kyushu', 'castle', 'castle', 40], 'kojo-night': ['kyushu', 'castle', 'castle', 41], 'furusato-duo': ['centre', 'major', 'alps', 42] };
-for (const p of DUETS) if (!SONGS.includes(p)) { const [region, scale, scene, n] = PLACE[p.id]; SONGS.push(p); IDS[n] = p.id; REGIONS.find(r => r.id === region).songs.push(p.id); PATH.push(p.id); SCALES[scale].songs.push(p.id); SONG_SCENE[p.id] = scene; }
+const PLACE = { 'kojo-duo': ['kyushu', 'castle', 'castle', 40], 'kojo-night': ['kyushu', 'castle', 'castle', 41], 'furusato-duo': ['centre', 'major', 'alps', 42], maritsuki: ['kansai', 'hira', 'sakura', 43], rokudan: ['kansai', 'hira', 'kyoto', 44], ameagari: ['japan', 'clear', 'sakura', 45] };      // Miyagi was born in Kobe, and Yatsuhashi worked in Kyoto
+export const LATE = [...DUETS, ...CLASSIC];      // late: the phrase of the day is never taken from them, so it is the same before and after they have loaded
+for (const p of LATE) if (!SONGS.includes(p)) { const [region, scale, scene, n] = PLACE[p.id]; p.late = true; SONGS.push(p); IDS[n] = p.id; REGIONS.find(r => r.id === region).songs.push(p.id); PATH.push(p.id); if (!SCALES[scale].songs.includes(p.id)) SCALES[scale].songs.push(p.id); SONG_SCENE[p.id] = scene; }
 Object.assign(EN, WORDS);
 // ---- the second koto in the game ----
 // It listens to what the first koto is told. play.js sends everything through sound.later: a song that starts (a try, a part of one after a pause, or the line the menu plays), "stop", "silence" and how loud. So the game needs no word about duets, and a piece without a second part leaves the second koto silent.
@@ -157,7 +201,8 @@ export const secondNotes = (c, from, to = Infinity, heard = -9) => c.second.note
 export function partner({ st, sound, loud, touch = false }) {
   let two = null, soft = null, turn = 0; const lengths = m => m.map(v => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((v - 69) / 12))))), post = m => { if (soft) soft.post(m); else two?.later(m); }, later = sound.later;
   async function ready(L) {
-    if (soft) return; if (sound.light || touch || !sound.node) { if (two) { two.later({ type: 'quit' }); two.node.disconnect(); two = null; } const { loadNotes, lightKoto } = await import('./light-sound.js'), notes = await loadNotes(sound.ctx); if (soft) return; const out = new StereoPannerNode(sound.ctx, { pan: PAN }); out.connect(sound.bus); soft = lightKoto(sound.ctx, notes, out, L, () => {}); soft.post({ type: 'volume', value: loud() * QUIET }); return; }
+    if (soft) return; if (sound.light || touch && !sound.node?.app || !sound.node) {      // phones: stored notes, but not in the iPhone app, whose own sound thread has the time
+     if (two) { two.later({ type: 'quit' }); two.node.disconnect(); two = null; } const { loadNotes, lightKoto } = await import('./light-sound.js'), notes = await loadNotes(sound.ctx); if (soft) return; const out = new StereoPannerNode(sound.ctx, { pan: PAN }); out.connect(sound.bus); soft = lightKoto(sound.ctx, notes, out, L, () => {}); soft.post({ type: 'volume', value: loud() * QUIET }); return; }
     if (!two) { const { secondKoto } = await import('./second-koto.js'); two ??= secondKoto(sound, { params: () => ({ ...DEFAULTS }), volume: () => loud() * QUIET }); } await two.begin(L);
   }
   async function start(c, from, to, at0) {
@@ -172,3 +217,12 @@ export function partner({ st, sound, loud, touch = false }) {
   };
   return { get on() { return !!(two?.node || soft); }, get light() { return !!soft; } };
 }
+// Test levels from other people's sheets, only on this computer (test-levels.js). They join SONGS before play.js adds the new songs to the menu.
+if (['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) await import('./test-levels.js').then(m => m.addTests()).catch(() => {});
+// A song from the editor, only when the address asks for it (?draft=<id>, song-file.js). And the editor itself wants the songs as they are written.
+{ const id = /[?&]draft=([\w-]+)/.exec(globalThis.location?.search ?? '')?.[1]; if (id) await import('./song-file.js').then(m => m.addDraft(id)).catch(e => console.warn('draft left out:', e.message)); }
+globalThis.KOTO_WRITTEN?.(SONGS, TUNE);
+// Every song, ours and these, gets the time, loudness and vibrato a person would give it (expression.js); ?strict=1 plays them as written.
+SONGS.forEach(express);
+// Then the strings of each chord are struck a little apart (feel.js), on the time expression.js made. A song for one koto gets it in chart (game-core.js); here both kotos of a duet get it by one map of time, so they stay together.
+for (const p of SONGS) if (p.second && !p.played) { feel([p.notes, p.second.notes], { id: p.id, quarter: p.quarter, pitch: (n, part) => (part ? p.second : p).tuning.strings[n.s], floors: FLOORS }); prepare(p.second); }

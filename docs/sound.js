@@ -2,7 +2,7 @@
 import { binary } from './binary.js';
 export let meshFile = null; let mesh; export const loadMesh = () => mesh ??= binary('body-mesh').then(b => meshFile = b, () => null);      // the 3D body, 1.7 MB: pages ask for it when they need it
 // A small, dry room like the one in the first calibration recording: a few early echoes, then noise fading in about 0.35 s (faster for high tones).
-function smallRoom(c) {
+export function smallRoom(c) {
   const fs = c.sampleRate, n = Math.round(0.5 * fs), b = c.createBuffer(2, n, fs); let seed = 11; const r = () => (seed = seed * 48271 % 2147483647) / 1073741823.5 - 1;
   for (const ch of [0, 1]) {
     const x = b.getChannelData(ch); let y = 0, e = 0;
@@ -13,13 +13,13 @@ function smallRoom(c) {
   return b;
 }
 // A gentle filter with the tone of one recording: dB = slope * x + curve * (x^2 - mean), x in octaves from 1 kHz (same shape as calibration/fit_multi.py).
-function toneFilter(c, [slope, curve]) {
+export function toneFilter(c, [slope, curve]) {
   const n = 512, fs = c.sampleRate, h = new Float32Array(n), db = f => { const x = Math.log2(Math.min(13000, Math.max(155, f)) / 1000); return slope * x + curve * (x * x - 4.4); };
   for (let i = 0; i < n; i++) { let v = 1 * 10 ** (db(1) / 20) / 2; for (let k = 1; k < n / 2; k++) v += 10 ** (db(k * fs / n) / 20) * Math.cos(2 * Math.PI * k * (i - n / 2) / n); h[i] = 2 * v / n * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / n)); }
   const b = c.createBuffer(1, n, fs); b.copyToChannel(h, 0); return b;
 }
 export const EASY = 180;      // to save battery, phones calculate this many resonances: about 15% less work, and the tone is hardly less exact (0.63 instead of 0.54 dB off on average)
-// light: play notes worked out beforehand (light-sound.js). few: on phones, calculate only the resonances that are heard most (order.json).
+// light: play notes worked out beforehand (light-sound.js). few: on phones, calculate only the resonances that are heard most (order.json). In the iPhone app the koto is the app's own (native-koto.js).
 export function createSound({ start: first, onmessage, onerror, light = false, few = 0 }) {
   const q = { ctx: null, node: null, tone: null, room: 0.55, ready: null }; let wet, conv, filter, flat, gainFilter, trim, watcher = null, keep = null, telling = false, soft = null, loud = 1, easy = false; const lengths = [];
   const route = () => { if (!q.ctx) return; const on = q.tone && (Math.abs(q.tone[0]) + Math.abs(q.tone[1]) > 0.05); if (on) filter.buffer = null, filter.buffer = toneFilter(q.ctx, q.tone); const t = q.ctx.currentTime; gainFilter.gain.setTargetAtTime(on ? 1 : 0, t, 0.02); flat.gain.setTargetAtTime(on ? 0 : 1, t, 0.02); };
@@ -29,7 +29,7 @@ export function createSound({ start: first, onmessage, onerror, light = false, f
       if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch { /* older iPhones */ }      // otherwise the iPhone's silent switch also silences the koto
       const c = q.ctx = new Ctx({ latencyHint: 'interactive' }), going = c.resume().catch(() => {}); let o, order = null;
       if (!light) { await loadMesh(); if (few) order = await fetch(`order.json${globalThis.VERSION ?? ''}`).then(r => r.json()).catch(() => null); await c.audioWorklet.addModule('koto-processor.js'); } o = first(); o.lengths.forEach((v, s) => { lengths[s] = v; }); loud = o.volume;
-      if (!light) { q.node = new AudioWorkletNode(c, 'koto', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { lengths: o.lengths, body: o.body, mesh: meshFile, order, few } }); q.node.port.onmessage = ({ data }) => data.look ? watcher?.(data) : data.slow ? toLight() : data.work !== undefined ? (q.work = data.work, q.count = data.K) : onmessage?.(data); if (watcher) q.node.port.postMessage({ type: 'watch', on: true, keep }); if (telling) q.node.port.postMessage({ type: 'report', on: true }); q.node.onprocessorerror = () => onerror?.('The sound engine stopped. Reload the page to restart it.', 'stopped'); /* the second word lets a page use its own text */ }
+      if (!light) { q.node = globalThis.KOTO_APP ? (await import('./native-koto.js')).appNode(c, o, q) : new AudioWorkletNode(c, 'koto', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { lengths: o.lengths, body: o.body, mesh: meshFile, order, few } }); q.node.port.onmessage = ({ data }) => data.look ? watcher?.(data) : data.slow ? toLight() : data.heavy ? q.onheavy?.() : data.work !== undefined ? (q.work = data.work, q.count = data.K) : onmessage?.(data); if (q.onheavy) q.node.port.postMessage({ type: 'ease', on: true }); if (watcher) q.node.port.postMessage({ type: 'watch', on: true, keep }); if (telling) q.node.port.postMessage({ type: 'report', on: true }); q.node.onprocessorerror = () => onerror?.('The sound engine stopped. Reload the page to restart it.', 'stopped'); /* the second word lets a page use its own text */ }
       flat = new GainNode(c); gainFilter = new GainNode(c, { gain: 0 }); filter = new ConvolverNode(c, { disableNormalization: true }); conv = new ConvolverNode(c, { buffer: q.roomBuffer?.(c) ?? smallRoom(c), disableNormalization: true }); wet = new GainNode(c, { gain: q.room });
       const out = new GainNode(c, { gain: 0.25 }), curve = Float32Array.from({ length: 4097 }, (_, i) => { const x = (i / 2048 - 1) * 4, a = Math.abs(x); return a < 0.7 ? x : Math.sign(x) * (0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); }); out.connect(new WaveShaperNode(c, { curve })).connect(c.destination);   // koto and room together never clip
       trim = q.bus = new GainNode(c, { gain: q.trim ?? 1 }); q.node?.connect(trim); trim.connect(flat); trim.connect(filter).connect(gainFilter); for (const s of [flat, gainFilter]) { s.connect(out); s.connect(conv); } conv.connect(wet).connect(out); route();

@@ -11,6 +11,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Test with five friends on their own phones
 - [ ] Challenge links, to try with a friend: does the card show in a real chat app, does the link survive being pasted, is the pale ring of the friend visible enough on a phone? Built: the whole performance in the link, the friend's catches as pale rings, "300 ahead", both results, "Send it back" with the games won
 - [ ] Challenge links, later: the friend's own small branch beside yours, one line after every phrase, "Pass the phone" for two to four players, a hint when Bluetooth lags (plan, section 7)
+- [ ] Levels made by players, the rest (built: drop a file on the game, or "Add a level"; `docs/LEVELS.md`): try choosing a file on a real iPhone and Android phone, and in the iPhone app; a way from the menu to the song editor and the guide; maybe "Share to" the installed game on Android, and a level inside a link
 - [ ] Your own song, the rest: keep several under "My songs" in the browser, record pushes, pulls, scrapes and tremolos too (today only plucks and harmonics), a code to scan, and a second part on top once duets exist (plan, section 7). Built: record in free play, play it back, name it, send it in a link; the friend listens, plays it as a level and answers with a song of their own (`docs/own-song.js`)
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
 - [ ] More scenes for single songs: boats (Sōran Bushi), train (Tetsudō Shōka), shrine gate (Tōryanse), snow (Ode to Joy). Built: the moon night with lanterns for Usagi, the castle ruin with a vine for Kōjō no Tsuki and the fireflies for Hotaru no Hikari, shown full screen before the song and behind the result (`docs/looks.js`; plan, section 6)
@@ -83,6 +84,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Sound of a loose pick: a little rattle on every pluck
 - [ ] A bridge can fall while tuning, from the fourth scale on: only after two hard knocks into the neighbour, and one tap stands it up where it was. Never in songs (plan, section 4)
 - [ ] Player feedback: Japanese figures that cheer along as the run grows, like in Taiko no Tatsujin, with clouds (plan, section 6). The petal storm is built, with its test scenes "Long runs"; it still has to be tried on a phone
+- [x] "Play together": replace the 3D people in the audience, who looked too much like the figures of a well-known game maker. They are now flat figures in the manner of woodblock prints (`docs/together-crowd.js`)
+- [ ] The small cheering friends behind the kotos (`docs/cheers.js`): check whether they too look like the figures of a well-known game maker
 - [ ] Special sounds in certain songs at their points of highest tension, for example a roar (plan, section 6)
 - [ ] A gust along a slide that was played well, and a gust that blows the clouds away after a song with 85% in bloom (plan, section 6)
 - [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)

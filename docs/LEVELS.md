@@ -1,9 +1,10 @@
 # Make your own level
 
-A level is one file. Three kinds work in the game:
+A level is one file. Four kinds work in the game:
 
+- **A song from the [song editor](editor.html)** (`.koto.json`): the easiest way. Draw the notes, press "Save as a file", and give that file to the game or to a friend. It plays just as with "Try it in the game" there.
 - **MIDI** (`.mid`) and **MusicXML** (`.musicxml`, `.xml`, `.mxl`), as music programs export them. The game chooses a koto tuning and puts each note on a string. Notes that do not fit are left out, and the game says how many.
-- **Our own format** (`.json`), below. Only here can you choose the tuning and use every technique.
+- **A file written by hand** (`.json`), below, for example by a script of your own. Like the editor, it lets you choose the tuning and use every technique.
 
 **On a computer:** drag the file onto the game. **On a phone or tablet:** save the file on the device, then press "Add a level" beside the list of songs and choose it.
 

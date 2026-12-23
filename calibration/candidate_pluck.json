@@ -1,0 +1,17 @@
+{
+ "note": "Not in use: settings with the pluck where players pluck (docs/README.md, third calibration). The user could not hear a clear difference and kept the live ones (2026-12-21).",
+ "params": {
+  "pluckPos": 0.0343,
+  "contact": 4.0,
+  "pluckAngle": 74.1,
+  "release": 0.461,
+  "scrape": 0.00215,
+  "hiss": 13.6,
+  "jointLoss": 0.00218,
+  "mobility": 0.412,
+  "stringLoss": 0.0003,
+  "tanDelta": 0.00681,
+  "footStiff": 11600000.0,
+  "bridgeQ": 0.469
+ }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play together · Play the koto</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f6cdd2">
+<link rel="apple-touch-icon" href="icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Koto"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Several people play one song on a simulated Japanese koto, each on a phone, and a big screen shows all of them at once.">
+<script>
+// The language: ?lang=hu in the address, else the choice from the settings, else the first language of the browser that the game speaks, else English. language.js then loads its words. Until they are there (or for two seconds and a half) the English ones stay hidden, so that nothing changes before one's eyes.
+const speaks = (all, asked, kept, wanted) => [asked, kept, ...wanted.map(l => l.toLowerCase().split('-')[0])].find(l => all.includes(l)) ?? 'en';
+{ let kept = ''; try { kept = localStorage.getItem('game-lang'); } catch { /* private window */ } const root = document.documentElement; root.lang = speaks(['en', 'de', 'es', 'fr', 'hu', 'ja'], new URLSearchParams(location.search).get('lang'), kept, [].concat(navigator.languages ?? navigator.language ?? [])); if (root.lang !== 'en') { root.classList.add('wait'); setTimeout(() => root.classList.remove('wait'), 2500); } }
+</script>
+<script>
+// Browsers keep scripts for hours, the page only for minutes. Every publish therefore gives each file a new address (?v=time of publishing), so that old and new files never mix. All pages carry the same list of modules; light.test.mjs checks it.
+{ const t = Date.parse(document.lastModified) / 1000, v = globalThis.VERSION = t && Date.now() / 1000 - t > 5 ? `?v=${t}` : '', all = 'alive away binary body-inside body-under body-view cheers classics concerts daily delay duets dynamics expression feel first game-core game-stage glide ji ji-draw ji-shape keys koto-engine koto-model koto-partials koto-wasm koto-wasm-engine kotos lacquer language left-hand left-show light-sound looks loose makie map midi mishaps modal-kernel native-koto note-events own-song pace places players progress qr quality quick replay room-sound rub-sound saved saver scales scenery scenes score second-koto settings skins song-file sound still-view storm strings tail techniques test-levels texts texts.de texts.es texts.fr texts.hu texts.ja together-core together-crowd together-link together-mic together-phone together-prints together-room together-stages together-tape together-words together-world transcribe tremolo tsume tuning tutorial user-levels warm-up zigzag'.split(' ');
+  const page = { css: 'play together', main: 'together', first: 'together together-stages together-prints together-crowd together-core together-room together-link together-tape together-words texts language game-core sound game-stage' }, each = (list, f) => list.split(' ').filter(Boolean).map(f).join('');
+  document.write(each(page.css, f => `<link rel="stylesheet" href="${f}.css${v}">`) + (v && `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(all.map(f => [`./${f}.js`, `./${f}.js${v}`])) })}<\/script>`) + each(page.first, f => `<link rel="modulepreload" href="${f}.js${v}">`) + `<script type="module" src="${page.main}.js${v}"><\/script>`); }
+</script>
+</head>
+<body class="big">
+<main>
+  <canvas class="layer" id="far" aria-hidden="true"></canvas><canvas class="layer" id="crowd" aria-hidden="true"></canvas>
+  <div class="hall" id="hall" data-n="0" aria-hidden="true"></div>
+  <div class="past2" id="past" aria-hidden="true" hidden><i></i></div>
+  <button type="button" class="endIt" id="endIt" hidden></button>
+  <div class="bill" id="bill"></div>
+  <div class="room" id="room"></div>
+</main>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</body>
+</html>

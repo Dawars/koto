@@ -1,0 +1,78 @@
+// The room of a concert: who is in it, what is played, and when. It runs in the page on the big screen, which is the host. It decides nothing about notes; phones judge their own taps, so the Wi-Fi never costs points, and tell what happened. The time and the connections come from outside, so node can test it with a clock of its own.
+// Whatever a phone says is checked here: anybody who has the code can say anything.
+import { room as newCode, SPEAKS, skinOf, isPicture, PICTURE, PIECE as BIT, nameOf, seats, speedOf, songOf, parts, songTime, isMark, chartOf, createSame, worthOf, MOST, MODES, SCALES, VOICES, LEAD, GRACE, TAIL, SILENT, NAME } from './together-core.js'; import { LEVELS, STEP } from './game-core.js';
+export const RATE = { a: 60, burst: 180 }, LONGEST = 8192, KEPT = 120000, PIECE = 12000, EMPTY = 10000;      // EMPTY: ms until the koto of somebody who has lost the connection leaves the stage in free style. messages a second from one phone, and at once; characters in one; how long the lobby remembers somebody who has left (ms); characters of a private song in one message to a phone
+const secret = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''), int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi, real = (v, lo, hi) => Number.isFinite(v) && v >= lo && v <= hi;
+// What a phone may tell about its strings: [what, string, ...numbers]. 'p': plucked (strength, touched for a harmonic, seconds from now). 'b': bent (half tones, seconds). 'r': scraped. 't': touched, and whether that stops it.
+const EVENTS = { p: e => e.length === 5 && real(e[2], 0, 1.5) && real(e[3], 0, 1) && real(e[4], 0, 12), b: e => e.length === 5 && real(e[2], -4, 4) && real(e[3], 0, 2) && real(e[4], 0, 12), r: e => e.length === 4 && real(e[2], 0, 1.5) && real(e[3], 0, 12), t: e => e.length === 3 && int(e[2], 0, 1) };
+export const isString = e => Array.isArray(e) && int(e[1], 0, 12) && typeof e[0] === 'string' && Object.hasOwn(EVENTS, e[0]) && EVENTS[e[0]](e);
+const isLevel = l => typeof l === 'string' && Object.hasOwn(LEVELS, l), NONE = { points: 0, row: 0, caught: 0, all: 0, extra: 0, longest: 0 }, isScore = p => Array.isArray(p) && p.length === 6 && int(p[0], 0, 1e7) && p.slice(1).every(v => int(v, 0, 9999));
+export function createRoom({ now, code = newCode() }) {
+  const S = { code, mode: 'together', song: 'furusato-duo', scale: SCALES[0], level: 'easy', voice: VOICES[0], phase: 'lobby', run: 0, t0: 0, speed: 1, seconds: 0, same: 0, bonus: 0 }, players = [], links = new Set(); let ids = 0, moments = null, worth = 0, most = 0;      // same, bonus: how often players played at the same moment, and the points that brought everybody
+  const on = p => !!p.link && !p.hidden, time = (s = now()) => songTime(s, S.t0, S.speed), say = (l, m) => l.link.send(JSON.stringify(m)), screens = () => [...links].filter(l => l.role === 'screen'), all = m => { const s = JSON.stringify(m); for (const l of links) if (l.role) l.link.send(s); };
+  const lead = () => players.find(on)?.id ?? null, main = () => screens()[0]?.id ?? null;
+  const view = () => ({ k: 'room', ...S, lead: lead(), main: main(), players: players.map(p => ({ id: p.id, name: p.name, level: p.level, one: p.one, koto: p.koto, skin: p.skin, seated: p.seated, ready: p.ready, on: on(p), trip: p.trip, gone: p.gone, score: p.score })) }), tell = () => { lend(); all(view()); };
+  // A song that only this computer has (own, see test-levels.js): the phones get its notes from here, in pieces, before they hear that it is chosen. Each phone gets it once.
+  function lend() { const p = songOf(S.song); if (!p?.own || S.mode === 'free') return; let text; for (const l of links) { if (l.role !== 'player' || (l.lent ??= new Set()).has(p.id)) continue; l.lent.add(p.id); text ??= JSON.stringify(p); const n = Math.ceil(text.length / PIECE); for (let i = 0; i < n; i++) say(l, { k: 'song', i, n, s: text.slice(i * PIECE, (i + 1) * PIECE) }); } }
+  // In the lobby the seats follow whoever is there; during a song they stay as they are, and after it those who have played keep theirs until the next start (anew), so that the result stays on the big screen when phones go to sleep. In free style people come and go: a koto more for whoever comes, and one less when somebody leaves.
+  const free = () => S.phase === 'play' && S.mode === 'free', seat = anew => { if (free()) for (const p of players) { if (on(p) && !p.seated) { p.seated = true; p.koto = null; p.gone = []; p.marks = new Map(); p.score = NONE; } else if (p.seated && !p.link && (p.left || now() - p.lost > EMPTY)) p.seated = false; } if (S.phase === 'play') return; const here = players.filter(on), at = seats(here, S.mode); for (const p of players) if (on(p) || anew || S.phase !== 'done') { p.koto = null; p.seated = false; } here.forEach((p, i) => { p.koto = at[i]; p.seated = true; }); }, changed = () => { seat(); if (free() && !players.some(p => p.seated)) { S.phase = 'lobby'; seat(); } tell(); };
+  const leaves = (p, from) => { if (S.phase !== 'play' || !p.seated || p.gone.at(-1)?.[1] === null) return; const t = time(from), last = p.gone.at(-1); if (last && last[1] >= t) last[1] = null; else p.gone.push([t, null]); if (p.gone.length > 60) p.gone.splice(0, 2, [p.gone[0][0], p.gone[1][1]]); };
+  const comes = p => { const last = p.gone.at(-1); if (S.phase === 'play' && p.seated && last?.[1] === null && on(p)) last[1] = time() + GRACE * S.speed; };
+  const no = (l, why) => { say(l, { k: 'no', why }); l.link.close(4000); };
+  function start() {
+    seat(true); const here = players.filter(p => p.seated); if (S.phase === 'play' || !here.length || !here.every(p => p.ready)) return; const p = songOf(S.song); if (S.mode === 'duel') for (const q of here) q.level = S.level; S.speed = S.mode === 'free' ? 1 : speedOf(here.map(q => q.level)); S.seconds = S.mode === 'free' ? 0 : p.seconds; S.t0 = Math.round(now() + LEAD); S.phase = 'play'; S.run++;
+    const charts = []; S.same = S.bonus = 0; moments = createSame();
+    for (const q of players) { q.gone = []; q.marks = new Map(); q.score = NONE; q.times = null; if (!q.seated || S.mode === 'free') continue; const c = chartOf(S.song, q.koto, q, S.speed); charts.push(c); q.score = { ...NONE, all: c.blossoms.length }; q.times = new Map(c.blossoms.map(b => [b.n, b.t / S.speed * 1000])); } ({ most, worth } = worthOf(charts, S.mode)); tell();
+  }
+  const lobby = () => { S.phase = 'lobby'; for (const p of players) p.gone = []; changed(); };
+  // ---- what a device may say ----
+  const FROM = {
+    ping(l, m) { if (!real(m.c, 0, 1e12)) return; say(l, { k: 'pong', c: m.c, s: now() }); if (l.role === 'player' && real(m.trip, 0, 60000)) l.trip = Math.round(m.trip); },
+    set(l, m) { if (l.role === 'player') { const p = l.p; if (m.name !== undefined) p.name = nameOf(m.name) || p.name; if (S.phase !== 'play' || !p.seated) { if (isLevel(m.level)) p.level = m.level; if (typeof m.one === 'boolean') p.one = m.one; if (m.want === 0 || m.want === 1) { for (const q of players) q.want = null; p.want = m.want; } /* the last wish counts */ } changed(); } },
+    // The player's own picture on their koto. Only the big screen gets it.
+    pic(l, m) { if (l.role !== 'player' || !int(m.n, 1, Math.ceil(PICTURE / BIT)) || typeof m.s !== 'string' || m.i !== (m.i ? l.pic?.length : 0)) return; if (!m.i) l.pic = []; l.pic.push(m.s); if (l.pic.length < m.n) return; const s = l.pic.join(''); l.pic = null; if (isPicture(s)) for (const q of screens()) say(q, { k: 'pic', id: l.p.id, s }); },
+    ready(l) { if (l.role === 'player' && !l.p.ready) { l.p.ready = true; changed(); } },
+    away(l, m) { if (l.role !== 'player') return; const p = l.p, was = p.hidden; p.hidden = !!m.on; if (was === p.hidden) return; if (p.hidden) leaves(p); else comes(p); changed(); },
+    hits(l, m) {
+      const p = l.p; if (l.role !== 'player' || S.phase !== 'play' || m.run !== S.run || !p.seated || !Array.isArray(m.h) || m.h.length > 400 || !m.h.every(isMark) || !isScore(m.p)) return; const [points, row, caught, count, extra, longest] = m.p; p.score = { points, row, caught, all: count, extra, longest };
+      const met = []; for (const h of m.h) { const [n, state, off] = h, was = p.marks.get(n)?.[1]; if ((state === 1 || state === 2) && was !== 1 && was !== 2 && p.times?.has(n)) { const w = moments.hit(p.id, n, p.times.get(n) + off * STEP * 1000); if (w) { met.push(w); if (w.who.length === 2 && S.same < most) { S.same++; S.bonus += worth; } } } if (p.marks.size < 5000 || p.marks.has(n)) p.marks.set(n, h); } const out = { k: 'hits', id: p.id, h: m.h, p: p.score, a: real(m.a, 0, 1e12) ? m.a : 0 }; for (const s of screens()) say(s, out);
+      if (met.length) all({ k: 'same', run: S.run, same: S.same, bonus: S.bonus, worth, who: met.map(w => w.who), a: out.a });
+    },
+    str(l, m) { if (l.role !== 'player' || S.phase !== 'play' || !l.p.seated || !Array.isArray(m.e) || m.e.length > 60 || !m.e.every(isString)) return; const out = { k: 'str', id: l.p.id, e: m.e, a: real(m.a, 0, 1e12) ? m.a : 0 }; for (const s of screens()) say(s, out); },
+    pick(l, m) { if (l.role !== 'screen' || S.phase === 'play') return; if (typeof m.song === 'string' && songOf(m.song)) S.song = m.song; if (MODES.includes(m.mode)) S.mode = m.mode; if (SCALES.includes(m.scale)) S.scale = m.scale; if (isLevel(m.level)) S.level = m.level; if (VOICES.includes(m.voice)) S.voice = m.voice; S.phase = 'lobby'; changed(); },
+    start(l) { if (l.role === 'screen' || l.role === 'player' && l.p.id === lead()) start(); },
+    // Free style has no end of its own: the screen or the first player ends it, and then the audience claps.
+    stop(l) { if (free() && (l.role === 'screen' || l.role === 'player' && l.p.id === lead())) { S.phase = 'done'; tell(); } else if (l.role === 'screen' && S.phase !== 'lobby') lobby(); },
+    // The first player may ask the big screen to show the last performance again.
+    replay(l) { if (l.role === 'player' && l.p.id === lead() && S.phase === 'done') for (const s of screens()) say(s, { k: 'replay' }); },
+    leave(l) { if (l.role === 'player') { const p = l.p; p.left = true; drop(l); l.link.close(1000); } },
+  };
+  function hello(l, m) {
+    if (m.role === 'screen') { if (!l.near) return no(l, 'code'); l.role = 'screen'; l.id = `s${++ids}`; say(l, { k: 'welcome', id: l.id, marks: S.phase === 'lobby' ? [] : players.filter(p => p.seated).map(p => [p.id, [...p.marks.values()]]) }); tell(); return; }
+    if (m.role !== 'player' || m.room !== S.code) return no(l, 'code'); if (m.v !== SPEAKS) return no(l, 'old');
+    let p = players.find(p => m.token === p.token); if (p) { if (p.link) { const old = p.link; p.link = null; old.p = null; old.role = ''; links.delete(old); old.link.send(JSON.stringify({ k: 'no', why: 'twice' })); old.link.close(4000); leaves(p, p.heard); } }
+    else { if (players.filter(q => q.link || S.phase === 'play' && q.seated).length >= MOST) return no(l, 'full'); if (players.length >= 4 * MOST) players.splice(players.findIndex(q => !q.link && !q.seated), 1); p = { id: `p${++ids}`, token: secret(), name: '', level: 'easy', one: false, want: null, koto: null, seated: false, ready: false, gone: [], marks: new Map(), score: NONE }; players.push(p); }
+    p.link = l; p.skin = skinOf(m.skin); p.hidden = false; p.left = false; p.ready = m.ready === true; p.heard = now(); l.role = 'player'; l.p = p; l.id = p.id; p.name = nameOf(m.name) || p.name || `Koto ${ids}`.slice(0, NAME); if (S.phase !== 'play' || !p.seated) { if (isLevel(m.level)) p.level = m.level; if (typeof m.one === 'boolean') p.one = m.one; } comes(p);
+    say(l, { k: 'welcome', id: p.id, token: p.token, marks: S.phase !== 'lobby' && p.seated ? [[p.id, [...p.marks.values()]]] : [] }); changed();
+  }
+  function drop(l) { if (!links.delete(l)) return; if (l.role === 'player' && l.p?.link === l) { const p = l.p; p.link = null; p.ready = false; p.lost = now(); if (!p.hidden) leaves(p, p.left ? now() : p.heard); p.hidden = false; } if (l.role) changed(); }
+  return {
+    get code() { return S.code; }, get state() { return view(); }, tell,
+    // A new connection. near: it is the big screen itself. Returns what to do with its messages and its end.
+    join(link, { near = false } = {}) {
+      const l = { link, near, role: '', id: '', p: null, since: now(), left: RATE.burst, at: now() }; links.add(l);
+      return { gone: () => drop(l), said(text) {
+        const t = now(); l.left = Math.min(RATE.burst, l.left + (t - l.at) / 1000 * RATE.a); l.at = t; if (!near && (--l.left < 0 || text.length > LONGEST)) { link.close(1008); drop(l); return; }
+        let m; try { m = JSON.parse(text); } catch { link.close(1003); drop(l); return; } if (!m || typeof m !== 'object' || typeof m.k !== 'string') return; if (l.p) { l.p.heard = t; if (l.p.gone.at(-1)?.[1] === null && on(l.p)) { comes(l.p); tell(); } }
+        if (!l.role) { if (m.k === 'hello') hello(l, m); return; } if (Object.hasOwn(FROM, m.k)) FROM[m.k](l, m);
+      } };
+    },
+    // Four times a second: phones that have gone silent, connections that never said who they are, the end of the song.
+    tick() {
+      const t = now(); let news = false; for (const l of [...links]) { if (!l.role && t - l.since > 5000) { l.link.close(1008); drop(l); } else if (l.role === 'player' && l.trip !== l.p.trip && (l.p.trip === undefined || S.phase === 'lobby')) { l.p.trip = l.trip; news = true; } }
+      for (const p of players) if (p.link && !p.hidden && t - p.heard > SILENT && p.gone.at(-1)?.[1] !== null && S.phase === 'play' && p.seated) { leaves(p, p.heard); news = true; } else if (p.link && t - p.heard > 6 * SILENT) { const l = p.link; l.link.close(1001); drop(l); }
+      if (free() && players.some(p => p.seated && !p.link && t - p.lost > EMPTY)) changed();
+      if (S.phase === 'play' && S.mode !== 'free' && time(t) > S.seconds + TAIL + 1.2 * S.speed) { S.phase = 'done'; news = true; } if (S.phase !== 'play') for (let i = players.length - 1; i >= 0; i--) { const p = players[i]; if (!p.link && (p.left && S.phase === 'lobby' || t - p.lost > KEPT && !(S.phase === 'done' && p.seated))) { players.splice(i, 1); news = true; } } if (news) { if (S.phase === 'lobby') seat(); tell(); }
+    },
+  };
+}

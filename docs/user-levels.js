@@ -1,14 +1,16 @@
 // Levels made by players: a file dropped on the page, or chosen with "Add a level" (the way in on phones), becomes a song of the game with all its levels. docs/LEVELS.md says how such a file is written.
-// It reads our own level files (.json), MIDI (.mid) and MusicXML (.musicxml, .xml, and packed as .mxl). The kind is told from the content, because phones often lose the ending of a name.
+// It reads songs from the editor (.koto.json, song-file.js), levels written by hand (.json), MIDI (.mid) and MusicXML (.musicxml, .xml, and packed as .mxl). The kind is told from the content, because phones often lose the ending of a name.
+// All of them end up as a song of the editor and go into the game the way its own songs do, so a level sounds here as it does with "Try it in the game" there.
 // Everything stays in this browser (game-levels): nothing is sent anywhere. A file comes from anybody, so every value is checked and copied one by one, and texts are only ever shown as text.
 // These levels stand on no path: all three difficulties are open, the best score is kept, and they earn no petals and open nothing, or a level with one note would buy the whole store.
-import { t as tr, EN } from './texts.js'; import { TUNE } from './game-core.js'; import { SCENES, SONG_SCENE } from './looks.js'; import { prepare } from './note-events.js';
+import { t as tr, EN } from './texts.js'; import { TUNE } from './game-core.js'; import { SCENES, SONG_SCENE } from './looks.js';
+const songFile = () => import('./song-file.js');      // only when there is a level
 export const KEY = 'game-levels', LOW = 50, HIGH = 87, MOST = 5000, LONGEST = 900, BIGGEST = 5e6, ROOM = 50;      // LOW, HIGH: the notes a string can be tuned to, as MIDI numbers; at most so many notes, seconds, bytes and levels
 const TECH = ['plain', 'pushed', 'push', 'pull', 'harmonic', 'tremolo', 'slide', 'rub'], MARKS = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
 export class Bad extends Error { constructor(key, vars = {}) { super(key); this.key = key; this.vars = vars; } }
 const num = (v, lo, hi) => typeof v === 'number' && v >= lo && v <= hi, whole = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi, ms = v => Math.round(v * 1000) / 1000;
 const text = (s, most) => [...String(typeof s === 'string' ? s : '').replace(/[\u0000-\u001f\u007f<>{}[\]|¦]/g, ' ').replace(/\s+/g, ' ').trim()].slice(0, most).join('');
-// ---- one level, checked ----
+// ---- a level written by hand, checked ----
 // A push or pull without a curve of its own: up (or down) half way through the note, and back before the next one.
 const bend = (tech, depth, room) => { const d = Math.min(.6, room / 2), end = Math.max(d + .1, Math.min(2.5, room - .1)); return tech === 'push' ? [[0, 0], [d - .08, 0], [d - .02, .75 * depth], [d + .03, depth], [end, depth]].map(([t, v]) => [Math.max(0, t), v]) : [[0, 0], [.25, 0], [.35, -depth], [.7, -depth], [.85, 0]].map(([t, v]) => [t * Math.min(1, room), v]); };
 function part(p, quarter) {
@@ -37,7 +39,18 @@ export function check(raw, name = '') {
   if (Array.isArray(raw.parts) && raw.parts.length < 9 && raw.parts.every((t, i, all) => num(t, 0, seconds) && (!i || t > all[i - 1]))) p.parts = [...raw.parts];
   if (Array.isArray(raw.dynamics) && raw.dynamics.length < 200 && raw.dynamics.every((q, i, all) => Array.isArray(q) && num(q[0], 0, LONGEST) && MARKS.includes(q[1]) && (!i || q[0] >= all[i - 1][0]))) p.dynamics = raw.dynamics.map(([t, m, grows]) => grows === true ? [t, m, true] : [t, m]);
   p.tune = Array.isArray(raw.tune) && num(raw.tune[0], 0, seconds) && num(raw.tune[1], raw.tune[0] + .5, seconds) ? [raw.tune[0], raw.tune[1]] : [one.notes[0].t - .02, one.notes[0].t + 6];      // what sounds when the level is chosen
-  let h = 2166136261; for (const c of `${title}\n${by}`) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; p.id = `mine-${h.toString(36)}`; return p;      // the same title by the same person is the same level: a newer file takes the place of the old one
+  return p;
+}
+// The same title by the same person is the same level: a newer file takes the place of the old one. (The editor counts its own songs, so its mine-1 is another song in every browser.)
+export function idOf({ title, by }) { let h = 2166136261; for (const c of `${title}\n${by}`) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return `level-${h.toString(36)}`; }
+// ---- any level as a song of the editor ----
+// A song from the editor has its strings at the top. The editor's own reader takes it; here we only say what is wrong in the player's language.
+export const fromEditor = raw => !!raw && Array.isArray(raw.strings) && Array.isArray(raw.notes);
+export async function song(raw, name = '') {
+  const { unpack } = await songFile(); let doc; if (!fromEditor(raw)) doc = unpack(check(raw, name)); else {
+    const lists = [raw.notes, raw.second?.notes ?? []], at = raw.notes.findIndex(n => !n || !Number.isFinite(n.t) || !whole(n.s, 0, 12)); if (!raw.notes.length) throw new Bad('mine.badEmpty'); if (lists.some(l => l.length > MOST) || raw.notes.some(n => n?.t > LONGEST)) throw new Bad('mine.badLong', { n: MOST, min: LONGEST / 60 });
+    if (raw.strings.length !== 13 || !raw.strings.every(m => num(m, 30, 100))) throw new Bad('mine.badTuning', { low: LOW, high: HIGH }); if (at >= 0) throw new Bad('mine.badNote', { n: at + 1, what: raw.notes[at] && Number.isFinite(raw.notes[at].t) ? 's' : 't' }); doc = unpack(raw); }
+  for (const [k, most] of [['title', 60], ['by', 80], ['about', 160]]) doc[k] = text(doc[k], most); if (!Object.hasOwn(SCENES, doc.scene)) doc.scene = 'sakura'; doc.title ||= 'Koto'; doc.id = idOf(doc); for (const l of [doc.notes, doc.second?.notes ?? []]) for (const n of l) delete n.k; return doc;
 }
 // ---- files ----
 // A packed MusicXML file (.mxl) is a zip: the first score in it, unpacked. Never more than BIGGEST bytes.
@@ -50,28 +63,29 @@ export async function unzip(buf) {
   }
   throw new Bad('mine.badFile');
 }
-// Reads a file. Returns { p: the level, lost: how many notes of a score did not fit on the koto }.
+// Reads a file. Returns { doc: the level, lost: how many notes of a score did not fit on the koto }.
 export async function read(file) {
   if (file.size > BIGGEST) throw new Bad('mine.badFile');
   try {
     const buf = await file.arrayBuffer(), head = String.fromCharCode(...new Uint8Array(buf, 0, Math.min(4, buf.byteLength))), name = file.name ?? '', title = name.replace(/\.[^.]*$/, '');
-    if (head === 'MThd') { const raw = (await import('./score.js')).readMidi(buf, title); return { p: check(raw, name), lost: raw.lost ?? 0 }; }
-    const s = head.startsWith('PK') ? await unzip(buf) : new TextDecoder().decode(buf); if (/^\s*</.test(s)) { const raw = (await import('./score.js')).readMusicXml(s, title); return { p: check(raw, name), lost: raw.lost ?? 0 }; }
-    return { p: check(JSON.parse(s), name), lost: 0 };
+    if (head === 'MThd') { const raw = (await import('./score.js')).readMidi(buf, title); return { doc: await song(raw, name), lost: raw.lost ?? 0 }; }
+    const s = head.startsWith('PK') ? await unzip(buf) : new TextDecoder().decode(buf); if (/^\s*</.test(s)) { const raw = (await import('./score.js')).readMusicXml(s, title); return { doc: await song(raw, name), lost: raw.lost ?? 0 }; }
+    return { doc: await song(JSON.parse(s), name), lost: 0 };
   } catch (e) { throw e instanceof Bad ? e : new Bad('mine.badFile'); }      // not JSON, a broken score: whatever a reader says about it, it is not a level
 }
 // ---- the levels of this browser ----
 export const list = [];
-// Makes a checked level one that the game can play: its words, its scene and the line that sounds when it is chosen.
-function join(p) {
-  const i = list.findIndex(q => q.id === p.id), song = { ...p, notes: p.notes.map(n => ({ ...n })) }; if (song.second) song.second = prepare({ ...p.second, notes: p.second.notes.map(n => ({ ...n })) }); if (i < 0) list.push(song); else list[i] = song; TUNE[p.id] = p.tune; if (p.scene) SONG_SCENE[p.id] = p.scene; else delete SONG_SCENE[p.id];
-  const s = Math.round(p.seconds); Object.assign(EN, { [`song.${p.id}.title`]: p.title, [`song.${p.id}.by`]: p.by || tr('mine.by'), [`song.${p.id}.about`]: p.about || tr('mine.about', { n: p.notes.length, time: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }) }); return song;
+// Makes a level one that the game can play: it breathes like the game's songs, and has its words, its scene and the line that sounds when it is chosen.
+async function join(doc) {
+  const { toSong, played } = await songFile(), p = toSong(doc); TUNE[p.id] = [...doc.tune]; played(p);      // breathing moves the line of the menu along too
+  const i = list.findIndex(q => q.id === p.id), s = Math.round(p.seconds); p.late = true; if (i < 0) list.push(p); else list[i] = p; SONG_SCENE[p.id] = doc.scene;
+  Object.assign(EN, { [`song.${p.id}.title`]: doc.title, [`song.${p.id}.by`]: doc.by || tr('mine.by'), [`song.${p.id}.about`]: doc.about || tr('mine.about', { n: doc.notes.length, time: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }) }); return p;
 }
 const kept = keep => { try { const all = JSON.parse(keep.get(KEY, '[]')); return Array.isArray(all) ? all : []; } catch { return []; } };
 // Whatever was kept is checked again like a file, so a broken entry only loses itself.
-export function load(keep) { for (const raw of kept(keep)) { try { join(check(raw)); } catch { /* left out */ } } return list; }
+export async function load(keep) { for (const raw of kept(keep)) { try { await join(await song(raw)); } catch { /* left out */ } } return list; }
 // Returns whether there was room for it. Without room it can be played until the page is closed.
-export function save(keep, p) { const s = JSON.stringify([p, ...kept(keep).filter(q => q?.id !== p.id)].slice(0, ROOM)); keep.set(KEY, s); return keep.get(KEY, '') === s; }
+export function save(keep, doc) { const s = JSON.stringify([doc, ...kept(keep).filter(q => q?.id !== doc.id)].slice(0, ROOM)); keep.set(KEY, s); return keep.get(KEY, '') === s; }
 export function remove(keep, id) { const i = list.findIndex(p => p.id === id); if (i >= 0) list.splice(i, 1); keep.set(KEY, JSON.stringify(kept(keep).filter(q => q?.id !== id))); delete SONG_SCENE[id]; }
 // ---- the page: the button, the list and the place to drop ----
 // host: { keep, song1(p): puts a song into the list, show(id): the menu with this song chosen, first(): the first song of the game, inMenu(), say }
@@ -84,7 +98,7 @@ export function userLevels({ keep, song1, show, first, inMenu, say }) {
   }
   [...list].reverse().forEach(put);
   async function add(files) {
-    let last = null, lost = 0, room = true; for (const f of files) { try { const r = await read(f); room = save(keep, r.p) && room; put(join(r.p)); last = r.p; lost = r.lost; } catch (e) { if (!(e instanceof Bad)) throw e; tell(tr(e.key, { ...e.vars, file: text(f.name, 40) })); return; } }
+    let last = null, lost = 0, room = true; for (const f of files) { try { const r = await read(f); room = save(keep, r.doc) && room; put(await join(r.doc)); last = r.doc; lost = r.lost; } catch (e) { if (!(e instanceof Bad)) throw e; tell(tr(e.key, { ...e.vars, file: text(f.name, 40) })); return; } }
     if (!last) return; show(last.id); $('mineText').textContent = [tr('mine.ready', { title: last.title }), lost && tr('mine.lost', { n: lost }), !room && tr('mine.full')].filter(Boolean).join(tr('join.text')); $('start').scrollIntoView({ block: 'nearest' }); $('start').focus({ preventScroll: true });
   }
   for (const [i, k] of [['start', 'click'], ['songs', 'change']]) $(i).addEventListener(k, () => { $('mineText').textContent = ''; });      // it has been read
