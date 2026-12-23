@@ -10,10 +10,10 @@ As of 2026-12-23. Code read: `docs/` on branch `claude/mobile-quality-034d6d` (t
 |---|---|---|---|
 | Live 3D koto with the live colour glow ("High quality") | `body-view.js`, `rigid: true` | WebGPU: compute shader, storage buffers, depth compare. The koto is drawn once and kept; each frame only the glow is laid over it | still koto |
 | The lab's 3D view: the body moves and glows | `body-view.js` (`foldView`, on the lab and player pages) | WebGPU, as above, and the pass also moves the mesh | no 3D view |
-| Still 3D koto, simple glow ("Optimized") | `still-view.js` | WebGL 2, drawn once when the camera, a bridge or the look changes | flat koto |
+| Still 3D koto, baked glow ("Optimized") | `still-view.js` | WebGL 2, drawn once when the camera, a bridge or the look changes | flat koto |
 | Flat koto, bridges from plain faces ("Minimal") | `game-stage.js`, `ji-draw.js` | 2D canvas | always works |
 | Falling bridges and picks | `loose.js` | WebGL 2 with depth (hidden behind the koto); 2D faces without it | 2D faces |
-| Strings, rings, blossoms, simple glow, sky | `game-stage.js` | 2D canvas, on top of the koto picture | always works |
+| Strings, rings, blossoms, sky; the baked glow | `game-stage.js`, `glow-bake.js` | 2D canvas, on top of the koto picture | always works |
 | Together: hall, festival, Zen garden, audience | `together-world.js` | WebGL 2: shadow map, audience drawn in one call, mirror picture | painted 2D stage |
 | Together: painted stage and audience | `together-stages.js`, `together-crowd.js` | 2D canvas | always works |
 
@@ -23,7 +23,7 @@ The order of fallback for the koto is in `game-stage.js` `start3d()`: WebGPU liv
 
 | Feature | Uses now | Least it could need | Why |
 |---|---|---|---|
-| Live colour glow (game): how much each range moves each point | WebGPU compute over 119 shapes × 4523 points (`body-glow.bin`, 1.7 MB, 394 kB packed). Only resonances loud enough are summed | WebGL 2: the same sums in a fragment pass into a small texture (8252 points × 5 ranges, one amplitude each), read by the glow pass with `texelFetch` | WebGL 1 can do it too, with vertex texture reads (optional, though most chips have them), loops with a fixed upper bound, and 8-bit textures in place of signed ones. Precision is often only medium. The real limit is speed: up to 540,000 texture reads a frame, heavy for a TV chip. Summing only the 30 loudest resonances, or doing it 15 times a second, would fit. Without any of that, see "Glow without WebGPU" |
+| Live colour glow (game): how much each range moves each point | WebGPU compute over 119 shapes × 4523 points (`body-glow.bin`, 1.7 MB, 394 kB packed). Only resonances loud enough are summed | WebGL 2: the same sums in a fragment pass into a small texture (4523 points × 5 ranges, one amplitude each), read by the glow pass with `texelFetch` | WebGL 1 can do it too, with vertex texture reads (optional, though most chips have them), loops with a fixed upper bound, and 8-bit textures in place of signed ones. Precision is often only medium. The real limit is speed: up to 540,000 texture reads a frame, heavy for a TV chip. Summing only the 30 loudest resonances, or doing it 15 times a second, would fit. Without any of that, see "Glow without WebGPU" |
 | Moving mesh (lab and player pages) | Same pass, the 3D movement as well | WebGL 2, as above, with a float texture of positions | WebGL 1 only with float textures in the vertex shader; not worth it for the lab |
 | Lacquer gloss and glittering gold dust (moving light) | WebGPU | WebGL 2; WebGL 1 with care | The shader is long; `lacquer.js` already turns the WGSL into GLSL 300 es for the still koto. GLSL 100 lacks `flat`, integer maths and loops of unknown length |
 | Lacquer and gold dust, light standing still | WebGL 2 (still koto) | WebGL 1 | A one-off picture: speed matters little |
@@ -52,6 +52,15 @@ Both can be done on WebGL 1. They are mainly a question of cost on a weak chip, 
 - `textureLod` in a fragment shader needs `EXT_shader_texture_lod`. Without it only a mipmap bias is left, which blurs less evenly.
 - WebGL 1 has no antialiasing for pictures drawn off screen (`renderbufferStorageMultisample` is WebGL 2 only), so the mirrored picture has rougher edges.
 - The real cost is the second drawing of the scene in every frame. That nearly doubles the work, which a TV chip feels most.
+
+## Glow without WebGPU
+
+Where the live glow can't run (the still and the flat koto, and every koto on the together big screen, which always uses the still koto), the glow is worked out beforehand (`glow-bake.js`, `tools/bake_glow.mjs`, 2026-12-23).
+- **The bake:** each string is plucked once on the simulated koto: all 718 resonances, in hirajoshi tuning. The body's movement is split into the same five ranges as for the live glow, and the glow of `body-view.js` is worked out on the top of the wood from the same 119 shapes and colours. Resonances driven by the same overtone are added in step, as the live view keeps them.
+- **The files:** `glow.png` (one 120 × 16 strip per string, 54 kB) and `glow.json` (how strong each string glows over 3 s). They are loaded only where the live glow is missing, so they're not part of the first load.
+- **Drawing:** a canvas of its own at half the dots. The sounding strings' strips are added together, laid on the top of the wood in 48 triangles, and added to the wood with `mix-blend-mode: plus-lighter` (`screen` where that is missing). Only 2D canvas is needed, so it works with WebGL 1 or no WebGL at all.
+- **What it can't show:** bridges moved for another tuning, strings ringing along with each other, and the slow shimmer of the live glow. It looks more golden and less orange than the live glow.
+- **It replaced** the round warm spot that was drawn at the bridge of each plucked string. The first load went down from 249.2 to 249.0 kB.
 
 ## Together big screen in a WebGL 1-only browser
 

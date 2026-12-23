@@ -61,7 +61,7 @@ How the tier is chosen at page load (`quick.js` `decide()`):
 - The whole set is 506 kB, loaded only for this tier.
 - Loudness was matched to the live koto (1.5 dB), and so was plucking without the pick.
 - Missing: strings that ring along with each other, and the pick's tone changing with strength.
-- The glow on the wood comes from the live sound, so stored notes always come with the simple glow.
+- The live glow on the wood comes from the live sound, so stored notes always come with the glow worked out beforehand (`glow-bake.js`).
 
 ## Duets and together mode
 
