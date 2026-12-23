@@ -28,10 +28,12 @@ export function cameraFor(places, W, H, { x0 = .06, x1 = .94, low = .84, sky = .
   return cam;
 }
 export const between = (a, b, k) => ({ eye: a.eye.map((v, i) => mix(v, b.eye[i], k)), p: mix(a.p, b.p, k), f: mix(a.f, b.f, k), cy: mix(a.cy, b.cy, k), cx: mix(a.cx, b.cx, k) });
+// How large a blossom is on a koto, in metres from its middle: as on the phone, .92 of the way from string to string, so that it belongs to the koto and not to the screen.
+export const BLOSSOM = .92 * .0175;
 // The same camera as game-stage.js wants it, for one koto whose picture starts at left (pixels).
 export function lookFrom(cam, place, W, H, left) {
   const C = cos(place.turn), S = sin(place.turn), z = frameOf(cam).z, into = v => [-C * v[0] + S * v[1], -S * v[0] - C * v[1], v[2]], Z = into(z), e = into(sub(cam.eye, [place.x, place.y, RAISED])), d = (e[2] - .06) / sin(cam.p), f = cam.f * H, ring = hypot(e[0] - .13, e[1], e[2]);
-  return { p: cam.p, q: Math.atan2(-Z[0], Z[1]), d, m: e[0] - .16 - d * Z[0], n: e[1] - d * Z[1], a: .16, s: f / d, x: cam.cx * W - left, y: cam.cy * H, big: .034 * f / ring };
+  return { p: cam.p, q: Math.atan2(-Z[0], Z[1]), d, m: e[0] - .16 - d * Z[0], n: e[1] - d * Z[1], a: .16, s: f / d, x: cam.cx * W - left, y: cam.cy * H, big: BLOSSOM * f / ring };
 }
 
 // ---- building ---- one list of triangles for all that stands still: place, direction, colour, kind of surface
@@ -281,6 +283,7 @@ export function createWorld(canvas, { calm = () => false } = {}) {
   // The song is over: many clap, each at their own pace.
   A.applaud = (ms = performance.now()) => { applause = ms + 6500; };
   // picture: how far from the right end it is painted, in metres
+  Object.defineProperty(A, 'weak', { get: () => shrink <= .5 });      // still too slow with as few dots as there may be
   A.polish = (i, coat, cloth = 0, picture = 0, dust = 0, shake = null) => { const c = A.coats?.[i]; if (c && (c[0] !== coat || c[1] !== cloth || c[2] !== picture || c[3] !== dust || c[4] !== shake)) { A.coats[i] = [coat, cloth, picture, dust, shake]; stale = true; } };
   A.redo = () => { stale = true; }; return A;
 }

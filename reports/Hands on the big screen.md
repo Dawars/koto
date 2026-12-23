@@ -4,20 +4,24 @@ Written 23 December 2026. A rough proof of concept: the big screen of "Play toge
 
 **To see it:** `node docs/serve.mjs`, then
 
-- `together.html?hands=1` for the big screen, with `&near=1` or `&near=2` for a closer look when one player plays alone;
+- `together.html` for the big screen (from the players' side), with `?near=1` or `?near=2` for a closer look when one player plays alone. With several players every koto shows its player's hands, and `&near` comes as close as all kotos fit;
+- `&hand=large` on both pages for the hands of a larger player;
 - `/test/hands.html` for every movement by itself. "slow" slows it down, "view" comes closer, "body" shows the hidden player as lines.
 
-Without `?hands=1` nothing changes and nothing more is loaded.
+The hands are there by default since 23 December 2026. With `?hands=0` nothing of them is loaded.
 
 ## How it works
 
-1. **Shape.** One right hand with a short wrist, cut out of Meta's body model MHR: 2,637 corners, 5,246 triangles, 16 joints. The left hand is its mirror image. The wrist fades out. The picks are those of `docs/tsume.js`.
+1. **Shape.** One right hand with a short wrist, cut out of Meta's body model MHR: 2,637 corners, 5,246 triangles, 16 joints. The left hand is its mirror image. The wrist fades out. The picks are those of `docs/tsume.js`, brought to the size a real hand wears.
 2. **Key poses.** Ten of them: before and after the thumb's stroke, two strings together, index finger, tremolo, rest, and for the left hand lying, pressing, pulling and touching a harmonic.
 3. **Movement.** A pose is placed so that the playing pick lies exactly on its string; the other fingers are bent to theirs or laid on the strings. The hand glides from one goal to the next. It sets out before the tap, because the song says what comes; only the stroke waits for the touch. No touch waits for a hand.
 4. **Which finger.** For each song the cheapest fingering is worked out once: a finger that already lies near the next string, or the whole hand if there is time. The right hand uses its thumb where it can, and index or middle finger where the thumb would come too late. The left hand shares quick harmonics between thumb, index and middle finger. While one finger plays, the other already waits at the next string.
 5. **No pick passes through another.** Index and middle finger are fanned out, thumb and fingers open exactly as far as their strings are apart, and what still touches is bent aside. This holds for the picks and for the fingertips of the right hand.
 6. **No hand is faster than a real one.** Speed and acceleration of both wrists are limited to what was measured, and the hand sets out early enough to arrive. If a touch comes unexpectedly, the sound is there at once and the hand follows.
-7. **The player behind the hands** (`docs/posture.js`). A simple skeleton of hips, chest, shoulders, elbows and forearms sits at the koto, turned 28° towards its left end (6° with round picks). It leans when a hand goes far. Each hand is turned about the string it touches until its wrist is at ease, and the drawn wrist bends towards the elbow.
+7. **The little finger rests on the end bridge.** Between any two strings there is a fixed place on that bridge. While single notes are plucked, the little finger lies on one of them and only the plucking finger moves. For each song the cheapest way through these places is worked out once: not resting costs something, moving costs something, and a place too near to or too far from the plucked string is not allowed (`resting`, `LEAN` in `hands.js`).
+8. **A pushed string goes as deep as it must to sound right** (`pressDepth`), and it is drawn bent under the fingers.
+9. **The idle left hand** lies on the strings left of their bridges, every finger on one, always where the picture still shows it.
+10. **The player behind the hands** (`docs/posture.js`). A simple skeleton of hips, chest, shoulders, elbows and forearms sits at the koto, turned 28° towards its left end (6° with round picks). It leans when a hand goes far. Each hand is turned about the string it touches until its wrist is at ease, and the drawn wrist bends towards the elbow.
 
 ## What was measured
 
@@ -27,12 +31,60 @@ Everything was measured on this Mac, on lesson and concert videos we already had
 |---|---|---|
 | Thumb stroke | One lesson clip, 2.4 to 6 s | Both thumb poses. The whole hand rolls about 25 to 30° with the stroke |
 | Tremolo | One dark, blurred clip | Finger shapes only. The direction of the hand came out wrong and is set by eye |
-| Pressing | One clip | Finger shapes; the direction by eye, near the measured one |
-| Pulling | One close clip, camera position unknown | Finger shapes only |
+| Right hand of a second player | 380 of 397 pictures of the same clip, where that hand is only about 95 pixels large | Direction and finger bend, half way between this player and the first |
+| Ring finger, little finger and thumb joints of the right hand | 233 pictures of four clips from the right end | Finger bends |
+| Pressing | Eight pushes in one clip with a still camera, 40 pictures | The whole pose, the place on the string and the depth |
+| Pulling | One pull in the same clip, 11 pictures | The whole pose and the place on the string |
+| Size of the hand | Nine pushes in the same clip, 48 pictures | A check of our hand's size |
 | Sitting | 10 pictures from 7 videos | Hips, chest, shoulders, arm lengths, facing |
 | Wrists | 40 pictures from the same videos | The limits below |
 
 **Sitting.** Most players face 15 to 45° towards the left end of the koto, in the middle about 26°. The chest leans forward by up to 30° and to the left when the left hand reaches far.
+
+**Where the camera stood.** In that clip all 13 strings, their ends and their bridges can be seen. A camera was fitted to them; the drawn strings then lie on the real ones, on average within one pixel of the clip (720 wide). One thing the picture does not tell: a longer lens from farther away looks nearly the same. So everything below was also calculated for lenses from 1.25 to 1.65 picture widths, the range of ordinary phones.
+
+**Pressing.** Index and middle finger press together, 10 to 16 cm behind the bridge (middle 13) and about 2 cm apart. The fingertips sink about 2 to 2.5 cm. The hand points along the strings and away from the player, with its back up, the thumb out to the side, ring and little finger raised. The eight pushes differ by only a few degrees. Our hand had been 18 to 21° off on the far strings and is now 9 to 13° off, because the hidden arm turns it back a little; on the eighth string it went from 11 to 15°.
+
+**Pulling.** Thumb and fingers close around the string 2 to 5 cm behind its bridge. Ours had gripped it 13 cm behind.
+
+**The right hand of a second player.** They hold it more across the strings than the player of the first clip: about 70° to the strings, the first one about 54°. The wrist is higher. Ours now lies between the two, which also makes its wrist easier. The ring finger often rests beside the end bridge; ours does not do that yet.
+
+**Size of the hand on the koto.** A pressed string goes straight down, so the fingertip lies in the upright plane through its string. That fixes how far the hand is from the camera, and with it its size. Nine pushes gave 81 to 89% of the average hand of the model, in the middle 86%: about 15 cm from the wrist joint to the tip of the middle finger. Lens and spread together leave about ±1 cm. This assumes the usual 17.5 mm between the strings. A second player, filmed from above, has a clearly larger hand (knuckles about 7 cm across instead of 5.6; rougher, because the height of the hand is not known there). Ours has 92%, 16.2 cm, and lies between the two, so it stays. It is one number, `SIZE` in `hands.js`.
+
+**Fingers that hide each other.** In that clip the hand hides its own thumb joint, ring and little finger. Four other clips of the same channel are filmed from the right end of the koto, where these can be seen; 233 of 277 pictures were clear enough (the 3D hand lies on the separately detected points within 12% of its size). The guess for the hidden fingers had been wrong: ring and little finger are held much straighter (first joint about 19 and 18°, not 36 and 35°; middle joint of the little finger 10°, not 28°), and the end joint of the thumb is bent by 13°, not 2°. Our poses for plucking and resting went about half way to three quarters of the way to these values, because the first player holds the fingers differently. The scatter is large (10 to 19° at the first joints), as the hand is always moving.
+
+**Skin.** Light and shade mark the knuckles on the back of the hand and the sinews behind them; the finger joints show only by a soft change of light. They come from a calculated relief of up to about 3 mm that only changes the light, not the outline, and from a little less light in the hollows between the knuckles and around the joints. The folds over the finger joints are only a trace, because they hardly show in the videos either. There is a touch of red at the joints. All of it is calculated from the place of the joints; no photograph is used. To judge their strength, the skin of a real hand was collected from 64 sharp pictures of four clips and laid on the same 3D hand, only for a comparison on this computer; it is not part of the game or of this repository. It covers the back of the hand and the fingers, about half of the upper side; the thumb and the inside are missing. On the real fingers the joints are at most about 8% redder than the skin beside them and the creases 1 to 7% darker (one finger 17%, probably a seam between two pictures; the true creases may be a little darker, as small shifts blur them). The big knuckles show by light and a trace of pink, hardly by lines. An earlier version of ours drew the joints with red and dark lines and looked too strong beside it; the relief comes closer. This was judged by eye.
+
+**Nails.** Every finger has its own nail: a thin curved plate that is laid over the fingertip when the page starts, with the pale half-moon, the light free edge and a soft shine. Their sizes (8 to 12.6 mm wide) are chosen by eye for this hand, not measured.
+
+**Size of the picks.** Ours were too big. In a close clip, filmed from the right end of the koto, index and middle finger lie flat enough to measure: the plate is as wide as the finger (98% of its width), its playing edge lies 0.4 finger widths past the fingertip, and the ring is 0.4 finger widths long. On our hand that makes plates of 14 to 15 mm for the fingers and an edge 5.5 mm past the fingertip. Before, they were 19 to 20 mm wide and stuck out about 16 mm. The thumb's pick is only seen at a slant; its 18 mm (before 22) follow the same rule. These sizes are `WORN` in `hands.js`. The loose picks in the other scenes of the game are unchanged.
+
+**The first bridge.** On that koto the bridge of the 1st string stands at the edge of the wood, and its string runs about 5 cm lower than on our koto. Nothing was changed for this.
+
+**A second, larger hand.** A lesson of the Global Koto Music Network ("Basic techniques for the koto") shows the same player from three fixed cameras at once: from above, from the front and from the right end. So a finger that hides in one picture is seen in another, and nothing has to be guessed. The three cameras were fitted to the strings, the bridges and the hands together; two of them were moved at 506.8 s, so there are two sets. The hands were found with macOS's detector in all three views, and the 3D joints lie 1 to 3 pixels from what each camera shows. About 15,000 pictures per hand, 13,300 (left) and 11,900 (right) of them clear enough. Finger bones measured in different pictures agree within about 1 mm.
+
+- *Size:* 98% of the average hand of the model, 17.3 cm from the wrist joint to the tip of the middle finger (middle half of the pictures: left 97 to 100%, right 97 to 102%), again with 17.5 mm between the strings. The body of that koto comes out 5% narrower than ours, so the true hand may be larger: by 5%, or by about 12% (some 19 cm) if that koto's strings are 19.6 mm apart, as a later comparison of the bridges suggests. The outline of our hand at this size lies on the real one within a few millimetres in all three views, fingers included, so it is only larger, not thicker. The wrist of the model is a little too wide. Picks and nails grow with the hand; the real index pick is about 15.5 mm wide, ours 15.2.
+- *Thumb:* 17 slow strokes. The thumb goes through one string and stays on the next. Index and middle finger meanwhile stay on strings about 3 and 5 cm farther away. The direction is close to that of the first player, measured on another clip: about 5° for where the hand points.
+- *Index and middle finger:* 32 strokes. The hand lies almost square to the strings and level, and the fingers are much straighter than ours were (first joint about 12° instead of 44°).
+- *Pressing:* index and middle finger almost straight, square to the strings, not along them as the first player holds them. 13.5 cm behind the bridge, 18 mm apart. The string goes down 16 mm for half a tone and 26 mm for a whole one. How deep depends on how tight that koto's strings are, so the game does not use these numbers (see below).
+- *A check:* the hidden player behind the hands, measured on other videos, turns these poses by at most 1°, so they are poses an arm holds easily. The first hand's pressing is turned by 9 to 31°, which suggests that its direction, seen by one camera only, is not quite right.
+- *Not in this lesson, so taken from the first hand:* pulling, harmonics, and two strings nine apart. The ring finger of the right hand is often hidden in the thumb strokes even here.
+
+**How deep to press.** Not taken from a video but calculated from the string that makes the sound in the game (`koto-model.js`: 147 N, 1.50 m between the end bridges). Pushed down, the string takes a longer way, is stretched and sounds higher. 13 cm behind the bridge that needs 24 to 26 mm for a half tone and 35 to 37 mm for a whole one, a little different for every string. The real koto in the lesson needed 16 and 26 mm: its strings differ in tension and stiffness. The wood is 39 to 50 mm below the string there; for one and a half tones the finger stops just above it.
+
+**The resting finger.** Yes, it can be seen in both three-camera lessons. Where the little finger is visible while the hand plays, it is down at the end bridge in 93% of the pictures of the second lesson, and lies still in over 80%. In the first lesson it is 68% for thumb strokes, 95% for two strings together, and 35% for index and middle finger. It lies 4 to 11 mm behind the bridge, a few millimetres below the strings. The ring finger often rests too, on the strings 1 to 3 cm in front of the bridge.
+
+| The plucked string, counted from the little finger towards the player | Middle of the pictures | Allowed in the game |
+|---|---|---|
+| Thumb | 1.8 to 3.5 strings, now and then 4 and more | 1 to 4.2, best 2.6 |
+| Index finger | about 0 | −0.9 to 1.4 |
+| Middle finger | about −1.2 | −2 to 0 |
+
+One rest lasts 0.6 to 1.5 s, sometimes 3, while the plucked strings change by one or so. The fingers are often hidden, so these shares count only pictures that show them. Only the little finger rests on the bridge in the game.
+
+**The idle left hand** lies in the lap in these lessons, or moves while its player speaks. Resting it on the strings is a wish, not a measurement.
+
+**Tremolo.** From 22 s of the second lesson: about 5 swings, so 10 strokes a second. The wrist moves only about 2 mm to each side, the knuckles 5 to 7, the tip of the index finger 7 to 9 (up to 15 when loud). So the hand rocks about a nearly still wrist. Thumb and index finger hold the pick between them. The pose is the middle of about 570 pictures; the ring and little finger differ most between them. Both hands use it.
 
 **Speed.** Measured on one player with macOS's hand detector: lessons filmed from straight above (20 pieces of 12 s) and a full performance of Rokudan (23 pieces of 11 s), all at 60 pictures a second, about 29,000 pictures. The scale comes from the distance between the strings, and in the performance from the player's own hand.
 
@@ -76,19 +128,20 @@ MacBook Pro M1 Max, window of 1400 × 800 points at double sharpness, Chromium.
 
 | What | Result |
 |---|---|
-| Extra download, only with `?hands=1` | About 52 kB packed: shape 27, `hands.js` 11, `tsume.js` 6, `hands-view.js` 6, `posture.js` 3 |
+| Extra download, not with `?hands=0` | About 60 kB packed: shape 27, `hands.js` 15, `tsume.js` 6, `hands-view.js` 9, `posture.js` 3 |
 | First load of the game | 249 kB as before (limit 250) |
 | Drawing both hands of one koto, graphics chip included | 2.7 ms with the whole koto in view, 4.8 ms close up; 19 of 20 pictures under 8 ms |
 | Pictures per second on the big screen, one player | The same with and without hands (about 30 in the test window) |
-| Distance from the nearest pick to its string when it is plucked in time | 7 to 8 mm in nine of ten notes, in ten song parts (that is the pick waiting beside the string). More than 2 cm in 21 of 1,808 notes, mostly strings eleven apart and leaps after a slide over the whole koto |
+| Distance from the nearest pick to its string when it is plucked in time | 7 to 10 mm in nine of ten notes, in ten song parts (that is the pick waiting beside the string). More than 2 cm in 31 of 1,808 notes (25 before the resting finger), mostly strings eleven apart and leaps after a slide over the whole koto |
 | Harmonics: distance of the nearest left finger | At most 2 mm for all 95 in these parts; before up to 8 cm |
 | Pictures in which picks pass through each other | None; before about 60 of 100, by up to 11 mm |
-| Calculating both hands, without drawing | 0.2 to 0.5 ms per picture |
-| Wrist beyond "easy" | At most 3° in nine of ten pictures, 18° in the worst hundredth, in the same parts |
+| Little finger on the end bridge when a single note is plucked | 42 to 89% of these notes with the first hand, 44 to 70% with the large one, by song; at most 3 mm from its place |
+| Calculating both hands, without drawing | 0.3 to 0.5 ms per picture; 1 in 100 takes 1 to 5 ms, single ones up to about 25 ms, when a new way to rest is worked out |
+| Wrist beyond "easy" | At most 3° in nine of ten pictures, 11° in the worst hundredth, in the same parts |
 
 The drawing times are from the version before fingering, picks and speed limits; the drawing itself has not changed since.
 
-Not measured: several kotos with hands at once, a television, and a weak computer. "Less motion" makes the hands glide slowly; that was only read in the code, not watched.
+Two and four players at once were tried with simulated phones, all inside one page: every koto shows its hands. That test page ran at only 1.7 pictures a second, with hands and without, so it says nothing about the speed on a real screen. Also not measured: a television and a weak computer. "Less motion" makes the hands glide slowly; that was only read in the code, not watched.
 
 ## What looks right
 
@@ -98,23 +151,26 @@ Not measured: several kotos with hands at once, a television, and a weak compute
 
 ## What looks wrong or is missing
 
-- **Tremolo**: the wrist does not shake loosely; the whole hand moves by a small step.
-- **Pressing**: the string does not visibly give way under the fingers, and the hand hardly shows effort.
+- **Pressing**: the hand itself hides most of the bent string.
+- **The resting finger** is often hidden behind the hand, because the picture is seen from the player's side.
+- **Strings plucked near the bridge**: the game plucks 5.5 cm in front of it, the lesson's tremolo is at 7.5 to 9 cm.
+- **Second player's speeds** were not measured: in that clip the hands are often lifted high, where the simple method overestimates.
 - **Hands cover the next blossoms** in the near view, most of all the left hand. This was asked for, but it costs readability.
 - **Far reaches** (the left hand on the farthest strings while the right hand plays) still ask up to about 20° too much of the right wrist.
 - **Along the arm**: when the left hand is far to the left, the camera looks straight along the arm, and the fading stump looks odd for a moment.
 - **Depth**: hands are drawn over everything, so a finger never goes behind a bridge.
-- Everybody has the same hand and the same skin colour.
+- There are two hands to choose from, but everybody at the screen has the same one, and one skin colour.
 - With WebGL 1 there are no hands.
 - **Fingering** is calculated, not learned from players; a teacher would choose differently here and there.
 - The two hands do not know of each other: with harmonics on the shortest strings they could come very close.
-- Fingers do not touch each other correctly: in the tremolo thumb and index finger only nearly meet at the pick.
+- Fingers do not touch each other correctly: in the tremolo thumb and index finger only nearly meet.
 - No koto player has looked at this yet.
 
 ## What a proper version needs
 
-1. A filmed session with a koto player who agrees to it: two or three cameras, short clips per technique, good light. That solves the directions, the tremolo and the question of rights at once.
-2. Several strokes per technique instead of one pose each, chosen by loudness and speed.
-3. The hands drawn in the scene itself, with its light, and with depth against bridges and strings.
-4. A choice of skin colours and perhaps sleeves, which would also give the wrist a natural end.
-5. A decision whether hands belong to every song or only to a close view of one player, where they are large enough to be worth it.
+1. The other lessons of the same series have the same three views. Slides, pulling and more of the left hand could be measured there the same way.
+2. A filmed session with a koto player who agrees to it: two or three cameras, short clips per technique, good light. That solves the directions, the tremolo and the question of rights at once.
+3. Several strokes per technique instead of one pose each, chosen by loudness and speed.
+4. The hands drawn in the scene itself, with its light, and with depth against bridges and strings.
+5. A choice of skin colours and perhaps sleeves, which would also give the wrist a natural end.
+6. A decision whether hands belong to every song or only to a close view of one player, where they are large enough to be worth it.

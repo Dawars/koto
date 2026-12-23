@@ -1,12 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Hands, a trial</title>
-<!-- One koto and the hands of its player, for looking at the movements: node docs/serve.mjs, then /test/hands.html. ?do=pluck,roll …  ?slow=4  ?near=1 (right hand), 2 (left hand), 3 (both, for harmonics)  ?hands=round  ?body=1 (the player behind the hands, as lines)  -->
+<!-- One koto and the hands of its player, for looking at the movements: node docs/serve.mjs, then /test/hands.html. ?do=pluck,roll …  ?slow=4  ?near=1 (right hand), 2 (left hand), 3 (both, for harmonics)  ?hands=round  ?hand=large (the hand of a larger player)  ?body=1 (the player behind the hands, as lines)  -->
 <style>body{margin:0;background:#2b2230;color:#f3e9dc;font:15px system-ui;overflow:hidden}#box,#box>*{position:absolute;inset:0;width:100%;height:100%}#box canvas{width:100%;height:100%}nav{position:absolute;left:12px;top:10px;z-index:9;display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;padding:5px 11px;border:1px solid #c9b79c;background:#3b3040;color:inherit;border-radius:6px}button[aria-pressed=true]{background:#c9b79c;color:#2b2230}#say{position:absolute;right:12px;top:14px;z-index:9}</style></head>
 <body><div id="box"><canvas id="sky"></canvas><div id="koto"></div><canvas id="top"></canvas></div><nav id="nav"></nav><div id="say"></div>
 <script type="module">
 import { createStage } from '../game-stage.js'; import { handsView } from '../hands-view.js'; import { tuningLengths } from '../koto-model.js'; import { SCENES } from '../looks.js'; import { RING } from '../game-stage.js'; import { onString, seatOf, woodTop } from '../body-view.js';
 history.replaceState(null, '', location.href); const ask = new URLSearchParams(location.search), $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const base = document.createElement('base'); base.href = new URL('../', import.meta.url).href; document.head.append(base);
-const A = await createStage({ sky: $('sky'), koto: $('koto'), top: $('top'), sound: { silent: true }, calm, light: true }), H = await handsView({ calm: () => calm.matches, style: ask.get('hands') === 'round' ? 'round' : 'square' });
+const A = await createStage({ sky: $('sky'), koto: $('koto'), top: $('top'), sound: { silent: true }, calm, light: true }), view = {}, choose = async who => view[who] ??= await handsView({ calm: () => calm.matches, style: ask.get('hands') === 'round' ? 'round' : 'square', who });
+let who = ask.get('hand') === 'large' ? 'large' : 'first', H = await choose(who);
 let near = +(ask.get('near') ?? 0), slow = +(ask.get('slow') ?? 1);
 const OUT = [[-.03, .125], [1.84, .125], [1.84, -.125], [-.03, -.125]], VIEWS = [[OUT, .86], [[[.02, .12], [.34, .12], [.34, -.12], [.02, -.12]], .62], [[[.35, .12], [.95, .12], [.95, -.12], [.35, -.12]], .62], [[[.04, .12], [.52, .12], [.52, -.12], [.04, -.12]], .66]];
 A.frame = () => { const was = A.look, v = { s: 1000, p: .86, q: .15, d: 1.25, a: .16, x: 0, y: 0, m: .75, n: 0 }, [area, share] = VIEWS[near]; A.look = v; const P = area.map(([x, y]) => A.project([x, y, .08])); A.look = was; const [x0, x1, y0, y1] = [0, 1].flatMap(k => [Math.min(...P.map(p => p[k])), Math.max(...P.map(p => p[k]))]), k = Math.min(.92 * A.W / (x1 - x0), share * A.H / (y1 - y0)); return { ...v, s: 1000 * k, big: 32 * k, x: A.W / 2 - k * (x0 + x1) / 2, y: A.H * .56 - k * (y0 + y1) / 2 }; };
@@ -15,8 +16,10 @@ const p = (t, s, x = 0) => [t, ['p', s, .6, x, 0]], blossom = (t, s, more = {}) 
 const DO = {
   rest: { len: 4, b: [], e: [] },
   pluck: { len: 5, b: [6, 7, 9, 8, 5].map((s, i) => blossom(.8 + .8 * i, s)), e: [6, 7, 9, 8, 5].map((s, i) => p(.8 + .8 * i, s)) },
+  steady: { len: 6.2, b: [8, 9, 8, 7, 8, 9, 10, 9, 8].map((s, i) => blossom(1 + .5 * i, s)), e: [8, 9, 8, 7, 8, 9, 10, 9, 8].map((s, i) => p(1 + .5 * i, s)) },      // near strings: the little finger stays on the end bridge
   pairs: { len: 5, b: [[10, 5], [9, 7], [12, 7]].flatMap(([a, b], i) => [blossom(1 + 1.2 * i, a), blossom(1 + 1.2 * i, b)]), e: [[10, 5], [9, 7], [12, 7]].flatMap(([a, b], i) => [p(1 + 1.2 * i, a), p(1.01 + 1.2 * i, b)]) },
-  roll: { len: 4, b: [blossom(1, 8, { roll: { s: 8, strings: [8], end: 2 } })], e: Array.from({ length: 26 }, (_, i) => p(1 + .078 * i, 8)) },
+  roll: { len: 4, b: [blossom(1, 8, { roll: { s: 8, strings: [8], end: 2 } })], e: Array.from({ length: 21 }, (_, i) => p(1 + .1 * i, 8)) },
+  trill: { len: 4, b: [blossom(1, 9, { roll: { s: 9, strings: [7, 9], end: 2 } })], e: Array.from({ length: 21 }, (_, i) => p(1 + .1 * i, i % 2 ? 9 : 7)) },
   push: { len: 5, b: [blossom(1.2, 7, { push: { s: 7, up: 2, rise: .3, end: 1.5 } }), blossom(3.4, 5, { push: { s: 5, up: 1, rise: .2, end: 1 } })], e: [p(1.2, 7), [1.5, ['b', 7, 2, .12, 0]], [2.7, ['b', 7, 0, .1, 0]], p(3.4, 5), [3.6, ['b', 5, 1, .1, 0]], [4.4, ['b', 5, 0, .1, 0]]] },
   pull: { len: 4, b: [blossom(1.2, 8, { pull: { s: 8, down: -1, rise: .3, end: 1.5 } })], e: [p(1.2, 8), [1.5, ['b', 8, -1, .12, 0]], [2.7, ['b', 8, 0, .1, 0]]] },
   slide: { len: 4, b: [blossom(1, 12, { slide: { s: 12, to: 0, dir: -1, strings: [], end: .9 } })], e: Array.from({ length: 13 }, (_, i) => p(1 + .07 * i, 12 - i)) },
@@ -26,7 +29,7 @@ const DO = {
   harmonic: { len: 4, b: [blossom(1.2, 6, { bell: true }), blossom(2.6, 8, { bell: true })], e: [p(1.2, 6, .5), p(2.6, 8, .5)] },
 };
 let list = (ask.get('do') ?? Object.keys(DO).join()).split(',').filter(k => DO[k]), at = 0, t = 0, next = 0, clock = 0, last = 0, fixed = null, key = {}, bare = ask.has('bare'), body = ask.has('body');
-const begin = i => { at = i % list.length; t = 0; next = 0; key = {}; for (const b of DO[list[at]].b) b.state = ''; draw(); }, draw = () => { $('nav').replaceChildren(...Object.keys(DO).map(k => Object.assign(document.createElement('button'), { textContent: k, ariaPressed: String(k === list[at]), onclick: () => { list = [k]; begin(0); } })), ...[['all', () => { list = Object.keys(DO); begin(0); }], [`slow ×${slow}`, () => { slow = slow === 1 ? 4 : slow === 4 ? 12 : 1; draw(); }], ['body', () => { body = !body; draw(); }], ['view', () => { near = (near + 1) % VIEWS.length; A.show('tune', true); }]].map(([textContent, onclick]) => Object.assign(document.createElement('button'), { textContent, onclick }))); };
+const begin = i => { at = i % list.length; t = 0; next = 0; key = {}; for (const b of DO[list[at]].b) b.state = ''; draw(); }, draw = () => { $('nav').replaceChildren(...Object.keys(DO).map(k => Object.assign(document.createElement('button'), { textContent: k, ariaPressed: String(k === list[at]), onclick: () => { list = [k]; begin(0); } })), ...[['all', () => { list = Object.keys(DO); begin(0); }], [`slow ×${slow}`, () => { slow = slow === 1 ? 4 : slow === 4 ? 12 : 1; draw(); }], ['body', () => { body = !body; draw(); }], ['hand: ' + who, async () => { who = who === 'large' ? 'first' : 'large'; H = await choose(who); draw(); }], ['view', () => { near = (near + 1) % VIEWS.length; A.show('tune', true); }]].map(([textContent, onclick]) => Object.assign(document.createElement('button'), { textContent, onclick }))); };
 // the player nobody sees, from the front and from above: hips, shoulders, elbows, hands, and which way the chest looks (yellow). Red: a wrist beyond what is easy
 function player(o, A, t) {
   const hands = H.of(key, A), h = hands.at(clock, { blossoms: DO[list[at]].b, t, speed: 1 }), B = hands.Body, T = B.trunk(h[0].W[0], h[1].W[0]), arms = h.map((q, i) => B.arm(T, q.W, !!i)), to = (a, b, k) => a.map((v, i) => v + k * b[i]), hip = k => to(T.hips, T.side, .13 * k), dir = [Math.sin(T.turn), -Math.cos(T.turn), 0], w = Math.min(400, A.W * .3), z = w / 1.55, c = Math.cos(.35), s = Math.sin(.35), deg = v => Math.round(v * 57.3);
@@ -43,6 +46,6 @@ function step(dt) {      // dt: seconds
 }
 SCENES[Object.keys(SCENES)[0]].bare = true; A.setScene(Object.keys(SCENES)[0]); A.dress({}); A.lengths(tuningLengths('hirajoshi')); A.size(); await A.start3d(); A.show('tune', true); new ResizeObserver(() => A.size()).observe($('box')); begin(0);
 // for pictures: kotoHands.to('push', 1.8) stands still at this moment
-window.kotoHands = { H, A, to(name, s) { fixed = true; list = [name]; begin(0); while (t < s) step(1 / 120); }, view(n) { near = n; A.show('tune', true); }, bare(v) { bare = v; }, body(v) { body = v; }, step, go() { fixed = null; } };
+window.kotoHands = { get H() { return H; }, A, async hand(v) { who = v; H = await choose(v); draw(); }, to(name, s) { fixed = true; list = [name]; begin(0); while (t < s) step(1 / 120); }, view(n) { near = n; A.show('tune', true); }, bare(v) { bare = v; }, body(v) { body = v; }, step, go() { fixed = null; } };
 requestAnimationFrame(function loop(ms) { requestAnimationFrame(loop); const dt = Math.min(.1, (ms - last) / 1000); last = ms; if (!fixed) step(dt / slow); });
 </script></body></html>
