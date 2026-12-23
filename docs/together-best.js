@@ -36,9 +36,10 @@ export function createBest(store, now = Date.now) {
 }
 
 // ---- on the page ----
-// changed(): the lists have changed by hand. Returns what together.js puts into its pages.
-export function showBest(best, changed) {
+// changed(): the lists have changed by hand. home(): the name of the bar, if there is one, for the heading. Returns what together.js puts into its pages.
+export function showBest(best, changed, home = () => '') {
   const el = (tag, text, more = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, more), names = e => { try { return new Intl.ListFormat(document.documentElement.lang, { type: 'conjunction' }).format(e.names); } catch { return e.names.join(', '); } };
+  const heading = () => [tr('together.best'), home()].filter(Boolean).join(' · ');
   const about = key => { const [song, mode, level] = key.split('/'); return `${tr(`song.${song}.title`)} · ${tr(`together.mode.${mode}`)} · ${tr(`level.${level}.name`)}`; };
   const rows = (key, some, more) => {
     const ol = el('ol', undefined, { className: 'best' }); let before = -1;
@@ -48,7 +49,7 @@ export function showBest(best, changed) {
   const quiet = (text, onclick) => el('button', text, { type: 'button', className: 'quiet', onclick }); let box = null;
   const close = () => { box?.close(); };
   function open(key) {
-    close(); const d = box = el('dialog', undefined, { className: 'sheet scores' }), title = el('h2', tr('together.best'), { id: 'bestTitle' }); d.setAttribute('aria-labelledby', 'bestTitle'); d.onclose = () => { d.remove(); if (box === d) box = null; };
+    close(); const d = box = el('dialog', undefined, { className: 'sheet scores' }), title = el('h2', heading(), { id: 'bestTitle' }); d.setAttribute('aria-labelledby', 'bestTitle'); d.onclose = () => { d.remove(); if (box === d) box = null; };
     const fill = () => {
       let sure = false; const list = best.list(key), shut = el('button', tr('together.best.close'), { type: 'button', className: 'main', onclick: close }), wipe = quiet(tr('together.best.clear'), () => { if (!sure) { sure = true; wipe.textContent = tr('together.best.sure'); wipe.classList.add('why'); return; } best.clear(); fill(); changed(); }), go = el('div', undefined, { className: 'go' }); wipe.hidden = best.empty; go.append(shut, wipe);
       d.replaceChildren(title, el('p', about(key), { className: 'small' }), list.length ? rows(key, () => true, e => { const b = quiet(tr('together.best.remove'), () => { best.remove(key, e); fill(); changed(); }); b.setAttribute('aria-label', `${tr('together.best.remove')}: ${names(e)}`); return b; }) : el('p', tr('together.best.none')), ...key.includes('/together/') ? [el('p', tr('together.best.team'), { className: 'small' })] : [], go); shut.focus();
@@ -59,7 +60,8 @@ export function showBest(best, changed) {
     open, close,
     line(key) { const e = key && best.list(key)[0]; return e ? tr('together.best.line', { points: num(e.points), names: names(e) }) : tr('together.best'); },      // one line for the open room
     // The result page with the list beside it: the first places, and further down everybody who has just played, each with their own place.
-    beside(sheet, key) { if (!key || !best.list(key).length) return sheet; const a = el('div', undefined, { className: 'col' }), b = el('div', undefined, { className: 'col' }); a.append(...sheet.childNodes); b.append(el('h2', tr('together.best')), el('p', about(key), { className: 'small' }), rows(key, (e, i) => i < SHOWN || best.isMine(e)), quiet(tr('together.best.open'), () => open(key))); sheet.classList.add('two', 'result2'); sheet.append(a, b); return sheet; },
+    beside(sheet, key) { if (!key || !best.list(key).length) return sheet; const a = el('div', undefined, { className: 'col' }), b = el('div', undefined, { className: 'col' }); a.append(...sheet.childNodes); b.append(el('h2', heading()), el('p', about(key), { className: 'small' }), rows(key, (e, i) => i < SHOWN || best.isMine(e)), quiet(tr('together.best.open'), () => open(key))); sheet.classList.add('two', 'result2'); sheet.append(a, b); return sheet; },
+    first: (key, n) => best.list(key).slice(0, n).map(e => ({ names: names(e), points: num(e.points) })),
     after: S => listOf(S, played(S)),
   };
 }
