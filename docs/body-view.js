@@ -143,18 +143,28 @@ export function jiShape(kind) {
 
 // The cut through one of the two end bridges: along the koto, up.
 export const BAR = [[-.0065, -.004], [-.006, .008], [-.0042, .0132], [0, .0155], [.0042, .0132], [.006, .008], [.0065, -.004]];
-// Where a bridge stands at string length L, and where its groove holds the string: square on the curved wood, so the outer ones lean outward. The last one holds on to the edge with its hook, so its outer foot stands right there.
+// Where a bridge stands at string length L, and where its groove holds the string: square on the curved wood, so the outer ones lean outward.
+// The two outermost hold on to the edges, measured on two filmed kotos (reports/Outer bridges of the koto.md). The 1st has one foot on the wood and the other against the side below the edge, so it leans out by more than half a right angle and its string runs outside the koto. The 13th hangs on the edge with its hook, its outer foot is past it.
+// Both feet, or the two corners it rests on: [across, up, across, up], from the audience's side to the player's.
+function feet(s, x, D, flat = false) {
+  const e = TOPY(x) / 8, h = topZ(x, e);
+  if (!s && !flat) { const b = e - .0225, z = topZ(x, b), u = .12 * e, v = h - .025 * (1 - (2 * x / GEOM.length - 1) ** 2), l = Math.hypot(u, v), p = ((z - h) * v - .0225 * u) / l, t = Math.sqrt(p * p - .0225 ** 2 - (z - h) ** 2 + .0324 ** 2) - p; return [t * u / l - e, h - t * v / l, -b, z]; }
+  if (s === 12 && !flat) { let y = e - .028, z = 0; for (let i = 0; i < 9; i++) { z = topZ(x, y); y = e - Math.sqrt(.03326 ** 2 - (z - h) ** 2); } const a = Math.atan2(h - z, e - y) - .157; return [y, z, y + D * Math.cos(a), z + D * Math.sin(a)]; }
+  const m = .113 - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
+}
 export const stringAcross = s => -stringY(s);
 // gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end.
 export const loose = { gone: new Set(), down: new Set() };
 const seats = [];
 export function seatOf(s, L) {                                                  // asked many times a picture: the last answer for every string is kept
-  const gone = loose.gone.has(s), down = loose.down.has(s); if (seats[s]?.L === L && seats[s].gone === gone && seats[s].down === down) return seats[s]; const x = GEOM.headX + L, [D, H] = jiStand(s), lim = (s === 12 ? TOPY(x) / 8 : .113) - D / 2, y = Math.max(-lim, Math.min(lim, stringAcross(s))), za = topZ(x, y - D / 2), zb = topZ(x, y + D / 2), q = Math.hypot(D, zb - za), c = D / q, n = (zb - za) / q, place = (u, w, own) => [(y + u * c - w * n) * (gone && !own ? .5 : 1), (za + zb) / 2 - .0006 + u * n + w * c - (gone && !own ? H + .006 : 0)], Y = stringAcross(s), u = L / GEOM.total, straight = (1 - u) * topZ(GEOM.headX, Y) + u * topZ(GEOM.headX + GEOM.total, Y) + .016; return seats[s] = { L, x, y, D, place, gone, down, tip: down ? [Y, Math.max(straight, topZ(x, Y) + .018)] : place(0, H + .0006, true) };
+  const gone = loose.gone.has(s), down = loose.down.has(s); if (seats[s]?.L === L && seats[s].gone === gone && seats[s].down === down) return seats[s]; const x = GEOM.headX + L, [width, H] = jiStand(s), [ya, za, yb, zb] = feet(s, x, width), y = (ya + yb) / 2, D = yb - ya, q = Math.hypot(D, zb - za), c = D / q, n = (zb - za) / q, place = (u, w, own) => [(y + u * c - w * n) * (gone && !own ? .5 : 1), (za + zb) / 2 - .0006 + u * n + w * c - (gone && !own ? s ? H + .006 : .028 : 0)], Y = stringAcross(s), u = L / GEOM.total, straight = (1 - u) * topZ(GEOM.headX, Y) + u * topZ(GEOM.headX + GEOM.total, Y) + .016; return seats[s] = { L, x, y, D, place, gone, down, tip: down ? [Y, Math.max(straight, topZ(x, Y) + .018)] : place(0, H + .0006, true) };
 }
 // A point of a resting string: x along the koto, [x, across, up].
 export function onString(s, L, x) {
   const y = stringAcross(s), a = GEOM.headX, b = a + GEOM.total, { x: m, tip } = seatOf(s, L), [e, u] = x < m ? [a, (m - x) / (m - a)] : [b, (x - m) / (b - m)]; return [x, tip[0] + (y - tip[0]) * u, tip[1] + (topZ(e, y) + .016 - tip[1]) * u];
 }
+// Where a fallen bridge lies on the wood: across, up, how steep.
+export function lying(s, L) { const [a, b, c, d] = feet(s, GEOM.headX + L, jiStand(s)[0], true); return [(a + c) / 2, (b + d) / 2 - .0006, Math.atan2(d - b, c - a)]; }
 export const woodTop = topZ;
 
 // drive: the page calls frame() itself with its own camera(width, height), ratio(moving) = pixels per point, and no controls; drive.bend(s, heard): half tones by which string s is to be seen bent, heard: what the sound reports; drive.lost() is called when the graphics chip drops the picture; wood and glow set the look; rigid (only with drive): the wood only glows and stays in place, so it is drawn once and kept until the camera, a bridge or the look changes; tints: one colour per range; motion: the file with the wood's movement.
