@@ -6,6 +6,8 @@ export const SPEAKS = 8;
 export const PIECE = 7000, PICTURE = 400000, skinOf = s => { const k = ['wood', 'art', 'ji', 'cord']; return s && typeof s === 'object' && k.every(k => typeof s[k] === 'string' && /^[a-z]{1,16}$/.test(s[k])) ? Object.fromEntries(k.map(k => [k, s[k]])) : null; };
 export const isPicture = s => typeof s === 'string' && s.length <= PICTURE && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
 export const MOST = 8, NAME = 16, CODE = 4, LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', LEAD = 5000, GRACE = 2, TAIL = 1.4, SILENT = 2500, MODES = ['together', 'duel', 'free'], SCALES = Object.keys(freeScales()), VOICES = ['screen', 'phones'], SETTINGS = ['hall', 'matsuri', 'garden'], LAG = 800;      // VOICES: where the taps sound; the first is the usual one. LAG: ms, the most the sound of the big screen can be moved
+// From where the big screen sees a song: from the players' side, or from the audience, as the open room always is.
+export const SIDES = ['stage', 'front'];
 // MOST: players in a room. LETTERS: no I and no O, which look like 1 and 0. LEAD: ms from "Start" to the song. GRACE: seconds a player who comes back has before the first blossom is theirs again. TAIL: seconds from the end of a song to its result (as in play.js). SILENT: ms without a word from a phone until the koto takes its part.
 export const room = (random = Math.random) => Array.from({ length: CODE }, () => LETTERS[Math.floor(random() * LETTERS.length)]).join('');
 export const isRoom = s => typeof s === 'string' && s.length === CODE && [...s].every(c => LETTERS.includes(c));
