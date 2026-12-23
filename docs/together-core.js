@@ -142,3 +142,5 @@ export function result(players, mode) {
   const on = players.filter(p => p.all > 0), caught = on.reduce((a, p) => a + p.caught, 0), all = on.reduce((a, p) => a + p.all + p.extra, 0), bloom = all ? caught / all : 0, points = on.reduce((a, p) => a + p.points, 0);
   const list = mode === 'duel' ? [...on].sort((a, b) => b.points - a.points) : on; return { bloom, points, list: list.map(p => ({ ...p, place: mode === 'duel' ? 1 + on.filter(q => q.points > p.points).length : 0 })) };
 }
+// Which part of the big screen, counted from the left, cheers for each koto: xs says how far right each one lies. So the people, lanterns and fireworks are on the side of their koto also in two rows, and from the audience's side, where the kotos change sides.
+export const slotsOf = xs => { const order = xs.map((_, i) => i).sort((a, b) => xs[a] - xs[b]); return xs.map((_, i) => order.indexOf(i)); };

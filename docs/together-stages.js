@@ -115,10 +115,10 @@ function fanPic(setting, colour, r, D) { const s = document.createElement('canva
 
 export function createAudience(canvas, { calm = () => false } = {}) {
   const A = { parts: [], people: [], busy: false }, c = canvas.getContext('2d'); let W = 0, H = 0, D = 1, r = 10, setting = 'hall', pics = [], cheery = [], arms = [], bits = [], stale = true, before = 0;
-  // parts: [{ x0, x1, colour, i }], one for each koto, from left to right; together they fill the width
+  // parts: [{ x0, x1, colour, i }], one for each koto; together they fill the width
   A.set = (name, w, h, d, parts) => {
     setting = like(name); bits = PLACES[name]?.bits ?? (name === 'garden' ? ['#f3c3ca'] : name === 'hall' ? ['#e8bf5e'] : ['#e9e2cf', '#d9574a', '#dfb25a']); W = w; H = h; D = d; canvas.width = Math.round(W * D); canvas.height = Math.round(H * D); r = H * .0155; pics = folk(setting, r, D); cheery = folk(setting, r, D, true); arms = parts.map(p => fanPic(setting, p.colour, r, D)); A.parts = parts.map(p => ({ ...p, level: 0, want: 0, leapt: -1e9, light: 0, shows: [] })); A.people = []; let seed = 11; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647;
-    const rows = 3, step = r * 3.7; for (let q = 0; q < rows; q++) { const y = H * (SEATS[0] + .035 + (SEATS[1] - SEATS[0] - .065) * q / (rows - 1)), k = .8 + .14 * q; for (let x = -step * .3 + (q % 2) * step * .5; x < W + step; x += step * k) { const X = x + (rnd() - .5) * r * .7, j = A.parts.findIndex(p => X >= p.x0 && X < p.x1); A.people.push({ row: q, x: X, y: y + (rnd() - .5) * r * .3, k, pic: Math.floor(rnd() * 12), part: j < 0 ? X < 0 ? 0 : A.parts.length - 1 : j, joins: rnd(), late: rnd() * .22, up: 0 }); } } stale = true;
+    const rows = 3, step = r * 3.7; for (let q = 0; q < rows; q++) { const y = H * (SEATS[0] + .035 + (SEATS[1] - SEATS[0] - .065) * q / (rows - 1)), k = .8 + .14 * q; for (let x = -step * .3 + (q % 2) * step * .5; x < W + step; x += step * k) { const X = x + (rnd() - .5) * r * .7, in_ = Math.max(0, Math.min(W - 1, X)), j = A.parts.findIndex(p => in_ >= p.x0 && in_ < p.x1); A.people.push({ row: q, x: X, y: y + (rnd() - .5) * r * .3, k, pic: Math.floor(rnd() * 12), part: Math.max(0, j), joins: rnd(), late: rnd() * .22, up: 0 }); } } stale = true;
   };
   // level: 0 to 3, how far a player's run is
   A.level = (i, level) => { const p = A.parts[i]; if (p && p.want !== level) { p.want = level; stale = true; } };
