@@ -37,3 +37,6 @@ body.big { height: 100vh; overflow: hidden; font-size: clamp(17px, 1.35vw, 30px)
 .concert #rec, .concert .chip[data-in=free] { display: none; }      /* free style on a phone: the room has chosen the scale, and nothing is recorded */
 @media (max-aspect-ratio: 3/2) { .staged .lobby .col:first-child { grid-template-columns: minmax(0, 1fr); } .staged .lobby .col:first-child .qr svg { width: min(100%, 24vh); } }      /* a window that is nearly square: the code to scan above its words, or the room's letters do not fit */
 .staged .lobby .title { font-size: 1.7em; line-height: 1.15; } .sheet .backTo { justify-self: start; } .staged .lobby .backTo { position: fixed; left: 14px; bottom: 14px; background: rgba(253, 235, 230, .93); border-color: transparent; }      /* out of the open room */
+/* the camera view that finds the code on the big screen */
+.scan video { width: min(100%, 52vh); aspect-ratio: 1; justify-self: center; object-fit: cover; border-radius: 14px; background: #1d1b3a; } .scan .lead { margin: 0; }
+@media (max-height: 420px) { .join .scan { grid-template-columns: auto 1fr; column-gap: 20px; align-items: start; } .scan video { width: auto; height: calc(100vh - 40px); grid-row: 1 / 5; } }
