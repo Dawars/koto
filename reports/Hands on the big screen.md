@@ -19,7 +19,7 @@ Without `?hands=1` nothing changes and nothing more is loaded.
 5. **No pick passes through another.** Index and middle finger are fanned out, thumb and fingers open exactly as far as their strings are apart, and what still touches is bent aside. This holds for the picks and for the fingertips of the right hand.
 6. **No hand is faster than a real one.** Speed and acceleration of both wrists are limited to what was measured, and the hand sets out early enough to arrive. If a touch comes unexpectedly, the sound is there at once and the hand follows.
 7. **The little finger rests on the end bridge.** Between any two strings there is a fixed place on that bridge. While single notes are plucked, the little finger lies on one of them and only the plucking finger moves. For each song the cheapest way through these places is worked out once: not resting costs something, moving costs something, and a place too near to or too far from the plucked string is not allowed (`resting`, `LEAN` in `hands.js`).
-8. **A pushed string goes as deep as it must to sound right** (`pressDepth`), and it is drawn bent under the fingers.
+8. **A pushed string goes as deep as it must to sound right** (`pressDepth`), and it is drawn bent under the fingers. The push comes from the shoulder: the force follows from the same string (`pressForce`), and the more is needed, the more the hidden player leans over the hand, with a nearly straight arm.
 9. **The idle left hand** lies on the strings left of their bridges, every finger on one, always where the picture still shows it.
 10. **The player behind the hands** (`docs/posture.js`). A simple skeleton of hips, chest, shoulders, elbows and forearms sits at the koto, turned 28° towards its left end (6° with round picks). It leans when a hand goes far. Each hand is turned about the string it touches until its wrist is at ease, and the drawn wrist bends towards the elbow.
 
@@ -71,6 +71,29 @@ Everything was measured on this Mac, on lesson and concert videos we already had
 - *Not in this lesson, so taken from the first hand:* pulling, harmonics, and two strings nine apart. The ring finger of the right hand is often hidden in the thumb strokes even here.
 
 **How deep to press.** Not taken from a video but calculated from the string that makes the sound in the game (`koto-model.js`: 147 N, 1.50 m between the end bridges). Pushed down, the string takes a longer way, is stretched and sounds higher. 13 cm behind the bridge that needs 24 to 26 mm for a half tone and 35 to 37 mm for a whole one, a little different for every string. The real koto in the lesson needed 16 and 26 mm: its strings differ in tension and stiffness. The wood is 39 to 50 mm below the string there; for one and a half tones the finger stops just above it.
+
+**Arm and body while pushing.** Players are taught to push with a straight arm, from the shoulder and with the weight of the body, because pushing from the elbow hurts in the long run. This is what the game's player should do. It was told to us by the user; two short web searches found nothing written about it.
+
+The first versions had measured only the hand and the depth, not the arm. So nine pushes of the three-camera lesson were measured again, with shoulder and elbow found by SAM 3D Body in both front views and placed in space with the cameras. From just before the push to its deepest point:
+
+| | Half tone (3 pushes) | Whole tone (6 pushes) |
+|---|---|---|
+| Fingertip down | 11 mm | 26 mm |
+| Wrist down | 15 mm | 28 mm |
+| Elbow down | 9 mm | 16 mm |
+| Left shoulder towards the koto | 2 ± 4 mm | 26 ± 4 mm |
+| Angle at the elbow changes by | 1° | 0 ± 2° |
+| Forearm steeper by | 1.5° | 3.2° |
+
+So that player also pushes with shoulder and body, and the elbow does not work. But their arm is not straight: it keeps about 120° at the elbow, and it is one player on one string in the middle. In 40 pictures of other videos, not chosen for pushes, the left elbow is mostly between 110° and 150°. One and a half tones were not in the lesson. The hand's shape hardly differs between a half and a whole tone (up to 8° at the thumb, up to 5° at the fingers).
+
+| In the game | Half tone | Whole tone | One and a half |
+|---|---|---|---|
+| Force, calculated | 37 N | 61 N | 87 N |
+| Depth, calculated | 25 mm | 37 mm | 46 mm, or just above the wood |
+| Angle at the elbow | 148 to 152° | 150 to 158° | 148 to 164° |
+
+The leaning is the measured one, growing with the force. The straight arm follows the teaching: the player rises by up to 6 cm or sits back up to 5 cm until the arm is nearly straight. The body starts to lean a third of a second before the push. The arm itself is not drawn, so on the big screen this shows only in how the wrist comes down; "body" on the test page shows all of it.
 
 **The resting finger.** Yes, it can be seen in both three-camera lessons. Where the little finger is visible while the hand plays, it is down at the end bridge in 93% of the pictures of the second lesson, and lies still in over 80%. In the first lesson it is 68% for thumb strokes, 95% for two strings together, and 35% for index and middle finger. It lies 4 to 11 mm behind the bridge, a few millimetres below the strings. The ring finger often rests too, on the strings 1 to 3 cm in front of the bridge.
 
@@ -151,7 +174,7 @@ Two and four players at once were tried with simulated phones, all inside one pa
 
 ## What looks wrong or is missing
 
-- **Pressing**: the hand itself hides most of the bent string.
+- **Pressing**: the hand itself hides most of the bent string. How strong a push is shows mostly in the hidden player, since only a short wrist is drawn.
 - **The resting finger** is often hidden behind the hand, because the picture is seen from the player's side.
 - **Strings plucked near the bridge**: the game plucks 5.5 cm in front of it, the lesson's tremolo is at 7.5 to 9 cm.
 - **Second player's speeds** were not measured: in that clip the hands are often lifted high, where the simple method overestimates.

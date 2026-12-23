@@ -39,6 +39,9 @@ export const HANDS = { first: { size: 1, poses: POSES }, large: { size: .98 / SI
 // ---- how deep to press ---- [calculated from the string that sounds, koto-model.js] A pushed string goes round a longer way, so it is stretched, over its whole length, because it slides on its bridge. a: metres from the bridge to the first finger, b: from the last finger to the left end.
 export const pressDepth = (semis, a, b) => semis > 0 ? Math.sqrt(2 * GEOM.total * STRING.tension * (2 ** (semis / 6) - 1) / (STRING.E * Math.PI * STRING.diameter ** 2 / 4) / (1 / a + 1 / b)) : 0;
 
+// and with which force, in newtons: the tension of the stretched string on both sides of the fingers. About 37 for a half tone, 61 for a whole one, 87 for one and a half; HEAVY: 1 for posture.js
+export const pressForce = (semis, a, b) => { const d = pressDepth(semis, a, b); return STRING.tension * 2 ** (semis / 6) * d * (1 / a + 1 / b); }, HEAVY = 61;
+
 // ---- the bones ---- rig: from hand.bin.gz. A frame is [origin, x, y, z].
 const frame = (F, off, m) => { const at = p => add(add(add(F[0], F[1], p[0]), F[2], p[1]), F[3], p[2]), turn = c => [0, 1, 2].map(i => F[1][i] * c[0] + F[2][i] * c[1] + F[3][i] * c[2]); return [at(off), ...m.map(turn)]; };      // m: three columns
 const mul = (A, B) => B.map(b => [0, 1, 2].map(i => A[0][i] * b[0] + A[1][i] * b[1] + A[2][i] * b[2]));
@@ -79,7 +82,7 @@ export const FAST = { right: [1.0, 14], left: [1.5, 12] }, BEND = 13, TURN = 7;
 export const least = (d, [V, A]) => d < V * V / A ? 2 * Math.sqrt(d / A) : d / V + V / A;      // the shortest time for a way of d metres
 function follower(limit) {
   let x = null, v = null, last = 0; return { get now() { return x; }, step(goal, w, ms) {
-    if (!x) { x = [...goal]; v = goal.map(() => 0); last = ms; return x; } const dt = clamp((ms - last) / 1000, 0, .1); last = ms; const e = Math.exp(-w * dt); for (let i = limit ? 3 : 0; i < x.length; i++) { const d = x[i] - goal[i], k = (v[i] + w * d) * dt, was = x[i], most = limit ? (i < 9 ? TURN : BEND) * dt : 1e9; x[i] = goal[i] + (d + k) * e; v[i] = (v[i] - w * k) * e; if (Math.abs(x[i] - was) > most) { x[i] = was + Math.sign(x[i] - was) * most; v[i] = Math.sign(x[i] - was) * most / dt; } }
+    if (!x) { x = [...goal]; v = goal.map(() => 0); last = ms; return x; } const dt = clamp((ms - last) / 1000, 0, .1); if (!dt) return x; last = ms; const e = Math.exp(-w * dt); for (let i = limit ? 3 : 0; i < x.length; i++) { const d = x[i] - goal[i], k = (v[i] + w * d) * dt, was = x[i], most = limit ? (i < 9 ? TURN : BEND) * dt : 1e9; x[i] = goal[i] + (d + k) * e; v[i] = (v[i] - w * k) * e; if (Math.abs(x[i] - was) > most) { x[i] = was + Math.sign(x[i] - was) * most; v[i] = Math.sign(x[i] - was) * most / dt; } }
     // the wrist speeds up and slows down no faster than an arm can, and so sets out in time to stop at its goal
     if (limit && dt) { const [V, A] = limit, n = Math.ceil(dt / .003), h = dt / n; for (let i = 0; i < n; i++) { const to = [goal[0] - x[0], goal[1] - x[1], goal[2] - x[2]], d = Math.hypot(...to) || 1e-9, go = Math.min(V, Math.sqrt(1.5 * A * d), .6 * w * d) / d, by = to.map((q, k) => q * go - v[k]), much = Math.hypot(...by), k = Math.min(1, A * h / (much || 1), 4 * w * h); for (let j = 0; j < 3; j++) { v[j] += k * by[j]; x[j] += h * v[j]; } } }
     return x; } };
@@ -108,7 +111,7 @@ export function resting(events, NO = 3, MOVE = 2.5) {
 const AHEAD = 1.3, EVERY = 175, SAME = 60, STAY = 190, IDLE = 2600, MID = 6;      // AHEAD: seconds before a blossom at which the hand sets out. EVERY: ms between touches of one movement (tremolo, slide). SAME: ms within which strings are plucked together. STAY: how long a pick rests on the next string after its stroke
 // view: up to where the koto is in the picture, metres from its right end
 export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2, view = () => 9, calm = () => false, style = 'square', who = 'first' }) {
-  const { size, poses: POSE } = HANDS[who] ?? HANDS.first, S = skeleton(rig, size), P = (s, x) => onString(s, lengths()[s], x), R = follower(FAST.right), L = follower(FAST.left), elbows = [follower(), follower()], right = { group: null, fired: new Map(), t: -1e9, kind: 'rest', side: 1, every: 100, k: null }, left = { kind: 'rest', s: MID, t: -1e9, semis: 0 }, lying = { k: null, at: null, hold: 0, ms: 0 }, turns = new Map();
+  const { size, poses: POSE } = HANDS[who] ?? HANDS.first, S = skeleton(rig, size), P = (s, x) => onString(s, lengths()[s], x), R = follower(FAST.right), L = follower(FAST.left), elbows = [follower(), follower()], weight = follower(), told = { ms: null, hands: null }, right = { group: null, fired: new Map(), t: -1e9, kind: 'rest', side: 1, every: 100, k: null }, left = { kind: 'rest', s: MID, t: -1e9, semis: 0 }, lying = { k: null, at: null, hold: 0, ms: 0 }, turns = new Map();
   // The whole hand so that its first finger touches a point, and the others theirs. touches: [finger, point]
   // Body: the player behind them. The hand turns about the point it touches until its wrist is at ease (posture.js).
   const Body = createPosture({ style }), wrists = [[.06, .01, .19], [.62, .12, .2]];
@@ -180,6 +183,8 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
   // The idle left hand lies on the strings left of their bridges, every finger on one. Where the picture ends before that place, it lies nearer, or on strings whose bridges stand further right.
   const flat = s => { const most = view() - .05, near = q => seatOf(q, lengths()[q]).x + .06; while (near(s) > most && s < 10) s++; const x = Math.max(near(s), Math.min(spot(s) + .02, most)), v = stand(POSE.flat, [[2, P(s, x)]], false, true); let a = v.slice(9); const W = placed(v, true); for (const f of [1, 3, 4]) { const q = S.tip(a, f), at = [0, 1, 2].map(i => W[0][i] + W[1][i] * q[0] + W[2][i] * q[1] + W[3][i] * q[2]), n = clamp(Math.round(MID + at[1] / .0175), 0, 12), d = add(P(n, at[0]), W[0], -1); a = S.reach(a, f, [1, 2, 3].map(i => dot(d, W[i]))); } return [...v.slice(0, 9), ...a]; };
   const deepAt = (s, semis) => { const x = spot(s), [, y, z] = P(s, x); return Math.min(pressDepth(semis, x - seatOf(s, lengths()[s]).x, GEOM.headX + GEOM.total - x - .02), z - woodTop(x, y) - .004); };      // never into the wood
+  // How heavily the player leans on the string; the hand's pose is worked out for the body that leans so.
+  const loadOf = (s, semis) => { if (!(semis > 0)) return 0; const x = spot(s); return pressForce(semis, x - seatOf(s, lengths()[s]).x, GEOM.headX + GEOM.total - x - .02) / HEAVY; }, leaning = (load, f) => { const was = Body.load; Body.load = load; const v = f(); Body.load = was; return v; };
   const pressing = (s, deep) => stand(POSE.press, [[1, add(P(s, spot(s)), [0, .002, .003 - deep])], [2, add(P(s, spot(s) + .020), [0, -.001, .003 - deep])]], false, true);
   const pulling = (s, deep) => stand(POSE.pinch, [[1, add(P(s, spot(s, .035) - deep), [.004, -.004, .001])], [0, add(P(s, spot(s, .035) - deep), [-.006, .004, .001])]], false, true);
   // A harmonic, touched by one finger; another finger may wait over the next one, or go as far towards it as the wrist allows.
@@ -190,7 +195,7 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
   };
   function goalL(ms, song) {
     const g = left, age = ms - g.t; if (!calm()) {
-      if (g.kind === 'press') { if (g.semis) return [g.semis > 0 ? pressing(g.s, .0025 + deepAt(g.s, g.semis)) : pulling(g.s, .010 - .004 * g.semis), g.w]; if (age < 260) return [g.pulled ? pulling(g.s, 0) : pressing(g.s, 0), 30]; }
+      if (g.kind === 'press') { if (g.semis) return [g.semis > 0 ? leaning(loadOf(g.s, g.semis), () => pressing(g.s, .0025 + deepAt(g.s, g.semis))) : pulling(g.s, .010 - .004 * g.semis), g.w]; if (age < 260) return [g.pulled ? pulling(g.s, 0) : pressing(g.s, 0), 30]; }
       if (g.kind === 'graze') { if (age < 60) return [g.held ?? grazing(g.s), 60]; if (age < 420 && !(song && due(song, b => b.bell, .9))) return [lifted(g.held ?? grazing(g.s), .030), 24]; } if (g.kind === 'mute' && age < 500) return [flat(g.s), 40];
       const n = due(song, b => b.push || b.pull || b.bell, 1.6); if (n) { const s = n.b.bell ? n.b.lane : n.b.push?.s ?? n.b.pull.s, v = n.b.bell ? bell(n.b, song) : n.b.push ? pressing(s, 0) : pulling(s, 0), d = L.now ? over(L.now, v) : 0; g.home = s; g.soon = n.b.bell ? { s, v } : null; return [lifted(v, n.wait > .05 && d > .015 ? Math.min(.03, .4 * d) : 0), clamp(7 / (n.wait + .04), 10, 60)]; }
     }
@@ -209,12 +214,16 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
     },
     // The little finger on the end bridge: while the hand moves, it stays exactly at its place, and goes to another one in a small hop. lying.hold: 1 when it lies there.
     lie(W, a, ms) {
-      const q = lying, dt = clamp((ms - q.ms) / 1000, 0, .1), k = right.k ?? null; q.ms = ms; if (k !== null) { const to = rested(k); if (!q.at || q.hold <= 0) q.at = to; const d = add(to, q.at, -1), l = Math.hypot(...d); q.at = l < .7 * dt ? to : add(q.at, d, .7 * dt / l); q.k = k; q.way = l; } if (!q.at) return a;
+      const q = lying, dt = clamp((ms - q.ms) / 1000, 0, .1), k = right.k ?? null; q.ms = ms; if (k !== null) { const to = rested(k); if (!q.at || q.hold <= 0) q.at = to; const d = add(to, q.at, -1), l = Math.hypot(...d); q.at = l <= .7 * dt ? to : add(q.at, d, .7 * dt / l); q.k = k; q.way = l; } if (!q.at) return a;
       const e = add([q.at[0], q.at[1], q.at[2] + Math.min(.008, .5 * (q.way ?? 0)) + .006 * (1 - q.hold)], W[0], -1), g = [1, 2, 3].map(i => dot(e, W[i])), b = S.reach(a, 4, g), off = Math.hypot(...add(S.tip(b, 4), g, -1)); q.hold = clamp(q.hold + (k !== null && off < .0025 ? 1 : -1) * dt / .12, 0, 1); if (!q.hold) { q.k = null; return a; } return a.map((v, i) => v + q.hold * (b[i] - v));
     }, lying,
     // the string that the left hand pushes: its number and where the two fingers hold it down
     dent(h) { if (left.kind !== 'press' || left.pulled) return null; const s = left.s, at = [1, 2].map(f => { const q = S.tip(h.a, f), [x, , z] = [0, 1, 2].map(i => h.W[0][i] + h.W[1][i] * q[0] + h.W[2][i] * q[1] + h.W[3][i] * q[2]), p = P(s, x); return [x, p[1], Math.min(p[2], z)]; }).sort((a, b) => a[0] - b[0]); return at.some(p => P(s, p[0])[2] - p[2] > .001) ? { s, at } : null; },
     // elbow: where the arm comes from, in the directions of the hand; hands-view.js bends the wrist that way
-    at(ms, song) { const [a, wa] = goalR(ms, song), [b, wb] = goalL(ms, song), v = [R.step(a, wa, ms), L.step(b, wb, ms)], T = Body.trunk(v[0], v[1]); return v.map((v, i) => { if (!i) S.apart(v.slice(9), (/pluck|rock/.test(right.kind) && ms - right.t < STAY ? right.group : right.items)?.map(q => q.f)).forEach((q, k) => { v[9 + k] = q; }); const W = placed(v, !!i); if (!i) { const a = this.lie(W, v.slice(9), ms); v = [...v.slice(0, 9), ...a]; } const d = add(elbows[i].step(Body.arm(T, W, !!i).elbow, 16, ms), W[0], -1); return { W, bones: S.bones(v.slice(9)), a: v.slice(9), left: !!i, size, elbow: unit([1, 2, 3].map(k => dot(d, W[k]))) }; }); },
+    at(ms, song) {
+      if (ms === told.ms) return told.hands; told.ms = ms;      // the same moment again: the same hands
+      // the body is heavy: it starts to lean a moment before the push, and follows more slowly than the hand
+      const soon = song && !calm() && left.kind !== 'press' ? due(song, b => b.push, .35) : null; Body.load = Math.max(0, weight.step([left.kind === 'press' ? loadOf(left.s, left.semis) : soon ? .25 * loadOf(soon.b.push.s, soon.b.push.up) : 0], 11, ms)[0]);
+      const [a, wa] = goalR(ms, song), [b, wb] = goalL(ms, song), v = [R.step(a, wa, ms), L.step(b, wb, ms)], T = Body.trunk(v[0], v[1]); return told.hands = v.map((v, i) => { if (!i) S.apart(v.slice(9), (/pluck|rock/.test(right.kind) && ms - right.t < STAY ? right.group : right.items)?.map(q => q.f)).forEach((q, k) => { v[9 + k] = q; }); const W = placed(v, !!i); if (!i) { const a = this.lie(W, v.slice(9), ms); v = [...v.slice(0, 9), ...a]; } const d = add(elbows[i].step(Body.arm(T, W, !!i).elbow, 16, ms), W[0], -1); return { W, bones: S.bones(v.slice(9)), a: v.slice(9), left: !!i, size, elbow: unit([1, 2, 3].map(k => dot(d, W[k]))) }; }); },
   };
 }

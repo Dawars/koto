@@ -6,11 +6,19 @@ export const FACES = { square: 28 * RAD, round: 6 * RAD };      // how far the p
 // What the wrists of the players did, in radians: bent (+ towards the palm), leaning (+ towards the little finger), and the forearm turned (0: thumb up, + palm down). From 40 pictures: 19 of 20 lay within this.
 export const EASY = { bent: [-45 * RAD, 8 * RAD], leans: [-22 * RAD, 12 * RAD], turned: [8 * RAD, 58 * RAD] };
 const REACH = .97 * (UPPER + FORE), TRUNK = len(add(CHEST, HIPS, -1));
+// Pushing a string down with the left hand. load: the force, 1 = what a whole tone needs (pressForce in hands.js). The push comes from the shoulder and the weight of the body, with a nearly straight arm, not from the elbow: that is how it is taught, because the other way hurts in the long run.
+// LEAN [measured in nine pushes, three cameras]: at load 1 the chest comes this far towards the hand and the koto, and turns, while the elbow keeps its angle. STRAIGHT: from shoulder to wrist, about 150 degrees at the elbow and 165 for the strongest push; the player there held it at 120, so this part is from teaching, not measured. RISE: at most this much higher, up from the heels
+const LEAN = [.010, -.020, .031], STRAIGHT = [.512, .530], RISE = .06;
 export function createPosture({ style = 'square' } = {}) {
+  let load = 0;
   // Chest and shoulders for two wrists: the body leans until both are within reach, and the left shoulder comes forward when its hand goes far to the left; for a long way the hips come along.
   const trunk = (right, left) => {
-    const turn = FACES[style] + (left ? clamp(-.6 * (left[0] - .62), -.35, .1) : 0), side = [-Math.cos(turn), -Math.sin(turn), 0]; let chest = CHEST, hips = HIPS;
+    let turn = FACES[style] + (left ? clamp(-.6 * (left[0] - .62), -.35, .1) : 0), side = [-Math.cos(turn), -Math.sin(turn), 0]; let chest = CHEST, hips = HIPS;
     for (let n = 0; n < 7; n++) { for (const [w, k] of [[right, 1], [left, -1]]) { if (!w) continue; const v = add(w, add(chest, side, k * WIDE), -1), d = len(v), much = d > REACH ? d - REACH : d < .34 ? d - .34 : 0; if (much) chest = add(chest, [v[0], .3 * v[1], 0], .9 * much / d); } hips = [HIPS[0] + clamp(.55 * (chest[0] - CHEST[0]), -.1, .3), HIPS[1], HIPS[2]]; const up = unit(add(chest, hips, -1)), flat = Math.hypot(up[0], up[1]), most = Math.min(1, .68 / (flat || 1)); chest = add(hips, unit([up[0] * most, up[1] * most, Math.max(.3, up[2])]), TRUNK); }
+    if (load > 0 && left) {
+      const k = Math.min(1.5, load); turn -= LEAN[2] * k; side = [-Math.cos(turn), -Math.sin(turn), 0]; chest = add(chest, [LEAN[0], LEAN[1], 0], k); const v = add(left, add(chest, side, -WIDE), -1), flat = Math.hypot(v[0], v[1]), want = STRAIGHT[0] + (STRAIGHT[1] - STRAIGHT[0]) * k / 1.5, on = Math.min(1, 2 * load);
+      const up = on * clamp(Math.sqrt(Math.max(0, want * want - flat * flat)) + v[2], 0, RISE), rest = Math.sqrt(Math.max(0, want * want - (v[2] - up) ** 2)) - flat, back = on * clamp(rest, 0, .05) / (flat || 1); chest = add(chest, [-v[0] * back, -v[1] * back, up]); hips = add(hips, [0, 0, .8 * up]);
+    }
     return { chest, hips, turn, right: add(chest, side, WIDE), left: add(chest, side, -WIDE), side };
   };
   // One arm: the elbow hangs down and a little outwards (wide: how much). Gives what the wrist has to do for this hand.
@@ -23,7 +31,7 @@ export function createPosture({ style = 'square' } = {}) {
   const beyond = q => Math.max(...['bent', 'leans', 'turned'].map(k => Math.abs(over(q[k], EASY[k]))));
   // Where the wrist would have to bend too far, the elbow moves outwards instead.
   const arm = (body, W, isLeft) => { let best = null, least = 1e9; for (const wide of [.45, .8, 1.3, 2.2]) { const q = held(body, W, isLeft, wide), cost = beyond(q) + .06 * (wide - .45); if (cost < least) { least = cost; best = q; } if (!beyond(q)) break; } return best; };
-  return { trunk, arm, over: beyond,
+  return { trunk, arm, over: beyond, get load() { return load; }, set load(v) { load = v; },
     // Turns a hand no further than its wrist needs. frame(r): the hand turned by r (axis times angle); other: the other wrist. Gives r.
     ease(frame, isLeft, other) {
       const miss = r => { const W = frame(r), q = arm(isLeft ? trunk(other, W[0]) : trunk(W[0], other), W, isLeft); return [...['bent', 'leans', 'turned'].map(k => over(q[k], EASY[k])), .22 * r[0], .22 * r[1], .22 * r[2]]; };
