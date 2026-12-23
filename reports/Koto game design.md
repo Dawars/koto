@@ -321,7 +321,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 **Harmonics in more detail.** The player presses the string where the left hand would touch it, exactly halfway between the bridge and the right end ([koto school](https://ameblo.jp/kotoyuinokai/entry-12732650922.html)) [S]. Since 20 December 2026 both hands are needed: the left one rests there, and the right one taps the ring of that string. The left hand alone makes only the dull sound of a fingertip. The right hand alone plucks the open string. One professional player writes that harmonics are easy [once the place is marked](https://fujisaki.office-isana.jp/blog/20181018watasinari/) [S]. Our blossom is that mark.
 
-- **It does not glide.** The middle is often far to the left, where a gliding blossom would come into sight too late. So it opens at its place about two seconds before, and a white ring closes on it. The same ring closes where the right hand taps. Tap when it fits.
+- **It does not glide.** The middle is often far to the left, where a gliding blossom would come into sight too late. So it opens at its place about two seconds before, and a white ring closes on it. The same ring closes where the right hand taps. It turns yellow exactly while a tap counts, because its size alone is easy to miss, and from 0.3 seconds before the note, so that there is time to react (both from the user, 23 December 2026). A tap counts from the first yellow moment.
 - **The place is different on every string,** because every bridge stands somewhere else. On a computer, people learn this by playing: short strings to the right, long ones to the left.
 - **All 13 places fit on every screen.** A phone shows only about the right 50 cm of the strings, so the real middle of string 2 would lie outside and those of strings 3 and 4 at the very edge [C]. So the places are squeezed together evenly. The nearest one, on the shortest string, stays where it really is. The farthest one moves to just inside the left edge, and the others keep their order in between. In numbers: shown = nearest + (real − nearest) × factor, where the factor is what makes the farthest one fit, at most 1.
 
@@ -989,7 +989,7 @@ Hints appear only for a player who needs them: "A little later." "A little earli
 
 **Before the song that needs it,** about ten seconds each, with the words from the table in section 4. Four need an extra line:
 
-- **Harmonic:** "Rest a left finger on the white blossom. When its ring has closed, tap the same string on the right." One hand alone gets a hint about the other: "That is only the touch" or "That was the open string".
+- **Harmonic:** "Rest a left finger on the white blossom. When the ring on the right turns yellow, tap it." One hand alone gets a hint about the other: "That is only the touch" or "That was the open string".
 - **Long note:** "Long tail? Hold until it ends." Then "On a real koto you would count: one, two."
 - **Push after:** "The left side is your left hand." Then "Pluck, then push with the left. Hear it rise."
 - **Push before:** "This time, left hand first. Then pluck."

@@ -6,6 +6,7 @@ import { noteEvents } from './note-events.js'; import { roll, TWO } from './trem
 // - A zigzag on a string that asks for none sounds in the loudness of its place in the song (loudAt) and costs nothing: the tap that began it is no wrong tap (free in glide.js).
 // - One that began too early, or one string beside a green blossom, is on it as soon as its time has come (over).
 // With ← and → the key of the string has to be down as well: on two strings both keys.
+// A finger that has plucked in a song may also scrape (scratch): a quick way to the left along its string sounds as in free play and costs nothing. On a keyboard: ← while the key of the string is down.
 // f, q: a finger, with where it was (y), where its stroke began (x0, y0) and its zigzag so far (z across, w along the string).
 export const LAST = .3;      // s that have to be left of a band to take it up
 export function zigzags({ st, now, stage, sound, pluck, press, tap, takeUp, swiped, scrape, rub, turn, letGo, score, tr, gapAt, rubs, runs, holds, fingers, pressed, glide, sways, wake, nearest, TURN }) {
@@ -22,8 +23,8 @@ export function zigzags({ st, now, stage, sound, pluck, press, tap, takeUp, swip
     takeUp(id, b, r.x, r.y, r.s); const n = rubs.get(id); Object.assign(n, { dir: r.dir, up: r.up, ends: r.ends, arrows: r.arrows }); Z.start(id, n); return true;
   }
   function own(dir, s) {      // ← and → by turns in a song, on the string whose key is down
-    if (s === undefined || !inSong() || [...holds.keys()].some(held)) return; const ms = performance.now(), r = rubs.get('keys'); if (!r || r.b || r.s !== s || !r.roll && ms - r.began > 600) { turn(rub('keys', s, null), dir, ms); glide.wait('keys'); return; }
-    if (dir === r.dir) return; r.dir = dir; r.turned = ms; if (!r.roll) { r.arrows = true; Z.start('keys', r); glide.free('keys', s); }
+    if (s === undefined || !inSong() || [...holds.keys()].some(held)) return; const ms = performance.now(), r = rubs.get('keys'); if (!r || r.b || r.s !== s || !r.roll && ms - r.began > 600) { const q = rub('keys', s, null); turn(q, dir, ms); if (dir < 0) { scrape(q); glide.free('keys', s); } else glide.wait('keys'); return; }
+    if (dir === r.dir) { if (dir < 0 && !r.roll) { r.began = ms; scrape(r); } return; } r.dir = dir; r.turned = ms; if (!r.roll) { r.arrows = true; Z.start('keys', r); glide.free('keys', s); }
   }
   const Z = {
     // The key of the string is pressed again during its tremolo: not a new pluck and not a wrong tap.
@@ -69,9 +70,17 @@ export function zigzags({ st, now, stage, sound, pluck, press, tap, takeUp, swip
     song(id, q, x, y, ms) {
       const r = rubs.get(id); if (Z.keeps(id, r, q, x, y, ms)) { Object.assign(q, { y0: y, on: false, first: r.s, z: null, w: null }); return true; } if (r?.roll) rubs.delete(id); if (held(id)) return false;
       if (Z.across(id, q, x, y, ms)) { glide.free(id); return true; }
-      const w = q.w ??= { from: x, far: x, dir: 0, n: 0, at: ms }; if (!w.dir) { if (Math.abs(x - w.far) >= TURN) { Object.assign(w, { dir: Math.sign(x - w.far), far: x, at: ms }); glide.wait(id); } return false; }
-      if ((x - w.far) * w.dir >= 0) { w.far = x; return false; } if (Math.abs(x - w.far) < TURN) return false; w.n = ms - w.at < 600 ? w.n + 1 : 0; Object.assign(w, { dir: -w.dir, far: x, at: ms }); if (w.n < 2) return false;
+      const w = q.w ??= { from: x, far: x, dir: 0, n: 0, at: ms }; if (!w.dir) { if (Math.abs(x - w.far) >= TURN) { Object.assign(w, { dir: Math.sign(x - w.far), far: x, at: ms }); glide.wait(id); } return Z.scratch(id, q, x, y, ms); }
+      if ((x - w.far) * w.dir >= 0) { w.far = x; return Z.scratch(id, q, x, y, ms); } if (Math.abs(x - w.far) < TURN) return Z.scratch(id, q, x, y, ms); w.n = ms - w.at < 600 ? w.n + 1 : 0; Object.assign(w, { dir: -w.dir, far: x, at: ms }); if (w.n < 2) return Z.scratch(id, q, x, y, ms);
       q.w = null; letGo(id); const n = rub(id, stage.stringAt(x, y).s, null, x, y); n.mid = y; Z.start(id, n); glide.free(id); return true;
+    },
+    // Scraping in a song where nothing asks for it. k: where the way to the left began (x, y, t) on string s, and whether it sounds (on). A slow drift, as of a thumb that rolls, starts nothing. True while it sounds: then the finger is on no slide.
+    scratch(id, q, x, y, ms) {
+      const { s } = stage.stringAt(x, y), k = q.k ??= { x, y, t: ms, s, on: false }, anew = () => { Object.assign(k, { x, y, t: ms, s, on: false }); return false; };
+      if (!k.on) { if (s !== k.s || x > k.x || ms - k.t > 400) return anew(); if (k.x - x < 14 || k.x - x < 2 * Math.abs(y - k.y)) return false; k.on = true; letGo(id); glide.free(id); }
+      else if (x - k.x > TURN || s !== k.s && Math.abs(y - k.y) > 2 * Math.abs(x - k.x)) return anew();
+      else if (ms - k.t < 28 || x >= k.x) { Object.assign(q, { y, y0: y, t: ms, first: s }); return true; }
+      scrape({ s, x }, k.x, ms - k.t); Object.assign(k, { x, y, t: ms, s }); Object.assign(q, { y, y0: y, t: ms, first: s }); return true;
     },
     // Takes up a green blossom that was missed or let go. off: how many strings beside it the finger may be. Returns the blossom.
     late(id, lane, off, x = null, y = 0) {

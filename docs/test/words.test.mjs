@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'; import { EN, t, tw, language, fill, wear
 const LISTS = { en: EN, de: DE, es: ES, fr: FR, hu: HU, ja: JA }, FLOWERS = { de: /blüt(?!enbl)|blüh|zweig/i, es: /\bflor|\brama\b/i, fr: /(?<!ef)fleur|branche/i, hu: /virág(?!zás)|ágad/i, ja: /花(?!びら)/ };      // FLOWERS: words that have no place in a scene without flowers (a petal, the prize of a song, may stay, and so may "in bloom" as a measure between two players, as in English)
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; }, read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 addSakura(JSON.parse(read('pieces/sakura.json')));
-const CODE = ['play.js', 'first.js', 'tutorial.js', 'warm-up.js', 'tuning.js', 'mishaps.js', 'settings.js', 'delay.js', 'players.js', 'saver.js', 'game-stage.js', 'game-core.js', 'scales.js', 'quality.js', 'left-hand.js', 'zigzag.js'], html = read('play.html'), plain = s => s.replace(/<svg[\s\S]*?<\/svg>|\{icon\}/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const CODE = ['play.js', 'first.js', 'tutorial.js', 'warm-up.js', 'tuning.js', 'mishaps.js', 'settings.js', 'delay.js', 'players.js', 'saver.js', 'game-stage.js', 'game-core.js', 'scales.js', 'quality.js', 'left-hand.js', 'zigzag.js', 'user-levels.js'], html = read('play.html'), plain = s => s.replace(/<svg[\s\S]*?<\/svg>|\{icon\}/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 // the page: every marked element carries the English text of its key
 { const bad = []; let n = 0; for (const m of html.matchAll(/<(\w+)\b[^>]*? data-t="([^"]+)"[^>]*>/g)) { n++; const from = m.index + m[0].length, to = html.indexOf(`</${m[1]}>`, from), key = m[2]; if (!(key in EN) || plain(html.slice(from, to)) !== plain(EN[key])) bad.push(key); }
   for (const [tag, name, key] of html.matchAll(/<[^>]*? data-t-([\w-]+)="([^"]+)"[^>]*>/g)) { n++; if (tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1] !== EN[key]) bad.push(key); }
@@ -43,7 +43,7 @@ const CODE = ['play.js', 'first.js', 'tutorial.js', 'warm-up.js', 'tuning.js', '
 { const long = Object.keys(EN).filter(k => /^first\.(tap|slide|ring|catch|slower|played|still|later|earlier|closer|farther)/.test(k) && EN[k].split(/\s+/).length > (k.endsWith('.mouse') ? 12 : 8)); ok(!long.length, `first minute: at most eight words a step, a few more with mouse and keys ${long}`); }
 // the translations
 ok(Object.keys(LISTS).join() === Object.keys(LANGUAGES).join(), 'every language of the settings has its list');
-ok(/<select id="lang" data-t-aria-label="set.language"/.test(html) && /\.menu\.first \.more > :not\(\.tongue\)/.test(readFileSync(new URL('../play.css', import.meta.url), 'utf8')), 'the menu has the choice of language, also on the very first screen');
+ok(/<select id="lang" data-t-aria-label="set.language"/.test(html) && /#menu\.first \.col > \.tongue \{ display: inline-flex; \}/.test(readFileSync(new URL('../play.css', import.meta.url), 'utf8')), 'the menu has the choice of language, also on the very first screen');
 for (const [code, list] of Object.entries(LISTS).slice(1)) {
   const keys = Object.keys(EN).filter(k => !k.startsWith('words@')), name = LANGUAGES[code], marks = s => (s.match(/\{\w+\}|<\/?b>/g) ?? []).sort().join(' ');
   const gone = keys.filter(k => !(k in list)); ok(!gone.length, `${name}: every text is translated${gone.length ? `. Still English: ${gone.join(', ')}` : ''}`);

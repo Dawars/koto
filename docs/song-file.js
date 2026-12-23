@@ -23,7 +23,7 @@ export function toSong(doc, { id = doc.id, still = false } = {}) {
   if (doc.second) p.second = prepare({ tuning: { strings: [...doc.second.strings] }, notes: doc.second.notes.map(loose) }); return p;
 }
 // What duets.js does with a song of the game: it breathes, then the strings of its chords are spread, for both kotos by one map.
-function played(p) { express(p); if (p.second && !p.played) { feel([p.notes, p.second.notes], { id: p.id, quarter: p.quarter, pitch: (n, part) => (part ? p.second : p).tuning.strings[n.s], floors: FLOORS }); prepare(p.second); } return p; }
+export function played(p) { express(p); if (p.second && !p.played) { feel([p.notes, p.second.notes], { id: p.id, quarter: p.quarter, pitch: (n, part) => (part ? p.second : p).tuning.strings[n.s], floors: FLOORS }); prepare(p.second); } return p; }
 // The written songs of the game: duets.js hands them over (globalThis.KOTO_WRITTEN) before it lets them breathe.
 export const collect = (songs, tunes) => songs.map(p => fromSong(p, { title: EN[`song.${p.id}.title`] ?? p.title, by: EN[`song.${p.id}.by`] ?? '', about: EN[`song.${p.id}.about`] ?? '', scale: scaleOf(p.id) ?? 'hira', scene: SONG_SCENE[p.id] ?? 'sakura', tune: tunes[p.id] }));
 export const empty = (id, title, strings) => ({ format: FORMAT, id, title, by: '', about: '', scale: 'hira', scene: 'sakura', quarter: 2 / 3, bar: 4, pickup: 0, seconds: LEAD + 32 * 2 / 3 + 1, rub: false, asIs: false, strings: [...strings], notes: [], second: null, starts: null, parts: null, dynamics: null, moves: null, tune: [LEAD, LEAD + 16 / 3] });
