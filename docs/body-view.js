@@ -1,7 +1,7 @@
 // Live 3D view of the vibrating koto. The audio thread sends bursts of its real movement, body-worker.js sorts them by frequency; here every frequency is slowed down
 // to a speed the eye can follow and made larger, each range by its own amount. Shapes come from body_fem/export_motion.py.
 import { binary } from './binary.js';
-import { NS, GEOM, inharmonicity, jiStand, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { ART, IVORY } from './skins.js'; import { jiCurve } from './ji-shape.js'; import { WAVE } from './koto-engine.js'; import { COAT, CLOTH, sway } from './lacquer.js'; import { cutBack, ridges, tail, TONES } from './tail.js';
+import { WAVE, NS, GEOM, inharmonicity, jiStand, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { ART, IVORY } from './skins.js'; import { jiCurve } from './ji-shape.js'; import { COAT, CLOTH, sway } from './lacquer.js'; import { cutBack, ridges, tail, TONES } from './tail.js';
 
 export const RANGES = [[75, 200, '#d03b3b'], [200, 450, '#c98500'], [450, 1000, '#0f9a8a'], [1000, 2200, '#3f7fe8'], [2200, 5001, '#d55181']];   // colours checked for colour blindness, neighbour against neighbour
 // A string lies still in the groove and swings from the edge of its bridge on, on both sides: the first piece of each curve goes from the middle of the bridge to its edge.
