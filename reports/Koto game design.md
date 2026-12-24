@@ -106,7 +106,7 @@ The short Sakura opens with about nine seconds of slow introduction [C], so the 
 
 **Rounds: the whole map, again and again.** Decided on 20 December 2026: the player goes through all regions once with a small set of techniques. When every open song in every region is played, the next techniques unlock, and the player goes through the regions again with them. The player's words: complete "all songs across all regions that are unlocked", then "goes through all regions again to play with more techniques". The map stays as it is; the rounds change what opens when. Until this is built, a harder level opens as soon as the one below it was passed [C].
 
-Each version of a song belongs to the first round that has all its techniques. Sorted that way, the 42 versions in the game give this [C]:
+Each version of a song belongs to the first round that has all its techniques. Sorted that way, the 42 versions in the game on 20 December 2026 gave this [C]. There are 20 songs now; the newer table is under "One order for all three":
 
 | Round | New techniques | Songs | Music, in minutes | Songs to play |
 |---|---|---|---|---|
@@ -120,7 +120,14 @@ Later techniques, such as the push before the pluck and vibrato, become rounds o
 
 **Touching the strings opens with its technique** (from the user, 21 December 2026, not built). Until harmonics are unlocked, the player sees nothing of them and can't set one off: no white rings in free play, no circles in songs, and no harmonic from a string that is touched while it is plucked. Today free play shows the white rings from the start, and the touch works by level, not by what was unlocked: always on Normal and Every note, on Easy as soon as the left hand is the player's [C].
 
-**Muting as a technique of its own, right after the slide** (idea from the user, 21 December 2026). It is very simple: put a finger on the string, and the sound stops. That would place it in round 1, long before the harmonic in round 3. Then the touch opens in two steps: first it only stops a string, later it also gives harmonics [J]. To check first:
+**Muting as a technique of its own, right after the slide** (idea from the user, 21 December 2026). It is very simple: put a finger on the string, and the sound stops. That would place it in round 1, long before the harmonic in round 3. Then the touch opens in two steps: first it only stops a string, later it also gives harmonics [J]. **Checked on 24 December 2026.** The answer speaks against a technique of its own:
+
+- **It is young, like the harmonic.** Our koto notes know it as スタッカート (staccato): touch the string halfway between the bridge and the right end, and it stops. Miyagi Michio brought it into koto music from Western music around 1920; the first dated piece is Ochiba no odori, 1921 [S]. Classical pieces and folk songs let the strings ring.
+- **It is the same touch as the harmonic,** at the same place. Before the pluck it gives the harmonic, after the pluck it stops the string [S].
+- **None of our songs asks for it** [C].
+- **My proposal:** no seal and no round for it. The touch opens with the harmonic in round 3, and the card for the harmonic gets one sentence: "Touch a ringing string there, and it stops." It becomes a technique once a piece from the 1920s or later needs it [J].
+
+The questions as they stood:
 
 - **Is muting needed anywhere?** Look for it in the songs we have, in the pieces planned in section 8, and in lessons and sheet music for the koto. Does a rest ask for silence, or does the string usually ring on? No song in the game asks for it today [C]. If none needs it, it needs a song or a short passage where the silence is worth hearing, or it stays a free extra.
 - **Before or after the harmonic?** See which of the two comes first where koto is taught, and where the first piece that needs muting stands.
@@ -159,10 +166,35 @@ The songs in the game, by scale [C]:
 - **Three scales have one song each.** They need a second one, or they come last. When new songs are chosen, a scale that is short of songs counts as much as a region that is.
 - **The map stays, and the player jumps around on it** (decided by the user, 21 December 2026). The scale decides which songs are next, the region where they stand: a new scale lights up its songs on the map, wherever they are, and the next scale opens when they are played [J]. "Next" then follows the scale and travels to another region, instead of staying in one as today. The price: fewer paths are open side by side.
 - **Small changes to a famous scale belong to that scale** (the user, 21 December 2026). Example: Hirajōshi for the solo Sakura, with one string tuned to C, as far as the user knows. Our Hirajōshi on D has no C [C]; the nearest strings are the B flats and the Ds, each a whole step away [calculated]. Which string it is has to be checked in a source before the piece is built. Such a variant stands in the group of the main scale and shares its seal. Before the song the player moves only the strings that differ, and a line says which [J]. My proposal for the limit: one or two strings; with more it is a scale of its own [J].
-- **None of today's eight scales is such a variant** [calculated]. Compared string by string with Hirajōshi, moved up or down to fit best, Nogijōshi is the closest with 4 strings different; the others differ in 7 to 10. So the rule counts for new pieces, and the three scales with one song each stay on their own.
+- **It is string 4,** raised from B flat to C, in the arrangement by Ōhira Terumi (looked up on 24 December 2026) [S].
+- **"Clearing sky" is such a variant too** [C]. The scale of our own piece Ameagari is Hirajōshi with strings 4 and 9 raised to C. It has a seal of its own today, because it is older than this rule. By the rule it would join Hirajōshi. To decide.
+- **None of the first eight scales is such a variant** [calculated]. Compared string by string with Hirajōshi, moved up or down to fit best, Nogijōshi is the closest with 4 strings different; the others differ in 7 to 10. So the rule counts for new pieces, and the three scales with one song each stay on their own.
 - **Techniques fill the gap.** Inside a group the scale stays the same, so something else may be new: a technique, a second string, a faster tune.
 - **Less tuning in between.** The koto is already in the right scale for the next song of the group, so the big tuning belongs to the start of a group.
 - **What else moves with it:** the shared start, the rounds above, and the steps of tuning in section 5, which count scales.
+
+**One order for all three** (a proposal of 24 December 2026 [J], not decided). Three decisions stand side by side: a path for each region, techniques in rounds, and songs grouped by scale. Taken one by one they clash. With 20 songs, round 1 alone would be 20 songs and 27 minutes with all nine scales [C], which is the constant change of scales that the third decision wants to avoid. They fit when each one has a single job:
+
+- **The round** decides which techniques are asked for. It ends when all its songs are played.
+- **The scale** decides the order inside a round. One group of songs lights up at a time, from easy to hard.
+- **The region** decides where a song stands on the map. It locks nothing.
+- **New scales are spread over the first three rounds.** So each of them brings new songs, and from the second on also a new technique and songs the player knows, with more to do.
+
+| Round | New techniques | New scales | Songs | Minutes | Regions with something to play |
+|---|---|---|---|---|---|
+| **1** | Tap, long note, slide, push | Hirajōshi, Nogijōshi, Miyako-bushi | 9 on Easy | 11 | All of Japan, Tokyo, Kyoto |
+| **2** | Two strings together | Do re mi, Skip four and seven, Light and shade | 6 on Easy, 9 on Normal | 12 | All but Kyūshū |
+| **3** | Harmonic, scrape | Castle minor, Miyako-bushi from A, Clearing sky | 5 on Easy, 4 on Normal | 15 | All of Japan, Tokyo, Kyūshū, Inland Sea |
+| **4** | Pull, tremolo | None | 7 on Normal | 13 | All of Japan, North, Centre, Kyūshū |
+| **5** | Tremolo with two fingers, and all the notes | None | 20 on Every note | 21 | All seven |
+
+Songs and minutes are counted from the game's files [C]; which scale belongs to which round is my choice.
+
+- **The scales with only one tune** come in rounds 2 and 3, when a new scale is no longer the main news. So no new song has to be found before this can be built.
+- **Tuning help follows the round,** not the number of scales: everything in round 1, everything with the octave in round 2, only blossoms in round 3, by ear from round 4 on. These are the four stages the game has already (`HELP` in `tuning.js`). Today the ear stage begins with the sixth scale, which would be in round 2.
+- **Bridges can fall** from round 2 on, as today from the fourth scale. Crowded bridges come in round 4.
+- **White rings, harmonic circles and the touch** open in round 3, with the harmonic.
+- **What somebody has opened already stays open.**
 
 **Where the rounds are still thin.** "All regions again" is only true for rounds 1 and 5 today [C]. Round 2 has nothing in the North and in Kyūshū. Round 3 reaches only Tokyo and Kantō, Kyūshū and the Inland Sea, round 4 only "All of Japan" and the North. The new songs can fill this [J]:
 
@@ -300,7 +332,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **Muting and harmonics** (built). The part of the string between the border and the place of the blossoms belongs to the left hand too. A touch there stops a string that sounds, with the soft tap of a fingertip. If the string is plucked while it is touched, it gives a harmonic, whether a white blossom is coming or not. It starts where the left hand is the player's: on Normal and Every note, on Easy from Usagi on or after three songs. Before that a touch still plucks, so nobody's first song goes silent [J]. A blossom touched on its way gets the words "Tap it at its ring". Still to try on a phone: thumbs that pluck far from the rings. Planned: the touch opens with its technique, and muting may come right after the slide (section 3).
 - **The border between the hands** (built) is a smooth curve from the upper left corner to the bridge of string 13, swung out to the right so that strings 5 to 8 have more room for a push. Strings 1 to 4 can't be pushed, so they need no room there (the user, 21 December 2026). On a koto pushing happens left of the bridge and plucking right of it; where the bridges lie outside the picture, the line gives strings 5 to 12 a place on both sides. The white marks all lie right of it, so the special rule for the lower corner is gone. Free play has the same border.
 - **Own tunings** (planned, the user, 21 December 2026). Free play offers three tunings today. A menu saves the way the 13 bridges stand under a name of the player's own, and loads, renames and deletes it. To decide: whether the player moves the bridges by hand, as when tuning before a song, or starts from one of the scales they have; whether it needs a scale or petals first; and whether a recording of one's own remembers its tuning [J].
-- **Which strings.** Strings 1 to 4 can't be pushed. The key ↑ pulls them (since 21 December 2026; before, it did nothing there). Beyond string 6 or 7, pushing and pulling is rare and difficult. The user looks into it. If 7 becomes the limit, pushes or pulls on strings 8 to 11 have to move in both versions of Sakura, in Usagi, Kagome Kagome, Tōryanse, Zui Zui Zukkorobashi, Furusato, Kōjō no Tsuki, Ode to Joy and the three duets: one to four notes in each [C].
+- **Which strings.** Strings 1 to 4 can't be pushed. The key ↑ pulls them (since 21 December 2026; before, it did nothing there). Beyond string 6 or 7, pushing and pulling is rare and difficult. The user looks into it. **Looked up on 24 December 2026:** in the sheet music we counted, 85% of the pushes are on strings 5 to 11, and nine of ten are half steps [S]. Pulls belong to the middle strings: weak on high ones, hard on low ones (Miki's book on composing for the koto, page 138) [S]. In our songs on Normal 64 of the 73 bends are on strings 6 to 10 [C]. My proposal [J]: we ask for pushes on strings 5 to 10 and for pulls on 6 to 10. **That leaves one contradiction to repair:** six pushes are on string 3, four in Edo Lullaby and one each in Rokudan and Ameagari [C], although strings 1 to 4 can't be pushed. On a phone 740 points wide the left hand has only 78 points there, at the very edge [C]. The koto should play these six itself. "Sakura, long" also has a pull on string 4 and one on string 11. If instead 7 becomes the limit, pushes or pulls on strings 8 to 11 have to move in both versions of Sakura, in Usagi, Kagome Kagome, Tōryanse, Zui Zui Zukkorobashi, Furusato, Kōjō no Tsuki, Ode to Joy and the three duets: one to four notes in each [C].
 
 **Long notes.** The length of a note shows on its blossom. A quarter note or anything shorter is a single tap, with no tail. A longer note has a pink tail, drawn like the tail of the push today. Tap when the blossom reaches the ring, stay down while the tail runs through, let go at its end. The tail covers only the first part of the note (55% of it, between 0.45 and 1.5 seconds); then the string rings on and the hand is free for the next one.
 
@@ -523,6 +555,54 @@ Rules for both [J]:
 - **Where it works:** Chrome and Edge, also on Android, and Firefox on a computer. Safari cannot do it, so no iPhone or iPad ([browser table](https://developer.mozilla.org/docs/Web/API/MIDIAccess)) [S]. There the setting explains why instead of doing nothing.
 - **Asking first.** The browser asks for permission, so the game only starts this from a button "Connect a keyboard" in the settings.
 - **Challenge links** say "with a MIDI keyboard", as they do for phone and computer.
+
+### The rule book: who plays what, where and when
+
+One page that every screen and every new song follows. Where the game does something else, one of the two is wrong. Numbers from `LEVELS` in `game-core.js` [C]. The look has its own page, `docs/STYLE.md`.
+
+**What each level asks for**
+
+| | Easy | Normal | Every note |
+|---|---|---|---|
+| Speed | 85% | 100% | 110% |
+| Notes at the same moment | 1 | 2 | 3 |
+| Shortest step between two moments | 0.42 s | 0.24 s | 0.05 s |
+| How long a blossom waits | 0.4 s | 0.24 s | 0.13 s |
+| String beside the right one | Counts | Does not count | Does not count |
+| Techniques | Tap, long note, slide, push | Also two together, harmonic, scrape, pull, tremolo | Also tremolo with two fingers |
+| The koto plays by itself | Everything that is left out | What is too fast, and techniques the level does not ask for | Almost nothing |
+
+**Where the hands go**
+
+| Place, from right to left | Hand | What happens |
+|---|---|---|
+| Rings, and right of them | Right | Pluck. Only here a blossom can be caught |
+| Between the rings and the border | Left | Touch: a ringing string stops, a string plucked now gives a harmonic |
+| Left of the border | Left | Swipe down: push. Swipe right: pull. A finger that only lies there does nothing |
+
+**What the picture may show**
+
+1. **Only what this song asks for.** No sign for a technique that is not in the song or not unlocked.
+2. **One movement, one sign.** The colour says the technique, the shape of the tail says the movement, and both always go together.
+3. **A sign that closes in means "now".** A ring that shrinks, a tail that runs out. What may be done early keeps its size. The harmonic still breaks this rule [C]: the ring around the white blossom shrinks too, although the left hand may lie there long before. It should stay the same size and turn gold when the finger is there; only the ring of the right hand closes. (From the to-do list.)
+4. **The left hand is gold, a mistake is never red,** and nothing covers a blossom, a ring or a number.
+
+**What the koto plays in the background**
+
+1. Every note the player does not get, so the tune is always complete.
+2. Always softer than the blossoms: at least 4 dB below those around it [C].
+3. From its own strings in a song, from a second koto in a duet. In a duet the player's koto never plays by itself.
+4. A missed blossom stays silent. The koto never repairs a mistake.
+
+**The same string twice: which way does the hand go?** (From the to-do list; the signs are a proposal [J].) A koto player has three ways, and they look and sound different [S]:
+
+| Sung | Movement | Sound | Sign on the second blossom |
+|---|---|---|---|
+| トトン | The same stroke twice | Equal | None |
+| ツル (スクイ爪) | Thumb away from the player, then back up with the back of the pick | The way back is 2 to 6 dB softer in lessons, with a slight scrape | **V**, the sign that koto sheet music uses |
+| シャシャテン (割り爪) | Two strings with the index finger, the same two with the middle finger, both towards the player, then the thumb | Short, short, long: 1, 1, 2 | A small arrow towards the player on both pairs |
+
+The tap stays the same for all three: a phone cannot tell the direction of so short a movement. The sign teaches, and the sound follows it. The back of the pick exists already as a sound in the test scenes and in the duets; the V is missing in songs. シャシャテン waits for a piece that has it, best Rokudan.
 
 ## 5. Learning without lectures
 
@@ -892,7 +972,7 @@ Unpacking gave back exactly the same notes every time. Chat apps set the limit, 
 
 ## 8. Dual play: a second koto
 
-You play one part, and a second koto plays the other in the background. When duets open is decided (section 12), the rest is a proposal. Nothing is built. Koto music has its own words for this: the main part is 本手 (honte), and a second part written to go with it is 替手 ([kaede](https://kotobank.jp/word/%E6%9B%BF%E6%89%8B-43206)) [S].
+You play one part, and a second koto plays the other in the background. When duets open is decided (section 12), the rest is a proposal. **Built since 21 December 2026** [C]: Kōjō no Tsuki as a duet and at night, Furusato as a duet, and our own Ameagari. They are songs of their own, each after the plain song on its path, with three levels, and do not wait for 85% on Normal as decided on 19 December. Playing together with friends on a big screen is built too. Still missing: "Swap parts", the echo, and the second voices for Sakura and Edo Lullaby. Koto music has its own words for this: the main part is 本手 (honte), and a second part written to go with it is 替手 ([kaede](https://kotobank.jp/word/%E6%9B%BF%E6%89%8B-43206)) [S].
 
 **How it differs from today.** On Easy the koto already plays the low notes you leave out. They come from your own strings, so they feel like your own left hand [J].
 
@@ -1113,7 +1193,13 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 
 **Open**
 
-Should the help with tuning shrink by round instead of by scale? All eight scales are in round 1, and from the sixth one on the player tunes by ear [C]. So the hardest tuning comes before the first pair of strings. My proposal: full help and the octave in round 1, only blossoms in round 2, by ear from round 3 on.
+**One order for regions, rounds and scales?** The three decisions of 20 and 21 December 2026 need one rule that joins them. Proposal in section 3, "One order for all three". It also answers how the help with tuning shrinks: by round.
+
+Does muting stay a free extra that opens with the harmonic, instead of a technique of its own? What was found speaks for it (section 3).
+
+Pushes on strings 5 to 10 only, pulls on 6 to 10, and the koto plays the six pushes on string 3 itself? (Section 4, "Which strings".)
+
+Does "Clearing sky" join Hirajōshi, as the rule for small changes says, or keep its own seal? (Section 3.)
 
 From the fifth scale on: should the song sound the way the player tuned it, small mistakes included? My proposal is yes, with "Tune it exactly" in the pause menu.
 
