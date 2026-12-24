@@ -32,8 +32,8 @@ export function onto(n, from, to) {
 }
 // ---- a taste of later ----
 // A few seconds of a song in its last form, on Every note, after it was passed for the first time; and at the start of the round some of its showcase. from and to: seconds of the song before feel.js spreads its chords (n.at), each time a whole line.
-export const LATER = { sakura: [52.4, 58.5], kagome: [0, 6.4], tetsudo: [0, 6.4], usagi: [0, 6.3], edo: [0, 6.5] };
-export const SHOWCASE = { song: 'sakura', level: 'normal', from: 7.4, to: 14 };      // until Sakura for two is there
+export const LATER = { sakura: [52.4, 58.5], kagome: [0, 6.4], tetsudo: [0, 6.4], usagi: [0, 6.3], edo: [0, 6.5], wheel: [89.9, 96], 'sakura-duo': [109, 115] };
+export const SHOWCASE = { song: 'sakura-duo', level: 'full', from: 66.7, to: 73.5 }, SPARE = { song: 'sakura', level: 'normal', from: 7.4, to: 14 };      // SPARE: while the pieces for two kotos could not be loaded
 export function excerpt(p, level, from, to, lead = 1) {
   const w = n => n.at ?? n.t, some = list => list.filter(n => w(n) >= from && w(n) <= to).map(n => ({ ...n })), notes = some(p.notes), other = p.second ? some(p.second.notes) : [], t0 = Math.min(...[...notes, ...other].map(n => n.t)) - lead;
   for (const n of [...notes, ...other]) { n.t -= t0; if (n.at != null) n.at -= t0; if (n.next != null) n.next -= t0; if (n.on != null) n.on -= t0; }
@@ -67,7 +67,7 @@ export function lessons({ st, sound, stage, el, say, keep, play, songChart, song
   // After the tutorial: the question about music, once, then some seconds of what the round leads to, then the whole song. unasked: the page was closed before the answer, or the game went from the browser to the Home Screen.
   const unasked = () => !keep.get('game-music', '') && known.size && !passed().length && !+keep.get('game-played', 0) && !st.rival && !inRoom() && st.song === ROUND.songs[0];
   function meet(prize = '') {
-    st.lesson = {}; st.game = null; st.pos = 0; mode('lesson'); stage.show('learn'); question({ el, say, keep, lead: prize, ahead(on) { st.ahead = WAYS.ahead = on; keep.set('game-ahead', on ? 'yes' : 'no'); }, then: () => offerHome(() => { const go = away => { st.lesson = null; st.plain = false; if (away) menu(); else begin(false); }; if (loud()) tease(SHOWCASE, tr('later.round', { title: tr(`song.${SHOWCASE.song}.title`) }), go); else go(); }) });
+    st.lesson = {}; st.game = null; st.pos = 0; mode('lesson'); stage.show('learn'); question({ el, say, keep, lead: prize, ahead(on) { st.ahead = WAYS.ahead = on; keep.set('game-ahead', on ? 'yes' : 'no'); }, then: () => offerHome(() => { const show = songOf(SHOWCASE.song) ? SHOWCASE : SPARE, go = away => { st.lesson = null; st.plain = false; if (away) menu(); else begin(false); }; if (loud()) tease(show, tr('later.round', { title: tr(`song.${show.song}.title`) }), go); else go(); }) });
   }
   return { teaches, uncounted, says, takeTurns, secondTime, taste, unasked, meet };
 }

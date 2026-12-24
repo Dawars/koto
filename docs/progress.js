@@ -16,8 +16,8 @@ export const REGIONS = [
 ];
 export const PATH = REGIONS.flatMap(r => r.songs);
 // Round 1: each song brings something new, and a teacher plays along on a second koto (round.js). It stands on the page "Your paths" like a region; its songs also have their place on the map.
-// songs: in this order. One that the game does not have would keep the map closed for good, so the wheel ('wheel') and Sakura for two ('sakura-duo') are added here in the same commit that brings them to duets.js. sign: its picture (map.js).
-export const ROUND = { id: 'round1', scene: 'sakura', sign: 'japan', songs: ['sakura', 'kagome', 'tetsudo', 'usagi', 'edo'] };
+// songs: in this order. One that the game does not have would keep the map closed for good. The last is the showcase, which uses what the others practise. sign: its picture (map.js).
+export const ROUND = { id: 'round1', scene: 'sakura', sign: 'japan', songs: ['sakura', 'kagome', 'tetsudo', 'usagi', 'edo', 'wheel', 'sakura-duo'] };
 // What else opens songs for this player. The page sets it from what the browser keeps.
 // before: they played before there were rounds, so everything also opens as it did then, and nothing they had is locked again. open: the map was open once, and stays so when a song joins the round later.
 // ahead: they know music and want the harder versions at once. asks(song, level): the techniques of a version (techniques.js).
