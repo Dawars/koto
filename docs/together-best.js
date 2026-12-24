@@ -6,7 +6,7 @@ export const KEY = 'together-best', KEEP = 100, SHOWN = 5;      // places a list
 const ways = ['together', 'duel'], levels = Object.keys(LEVELS), easiest = players => levels[Math.max(0, Math.min(...players.map(p => levels.indexOf(p.level)), levels.length - 1))], who = names => names.map(n => n.toLowerCase()).sort().join('\n');
 const played = S => S.players.filter(p => p.seated && p.score.all > 0);
 // The list a room's choice belongs to, or null. players: who counts for the level; in the open room those who are there.
-export const listOf = (S, players = S.players.filter(p => p.on)) => !ways.includes(S.mode) ? null : `${S.song}/${S.mode}/${S.mode === 'duel' ? S.level : players.length ? easiest(players) : levels[0]}`;
+export const listOf = (S, players = S.players.filter(p => p.here ?? p.on)) => !ways.includes(S.mode) ? null : `${S.song}/${S.mode}/${S.mode === 'duel' ? S.level : players.length ? easiest(players) : levels[0]}`;
 // What a finished song brings to its list: [{ names, points }]. Nothing for who has caught nothing.
 export function entriesOf(S) {
   if (!ways.includes(S.mode)) return []; const on = played(S), sum = on.reduce((a, p) => a + p.score.points, 0);

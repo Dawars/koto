@@ -134,6 +134,21 @@ export function createClock(now = () => performance.now()) {
     room(t = now()) { settle(t); return t + (off ?? 0); }, here: s => s - (off ?? 0),      // room: what the room's clock shows now. here: when on this device's clock the room's clock shows s
   };
 }
+// ---- the bridges of somebody who tunes, on the big screen ---- The phone tells where they stand up to forty times a second, unevenly, as the Wi-Fi lets it. Shown as they come they would jerk, and their pitch with them.
+// So the big screen runs a little behind and goes through every place in between. BEHIND: ms it is behind at least; more when the news took longer to come (late: how old the place before was when the next one came in, so there is always one to go to). If the news comes too late even for that, the bridge has waited at its last place and goes on from there. A bridge that stood still and moves again starts HOP ms before the news, not at the time it was last heard of.
+export const BEHIND = 60, HOP = 45;
+export function createBridges(n = 13) {
+  const all = Array.from({ length: n }, () => []); let late = 0, shown = -1e12;
+  return {
+    clear() { for (const q of all) q.length = 0; late = 0; },
+    // L: how much of string s sounds, at the time a; ms: now. Both on the clock of the room.
+    put(s, L, a, ms) { const q = all[s], z = q.at(-1); if (!(Math.abs(ms - a) < 2000)) a = ms; if (!z) { q.push({ a: a - 1, L }, { a, L }); return; } a = Math.max(a, z.a + 1); const rest = a - z.a > 3 * HOP, from = rest ? a - HOP : z.a; late = Math.min(400, Math.max(ms - from, late * .99)); shown = Math.min(shown, from); if (rest) q.push({ a: a - HOP, L: z.L }); q.push({ a, L }); if (q.length > 80) q.splice(0, q.length - 80); },
+    // Where all of them are at ms; null for one that nobody has told about. busy: some are still on their way.
+    at(ms) {
+      const t = shown = Math.max(shown, ms - Math.max(BEHIND, late)); let busy = false; const L = all.map(q => { if (!q.length) return null; while (q.length > 1 && q[1].a <= t) q.shift(); const [x, y] = q; if (!y || t <= x.a) { if (y) busy = true; return x.L; } busy = true; return x.L + (y.L - x.L) * (t - x.a) / (y.a - x.a); }); return { L, busy };
+    },
+  };
+}
 // Song time in seconds at the room's time s (ms). t0: when the song starts.
 export const songTime = (s, t0, speed) => (s - t0) / 1000 * speed;
 // ---- the result ----

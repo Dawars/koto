@@ -11,24 +11,27 @@ function near(id, { on, state }) {
 }
 // The broker hangs up on messages that do not have the form of its own protocol, so ours are put into it here: n is their connectionId, and wide goes as metadata.
 const packed = (type, m) => ({ sdp: { type: type.toLowerCase(), sdp: m.sdp }, type: 'data', connectionId: `dc_${m.n}`, ...(type === 'OFFER' ? { label: `dc_${m.n}`, reliable: true, serialization: 'json', metadata: { wide: !!m.wide } } : {}) }), unpacked = p => p && typeof p === 'object' ? { sdp: p.sdp?.sdp, n: String(p.connectionId ?? '').slice(3), wide: p.metadata?.wide === true } : null;
+// A line to the broker can be dead without a word, after a computer slept for example, and then nobody could join any more. So a message to oneself goes round every ECHO ms; if it has not come back after DEAF ms, the line is made anew. So it is when the device says that its network is back.
+// PROBE: the broker hangs up on anything that is not in the exact form of its own protocol; this one it passes on (tried on 24 December 2026).
+export const ECHO = 20000, DEAF = 8000, AGAIN = 8000, PROBE = { candidate: { candidate: 'candidate:1 1 udp 1 0.0.0.0 9 typ host', sdpMid: '0', sdpMLineIndex: 0 }, type: 'data', connectionId: 'dc_echo' };
 export function far(id, { on, state, token = word(), Socket = WebSocket, again = true }) {
-  let ws, beat, retry, over = false, tries = 0;
+  let ws, beat, retry, over = false, tries = 0, echo = 0, asked = 0; const online = () => { if (over || !again) return; clearTimeout(retry); if (ws) { const old = ws; ws = null; old.onclose = old.onerror = old.onmessage = null; old.close(); } go(); };
   const go = () => {
-    ws = new Socket(`${BROKER}?key=peerjs&id=${encodeURIComponent(id)}&token=${token}&version=1.5.4`); const mine = ws, lost = () => { if (mine !== ws) return; ws = null; clearInterval(beat); if (over) return; state('lost'); if (again) retry = setTimeout(go, Math.min(15000, 1000 * 2 ** tries++)); };
-    mine.onmessage = ({ data }) => { let m; try { m = JSON.parse(data); } catch { return; } if (m?.type === 'OPEN') { tries = 0; clearInterval(beat); beat = setInterval(() => mine.readyState === 1 && mine.send('{"type":"HEARTBEAT"}'), 5000); state('open'); } else if (m?.type === 'ID-TAKEN') { over = true; mine.close(); state('taken'); } else if (typeof m?.src === 'string') on(m.type, m.src, unpacked(m.payload)); }; mine.onclose = mine.onerror = lost;
-  }; go();
-  return { send(type, dst, payload) { if (ws?.readyState === 1) ws.send(JSON.stringify({ type, dst, payload: packed(type, payload) })); }, close() { over = true; clearInterval(beat); clearTimeout(retry); ws?.close(); } };
+    ws = new Socket(`${BROKER}?key=peerjs&id=${encodeURIComponent(id)}&token=${token}&version=1.5.4`); const mine = ws, lost = () => { if (mine !== ws) return; ws = null; clearInterval(beat); if (over) return; state('lost'); if (again) retry = setTimeout(go, Math.min(AGAIN, 500 * 2 ** tries++)); };
+    mine.onmessage = ({ data }) => { let m; try { m = JSON.parse(data); } catch { return; } if (m?.type === 'OPEN') { tries = 0; clearInterval(beat); echo = Date.now(); asked = 0; beat = setInterval(() => { if (mine.readyState !== 1) return; mine.send('{"type":"HEARTBEAT"}'); if (!again) return; const t = Date.now(); if (asked && t - asked > DEAF) { asked = 0; if (t - echo > DEAF) { mine.close(); lost(); } } else if (!asked && t - echo > ECHO) { asked = t; mine.send(JSON.stringify({ type: 'CANDIDATE', dst: id, payload: PROBE })); } }, 5000); state('open'); } else if (m?.type === 'ID-TAKEN') { over = true; mine.close(); state('taken'); } else if (m?.src === id) { echo = Date.now(); asked = 0; } else if (typeof m?.src === 'string') on(m.type, m.src, unpacked(m.payload)); }; mine.onclose = mine.onerror = lost;
+  }; go(); globalThis.addEventListener?.('online', online);
+  return { send(type, dst, payload) { if (ws?.readyState === 1) ws.send(JSON.stringify({ type, dst, payload: packed(type, payload) })); }, close() { over = true; globalThis.removeEventListener?.('online', online); clearInterval(beat); clearTimeout(retry); ws?.close(); } };
 }
 const meet = (id, o) => local() ? near(id, o) : far(id, o);
 // ---- the channel ----
 // All of a device's addresses go in one message, so one there and one back are enough.
 const gathered = pc => new Promise(done => { const end = () => { clearTimeout(t); done(pc.localDescription.sdp); }, t = setTimeout(end, GATHER); if (pc.iceGatheringState === 'complete') end(); else pc.addEventListener('icegatheringstatechange', () => pc.iceGatheringState === 'complete' && end()); });
-// What the rest of the program sees of a connection: send(text), close(), open. onmessage and onclose may be set later; what comes before that waits.
+// What the rest of the program sees of a connection: send(text), close(), open, behind (characters that still wait to leave: the line stands still). onmessage and onclose may be set later; what comes before that waits.
 function wire(pc, ch) {
   let done = false, hear = null, end = null; const early = [];
   const over = () => { if (done) return; done = true; end?.(); setTimeout(() => pc.close(), 200); };      // a last word ("room full") still has to leave
   ch.onmessage = ({ data }) => { if (done) return; if (typeof data !== 'string') return over(); hear ? hear(data) : early.length < 50 && early.push(data); }; ch.onclose = ch.onerror = over; pc.addEventListener('connectionstatechange', () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') over(); });
-  return { get open() { return !done; }, send(s) { if (done || ch.readyState !== 'open') return; if (ch.bufferedAmount > BEHIND) return over(); try { ch.send(s); } catch { over(); } }, close: over, set onmessage(f) { hear = f; early.splice(0).forEach(s => f(s)); }, set onclose(f) { end = f; if (done) f(); } };
+  return { get open() { return !done; }, get behind() { return done ? 0 : ch.bufferedAmount; }, send(s) { if (done || ch.readyState !== 'open') return; if (ch.bufferedAmount > BEHIND) return over(); try { ch.send(s); } catch { over(); } }, close: over, set onmessage(f) { hear = f; early.splice(0).forEach(s => f(s)); }, set onclose(f) { end = f; if (done) f(); } };
 }
 const opened = (pc, ch, ms) => new Promise((yes, no) => { const t = setTimeout(() => no(new Error('time')), ms); if (ch.readyState === 'open') { clearTimeout(t); return yes(); } ch.addEventListener('open', () => { clearTimeout(t); yes(); }); pc.addEventListener('connectionstatechange', () => { if (pc.connectionState === 'failed') { clearTimeout(t); no(new Error('failed')); } }); });
 // ---- the big screen ---- Opens the room and waits for phones. onlink(link): a phone is connected. state: as above.

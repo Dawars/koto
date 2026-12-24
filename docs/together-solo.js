@@ -1,11 +1,11 @@
 // A phone in a room that plays the ordinary game by itself: the first steps, a song, free play, tuning. The big screen shows it, so that others can watch and listen. One player has the stage at a time (together-room.js); for everybody else the game goes on, on their own phone alone.
 // The game does not know about it. From here one looks on, twenty times a second, and tells the big screen what has changed: the blossoms, the clock of the song, the hits, and everything the strings do.
 import { markOf, packChart, PIECE } from './together-core.js';
-export const TICK = 50, SOON = .4, FRESH = 3000, DONE = 20000, DRIFT = .03;      // TICK: ms between two looks. SOON: seconds by which the koto's own notes go ahead to the big screen. FRESH: ms after which somebody who does nothing no longer asks for the stage. DONE: ms for which a result stays there. DRIFT: seconds the big screen's clock of the song may be wrong
+export const TICK = 50, HURRY = 25, SOON = .4, FRESH = 3000, DONE = 20000, DRIFT = .03;      // TICK: ms between two looks. HURRY: ms after which what the strings and bridges did leaves at the latest. SOON: seconds by which the koto's own notes go ahead to the big screen. FRESH: ms after which somebody who does nothing no longer asks for the stage. DONE: ms for which a result stays there. DRIFT: seconds the big screen's clock of the song may be wrong
 // What is going on, in one word; '' is nothing to watch (the menu, the dressing table). 'demo': the koto plays the song by itself.
 export const kindOf = ({ mode, lesson, plain, auto }) => mode === 'done' ? 'done' : mode === 'tune' ? 'tune' : mode === 'unlock' || lesson || plain && mode === 'play' ? 'learn' : mode === 'free' ? 'free' : mode === 'play' || mode === 'pause' ? auto ? 'demo' : 'song' : '';
-export function createSolo({ st, holding, send, room, state, id, later, now, heard, audio = () => 0, clock = () => performance.now() }) {
-  let on = false, timer = 0, buf = [], queue = [], was = '', act = -1e9, doneAt = 0, asked = -1e9, real = false, word = '', fresh = true, chart, told = new Map(), sum = '', at = null, muted = false, volume = null, sent = -1e9; const L = new Array(13).fill(null), r3 = v => Math.round(v * 1000) / 1000, clip = (v, a, b) => Math.min(b, Math.max(a, v));
+export function createSolo({ st, holding, send, clogged = () => false, room, state, id, later, now, heard, audio = () => 0, clock = () => performance.now() }) {
+  let on = false, timer = 0, hurry = 0, buf = [], queue = [], was = '', act = -1e9, doneAt = 0, asked = -1e9, real = false, word = '', fresh = true, chart, told = new Map(), sum = '', at = null, muted = false, volume = null, sent = -1e9; const L = new Array(13).fill(null), r3 = v => Math.round(v * 1000) / 1000, clip = (v, a, b) => Math.min(b, Math.max(a, v));
   const mine = () => on && state()?.phase === 'solo' && state().solo?.id === id();
   // ---- the strings ---- each with the time at which it sounds, on the clock of the room
   function tell(m, wait) {
@@ -18,12 +18,12 @@ export function createSolo({ st, holding, send, room, state, id, later, now, hea
     else if (m.type === 'move') { buf = buf.filter(e => e[1] !== 'm' || e[2] !== m.s); buf.push([0, 'm', m.s, r3(m.L)]); } else if (m.type === 'silence') buf.push([0, 'q', 0]); else tell(m, 0);
   }
   function flush() {
-    if (!buf.length) return; const a = Math.round(room()), e = buf.map(([t, k, ...v]) => 'prbfh'.includes(k) ? [k, ...v, r3(clip((t - a) / 1000, 0, 12))] : [k, ...v]); buf = []; while (e.length) send({ k: 'str', e: e.splice(0, 60), a });
+    clearTimeout(hurry); hurry = 0; if (clogged()) buf = buf.filter(e => 'mbfuq'.includes(e[1])); if (!buf.length) return; const a = Math.round(room()), e = buf.map(([t, k, ...v]) => 'prbfh'.includes(k) ? [k, ...v, r3(clip((t - a) / 1000, 0, 12))] : [k, ...v]); buf = []; while (e.length) send({ k: 'str', e: e.splice(0, 60), a });
   }
   // Whatever the game tells its sound comes by here first. The phone keeps playing all of it, but without a sound while the big screen has it, so it can go on at once when the connection is lost.
   function hears(m) {
     if (m.type === 'move') L[m.s] = m.L; if (m.type === 'volume') { volume = m.value; if (!muted) return false; later({ ...m, value: 0 }); return true; } if (!on) return false;
-    if (m.type === 'pluck' || m.type === 'add' || m.type === 'rub' || m.type === 'song') act = clock(); if (mine() && !fresh) collect(m); return false;
+    if (m.type === 'pluck' || m.type === 'add' || m.type === 'rub' || m.type === 'song') act = clock(); if (mine() && !fresh) { collect(m); if (buf.length) hurry ||= setTimeout(() => { if (on && mine() && !fresh) flush(); else hurry = 0; }, HURRY); } return false;
   }
   const mute = yes => { if (yes === muted) return; muted = yes; later({ type: 'volume', value: yes ? 0 : volume ?? (st.mute ? 0 : st.volume) }); };
   // ---- the song ----
@@ -45,5 +45,5 @@ export function createSolo({ st, holding, send, room, state, id, later, now, hea
   }
   return { get on() { return on; }, get mine() { return mine(); }, hears, tick,
     start() { if (on) return; on = true; was = ''; act = -1e9; asked = -1e9; fresh = true; send({ k: 'alone', on: true }); timer = setInterval(tick, TICK); },
-    stop() { if (!on) return; clearInterval(timer); send({ k: 'alone', on: false }); on = false; buf = []; queue = []; mute(false); } };
+    stop() { if (!on) return; clearInterval(timer); clearTimeout(hurry); hurry = 0; send({ k: 'alone', on: false }); on = false; buf = []; queue = []; mute(false); } };
 }
