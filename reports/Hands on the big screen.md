@@ -130,6 +130,59 @@ The leaning is the measured one, growing with the force. The straight arm follow
 
 One rest lasts 0.6 to 1.5 s, sometimes 3, while the plucked strings change by one or so. The fingers are often hidden, so these shares count only pictures that show them. Only the little finger rests on the bridge in the game.
 
+**Landing and floating.** Measured in a duet for two kotos, 49 s, each seen by two cameras. The hand of the calm melody is at the bridge about 90% of the time. The hand of the livelier second part is there only about 28% of the time: it lands with a stroke, lifts again after about 0.1 s and floats to the next one, 3 cm further in front of the bridge and with the fingertips 2 cm above the strings.
+
+The game decides this when a song is planned. The hand floats between two notes if there are at least 0.3 s between them and one of these is true:
+
+- the little finger needs another place on the bridge, or has none,
+- the hand leaps three strings or more,
+- the passage is lively: the hand travels more than 3.4 strings a second.
+
+Everything else stays at the bridge as before. The hand is always back 0.12 s before the next note, and it floats above the string that comes next.
+
+| | Real, calm part | Real, lively part | Game, 10 parts |
+|---|---|---|---|
+| Hand at the bridge | 90% of the time | 28% | 66 to 94% |
+| A typical rest | 0.4 s | 0.17 s | 0.3 to 0.55 s in eight parts |
+| Ring finger in the air: in front of the bridge | | 53 mm | 31 to 38 mm |
+| Ring finger in the air: above the strings | | 20 mm | 5 to 18 mm |
+
+The game's hand rests more than the real one. One reason: it always plucks 5.5 cm in front of the bridge, where the real hand was down at 65% of its notes too. The real player also played farther away, and there the hand hardly ever touched the bridge.
+
+**The palm follows the strings.** A teacher's advice, passed on by the user: the right palm hangs from the arm and stays parallel to the strings below it. Two players do that. Where the strings go down by 22° towards the far side, their palms go down by 26 and 32°; where the strings rise by 5 or 20°, by 6 and -6°. The rule in the game is the slope of the strings plus 9°. The hand only turns about the string it plucks, so the pick keeps its angle. Before, the palm of index and middle finger stayed at 5 to 7° on most strings.
+
+**The slow stroke of the thumb.** In 40 slow strokes of one player the tip of the thumb goes 14 to 16 mm forward, the knuckles 5 to 6 and the wrist 2, while the tips of ring and little finger stay within 1 to 2 mm. In 21 strokes of another one the knuckles go about 10 mm and the wrist 7. The game's hand draws back 3 mm before the stroke and goes 7 mm beyond its place with it, over fingertips that stay. Before, only the thumb moved.
+
+**Two strings together.** In the lesson with three cameras, thumb and middle finger pluck strings about 3.5 and 5 apart. The hand points in the same direction for both (23°). For the nearer string the finger bends more: 22 instead of 14° at the knuckle, 31 instead of 16° at the middle joint. The hand leans 5° less per string, and the knuckles stay at the same height. These are 24 pictures of 12 strokes, none of them with strings only two apart.
+
+The game turned its hand to reach the second string. Now it keeps its direction and opens or closes the fingers. Only for more than six strings does it still turn. In three pairs, five, two and five strings apart:
+
+| | Turned before | Turned now | Leaned before | Leans now |
+|---|---|---|---|---|
+| First hand | 16° | 8° | 22° | 8° |
+| Large hand | 13° | 7° | 21° | 5° |
+
+A finger also no longer stretches for the next note early if there are more than 0.36 s to it. That had turned the hand in leaps.
+
+
+**What stands before a hand hides it.** Bridges, wood and strings are drawn into the depth of the hands' small canvas first, without a colour, so a finger behind a bridge or below a string is covered by it. The shadow had made the hands float: it lay on a flat plane inside the wood, too far from the hand. It now lies on the arched wood itself. The faded end of the arm is filled, so nothing shows through it.
+
+**Sizes on the koto, not on the screen.** Close up a blossom is 4 cm wide, like a real cherry blossom (before: about 7 cm), and flying petals are 1.6 cm long in every view with hands. The view of the whole stage keeps its larger blossoms, or one could not see them.
+
+**Trill, pull, scrape, bare fingers.** These four follow a description by a koto player, checked against clips where they show enough.
+
+- **Trill** (two strings in turn; a *roll* in the game is a tremolo, one string repeated with the index pick): the hand stays and each finger goes round at its own string. Index and middle finger play it, up to three strings apart, the index finger on the nearer string, as printed in a Sakura sheet with finger numbers. Every pick passes through its string with its touch. The plates stand about half way between along and across (55 to 75° off square): more is not possible with the fingers in this order unless they cross.
+- **Pull**: the five fingertips stand in a row along the string, the thumb nearest to the bridge. That row can be seen in two clips. Thumb and little finger press from the player's side and the three others from the far side, so that the string is held; then the hand pulls it 14 mm towards the bridge. It starts farther from the bridge than at first: no finger comes nearer than 14 mm to the middle of any bridge, its own or the next string's. Which finger presses from which side comes from the description: the clips are too small (320 × 240) to show it.
+- **Scrape** (*shu*): the plates stand across the string and look to the left end of the koto; ring and little finger are closed. On one string the side of the middle finger's pick rubs (at most 12° off square), on two the middle finger has the nearer and the index finger the farther string (at most 33° off). The first version had the arm turned the wrong way round. The hands were looked for by computer under these conditions and the limits of the wrist, for a far, a middle and a near string, not measured. In a lesson filmed by several cameras it is the other way round: the teacher puts the index finger on the 2nd and the middle finger on the 1st string. The player who advises us confirmed the middle finger on the nearer string, so the game keeps that. (Correction: an earlier version of this report took a clip of *surizume*, a slow rub on two strings, for this scrape.)
+- **Two strings together**: thumb and middle finger, whatever the distance. Two neighbouring strings are one stroke of one finger, as in the printed music.
+- **Bare fingers**: measured in a solo performance, 6 seconds with seven plucks of the left hand. The hand hangs from a wrist 10 to 11 cm above the fingertips and points down by about 20°. For the pluck the middle joint closes by about 30° and the end joint by about 15°, the knuckle by only 10°, and the hand springs up at once. The camera's angle was estimated, so directions are good to about 10°. In the game the fingertip hooks 5 mm behind the string and closes in the same way; in quick turn index and middle finger share the notes. The ring finger of the right hand (`bare: 'right'`) plucks with the same hand mirrored, the fingers with picks closed; that is a wish, not a measurement. No song uses bare plucks yet: they are on the test page.
+
+- **Moving a bridge**: the left thumb is on the right side of the bridge, index and middle finger beside each other on its left side, low. Measured on a teacher filmed by several cameras: after leaving the strings the fingers are beside the bridge in 0.3 s and closed in 0.6 s; a whole tone is one slide of 0.4 to 0.7 s and a last push of about a millimetre (`slid`). The hand stays on the bridge between two slides. In the game it comes from above, goes down, closes, and leaves upwards again. The hands themselves were looked for by computer, one for each string: with an easy wrist, no finger crossed with another one, and nothing of the hand in a string or in a neighbouring bridge, in all nine tunings of the game (there a thumb still touches the next bridge by up to 4 mm where two stand close together). In the first version index and middle finger were crossed by 40°, because the search did not look at the fingers among themselves.
+- **Tuning**: when somebody who plays alone tunes before a song, the big screen shows it. The left hand waits at the bridge of the string that sounds and goes with it; when it pushes other bridges along, it stays at its own. The right hand plucks when the string sounds. When the player goes on to another string, the hand cannot know that before it sounds, so its first stroke there comes up to 0.4 s after the tone. With a new tuning, all bridges at once, no hand moves one.
+- **No finger through a string**: palm and fingers were checked against all strings in every movement of the test page. A held bridge and a pushed string are now clear of the other strings: the middle of a finger stays at least about 5 mm away, with a bridge and in a push of a half tone or a whole one (1 mm for a thumb in the deepest push on the 3rd string), and a finger is about 7 mm thick to each side, so in places the skin still touches a string. The fingers that push are therefore bent a little more than measured, about 40° at the middle joint instead of 27°. On the way from one place to another a finger can still cross a string for a picture or two. The fingers of one hand were checked against each other as well: from middle to middle they keep 16 mm in all these poses. When the ring finger plucked without a pick, the thumb used to stand in the index finger; that is gone too.
+
+**From any side.** With the free camera, strings that ran behind the eyes were drawn upside down into the sky. They are now cut where they pass the eyes.
+
 **The idle left hand** lies in the lap in these lessons, or moves while its player speaks. Resting it on the strings is a wish, not a measurement.
 
 **Tremolo.** From 22 s of the second lesson: about 5 swings, so 10 strokes a second. The wrist moves only about 2 mm to each side, the knuckles 5 to 7, the tip of the index finger 7 to 9 (up to 15 when loud). So the hand rocks about a nearly still wrist. Thumb and index finger hold the pick between them. The pose is the middle of about 570 pictures; the ring and little finger differ most between them. Both hands use it.
@@ -176,7 +229,7 @@ MacBook Pro M1 Max, window of 1400 × 800 points at double sharpness, Chromium.
 
 | What | Result |
 |---|---|
-| Extra download, not with `?hands=0` | About 60 kB packed: shape 27, `hands.js` 15, `tsume.js` 6, `hands-view.js` 9, `posture.js` 3 |
+| Extra download, not with `?hands=0` | About 67 kB packed: shape 27, `hands.js` 20, `tsume.js` 6, `hands-view.js` 11, `posture.js` 3 |
 | First load of the game | 249 kB as before (limit 250) |
 | Drawing both hands of one koto, graphics chip included | 2.7 ms with the whole koto in view, 4.8 ms close up; 19 of 20 pictures under 8 ms |
 | Pictures per second on the big screen, one player | The same with and without hands (about 30 in the test window) |
@@ -205,10 +258,12 @@ Two and four players at once were tried with simulated phones, all inside one pa
 - **Strings plucked near the bridge**: the game plucks 5.5 cm in front of it, the lesson's tremolo is at 7.5 to 9 cm.
 - **Second player's speeds** were not measured: in that clip the hands are often lifted high, where the simple method overestimates.
 - **Hands cover the next blossoms** in the near view, most of all the left hand. This was asked for, but it costs readability.
+- **Pairs on the nearest strings**: the wrist is bent back by up to 46°, just over what is easy (45°), because the palm follows the strings there.
 - **Far reaches** (the left hand on the farthest strings while the right hand plays) still ask up to about 20° too much of the right wrist.
 - **Along the arm**: when the left hand is far to the left, the camera looks straight along the arm, and the fading stump looks odd for a moment.
-- **Depth**: hands are drawn over everything, so a finger never goes behind a bridge.
+- **Blossoms, tails and rings** have no depth: the hands always cover them, as asked for, even where a blossom would lie nearer.
 - There are two hands to choose from, but everybody at the screen has the same one, and one skin colour.
+- **Two strings together**: the forearm still swings visibly between the first and the second pair (by up to about 28°), because the hidden elbow finds another easy place.
 - With WebGL 1 there are no hands.
 - **Fingering** is calculated, not learned from players; a teacher would choose differently here and there.
 - The two hands do not know of each other: with harmonics on the shortest strings they could come very close.

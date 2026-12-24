@@ -7,13 +7,14 @@ import { SONGS, TUNE, FLOORS, slideNote, rubNote, chart } from './game-core.js';
 // "B3+B4 1" two strings at once. "B4° 1" a harmonic. "F4^1 2" a push (押): plucked, then pressed up one half tone half way through ("F4^1@.5 2": after half a beat; "F#4^1@1 1 3": the pushed note is held for three beats, into the next bar). "F#4v1 1" a pull (ヒ): it sinks one half tone and comes back.
 // "G3/D4/D5 1" a rolled chord: the last note falls on the beat and is the player's, the others run up to it just before and are always the koto's. "B4- .25" a soft stroke, as a back-stroke after the same note is (すくい爪).
 // "A4^1~ 2" a push that is let go again before the note ends. "A4t1 1" a quick touch of the left hand right after the pluck (突き色): the note jumps up a half tone and falls back. "G4w 3" the left hand sways a long note (ゆり). These two are done by the koto, the player only plucks.
+// "B4p 1" plucked with a bare finger of the left hand, "B4P 1" with one of the right hand (指): softer and rounder. The player taps it like any other note, and the string sounds that way by itself.
 // "*B4 4" a tremolo of four beats, "*F#4+B4 4" one on two strings. ">13-1 2" a slide from string 13 to string 1. "~G3 4 4" four scrapes spread over four beats.
 // A note ending in _ is accompaniment inside the part (soft, and never the one a long press holds; where two strings have its pitch it takes the far one, so the tune keeps its own), one ending in ! is stressed.
 // Levels, koto 1 only: a plain word is played on every level. "n:" before it: from Normal on. "f:" only on Every note. Below that the koto plays the note by itself, so the piece always sounds whole (`koto` on the note, read by chart in game-core.js).
 // A part may be several lines that sound together, each with the same number of beats.
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1), KOTO = ['', 'easy', 'easynormal', 'easynormalfull'];
 const PUSH = (d, up, end) => [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]], ROLL = .06, TOUCH = up => [[0, 0], [.07, 0], [.11, up], [.17, up], [.25, 0]], SWAY = len => Array.from({ length: Math.max(0, Math.floor((len - .45) / .1)) }, (_, i) => [.3 + .1 * i, i % 2 ? .3 : 0]), PULL = (len, down) => [[0, 0], [.25, 0], [.32, -.7 * down], [.37, -down], [.75, -down], [.83, -.3 * down], [.89, 0]].map(([t, v]) => [t * Math.min(1, len), v]);
-function line(text, { t0, beat, strings, bar, second, quarter, name, even }) {
+export function line(text, { t0, beat, strings, bar, second, quarter, name, even }) {
   const notes = [], level = w => /^[nf]:/.test(w) ? [w[0] === 'n' ? 1 : 2, w.slice(2)] : [0, w]; let t = 0, bars = 0; const at = (q, low) => q[0] === 's' ? +q.slice(1) - 1 : low ? strings.indexOf(midi(q)) : strings.lastIndexOf(midi(q)), when = () => t0 + t * beat;
   for (const b of text.split('|')) {
     const from = t; for (const word of b.split(',').map(x => x.trim()).filter(Boolean)) {
@@ -23,9 +24,9 @@ function line(text, { t0, beat, strings, bar, second, quarter, name, even }) {
       else if (q[0] === '~') for (let i = 0; i < +k; i++) put(rubNote(t0 + (t + i * d / k) * beat, at(q.slice(1)), d / k * beat * .8), lv || 2);
       else if (q !== 'r') { const rolled = q.split('/'); rolled.slice(0, -1).forEach((x, i) => put({ t: when() - (rolled.length - 1 - i) * ROLL, s: at(x), beats: .25, g: second ? .3 : .4, ...(second ? {} : { low: true }) }, 3));
         rolled.at(-1).split('+').forEach((member, i) => {
-        const [own, x] = level(member), m = /^(s\d+|[A-G]#?\d)(°?)(?:\^(\d)(~?)(?:@([\d.]+))?)?(?:v(\d))?(?:t(\d))?(w?)([_!-]?)$/.exec(x); if (!m) throw new Error(`${name}: cannot read "${word}"`);
-        const [, p, bell, up, back, rise, down, touch, sway, mark] = m, soft = mark === '_', low = !second && (soft || i > 0), n = { t: when(), s: at(p, soft), beats: len / quarter, g: second ? (soft ? .26 : mark === '!' ? .5 : .36) : soft ? .32 : mark === '-' ? .38 : mark ? .72 : low ? .4 : !even && (t - from) % bar === 0 ? .62 : .5, ...(low ? { low } : {}) };
-        if (bell) n.tech = 'harmonic'; if (up) { const hold = (w.split(/\s+/)[2] ?? d) * beat - .12; n.tech = 'push'; n.curve = PUSH((rise ? +rise : +d / 2) * beat, +up, back ? hold - .2 : hold); if (back) n.curve.push([hold - .1, 0]); } if (down) { n.tech = 'pull'; n.curve = PULL(len, +down); }
+        const [own, x] = level(member), m = /^(s\d+|[A-G]#?\d)(°?)([pP]?)(?:\^(\d)(~?)(?:@([\d.]+))?)?(?:v(\d))?(?:t(\d))?(w?)([_!-]?)$/.exec(x); if (!m) throw new Error(`${name}: cannot read "${word}"`);
+        const [, p, bell, finger, up, back, rise, down, touch, sway, mark] = m, soft = mark === '_', low = !second && (soft || i > 0), n = { t: when(), s: at(p, soft), beats: len / quarter, g: second ? (soft ? .26 : mark === '!' ? .5 : .36) : soft ? .32 : mark === '-' ? .38 : mark ? .72 : low ? .4 : !even && (t - from) % bar === 0 ? .62 : .5, ...(low ? { low } : {}) };
+        if (bell) n.tech = 'harmonic'; else if (finger && !up && !down) n.bare = finger === 'p' ? 'left' : 'right'; if (up) { const hold = (w.split(/\s+/)[2] ?? d) * beat - .12; n.tech = 'push'; n.curve = PUSH((rise ? +rise : +d / 2) * beat, +up, back ? hold - .2 : hold); if (back) n.curve.push([hold - .1, 0]); } if (down) { n.tech = 'pull'; n.curve = PULL(len, +down); }
         if (touch) { n.curve = TOUCH(+touch); n.orn = 'touch'; } if (sway) { n.curve = SWAY(len); n.orn = 'sway'; } put(n, own || lv);
       }); }
       t += +d;
