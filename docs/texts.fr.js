@@ -645,7 +645,7 @@ const FR = {
   'set.eyes': 'Accorder avec des fleurs',
   'set.eyesText': 'L’accordeur montre toujours ses fleurs et sa flèche. Pour jouer sans le son, ou si tu entends mal.',
   'set.mishaps': 'Petits accidents',
-  'set.mishapsText': 'Un chevalet peut tomber pendant que tu accordes, et un onglet peut s’envoler après un morceau très bien joué. Rien n’est perdu.',
+  'set.mishapsText': 'Un chevalet peut tomber pendant que tu accordes, un onglet peut s’envoler après un morceau très bien joué, et après 100 morceaux des cordes peuvent casser.',
   'set.friends': 'Figurines qui encouragent',
   'set.friendsText': 'Pendant une longue série, un daruma, un chat porte-bonheur et leurs amis regardent par-dessus le koto et t’encouragent.',
   'set.figures': 'Noms des figures',

@@ -223,7 +223,7 @@ export class Game {
   due(b, t) { const d = (t - b.t) / this.c.speed; return d >= -(b.bell ? Math.max(REACT, this.V.good) : this.V.good) - 1e-9 && d <= this.V.late + 1e-9; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
-  tap(lane, t, reach = this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
+  tap(lane, t, reach = lane === this.c.cut ? 0 : this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
     const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + Math.max(w, REACT * this.c.speed); i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : b.roll ? Math.min(...b.roll.strings.map(s => Math.abs(s - lane))) : b.slide ? Math.max(0, Math.abs(b.lane - lane) - 1) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
     return best ? this.take(best, t) : count ? this.miss(t, lane) : null;
   }
@@ -231,7 +231,8 @@ export class Game {
   miss(t = this.c.blossoms[this.next]?.t ?? 1e9, lane = 0) { this.strays++; let i = this.next; while (i < this.total && this.c.blossoms[i].t <= t) i++; this.where.push(i); this.lanes.push(lane); this.sum = null; return null; }
   forgive(lane) { const i = this.lanes.lastIndexOf(lane); if (i < 0) return; this.strays--; this.where.splice(i, 1); this.lanes.splice(i, 1); this.sum = null; }      // the last wrong tap on this string was none
   // How early or late, in steps of STEP seconds as the player hears them. Perfect and good are judged from the rounded number, the one a link carries.
-  take(best, t) { return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
+  // cut: the string of the player that is missing (snap.js). Its blossoms come all the same, and a tap on one is a miss.
+  take(best, t) { if (best.lane === this.c.cut) { best.state = 'missed'; this.missed++; this.sum = null; return best; } return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
   set(best, off) {
     if (best.bell) this.rung++; best.off = off; best.state = Math.abs(off) * STEP <= this.V.perfect + 1e-9 ? 'perfect' : 'good'; this[best.state]++; this.sum = null; return best;
   }
@@ -241,8 +242,8 @@ export class Game {
   held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; b.part = PARTS; b.grip = null; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
   // A tail in the hand: grip, loosen (returns the points that brings), open: can it still be taken up? README, "Notes to the code"
   reach(b) { const p = tailOf(b), from = p.rise ?? 0; return [from, Math.max(from + .01, p.end - LAST * this.c.speed)]; }
-  open(b, t) { if (!tailOf(b) || b.held || !(b.state === 'missed' ? b.long : b.state)) return false; const at = t - b.t; return at > 0 && at < this.reach(b)[1]; }
-  grip(b, t, first = false) { const [from, to] = this.reach(b); b.grip = first ? from : Math.max(from, Math.min(to, t - b.t)); }
+  open(b, t) { if (b.lane === this.c.cut || !tailOf(b) || b.held || !(b.state === 'missed' ? b.long : b.state)) return false; const at = t - b.t; return at > 0 && at < this.reach(b)[1]; }
+  grip(b, t, first = false) { if (b.lane === this.c.cut) return; const [from, to] = this.reach(b); b.grip = first ? from : Math.max(from, Math.min(to, t - b.t)); }
   loosen(b, t) { if (b.grip == null) return 0; const [from, to] = this.reach(b); b.stay = (b.stay ?? 0) + Math.max(0, Math.min(to, t - b.t) - b.grip); b.grip = null; return this.share(b, b.stay / (to - from)); }
   share(b, x) { if (x >= FULL && b.state !== 'missed') return this.held(b); const n = Math.min(PARTS - 1, Math.round(x * PARTS)); if (b.held || n <= (b.part ?? 0)) return 0; const was = this.points; b.part = n; this.sum = null; return this.points - was; }
   get toHold() { return this.c.blossoms.filter(b => b.long).length; }

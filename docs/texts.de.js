@@ -645,7 +645,7 @@ export default {
   'set.eyes': 'Mit Blüten stimmen',
   'set.eyesText': 'Beim Stimmen sind Blüten und Pfeil immer zu sehen. Gut, wenn du ohne Ton spielst oder schlecht hörst.',
   'set.mishaps': 'Missgeschicke',
-  'set.mishapsText': 'Beim Stimmen kann ein Steg umfallen, und nach einem sehr gut gespielten Lied kann ein Plektrum davonfliegen. Verloren geht dabei nichts.',
+  'set.mishapsText': 'Beim Stimmen kann ein Steg umfallen, nach einem sehr gut gespielten Lied kann ein Plektrum davonfliegen, und wenn du 100 Lieder gespielt hast, können Saiten reißen.',
   'set.friends': 'Anfeuernde Figuren',
   'set.friendsText': 'Bei einer langen Serie schauen ein Daruma, eine Glückskatze und ihre Freunde über die Koto und feuern dich an.',
   'set.figures': 'Namen der Figuren',

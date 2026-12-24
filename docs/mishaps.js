@@ -31,7 +31,7 @@ export function bridges({ stage, sound, say, calm, touch, seen, stood, ring = ()
     get down() { return !!down; }, get speaks() { return performance.now() - spoke < 2600; }, get which() { return down?.j ?? null; },
     // true when a bridge has just fallen: the hand lets go of its own
     slide({ s, v, dir, before, L, ms = performance.now() }) {
-      if (down) return true; const k = feel.feed({ s, v, before, L, ms }); if (!k) return false; if (k.kind === 'fall') { fall(k, v, dir, L); return true; }
+      if (down) return true; const k = feel.feed({ s, v, before, L, ms }); if (!k || k.j === stage.cut) return false; if (k.kind === 'fall') { fall(k, v, dir, L); return true; }
       rattle(k.j, v); if (!calm && gl) { shaky = { j: k.j, t: performance.now() }; hidden.gone.add(k.j); show(L); } if (seen('wobble')) { spoke = performance.now(); say(tr('mishap.careful'), 2600); } return false;
     },
     // a tap: on the fallen bridge it stands up, elsewhere the words say again what to do
