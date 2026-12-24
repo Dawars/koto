@@ -1,6 +1,6 @@
 // The backgrounds of "Your koto" (scenery.js, looks.js) as stages of "Together": the same places and seasons, told once more as a woodblock print in three sheets one behind the other. See together-prints.js for how a sheet is drawn; no existing print is copied.
 // far: sky and horizon. mid: what the place is known for. near: what stands just behind the people. Both views use the same three, so the place stays the same when the camera changes sides (together-world.js, together-front.js).
-import { sheet } from './ink.js'; import { VIEWS } from './views.js';
+import { sheet } from './ink.js'; import { VIEWS, paintPieces, piecesOf } from './views.js';
 const { sin, cos, PI, min, abs, floor, sqrt } = Math, dice = s => () => (s = s * 48271 % 2147483647) / 2147483647, mix = (a, b, f) => a + (b - a) * f;
 const INK = '#2b2636', PAPER = '#f1e6cd', RED = '#c2432f', GOLD = '#dfb25a', LIT = '#ffdc8c', DARK = '#3b2630';
 const FAR = [-54, 54, -3, 21], MID = [-31, 31, -1.2, 13.5], NEAR = [-19, 19, -1, 8.6], both = f => { f(-1); f(1); };
@@ -33,6 +33,7 @@ export const PLACES = {
   spirits: { ...night, like: 'hall', folk: 'spirits', rows: 5, gap: .82, paper: [.52, .74, .92], wood: brown, edge: [.11, .13, .22], land: [[.075, .115, .125], 'GRASS'], show: 'swarm', drift: 'fireflies', glow: [.42, .74, 1], claps: .08, key: [.66, .76, .86], sky: [.16, .22, .36], fog: [.09, .14, .22], thick: .014, air: [.14, .24, .36, .06], low: [.17, .26, .34], lamps: [[-4.6, 6.2, .9, .55, 1.0, 1.6], [4.6, 6.2, .9, .55, 1.0, 1.6]] },
   ryugu: { ...day, like: 'garden', folk: 'sea', rows: 5, gap: .74, paper: [.96, .84, .90], floor: 'SAND', wood: [.44, .345, .205], edge: [.36, .285, .175], land: [[.40, .315, .19], 'SAND'], show: 'swarm', drift: 'fireflies', glow: [.62, 1, .96], claps: .14, key: [1.05, 1.32, 1.24], sky: [.22, .44, .48], ground: [.18, .24, .22], fog: [.12, .38, .46], thick: .012, air: [.20, .52, .58, .06], top: [.20, .60, .60], low: [.05, .20, .34] },
   kaguya: { ...night, like: 'garden', folk: 'tales', rows: 5, gap: .78, wood: brown, edge: [.09, .16, .11], land: [[.085, .15, .085], 'GRASS'], show: 'swarm', drift: 'fireflies', glow: [1, .84, .42], claps: .10, sky: [.18, .26, .30], fog: [.07, .14, .15], air: [.14, .26, .26, .06], low: [.18, .28, .24], lamps: [[-4.6, 6.2, .9, 1.9, 1.5, .7], [4.6, 6.2, .9, 1.9, 1.5, .7]] },
+  graves: { ...night, like: 'hall', folk: 'ghosts', rows: 4, gap: .92, paper: [.74, .84, .90], floor: 'EARTH', wood: [.205, .215, .195], edge: [.20, .21, .23], land: [[.085, .115, .10], 'GRASS'], show: 'swarm', drift: 'fireflies', glow: [.62, .86, 1], claps: .05, key: [.62, .70, .74], sky: [.15, .19, .29], fog: [.10, .13, .17], thick: .016, air: [.18, .24, .30, .07], low: [.17, .22, .25], lamps: [[-4.6, 6.2, .9, .50, .80, 1.1], [4.6, 6.2, .9, .50, .80, 1.1]] },
 };
 export const SCENIC = Object.keys(PLACES);
 const up = ([x0, x1, z0, z1], y) => [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], draw = (name, what, size, k, behind) => { const P = sheet(...size, k); (behind && VIEWS[name].other || VIEWS[name])[what](P); return P.print(); };
@@ -53,5 +54,5 @@ export function buildFront(name, M, edge, KINDS, coats) {
 }
 // The same sheets on one flat picture, for a browser without WebGL: put where the camera of the stage would see them, down to y (pixels).
 export function flatPlace(c, name, W, H, y) { const f = .92 * H, eye = [-2.6, 1.75], q = PLACES[name]; c.fillStyle = `rgb(${q.land[0].map((v, i) => Math.round(255 * Math.min(1, v * (q.key[i] + q.sky[i]) * .72) ** .4545))})`; c.fillRect(0, 0, W, y);
-  for (const { c: pic, at } of sheetsOf(name, .5)) { const [[x0, d, z0], , [x1, , z1]] = at, k = f / (d - eye[0]); c.save(); c.beginPath(); c.rect(0, 0, W, y); c.clip(); c.drawImage(pic, W / 2 + x0 * k, .27 * H - (z1 - eye[1]) * k, (x1 - x0) * k, (z1 - z0) * k); c.restore(); pic.width = pic.height = 0; } }
+  for (const [i, { c: pic, at }] of sheetsOf(name, .5).entries()) { const [[x0, d, z0], , [x1, , z1]] = at, k = f / (d - eye[0]); c.save(); c.beginPath(); c.rect(0, 0, W, y); c.clip(); c.drawImage(pic, W / 2 + x0 * k, .27 * H - (z1 - eye[1]) * k, (x1 - x0) * k, (z1 - z0) * k); if (i === 1) paintPieces(c, piecesOf(name, k), .9, W / 2, .27 * H + eye[1] * k, k); c.restore(); pic.width = pic.height = 0; } }
 export const boardsOf = name => PLACES[name].wood.map(v => Math.round(255 * min(1, v * 1.25) ** (1 / 2.2)));
