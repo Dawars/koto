@@ -146,7 +146,7 @@ for (const p of SONGS.slice(1)) { const last = [], hit = p.notes.slice().sort((a
   const { slowed, SLOWLY } = await import('../game-core.js'), page = readFileSync(new URL('../play.js', import.meta.url), 'utf8');
   ok(SONGS.every(p => ['easy', 'normal', 'full'].every(l => { const a = chart(p, l), b = slowed(a); return b.slow && !a.slow && b.blossoms === a.blossoms && Math.abs(b.speed / a.speed - SLOWLY) < 1e-9; })), 'practice has the same blossoms as the song, at 60% of its speed');
   const late = c => { const g = new Game(c), b = g.c.blossoms[0], w = .15 * c.speed; return g.tap(b.lane, b.t + w) === b; }; ok(late(chart(SONGS[0], 'easy')) && late(slowed(chart(SONGS[0], 'easy'))), 'a tap may be just as many milliseconds late');
-  ok(/if \(!demo && !slow && !p\.draft && !p\.school && !isMine\(st\.song\)\) \{ const r = add\(/.test(page) && /st\.slow && !st\.rival \? slowed/.test(page), 'practice, songs from the editor and levels made by players earn nothing, and a challenge is always played at full speed');
+  ok(/if \(!demo && !slow && !p\.draft && !p\.school && !isMine\(st\.song\)\) \{ const r = add\(/.test(page) && /\(st\.slow \|\| tutor\?\.uncounted\(\)\) && !st\.rival \? slowed/.test(page), 'practice, songs from the editor and levels made by players earn nothing, and a challenge is always played at full speed');
 }
 { // a keyboard plugged in: the rings name the piano keys
   const { noteNames, rowNames, keyNames } = await import('../midi.js'), hira = SONGS[0].tuning.strings, names = noteNames(hira), all = SONGS.map(p => noteNames(p.tuning.strings));

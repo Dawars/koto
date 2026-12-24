@@ -229,9 +229,11 @@ Checked in the game's files: each version needs only techniques from its own rou
 
 - **About five minutes of music,** six and a half with the wheel. Three tunings: Hirajōshi, Nogijōshi, Miyako-bushi, and back to Hirajōshi for the end.
 - **Hanaikada's place is round 3,** as Ameagari. The solo Sakura's place is "Sakura, long", and one day Miyagi's Sakura Variations.
-- **The taste of later:** after the tutorial eight seconds of "Sakura for two". After each practice piece five seconds of the same song in its last form. The game can do that already: `opening` plays the line everybody knows of any song at any level [C].
+- **The taste of later:** after the tutorial eight seconds of "Sakura for two". After each practice piece there were five seconds of the same song in its last form; they looked like a mistake and were taken out (the user, 24 December 2026). The game can do that already: `opening` plays the line everybody knows of any song at any level [C].
 
-*Round 2, the autumn night.* Its showcase, Kōjō no Tsuki, is decided (the user, 24 December 2026). Moon, insects, a ruined castle. Usagi and Kōjō no Tsuki have a night scene already; Mushi no Koe and Edo Lullaby still show the cherry blossoms [C].
+*How a song with a teacher goes* (the user, 24 December 2026): the first time slowly, at 60 % of the speed, and the teacher plays the tune along; nothing counts. The second time at full speed, and the teacher plays the second koto. This holds for every song of both rounds with a teacher, until it has been passed on that level. "Skip" goes straight to the second time. The slow time stops at a breath of the tune after 75 seconds at the most (decided by the user on the same day; `SLOW_MOST` in `round.js`), because Sakura for two would take four minutes at that speed. What it leaves out: the second half of the wheel, of Sakura for two and of Kōjō no Tsuki, which brings new things, is never played slowly with the teacher. "Practice slowly" has the whole piece.
+
+*Round 2, the autumn night.* Its showcase, Kōjō no Tsuki, is decided (the user, 24 December 2026). Moon, insects, a ruined castle.
 
 | | Piece | New | Length |
 |---|---|---|---|
@@ -245,15 +247,15 @@ Checked in the game's files: each version needs only techniques from its own rou
 - **The same piece can grow in between.** The game can switch harmonics, tremolos and scrapes on one at a time (`chart` in `game-core.js`) [C]. So after step 3 the player could already hear it with pairs.
 - **The other route goes by scale:** round 3 stays in Hirajōshi. Ameagari is only two strings away from Sakura [C].
 
-*What Kōjō no Tsuki still needs as the showcase* (counted on 24 December 2026 [C]):
+*Round 2 as it is now*, and what was counted for it on 24 December 2026 [C].
 
-| Part | State |
-|---|---|
-| The song on Easy and Normal, its scene, its tuning | Ready |
-| Techniques on Normal: pairs, 11 harmonics, 4 short slides, long notes, 7 pushes | Each has its exercise |
-| A second koto for the teacher | Missing. The two duets have one, but they also ask for pulls and tremolos, which come in round 3 |
-| Round 2 as a line, like round 1 | Missing |
-| A night scene for Mushi no Koe and Edo Lullaby | Missing |
+Built on 24 December 2026 and online since the same day (the user's decision):
+
+- **The line** `#/path/round2` has the six stops of the table above. It opens after round 1. The showcase opens last. After it the map opens, no longer after round 1; whoever had the map open keeps it.
+- **A teacher at every stop.** New second voices for Kōjō no Tsuki and Mushi no Koe; Edo Lullaby and Usagi use the ones from round 1. In Kōjō no Tsuki the teacher plays the target note at the moment each of the seven pushes should arrive, so the player hears whether the push went far enough.
+- **Before the first stop** seven seconds of the showcase, once.
+- **Scenes:** Mushi no Koe has the autumn moon, Edo Lullaby the old city at night. Both existed already.
+- **Not heard by anybody yet:** the two new voices. Nobody has tried the round on a real phone.
 
 - **Its pushes are all of one kind:** pluck, then press half a beat later. Five go up a whole tone, two a half tone. None comes before or with the pluck. The other songs of ours have none either; only the koto itself plays some in Rokudan (6), Maritsuki (8) and "Sakura, long" (1) [C].
 - **A koto player would play it differently** [J]: in plain Hirajōshi, without moving 13 bridges, and pressing the four notes that are missing, before the pluck. That version exists now as the last piece of the koto school below.
@@ -1588,6 +1590,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | The tutorial stays Sakura, alone. After it the player learns together with a teacher on a second koto, and comes back to the tunes in later rounds with more notes and techniques. Taught as adults are: a few real pieces, with small tunes between them (a proposal after the user's own lessons). For these tunes this replaces "a duet opens at 85% on Normal" of 19 December. Order and details in section 3 are a proposal |
 | 24 December 2026 | Music that is free in Japan and in the EU may be used, Miyagi's included. The USA is not a condition (section 3) |
 | 24 December 2026 | Rounds are a straight line and end with a showcase piece. The songs before it practise its techniques. The next round has another showcase, starts with its easy version and builds it up; its songs match by theme or scale. A few seconds let the player hear how a piece will sound later. This replaces "all songs in all regions" as the way through the game. Which pieces: a proposal in section 3 |
+| 24 December 2026 | A song with a teacher goes slowly first, with the tune together, then at full speed with the second koto. The slow time takes 75 seconds at the most (section 3) |
 | 24 December 2026 | Kotomen's songs may be in the game while it is free, on the permission given in the videos. They get a route of their own; our koto school stays beside it (section 3) |
 | 24 December 2026 | Pushes before, with and after the pluck are taught, first in a trial route after Kotomen's lessons, outside the numbered rounds (section 3) |
 | 24 December 2026 | Pushes are possible on every string. This replaces "strings 1 to 4 can't be pushed" of 21 December. Later the border between the hands starts further right at the top, to leave room for it (section 4) |
