@@ -26,6 +26,7 @@ export const MADE = {
   'dynamics.js, LOUD': { from: ['sound'], is: () => JSON.stringify(LOUD), how: 'tools/string_loudness.mjs' },
   'koto-partials.js': { from: ['sound'], how: 'tools/build_partials.mjs' },
   'koto-wasm.js': { from: [], files: ['engine/koto.c', 'engine/koto.h', 'engine/ji-data.h'], how: 'engine/build.mjs' },
+  'bass-wasm.js': { from: [], files: ['engine/koto.c', 'engine/koto.h', 'engine/ji-data.h', 'engine/bass-data.h'], how: 'engine/build.mjs bass' },
 };
 const present = n => hash(MADE[n].is ? MADE[n].is() : read(n)), inputs = n => Object.fromEntries((MADE[n].files ?? []).map(f => [f, hash(read(f))]));
 

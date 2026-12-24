@@ -60,6 +60,7 @@ export function express(p) {
   for (const n of p.notes) { if (n.tech !== 'rub' && n.v === undefined) n.v = Math.max(.15, cap(base.get(n) * loud(n))); if (sway.has(n)) n.curve = vibrato(sway.get(n), 1 + .2 * luck(n.t, 20)); }
   const move = n => { const t0 = n.t, t1 = W(t0); if (n.len) n.len = W(t0 + n.len) - t1; if (n.busy) n.busy = W(t0 + n.busy) - t1; if (n.curve?.length) n.curve = n.curve.map(([dt, v]) => [+(W(t0 + dt) - t1).toFixed(4), v]); n.t = t1; n.was ??= t0; };      // was: the written time, by which quick notes become a short slide (glissandi in game-core.js)
   if (p.second) { const two = p.second.notes; for (const n of two) { if (n.tech !== 'rub') n.vel = n.v = Math.max(.12, cap(n.vel * loud(n, true))); } two.forEach(move); prepare(p.second); }
+  for (const b of p.band ?? []) { for (const n of b.notes) { if (n.tech !== 'rub') n.vel = n.v = Math.max(.12, cap((n.vel ?? n.v) * loud(n, true))); move(n); } if (b.kind === 'koto') prepare(b); }      // the band breathes with the koto
   p.notes.forEach(move); for (const s of p.starts ?? []) { s.written = s.t; s.t = W(s.t); } if (p.parts) { p.written = { parts: p.parts }; p.parts = p.parts.map(W); } if (p.dynamics) p.dynamics = p.dynamics.map(([t, ...mark]) => [W(t), ...mark]); p.warp = W; if (p.moves) p.moves = p.moves.map(([t, s, m]) => [W(t), s, m]); if (TUNE[p.id]) TUNE[p.id] = TUNE[p.id].map(W); p.seconds = W(p.seconds); p.phrases = P.map(q => ({ a: W(q.a), z: W(q.z), b: W(q.b) }));
   return p;
 }
