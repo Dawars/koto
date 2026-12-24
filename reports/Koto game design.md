@@ -200,7 +200,7 @@ The pupil plays something simple that keeps moving, over all 13 strings. The oth
 - **One after the other.** Round 1 is a straight line: the basic songs open on Easy, one by one.
 - **Every round ends with a showcase piece.** The songs and exercises before it introduce and practise its techniques.
 - **The next round has another showcase.** It starts with the easy version of it and builds up to the final form, technique by technique. The practice songs match it by theme or by scale.
-- **A taste of later.** For a few seconds the player hears how the piece will sound in its final form.
+- **A taste of later.** For a few seconds the player hears how the showcase of the round will sound in its final form: before the round, never after a song (the user, 24 December 2026).
 - **The map opens later,** when there is enough music that belongs to each region.
 
 The rest of this part is my proposal [J].
@@ -378,7 +378,8 @@ On phones the second koto comes from stored notes already [C], so it costs hardl
 | **Yes** | Hama chidori | Hirota Ryūtarō, [1952](https://ja.wikipedia.org/wiki/弘田龍太郎), the same | 1 | Round 3 |
 | **Yes** | Twinkle Twinkle, Chōchō | Old European tunes | 1, 2 | Everybody knows them |
 | **Check first** | The frogs' round (Kaeru no gasshō) | German tune, no composer found. The Japanese words are protected | 0 | A round with the teacher |
-| **Check first** | Chatsumi, Etenraku imayō | School song without a named author; old court tune | 1 each | Round 2 |
+| **Yes, being tried** | Etenraku Imayō, for koto and shakuhachi | Old court tune, nobody is named as its author; the arrangement is our own | On the branch `claude/shakuhachi-song` | Last on the path of Kyoto, in the tuning of Kagome Kagome. It waits for the user to listen. Its number in challenge links is 48; the next new song takes 49 |
+| **Check first** | Chatsumi | School song without a named author | 1 | Later |
 | **Check first** | Takeda and Itsuki lullabies | Folk songs with a painful history; the known versions may be arrangements | 1 each | Later, with care |
 | **Yes** | Ureshii hinamatsuri | Kawamura Kōyō, [1946](https://ja.wikipedia.org/wiki/河村光陽), from 1936. Free in Japan and the EU, in the USA probably from 2032 [calculated] | 1 | Later |
 | **Yes** | Tanabata-sama | Shimofusa Kan'ichi, [1962](https://ja.wikipedia.org/wiki/下総皖一): free in Japan, so by the EU's rule there too, and without any doubt from 2033 | 1 | Round 1 or 2 |
