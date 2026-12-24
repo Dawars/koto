@@ -310,7 +310,7 @@ export default {
    ],
    "dawn": [
     "Dawn",
-    "The hook once more, slower with every bar, with less and less under it. One lantern after the other goes out. The last two barks come from the shamisen."
+    "Everybody together, slower with every bar: the hook, then its two barks as broad chords, a climb down to D, a slide. Two last barks, all at once, kon, kon; the flute sinks to D and a harmonic is left."
    ]
   }
  },
@@ -341,7 +341,7 @@ export default {
    ],
    "snap": [
     "The string breaks",
-    "A throw cut off. Silence. The flute goes on alone, a slide falls."
+    "A throw that is not answered. The speed has already begun to give; the flute takes the kite over, a slide falls, and koto 2 keeps a slow step."
    ],
    "away": [
     "Far away",
@@ -349,7 +349,11 @@ export default {
    ],
    "home": [
     "The way home",
-    "The hook as at the start. The last throw is not caught: the piece stops on it."
+    "The hook as at the start, gathering speed."
+   ],
+   "caught": [
+    "Caught",
+    "The highest throw of all. It comes down slowly, D B A, and is caught on G; a slide up, and the last chord."
    ]
   }
  },
@@ -400,7 +404,11 @@ export default {
    ],
    "other bank": [
     "The other bank",
-    "Both feet on D."
+    "One more run, and this time it goes on, up to the highest string."
+   ],
+   "home": [
+    "Home",
+    "Four beats to a bar, slower and slower: down by step, A C, a slide, and D. Two chords, one for each foot."
    ]
   }
  },
@@ -415,15 +423,19 @@ export default {
    ],
    "footprints": [
     "Footprints",
-    "The verse, low and narrow: a repeated note and a half step."
+    "The verse, low and narrow: a repeated note and a half step. Koto 2 has begun its figure two bars before, so the tune steps into something that already moves."
    ],
    "lamp": [
     "The lamp",
     "The chorus. The falling line, again a step lower, a climb to the highest string, home. Then once more with a different end."
    ],
+   "far wheels": [
+    "Wheels, far away",
+    "The last chord rings. A whistle. The wheels start slowly, one stroke, then two."
+   ],
    "train": [
     "A train that does not stop",
-    "Wheels in both kotos; over them the leaps get wider."
+    "Eighths at first, then the wheels in both kotos; over them the leaps get wider. In the last bar it is past and slows down."
    ],
    "window": [
     "At the window",
@@ -435,7 +447,7 @@ export default {
    ],
    "tracks": [
     "Tracks",
-    "The falling line twice, slowly. It ends on A, open."
+    "The falling line once more, each bar slower, then down by step to D. Everybody meets on the last chord; koto 2 opens it upwards, the flute sinks from A to D."
    ]
   }
  }
