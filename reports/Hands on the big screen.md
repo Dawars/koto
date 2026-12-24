@@ -165,6 +165,10 @@ The game turned its hand to reach the second string. Now it keeps its direction 
 A finger also no longer stretches for the next note early if there are more than 0.36 s to it. That had turned the hand in leaps.
 
 
+**What stands before a hand hides it.** Bridges, wood and strings are drawn into the depth of the hands' small canvas first, without a colour, so a finger behind a bridge or below a string is covered by it. The shadow had made the hands float: it lay on a flat plane inside the wood, too far from the hand. It now lies on the arched wood itself. The faded end of the arm is filled, so nothing shows through it.
+
+**Sizes on the koto, not on the screen.** Close up a blossom is 4 cm wide, like a real cherry blossom (before: about 7 cm), and flying petals are 1.6 cm long in every view with hands. The view of the whole stage keeps its larger blossoms, or one could not see them.
+
 **Trill, pull, scrape, bare fingers.** These four follow a description by a koto player, checked against clips where they show enough.
 
 - **Trill** (two strings in turn; a *roll* in the game is a tremolo, one string repeated with the index pick): the hand stays and each finger goes round at its own string. Every pick now passes through its string with its touch, at most 17 ms and 5 mm beside it on nine pairs of strings and with both hands. Before, only the whole hand swayed and no pick reached a string. On neighbouring strings index and middle finger play, because the picks of thumb and index finger have no room there.
@@ -217,7 +221,7 @@ MacBook Pro M1 Max, window of 1400 × 800 points at double sharpness, Chromium.
 
 | What | Result |
 |---|---|
-| Extra download, only with `?hands=1` | About 65 kB packed: shape 27, `hands.js` 20, `tsume.js` 6, `hands-view.js` 9, `posture.js` 3 |
+| Extra download, only with `?hands=1` | About 67 kB packed: shape 27, `hands.js` 20, `tsume.js` 6, `hands-view.js` 11, `posture.js` 3 |
 | First load of the game | 249 kB as before (limit 250) |
 | Drawing both hands of one koto, graphics chip included | 2.7 ms with the whole koto in view, 4.8 ms close up; 19 of 20 pictures under 8 ms |
 | Pictures per second on the big screen, one player | The same with and without hands (about 30 in the test window) |
@@ -249,10 +253,9 @@ Two and four players at once were tried with simulated phones, all inside one pa
 - **Pairs on the nearest strings**: the wrist is bent back by up to 46°, just over what is easy (45°), because the palm follows the strings there.
 - **Far reaches** (the left hand on the farthest strings while the right hand plays) still ask up to about 20° too much of the right wrist.
 - **Along the arm**: when the left hand is far to the left, the camera looks straight along the arm, and the fading stump looks odd for a moment.
-- **Depth**: hands are drawn over everything, so a finger never goes behind a bridge.
+- **Blossoms, tails and rings** have no depth: the hands always cover them, as asked for, even where a blossom would lie nearer.
 - There are two hands to choose from, but everybody at the screen has the same one, and one skin colour.
 - **Two strings together**: the forearm still swings visibly between the first and the second pair (by up to about 28°), because the hidden elbow finds another easy place.
-- **From low angles** on the test page one can look into the faded end of the arm.
 - With WebGL 1 there are no hands.
 - **Fingering** is calculated, not learned from players; a teacher would choose differently here and there.
 - The two hands do not know of each other: with harmonics on the shortest strings they could come very close.
