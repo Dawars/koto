@@ -261,8 +261,6 @@ export default {
   'hud.full': 'Teljes képernyő',
   'hud.pause': 'Szünet',
   'hud.back': 'Vissza',
-  'hud.push': 'Nyomás: magasabb',
-  'hud.pull': 'Húzás: mélyebb',
   'play.ready': 'Előkészítjük a kotót…',
   'play.noSound': 'Itt nincs hang: ez a böngésző letiltja, ahogy az iPhone Zárt módja is.',
   'play.soundFailed': 'A hang nem tudott elindulni. Töltsd újra az oldalt, és próbáld megint.',

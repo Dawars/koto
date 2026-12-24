@@ -29,7 +29,7 @@ ok(count(/litString\(/).join() === 'tuning.js' && /litString\(o, A, s, /.test(re
 // free play has no blossoms: the same hand works without a song
 { const pushed = [], st = { mode: 'free', last: 6 }, stage = { holding: new Set(), push: new Float64Array(13), burst() {}, gain() {} }, h = bendingHand({ st, now: () => 0, push: (s, d) => pushed.push([s, d]), stage, score() {}, free: () => true });
   h.press('ArrowDown', 'push'); h.follow(8); ok(JSON.stringify(pushed) === '[[6,2],[6,0],[8,2]]' && h.bent(8) === 2, 'free play: a key bends the string plucked last, and goes along to the next one'); h.lift('ArrowDown'); pushed.length = 0;
-  h.press(1, 'push', 7); h.press(2, 'pull', 7); h.lift(2); ok(pushed.at(-1).join() === '7,2', 'of two fingers on a string, the one that stays goes on bending it'); h.lift(1); h.press(3, 'push', 2); ok(pushed.at(-1).join() === '7,0' && h.seen(new Map()).length === 0, 'strings 1 to 4 can\'t be pushed there either'); h.clear(); }
+  h.press(1, 'push', 7); h.press(2, 'pull', 7); h.lift(2); ok(pushed.at(-1).join() === '7,2', 'of two fingers on a string, the one that stays goes on bending it'); h.lift(1); h.press(3, 'push', 2); ok(pushed.at(-1).join() === '2,2' && h.seen(new Map())[0]?.s === 2, 'strings 1 to 4 can be pushed there too'); h.clear(); }
 // the silent glissando
 { const laid = [], on = [], stage = { alongAt: () => .5, rows: () => Array.from({ length: 13 }, (_, s) => 20 + 24 * s) }, w = wiping({ stage, gap: () => 24, lay: (id, s, x, all) => laid.push(all ? s : `${s}?`), on: (id, s) => on.push(s) });
   ok(crossed(stage, 0, 30, 100).join() === '1,2,3' && crossed(stage, 0, 100, 30).join() === '3,2,1', 'the strings a finger crosses, in its order');
