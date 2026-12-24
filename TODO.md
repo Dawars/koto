@@ -15,19 +15,15 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Your own song, the rest: keep several under "My songs" in the browser, record pushes, pulls, scrapes and tremolos too (today only plucks and harmonics), a code to scan, and a second part on top once duets exist (plan, section 7). Built: record in free play, play it back, name it, send it in a link; the friend listens, plays it as a level and answers with a song of their own (`docs/own-song.js`)
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
 - [ ] More scenes for single songs: boats (Sōran Bushi), train (Tetsudō Shōka), shrine gate (Tōryanse), snow (Ode to Joy). Built: the moon night with lanterns for Usagi, the castle ruin with a vine for Kōjō no Tsuki and the fireflies for Hotaru no Hikari, shown full screen before the song and behind the result (`docs/looks.js`; plan, section 6)
-- [x] The castle ruin gets a Japanese keep with tiered, curved roofs, partly broken (plan, section 6). Built; look at it on a phone
-- [ ] Look at the moon night on a real phone: are the red crests easy to tell from the green tremolo for colour-blind players, and are the lanterns bright enough?
-- [ ] Glow on the koto body: keep "embers" or switch back to the old colours? On trial since 19 December 2026 (plan, section 6)
+- [ ] Look at the castle ruin and the moon night on a real phone: are the red crests easy to tell from the green tremolo for colour-blind players, and are the lanterns bright enough?
 - [ ] Technique seals, the rest: a button "Let the koto do it" in every exercise, for hands or devices that cannot do it, and seals for the three techniques that are not built yet (先 push before the pluck, 低 low notes, 揺 vibrato). Built: round blue seals for the nine techniques of the game, each with a card and its exercise (`docs/techniques.js`)
 - [ ] Try "Play from the numbers" on a phone: can the line be read fast enough, and should the strings lose their labels there? The five petals per song are built
 - [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks (plan, section 5). The three stages of help and the gold rim for a scale tuned by ear are built
 - [ ] Late in the game, tuning starts with crowded bridges that have to push each other, so that one falls over more easily: harder and more fun (plan, section 5)
 - [ ] Try the slower steps of tuning on a phone: is the second string a help while the blossoms are still there, and do two scales with everything feel right? Built: all help for scales 1 and 2, with the octave for 3 and 4, only blossoms for 5, by ear from 6 (plan, section 5)
 - [ ] Listen to some daily phrases ("Keep practicing"): do the calculated variations sound like koto music, and is the tune still easy to recognise? (`vary` in `docs/daily.js`; plan, section 6)
-- [x] While tuning on a phone, the bridge in hand is always in the picture, below the tuner bar and above the words, also after it was pushed far away (`framing` in `docs/tuning.js`)
 - [ ] On a phone, the small twig beside the numbers still shows blossoms in the other scenes; it should show lanterns, vine leaves or fireflies
 - [ ] Two together (合) on a real phone lying flat: are the rings far enough apart for thumb and index finger, is 0.15 s the right limit, and does the picture stay upright when the phone lies down? (`docs/warm-up.js`)
-- [ ] On a phone, "points" sticks out of its box from 10,000 points on
 - [ ] Try the longer wait of the blossoms with beginners: 0.4 s on Easy, 0.24 s on Normal (`late` in `docs/game-core.js`)
 - [ ] The store sells the auto tuner (10 petals) and 13 skins for the koto (2 to 6 petals). Are the prices right, do the skins look good on a real phone, and what comes next: picks, a picture for each scale? (plan, section 6)
 - [ ] The "Red" bridges look pale pink on the koto, because their shine is strong (`BRIDGES` in `docs/skins.js`). Compare with the small picture in the store
@@ -35,62 +31,55 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
 - [ ] Try the left hand on a real phone: is the left half of the screen the right place for the thumb, is the lower corner large enough while a harmonic waits, and is 0.15 seconds after the rise of the tail fair for all the points? A later press gets a share Is the swipe down for a push quick enough, and is it told apart from the swipe right? Built for fingers, mouse and keys (↓ pushes, ↑ pulls)
 - [ ] Try on a real phone: the slide across the strings (is 70% of them the right limit, does string 13 at the lower edge start it?) and the tremolo with two fingers (is there room for index and middle finger three strings apart?). Listen to both. Built: slides in Sakura, Kagome Kagome and "Sakura, long", two-finger tremolos in Sōran Bushi and "Sakura, long"
-- [ ] Round 1 (`docs/round.js`): hear Kagome Kagome both ways and decide which comes first, the tune together or the second part: `play.html?teacher=tune#/song/kagome/easy` and `play.html?teacher=voice#/song/kagome/easy`
+- [ ] Learning with a teacher, the rest (plan, section 3; built with five songs on 24 December 2026): the teacher plays one phrase first, and players who answered "A little" are offered the harder versions when round 1 went well
+- [ ] To decide by listening, in Kagome Kagome: does the teacher first play the tune along (`play.html?teacher=tune#/song/kagome/easy`) or first the second part (`?teacher=voice`)? Sakura has to be played once before
 - [x] Round 1 has its music: the wheel and Sakura for two (`docs/duets.js`) close the line, the taste after the tutorial is Sakura for two, and Kagome, Usagi and Edo Lullaby have written second voices (`teacher`)
 - [ ] Round 1: listen to the wheel and Sakura for two inside the game. The wheel takes about two minutes on Easy: right for a beginner's sixth song?
+- [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
-- [ ] Round 1: who answered "A little" could be offered the harder versions when the whole round went well (plan, section 3)
-- [ ] Rounds (plan, section 3): all open songs in all regions unlock the next techniques, then the player goes through the regions again with them. Five rounds from the songs we have. Built: the map with a path for each region
-- [ ] Group the songs by scale first: practise one scale in several songs before a new one comes. Today the first three songs bring three scales. Needs a second song for Miyako-bushi from A, Light and shade and Castle minor. The map stays: a scale lights up its songs across the regions, and "Next" jumps between them. Small changes to a famous scale belong to its group, such as Hirajōshi with one string at C for the solo Sakura; check which string (plan, section 3)
+- [ ] Round 2, the autumn night, after the music of round 1. It needs: the line, a second koto for Kōjō no Tsuki on Normal without pulls and tremolos, and a night scene for Mushi no Koe and Edo Lullaby (plan, section 3)
+- [ ] The koto school (`docs/school.js`, branch `claude/koto-school`, `#/path/school`): try it on a phone and decide: does it go online, and does "press first" come into the rounds? Its words are only in English so far (plan, section 3)
+- [ ] A little piece of our own for the back-stroke, 8 to 12 bars, like those of the koto school
+- [ ] To decide: a link "See it on a real koto" on the cards of the techniques, to Kotomen's lessons; and whether to ask Ōkawa Yoshiaki for the six practice pieces (plan, section 3)
+- [x] The first time through with the teacher shows no points, no run and no bloom
+- [ ] Notes for Miyagi's Haru no Umi and Kinuta (two kotos), from bought scores: only what Miyagi wrote, and the pages stay private (shopping list and rules: plan, section 3). Allowed since 24 December 2026: whatever is free in Japan and the EU
+- [ ] Open the paths of the map again once a region has at least three songs that belong there. Today only Tokyo has (plan, section 3)
+- [ ] Classical route, a trail of its own on the map: Himematsu, Rokudan, Hachidan, Midare, the prelude of Akikaze, Chidori no Kyoku, Godan Ginuta (plan, section 3)
+- [ ] Miyagi route, later; free or paid is open (plan, section 3)
+- [ ] "Play together": pieces for three and more kotos, with a list of parts instead of two. Each part can be practised alone, with the other kotos playing along. First Rokudan with several sections at once, then Fubuki no hana for four kotos (plan, section 3)
+- [ ] Small changes to a famous scale belong to its group and share its seal: "Clearing sky" of Ameagari becomes Hirajōshi with strings 4 and 9 raised to C (the user, 24 December 2026), and the solo Sakura is Hirajōshi with string 4 raised to C. Only the changed strings are tuned (plan, section 3)
 - [ ] New folk songs to fill the regions, own arrangements of the old tunes: Saitarō Bushi and Aizu Bandaisan (North), Kokiriko Bushi (Centre), Konpira Fune Fune (Inland Sea), Kuroda Bushi and Itsuki Lullaby (Kyūshū), Tinsagu nu Hana and Asadoya Yunta with an Okinawan tuning
 - [ ] More songs with pulls and tremolos, so that each is in three songs (plan, section 3)
-- [ ] A clean note list of the first section of Rokudan, then of both parts (plan, sections 4 and 8)
+- [ ] A clean note list of Rokudan, all six sections, from the [koto book of 1888](https://dl.ndl.go.jp/info:ndljp/pid/857651), the first in staff notation. The first section is in the game, read from recordings (plan, section 3)
 - [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
-- [x] Quick notes on neighbouring strings are short slides, and a slide runs on into a tremolo, a long note or another slide without lifting the finger. For all songs, also the solo Sakura and 織姫 when they come
-- [x] A tremolo works anywhere in a song, and on a green blossom that was missed or let go, for a share of the points
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
-- [x] Only really quick notes are glissandi (at most 0.32 s apart); slow eighths, as in Kōjō no Tsuki and Sakura, are taps again. The grace notes of 織姫's Sakura (1-2-3-4, 2-3-4-5) are slides now
-- [x] A slide goes one way only. Where the direction changes, the ribbon ends and the next note or slide needs a new touch
-- [x] Start screen and "Play together" on a phone tidied up: one card and eight tiles, the songs and the room's settings on pages of their own, one red button each
 - [ ] Try the new start screen and room on a real phone: does everything fit above the browser's bars, and is "All songs" found?
-- [x] Without an orange ribbon, a finger that slides onto a string sounds it but does not catch the blossom there
 - [ ] Is 0.32 s the right limit? Just above it lie Mushi no Koe (0.34 s), Furusato (0.36 s), Usagi (0.42 s) and Edo Lullaby (0.43 s), now taps
 - [ ] Try on a phone: is a short slide of two or three strings easy to hit, and does the finger stay down into the next note? A glissando into a tremolo: tried in the browser in the solo Sakura of the test levels, where it comes twice (2 to 12, then 13, and 10-11-12, then 13); no song of the game itself has one yet
-- [x] "Practice slowly" in the pause menu starts the song from the beginning, not from where the player stopped (decided 22 December 2026)
-- [ ] Dual play: a second koto plays the other part, from stored notes. Opens per song at 85% in bloom on Normal. First Hotaru no Hikari as an echo, then Sakura with swapped parts, then a friend's part by link
-- [x] The same keys in songs and in free play: space for harmonics only, ↓ push, ↑ pull, ← scrape, ← → tremolo, the string keys in a row for the slide (no more ↑ ↓ for it). Space may be held from any time on (key table in the plan, section 4)
-- [x] Wrong, early and late taps sound as loud as the tune, on the string that was touched (plan, section 4)
-- [x] A push or pull held before the pluck bends the note from its first moment (plan, section 4)
-- [ ] More techniques, one at a time: pushing before the pluck, exact depth, and vibrato on the pink long notes (see "Vibrato" below)
+- [ ] Duets, the rest: "Swap parts" on the result page, Hotaru no Hikari as an echo, second voices for Sakura and Edo Lullaby (plan, section 8). Built: Kōjō no Tsuki twice, Furusato and Ameagari, and playing together on a big screen
+- [ ] More techniques, one at a time: exact depth. Pushing before the pluck is built in the koto school, vibrato as the long press
 - [ ] Try pushes, pulls and glissandi of one's own on a phone: is one string of help enough for a thumb, does the finger that plucks start a glissando by mistake, and is Good for a note bent without need fair?
-- [x] Touching a string on the right side, but left of where the blossoms are tapped, mutes it, with the sound of the fingertip. Plucked while touched, it sounds as a harmonic, also when no white blossom is coming
 - [ ] White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked, also in free play. Today the touch goes by level (plan, section 3, "Touching the strings opens with its technique")
-- [ ] Check whether muting is needed anywhere: in our songs, the planned pieces, koto lessons and sheet music. Does it come before or after the harmonic there, and what is it called?
-- [ ] If so, muting becomes a technique of its own near the start, right after the slide: seal, card, exercise and a place in a song (plan, section 3)
-- [x] In free play a string is plucked only right of its white ring; on the ring and left of it a touch mutes it, for short notes (staccato). In songs a touch plucks only near the rings, as before
+- [ ] Harmonics: the ring around the white blossom, for the left hand, should not shrink, because the finger may lie there early. Only the ring of the right hand closes (plan, section 4, rule book)
+- [ ] The same string twice: a V on the second blossom when the pick comes back up (スクイ爪), and the softer sound of its back. An arrow towards the player for シャシャテン once a piece has it (plan, section 4, rule book)
+- [ ] Go through the game with the rule book in the plan (section 4): what each level asks for, where the hands go, what the picture shows, what the koto plays
+- [ ] Muting: only when a song uses it (the user, 24 December 2026). Then it needs a seal, a card, an exercise and a sign (plan, section 3)
 - [ ] Try the muting on a phone: do thumbs that pluck far from the rings now mute by mistake? On Easy it starts only when the left hand is the player's (from Usagi on, or after three songs)
-- [x] The border between the two hands: no longer the middle of the screen, but a smooth curve from the upper left corner to the bridge of string 13, with more room to push strings 5 to 8. Strings 1 to 4 are not pushed, so they need no room there
-- [x] One way to play, bend and draw a string on every screen (`docs/strings.js`, `docs/left-show.js`)
-- [x] A slide along the places for harmonics and muting stops every string it crosses
-- [x] Loudness: the notes of the koto, wrong taps and free notes follow the tune and its p and f (`docs/dynamics.js`)
 - [ ] p and f for more songs. Only "Sakura, long" has marks; all others are mf throughout. Kōjō no Tsuki first
 - [ ] Listen on a phone: are the blossoms clearly in front of the koto's own notes now, and are p and f in "Sakura, long" strong enough?
 - [ ] Try on an iPhone with Screen Distance on: does "iPhone Is Too Close" pause the song (`docs/away.js`)? Built from the signs a page may get, not confirmed
 - [ ] Try the curved border on a phone: enough room to push strings 5 to 8, and no harmonic or mute caught by mistake?
-- [ ] Which strings may be pushed and pulled? Not 1 to 4 (the user, 21 December 2026). Beyond string 6 or 7 it is rare and difficult on a real koto. The user looks into it. Today pushes go up to string 10 (`HARD` in `docs/game-core.js`), and "Sakura, long" has one pull on string 11
+- [ ] Pushes on every string (the user, 24 December 2026): remove the limit on strings 1 to 4 (`FIRST` in `docs/left-hand.js`), and let the border between the hands end not in the upper left corner but further right, to leave room for a thumb (`curve` in `docs/left-show.js`). The marks for harmonics on strings 2 and 3 have to move right with it (`mark` in `docs/game-stage.js`; numbers in the plan, section 4)
 - [ ] Does free play sound better than songs on a phone? The user thought so, then doubted it (21 December 2026). Measured on the computer: same engine, same commands, the same ten notes of Sakura at most 1.6 dB apart. A busy phone calculates fewer resonances until the page is loaded again: under 1 dB in every band even at the fewest (60), the last seconds of the ringing up to 2.5 dB softer. Below that it changes to stored notes, where strings no longer ring along. If it comes up again: settings, "Show graphics and sound details", and compare the sound line in a song and in free play. Also to try: a finger left of the rings mutes the string, and in songs that area is wider
-- [x] A long press sways (vibrato), on the pink notes and in free play on any string (`swaying` in `docs/left-hand.js`)
 - [ ] Listen to the vibrato: is it deep enough (60 cents), is five times a second right, and may it start after 0.35 s (0.2 s on pink notes)?
 - [ ] Vibrato: the pink long notes of the right hand are the places for it. New levels put them where a player would let the note sway, not on every note that is long; the songs we have are checked for that too
 - [ ] Own tunings in free play: a menu to save the way the 13 bridges stand under a name, load it again, rename and delete it (plan, section 4)
 - [ ] Skins that belong to a song: while it plays, its koto replaces the one the player chose. Perhaps this is how custom skins are introduced (plan, section 6)
 - [ ] Try on a phone: harmonics with both hands (left rests on the white blossom, right taps the ring). Do the hands hide too much, and is Mushi no Koe with 36 harmonics still playable? (`rest` and `rightHand` in `docs/play.js`)
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
-- [x] Listen to the falling bridge and the dropped pick: liked, and merged with the 3D pick and the test scenes (README, "Test scenes and the 3D pick")
 - [ ] Sound of a loose pick: a little rattle on every pluck
-- [ ] A bridge can fall while tuning, from the fourth scale on: only after two hard knocks into the neighbour, and one tap stands it up where it was. Never in songs (plan, section 4)
-- [ ] Player feedback: Japanese figures that cheer along as the run grows, like in Taiko no Tatsujin, with clouds (plan, section 6). The petal storm is built, with its test scenes "Long runs"; it still has to be tried on a phone
+- [ ] Try the petal storm and the cheering figures on a real phone: does it run smoothly, and do the figures have room above the points? Both are built
 - [x] "Play together": replace the 3D people in the audience, who looked too much like the figures of a well-known game maker. They are now flat figures in the manner of woodblock prints (`docs/together-crowd.js`)
 - [x] "Play together", one player alone: the bridges on the big screen moved in jerks while tuning. They now glide through every place between two messages (`createBridges`). Still to see on a real television: whether the glow on the wood flashes
 - [ ] "Play together": try the new connection with real phones on a busy Wi-Fi. Rebuilt and tried with several players in one browser, with gaps of 5 s, dead lines and a closed room, but not with real devices (24 December 2026)
@@ -102,8 +91,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
   - Open: what happens when the buyer leaves or loses the connection in the middle of a song (finish the song?), and how a phone proves a purchase to the room, as the big screen is the host and there is no server of ours
 - [ ] Special sounds in certain songs at their points of highest tension, for example a roar (plan, section 6)
 - [ ] A gust along a slide that was played well, and a gust that blows the clouds away after a song with 85% in bloom (plan, section 6)
-- [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)
-- [ ] Show and explain the three picks (tsume). The pick flies off as a small prize after a great performance on "Every note", once for each song, never during a song (plan, section 4). The 3D model, the falls and the sounds are there (`tsume.js`, `loose.js`)
+- [ ] Explain the three picks (tsume) to players: which finger, which shape. Built: the 3D model, the falls, the sounds, and the pick that flies off after a great performance
 - [ ] Try a real MIDI keyboard (Chrome, Edge or Firefox on a computer): Settings, "Connect a keyboard". Built and tried with a pretend keyboard only: keys by note or 13 white keys in a row, the bend wheel pushes and pulls, and the rings show note names (`docs/midi.js`). Challenge links do not say "with a MIDI keyboard" yet. Best scores stay shared by computer keyboard, touch screen and MIDI keyboard, though the three are not equally hard (decided 2026-12-20)
 - [ ] Seasons, class page, short video of a performance
 - [ ] "Play together": let the number of different phones help to tell a bar from friends, so that "You play here often!" comes at the right time (`docs/together-where.js`). Today only evenings count: 8 within 31 days.
@@ -123,6 +111,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
   - **Privacy:** the place is told what is counted (evenings, songs, screens; no guests, no names of players) before it enters the code, and the page and the About page say so. Contacts of places that declined are deleted after 6 months (first guess).
   - **Not in this repository, which is public:** the list itself, contacts, agreements, codes and the overview. They belong in a private one. Here only the part of the big screen that takes a code.
   - Tests: end of a month, change of the clocks, longer and paused trials, a screen without internet, two screens with one code.
+- [ ] One set of core mechanics for songs, free play, listening and practice, so that they look and sound the same. Built: strings and the left hand (`docs/strings.js`, `docs/left-show.js`), loudness (`docs/dynamics.js`). Still to check: what else each screen does in its own way
+- [ ] A page that explains the sound engine and the song format: what can a song express, and what not yet? A start is `docs/LEVELS.md`
+- [ ] Make songs feel as alive as real playing: listen again. Measured and built: timing, expression, loudness, vibrato (`docs/README.md`, "Timing in real playing" and after)
 
 ## 3. Final polish
 
@@ -131,6 +122,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 **Graphics**
 - [ ] When an iPhone takes back its graphics memory during a song (tried in the simulator on 24 December 2026 by ending WebKit's graphics process), the sky, the petals and the string labels are gone and the koto can turn black, until the page is loaded again. No event tells the page. Notice it and paint the kept pictures and the koto again
+- [ ] In the version without WebGPU the glow also lies over the bridges and the painted blossoms, so after a slide across all strings the bridges burn out to plain white (seen on 24 December 2026 with `?light=1`; the same with the "embers" colours before). The glow belongs on the wood only (`rim` in `docs/glow-bake.js`)
 - [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
 - [ ] Scenery with more depth, and a scene per season
 - [ ] Better petals, hit effects and end of song

@@ -20,7 +20,7 @@ It covers the game (`play.html`), "About this game" and the 404 page. The koto l
 
 - Text on its ground keeps a contrast of 4.5 or more (`test/access.test.mjs` measures 17 pairs).
 - **Techniques have one colour each, in every scene:** plain note pink (red crest at night), pushed by the left hand gold, pulled by it blue (blossom, tail and hand), harmonic white with a blue heart, scrape violet, tremolo green. Each also has its own shape of tail, so colour is never the only sign.
-- The glow on the wood runs from dark red for low tones to pale yellow for high ones ("embers", on trial).
+- The glow on the wood is colourful, from low to high tones: red, orange, pink, violet, pale yellow. Pink and violet belong to the cherry blossoms. (Decided on 24 December 2026, after a trial of five days with "embers", dark red to pale yellow.)
 - A scene brings its own sky, but never changes the colours of menus, plates or techniques.
 
 ## Type
