@@ -1,6 +1,6 @@
 # Songs of the game for an ensemble
 
-Written on 24 December 2026. The notes are in `ensembles.mjs`, the pages to read are `edo-ensemble.html`, `toryanse-ensemble.html` and `soran-ensemble.html`. First drafts: nobody has judged them by ear yet.
+Written on 24 December 2026. The notes are in `docs/ensembles.js`, the pages to read are `edo-ensemble.html`, `toryanse-ensemble.html` and `soran-ensemble.html`. After the first drafts were heard the user asked for them to be refined and put into the game; what changed is at the end.
 
 ## Who plays
 - **Koto 1** is the player, on Easy, Normal and Every note. It has the whole tune, on the tuning of the game's own version (`check.mjs` compares them note for note).
@@ -39,7 +39,20 @@ And from what we know of *sankyoku*: all follow one tune, not in step. The shami
 - The left hand of koto 1 presses only strings 5 to 10.
 
 ## Loudness
-Set by measuring, for each piece: shamisen and flute 2 to 5 dB under koto 1, and the flute about level with it where it leads. The seats in `docs/band.js` alone would have put the flute 14 dB above koto 1 in the lullaby. `node scores/band.mjs edo-ensemble out.wav only=shakuhachi loud` shows it.
+Set by measuring, for each piece: shamisen and flute 2 to 8 dB under koto 1, and the flute about level with it where it leads. The seats in `docs/band.js` alone would have put the flute far above koto 1 in the lullaby. `node scores/band.mjs edo-ensemble out.wav only=shakuhachi loud` shows it. Koto 2 is softer still: that is the game's rule for every duet (`shade` in `docs/dynamics.js`).
 
-## Into the game
-Not done. A piece can move to `docs/duets.js` as it is (`piece` there reads `players` and `band`). It then needs a place, a number for links, its words in six languages and a card, like the others. "Play together" and the iPhone app do not know the band yet, so there shakuhachi and shamisen would be missing.
+## What the second round changed
+| | First draft | Now |
+|---|---|---|
+| Notes of koto 1 shaped by the left hand (pulls, touches, sways, pushes): Edo / Tōryanse / Sōran | 11 / 8 / 2 | 22 / 28 / 25 |
+| Koto 2 and shamisen on the same pitch, of the moments they share | 14 / 39 / 50 % | 11 / 5 / 4 % |
+| Flute and koto 1 on the same pitch, of the moments they share | 13 / 34 / 63 % | 11 / 14 / 8 % |
+
+- **Left hand:** people shape far more notes than the first drafts did. Pulls (B♭ to A, F to E) and touches stand where the scale has half steps; Sōran Bushi has none, so there it is touches and swells of a whole tone.
+- **Koto 2** moves above the shamisen wherever the shamisen has the low tune, in thirds, fourths and sixths with koto 1.
+- **The flute** no longer sings along. It comes in late, slides and answers, and in Sōran Bushi has a line of its own above the refrain.
+- **The shamisen** has strokes of its own: falling half steps plucked by the left hand (hajiki), slides, and a drum in the lullaby that varies.
+- **A mistake put right:** the mark for a soft part holds until the next mark, so the whole lullaby and nearly all of Tōryanse were played softly.
+
+## In the game
+On the paths of Edo and Hokkaidō, after the songs that are there, each opened by the one before it. "Play together" and the iPhone app do not know the band yet: there the pieces are duets, without shakuhachi and shamisen.

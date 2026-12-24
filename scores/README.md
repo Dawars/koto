@@ -14,7 +14,7 @@ Our own arrangements of old tunes, as later, harder levels of the koto game. Kot
 The tunes of Taki and Okano are the ones `docs/game-core.js` already has. Every other note was written here, from the bare tune or from nothing. No arrangement, recording or sheet music of anyone else was looked at or used.
 
 ## For an ensemble
-Three songs of the game for koto 1 (the player), koto 2 (a second player, or the accompaniment), shakuhachi and shamisen (always accompaniment). They are scores only, in `ensembles.mjs`; the game does not load them. `ensembles.md` says how they are laid out and why.
+Three songs of the game for koto 1 (the player), koto 2 (a second player, or the accompaniment), shakuhachi and shamisen (always accompaniment). They are in the game, in `docs/ensembles.js`. `ensembles.md` says how they are laid out and why.
 
 | Piece | Length | Tune | Picture |
 |---|---|---|---|

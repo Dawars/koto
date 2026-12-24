@@ -151,6 +151,9 @@ const JA = {
   'song.tetsudo.title': '鉄道唱歌', 'song.tetsudo.by': '多 梅稚（おおの うめわか）作曲、1900年', 'song.tetsudo.about': '汽車の歌。メロディーの下を、蒸気機関車が走ります。',
   'song.soran.title': 'ソーラン節', 'song.soran.by': '北海道民謡', 'song.soran.about': 'ニシン漁の網を引く歌。散らし爪は綱をぐいっと引くところ、トレモロは掛け声です。',
   'song.kojo.title': '荒城の月', 'song.kojo.by': '瀧 廉太郎 作曲、1901年', 'song.kojo.about': '荒れた城を照らす月。昔のメロディーに、このゲームのための箏の伴奏をつけました。',
+  'song.edo-ensemble.title': '江戸の子守唄（四人で）', 'song.edo-ensemble.by': '日本古謡、このゲームのための編曲', 'song.edo-ensemble.about': '里のみやげは、でんでん太鼓と笛。三味線と尺八がその音を鳴らします。',
+  'song.toryanse-ensemble.title': '通りゃんせ（四人で）', 'song.toryanse-ensemble.by': 'わらべうた、このゲームのための編曲', 'song.toryanse-ensemble.about': '門の前で、尺八が母親のかわりにたずね、三味線が門番のかわりに答えます。あなたは物語のすべてを弾きます。',
+  'song.soran-ensemble.title': 'ソーラン節（四人で）', 'song.soran-ensemble.by': '北海道民謡、このゲームのための編曲', 'song.soran-ensemble.about': 'あなたが歌い手です。三味線と二面目の箏がかけ声で答え、尺八は海の風になります。',
   'song.imayo.title': '越天楽今様', 'song.imayo.by': '古い雅楽の旋律、このゲームのために編曲', 'song.imayo.about': '尺八といっしょに弾きます。途中で尺八がメロディーを受けもち、あなたは伴奏にまわります。',
   'song.kojo-duo.title': '荒城の月（二面の箏）', 'song.kojo-duo.by': '瀧 廉太郎 作曲、1901年、このゲームのための編曲', 'song.kojo-duo.about': '六つの部分からなる演奏会用の曲。もう一面の箏がいっしょに弾きます。',      // duets.js
   'song.kojo-night.title': '荒城の月（夜）', 'song.kojo-night.by': '瀧 廉太郎 作曲、1901年、このゲームのための編曲', 'song.kojo-night.about': '荒れた城の一夜を、二面の箏で。メロディーがすべてそろうのは最後です。',

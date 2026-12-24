@@ -209,7 +209,7 @@ export default {
    ],
    "toys": [
     "The toys",
-    "The tune again, the second line an octave higher. Shamisen: two quick strokes and one, like the drum with two beads on strings. Flute: short calls, then a line of its own."
+    "The tune again, the second line an octave higher. Shamisen: two quick strokes and one, like the drum with two beads on strings, not the same in every bar. Flute: short calls, then a line of its own."
    ],
    "asleep": [
     "Asleep",
@@ -232,7 +232,7 @@ export default {
    ],
    "path": [
     "The path",
-    "Light steps upwards, the kotos in thirds. Then half steps, low and slow; one bar is silent but for a knock."
+    "Light steps upwards, the kotos in thirds. Then sighs of a half step, low and slow; one bar is silent but for a knock."
    ],
    "back": [
     "The way back",
@@ -263,7 +263,7 @@ export default {
    ],
    "all": [
     "The second load",
-    "Faster. The song in octaves, the shamisen follows it an octave lower, the flute sings the refrain with everybody."
+    "Faster. The song in octaves, the shamisen follows it an octave lower, koto 2 plays above both, and the flute has a line of its own over the refrain."
    ],
    "catch": [
     "The catch",
