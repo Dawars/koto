@@ -130,7 +130,7 @@ So: tunes of a few neighbouring notes, then Sakura and the half-step scales, the
 
 Kagome Kagome is the easiest tune we have, and it stands late today.
 
-*How adults are taught* (24 December 2026). The books above were mostly made for schools. An adult's first months look different: a few real pieces instead of many small tunes. One adult pupil's first four months, from the user:
+*How adults are taught* (24 December 2026). The books above were mostly made for schools. An adult's first months look different: a few real pieces instead of many small tunes. One adult pupil's first four months, from the user. This pupil had played another instrument for years, so it is a fast pace:
 
 | Order | Piece | What it is | What it asks for |
 |---|---|---|---|
@@ -156,28 +156,112 @@ Other sources agree in part [S]:
 
 The pupil plays something simple that keeps moving, over all 13 strings. The other koto plays nearly twice as many notes. Together it sounds like a real concert piece, in the second month. Our Easy versions do the opposite: few notes with long gaps. That is easy too, but it does not sound like much.
 
-**So round 1 gets four big pieces, and small tunes between them that prepare the next one** [J]. Miyagi's book has the same change of exercise and piece.
+*Is that the normal pace?* Probably not.
 
-| Step | Piece | Scale | New | What the teacher plays |
+- **Hanaikada** is grade 1 of 10 at a [koto school in Australia](https://satsukikoto.com.au/the-koto-music-institute-of-australia/grade-test-en/) (read as a search extract, the page was down again). The blog above calls both parts something between beginner and intermediate, and the back-strokes the hard spot [S]. So it belongs to the first or second year, not to the first months [J].
+- **Itoguruma:** no source gives its level. From the sheet, the pupil's part is simple and the speed (132 beats a minute) is what makes it hard [C]. Slowly it fits the first months [J].
+- **Neither stands in the lists of the classical teachers** we found. They belong to the modern repertoire, which schools and clubs choose themselves.
+
+*What comes in which year?* No source we found gives years for the beginning. What there is:
+
+| Stage | Koto pieces in a [Tokyo teacher's list](https://shamisen.info/instrument/practice-list/), "for reference" [S] | Of these by Miyagi |
+|---|---|---|
+| First lessons | Himematsu, Shiki no hana, Kadomatsu, Sakura | The small pieces |
+| First diploma | **Rokudan**, Chidori no Kyoku | |
+| Second | **Hachidan, Midare** | Three Games, Kinuta, Sakura Variations, Haru no otozure, Fūrin and Senkō hanabi |
+| Third | Mostly pieces with song | Karaginuta, Isuzugawa, Matsuri no taiko |
+| Fourth | | Haru no Umi, Seoto, Tegoto, Sarashi-fū Tegoto, London, Counting-song Variations |
+| Hardest | **Godan Ginuta**, Akikaze no Kyoku | |
+
+- **After the diplomas there are times.** The [exams of the Tōdō association](https://todo-ongakukai.jp/wp/wp-content/uploads/77d38e805937367d084842e70700d38c.pdf) come after the third diploma. They ask for Rokudan, half a year later at the earliest Hachidan, half a year later Midare, and then at least a year for each step. Godan Ginuta belongs to the last one [S].
+- **One teacher writes** that after one to two years pupils have the basics and simple pieces [S, from a search summary, the page is gone].
+
+**Rounds with a showcase.** Decided on 24 December 2026 (the user):
+
+- **One after the other.** Round 1 is a straight line: the basic songs open on Easy, one by one.
+- **Every round ends with a showcase piece.** The songs and exercises before it introduce and practise its techniques.
+- **The next round has another showcase.** It starts with the easy version of it and builds up to the final form, technique by technique. The practice songs match it by theme or by scale.
+- **A taste of later.** For a few seconds the player hears how the piece will sound in its final form.
+- **The map opens later,** when there is enough music that belongs to each region.
+
+The rest of this part is my proposal [J].
+
+| Round | Theme | Showcase | New techniques | Practice pieces |
 |---|---|---|---|---|
-| **1** | **Sakura,** alone, then at once with the teacher | Hirajōshi | Tap, long note, slide | The second time a second voice |
-| **2** | **The wheel** (new, our own) | The same | A steady flow on neighbouring strings | Twice as many notes, the turning of the wheel |
-| 2a | Kagome Kagome | Nogijōshi, four strings change | Leading: the tune is yours | A low answer |
-| 2b | Tetsudō Shōka | The same | Larger steps | The wheels of the train |
-| 2c | Usagi | Miyako-bushi | The first push | Holds the low note under it |
-| 2d | Edo Lullaby | The same | Long notes and pushes | Answers in the rests |
-| **3** | **Ameagari,** our own concert duet, on Easy | Hirajōshi with two strings changed | Two equal parts. The same string twice, with the back-stroke | The second koto it has already |
-| **4** | **"Sakura, long",** alone, on Easy | Hirajōshi | The tune from step 1, grown up | Nothing. The end of the round |
+| **1** | Spring | Sakura for two | Tap, long note, slide, push | Kagome, Tetsudō Shōka, Usagi, Edo Lullaby, the wheel |
+| **2** | Autumn night | Kōjō no Tsuki, Normal, with the teacher | Two strings together, harmonic | Edo Lullaby, Usagi and Mushi no Koe on Normal |
+| **3** | After the rain | Ameagari, Normal | Pull, tremolo, and the back-stroke | Sakura and "Sakura, long" on Normal |
+| **4** | The sea | Haru no Umi, once we have it. Until then Sōran Bushi | Scrape | Tetsudō Shōka, Tōryanse and Sōran Bushi on Normal |
+| **5** | Your choice | Kōjō no Tsuki at night, "Sakura, storm" later | Tremolo with two fingers | Everything on Every note |
 
-About twelve minutes of music, with the wheel at a minute and a half. Hotaru no Hikari moves to round 2.
+Checked in the game's files: each version needs only techniques from its own round or an earlier one [C].
 
-- **No question about age.** Nobody is asked whether they are a child. Rhymes for small children, such as Tako tako agare, are not on the path. Kagome and Usagi stay because they are short, well known in Japan and sound good with a second koto.
-- **Small tunes can be skipped.** Whoever plays a big piece through has done the small ones before it too. Before 2c the push still needs its short exercise.
-- **The four pieces of the pupil's path stay out of the game.** Itoguruma, Hanaikada and the solo Sakura are protected. We take what they teach, not a single note.
+*Round 1, next to real lessons:*
 
-*The wheel, what it needs* (to be written by us) [J]:
+| | In real lessons | Piece there | May we? | In our round 1, on Easy | What the teacher plays | Ready? |
+|---|---|---|---|---|---|---|
+| 1 | Thumb, first tune | Sakura | Yes | **Sakura,** alone (the tutorial) | Nothing | Yes |
+| 2 | Tunes of a few neighbouring notes | Tulip, children's rhymes | Tulip no | **Kagome Kagome:** three strings side by side | The tune along, then a low answer | Tune yes |
+| 3 | An even flow | Itoguruma | No | **Tetsudō Shōka,** the railway song | The wheels of the train: the 126 notes that the koto plays by itself today | Tune yes |
+| 4 | The first push | Tulip | No | **Usagi** | Holds the low note under it | Tune yes |
+| 5 | Pushes and long notes | Edo Lullaby | Yes | **Edo Lullaby** | Answers in the rests | Tune yes |
+| 6 | Flow over the whole koto | Itoguruma | No | **The wheel,** our own | Twice as many notes, never stops | To be composed |
+| **7** | Playing for two, "Sakura, the difficult version" | Hanaikada, solo Sakura | No | **Showcase: Sakura for two** | A second voice of its own | Second voice missing |
 
-1. About 90 seconds, in Hirajōshi, so nothing has to be tuned after Sakura.
+- **About five minutes of music,** six and a half with the wheel. Three tunings: Hirajōshi, Nogijōshi, Miyako-bushi, and back to Hirajōshi for the end.
+- **Hanaikada's place is round 3,** as Ameagari. The solo Sakura's place is "Sakura, long", and one day Miyagi's Sakura Variations.
+- **The taste of later:** after the tutorial eight seconds of "Sakura for two". After each practice piece five seconds of the same song in its last form. The game can do that already: `opening` plays the line everybody knows of any song at any level [C].
+
+*Round 2, the autumn night.* Moon, insects, a ruined castle. Usagi and Kōjō no Tsuki have a night scene already; Mushi no Koe and Edo Lullaby still show the cherry blossoms [C].
+
+| | Piece | New | Length |
+|---|---|---|---|
+| 1 | Ten seconds of Kōjō no Tsuki as it will be | | |
+| 2 | **Kōjō no Tsuki,** Easy: the bare tune | The largest tuning: all 13 strings | 92 s |
+| 3 | Exercise, then Edo Lullaby and Usagi on Normal | Two strings together | 52 and 29 s |
+| 4 | Exercise, then Mushi no Koe on Easy and on Normal, full of bells | Harmonic | 64 and 55 s |
+| **5** | **Showcase: Kōjō no Tsuki,** Normal, with the teacher's second koto | Everything together | 80 s |
+
+- **It fits exactly:** on Normal this piece needs pairs and harmonics and nothing else that is new [C].
+- **The same piece can grow in between.** The game can switch harmonics, tremolos and scrapes on one at a time (`chart` in `game-core.js`) [C]. So after step 3 the player could already hear it with pairs.
+- **The other route goes by scale:** round 3 stays in Hirajōshi. Ameagari is only two strings away from Sakura [C].
+
+**After the tutorial, one question about music.** Decided on 24 December 2026 (the user): the game asks whether the player has played an instrument, and whether the harder parts should open at once. Whoever says yes still has to finish the technique pieces with their exercises. My proposal [J]:
+
+| Question | Answers |
+|---|---|
+| Have you played an instrument before? | No, this is new. A little. Yes, for years |
+| Only after "Yes": Open the harder versions now? Every technique still starts with its own short lesson | Open them now. One step at a time |
+
+- **What opens:** every song on Normal, and the wheel right after the tutorial. A version that needs a technique opens once that technique is learned.
+- **What stays:** one exercise and one practice piece for each technique: Usagi for the push, Edo Lullaby on Normal for pairs, Mushi no Koe for the harmonic, Sakura on Normal for the pull, "Sakura, long" for the tremolo, Sōran Bushi for the scrape.
+- **What can be skipped:** the Easy versions.
+- **"A little"** starts like "No". When all of round 1 went well, the game offers the faster way.
+- **It can be changed** later in the settings. Nobody is asked for their age.
+
+*Who wrote the three protected pieces?*
+
+| Piece | By | Protected |
+|---|---|---|
+| Itoguruma | Satō Yoshihisa, [born in 1949](https://www.youtube.com/watch?v=POAz-jlieZ4) [S, from a search summary], runs a video channel | Until 70 years after death: not before the end of 2096 |
+| Hanaikada | Sawai Tadao, 1937 to 1997 | Until the end of 2067 in Japan and the EU |
+| Sakura for solo koto | The tune is old and free. The arrangement is by Ōhira Terumi, who [still publishes](https://onlineshop.mother-earth-publishing.com/items/156018570) | The arrangement: not before the end of 2096 |
+
+We take what they teach, not a single note.
+
+**Instead of Itoguruma: is there something ready?** Not quite [C].
+
+| Way | For | Against |
+|---|---|---|
+| **Tetsudō Shōka with the train as second koto** | In the game now. 76% of the steps are small, 38% of the patterns come back, and the koto's own 126 notes make 2.4 a second | Five strings, 53 seconds, one note a second: calmer |
+| **A wheel of our own** | Exactly what is needed. Silk spinners really sang at work: there are [reeling songs from Okaya](https://note.com/cute_auk833/n/nd79b6543b77f) in the Alps and [from Amami](https://kudadon.amamin.jp/e182231.html) in the south, and one of these tunes could be its heart | Has to be composed, and the tune checked |
+| **Miyagi's Tanima no suisha,** the water wheel in the valley | Allowed since the decision below | For koto and shakuhachi. We have no notes and do not know how hard it is |
+
+My choice: Tetsudō Shōka now, our own wheel next.
+
+*The wheel, what it needs* (to be written by us, once the user says so) [J]:
+
+1. About 90 seconds, in Hirajōshi, the scale of Sakura.
 2. The player: about two notes a second at full speed, nine of ten steps to the next string, no push, one string at a time.
 3. Three parts: a pattern on three strings; the same pattern wandering up and down the whole koto; both together, a little faster.
 4. The teacher: a running pattern of about four notes a second that never stops, soft and low.
@@ -186,8 +270,8 @@ About twelve minutes of music, with the wheel at a minute and a half. Hotaru no 
 *Inside one tune:*
 
 1. **The teacher plays one phrase,** the player listens. Once, about five seconds, and a tap skips it.
-2. **First time through, in the small tunes: together.** Both play the same tune. The teacher is a little softer and gives the beat.
-3. **Second time through: in two parts.** The teacher goes over to the second part, the player keeps the tune. Kagome played twice is still under a minute.
+2. **First time through and second time through:** once both play the tune, once the teacher plays the second part. Kagome played twice is still under a minute. **Which one first is to be decided** (the user). Real lessons begin together: the teacher plays the pupil's part along, and the second koto comes when the pupil knows the tune (Halliwell, page 32) [S]. In the school visit above the pupils first played alone, and the second koto came at the end. My choice is the tune together first, but it should be heard: build both for Kagome Kagome and compare.
+3. **The teacher is a little softer** and gives the beat.
 4. **When the player gets lost,** after three missed blossoms, the teacher joins the tune again until three are caught. No word of blame, no points lost beyond the missed ones.
 
 *What changes from round to round:*
@@ -195,13 +279,13 @@ About twelve minutes of music, with the wheel at a minute and a half. Hotaru no 
 | Round | The player | The teacher |
 |---|---|---|
 | 1 | The bare tune | Plays the tune along, then a simple second part. Helps when needed |
-| 2 | Adds the second string to the tune, taken over from the teacher | Goes straight to the second part |
-| 3 and 4 | Adds harmonics, scrapes, pulls, tremolos | Plays a richer part, no longer helps |
+| 2 | Adds the second string to the tune, taken over from the teacher, and the first harmonics | Goes straight to the second part |
+| 3 and 4 | Adds pulls, tremolos and scrapes | Plays a richer part, no longer helps |
 | 5 | Has every note | Rests: the tune alone, or "Swap parts" and the player accompanies |
 
 *How to build it, smallest step first:*
 
-1. **Give the notes that the koto plays by itself on Easy to a second koto,** beside the player's, for the tunes of round 1. The second koto exists since the duets [C]. Hotaru no Hikari has 43 such notes, Tetsudō Shōka 126. That needs no new music.
+1. **Give the notes that the koto plays by itself on Easy to a second koto,** beside the player's, for the tunes of round 1. The second koto exists since the duets [C]. Tetsudō Shōka has 126 such notes, so it comes first. That needs no new music.
 2. **Write short second parts** where there is too little: Sakura has 11 such notes, Edo Lullaby 10, Kagome 19, Usagi 20 [C].
 3. **The listening phrase, the tune played along, and the help.**
 4. **New tunes** from the list below.
@@ -227,14 +311,57 @@ To be tried: whether a phone calculates two kotos and the player's touch without
 | **Check first** | The frogs' round (Kaeru no gasshō) | German tune, no composer found. The Japanese words are protected | 0 | A round with the teacher |
 | **Check first** | Chatsumi, Etenraku imayō | School song without a named author; old court tune | 1 each | Round 2 |
 | **Check first** | Takeda and Itsuki lullabies | Folk songs with a painful history; the known versions may be arrangements | 1 each | Later, with care |
-| **Not in the USA yet** | Ureshii hinamatsuri | Kawamura Kōyō, [1946](https://ja.wikipedia.org/wiki/河村光陽), from 1936. Free in Japan and the EU, in the USA probably from 2032 [calculated] | 1 | Later |
-| **Check first** | Tanabata-sama | Shimofusa Kan'ichi, [1962](https://ja.wikipedia.org/wiki/下総皖一): free in Japan, so probably in the EU too (see "Miyagi's works" below), surely from 2033. The year of print decides for the USA | 1 | Later |
-| **Check first** | Aka tombo | Yamada Kōsaku, [1965](https://ja.wikipedia.org/wiki/山田耕筰): the same, surely from 2036 | 1 | Later |
-| **Not in the USA** | **Maritsuki** | Miyagi Michio, written in [1943](https://hishidakoto.com/1834/): in the USA protected until at least the end of 2038. See "Miyagi's works" below | | In the game since 21 December 2026 |
+| **Yes** | Ureshii hinamatsuri | Kawamura Kōyō, [1946](https://ja.wikipedia.org/wiki/河村光陽), from 1936. Free in Japan and the EU, in the USA probably from 2032 [calculated] | 1 | Later |
+| **Yes** | Tanabata-sama | Shimofusa Kan'ichi, [1962](https://ja.wikipedia.org/wiki/下総皖一): free in Japan, so by the EU's rule there too, and without any doubt from 2033 | 1 | Round 1 or 2 |
+| **Yes** | Aka tombo | Yamada Kōsaku, [1965](https://ja.wikipedia.org/wiki/山田耕筰): the same, without any doubt from 2036 | 1 | Round 2, an autumn evening |
+| **Yes** | **Maritsuki** | Miyagi Michio, written in [1943](https://hishidakoto.com/1834/): free in Japan and the EU, in the USA not before 2039. See "Miyagi's works" below | | In the game since 21 December 2026 |
 | **No** | Tulip, Umi | Inoue Takeshi, 1974 | 2, 1 | |
 | **No** | Itoguruma, Hanaikada, the solo Sakura, Sandan no Shirabe, Tsuchi Ningyō, the teacher's duets by Yoshizaki, pop, film and anime | Modern. Sawai Tadao died in 1997: until the end of 2067 | | Models for our own pieces |
 
 "Books" counts the four song books above. Where no source is linked, "old" and "children's rhyme" are common knowledge and still need a source before a tune goes in, and so does its first print. The years of the songs by Kusakawa, Nakayama, Hirota and Motoori matter for the USA: anything printed before 1931 is free there. Nanatsu no ko is from 1921 and [Akai kutsu from 1922](https://www.asahi-net.or.jp/~cp7t-mrt/music/syouka05/akaikutu.html) [S]; the others were not found.
+
+**Three routes for later** (ideas of the user, 24 December 2026; what follows is my evaluation [J]).
+
+*1. The classical route, with Rokudan.* Yes: there is a real ladder, all of it is free everywhere, and it needs no singing.
+
+| Stop | Piece | Why here |
+|---|---|---|
+| 1 | Himematsu | The first piece of the [koto book of 1888](https://www.ndl.go.jp/kaleido/entry/24/3.html), which was used by beginners [S] |
+| 2 | Rokudan, first section, then all six | First exam piece. Each section is a little faster |
+| 3 | Hachidan | Second exam piece |
+| 4 | Midare | Third exam piece, the free one |
+| 5 | Akikaze no Kyoku, only the prelude | Six sections that fit those of Rokudan: two players at once |
+| 6 | Chidori no Kyoku, only the parts without song | Waves and plovers, 1855 |
+| 7 | Godan Ginuta | Two equal kotos, quotes Rokudan, near the top of every list |
+
+- **On the map** it is a trail of its own, the road the music really took: northern Kyūshū, where temple and samurai koto began; Edo, where Yatsuhashi learned it; Kyoto, with Rokudan, Hachidan, Midare, Akikaze and Godan Ginuta; Nagoya, home of Chidori no Kyoku. Okinawa could join, because it has an old Rokudan of its own (our history notes) [S].
+- **Where the notes come from:** the book of 1888 has Rokudan in staff notation and is [digitised by Japan's National Library](https://dl.ndl.go.jp/info:ndljp/pid/857651) [S]. That is the clean, free source we were missing. The others need an old print too.
+- **When:** the first section stands in the game. The trail opens after round 3, when pushes, pairs and pulls are known.
+
+*2. A Miyagi route.* A good route of its own: one name, a life story and pieces for every level. The order follows the teacher's list above.
+
+| Stop | Piece | For |
+|---|---|---|
+| 1 | Three Games: Maritsuki, Kakurenbo, Kisha gokko | Solo |
+| 2 | Fūrin (wind chimes) and Senkō hanabi (sparklers) | Solo |
+| 3 | Haru no otozure | Koto and flute, or two kotos |
+| 4 | Kinuta | Two kotos |
+| 5 | Sakura Variations | Two kotos and bass koto |
+| 6 | Matsuri no taiko | Solo |
+| 7 | Haru no Umi | Koto and flute, or two kotos |
+| 8 | Tegoto, Sarashi-fū Tegoto or Seoto | Solo or duet, very hard |
+
+- **On the map:** the stations of a life. Kobe, where Miyagi was born; Tokyo; the Inland Sea, whose voyage in 1917 led to Haru no Umi (our history notes) [S].
+- **Later: yes.** We have the notes of one page only, Maritsuki. Eight pieces from old prints or by ear are months of work for people.
+- **Paid: possible, but not decided by us alone.** Free music may be sold, and what we would sell is our own work: the levels, the second koto, the teaching. Three things stand against it today: there is no way to pay, a public repository cannot hold paid content, and in the USA stops 1, 2, 6 and most of 8 are still protected, so there it could not be sold.
+- **My advice:** build Haru no Umi and Kinuta for everybody first, as showcases. Decide about paying when the route exists. Before selling anything under this name, write to the [Miyagi association](https://miyagikai.gr.jp/).
+
+*3. Pieces for three and more kotos.* As a performance only in "Play together". In solo a player can practise koto 1, 2, 3 and so on, and the others play along.
+
+- **Why it is good:** nobody has to learn a part in front of friends, and a part learned alone is a reason to meet. Practising alone gives petals for the part, the showcase itself only happens together.
+- **What it needs:** today "Play together" knows two parts; from the third player on they are doubled [C]. A piece needs a list of parts instead. On a phone the other kotos should come from stored notes, so that three kotos do not have to be calculated.
+- **The first piece can be Rokudan.** Its sections two to six have the same length, and players have always [played different ones at the same time](https://www.ndl.go.jp/kaleido/entry/24/1.html) [S]. That makes a piece for up to five from one piece.
+- **After that:** Miyagi's Fubuki no hana for four kotos, the Sakura Variations for two kotos and bass koto, and our own songs set for three.
 
 **First choice** [J]: Haru no Ogawa, Momiji and the counting song for round 2, Hana for round 3. Hotaru koi, as an echo with the teacher, is a small extra.
 
@@ -246,7 +373,9 @@ To be tried: whether a phone calculates two kotos and the player's touch without
 | EU | Protection of a foreign work ends when it [ends in its own country](https://www.legislation.gov.uk/eudr/2006/116/article/7) [S]. Some countries may have older exceptions | Probably 1 January 2007, surely **1 January 2027**, everything |
 | USA | 95 years after the first print, whatever the year of death. Everything [printed before 1931](https://guides.library.cornell.edu/copyright/publicdomain) is free [S] | **1 January 2027** also what was first printed in 1931 |
 
-**The USA is the narrow gate,** and the game cannot leave it out: the site and the repository lie with GitHub. So the year of the first print decides. A record is not a print there, as far as I know.
+**Decided on 24 December 2026 (the user): music that is free in Japan and in the EU may be used, Miyagi's included.** So Maritsuki stays, and every piece in the three lists below is open to us.
+
+**What remains is the USA:** the site and the repository lie with GitHub. If somebody complains there about a piece from the third list, it could be taken down. The year of the first print decides; a record is not a print there, as far as I know.
 
 *Free everywhere from 1 January 2027* [S]. Both were in print by September 1931, according to our own notes:
 
@@ -269,7 +398,7 @@ To be tried: whether a phone calculates two kotos and the player's touch without
 | Fubuki no hana, flowers in the snowstorm | 1919 | Four kotos | "Play together" |
 | Karaginuta | [1913](https://ja.wikipedia.org/wiki/唐砧) | Two kotos, two shamisen | |
 
-*Not yet, because of the USA.* The years are the earliest possible:
+*Free in Japan and the EU, not in the USA.* The years are the earliest possible:
 
 | Piece | Written | Free in the USA from |
 |---|---|---|
@@ -290,12 +419,12 @@ To be tried: whether a phone calculates two kotos and the player's touch without
 **One path for each region of Japan.** Decided on 20 December 2026: the regions are separate paths, and inside a region each song is harder than the one before. This replaced the one long path in six groups by technique. Built the same day: the map is in the game [C].
 
 1. **The start** is the same for everybody. Today: Sakura, Hotaru no Hikari and Usagi, all on Easy (from 24 December 2026 on it is to become "Learning with a teacher", above). They bring the first three scales, long notes, the slide and the push. After them the left hand belongs to the player.
-2. **Then the map opens.** All regions are open at once, and the player picks one. Inside a region a stop opens when the one before it was played. Whoever is stuck goes on in another region.
+2. **Then the map opens** (today; since 24 December 2026 the plan is a straight line of rounds, and the map opens later). All regions are open at once, and the player picks one. Inside a region a stop opens when the one before it was played. Whoever is stuck goes on in another region.
 3. **"Next" stays in the region.** At its end it offers the region with the easiest open stop of this round.
 
-**Rounds: the whole map, again and again.** Decided on 20 December 2026: the player goes through all regions once with a small set of techniques. When every open song in every region is played, the next techniques unlock, and the player goes through the regions again with them. The player's words: complete "all songs across all regions that are unlocked", then "goes through all regions again to play with more techniques". The map stays as it is; the rounds change what opens when. Until this is built, a harder level opens as soon as the one below it was passed [C].
+**Rounds: the whole map, again and again.** (Replaced on 24 December 2026 by "Rounds with a showcase" above; kept because the rules below still help.) Decided on 20 December 2026: the player goes through all regions once with a small set of techniques. When every open song in every region is played, the next techniques unlock, and the player goes through the regions again with them. The player's words: complete "all songs across all regions that are unlocked", then "goes through all regions again to play with more techniques". The map stays as it is; the rounds change what opens when. Until this is built, a harder level opens as soon as the one below it was passed [C].
 
-Each version of a song belongs to the first round that has all its techniques. Sorted that way, the 42 versions in the game on 20 December 2026 gave this [C]. There are 20 songs now; the newer table is under "One order for all three":
+Each version of a song belongs to the first round that has all its techniques. Sorted that way, the 42 versions in the game on 20 December 2026 gave this [C]. There are 20 songs now; since 24 December 2026 "Rounds with a showcase" (above) replaces this order:
 
 | Round | New techniques | Songs | Music, in minutes | Songs to play |
 |---|---|---|---|---|
@@ -314,7 +443,7 @@ Later techniques, such as the push before the pluck and vibrato, become rounds o
 - **It is young, like the harmonic.** Our koto notes know it as スタッカート (staccato): touch the string halfway between the bridge and the right end, and it stops. Miyagi Michio brought it into koto music from Western music around 1920; the first dated piece is Ochiba no odori, 1921 [S]. Classical pieces and folk songs let the strings ring.
 - **It is the same touch as the harmonic,** at the same place. Before the pluck it gives the harmonic, after the pluck it stops the string [S].
 - **None of our songs asks for it** [C].
-- **My proposal:** no seal and no round for it. The touch opens with the harmonic in round 3, and the card for the harmonic gets one sentence: "Touch a ringing string there, and it stops." It becomes a technique once a piece from the 1920s or later needs it [J].
+- **My proposal:** no seal and no round for it. The touch opens with the harmonic in round 2, and the card for the harmonic gets one sentence: "Touch a ringing string there, and it stops." It becomes a technique once a piece from the 1920s or later needs it [J].
 
 The questions as they stood:
 
@@ -362,29 +491,16 @@ The songs in the game, by scale [C]:
 - **Less tuning in between.** The koto is already in the right scale for the next song of the group, so the big tuning belongs to the start of a group.
 - **What else moves with it:** the shared start, the rounds above, and the steps of tuning in section 5, which count scales.
 
-**One order for all three** (a proposal of 24 December 2026 [J], not decided; round 1 follows "Learning with a teacher" above, which is decided). Three decisions stand side by side: a path for each region, techniques in rounds, and songs grouped by scale. Taken one by one they clash. With 20 songs, round 1 alone would be 20 songs and 27 minutes with all nine scales [C], which is the constant change of scales that the third decision wants to avoid. They fit when each one has a single job:
+**What this changes** (24 December 2026). Three decisions stood side by side: a path for each region, techniques in rounds, and songs grouped by scale. With "Rounds with a showcase" above, each gets a single job [J]:
 
-- **The round** decides which techniques are asked for. It ends when all its songs are played.
-- **The scale** decides the order inside a round. One group of songs lights up at a time, from easy to hard.
-- **The region** decides where a song stands on the map. It locks nothing.
-- **New scales are spread over the first three rounds.** So each of them brings new songs, and from the second on also a new technique and songs the player knows, with more to do.
-
-| Round | New techniques | New scales | Songs | Minutes | Regions with something to play |
-|---|---|---|---|---|---|
-| **1. With the teacher** | Tap, long note, slide, push | Hirajōshi, Nogijōshi, Miyako-bushi | 8 on Easy: Sakura, the wheel, Kagome, Tetsudō, Usagi, Edo, Ameagari, "Sakura, long" | 12 | All of Japan, Tokyo |
-| **2** | Two strings together | Do re mi, Skip four and seven, Light and shade | 6 on Easy, 3 known ones on Normal | 6 | All but Kyūshū |
-| **3** | Harmonic, scrape | Castle minor, Miyako-bushi from A | 5 on Easy, among them the first section of Rokudan, 6 on Normal | 11 | Tokyo, Kyoto, Centre, Kyūshū, Inland Sea |
-| **4** | Pull, tremolo | None | 2 long pieces on Easy, 11 on Normal | 24 | All but the Inland Sea |
-| **5** | Tremolo with two fingers, and all the notes | None | 20 on Every note | 21 | All seven |
-
-Songs and minutes are counted from the game's files [C]; which scale belongs to which round is my choice.
-
-- **Few pieces before the first new technique.** Rokudan, Maritsuki and the other pieces for two kotos no longer have to be played on Easy first. Round 4 is long; its big pieces could wait for round 5.
-- **The scales with only one tune** come from round 2 on, when a new scale is no longer the main news. So no new song has to be found before this can be built.
-- **Tuning help follows the round,** not the number of scales: everything in round 1, everything with the octave in round 2, only blossoms in round 3, by ear from round 4 on. These are the four stages the game has already (`HELP` in `tuning.js`). Today the ear stage begins with the sixth scale, which would be in round 2.
+- **The round** brings at most two new techniques and ends with its showcase.
+- **Scale or theme** chooses the songs of the round.
+- **The region** is only the place on the map. It opens as a path of its own later, when it has at least three songs that really belong there. Today that is true for Tokyo [C]. What somebody has opened already stays open.
+- **Tuning help follows the round,** not the number of scales: everything in round 1, everything with the octave in round 2, only blossoms in round 3, by ear from round 4 on. These are the four stages the game has already (`HELP` in `tuning.js`).
 - **Bridges can fall** from round 2 on, as today from the fourth scale. Crowded bridges come in round 4.
-- **White rings, harmonic circles and the touch** open in round 3, with the harmonic.
-- **What somebody has opened already stays open.**
+- **White rings, harmonic circles and the touch** open in round 2, with the harmonic.
+
+The five rounds above in this section, sorted by technique, are replaced by this. The passage below on thin rounds stays as a list of regions that lack songs.
 
 **Where the rounds are still thin.** "All regions again" is only true for rounds 1 and 5 today [C]. Round 2 has nothing in the North and in Kyūshū. Round 3 reaches only Tokyo and Kantō, Kyūshū and the Inland Sea, round 4 only "All of Japan" and the North. The new songs can fill this [J]:
 
@@ -652,7 +768,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 | 1 | Children's songs: Kagome, Furusato, Usagi | Lesson books | 0.03 to 0.2 million | Thumb, two together | Yes, in the game |
 | 1 | Sandan no Shirabe, two kotos | Before grade 1 | 0.15 million | No pushes | No |
 | 2 | Hanaikada, two kotos | Grade 1 | 0.08 million | Parts that answer each other | No |
-| 2 | Maritsuki, two kotos | Grade 2 | few | Tune and second part | Not in the USA before 2039, see section 3. First page is in the piece player and in the game |
+| 2 | Maritsuki, two kotos | Grade 2 | few | Tune and second part | Yes, see section 3. First page is in the piece player and in the game |
 | 2 | Tsuchi Ningyō, two kotos | Grade 2 | 0.15 million | Modern rhythm | No |
 | 3 | **Rokudan no Shirabe** | Grade 3, first diploma, and again in grade 8 | 2.3 million | Push after, pull, シャシャテン, コーロリン | Yes |
 | 3 | Kurokami, Yachiyo Jishi | First lessons to first diploma | 0.2 and 0.1 million | With singing and shamisen | Free, but left out: no singing |
@@ -663,10 +779,10 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 | 5 | OKOTO, two kotos | Grade 5 | 0.14 million | Rock rhythm | No |
 | 5 | Haru no Kyoku, Aki no Kyoku | Upper middle | 0.06 and 0.04 million | Long, with singing | Free, but left out: no singing |
 | 5 | Sakura Variations (Miyagi) | Second diploma | 1.4 million | Slides, harmonics, arpeggios | Yes, from 1 January 2027 |
-| 5 | Sarashi-fū Tegoto, two kotos | Grade 6, fourth diploma | 0.2 million | Fast dialogue | Not in the USA before 2048 |
+| 5 | Sarashi-fū Tegoto, two kotos | Grade 6, fourth diploma | 0.2 million | Fast dialogue | Yes, see section 3 |
 | 6 | Godan Ginuta, two kotos | Among the hardest | 0.1 million | Two equal parts | Yes |
 | 6 | **Haru no Umi**, koto and shakuhachi | Fourth diploma, advanced | 3.3 million | Everything; the New Year piece | Yes, from 1 January 2027 |
-| 6 | Tegoto, Seoto, London no Yoru no Ame | Fourth diploma | 1.8, 0.7 and 0.1 million | Showpieces | Seoto probably, Tegoto and London no: see section 3 |
+| 6 | Tegoto, Seoto, London no Yoru no Ame | Fourth diploma | 1.8, 0.7 and 0.1 million | Showpieces | Yes, see section 3 |
 
 - **School clubs play something else:** modern pieces for three or more players with a bass koto. At the national festival from 2015 to 2023 one piece was played [23 times](https://www.youtube.com/watch?v=jFIwa8KOk1o), according to a video that counted the programmes [S]. The most watched koto piece of all comes from the manga and anime "Kono Oto Tomare!": [Tenkyū](https://www.youtube.com/watch?v=u5LDoMHlqHw), 18 million views [S]. All are protected.
 - **Pop songs** such as Senbonzakura and Lemon are watched by millions on the koto [S]. Protected too.
@@ -1200,7 +1316,7 @@ One rule keeps this clear: **in a duet, your own koto never plays by itself.** E
 
 | Order | Piece | Why | What is missing |
 |---|---|---|---|
-| 1 | Maritsuki | Grade 2, short, a real duet | The rest of the notes and the second part. Not free in the USA before 2039 |
+| 1 | Maritsuki | Grade 2, short, a real duet | The rest of the notes and the second part |
 | 2 | Rokudan with its old second part, [Kumoi Rokudan](https://ja.wikipedia.org/wiki/%E5%85%AD%E6%AE%B5%E3%81%AE%E8%AA%BF) | Everybody learns Rokudan, and the second part is old too [S] | A clean note list of both |
 | 3 | Godan Ginuta | The classical koto duet, both parts equal. Very hard | Both parts |
 
@@ -1382,11 +1498,22 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 22 December 2026 | A slide goes one way only, away from the player or towards them. When the direction changes, the finger lifts and touches again. Built |
 | 22 December 2026 | Without an orange ribbon a note needs its own touch: sliding onto its string sounds it, but does not count as playing it. Built |
 | 24 December 2026 | The tutorial stays Sakura, alone. After it the player learns together with a teacher on a second koto, and comes back to the tunes in later rounds with more notes and techniques. Taught as adults are: a few real pieces, with small tunes between them (a proposal after the user's own lessons). For these tunes this replaces "a duet opens at 85% on Normal" of 19 December. Order and details in section 3 are a proposal |
+| 24 December 2026 | Music that is free in Japan and in the EU may be used, Miyagi's included. The USA is not a condition (section 3) |
+| 24 December 2026 | Rounds are a straight line and end with a showcase piece. The songs before it practise its techniques. The next round has another showcase, starts with its easy version and builds it up; its songs match by theme or scale. A few seconds let the player hear how a piece will sound later. This replaces "all songs in all regions" as the way through the game. Which pieces: a proposal in section 3 |
+| 24 December 2026 | The paths of the map open later, when a region has enough music that belongs there |
+| 24 December 2026 | After the tutorial the game asks about experience with music. Who has it may open the harder versions at once, but still finishes the exercise and the practice piece of every technique |
+| 24 December 2026 | Planned for later: a classical route with Rokudan, a Miyagi route (free or paid is open), and pieces for three and more kotos in "Play together", whose parts can be practised alone (section 3) |
 | 22 December 2026 | "Practice slowly" is in the pause menu too, and starts the song from the beginning. Polished kotos mirror the petals of the wind. Built |
 
 **Open**
 
-**One order for regions, rounds and scales?** The three decisions of 20 and 21 December 2026 need one rule that joins them. Proposal in section 3, "One order for all three". It also answers how the help with tuning shrinks: by round.
+**Does the teacher first play the tune along, or first the second koto?** My choice: the tune along first, as in real lessons. Best decided by listening to both in Kagome Kagome (section 3, "Inside one tune").
+
+Is Kōjō no Tsuki, the autumn night, the showcase of round 2? Or Ameagari, in the scale of Sakura? My choice: Kōjō no Tsuki in round 2, Ameagari in round 3 (section 3).
+
+Shall we compose the wheel, and may it use an old silk spinners' song? (Section 3.)
+
+Is the Miyagi route free or paid? My advice: decide when it exists (section 3, "Three routes for later").
 
 Does muting stay a free extra that opens with the harmonic, instead of a technique of its own? What was found speaks for it (section 3).
 
