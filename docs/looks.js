@@ -2,9 +2,11 @@
 // A scene has five parts: sky and hills, one thing that tells the story of the song, what opens (blossoms on a branch, lanterns on a rope, leaves on a vine, fireflies), what flies off (petals, sparks) and the notes (blossoms, round crests).
 // The colours of the techniques stay the same in every scene: gold, blue, violet, white and green.
 export const SONG_SCENE = { usagi: 'moon', kojo: 'castle', hotaru: 'firefly', zuizui: 'kyoto', soran: 'snow', ode: 'ship', tetsudo: 'edo', furusato: 'alps', edo: 'edo', mushi: 'moon' };      // a rabbit looks at the full moon; the moon over a ruined castle; the light of fireflies; tea on its way from Uji near Kyoto; the herring fishers of Hokkaido; a ship that brings music from Europe; the old city the first train left from, and where the lullaby was sung; insects sing in the grass under the autumn moon; the mountains and rivers of home
-// choice: what the player picked in "Your koto": 'song' follows the song, anything else is that scene for every song.
+// choice: what the player picked in "Your koto": 'song' follows the song, 'year' the calendar (YEAR), anything else is that scene for every song.
+// From which day on each scene is that of the season or the festival: month times 100 plus day. The year of Japan, with the flowering times of the middle of the country.
+export const YEAR = [[101, 'newyear'], [116, 'winter'], [218, 'dolls'], [311, 'sakura'], [421, 'carp'], [511, 'alps'], [526, 'firefly'], [609, 'rain'], [701, 'stars'], [711, 'fireworks'], [826, 'moon'], [1011, 'castle'], [1206, 'winter']], ofDay = (t = new Date()) => YEAR.findLast(([d]) => d <= 100 * (t.getMonth() + 1) + t.getDate())[1];
 // land: the scene of the region whose path is open (REGIONS in progress.js).
-export const sceneOf = (song, choice = 'song', land = null) => SCENES[choice] ? choice : land ?? SONG_SCENE[song] ?? 'sakura';
+export const sceneOf = (song, choice = 'song', land = null) => SCENES[choice] ? choice : choice === 'year' ? ofDay() : land ?? SONG_SCENE[song] ?? 'sakura';
 export const hill = (c, W, H, u, y, h, col, ph) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 10; x += 10) c.lineTo(x, y - h * (.5 + .5 * Math.sin(x / u * 5 + ph)) * (.7 + .3 * Math.sin(x / u * 13 + ph * 2))); c.lineTo(W, H); c.fill(); };
 // ---- cherry blossoms: evening sky, red sun, a branch whose buds open ----
 function sakura(c, W, H, rnd, buds) {
@@ -41,5 +43,9 @@ export const SCENES = {
   ship: { words: 'night', back: behind('ship'), open: opens('ship'), note: crest, plain: BLUE, flake: ['#ffe6a6', PALE, 3.4, 3.4], storm: ['#ffffff', PALE, '#e8fbf6', '#ffe6a6'], air: [.52, .80, .80], lamp: [1, .88, .62], ink: '#14275e' },
   rain: { back: behind('rain'), open: opens('rain'), note: blossom, flake: ['#b9c6fa', PALE, 6, 5], storm: ['#ffffff', PALE, '#e3e8fd', '#b9c6fa'], air: [.56, .70, .72], lamp: [.86, .94, .90], ink: '#7d1630' },
   stars: { words: 'wish', back: behind('stars'), open: opens('stars'), note: crest, plain: RED, flake: ['#dfe2ff', PALE, 3.4, 3.4], storm: ['#ffffff', PALE, '#fff0c0', '#cfd6ff'], air: [.30, .34, .86], lamp: [.86, .90, 1], ink: '#6d1410' },
+  newyear: { back: behind('newyear'), open: opens('newyear'), note: blossom, flake: ['#ffd0c0', PALE, 6, 5], storm: ['#ffffff', PALE, '#ffe6d8', '#f7b0b0'], air: [1, .56, .42], lamp: [1, .44, .24], ink: '#7d1630' },
+  dolls: { back: behind('dolls'), open: opens('dolls'), note: blossom, flake: ['#f9a9c0', PALE, 8, 5], storm: ['#ffffff', PALE, '#fdd6e2', '#f58fae'], air: [.72, .88, .88], lamp: [1, .94, .84], ink: '#7d1630' },
+  carp: { words: 'carp', back: behind('carp'), open: opens('carp'), note: crest, plain: BLUE, flake: ['#d8f0b0', PALE, 6, 4], storm: ['#ffffff', PALE, '#eafad0', '#c4e69a'], air: [.44, .78, .96], lamp: [1, .97, .84], ink: '#14275e' },
+  fireworks: { words: 'spark', back: behind('fireworks'), open: opens('fireworks'), note: crest, plain: RED, flake: ['#ffd27a', PALE, 3.4, 3.4], storm: ['#ffffff', PALE, '#ffe9c0', '#ffd27a'], air: [.44, .30, .74], lamp: [1, .74, .44], ink: '#6d1410' },
   winter: { back: behind('winter'), open: opens('winter'), note: blossom, flake: ['#ffffff', PALE, 5, 5], storm: ['#ffffff', PALE, '#f3f6ff', '#f2a3ac'], air: [.62, .66, .92], lamp: [1, .82, .60], ink: '#7d1630' },
 };
