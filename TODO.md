@@ -3,7 +3,7 @@
 The order follows `reports/Koto game design.md`, which has the reasons and details. Finished items move out of this list.
 
 ## 1. Repairs first
-- [ ] **Broken and unpolished: "Have you played an instrument before?"** (the user, 24 December 2026). It looks as if the tutorial starts, and after "A little" the game jumps to the tuning. It should come after the first tutorial. Why: `unasked` in `docs/round.js` also asks at the first "Play" of a player who knows a tuning but has not played a song yet (the game on the Home Screen, or a page closed near the end of the tutorial). The question then stands on the empty screen of a lesson, and what follows is the song, which wants the koto tuned first. To see it: `game-scales` = `hira`, `game-first` = `done`, nothing else, then Play. To do: ask only right after the first tutorial, go on to the song from there without tuning again, and give the question a look of its own
+- [x] "Have you played an instrument before?" (the user, 24 December 2026: broken and unpolished) comes only at the end of the first tutorial, as a card with a bud, an opening and an open blossom, and goes on to the song without tuning again. Before, it also came at the first "Play" of a player who already knew a tuning, on an empty lesson screen, and led to the tuning (`meet` in `docs/round.js`)
 - [ ] Try the sound on a real iPhone with the ring switch set to silent. The game asks for it already (`navigator.audioSession` in `sound.js`); nobody has heard it yet
 
 ## 2. Game
