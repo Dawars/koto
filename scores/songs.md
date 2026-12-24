@@ -1,10 +1,10 @@
 # Four new songs that are meant to stick
 
-Written on 24 December 2026. The notes are in `songs.mjs`, the pages to read are `kitsunebi.html`, `tako.html`, `tobi-ishi.html` and `yuki-no-eki.html`. They are not in the game. Nobody has played them on a koto, and they were made by calculation and by rule: whether they are catchy is for ears to say.
+Written on 24 December 2026. The notes are in `songs.mjs`, the pages to read are `kitsunebi.html`, `tako.html`, `tobi-ishi.html` and `yuki-no-eki.html`. They are not in the game. They were made by calculation and by rule, and nobody has played them on a koto.
 
 | Song | Length | Task, in one sentence | Hook | Tuning of koto 1 | With |
 |---|---|---|---|---|---|
-| **Kitsunebi** 狐火, foxfire | 1:57 | Two barks and a hole | A A · D · B♭ A G | Hirajōshi on D, but the high E♭ is E, and string 1 is a low D | koto 2, shakuhachi 1.8, shamisen D A D |
+| **Kitsunebi** 狐火, foxfire | 2:05 | Two barks and a hole | A A · D · B♭ A G | Hirajōshi on D, but the high E♭ is E, and string 1 is a low D | koto 2, shakuhachi 1.8, shamisen D A D |
 | **Tako** 凧, the kite | 1:32 | One leap: thrown up, dropped, caught | D D′ A B, E B G A, in six eighths | Nogijōshi on D, string 1 low | koto 2, shakuhachi 1.6 |
 | **Tobi-ishi** 飛び石, stepping stones | 1:34 | Seven steps to a bar, and one stone is missing | D A G A C A, G F G D, stop | D G A C D F G A C D F G A | koto 2, shakuhachi 1.8, shamisen D A D |
 | **Yuki no eki** 雪の駅, the station in the snow | 2:03 | One falling line over four chords that go round | F E D A, E D B♭ A | G A B♭ C D E F A B♭ D E F A | koto 2, shakuhachi 1.8 |
@@ -34,12 +34,25 @@ From the notes on composing in the knowledge base (`composing_step_by_step.md` a
 4. **Ornaments** of both hands, and the three levels.
 5. **Measuring.** The first drafts of two songs were too soft because of a mark that also holds backwards; koto 2 was too faint; the shamisen too loud. In Kitsunebi koto 2 had filled the hole after the barks. Now everybody stops there.
 
+## After the first listening
+The user liked the songs overall and named five places. What was behind them, and what changed:
+
+| Heard | Cause | Now |
+|---|---|---|
+| Kitsunebi stumbles before the chorus (0:43) | Everybody paused for half a beat before it, the flute barked half a beat late, a rolled chord blurred the first note, and the stresses changed from 3 + 3 + 2 to 2 + 2 + 2 + 2 | The pulse goes through, the tune steps up into the chorus, and the chorus keeps the stresses of the hook |
+| The break comes from nowhere (1:00) | Full sound, then nothing | Two bars get softer and slower into it, the flute holds one tone across, and a low string keeps the time |
+| The speed-up is odd (1:27) | Doubled strokes at uneven places, and the speed jumped by four beats a minute twice | Doubled strokes at the same place in every bar. The speed grows only while the barks come closer, then stays |
+| The end slows down all at once (1:46) | From 120 to 96 on one note, and three players gone | It slows over seven bars, 116 to 60, and the players leave one after the other |
+| Tobi-ishi: the shamisen goes away at the start | It rested for 44 seconds | It walks from the second bar and grows: four strokes to a bar, six, then all |
+
+Rules from this for the next song: nobody may stop the pulse except where the song means it; a change of speed is a curve, never a step (`bend` in `songs.mjs`); a player who has begun stays, softer if need be.
+
 `node scores/hooks.mjs` counts how often each hook comes back:
 
 | | Kitsunebi | Tako | Tobi-ishi | Yuki no eki |
 |---|---|---|---|---|
 | The hook, at any height | 16 times | 9 | 10 | 6 |
-| With one step changed | 4 | 5 | 4 | – |
+| With one step changed | 2 | 5 | 4 | – |
 | First heard after | 9 s | 6 s | 7 s | at once |
 
 ## Are they too much like something else?
@@ -50,6 +63,8 @@ From the notes on composing in the knowledge base (`composing_step_by_step.md` a
 This is not legal advice.
 
 ## Still open
-- Nobody has listened to them, and no koto player has tried them.
+- No koto player has tried them. The second version of Kitsunebi and Tobi-ishi has not been heard by anybody yet.
+- Tako and Yuki no eki still change speed in steps between their parts.
+- In the game expression.js would add its own slowing at the ends of phrases on top of the curve in Kitsunebi, and that would disturb the pulse. Mark the song as `expressed`, or let that file leave the time alone.
 - "Play together" and the iPhone app do not have the flute and the shamisen yet.
 - In the game they would need words in six languages, a place on the paths, and cards.

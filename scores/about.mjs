@@ -290,15 +290,15 @@ export default {
    ],
    "lights": [
     "The lights go up",
-    "The chorus: broad, on the bright strings, over a rolling G. It ends with the hook."
+    "The chorus: broad, on the bright strings. The pulse under it stays that of the hook. In the last two bars it grows softer and slower, one long D, and the flute holds an A over into the dark."
    ],
    "gone": [
     "Gone",
-    "The figure stops. Single barks, near and far, and nothing between them."
+    "Single barks, near and far. Only a low string still keeps the time."
    ],
    "closer": [
     "Closer",
-    "The barks climb from string to string, faster answers, a roll of the shamisen, a slide upwards."
+    "The barks climb from string to string and quicken bar by bar, a roll of the shamisen, a slide upwards."
    ],
    "wedding": [
     "The wedding",
@@ -306,11 +306,11 @@ export default {
    ],
    "all": [
     "All of them",
-    "The hook again, fastest, the shamisen has it an octave lower."
+    "The hook again at the same speed, the shamisen has it an octave lower. It begins to slow down in the last two bars."
    ],
    "dawn": [
     "Dawn",
-    "One lantern after the other goes out. The last two barks come from the shamisen."
+    "The hook once more, slower with every bar, with less and less under it. One lantern after the other goes out. The last two barks come from the shamisen."
    ]
   }
  },
@@ -364,15 +364,15 @@ export default {
    ],
    "hop": [
     "Over the stones",
-    "The hook: a run up a fifth and on to C, down to D, stop. Two drops in the gap. Koto 1 and koto 2 alone."
+    "The hook: a run up a fifth and on to C, down to D, stop. Two drops in the gap. The shamisen walks along, four strokes to a bar."
    ],
    "heron": [
     "The heron",
-    "The same tune. The flute stands still in it, like the bird."
+    "The same tune. The flute stands still in it, like the bird. The shamisen has six strokes now."
    ],
    "river": [
     "The river gets wide",
-    "Four beats to a bar: long leaps over running water of koto 2."
+    "Four beats to a bar: long leaps over running water of koto 2, with one stroke of the shamisen on each beat."
    ],
    "hop again": [
     "Over the stones again",
