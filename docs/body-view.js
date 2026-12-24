@@ -148,16 +148,16 @@ export const BAR = [[-.0065, -.004], [-.006, .008], [-.0042, .0132], [0, .0155],
 // Both feet, or the two corners it rests on: [across, up, across, up], from the audience's side to the player's.
 function feet(s, x, D, flat = false) {
   const e = TOPY(x) / 8, h = topZ(x, e);
-  if (!s && !flat) { const b = e - .0225, z = topZ(x, b), u = .12 * e, v = h - SHAPE.low(x), l = Math.hypot(u, v), p = ((z - h) * v - .0225 * u) / l, t = Math.sqrt(p * p - .0225 ** 2 - (z - h) ** 2 + .0324 ** 2) - p; return [t * u / l - e, h - t * v / l, -b, z]; }
-  if (s === 12 && !flat) { let y = e - .028, z = 0; for (let i = 0; i < 9; i++) { z = topZ(x, y); y = e - Math.sqrt(.03326 ** 2 - (z - h) ** 2); } const a = Math.atan2(h - z, e - y) - .157; return [y, z, y + D * Math.cos(a), z + D * Math.sin(a)]; }
-  const m = .113 - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
+  const own = flat || loose.tame; if (!s && !own) { const b = e - .0225, z = topZ(x, b), u = .12 * e, v = h - SHAPE.low(x), l = Math.hypot(u, v), p = ((z - h) * v - .0225 * u) / l, t = Math.sqrt(p * p - .0225 ** 2 - (z - h) ** 2 + .0324 ** 2) - p; return [t * u / l - e, h - t * v / l, -b, z]; }
+  if (s === 12 && !own) { let y = e - .028, z = 0; for (let i = 0; i < 9; i++) { z = topZ(x, y); y = e - Math.sqrt(.03326 ** 2 - (z - h) ** 2); } const a = Math.atan2(h - z, e - y) - .157; return [y, z, y + D * Math.cos(a), z + D * Math.sin(a)]; }
+  const m = (s === 12 && !flat ? e : .113) - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
 }
 export const stringAcross = s => -stringY(s);
-// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end.
-export const loose = { gone: new Set(), down: new Set() };
+// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end. tame: on phones all bridges stand on the wood, as if the two outermost did not lean out over the edges. That is not how a koto is, but the strings then lie further apart where they are plucked (README).
+export const loose = { gone: new Set(), down: new Set(), tame: false };
 const seats = [];
 export function seatOf(s, L) {                                                  // asked many times a picture: the last answer for every string is kept
-  const gone = loose.gone.has(s), down = loose.down.has(s); if (seats[s]?.L === L && seats[s].gone === gone && seats[s].down === down) return seats[s]; const x = GEOM.headX + L, [width, H] = jiStand(s), [ya, za, yb, zb] = feet(s, x, width), y = (ya + yb) / 2, D = yb - ya, q = Math.hypot(D, zb - za), c = D / q, n = (zb - za) / q, place = (u, w, own) => [(y + u * c - w * n) * (gone && !own ? .5 : 1), (za + zb) / 2 - .0006 + u * n + w * c - (gone && !own ? s ? H + .006 : .028 : 0)], Y = stringAcross(s), u = L / GEOM.total, straight = (1 - u) * topZ(GEOM.headX, Y) + u * topZ(GEOM.headX + GEOM.total, Y) + .016; return seats[s] = { L, x, y, D, place, gone, down, tip: down ? [Y, Math.max(straight, topZ(x, Y) + .018)] : place(0, H + .0006, true) };
+  const gone = loose.gone.has(s), down = loose.down.has(s); if (seats[s]?.L === L && seats[s].gone === gone && seats[s].down === down) return seats[s]; const x = GEOM.headX + L, [width, H] = jiStand(s), [ya, za, yb, zb] = feet(s, x, width), y = (ya + yb) / 2, D = yb - ya, q = Math.hypot(D, zb - za), c = D / q, n = (zb - za) / q, place = (u, w, own) => [(y + u * c - w * n) * (gone && !own ? .5 : 1), (za + zb) / 2 - .0006 + u * n + w * c - (gone && !own ? s || loose.tame ? H + .006 : .028 : 0)], Y = stringAcross(s), u = L / GEOM.total, straight = (1 - u) * topZ(GEOM.headX, Y) + u * topZ(GEOM.headX + GEOM.total, Y) + .016; return seats[s] = { L, x, y, D, place, gone, down, tip: down ? [Y, Math.max(straight, topZ(x, Y) + .018)] : place(0, H + .0006, true) };
 }
 // A point of a resting string: x along the koto, [x, across, up].
 export function onString(s, L, x) {
