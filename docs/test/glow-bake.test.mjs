@@ -28,7 +28,7 @@ ok(lift([1, .5, .2], .3).every((v, i) => WOOD[i] + v <= 1), 'never brighter than
 // where it is used
 const stage = readFileSync(here('game-stage.js'), 'utf8'), bake = readFileSync(here('glow-bake.js'), 'utf8');
 ok(/baked = \(\) => \{ A\.lit \?\?= import\('\.\/glow-bake\.js'\)/.test(stage) && (stage.match(/baked\(\)/g) ?? []).length === 2 /* no live koto to wait for, or it did not come; light.test.mjs runs the rest */ && !/createRadialGradient\(32/.test(stage), 'the stage loads the baked glow only without the live 3D koto, in place of the round spots');
-ok(/A\.glow\?\.draw\(ms\)/.test(stage) && /if \(!A\.view && !calm\.matches/.test(bake), 'it is drawn with the strings, and not over the live koto or with less motion');
+ok(/A\.glow\?\.draw\(ms\)/.test(stage) && /const all = !A\.view && !calm\.matches && A\.look \?/.test(bake) && /live = calm\.matches \? null : A\.lights/.test(bake), 'it is drawn with the strings, and not over the live koto or with less motion');
 ok(/plus-lighter/.test(bake) && /SOFT = \.5/.test(bake), 'it adds its light to the wood, on a canvas of half the dots');
 
 if (fails) { console.log(`${fails} failed`); process.exit(1); } else console.log('all glow checks passed');

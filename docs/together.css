@@ -19,7 +19,7 @@ a.main { background: var(--red); border-color: var(--red); color: #fff; } a.quie
 
 body.concert #pause { display: none; }      /* nobody can stop the song for the others */
 
-.toHome .small { margin: 0 0 16px; } .hear { display: grid; gap: 8px; background: #fff; border-radius: 16px; padding: 12px 14px; } .hear p { margin: 0; } .hear .lead { font-size: 1rem; font-weight: 600; }      /* the sound check, on a phone */
+.toHome .small { margin: 0 0 16px; }
 
 /* one player alone: a line over the ordinary menu */
 #soloBar { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); bottom: max(8px, env(safe-area-inset-bottom)); display: flex; gap: 12px; align-items: center; width: max-content; max-width: calc(100vw - 24px); background: #fdebe6; border: 2px solid var(--ink); border-radius: 18px; padding: 6px 8px 6px 16px; font-size: .95rem; } .solo #menu { padding-bottom: 76px; } #soloBar[hidden] { display: none; } #soloBar button { flex: none; min-height: 44px; }
@@ -60,3 +60,6 @@ body.big { height: 100vh; overflow: hidden; font-size: clamp(17px, 1.35vw, 30px)
 /* the camera view that finds the code on the big screen */
 .scan video { width: min(100%, 52vh); aspect-ratio: 1; justify-self: center; object-fit: cover; border-radius: 14px; background: #1d1b3a; } .scan .lead { margin: 0; }
 @media (max-height: 420px) { .join .scan { grid-template-columns: auto 1fr; column-gap: 20px; align-items: start; } .scan video { width: auto; height: calc(100vh - 40px); grid-row: 1 / 5; } }
+/* graphics and sound details, with ?debug=1: above the audience during a song, below the cards in the open room */
+.details { position: fixed; z-index: 6; left: 1.4vw; top: 2.2vh; width: min(460px, 46vw); padding: 8px 12px; border-radius: 12px; background: #fdf1ebe6; color: var(--ink); font-size: 13px; line-height: 1.35; pointer-events: none; } .details dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; } .details dt, .details dd { margin: 0; font: inherit; color: inherit; white-space: normal; } .details dt { font-weight: 600; }
+.details.low { top: auto; bottom: 5.4em; }

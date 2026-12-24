@@ -5,31 +5,24 @@
 import { readFileSync, writeFileSync, unlinkSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url'; import { gunzipSync } from 'node:zlib';
 import { KotoEngine, WAVE } from '../koto-engine.js'; import { meshBody, tuningLengths, NS } from '../koto-model.js'; import { analyse } from '../body-worker.js';
 const at = n => fileURLToPath(new URL(`../${n}`, import.meta.url)), raw = n => { const f = readFileSync(at(n)); return f.buffer.slice(f.byteOffset, f.byteOffset + f.byteLength); };
-export const RANGES = [[75, 200], [200, 450], [450, 1000], [1000, 2200], [2200, 5001]], REACH = [.034, .028, .021, .015, .011], GLOW = ['#ff4d3d', '#ffa52e', '#ff7d9c', '#c58bff', '#ffe08a'];      // as in body-view.js and game-stage.js
+import { RANGES, GLOW, NB, EDGES as edges, glowOf, lift, WOOD } from '../glow-light.js'; export { RANGES, GLOW, glowOf, lift, WOOD };
 export const W = 120, H = 16, LONG = 1.84, WIDE = .125, STEP = 2048 / 48000, KEY = .06;      // a strip: W along the koto, H across; KEY: the moment baked, in seconds after the pluck
-const fs = 48000, VEL = .7, SECONDS = 3, NB = RANGES.length, NW = 4 * NS, NH = WAVE / 2 - 8, edges = [...RANGES.map(r => r[0]), 5001];
+const fs = 48000, VEL = .7, SECONDS = 3, NW = 4 * NS, NH = WAVE / 2 - 8;
 
 // The glow's resonances and their shapes, read as body-view.js reads them (mirrored across, so that the plucking end is on the player's right).
-function glowBody() {
+export function glowBody() {
   const b = gunzipSync(Buffer.from(raw('body-glow.bin.gz'))), ab = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), hl = new Uint32Array(ab, 0, 1)[0], h = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 4, hl))); let o = 4 + hl; const take = (T, n) => { const a = new T(ab, o, n); o += a.byteLength; return a; };
   const X = Float32Array.from(take(Float32Array, 3 * h.n)); take(Uint32Array, 4 * h.quads); take(Float32Array, h.K); const air = take(Float32Array, h.K), top = take(Float32Array, h.K), s = take(Int8Array, 3 * h.n * h.K);
   for (let i = 0; i < h.n; i++) X[3 * i + 1] *= -1; return { n: h.n, K: h.K, keep: h.keep, X, air, top, s };
 }
 
 // One pluck: the size of every glow resonance in every range, every 43 ms, as the audio thread and body-worker.js would report it.
-function pluck(s, body, G) {
+export function pluck(s, body, G, seconds = SECONDS, looks = false) {
   const e = new KotoEngine(fs, { body, lengths: tuningLengths('hirajoshi') }), K = G.K, where = Int32Array.from({ length: body.modes.length }, (_, j) => G.keep.indexOf(j)), l = new Float32Array(128), r = new Float32Array(128), out = [];
-  e.pluck(s, VEL); for (let tick = 0; tick * 128 < SECONDS * fs; tick++) { const b = tick % 16; if (b === 0) e.burst = { a: new Float32Array(e.lookSize(K)), n: 0, K, at: where }; e.process(l, r, 128);
-    if (b === 7) { const a = e.burst.a; e.burst = null; e.lookStrings(a, 256 * K); { const m = analyse({ look: a, K, fs, edges, wave: WAVE, loops: NW, harmonics: NH }); out.push({ size: m.size, freq: m.freq, time: m.time, hz: m.hz }); } } }
+  e.pluck(s, VEL); for (let tick = 0; tick * 128 < seconds * fs; tick++) { const b = tick % 16; if (b === 0) e.burst = { a: new Float32Array(e.lookSize(K)), n: 0, K, at: where }; e.process(l, r, 128);
+    if (b === 7) { const a = e.burst.a; e.burst = null; e.lookStrings(a, 256 * K); if (looks) out.push(a); else { const m = analyse({ look: a, K, fs, edges, wave: WAVE, loops: NW, harmonics: NH }); out.push({ size: m.size, freq: m.freq, time: m.time, hz: m.hz }); } } }
   return out;
 }
-
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), COL = GLOW.map(rgb), smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-// The glow of one spot from how far each range moves it (0..1), as glow() in body-view.js: the range that moves it most sets the colour. Out: colour and how strongly it shows.
-// What the glow adds to the wood. body-view.js adds it in linear light, which brightens a dark wood far more than a plain layer would: c = wood^2.2 (1 - .45 a) + glow a k 1.4,
-// with k about .56 where the wood is well lit. Here worked out against the wood of the still koto, to be added with 'lighter' on the canvas.
-export const WOOD = [.47, .33, .22]; export const lift = (c, a) => WOOD.map((w, i) => Math.max(0, (w ** 2.2 * (1 - .45 * a) + c[i] * a * .56 * 1.4) ** (1 / 2.2) - w));
-export function glowOf(g) { const c = [0, 0, 0]; let w = 0; for (let b = 0; b < NB; b++) { const q = g[b] ** 6; for (let i = 0; i < 3; i++) c[i] += COL[b][i] * q; w += q; } const r = w ** (1 / 6), a = 1 - Math.exp(-2.6 * r * smooth(0, .12, r)); return { c: c.map(v => Math.min(1, 1.25 * v / Math.max(w, 1e-12))), a: a * a * .95 }; }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const body = meshBody(raw('body-mesh.bin')), G = glowBody(), K = G.K, runs = Array.from({ length: NS }, (_, s) => pluck(s, body, G));
@@ -53,4 +46,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(at('glow.json'), JSON.stringify({ w: W, h: H, long: LONG, wide: WIDE, key: KEY, step: +STEP.toFixed(5), loud }));
   console.log(`glow.png ${readFileSync(at('glow.png')).length} bytes`);
 }
-(await import('./models.mjs')).made('glow.png');      // notes the versions of the models it was made with
+if (process.argv[1] === fileURLToPath(import.meta.url)) (await import('./models.mjs')).made('glow.png');      // notes the versions of the models it was made with
