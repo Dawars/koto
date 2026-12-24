@@ -14,6 +14,6 @@ export const IDS = readdirSync(home).filter(f => f.endsWith('.mjs')).map(f => f.
 export async function show(only = [], { steady = false } = {}) {
   const out = []; for (const id of IDS) {
     if (only.length && !only.includes(id)) continue; const m = await import(new URL(`${id}.mjs`, home)); let p; try { p = m.default({ ...TOOLS, bend: speeds(steady) }); } catch (e) { e.message = `scores/show/${id}.mjs: ${e.message}`; throw e; }
-    if (p.id !== id) throw new Error(`scores/show/${id}.mjs: the piece calls itself ${p.id}`); if (new Set(p.starts.map(s => s.beat)).size > 1) throw new Error(`scores/show/${id}.mjs: write every part at the same bpm, the fastest of the piece; how fast it really goes stands in the curve for bend`); out.push(Object.assign(p, { hook: m.hook, about: m.about, show: true }));
+    if (p.id !== id) throw new Error(`scores/show/${id}.mjs: the piece calls itself ${p.id}`); if (new Set(p.starts.map(s => s.beat)).size > 1) throw new Error(`scores/show/${id}.mjs: write every part at the same bpm, the fastest of the piece; how fast it really goes stands in the curve for bend`); out.push(Object.assign(p, { hook: m.hook, about: m.about, show: true, equal: true }));      // equal: dynamics.js
   } return out;
 }

@@ -41,7 +41,7 @@ Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is 
 | `n:` `f:` before a note | the player's from Normal on, only on Every note. What a level leaves out the koto plays by itself |
 | `_` `!` after it | soft (accompaniment), stressed |
 | `A4° 1` | harmonic, sounds an octave higher; only with `n:` or `f:` |
-| `A4^1 2` `D5^2~ 2` | push after the pluck by a half or whole tone; `~` lets it go again; `^1@.5` after half a beat |
+| `A4^1 2` `D5^2~ 2` | push after the pluck by a half or whole tone; `~` lets it go again; `^1@.5` after half a beat. Held longer than its note, into the next bar: `D5^2@1 1 3` is written as one beat and stays pressed for three |
 | `A4v1 1` | pull: it sinks a half tone and comes back |
 | `A4t1 1` `D5t2 1` | a quick touch of the left hand after the pluck |
 | `D5w 2` | the left hand sways a long note |
