@@ -3,7 +3,7 @@
 export const DATA = 4;
 // In groups a person can read (about.html shows them). prefix: names that go on, like the best score of each song and level.
 export const GROUPS = [
-  { id: 'progress', name: 'What you have reached', keys: ['game-scales', 'game-ear', 'game-tricks', 'game-petals', 'game-bought', 'game-looks', 'game-path', 'game-daily', 'game-row', 'game-played', 'game-first', 'game-home', 'game-met', 'game-round', 'game-night', 'game-music'], prefix: ['game-best13-'] },
+  { id: 'progress', name: 'What you have reached', keys: ['game-scales', 'game-ear', 'game-tricks', 'game-petals', 'game-bought', 'game-looks', 'game-path', 'game-daily', 'game-row', 'game-played', 'game-first', 'game-home', 'game-met', 'game-round', 'game-night', 'game-rhythms', 'game-music'], prefix: ['game-best13-'] },
   { id: 'choices', name: 'What you chose last', keys: ['game-song', 'game-level', 'game-read', 'game-name', 'game-tune'], prefix: [] },
   { id: 'levels', name: 'Levels you added', keys: ['game-levels'], prefix: [] },
   { id: 'settings', name: 'Settings', keys: ['game-lang', 'game-ahead', 'game-one', 'game-eyes', 'game-demo', 'game-mishaps', 'game-friends', 'game-figures', 'game-saver', 'game-save', 'game-calm', 'game-large', 'game-volume', 'game-lag', 'game-midi', 'game-keys', 'game-graphics', 'game-sound', 'game-details', 'game-open', 'game-data'], prefix: [] },

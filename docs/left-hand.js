@@ -35,7 +35,7 @@ export function bendingHand({ st, now, push, stage, score, free = () => false, s
     return [own - 1, own + 1].filter(s => s >= FIRST && s < 13 && age(s) < RINGS).sort((a, b) => age(a) - age(b))[0] ?? own;
   };
   const loose = h => { if (h.on) push(h.s, [...down.values()].find(q => q !== h && q.on && q.s === h.s)?.d ?? 0, .12); h.on = false; };      // another finger may still bend the same string
-  const held = h => { const b = h.b; clearTimeout(h.timer); stage.holding.delete(b); h.b = null; h.over = now(); if (h.paid) { stage.burst(h.s, 'good', tr('mark.pressAnew')); return; } h.paid = true; const g = st.game, more = h.first ? g.held(b) : g.loosen(b, now()); if (b.held) { stage.burst(h.s, 'good', tr(h.kind === 'push' ? 'mark.pushed' : 'mark.pulled')); st.lesson?.pushed?.(h.s); } else if (more) stage.gain(h.s, more); score(); };
+  const held = h => { const b = h.b; clearTimeout(h.timer); stage.holding.delete(b); h.b = null; h.over = now(); h.stay = b.push?.stay ? b.t + b.push.stay : 0; if (h.paid) { stage.burst(h.s, 'good', tr('mark.pressAnew')); return; } h.paid = true; const g = st.game, more = h.first ? g.held(b) : g.loosen(b, now()); if (b.held) { stage.burst(h.s, 'good', tr(h.kind === 'push' ? 'mark.pushed' : 'mark.pulled')); st.lesson?.pushed?.(h.s); } else if (more) stage.gain(h.s, more); score(); };
   function take(h, b) {      // from here on the hand bends this blossom
     const g = st.game, p = b[h.kind], t = now(); clearTimeout(h.timer); Object.assign(h, { b, s: p.s, d: p.up ?? p.down, on: true, over: null, first: bentInTime(g.c, b, h.kind, t) && b.stay === undefined }); if (!h.paid) g.grip(b, t, h.first); stage.holding.add(b); if (h.told !== b) sign(h, b); if (!h.first && b.stay === undefined) stage.burst(h.s, 'good', tr('mark.pressSooner'));
     h.timer = setTimeout(() => { if (h.b === b && g === st.game) held(h); }, Math.max(0, (b.t + p.end - t) / g.c.speed - .12) * 1000);
@@ -55,7 +55,9 @@ export function bendingHand({ st, now, push, stage, score, free = () => false, s
     },
     // Which bend the tail near string `own` asks for, or null: a slanted swipe counts as that one.
     wants(own) { const b = near(own); return b ? b.push ? 'push' : 'pull' : null; },
-    lift(id) { const h = down.get(id); if (!h) return false; down.delete(id); clearTimeout(h.timer); if (h.b) { stage.holding.delete(h.b); if (!h.paid) { const more = st.game?.loosen(h.b, now()); if (more && !st.lesson) stage.gain(h.s, more); else stage.burst(h.s, 'good', tr('mark.holdLonger')); if (more) score(); } } loose(h); return true; },
+    lift(id) { const h = down.get(id); if (!h) return false; down.delete(id); clearTimeout(h.timer); if (h.b) { stage.holding.delete(h.b); if (!h.paid) { const more = st.game?.loosen(h.b, now()); if (more && !st.lesson) stage.gain(h.s, more); else stage.burst(h.s, 'good', tr('mark.holdLonger')); if (more) score(); } }
+      const g = st.game, left = h.on && h.stay ? (h.stay - now()) / g.c.speed : 0; if (left > .05) { h.on = false; setTimeout(() => { if (st.game === g && ![...down.values()].some(q => q.on && q.s === h.s)) push(h.s, 0, .12); }, left * 1000); return true; }      /* a short push of the trial (roomy in lively.js): the koto holds the string for the rest of the note */
+      loose(h); return true; },
     // Free play: string s is about to be plucked. A key, the wheel or a button that is down goes along to it, so the note is bent from its first moment (押し手, the push before the note).
     follow(s) { for (const h of down.values()) if (h.own === null && !(h.on && h.s === s)) { loose(h); h.up = undefined; bend(h, s, far(h.kind, s), .006); } },
     clear() { [...down.keys()].forEach(A.lift); },
