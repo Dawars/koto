@@ -270,5 +270,173 @@ export default {
     "A wave up, three shouts, a wave down, the last chord."
    ]
   }
+ },
+ "kitsunebi": {
+  "title": "Kitsunebi, foxfire (狐火)",
+  "by": "Written for this project, for two kotos, shakuhachi and shamisen.",
+  "about": "In the old stories a row of lights in the fields at night is a wedding of foxes, each with a lantern. The whole song is made from one bark: kon, kon, a hole, and a leap of a fourth. The tuning is hirajōshi on D with a high E instead of E♭: the strings are dark below, like the field, and bright above, like the lights.",
+  "parts": {
+   "field": [
+    "The dark field",
+    "Only koto 2, with a hole in its figure. The flute far away. Then two barks from koto 1, two from the shamisen, and a slide."
+   ],
+   "foxes": [
+    "Foxes",
+    "The hook four times: home, half open, a fourth higher, home. Koto 2 answers each line with two barks. The last two notes are the bark again, on D."
+   ],
+   "line": [
+    "A row of lanterns",
+    "The hook an octave lower; koto 2 glimmers above it, the shamisen walks, the flute floats. Then the tune jumps up."
+   ],
+   "lights": [
+    "The lights go up",
+    "The chorus: broad, on the bright strings, over a rolling G. It ends with the hook."
+   ],
+   "gone": [
+    "Gone",
+    "The figure stops. Single barks, near and far, and nothing between them."
+   ],
+   "closer": [
+    "Closer",
+    "The barks climb from string to string, faster answers, a roll of the shamisen, a slide upwards."
+   ],
+   "wedding": [
+    "The wedding",
+    "The chorus with everybody. The flute goes a fourth above the tune."
+   ],
+   "all": [
+    "All of them",
+    "The hook again, fastest, the shamisen has it an octave lower."
+   ],
+   "dawn": [
+    "Dawn",
+    "One lantern after the other goes out. The last two barks come from the shamisen."
+   ]
+  }
+ },
+ "tako": {
+  "title": "Tako, the kite (凧)",
+  "by": "Written for this project, for two kotos and shakuhachi.",
+  "about": "New Year's morning, a child, a kite. The whole song is made from one leap: an octave thrown up from a short note, a drop, and the wind catches it. Six eighths in a bar. The tuning is nogijōshi on D, bright, with G as home; the flute is the one in E, on which all five notes are open.",
+  "parts": {
+   "wind": [
+    "Wind",
+    "The flute is the wind. Two throws that do not hold."
+   ],
+   "throw": [
+    "It flies",
+    "The hook: thrown from D, from E, from D and higher, held; then again, and home to G."
+   ],
+   "climb": [
+    "Higher",
+    "The throws start from D, from E, from G: each one higher."
+   ],
+   "high": [
+    "High up",
+    "Long notes that sink and are lifted. Koto 2 counts in three while the tune counts in two. At the end the highest string."
+   ],
+   "dance": [
+    "It dances",
+    "The hook with the flute dancing round it."
+   ],
+   "snap": [
+    "The string breaks",
+    "A throw cut off. Silence. The flute goes on alone, a slide falls."
+   ],
+   "away": [
+    "Far away",
+    "The tune of the high part an octave lower, on the ground; the flute repeats it one bar later, from the sky."
+   ],
+   "home": [
+    "The way home",
+    "The hook as at the start. The last throw is not caught: the piece stops on it."
+   ]
+  }
+ },
+ "tobi-ishi": {
+  "title": "Tobi-ishi, stepping stones (飛び石)",
+  "by": "Written for this project, for two kotos, shakuhachi and shamisen.",
+  "about": "Seven steps to a bar, two and two and three, and in the second bar one stone is missing: you run, you stop, the water answers. The tuning has the open folk scale D F G A C, on which all five notes of the usual flute are open.",
+  "parts": {
+   "bank": [
+    "On the bank",
+    "The figure of koto 2, and two tries."
+   ],
+   "hop": [
+    "Over the stones",
+    "The hook: a run up a fifth and on to C, down to D, stop. Two drops in the gap. Koto 1 and koto 2 alone."
+   ],
+   "heron": [
+    "The heron",
+    "The same tune. The flute stands still in it, like the bird."
+   ],
+   "river": [
+    "The river gets wide",
+    "Four beats to a bar: long leaps over running water of koto 2."
+   ],
+   "hop again": [
+    "Over the stones again",
+    "With the shamisen."
+   ],
+   "seven": [
+    "Seven stones",
+    "Twice."
+   ],
+   "five": [
+    "Five stones",
+    "The same with two steps fewer."
+   ],
+   "three": [
+    "Three stones",
+    "And higher each time."
+   ],
+   "splash": [
+    "In",
+    "Koto 1 and koto 2 slide down one after the other."
+   ],
+   "over": [
+    "Over, wet",
+    "The tune once more, a little faster, with everybody."
+   ],
+   "other bank": [
+    "The other bank",
+    "Both feet on D."
+   ]
+  }
+ },
+ "yuki-no-eki": {
+  "title": "Yuki no eki, the station in the snow (雪の駅)",
+  "by": "Written for this project, for two kotos and shakuhachi.",
+  "about": "The last train has gone, the lamps are on, and somebody was here: there are footprints. One falling line, F E D A, over four chords that go round (B♭, C, A minor, D minor), a common turn of Japanese pop songs. Tuning: D E F A B♭ in the middle and above, with low strings for the chords.",
+  "parts": {
+   "platform": [
+    "The platform",
+    "The falling line alone, before anything else. Two far tones of a train."
+   ],
+   "footprints": [
+    "Footprints",
+    "The verse, low and narrow: a repeated note and a half step."
+   ],
+   "lamp": [
+    "The lamp",
+    "The chorus. The falling line, again a step lower, a climb to the highest string, home. Then once more with a different end."
+   ],
+   "train": [
+    "A train that does not stop",
+    "Wheels in both kotos; over them the leaps get wider."
+   ],
+   "window": [
+    "At the window",
+    "The second half of the verse."
+   ],
+   "all the lamps": [
+    "All the lamps",
+    "The chorus in octaves and chords, with the flute above it."
+   ],
+   "tracks": [
+    "Tracks",
+    "The falling line twice, slowly. It ends on A, open."
+   ]
+  }
  }
 };

@@ -24,12 +24,15 @@ Three songs of the game for koto 1 (the player), koto 2 (a second player, or the
 
 `node scores/band.mjs edo-ensemble out.wav` plays one into a file, `only=koto1,koto2` leaves players out, and `loud` says how loud each player is in each part.
 
+## Four new songs
+Our own from the first note, made to be remembered: `kitsunebi`, `tako`, `tobi-ishi`, `yuki-no-eki`. Not in the game. The notes are in `songs.mjs`; `songs.md` has the pictures, the rules and how they were checked for likeness to other pieces. They are played by `band.mjs`, checked by `check.mjs` and printed by `sheet.mjs` like the others. `hooks.mjs` counts how often each hook comes back, `alike.mjs` compares the tunes with the pieces that are here.
+
 ## Reading, hearing and checking a piece
 - **Read:** `kojo-duo.html`, `kojo-night.html`, `furusato-duo.html`, `ameagari.html`, `wheel.html` and `sakura-duo.html` show both parts bar by bar in string numbers, with koto 1 in three colours for the three levels. `node scores/sheet.mjs kojo-duo` writes the page again after a change.
 - **Hear:** `node scores/render.mjs kojo-duo out.wav` plays both parts on two calculated kotos (the engine of `docs/`) and writes a WAV file; about half a minute of work for each minute of music. Add `one` or `two` for a single koto, or two numbers for a stretch in seconds. `kagome`, `usagi` and `edo` work too: songs of the first list that have a second voice in `docs/duets.js`.
 - **Hear how it grew:** add `stage=1` to `stage=5` to the same command for the tune alone, then with koto 2, the right hand's ornaments, the left hand's, and everything. `composing.md` says what each stage is for and how a piece is to be written stage by stage.
 - **Hear a band:** `node scores/band.mjs all out.wav` plays the trial tune of `docs/band-tries.js` with shakuhachi, shamisen, bass koto and two kotos. Other line-ups: `kinuta`, `suisha`, `seoto`, `otozure`, `kotori`, `yorokobi`, `ochiba`, `fubuki`, `karaginuta`.
-- **Check:** `node scores/check.mjs` reads every piece and says whether both kotos can play what is written, whether each level is playable under the game's rules, and whether the two parts fit.
+- **Check:** `node scores/check.mjs` reads every piece (or only those whose ids follow) and says whether both kotos can play what is written, whether each level is playable under the game's rules, and whether the two parts fit.
 
 How a part is written is explained at the top of `docs/duets.js`. What the pages say about each piece and its parts is in `about.mjs`. In short: `F#4 .5` is a note of half a beat, `n:` before a note gives it to the player from Normal on, `f:` only on Every note, and what a level leaves out the koto plays by itself.
 
