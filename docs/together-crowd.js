@@ -65,10 +65,10 @@ export function head(P, x, z, f, who, face3, skin, roll) {
 
 const skinOf = v => isMan(WHO[v % COUNT]) ? ['#e9c39c', '#dfb48c', '#eccba8'][v % 3] : ['#f5e2cb', '#f2dac0'][v % 2], headOf = (P, v, x, z, face) => head(P, x, z, facing(v), WHO[v % COUNT], face, skinOf(v), dice(v * 97 + 5));
 // ---- the whole figure ---- pose: 0 listening, 1 one hand is up, 2 clapping, hands apart, 3 clapping, hands together. face: as above, or null for a body without its head
-export function figure(P, v, { coats, stand = false, pose = 0, face = null }) {
+export function figure(P, v, { coats, stand = false, pose = 0, face = null, skin: own }) {
   const arm = pose === 1, claps = pose > 1;
   const { g } = P, roll = dice(v * 97 + 5), who = WHO[v % COUNT], man = isMan(who), s = sideOf(v), L = stand ? LEGS : 0, up = p => p.map(([x, z]) => [x, z + L]), C = (p, n = 5) => curve(up(p), true, n), small = sizeOf(v % COUNT); g.save(); g.scale(small, small);
-  const coat = mixed(coats[v % coats.length], '#8f7f6d', .2), light = mixed(coat, PAPER, .72), deep = mixed(coat, INK, .5), pale = parseInt(coat.slice(3, 5), 16) > 150, ink = pale ? mixed(coat, NIGHT, .75) : v % 4 === 1 ? deep : light, name = who === 'monk' ? 'plain' : man ? ['stripes', 'plain', 'bars', 'hemp', 'checks', 'plain', 'waves'][v % 7] : NAMES[(v * 5 + 5) % 6], sash = who === 'monk' ? '#a88640' : [RED, GOLD, NIGHT, '#5f7f6a', '#a45a6a', '#e4d6b4'][(v * 5 + 1) % 6], lining = man ? PAPER : ['#d46a5a', '#e8b4b0'][v % 2], skin = skinOf(v);
+  const coat = mixed(coats[v % coats.length], '#8f7f6d', .2), light = mixed(coat, PAPER, .72), deep = mixed(coat, INK, .5), pale = parseInt(coat.slice(3, 5), 16) > 150, ink = pale ? mixed(coat, NIGHT, .75) : v % 4 === 1 ? deep : light, name = who === 'monk' ? 'plain' : man ? ['stripes', 'plain', 'bars', 'hemp', 'checks', 'plain', 'waves'][v % 7] : NAMES[(v * 5 + 5) % 6], sash = who === 'monk' ? '#a88640' : [RED, GOLD, NIGHT, '#5f7f6a', '#a45a6a', '#e4d6b4'][(v * 5 + 1) % 6], lining = man ? PAPER : ['#d46a5a', '#e8b4b0'][v % 2], skin = own ?? skinOf(v);
   // below the sash
   if (stand) { for (const k of [-1, 1]) { P.cut([[k * .03, .0], [k * .15, .0], [k * .15, .055], [k * .10, .10], [k * .04, .10]], PAPER, .01); P.rect(Math.min(k * .02, k * .16), -.0, .14, .02, '#6a4630'); } cloth(P, C([[-.17, .38], [-.215, .12], [-.225, -.2], [-.205, -.52], [0, -.545], [.205, -.52], [.225, -.2], [.215, .12], [.17, .38]]), coat, name, ink); P.line(curve(up([[.06, .3], [.0, -.1], [-.09, -.53]])), .011); P.line(curve(up([[-.12, .1], [-.13, -.2], [-.15, -.46]])), .007); }
   else { cloth(P, C([[-.17, .38], [-.26, .23], [-.35, .10], [-.34, .012], [0, .006], [.34, .012], [.35, .10], [.26, .23], [.17, .38]]), coat, name, ink); P.line(curve([[.05, .3], [-.02, .12], [-.10, .01]]), .011); P.line(curve([[-.12, .2], [-.22, .12], [-.31, .1]]), .007); P.line(curve([[.12, .2], [.22, .12], [.31, .1]]), .007); }
@@ -88,9 +88,10 @@ export function figure(P, v, { coats, stand = false, pose = 0, face = null }) {
   if (face !== null) headOf(P, v, 0, NECK + L, face); g.restore();
 }
 
+// folk: other listeners than people (together-folk.js).
 // All figures on one sheet: COLS bodies beside each other, pose after pose, and below them the heads, face after face.
-export function crowdSheet({ coats, stand }, k) {
+export function crowdSheet({ coats, stand, folk }, k) {
   const h = tall(stand), T = high(stand), P = sheet(0, COLS * WIDE, 0, T, k), { g } = P;
-  for (let i = 0; i < POSES * COUNT; i++) { g.save(); g.translate((i % COLS + .5) * WIDE, T - (floor(i / COLS) + 1) * h + .012); figure(P, i % COUNT, { coats, stand, pose: floor(i / COUNT) }); g.restore(); }
-  for (let f = 0; f < FACES; f++) for (let v = 0; v < COUNT; v++) headOf(P, v, (v + .5) * HEAD[0], (FACES - 1 - f) * HEAD[1] + BELOW, f); return P.print();
+  for (let i = 0; i < POSES * COUNT; i++) { g.save(); g.translate((i % COLS + .5) * WIDE, T - (floor(i / COLS) + 1) * h + .012); if (folk) { g.beginPath(); g.rect(-WIDE / 2, -.008, WIDE, h - .008); g.clip(); folk.body(P, i % COUNT, floor(i / COUNT), false); } else figure(P, i % COUNT, { coats, stand, pose: floor(i / COUNT) }); g.restore(); }
+  for (let f = 0; f < FACES; f++) for (let v = 0; v < COUNT; v++) (folk ? folk.head.bind(folk) : headOf)(P, v, (v + .5) * HEAD[0], (FACES - 1 - f) * HEAD[1] + BELOW, f); return P.print();
 }
