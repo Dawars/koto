@@ -150,10 +150,10 @@ function feet(s, x, D, flat = false) {
   const e = TOPY(x) / 8, h = topZ(x, e);
   const own = flat || loose.tame; if (!s && !own) { const b = e - .0225, z = topZ(x, b), u = .12 * e, v = h - SHAPE.low(x), l = Math.hypot(u, v), p = ((z - h) * v - .0225 * u) / l, t = Math.sqrt(p * p - .0225 ** 2 - (z - h) ** 2 + .0324 ** 2) - p; return [t * u / l - e, h - t * v / l, -b, z]; }
   if (s === 12 && !own) { let y = e - .028, z = 0; for (let i = 0; i < 9; i++) { z = topZ(x, y); y = e - Math.sqrt(.03326 ** 2 - (z - h) ** 2); } const a = Math.atan2(h - z, e - y) - .157; return [y, z, y + D * Math.cos(a), z + D * Math.sin(a)]; }
-  const m = (s === 12 && !flat ? e : .113) - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
+  const m = (s === 12 && !flat ? e : .113) - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s) * (loose.tame ? .72 : 1))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
 }
 export const stringAcross = s => -stringY(s);
-// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end. cut: the string that is missing (snap.js), with its bridge; both are hidden inside the wood. tame: on phones all bridges stand on the wood, as if the two outermost did not lean out over the edges. That is not how a koto is, but the strings then lie further apart where they are plucked (README).
+// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end. cut: the string that is missing (snap.js), with its bridge; both are hidden inside the wood. tame: on phones all bridges stand on the wood, and closer together, so that the strings run side by side from end to end. That is not how a koto is, but they fill the height of the screen everywhere (README).
 export const loose = { gone: new Set(), down: new Set(), cut: null, tame: false };
 const seats = [];
 export function seatOf(s, L) {                                                  // asked many times a picture: the last answer for every string is kept
