@@ -9,7 +9,7 @@ export function createSolo({ st, holding, send, room, state, id, later, now, hea
   const mine = () => on && state()?.phase === 'solo' && state().solo?.id === id();
   // ---- the strings ---- each with the time at which it sounds, on the clock of the room
   function tell(m, wait) {
-    const t = room() + 1000 * Math.max(0, wait), s = m.s; if (m.type === 'pluck') buf.push([t, 'p', s, r3(clip(m.vel ?? .6, 0, 1.5)), r3(clip(m.opt?.touch ?? 0, 0, 1))]); else if (m.type === 'rub') buf.push([t, 'r', s, r3(clip(m.vel ?? 1, 0, 1.5))]); else if (m.type === 'press') buf.push([t, 'b', s, r3(clip(m.semis, -4, 4)), r3(clip(m.time ?? .07, 0, 2))]); else if (m.type === 'land') buf.push([t, 't', s, m.opt?.mute ? 1 : 0]);
+    const t = room() + 1000 * Math.max(0, wait), s = m.s; if (m.type === 'pluck') buf.push([t, 'p', s, r3(clip(m.vel ?? .6, 0, 1.5)), m.opt?.bare ? -1 : r3(clip(m.opt?.touch ?? 0, 0, 1))]); else if (m.type === 'rub') buf.push([t, 'r', s, r3(clip(m.vel ?? 1, 0, 1.5))]); else if (m.type === 'press') buf.push([t, 'b', s, r3(clip(m.semis, -4, 4)), r3(clip(m.time ?? .07, 0, 2))]); else if (m.type === 'land') buf.push([t, 't', s, m.opt?.mute ? 1 : 0]);
     else if (m.type === 'fall') buf.push([t, 'f', s, m.dir < 0 ? -1 : 1, r3(clip(m.vel ?? .5, 0, 1.5))]); else if (m.type === 'hit' && s < 13) buf.push([t, 'h', s, r3(clip(m.speed, 0, 2)), r3(clip(m.opt?.at ?? .3, 0, 1.5))]); else if (m.type === 'stand') buf.push([t, 'u', s, r3(clip(m.L, .1, 1.5))]);
   }
   const hand = (m, wait) => { if (wait > SOON) queue.push({ m, at: clock() + 1000 * wait }); else tell(m, wait); };
