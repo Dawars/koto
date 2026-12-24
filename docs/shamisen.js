@@ -6,14 +6,15 @@ export const SANGEN = {
   length: .788,                       // m from the upper nut to the bridge, 2 shaku 6 sun on every shamisen [P]
   strings: [                          // weight (kg/m), thickness (m): silk 15-1, 14-2, 14-3 as used in jiuta, from strings that were weighed (Hosei University) [P]. The pull follows from the tuning: 42, 37 and 39 N at D3 G3 D4
     { mu: .78e-3, d: .00087 }, { mu: .39e-3, d: .00061 }, { mu: .18e-3, d: .00042 }],
-  E: 5e9, tanDelta: .003, stringLoss: .00042,      // silk: how stiff it is [A], how much it loses in bending, and always [F]
-  stopLoss: .00033, stopSoft: 13000,     // a string that is stopped with a finger loses this much more, and above this pitch (Hz) much more: flesh and nail are no hard nut [F]
-  bridge: { mass: .0043, high: .010, feet: .050, apart: .0105 },      // buffalo horn with lead, 4.1 to 4.5 g and 8.5 to 10 mm high [P]; distance of the feet and of the strings [A]
-  skin: { a: .202, b: .183, density: .42, pull: 11900, at: [.82, .5], Q: 5, high: 23, spread: .0096, top: 4500 },      // m along and across the strings, kg/m² [P]; N/m [F]; where the bridge stands (share of a and b) [A]; sharpness of the lowest resonance (5) and the higher ones (4 to 58 on a real one) [P]; how strongly shapes that move no air on the whole are heard [F]
-  air: .09, airy: .95,                 // m, depth of the box; share of its air that acts as a closed spring: the back is a skin too and gives way [F]
-  low: 550,                           // Hz: below this the sound gets weaker still, because front and back skin push against each other [P for the slope, F for the place]
-  sawari: { at: .010, gap: 0, hard: 20000 },      // m from the upper nut to the edge of the neck; m of room above it: the resting string just touches; N/m: 2500 for one millimetre of contact on a biwa [P], here for a broader edge [F]
-  bachi: { force: 9, release: .037, at: .135, stray: .18, lies: .024, noise: .85, skin: .1, dull: 2600, angle: 78 },      // N; ms; m from the bridge, a sixth of the string [P]; by what share the hand misses that place, a little differently each time: always at one place, one overtone would be missing [F]; s that the plate lies on string and skin before the string slips off [P]; noise of plate on string; blow on the skin; Hz where that blow is loudest [P]
+  E: 2.3e9, tanDelta: .019, stringLoss: 5e-5,      // silk: how stiff it is, how much it loses in bending, and always [F]
+  stopLoss: 2.3e-5, stopSoft: 45000,     // a string that is stopped with a finger loses this much more, and above this pitch (Hz) much more: flesh and nail are no hard nut [F]
+  bridge: { mass: .0043, high: .010, feet: .055, apart: .0105 },      // buffalo horn with lead, 4.1 to 4.5 g and 8.5 to 10 mm high [P]; distance of the feet and of the strings [A]
+  skin: { a: .202, b: .183, density: .42, pull: 15100, at: [.83, .5], Q: 5.5, high: 8.1, spread: .0129, top: 4500 },      // m along and across the strings, kg/m² [P]; N/m [F]; where the bridge stands (share of a and b) [A]; sharpness of the lowest resonance (5) and the higher ones (4 to 58 on a real one) [P for the range, F]; how strongly shapes that move no air on the whole are heard [F]
+  air: .09, airy: .89,                 // m, depth of the box; share of its air that acts as a closed spring: the back is a skin too and gives way [F]
+  low: [530, 240],                     // Hz: below these the sound gets weaker still, because front and back skin push against each other [P for the slope, F for the places]
+  crisp: .0012,                           // the shapes of the skin above skin.top are not calculated one by one; so much of the bridge's push goes out directly instead [F]
+  sawari: { at: .010, gap: 0, hard: 11500 },      // m from the upper nut to the edge of the neck; m of room above it: the resting string just touches; N/m: 2500 for one millimetre of contact on a biwa [P], here for a broader edge [F]
+  bachi: { force: 7.6, release: .05, at: .135, stray: .18, lies: .024, noise: .07, skin: .039, dull: 3900, knock: .0026, angle: 81 },      // N; ms; m from the bridge, a sixth of the string [P]; by what share the hand misses that place, a little differently each time: always at one place, one overtone would be missing [F]; s that the plate lies on string and skin before the string slips off [P]; noise of plate on string; blow on the skin; Hz where that blow is loudest [P]; s in which it dies away [F]; degrees between the push and the skin [F]
   sharp: .012,                        // a string that is struck hard starts this much higher and sinks to its pitch within a third of a second, the lowest one most: it is stretched [P, half of the measured value]
   out: .075,
 };
@@ -33,7 +34,7 @@ export class Shamisen {
     this.buf = Array.from({ length: 2 * NS }, () => new Float64Array(SIZE));      // up-down 0-2, sideways 3-5
     for (const n of ['lp', 'x1', 'y1', 'y2', 'la', 'lb', 'sa', 'd', 'dT', 'vin']) this[n] = new Float64Array(2 * NS);
     this.semis = new Float64Array(NS); this.semisT = new Float64Array(NS); this.slide = new Float64Array(NS).fill(.01); this.per = new Float64Array(NS); this.damp = new Float64Array(NS); this.dampT = new Float64Array(NS);
-    this.ex = Array.from({ length: NS }, () => ({ on: false, hist: new Float64Array(512) })); this.blow = { on: false, n: 0, v: 0 }; this.b1 = this.b2 = this.b3 = this.hl = this.hr = this.hl2 = this.hr2 = this.f1 = this.f2 = 0; this.touch = { deep: 0 };
+    this.ex = Array.from({ length: NS }, () => ({ on: false, hist: new Float64Array(512) })); this.blow = { on: false, n: 0, v: 0 }; this.b0 = this.b1 = this.b2 = this.b3 = this.hl = this.hr = this.hl2 = this.hr2 = this.f1 = this.f2 = this.gl = this.gr = this.gl2 = this.gr2 = this.c0 = this.c9 = 0; this.touch = { deep: 0 };
     this.sharp = new Float64Array(NS); this.Z = this.p.strings.map((q, s) => q.mu * 2 * this.p.length * 440 * 2 ** ((this.open[s] - 69) / 12)); this.setBody(); for (let s = 0; s < NS; s++) this.tune(s, true);
   }
   setBody() {
@@ -85,7 +86,7 @@ export class Shamisen {
   // ---- sound ----
   process(L, R, n = L.length) {
     if (this.asleep) { L.fill(0); R.fill(0); return; }
-    const BL = this.p.bachi, bl = this.blow, dull = 1 - Math.exp(-TAU * BL.dull / this.fs), cut = Math.exp(-TAU * this.p.low / this.fs), far = 1 - Math.exp(-TAU * 1500 / this.fs) /* sloshing air is hardly heard below this */, { buf, d, dT, lp, x1, y1, y2, la, lb, sa, vin, K, g, c1, c2, s1, s2, up, rock, hit, aL, aR, near, yp, y, high, S, inv, m2, i2, Z, ex, fs, per, sharp } = this, saw = this.p.sawari, dt = 1 / fs, out = this.p.out * 1.2 / (4 * Math.PI) * fs; let peak = 0, w = this.w;
+    const BL = this.p.bachi, bl = this.blow, dull = 1 - Math.exp(-TAU * BL.dull / this.fs), cut = Math.exp(-TAU * this.p.low[0] / this.fs), cut2 = Math.exp(-TAU * this.p.low[1] / this.fs), over_ = Math.exp(-TAU * (this.p.skin.top ?? 4500) / this.fs), crisp = this.p.crisp, far = 1 - Math.exp(-TAU * 1500 / this.fs) /* sloshing air is hardly heard below this */, { buf, d, dT, lp, x1, y1, y2, la, lb, sa, vin, K, g, c1, c2, s1, s2, up, rock, hit, aL, aR, near, yp, y, high, S, inv, m2, i2, Z, ex, fs, per, sharp } = this, saw = this.p.sawari, dt = 1 / fs, out = this.p.out * 1.2 / (4 * Math.PI) * fs; let peak = 0, w = this.w;
     for (let t = 0; t < n; t++) {
       if (t % STEP === 0) { this.hands(STEP); for (let s = 0; s < NS; s++) sharp[s] *= 1 - STEP * dt / .16; }
       for (let q = 0; q < 2 * NS; q++) {      // 1. waves that come back from the neck
@@ -98,7 +99,7 @@ export class Shamisen {
         const v = this.rnd(), rel = k - e.up, env = rel < 0 ? Math.max(0, 1 + rel / (.0012 * fs)) : Math.exp(-rel / (.0009 * fs)); a += e.rub * env * (v - e.z); e.z = v; e.hist[k & 511] = a;
         const ci = Math.floor(e.comb), cf = e.comb - ci, late = k > ci ? (1 - cf) * e.hist[(k - ci) & 511] + cf * e.hist[(k - ci - 1) & 511] : 0, q = late - a; vin[s] += q * e.cV; vin[NS + s] += q * e.cH; if (k > e.up + e.down + .008 * fs + e.comb) e.on = false;
       }
-      let tap = 0, air = 0; if (bl.on) { const k = bl.n++, u = k * dt, v = this.rnd(), env = k < 0 ? .09 * Math.exp((u + .0) / .012) : u < .002 ? .09 + .91 * u / .002 : Math.exp(-(u - .002) / .0043); this.b1 += dull * (v - this.b1); this.b2 += .5 * dull * (this.b1 - this.b2); tap = BL.skin * BL.force * bl.v * env * 6 * (this.b1 - this.b2); air = tap * .0022; if (u > .045) bl.on = false; }      // the plate on the skin: soft before, hard when the string has slipped off, over after 20 ms
+      let tap = 0, air = 0; if (bl.on) { const k = bl.n++, u = k * dt, v = this.rnd(), env = k < 0 ? .09 * Math.exp(u / .012) : u < .002 ? .09 + .91 * u / .002 : Math.exp(-(u - .002) / BL.knock); this.b1 += dull * (v - this.b1); this.b0 += dull * (this.b1 - this.b0); this.b2 += .5 * dull * (this.b0 - this.b2); tap = BL.skin * BL.force * bl.v * env * 9 * (this.b0 - this.b2); air = tap * .0022; if (u > .045) bl.on = false; }      // the plate on the skin: soft before, hard when the string has slipped off, over after 20 ms
       let v0 = 0, r0 = 0; for (let k = 0; k < K; k++) { const h = s1[k] + (tap ? g[k] * hit[k] * tap : 0); v0 += up[k] * h; r0 += rock[k] * h; }      // 3. where the skin would go by itself, then skin, bridge and strings together
       let F = S[0] * v0 + S[1] * r0 + this.mv, T = S[1] * v0 + S[2] * r0 + this.mr; for (let s = 0; s < NS; s++) { const a = 2 * Z[s] * vin[s], b = 2 * Z[s] * vin[NS + s]; F += a; T += a * y[s] + b * high; }
       const v = inv[0] * F * 1 + inv[1] * T, r = inv[1] * F + inv[2] * T, fv = S[0] * (v - v0) + S[1] * (r - r0), fr = S[1] * (v - v0) + S[2] * (r - r0); this.mv = 2 * m2 * v - this.mv; this.mr = 2 * i2 * r - this.mr;
@@ -108,7 +109,7 @@ export class Shamisen {
           const down = (1 - fb) * B[b0] + fb * B[b1] - (1 - fa) * B[a0] - fa * B[a1], D = 2 * Z[0]; h.deep = h.deep * .9997 + dt * down; const over = h.deep - saw.gap; if (over > 0) { const f = saw.hard * over / (1 + saw.hard * dt / D), q = f / D; h.deep -= dt * q; B[a0] -= q * (1 - fa); B[a1] -= q * fa; B[b0] += q * (1 - fb); B[b1] += q * fb; } }
       }
       let l = 0, rr = 0, all = 0; for (let k = 0; k < K; k++) { const q = g[k] * (up[k] * fv + rock[k] * fr + hit[k] * tap), z = q + s1[k]; s1[k] = s2[k] + c1[k] * z; s2[k] = -q - c2[k] * z; const a = z - yp[k]; yp[k] = z; all += near[k] * a; l += aL[k] * a; rr += aR[k] * a; }      // 5. the skin moves and pushes the air
-      this.f1 += far * (l - this.f1); this.f2 += far * (rr - this.f2); l = all + l - this.f1; rr = all + rr - this.f2; const x0 = out * l + air, x1_ = out * rr + air * .8; this.hl = cut * (this.hl + x0 - this.hl2); this.hr = cut * (this.hr + x1_ - this.hr2); this.hl2 = x0; this.hr2 = x1_; L[t] = this.hl; R[t] = this.hr; const e = Math.abs(l); if (e > peak) peak = e; w = (w + 1) & MASK;
+      this.f1 += far * (l - this.f1); this.f2 += far * (rr - this.f2); l = all + l - this.f1; rr = all + rr - this.f2; this.c0 = over_ * (this.c0 + fv - this.c9); this.c9 = fv; const x0 = out * l + air + crisp * this.c0, x1_ = out * rr + air * .8 + crisp * .8 * this.c0; this.hl = cut * (this.hl + x0 - this.hl2); this.hr = cut * (this.hr + x1_ - this.hr2); this.hl2 = x0; this.hr2 = x1_; this.gl = cut2 * (this.gl + this.hl - this.gl2); this.gr = cut2 * (this.gr + this.hr - this.gr2); this.gl2 = this.hl; this.gr2 = this.hr; L[t] = this.gl; R[t] = this.gr; const e = Math.abs(l); if (e > peak) peak = e; w = (w + 1) & MASK;
     }
     this.w = w; this.level = peak * out; this.quiet = peak * out < 2e-5 ? this.quiet + n : 0; if (this.quiet > fs / 4) this.silence();
   }
