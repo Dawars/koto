@@ -140,14 +140,29 @@ The game decides this when a song is planned. The hand floats between two notes 
 
 Everything else stays at the bridge as before. The hand is always back 0.12 s before the next note, and it floats above the string that comes next.
 
-| | Real, calm part | Real, lively part | Game, 7 calmer parts | Game, 3 lively parts |
-|---|---|---|---|---|
-| Hand at the bridge | 90% of the time | 28% | 58 to 92% | 64 to 68% |
-| A typical rest | 0.4 s | 0.17 s | 0.3 to 1.5 s | 0.28 s |
-| Ring finger in the air: in front of the bridge | | 53 mm | | 34 mm |
-| Ring finger in the air: above the strings | | 20 mm | | 17 to 24 mm |
+| | Real, calm part | Real, lively part | Game, 10 parts |
+|---|---|---|---|
+| Hand at the bridge | 90% of the time | 28% | 66 to 94% |
+| A typical rest | 0.4 s | 0.17 s | 0.3 to 0.55 s in eight parts |
+| Ring finger in the air: in front of the bridge | | 53 mm | 31 to 38 mm |
+| Ring finger in the air: above the strings | | 20 mm | 5 to 18 mm |
 
 The game's hand rests more than the real one. One reason: it always plucks 5.5 cm in front of the bridge, where the real hand was down at 65% of its notes too. The real player also played farther away, and there the hand hardly ever touched the bridge.
+
+**The palm follows the strings.** A teacher's advice, passed on by the user: the right palm hangs from the arm and stays parallel to the strings below it. Two players do that. Where the strings go down by 22° towards the far side, their palms go down by 26 and 32°; where the strings rise by 5 or 20°, by 6 and -6°. The rule in the game is the slope of the strings plus 9°. The hand only turns about the string it plucks, so the pick keeps its angle. Before, the palm of index and middle finger stayed at 5 to 7° on most strings.
+
+**The slow stroke of the thumb.** In 40 slow strokes of one player the tip of the thumb goes 14 to 16 mm forward, the knuckles 5 to 6 and the wrist 2, while the tips of ring and little finger stay within 1 to 2 mm. In 21 strokes of another one the knuckles go about 10 mm and the wrist 7. The game's hand draws back 3 mm before the stroke and goes 7 mm beyond its place with it, over fingertips that stay. Before, only the thumb moved.
+
+**Two strings together.** In the lesson with three cameras, thumb and middle finger pluck strings about 3.5 and 5 apart. The hand points in the same direction for both (23°). For the nearer string the finger bends more: 22 instead of 14° at the knuckle, 31 instead of 16° at the middle joint. The hand leans 5° less per string, and the knuckles stay at the same height. These are 24 pictures of 12 strokes, none of them with strings only two apart.
+
+The game turned its hand to reach the second string. Now it keeps its direction and opens or closes the fingers. Only for more than six strings does it still turn. In three pairs, five, two and five strings apart:
+
+| | Turned before | Turned now | Leaned before | Leans now |
+|---|---|---|---|---|
+| First hand | 16° | 8° | 22° | 8° |
+| Large hand | 13° | 7° | 21° | 5° |
+
+A finger also no longer stretches for the next note early if there are more than 0.36 s to it. That had turned the hand in leaps.
 
 **The idle left hand** lies in the lap in these lessons, or moves while its player speaks. Resting it on the strings is a wish, not a measurement.
 
@@ -224,6 +239,7 @@ Two and four players at once were tried with simulated phones, all inside one pa
 - **Strings plucked near the bridge**: the game plucks 5.5 cm in front of it, the lesson's tremolo is at 7.5 to 9 cm.
 - **Second player's speeds** were not measured: in that clip the hands are often lifted high, where the simple method overestimates.
 - **Hands cover the next blossoms** in the near view, most of all the left hand. This was asked for, but it costs readability.
+- **Pairs on the nearest strings**: the wrist is bent back by up to 46°, just over what is easy (45°), because the palm follows the strings there.
 - **Far reaches** (the left hand on the farthest strings while the right hand plays) still ask up to about 20° too much of the right wrist.
 - **Along the arm**: when the left hand is far to the left, the camera looks straight along the arm, and the fading stump looks odd for a moment.
 - **Depth**: hands are drawn over everything, so a finger never goes behind a bridge.

@@ -4,7 +4,7 @@ const add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]]
 export const HIPS = [.28, .41, .03], CHEST = [.27, .39, .53], WIDE = .175, UPPER = .28, FORE = .255;      // the middle between the hips and between the shoulders, when nobody reaches for anything; half the shoulders; upper arm; forearm
 export const FACES = { square: 28 * RAD, round: 6 * RAD };      // how far the player is turned to the koto's left end. With the square picks of the Ikuta school one sits aslant, with the round ones of the Yamada school nearly straight
 // What the wrists of the players did, in radians: bent (+ towards the palm), leaning (+ towards the little finger), and the forearm turned (0: thumb up, + palm down). From 40 pictures: 19 of 20 lay within this.
-export const EASY = { bent: [-45 * RAD, 8 * RAD], leans: [-22 * RAD, 12 * RAD], turned: [8 * RAD, 58 * RAD] };
+export const EASY = { bent: [-45 * RAD, 20 * RAD], leans: [-22 * RAD, 12 * RAD], turned: [8 * RAD, 58 * RAD] };
 const REACH = .97 * (UPPER + FORE), TRUNK = len(add(CHEST, HIPS, -1));
 // Pushing a string down with the left hand. load: the force, 1 = what a whole tone needs (pressForce in hands.js). The push comes from the shoulder and the weight of the body, with a nearly straight arm, not from the elbow: that is how it is taught, because the other way hurts in the long run.
 // LEAN [measured in nine pushes, three cameras]: at load 1 the chest comes this far towards the hand and the koto, and turns, while the elbow keeps its angle. STRAIGHT: from shoulder to wrist, about 150 degrees at the elbow and 165 for the strongest push; the player there held it at 120, so this part is from teaching, not measured. RISE: at most this much higher, up from the heels
