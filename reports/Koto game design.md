@@ -394,6 +394,7 @@ On phones the second koto comes from stored notes already [C], so it costs hardl
 
 | Stop | Piece | Why here |
 |---|---|---|
+| 0 | **Etenraku Imayō** for koto and shakuhachi | Decided by the user on 24 December 2026. In temples of Kyūshū, words were sung to this melody of the court, and the first koto songs grew out of that (our history notes) [S]. So the road begins here. In the game since the same day, on the path of Kyoto until the route exists |
 | 1 | Himematsu | The first piece of the [koto book of 1888](https://www.ndl.go.jp/kaleido/entry/24/3.html), which was used by beginners [S] |
 | 2 | Rokudan, first section, then all six | First exam piece. Each section is a little faster |
 | 3 | Hachidan | Second exam piece |

@@ -527,7 +527,8 @@ The left hand comes to the middle of a string for a harmonic and the right hand 
 - **How well they match:** harmonics 2 to 4 of six flute tones are 6 dB off on average; starts take 22 to 44 ms (measured 32 to 76). Low shamisen tones have their fundamental 26 to 31 dB under the strongest part (measured 17 to 35). The bass koto is too dull above the 8th harmonic and rings a little too long. `test/band.test.mjs` keeps all this.
 - **To hear it without a browser:** `node scores/band.mjs ochiba out.wav`. It also says how loud each player is.
 - **In the game:** Etenraku Imayō (`WINDS` in `duets.js`), for koto and shakuhachi: the melody of the old court piece, in the tuning of Kagome Kagome. First the koto has the tune and the flute answers, then the flute has it and the koto steps back (`mark: 'p'` on a section, see `dynamics.js`). `node scores/band.mjs imayo out.wav` plays it into a file; `test/duets.test.mjs` compares both players with the old tune, note for note. The files of the band are kept for playing offline (`LATER` in `play.js`).
-- **Open:** nobody has listened to it yet. The iPhone app and "Play together" do not know the band: there the song is played without its flute
+- **Which flute:** the user heard this song with two versions of the shakuhachi, this one and one fitted anew to 13 players, and chose this one (24 December 2026).
+- **Open:** the shamisen and the bass koto have not been judged by ear yet. The iPhone app and "Play together" do not know the band: there the song is played without its flute
 
 ## Known gaps
 - Loss filter is up to ~35% too weak at middle partials. No string slap, no nonlinear pitch glide on hard plucks.
