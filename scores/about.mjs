@@ -189,5 +189,86 @@ export default {
     "A slide down over all strings, three harmonics of koto 2, and the last chord."
    ]
   }
+ },
+ "edo-ensemble": {
+  "title": "Edo Lullaby, for four (江戸子守唄)",
+  "by": "Tune: traditional. Arranged for two kotos, shakuhachi and shamisen for this project.",
+  "about": "The picture is in the old words: the nursemaid has gone over the mountain to her village and brings back a toy drum and a flute. The shamisen is the drum, the shakuhachi the flute.",
+  "parts": {
+   "dusk": [
+    "Dusk",
+    "Koto 1 rocks between two strings, the flute is far away. Koto 2 comes in with the last bar."
+   ],
+   "tune": [
+    "The tune",
+    "Plain, over a cradle of koto 2 (long, short). In the second line the shamisen goes along with the tune in its own low voice."
+   ],
+   "mountain": [
+    "Over the mountain",
+    "Koto 1 climbs, comes down again and climbs once more, with a push that is let go; the flute sings above it. The shamisen is silent."
+   ],
+   "toys": [
+    "The toys",
+    "The tune again, the second line an octave higher. Shamisen: two quick strokes and one, like the drum with two beads on strings. Flute: short calls, then a line of its own."
+   ],
+   "asleep": [
+    "Asleep",
+    "The last line of the tune, slower. The drum once more, half as fast; koto 2 holds one low note a bar; the flute has the last breath."
+   ]
+  }
+ },
+ "toryanse-ensemble": {
+  "title": "Tōryanse, for four (通りゃんせ)",
+  "by": "Tune: traditional. Arranged for two kotos, shakuhachi and shamisen for this project.",
+  "about": "A mother asks to pass a gate, a guard answers, and the speaker changes every two bars. The shakuhachi speaks for the mother, the shamisen for the guard. Koto 1 has the whole tune.",
+  "parts": {
+   "gate": [
+    "The gate",
+    "Knocks of the shamisen, stopped at once; koto 1 knocks faster and faster on one string, then sweeps the gate open."
+   ],
+   "talk": [
+    "The talk",
+    "The whole tune. Bars 3–4, 7–8 and 11–14 with the flute, 5–6 and 9–10 with the shamisen, the last five with everybody. The mother's last request is an octave higher and ends in a push that is let go."
+   ],
+   "path": [
+    "The path",
+    "Light steps upwards, the kotos in thirds. Then half steps, low and slow; one bar is silent but for a knock."
+   ],
+   "back": [
+    "The way back",
+    "The second half of the tune, faster, in octaves and chords, all four together."
+   ],
+   "shut": [
+    "The gate shuts",
+    "The call once more, slower. A sweep down, the last knock."
+   ]
+  }
+ },
+ "soran-ensemble": {
+  "title": "Sōran Bushi, for four (ソーラン節)",
+  "by": "Tune: folk song from Hokkaidō. Arranged for two kotos, shakuhachi and shamisen for this project.",
+  "about": "Fishers scoop the herring out of the net with big hand nets: one sings, the crew answers in the gaps. Koto 1 sings; shamisen and koto 2 are the crew and answer with one two-bar figure; the shakuhachi is the wind over the sea.",
+  "parts": {
+   "sea": [
+    "The sea",
+    "Two waves of koto 1 and a swell on one note. The flute plays wind, with a blast of air at the start."
+   ],
+   "haul": [
+    "The first load",
+    "The song, plain. The crew answers after each line. The flute is silent until the end."
+   ],
+   "pull": [
+    "The work",
+    "A figure that climbs from string to string, with koto 2 and then the flute joining. A wave down, then a bar of silence."
+   ],
+   "all": [
+    "The second load",
+    "Faster. The song in octaves, the shamisen follows it an octave lower, the flute sings the refrain with everybody."
+   ],
+   "catch": [
+    "The catch",
+    "A wave up, three shouts, a wave down, the last chord."
+   ]
+  }
  }
 };

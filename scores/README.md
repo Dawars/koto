@@ -13,6 +13,17 @@ Our own arrangements of old tunes, as later, harder levels of the koto game. Kot
 
 The tunes of Taki and Okano are the ones `docs/game-core.js` already has. Every other note was written here, from the bare tune or from nothing. No arrangement, recording or sheet music of anyone else was looked at or used.
 
+## For an ensemble
+Three songs of the game for koto 1 (the player), koto 2 (a second player, or the accompaniment), shakuhachi and shamisen (always accompaniment). They are scores only, in `ensembles.mjs`; the game does not load them. `ensembles.md` says how they are laid out and why.
+
+| Piece | Length | Tune | Picture |
+|---|---|---|---|
+| `edo-ensemble` Edo Lullaby, for four | 2:08 | Traditional | The nursemaid brings back a toy drum (shamisen) and a flute (shakuhachi) |
+| `toryanse-ensemble` Tōryanse, for four | 1:52 | Traditional | A mother (shakuhachi) and a guard (shamisen) talk at a gate |
+| `soran-ensemble` Sōran Bushi, for four | 2:02 | Folk song of Hokkaidō. See the note on its rights in `ensembles.md` | One sings, the crew (shamisen, koto 2) answers |
+
+`node scores/band.mjs edo-ensemble out.wav` plays one into a file, `only=koto1,koto2` leaves players out, and `loud` says how loud each player is in each part.
+
 ## Reading, hearing and checking a piece
 - **Read:** `kojo-duo.html`, `kojo-night.html`, `furusato-duo.html`, `ameagari.html`, `wheel.html` and `sakura-duo.html` show both parts bar by bar in string numbers, with koto 1 in three colours for the three levels. `node scores/sheet.mjs kojo-duo` writes the page again after a change.
 - **Hear:** `node scores/render.mjs kojo-duo out.wav` plays both parts on two calculated kotos (the engine of `docs/`) and writes a WAV file; about half a minute of work for each minute of music. Add `one` or `two` for a single koto, or two numbers for a stretch in seconds. `kagome`, `usagi` and `edo` work too: songs of the first list that have a second voice in `docs/duets.js`.
