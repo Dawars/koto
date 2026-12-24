@@ -56,5 +56,6 @@ const song = id => SONGS.find(p => p.id === id), easy = (id, left = false) => ch
 { // ---- on the page ---- the first time counts nothing, so nothing is counted there, also while it is paused; and the two links for Kagome work in every browser
   const play = readFileSync(new URL('../play.js', import.meta.url), 'utf8'), css = readFileSync(new URL('../play.css', import.meta.url), 'utf8');
   ok(/uncounted = \(\) => \(st\.mode === 'play' \|\| st\.mode === 'pause'\)/.test(play) && /toggle\('uncounted', !!st\.tease \|\| uncounted\(\)\)/.test(play) && /\.uncounted \.num:not\(\.time\)/.test(css) && /!uncounted\(\) && runAt/.test(play) && /bloom: st\.tease \|\| uncounted\(\) \? 0/.test(play), 'the first time through shows no points, no run and no bloom');
+  ok(/case 'path': if \(!newcomer\(\)\) \{ const id = [^;]*at = st\.place = \{ screen: 'path'/.test(play), "the browser's back and forward buttons find the paths page, although it loads a moment later");
   ok(/compare && a\[1\] === 'kagome' && a\[2\] === 'easy'/.test(play) && /newcomer = \(\) => !compare &&/.test(play), 'the links that compare both ways of Kagome open it also where it is locked'); }
 console.log(fails ? `${fails} FAILED` : 'all checks passed'); process.exit(fails ? 1 : 0);
