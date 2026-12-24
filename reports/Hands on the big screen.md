@@ -130,6 +130,25 @@ The leaning is the measured one, growing with the force. The straight arm follow
 
 One rest lasts 0.6 to 1.5 s, sometimes 3, while the plucked strings change by one or so. The fingers are often hidden, so these shares count only pictures that show them. Only the little finger rests on the bridge in the game.
 
+**Landing and floating.** Measured in a duet for two kotos, 49 s, each seen by two cameras. The hand of the calm melody is at the bridge about 90% of the time. The hand of the livelier second part is there only about 28% of the time: it lands with a stroke, lifts again after about 0.1 s and floats to the next one, 3 cm further in front of the bridge and with the fingertips 2 cm above the strings.
+
+The game decides this when a song is planned. The hand floats between two notes if there are at least 0.3 s between them and one of these is true:
+
+- the little finger needs another place on the bridge, or has none,
+- the hand leaps three strings or more,
+- the passage is lively: the hand travels more than 3.4 strings a second.
+
+Everything else stays at the bridge as before. The hand is always back 0.12 s before the next note, and it floats above the string that comes next.
+
+| | Real, calm part | Real, lively part | Game, 7 calmer parts | Game, 3 lively parts |
+|---|---|---|---|---|
+| Hand at the bridge | 90% of the time | 28% | 58 to 92% | 64 to 68% |
+| A typical rest | 0.4 s | 0.17 s | 0.3 to 1.5 s | 0.28 s |
+| Ring finger in the air: in front of the bridge | | 53 mm | | 34 mm |
+| Ring finger in the air: above the strings | | 20 mm | | 17 to 24 mm |
+
+The game's hand rests more than the real one. One reason: it always plucks 5.5 cm in front of the bridge, where the real hand was down at 65% of its notes too. The real player also played farther away, and there the hand hardly ever touched the bridge.
+
 **The idle left hand** lies in the lap in these lessons, or moves while its player speaks. Resting it on the strings is a wish, not a measurement.
 
 **Tremolo.** From 22 s of the second lesson: about 5 swings, so 10 strokes a second. The wrist moves only about 2 mm to each side, the knuckles 5 to 7, the tip of the index finger 7 to 9 (up to 15 when loud). So the hand rocks about a nearly still wrist. Thumb and index finger hold the pick between them. The pose is the middle of about 570 pictures; the ring and little finger differ most between them. Both hands use it.

@@ -127,6 +127,15 @@ export function resting(events, NO = 3, MOVE = 2.5) {
   const out = []; let m = last ? last.indexOf(Math.min(...last)) : 0; for (let i = events.length - 1; i >= 0; i--) { out[i] = all[m]; m = back[i][m]; } return out;
 }
 
+// ---- when the hand floats ---- Measured on two players of a duet (reports/Hands on the big screen.md): the hand of a calm melody rests on the bridge nearly all the time; the hand of a lively part lands with a stroke, lifts again soon after it and floats to the next one.
+// FLY: s that it needs between two notes, strings from which a leap lifts it, strings per second that make a passage lively. UP: how far it floats towards the left, how high its wrist goes, and by what angle the fingers rise. OFF, DOWN: s after a stroke when it lifts, and before the next one when it comes down.
+export const FLY = { least: .30, leap: 3, lively: 3.4 }, UP = [.028, .006, .09], OFF = .08, DOWN = .12;
+// events: [{ t, k, y }]: when, the place of the little finger, and where the hand is, in strings; nothing for y: a movement of its own. Gives for each: how far it floats before it, 0 to 1.
+export function flights(events) {
+  const way = events.map((e, i) => { const l = events[i - 1]; return l && e.y != null && l.y != null ? Math.abs(e.y - l.y) : 0; }), busy = events.map(({ t }) => events.reduce((n, e, j) => n + (Math.abs(e.t - t) <= 2 ? way[j] : 0), 0) / 4);
+  return events.map((e, i) => { const l = events[i - 1], gap = l ? e.t - l.t : 0; return !l || e.y == null || l.y == null || gap < FLY.least || gap > AHEAD || !(e.k !== l.k || e.k === null || way[i] >= FLY.leap || busy[i] > FLY.lively) ? 0 : clamp((gap - .15) / .35, .3, 1); });
+}
+
 // ---- the two hands of a player ----
 // place: { lengths: L, mark: s => where a harmonic is touched }. Then: touch(e, ms) for every touch as phones report it ('p', 'b', 'r', 't', together.js), and at(ms, song) for the two hands now. song: { blossoms, t, speed } or nothing.
 const AHEAD = 1.3, EVERY = 175, SAME = 60, STAY = 190, IDLE = 2600, MID = 6;      // AHEAD: seconds before a blossom at which the hand sets out. EVERY: ms between touches of one movement (tremolo, slide). SAME: ms within which strings are plucked together. STAY: how long a pick rests on the next string after its stroke
@@ -165,7 +174,8 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
     const E = []; for (const b of of) { const l = E.at(-1); if (l && Math.abs(b.t - l.t) < .03 && plain(b) && plain(l.b[0])) l.b.push(b); else E.push({ t: b.t, b: [b] }); }
     for (const e of E) { const q = plain(e.b[0]) ? [...new Set(e.b.flatMap(b => b.notes.map(n => n.s)))] : [e.b[0].lane]; e.ways = q.length > 1 || !plain(e.b[0]) ? [{ cost: 0, items: deal(q), y: [Math.max(...q) * NEAR, Math.max(...q) * NEAR] }] : [0, 1, 2].map(f => ({ cost: [0, .5, .4][f], items: [{ s: q[0], f }], y: f ? [(q[0] + 3) * NEAR, (q[0] + 8) * NEAR] : [q[0] * NEAR, q[0] * NEAR] })); }      // y: where the thumb may be meanwhile
     fingering(E, (a, b) => Math.max(0, a.y[0] - b.y[1], b.y[0] - a.y[1])).forEach((w, i) => { const e = E[i]; for (const b of e.b) plan.right.set(b, { t: e.t, items: w.items, next: E[i + 1] }); e.items = w.items; e.free = plain(e.b[0]); });
-    resting(E.map(e => ({ t: e.t / (song.speed || 1), items: e.free && e.items.length < 3 ? e.items : null }))).forEach((k, i) => { for (const b of E[i].b) plan.right.get(b).k = k; });
+    resting(E.map(e => ({ t: e.t / (song.speed || 1), items: e.free && e.items.length < 3 ? e.items : null }))).forEach((k, i) => { for (const b of E[i].b) plan.right.get(b).k = k; E[i].k = k; });
+    flights(E.map(e => ({ t: e.t / (song.speed || 1), k: e.k, y: e.free ? e.items.reduce((n, { s, f }) => n + s + (f ? 5.5 : 0), 0) / e.items.length : null }))).forEach((u, i) => { for (const b of E[i].b) plan.right.get(b).up = u; });
     const B = of.filter(b => b.bell).map(b => ({ t: b.t / (song.speed || 1), b, ways: [0, 1, 2, 3].map(f => ({ cost: [.3, 0, .05, .25][f], f, s: b.lane, p: P(b.lane, mark(b.lane)) })) }));
     fingering(B, (a, b) => { const d = Math.hypot(b.p[0] - a.p[0] - LIES[b.f][0] + LIES[a.f][0], b.p[1] - a.p[1] - LIES[b.f][1] + LIES[a.f][1]); return Math.max(0, d - (a.f === b.f ? .004 : CAN[a.f] + CAN[b.f])); }).forEach((w, i) => { B[i].w = w; plan.left.set(B[i].b, { w, next: B[i + 1] }); }); return plan;
   };
@@ -180,6 +190,8 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
     const v = stand(opened(group, k === null ? fired : new Map()), group.map(g => [g.f, k === null && fired.has(g.s) ? after(g) : before(g)]), true, false, .001, k);
     if (k === null || !fired.size) return v; const W = placed(v), used = group.map(g => g.f); let a = v.slice(9); for (const g of group) if (fired.has(g.s)) { const d = add(after(g), W[0], -1); a = S.reach(a, g.f, [1, 2, 3].map(i => dot(d, W[i])), true, 14, g.f ? null : along(W, course(after(g)))); } return [...v.slice(0, 9), ...S.apart(a, used)];      // the hand rests on its little finger: only the finger that plucks moves on
   };
+  // the hand in the air above its next string
+  const floating = (v, u) => { const x = [-UP[2] * u, 0, 0], a = v.slice(9); for (const f of [3, 4]) a[S.own(f)[0]] = Math.max(Math.min(a[S.own(f)[0]], .1), a[S.own(f)[0]] - .16 * u); return [v[0] + UP[0] * u, v[1], v[2] + UP[1] * u, ...Body.spin(v.slice(3, 6), x), ...Body.spin(v.slice(6, 9), x), ...a]; };
   // the place for a note that no plan knew: the old one if it still does
   const settle = (items, old) => { const c = k => lean(items, k), best = GAPS.reduce((a, b) => c(b) < c(a) ? b : a); return old !== null && c(old) < 3 ? old : c(best) < 3 ? best : null; };
   // Tremolo, measured: the wrist hardly moves, 2 mm to each side, the knuckles 6 and the fingertip 8. So the whole hand turns about the wrist, to and fro, and passes the string at every touch.
@@ -195,11 +207,11 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
   const due = (song, need, far) => { if (!song) return null; const z = b => (b.t - song.t) / song.speed; for (const b of song.blossoms) { const d = z(b); if (d > far) return null; if (d > -.16 && !b.state && need(b)) return { b, wait: Math.max(0, d) }; } return null; };
   function goalR(ms, song) {
     const g = right, age = ms - g.t; g.k = null; if (calm()) { const m = due(song, () => true, AHEAD); return [lifted(ready(deal([m?.b.lane ?? g.s ?? MID])), .012), 5]; }
-    const n = due(song, () => true, AHEAD); g.soon = n?.b; let to = null; if (n) { const { b } = n, items = plain(b) ? aims(b, song) : null, k = items ? planned(song).right.get(b)?.k ?? null : null, v = b.roll?.strings.length > 1 ? ready(deal(b.roll.strings)) : b.roll ? lifted(rolling(b.lane, .005), .004) : b.slide ? sweeping(b.lane, b.slide.dir) : b.rub ? lifted(scraping(b.lane + 1, 0), .004) : ready(items, undefined, k), d = R.now ? over(R.now, v) : 0; to = { b, items, v, d, k, wait: n.wait }; }
+    const n = due(song, () => true, AHEAD); g.soon = n?.b; let to = null; if (n) { const { b } = n, items = plain(b) ? aims(b, song) : null, k = items ? planned(song).right.get(b)?.k ?? null : null, v = b.roll?.strings.length > 1 ? ready(deal(b.roll.strings)) : b.roll ? lifted(rolling(b.lane, .005), .004) : b.slide ? sweeping(b.lane, b.slide.dir) : b.rub ? lifted(scraping(b.lane + 1, 0), .004) : ready(items, undefined, k), d = R.now ? over(R.now, v) : 0; to = { b, items, v, d, k, wait: n.wait, up: items ? planned(song).right.get(b)?.up ?? 0 : 0 }; }
     const stay = (long, short) => age < short || age < long && !(to && to.wait < 1.25 * least(to.d, FAST.right) + .06);      // the hand leaves in time for the next note
     if (g.kind === 'roll' && stay(EVERY + 60, 110)) return [swung(g, age), 75]; if (g.kind === 'rock' && stay(EVERY + 60, 110)) return [rocking(g, age), 60]; if (g.kind === 'sweep' && stay(EVERY, 90)) return [sweeping(g.s, g.dir), 70];
-    if (g.kind === 'scrape' && stay(260, 120)) return [scraping(g.s, Math.min(1, age / 110)), 60]; if (g.kind === 'pluck' && stay(STAY, 55)) { g.k = g.held; return [ready(g.group, g.fired, g.held), 80]; }
-    g.next = g.items = null; if (to) { g.next = to.b; g.items = to.items; g.nextK = to.k; if (to.wait < .5 || to.k === g.held) g.k = to.k; return [lifted(to.v, to.wait > .05 && to.d > .012 ? Math.min(.02, .4 * to.d) : 0), clamp(7 / (to.wait + .03), 14, 70)]; }
+    if (g.kind === 'scrape' && stay(260, 120)) return [scraping(g.s, Math.min(1, age / 110)), 60]; if (g.kind === 'pluck' && stay(to?.up ? 1000 * OFF : STAY, 55)) { g.k = g.held; return [ready(g.group, g.fired, g.held), 80]; }
+    g.next = g.items = null; if (to) { g.next = to.b; g.items = to.items; g.nextK = to.k; if (to.up && to.wait > DOWN) return [floating(to.v, to.up), clamp(7 / (to.wait - DOWN + .12), 14, 45)]; if (to.up) { g.k = to.k; return [to.v, clamp(7 / (to.wait + .02), 45, 70)]; } if (to.wait < .5 || to.k === g.held) g.k = to.k; return [lifted(to.v, to.wait > .05 && to.d > .012 ? Math.min(.02, .4 * to.d) : 0), clamp(7 / (to.wait + .03), 14, 70)]; }
     if (age < IDLE && g.s !== undefined) { const last = g.kind === 'pluck' || g.kind === 'rock' ? g.group : deal([g.s]); g.k = last.length < 3 ? settle(last, g.held ?? null) : null; return [lifted(ready(last, undefined, g.k), .010 + .0012 * Math.sin(ms / 700)), 14]; } return [lifted(loose(), .0015 * Math.sin(ms / 900)), 6];
   }
   // left of its bridge, where a string is pressed; a hand's breadth away, but never on the end of the koto
@@ -239,7 +251,7 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
     // The little finger on the end bridge: while the hand moves, it stays exactly at its place, and goes to another one in a small hop. lying.hold: 1 when it lies there.
     lie(W, a, ms) {
       const q = lying, dt = clamp((ms - q.ms) / 1000, 0, .1), k = right.k ?? null; q.ms = ms; if (k !== null) { const to = rested(k); if (!q.at || q.hold <= 0) q.at = to; const d = add(to, q.at, -1), l = Math.hypot(...d); q.at = l <= .7 * dt ? to : add(q.at, d, .7 * dt / l); q.k = k; q.way = l; } if (!q.at) return a;
-      const e = add([q.at[0], q.at[1], q.at[2] + Math.min(.008, .5 * (q.way ?? 0)) + .006 * (1 - q.hold)], W[0], -1), g = [1, 2, 3].map(i => dot(e, W[i])), b = S.reach(a, 4, g), off = Math.hypot(...add(S.tip(b, 4), g, -1)); q.hold = clamp(q.hold + (k !== null && off < .0025 ? 1 : -1) * dt / .12, 0, 1); if (!q.hold) { q.k = null; return a; } return a.map((v, i) => v + q.hold * (b[i] - v));
+      const e = add([q.at[0], q.at[1], q.at[2] + Math.min(.008, .5 * (q.way ?? 0)) + .006 * (1 - q.hold)], W[0], -1), g = [1, 2, 3].map(i => dot(e, W[i])), b = S.reach(a, 4, g), off = Math.hypot(...add(S.tip(b, 4), g, -1)); q.hold = clamp(q.hold + (k !== null && off < .0025 ? dt / .05 : -dt / .12), 0, 1); if (!q.hold) { q.k = null; return a; } return a.map((v, i) => v + q.hold * (b[i] - v));
     }, lying,
     // the string that the left hand pushes: its number and where the two fingers hold it down
     dent(h) { if (left.kind !== 'press' || left.pulled) return null; const s = left.s, at = [1, 2].map(f => { const q = S.tip(h.a, f), [x, , z] = [0, 1, 2].map(i => h.W[0][i] + h.W[1][i] * q[0] + h.W[2][i] * q[1] + h.W[3][i] * q[2]), p = P(s, x); return [x, p[1], Math.min(p[2], z)]; }).sort((a, b) => a[0] - b[0]); return at.some(p => P(s, p[0])[2] - p[2] > .001) ? { s, at } : null; },
