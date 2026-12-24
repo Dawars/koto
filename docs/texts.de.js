@@ -150,6 +150,7 @@ export default {
   'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'Das Eisenbahnlied. Unter der Melodie fährt ein Dampfzug mit.',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Volkslied aus Hokkaidō', 'song.soran.about': 'Heringsfischer holen das Netz ein. Jeder Wischer ist ein Ruck am Seil, jedes Tremolo ein Ruf.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'Der Mond über einer Burgruine. Die alte Melodie mit unserer eigenen Koto-Stimme.',
+  'song.imayo.title': 'Etenraku Imayō', 'song.imayo.by': 'Alte Hofmelodie, für dieses Spiel bearbeitet', 'song.imayo.about': 'Mit einer Shakuhachi, der Bambusflöte. Auf halbem Weg übernimmt sie die Melodie, und du begleitest.',
   'song.kojo-duo.title': 'Kōjō no Tsuki, Duett', 'song.kojo-duo.by': 'Rentarō Taki, 1901, für dieses Spiel bearbeitet', 'song.kojo-duo.about': 'Ein Konzertstück in sechs Teilen. Eine zweite Koto spielt mit dir.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, bei Nacht', 'song.kojo-night.by': 'Rentarō Taki, 1901, für dieses Spiel bearbeitet', 'song.kojo-night.about': 'Eine Nacht an der Ruine, für zwei Kotos. Die ganze Melodie kommt erst am Schluss.',
   'song.furusato-duo.title': 'Furusato, Duett', 'song.furusato-duo.by': 'Teiichi Okano, 1914, für dieses Spiel bearbeitet', 'song.furusato-duo.about': 'Für zwei Kotos. In der Mitte tauschen sie die Rollen, und du spielst über der Melodie.',

@@ -12,13 +12,13 @@ const A = { LEVEL: 0, BEND: 1, L: 2, PER: 3, MF: 4, MMASS: 5, MQ: 6, MWOOD: 7, M
 const FULL = 720, BASE = 1024;
 
 export class WasmKoto {
-  constructor(fs, { body = sketchBody(), lengths = tuningLengths('hirajoshi'), Kmax = FULL } = {}) {
+  constructor(fs, { body = sketchBody(), lengths = tuningLengths('hirajoshi'), Kmax = FULL, make = kotoWasm, strings = NS, params = null } = {}) {      // make, strings, params: another build of the engine with its own settings (bass-koto.js)
     this.fs = fs; this.p = { ...DEFAULTS }; this.Kmax = Math.max(Kmax, body.modes.length);
-    const size = 0; const x = kotoWasm(BASE); this.x = x; const need = x.koto_size(this.Kmax); this.top = BASE + need; this.grow(this.top + 4 * 65536);
+    const size = 0; const x = make(BASE); this.NS = strings; this.x = x; const need = x.koto_size(this.Kmax); this.top = BASE + need; this.grow(this.top + 4 * 65536);
     this.k = x.koto_init(BASE, this.Kmax, fs); this.files = new Map(); this.burstOn = null; this.outN = 0; void size;
-    this.args = this.take(256); this.pk = this.take(256); this.lens = this.take(8 * NS);
-    this.f64(this.lens, NS).set(lengths); x.koto_lengths(this.k, this.lens);
-    this.useBody(body);
+    this.args = this.take(256); this.pk = this.take(256); this.lens = this.take(8 * strings);
+    this.f64(this.lens, strings).set(lengths); x.koto_lengths(this.k, this.lens);
+    this.useBody(body); if (params) this.set(params);
   }
   // ---- memory ----
   grow(n) { const m = this.x.memory, have = m.buffer.byteLength; if (n > have) m.grow(Math.ceil((n - have) / 65536)); }
@@ -80,13 +80,13 @@ export class WasmKoto {
   get tipped() { return this.get(G.TIPPED); }
   get rubbing() { return this.get(G.RUBBING); }
   get w() { return this.get(G.W); }
-  get tips() { return Array.from({ length: NS }, (_, s) => this.get(G.TIP, s) ? { left: this.get(G.TIP_LEFT, s) } : null); }
-  get down() { return Array.from({ length: NS }, (_, s) => this.get(G.DOWN, s) ? { still: !!this.get(G.DOWN_STILL, s) } : null); }
-  get ex() { return Array.from({ length: NS }, (_, s) => ({ rub: this.get(G.EX_RUB, s) })); }
-  get L() { return this.f64(this.addr(A.L), NS); }
-  get bend() { return this.f64(this.addr(A.BEND), NS); }
-  get level() { return this.f64(this.addr(A.LEVEL), NS); }
-  get per() { return this.f64(this.addr(A.PER), 2 * NP); }
+  get tips() { return Array.from({ length: this.NS }, (_, s) => this.get(G.TIP, s) ? { left: this.get(G.TIP_LEFT, s) } : null); }
+  get down() { return Array.from({ length: this.NS }, (_, s) => this.get(G.DOWN, s) ? { still: !!this.get(G.DOWN_STILL, s) } : null); }
+  get ex() { return Array.from({ length: this.NS }, (_, s) => ({ rub: this.get(G.EX_RUB, s) })); }
+  get L() { return this.f64(this.addr(A.L), this.NS); }
+  get bend() { return this.f64(this.addr(A.BEND), this.NS); }
+  get level() { return this.f64(this.addr(A.LEVEL), this.NS); }
+  get per() { return this.f64(this.addr(A.PER), 4 * this.NS); }
   get u() { return this.f64(this.addr(A.U), this.K); }
   get yp() { return this.f64(this.addr(A.YP), this.K); }
 }

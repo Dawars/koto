@@ -1,0 +1,19 @@
+// The big screen's own "graphics and sound details": what is in use, how fast it is, and why anything is not at its best. With ?debug=1 in the address, or when the details are switched on in
+// the settings of the game (quality.js, whose words it uses). Loaded only then.
+import { t as tr, num } from './texts.js'; import { describe, changes } from './quality.js'; import { readCommit } from './settings.js';
+// s(): what together.js knows: way, sound, S, world, sharp (share of the full sharpness), glow: why it is the stored one ('' when live), took: ms for one live picture, hands: '' or why there are none, lag: seconds, playing: is the stage on now.
+export function detailsView({ s: now, root }) {
+  const box = Object.assign(document.createElement('div'), { className: 'details' }), list = document.createElement('dl'); box.append(list); root.append(box); let seen = 0, from = performance.now(), version = '';
+  fetch(`version.json${globalThis.VERSION ?? ''}`).then(r => r.ok ? r.text() : '').then(readCommit).then(c => { version = c?.short ?? ''; }).catch(() => {});
+  const rows = () => {
+    const t = performance.now(), rate = Math.round(1000 * seen / (t - from)), q = now(), { sound, way, S } = q; seen = 0; from = t; box.classList.toggle('low', !q.playing);
+    const d = describe({ ready: true, still: true, whySound: way.sound, few: null, count: sound.count, simple: sound.simple, lack: sound.levels?.at(-1)?.why === 'no body', soft: sound.light, silent: sound.silent, secure: isSecureContext, gpu: true, why: way.graphics }), say = ([a, b]) => a ? `${a}: ${b}` : b, D = Math.min(2, devicePixelRatio || 1), pct = Math.round(100 * q.sharp);
+    const out = [[tr('set.graphics'), tr(q.world ? 'together.d.stage' : 'together.d.flat')], [tr('details.picture'), tr('details.size', { w: Math.round(innerWidth * D), h: Math.round(innerHeight * D), sharp: pct < 99 ? tr('together.d.sharp', { pct }) : tr('details.sharp'), rate })],
+      [tr('together.d.glow'), q.glow ? `${tr('together.d.stored')}. ${tr(`together.d.why.${q.glow}`)}` : tr('together.d.live', { ms: num(+q.took.toFixed(1)) })], [tr('together.d.hands'), tr(q.hands ? `together.d.no.${q.hands}` : 'together.d.shown')],
+      [tr('set.sound'), say(d.sound) + (sound.ctx || sound.silent ? '' : tr('details.firstTap'))]];
+    if (sound.work !== undefined && !sound.light) out.push([tr('details.work'), tr('details.workText', { pct: Math.round(100 * sound.work) })]); if (d.off !== null) out.push([tr('details.near'), d.off ? tr(d.off < 1 ? 'details.nearText' : 'details.farText', { db: num(+d.off.toFixed(1)) }) : tr('details.nearFull')]); if (sound.levels?.length > 1) out.push([tr('details.changes'), changes(sound.levels).join(' · ')]);
+    if (S) out.push([tr('together.lag'), `${Math.round(1000 * q.lag)} ms`]); if (version) out.push([tr('set.version'), version]); return out;
+  };
+  const show = () => list.replaceChildren(...rows().flatMap(([a, b]) => [Object.assign(document.createElement('dt'), { textContent: a }), Object.assign(document.createElement('dd'), { textContent: b })])); show(); setInterval(show, 1000); now().sound.report?.(true);
+  return { seen() { seen++; } };
+}

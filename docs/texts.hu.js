@@ -150,6 +150,7 @@ export default {
   'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'A vasút dala. A dallam alatt egy gőzös zakatol.',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Népdal Hokkaidóról', 'song.soran.about': 'Heringhalászok húzzák be a hálót. Minden suhintás egy rántás a kötélen, minden tremoló egy kiáltás.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'Hold egy várrom fölött. A régi dallam, köré írt saját kotoszólammal.',
+  'song.imayo.title': 'Etenraku Imayō', 'song.imayo.by': 'Régi udvari dallam, ehhez a játékhoz átdolgozva', 'song.imayo.about': 'Egy sakuhacsival, a bambuszfuvolával. Félúton átveszi a dallamot, és te kíséred.',
   'song.kojo-duo.title': 'Kōjō no Tsuki, duett', 'song.kojo-duo.by': 'Rentarō Taki, 1901, a játékhoz átdolgozva', 'song.kojo-duo.about': 'Koncertdarab hat részben. Egy második koto játszik veled.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, éjjel', 'song.kojo-night.by': 'Rentarō Taki, 1901, a játékhoz átdolgozva', 'song.kojo-night.about': 'Egy éjszaka a romoknál, két kotóra. A teljes dallam csak a végén szólal meg.',
   'song.furusato-duo.title': 'Furusato, duett', 'song.furusato-duo.by': 'Teiichi Okano, 1914, a játékhoz átdolgozva', 'song.furusato-duo.about': 'Két kotóra. A közepén szerepet cserélnek, és te a dallam fölött játszol.',

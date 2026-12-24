@@ -54,12 +54,13 @@ export function express(p) {
     if (Math.abs(n.t - q.z) < .01 && !two) d += i === P.length - 1 ? EXPR.close : EXPR.land; return db(d + EXPR.vary * luck(n.t, n.s)); };
   // vibrato on the longest held tune notes, one a phrase at most and one phrase in EXPR.few (in written time)
   const onsets = [...new Set(p.notes.filter(own).map(n => Math.round(n.t * 100) / 100))].sort((a, b) => a - b), hold = n => Math.min(onsets.find(t => t > n.t + .02) ?? p.seconds, ...p.notes.filter(m => m.s === n.s && m.t > n.t + .02).map(m => m.t)) - n.t;
-  const long = P.map(q => [...lead].filter(n => phraseOf(n.t) === q && (n.tech ?? 'plain') === 'plain' && !n.curve?.length && !n.start).map(n => [n, hold(n)]).filter(q => q[1] >= EXPR.held).sort((a, b) => b[1] - a[1])[0]).filter(Boolean).sort((a, b) => b[1] - a[1] || a[0].t - b[0].t);
+  const long = P.map(q => [...lead].filter(n => phraseOf(n.t) === q && (n.tech ?? 'plain') === 'plain' && !n.curve?.length && !n.start && n.bare !== 'left').map(n => [n, hold(n)]).filter(q => q[1] >= EXPR.held).sort((a, b) => b[1] - a[1])[0]).filter(Boolean).sort((a, b) => b[1] - a[1] || a[0].t - b[0].t);
   const sway = new Map(long.slice(0, Math.ceil(P.length / EXPR.few)));
   const copy = new Map(), base = new Map(); prepare({ tuning: p.tuning, notes: p.notes.map(n => { const m = { ...n }; copy.set(m, n); return m; }) }).notes.forEach(m => base.set(copy.get(m), m.vel));
   for (const n of p.notes) { if (n.tech !== 'rub' && n.v === undefined) n.v = Math.max(.15, cap(base.get(n) * loud(n))); if (sway.has(n)) n.curve = vibrato(sway.get(n), 1 + .2 * luck(n.t, 20)); }
   const move = n => { const t0 = n.t, t1 = W(t0); if (n.len) n.len = W(t0 + n.len) - t1; if (n.busy) n.busy = W(t0 + n.busy) - t1; if (n.curve?.length) n.curve = n.curve.map(([dt, v]) => [+(W(t0 + dt) - t1).toFixed(4), v]); n.t = t1; n.was ??= t0; };      // was: the written time, by which quick notes become a short slide (glissandi in game-core.js)
   if (p.second) { const two = p.second.notes; for (const n of two) { if (n.tech !== 'rub') n.vel = n.v = Math.max(.12, cap(n.vel * loud(n, true))); } two.forEach(move); prepare(p.second); }
+  for (const b of p.band ?? []) { for (const n of b.notes) { if (n.tech !== 'rub') n.vel = n.v = Math.max(.12, cap((n.vel ?? n.v) * loud(n, true))); move(n); } if (b.kind === 'koto') prepare(b); }      // the band breathes with the koto
   p.notes.forEach(move); for (const s of p.starts ?? []) { s.written = s.t; s.t = W(s.t); } if (p.parts) { p.written = { parts: p.parts }; p.parts = p.parts.map(W); } if (p.dynamics) p.dynamics = p.dynamics.map(([t, ...mark]) => [W(t), ...mark]); p.warp = W; if (p.moves) p.moves = p.moves.map(([t, s, m]) => [W(t), s, m]); if (TUNE[p.id]) TUNE[p.id] = TUNE[p.id].map(W); p.seconds = W(p.seconds); p.phrases = P.map(q => ({ a: W(q.a), z: W(q.z), b: W(q.b) }));
   return p;
 }
