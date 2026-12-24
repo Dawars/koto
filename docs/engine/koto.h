@@ -5,9 +5,17 @@
 #define KOTO_H
 #include <stdint.h>
 
+#ifdef KOTO_BASS                       // the bass koto (build.mjs bass): 17 strings, each with its own weight and pull. Everything else is the same engine
+#define KOTO_NS 17
+#define KOTO_NP 34
+#define KOTO_NW 68
+#define KOTO_PORTS 36                  // NP and two more for the ends of the strings, in fours
+#else
 #define KOTO_NS 13
 #define KOTO_NP 26
 #define KOTO_NW 52
+#define KOTO_PORTS 28
+#endif
 #define KOTO_SIZE 4096
 #define KOTO_WAVE 96
 #define KOTO_BURST 256

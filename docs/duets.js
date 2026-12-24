@@ -1,7 +1,7 @@
 // The songs that come after the menu works (play.js), so that the first page stays small: concert pieces for two kotos, our own arrangements of old tunes, and two pieces of the piece player.
 // Koto 1 is the player's part. Koto 2 accompanies on a second instrument with its own tuning (partner, at the end of this file).
 // Every note here was written for this game from the bare tunes; no arrangement, recording or score of anyone else was used.
-import { SONGS, TUNE, FLOORS, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { feel } from './feel.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js'; import { express } from './expression.js'; import { CLASSICS } from './classics.js';
+import { SONGS, TUNE, FLOORS, slideNote, rubNote } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { feel } from './feel.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js'; import { express } from './expression.js'; import { CLASSICS } from './classics.js'; import { PARTS } from './band-score.js';
 // ---- how a part is written ----
 // Bars are separated by |, notes by commas: "F#4 .5" is a note of half a beat, "r 1" a rest, "s1 2" string 1 whatever it is tuned to.
 // "B3+B4 1" two strings at once. "B4° 1" a harmonic. "F4^1 2" a push (押): plucked, then pressed up one half tone half way through ("F4^1@.5 2": after half a beat; "F#4^1@1 1 3": the pushed note is held for three beats, into the next bar). "F#4v1 1" a pull (ヒ): it sinks one half tone and comes back.
@@ -36,15 +36,17 @@ function line(text, { t0, beat, strings, bar, second, quarter, name, even }) {
 }
 // even: all notes of the tune are equally strong, as a player reads a sheet that gives no loudness; a piece without it stresses the first beat of each bar.
 // A piece from its sections: each has a speed and both parts. Returns the song as the game wants it, with koto 2 in `second` (its own tuning, its notes ready to play).
-function piece({ id, title, strings, second, sections, taste, bar = 4, ...rest }) {
-  const notes = [], other = [], quarter = 60 / sections[taste[0]].bpm, starts = []; let t0 = .3;
+// players: who else accompanies (band.js), as [{ kind: 'shakuhachi' | 'shamisen' | 'bass' | 'koto', tuning, pan, gain }], and in each section `band` with one part for each of them, written as band-score.js says (a koto: as here). Without `two` there is no second koto.
+export function piece({ id, title, strings, second, sections, taste, bar = 4, players = [], ...rest }) {
+  const notes = [], other = [], band = players.map(p => ({ ...p, notes: [] })), quarter = 60 / sections[taste[0]].bpm, starts = []; let t0 = .3;
   for (const [i, S] of sections.entries()) {
-    const beat = 60 / S.bpm, o = { t0, beat, bar: S.bar ?? bar, quarter, even: rest.even }, all = [].concat(S.one).map(x => line(x, { ...o, strings, name: `${title}, part ${i + 1}, koto 1` })), two = [].concat(S.two).map(x => line(x, { ...o, strings: second, second: true, name: `${title}, part ${i + 1}, koto 2` })), n = all[0].beats;
+    const beat = 60 / S.bpm, o = { t0, beat, bar: S.bar ?? bar, quarter, even: rest.even }, all = [].concat(S.one).map(x => line(x, { ...o, strings, name: `${title}, part ${i + 1}, koto 1` })), two = [].concat(S.two ?? []).map(x => line(x, { ...o, strings: second, second: true, name: `${title}, part ${i + 1}, koto 2` })), n = all[0].beats;
     if ([...all, ...two].some(l => l.beats !== n)) throw new Error(`${title}, part ${i + 1}: the lines have ${[...all, ...two].map(l => l.beats)} beats`);
+    band.forEach((p, k) => { const o2 = { t0, beat, bar: o.bar, tuning: p.tuning, name: `${title}, part ${i + 1}, ${p.kind} ${k + 1}` }, x = S.band?.[k]; if (x) p.notes.push(...p.kind === 'koto' ? line(x, { ...o, strings: p.tuning, second: true, name: o2.name }).notes : PARTS[p.kind](x, o2)); });
     notes.push(...all.flatMap(l => l.notes)); other.push(...two.flatMap(l => l.notes)); starts.push({ t: t0, beat, name: S.name, bar: o.bar }); t0 += n * beat;
   }
   const [k, from, to] = taste, at = b => starts[k].t + b * starts[k].beat; TUNE[id] = [at(from) - .02, at(to) - .1];
-  return { ...rest, id, title, quarter, tuning: { strings }, notes, seconds: t0 + 1.2, starts, second: prepare({ tuning: { strings: second }, notes: other }) };
+  return { ...rest, id, title, quarter, tuning: { strings }, notes, seconds: t0 + 1.2, starts, ...(second ? { second: prepare({ tuning: { strings: second }, notes: other }) } : {}), ...(band.length ? { band: band.map(p => p.kind === 'koto' ? prepare(p) : p) } : {}) };
 }
 // ---- the pieces ----
 // The tune: Rentarō Taki, 1901 (he died in 1903), as the first print has it, with the E sharp; it is the one in game-core.js. Everything else is ours.
@@ -199,7 +201,7 @@ Object.assign(EN, WORDS);
 export const QUIET = .8, PAN = .35;      // the second koto is a little softer than the player's, and sits to the right
 export const secondNotes = (c, from, to = Infinity, heard = -9) => c.second.notes.filter(n => n.t > from + .02 && n.t <= to && n.t >= heard);
 export function partner({ st, sound, loud, touch = false }) {
-  let two = null, soft = null, turn = 0; const lengths = m => m.map(v => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((v - 69) / 12))))), post = m => { if (soft) soft.post(m); else two?.later(m); }, later = sound.later;
+  let two = null, soft = null, turn = 0, band = null, call = 0; const lengths = m => m.map(v => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((v - 69) / 12))))), post = m => { if (soft) soft.post(m); else two?.later(m); }, later = sound.later;
   async function ready(L) {
     if (soft) return; if (sound.light || touch && !sound.node?.app || !sound.node) {      // phones: stored notes, but not in the iPhone app, whose own sound thread has the time
      if (two) { two.later({ type: 'quit' }); two.node.disconnect(); two = null; } const { loadNotes, lightKoto } = await import('./light-sound.js'), notes = await loadNotes(sound.ctx); if (soft) return; const out = new StereoPannerNode(sound.ctx, { pan: PAN }); out.connect(sound.bus); soft = lightKoto(sound.ctx, notes, out, L, () => {}); soft.post({ type: 'volume', value: loud() * QUIET }); return; }
@@ -210,15 +212,24 @@ export function partner({ st, sound, loud, touch = false }) {
     L.forEach((v, s) => { post({ type: 'press', s, semis: 0 }); post({ type: 'move', s, L: v }); }); const now = sound.ctx.currentTime;
     post({ type: 'song', notes: secondNotes(c, from, to, st.heardTo ?? -9).flatMap(n => noteEvents(n, at)).filter(e => at0 + e.t > now + .01), at0 });      // what the wait for the second koto has cost is left out, never played late
   }
+  // The band (band.js): shakuhachi, shamisen and bass koto of a song that names them, always calculated live, also on phones: together they are less work than one koto.
+  async function join(c, from, to, at0) {
+    const mine = ++call, at = t => (t - from) / c.speed; try { if (!band) { const { createBand } = await import('./band.js'); band ??= createBand(sound, { volume: () => loud() * QUIET, few: touch ? 80 : undefined }); } if (!await band.begin(c.band)) return; } catch (e) { console.warn('the band stays away:', e.message); return; } if (mine !== call) return;
+    const now = sound.ctx.currentTime, heard = st.heardTo ?? -9; band.play(c.band, at, at0, n => n.t <= from + .02 || n.t > to || n.t < heard || at0 + at(n.t) < now + .01);
+  }
+  const alone = m => { call++; band?.post(m); };
   sound.later = m => {
     later(m); if (!sound.ctx || sound.silent) return;
+    if (m.type === 'stop' || m.type === 'silence') alone(m); else if (m.type === 'volume') band?.post({ ...m, value: m.value * QUIET }); else if (m.type === 'song') { const c = st.game?.c; if (c?.band?.length && !st.lesson && (st.mode === 'play' || st.mode === 'menu')) join(c, st.from, st.mode === 'menu' ? TUNE[c.id][1] : Infinity, m.at0); else alone({ type: 'stop' }); }
     if (m.type === 'stop' || m.type === 'silence') { turn++; post(m); } else if (m.type === 'volume') post({ ...m, value: m.value * QUIET });
     else if (m.type === 'song') { const c = st.game?.c, on = c?.second && !st.lesson && (st.mode === 'play' || st.mode === 'menu'); if (on) start(c, st.from, st.mode === 'menu' ? TUNE[c.id][1] : Infinity, m.at0); else { turn++; post({ type: 'stop' }); two?.apart(false); } }
   };
-  return { get on() { return !!(two?.node || soft); }, get light() { return !!soft; } };
+  return { get on() { return !!(two?.node || soft); }, get light() { return !!soft; }, get band() { return !!band?.on; } };
 }
 // Test levels from other people's sheets, only on this computer (test-levels.js). They join SONGS before play.js adds the new songs to the menu.
 if (['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) await import('./test-levels.js').then(m => m.addTests()).catch(() => {});
+// Trial songs with the band (band-tries.js): also only here, until the instruments have been listened to.
+if (['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) await import('./band-tries.js').then(m => m.addTries(piece)).catch(e => console.warn('band tries left out:', e.message));
 // A song from the editor, only when the address asks for it (?draft=<id>, song-file.js). And the editor itself wants the songs as they are written.
 { const id = /[?&]draft=([\w-]+)/.exec(globalThis.location?.search ?? '')?.[1]; if (id) await import('./song-file.js').then(m => m.addDraft(id)).catch(e => console.warn('draft left out:', e.message)); }
 globalThis.KOTO_WRITTEN?.(SONGS, TUNE);

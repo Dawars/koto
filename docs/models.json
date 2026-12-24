@@ -226,11 +226,11 @@
   "koto-wasm.js": {
    "with": {},
    "files": {
-    "engine/koto.c": "f98bd1658e82",
-    "engine/koto.h": "fdf67a80f6ce",
+    "engine/koto.c": "2ccb082fe2b5",
+    "engine/koto.h": "4491a20790ba",
     "engine/ji-data.h": "ad81847d07be"
    },
-   "is": "de43d5aedf61"
+   "is": "36ea53dce422"
   },
   "order.json": {
    "with": {
@@ -240,6 +240,16 @@
     "body-glow.bin.gz": "e15409c40e14"
    },
    "is": "2ccc8b6fabc5"
+  },
+  "bass-wasm.js": {
+   "with": {},
+   "files": {
+    "engine/koto.c": "2ccb082fe2b5",
+    "engine/koto.h": "4491a20790ba",
+    "engine/ji-data.h": "ad81847d07be",
+    "engine/bass-data.h": "1664f57838c0"
+   },
+   "is": "18bc933a97ac"
   }
  }
 }

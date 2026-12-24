@@ -1,0 +1,4 @@
+{ "length": 2.12, "width": 0.33, "height": 0.100, "mass": 11.2, "back": 0.012, "shell": 0.0415, "bow": 0.028, "side": 0.016, "head_x": 0.125,
+  "holes": { "head": [0.165, 0.271, 0.080], "tail": [1.962, 2.069, 0.073] },
+  "strings": 17, "pitch": 0.0178, "reach": [0.22, 1.72], "bridge": { "feet": 0.065, "height": 0.086 },
+  "top": 3000, "modes": [390, 400], "keep": 240 }
