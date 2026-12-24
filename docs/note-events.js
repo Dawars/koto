@@ -9,6 +9,7 @@ export const slideNotes = n => n.run ? n.run.map(q => ({ ...q, vel: n.vel * q.k 
 // n.play (tremolo.js, only in the player): dt = earlier or later, gain, opt = how the string is touched, bend = the left hand sways a long tremolo, held = it does so already when this stroke comes.
 // n.bare: 'left' or 'right', plucked without a pick (LEVELS.md)
 export function noteEvents(n, at, soonest = 0.03) {
+  if (n.rubs) return (n.tech === 'plain' ? [n.rubs[0]] : n.rubs).flatMap(([dt, s, v]) => noteEvents({ tech: 'rub', t: n.t + dt, s, v }, at, soonest));
   if (n.tech === 'rub') return rubPair(n.s).map((s, i) => ({ type: 'rub', s, vel: n.v ?? 1, opt: { time: .09, to: i ? .14 : .15 }, t: Math.max(soonest, at(n.t) + i * .004) }));
   if (n.tech === 'tremolo') return roll(n).flatMap(q => noteEvents(q, at, soonest));      // drawn anew every time
   if (n.tech === 'slide') return slideNotes(n).flatMap(q => noteEvents(q, at, soonest));
