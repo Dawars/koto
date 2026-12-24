@@ -170,7 +170,7 @@ export function opening(c) { const [from, to] = TUNE[c.id], w = n => n.at ?? n.t
 export const NEARLY = .15, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
-// Sung figures (唱歌, shōga): koto players sing what they play, and teachers teach songs that way (the table is in the design report). Sakura is the example. A plain pluck (テン) gets no name; two strings at once are シャン (shan), three neighbouring strings going down, each at most 3/4 of a beat after the last, コロリン (kororin). シャシャテン and the others need figures the game does not have yet. Only what the player plays counts.
+// Sung figures (唱歌, shōga), for what the player plays: two strings at once are シャン (shan), three neighbouring strings going down, each at most 3/4 of a beat after the last, コロリン (kororin). More: README, "Notes to the code"
 // Returns the figures in the order of the song: { w: 'shan' or 'kororin', of: its blossoms }.
 export const SUNG = new Set(['sakura']);
 export function sung(c) {

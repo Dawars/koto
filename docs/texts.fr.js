@@ -150,6 +150,7 @@ const FR = {
   'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'La chanson du chemin de fer. Un train à vapeur roule sous la mélodie.',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Chant de Hokkaidō', 'song.soran.about': 'Des pêcheurs de harengs remontent leur filet. Chaque frotté est un coup sur la corde, chaque trémolo un cri.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'La lune sur un château en ruine. L’air ancien, entouré de notre propre partie de koto.',
+  'song.imayo.title': 'Etenraku Imayō', 'song.imayo.by': 'Vieille mélodie de cour, arrangée pour ce jeu', 'song.imayo.about': 'Avec un shakuhachi, la flûte de bambou. À mi-chemin, il prend la mélodie, et tu accompagnes.',
   'song.kojo-duo.title': 'Kōjō no Tsuki, en duo', 'song.kojo-duo.by': 'Rentarō Taki, 1901, arrangé pour ce jeu', 'song.kojo-duo.about': 'Une pièce de concert en six parties. Un second koto joue avec toi.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, la nuit', 'song.kojo-night.by': 'Rentarō Taki, 1901, arrangé pour ce jeu', 'song.kojo-night.about': 'Une nuit dans les ruines, pour deux kotos. L’air entier ne vient qu’à la fin.',
   'song.furusato-duo.title': 'Furusato, en duo', 'song.furusato-duo.by': 'Teiichi Okano, 1914, arrangé pour ce jeu', 'song.furusato-duo.about': 'Pour deux kotos. Au milieu, ils échangent leurs rôles, et tu joues au-dessus de l’air.',

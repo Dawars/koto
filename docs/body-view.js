@@ -167,7 +167,7 @@ export function onString(s, L, x) {
 export function lying(s, L) { const [a, b, c, d] = feet(s, GEOM.headX + L, jiStand(s)[0], true); return [(a + c) / 2, (b + d) / 2 - .0006, Math.atan2(d - b, c - a)]; }
 export const woodTop = topZ;
 
-// drive: the page calls frame() itself with its own camera(width, height), ratio(moving) = pixels per point, and no controls; drive.bend(s, heard): half tones by which string s is to be seen bent, heard: what the sound reports; drive.lost() is called when the graphics chip drops the picture; wood and glow set the look; rigid (only with drive): the wood only glows and stays in place, so it is drawn once and kept until the camera, a bridge or the look changes; tints: one colour per range; motion: the file with the wood's movement.
+// drive: the page calls frame() itself, with its own camera, and there are no controls. rigid (only with drive): the wood only glows, so it is drawn once and kept. All options: README, "Notes to the code"
 export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, height = '', drive = null, wood = '.115, .062, .030', cord: cordCol = '.50, .45, .34', thick = '1.3', glow = 1, rigid = false, tints = RANGES.map(r => r[2]), motion }) {
   const { BRICK = '', PANEL = '', bricks } = drive ? {} : await import('./body-inside.js');      // looking inside: only where the koto can be turned by hand
   if (drive) root.classList.add('bare');                                        // before the loading starts: the game never shows these controls
