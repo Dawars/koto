@@ -45,7 +45,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [x] The first time through with the teacher shows no points, no run and no bloom
 - [ ] Notes for Miyagi's Haru no Umi and Kinuta (two kotos), from bought scores: only what Miyagi wrote, and the pages stay private (shopping list and rules: plan, section 3). Allowed since 24 December 2026: whatever is free in Japan and the EU
 - [ ] Open the paths of the map again once a region has at least three songs that belong there. Today only Tokyo has (plan, section 3)
-- [ ] Classical route, a trail of its own on the map: Himematsu, Rokudan, Hachidan, Midare, the prelude of Akikaze, Chidori no Kyoku, Godan Ginuta (plan, section 3)
+- [ ] Classical route, a trail of its own on the map: Etenraku Imayō (in the game, on the path of Kyoto until the route exists), Himematsu, Rokudan, Hachidan, Midare, the prelude of Akikaze, Chidori no Kyoku, Godan Ginuta (plan, section 3)
 - [ ] Miyagi route, later; free or paid is open (plan, section 3)
 - [ ] "Play together": pieces for three and more kotos, with a list of parts instead of two. Each part can be practised alone, with the other kotos playing along. First Rokudan with several sections at once, then Fubuki no hana for four kotos (plan, section 3)
 - [ ] Small changes to a famous scale belong to its group and share its seal: "Clearing sky" of Ameagari becomes Hirajōshi with strings 4 and 9 raised to C (the user, 24 December 2026), and the solo Sakura is Hirajōshi with string 4 raised to C. Only the changed strings are tuned (plan, section 3)

@@ -378,7 +378,7 @@ On phones the second koto comes from stored notes already [C], so it costs hardl
 | **Yes** | Hama chidori | Hirota Ryūtarō, [1952](https://ja.wikipedia.org/wiki/弘田龍太郎), the same | 1 | Round 3 |
 | **Yes** | Twinkle Twinkle, Chōchō | Old European tunes | 1, 2 | Everybody knows them |
 | **Check first** | The frogs' round (Kaeru no gasshō) | German tune, no composer found. The Japanese words are protected | 0 | A round with the teacher |
-| **Yes, being tried** | Etenraku Imayō, for koto and shakuhachi | Old court tune, nobody is named as its author; the arrangement is our own | On the branch `claude/shakuhachi-song` | Last on the path of Kyoto, in the tuning of Kagome Kagome. It waits for the user to listen. Its number in challenge links is 48; the next new song takes 49 |
+| **Yes** | Etenraku Imayō, for koto and shakuhachi | Old court tune, nobody is named as its author; the arrangement is our own | Finished, not online yet (24 December 2026) | First stop of the classical route below; until that exists, last on the path of Kyoto. Its number in challenge links is 48; the next new song takes 49 |
 | **Check first** | Chatsumi | School song without a named author | 1 | Later |
 | **Check first** | Takeda and Itsuki lullabies | Folk songs with a painful history; the known versions may be arrangements | 1 each | Later, with care |
 | **Yes** | Ureshii hinamatsuri | Kawamura Kōyō, [1946](https://ja.wikipedia.org/wiki/河村光陽), from 1936. Free in Japan and the EU, in the USA probably from 2032 [calculated] | 1 | Later |
@@ -397,6 +397,7 @@ On phones the second koto comes from stored notes already [C], so it costs hardl
 
 | Stop | Piece | Why here |
 |---|---|---|
+| 0 | **Etenraku Imayō** for koto and shakuhachi | Decided by the user on 24 December 2026. In temples of Kyūshū, words were sung to this melody of the court, and the first koto songs grew out of that (our history notes) [S]. So the road begins here. In the game since the same day, on the path of Kyoto until the route exists |
 | 1 | Himematsu | The first piece of the [koto book of 1888](https://www.ndl.go.jp/kaleido/entry/24/3.html), which was used by beginners [S] |
 | 2 | Rokudan, first section, then all six | First exam piece. Each section is a little faster |
 | 3 | Hachidan | Second exam piece |
