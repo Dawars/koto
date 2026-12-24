@@ -10,6 +10,7 @@ export function secondKoto(sound, { params, volume }) {
     q.later({ type: 'set', params: params() }); q.later({ type: 'volume', value: volume() });
   });
   q.later = m => { node?.port.postMessage(m); };
+  q.watch = (f, only = null) => { if (!node || node.app) return; node.port.onmessage = f && (({ data }) => { if (data.look) f(data); }); q.later({ type: 'watch', on: !!f, keep: only }); };      // what its wood does, for the live glow (glow-live.js), as sound.watch for the first koto
   q.apart = on => { if (!node) return; if (node.app) { sound.node.port.postMessage({ type: 'pan', value: on ? -0.35 : 0 }); q.later({ type: 'pan', value: 0.35 }); } else { here.pan.value = on ? -0.35 : 0; there.pan.value = 0.35; } };      // sit the two kotos side by side
   return q;
 }
