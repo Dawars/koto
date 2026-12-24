@@ -1,5 +1,5 @@
 // The look of the seared wood and of the cloth covers (both below), and the fancy look of the lacquered kotos: a clear, polished coat that mirrors the sky of the scene, and gold dust under it that glitters.
-// The glitter follows the idea of the sand in the game Journey: every flake lies at its own random angle and flashes only while it throws the light straight into the eye, so few flash at a time, and very brightly. There the player moves; here the light sways, and a ringing string shakes the flakes round it.
+// The glitter: every flake lies at its own angle and flashes only while it throws the light straight into the eye. README, "Notes to the code"
 // Written once, in the shader language of WebGPU with a type on every `let`; `glsl` turns it into the one of WebGL for the still koto (still-view.js), where the light stands still. Both call it only for the skins that need it: a coat costs plain wood nothing, and the char costs a lacquered koto nothing.
 // soft() is the smooth noise of the wood in body-view.js and still-view.js.
 export const COAT = `
@@ -34,7 +34,7 @@ fn cloth(p: vec3f, n: vec3f, v: vec3f, sun: vec3f) -> vec2f {
   let far: vec2f = fwidth(q); let seen: f32 = 1. - smoothstep(.30, .85, max(far.x, far.y)); let up: f32 = step(.25, fract((i.x + i.y) * .5)); let round_: f32 = mix(f.y, f.x, up); let along: f32 = mix(f.x, f.y, up); let thread: f32 = rnd(vec2f(mix(i.y, i.x, up), 31. * up + 7.));
   let tip: vec2f = mix(vec2f(1.1 * along, 1.7 * round_), vec2f(1.7 * round_, 1.1 * along), up) * seen; let m: vec3f = normalize(n + vec3f(tip.x, tip.y * (1. - side), tip.y * side)); let gap: f32 = 1. - seen * (.62 * pow(abs(2. * round_), 4.) + .22 * pow(abs(2. * along), 4.));
   let worn: f32 = (.80 + .40 * mix(.5, thread, .35 + .65 * seen)) * (.86 + .28 * soft(s * vec2f(150., 420.))) * (.90 + .20 * soft(s * vec2f(34., 30.) + 5.)); return vec2f((.30 + .88 * max(dot(m, sun), 0.)) * gap * worn, .22 * pow(1. - max(dot(n, v), 0.), 3.)); }`;
-// Seared wood. A koto of plain paulownia is burnt dark with a hot iron and brushed, so the soft part of every ring turns into a dark brown band and the hard part stays tan. Where the bridges stand and are pushed to and fro, tuning after tuning, they rub the char off again, and the light wood shows in streaks along the strings.
+// Seared wood: burnt dark and brushed; where the bridges are pushed to and fro the light wood shows. README, "Notes to the code"
 // bare: the wood itself. burnt: the char on it. cut: how the board was cut, as in grain(). top: 1 on the top, 0 on the sides, which no bridge ever touches.
 export const SEAR = `
 fn bands(p: vec3f, cut: f32) -> f32 {      // which growth ring this spot belongs to: wider and wavier than the fine lines of grain(), because fire takes several rings together

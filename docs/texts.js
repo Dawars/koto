@@ -257,8 +257,6 @@ export const EN = {
   'hud.full': 'Full screen',
   'hud.pause': 'Pause',
   'hud.back': 'Back',
-  'hud.push': 'Push: higher',
-  'hud.pull': 'Pull: lower',
   'play.ready': 'Getting the koto ready…',
   'play.noSound': 'No sound here: this browser blocks it, as Lockdown Mode does on iPhones.',
   'play.soundFailed': 'The sound could not start. Reload the page to try again.',

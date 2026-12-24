@@ -34,6 +34,10 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Learning with a teacher, the rest (plan, section 3; built with five songs on 24 December 2026): the teacher plays one phrase first, and players who answered "A little" are offered the harder versions when round 1 went well
 - [x] Decided on 24 December 2026: a song with a teacher goes slowly first with the tune together, 75 seconds at the most, then at full speed with the second koto
 - [x] Round 1 has its music: the wheel and Sakura for two (`docs/duets.js`) close the line, the taste after the tutorial is Sakura for two, and Kagome, Usagi and Edo Lullaby have written second voices (`teacher`)
+- [ ] **The start is still monotone, the main problem** (measured in the plan, section 3). The trial of 24 December 2026 did not come into the game: it added little and complicated things. The next idea should make what is there better, not add more
+- [ ] Decide: do the short slides over three strings in the other songs become taps again? 24 on Easy, 32 on Normal, most in Tōryanse and Kōjō no Tsuki for two (`glissandi` in `docs/game-core.js`)
+- [ ] Pushes leave no time: 36 of the 38 in rounds 1 and 2 end less than 0.25 seconds before the next note. End a push as soon as the note is up, so that the hand is free (`pushOf` in `docs/game-core.js`; old challenge links must stay right)
+- [ ] To decide: the words ko, ro, rin beside the strings, right of the rings, in place of the line at the top of Sakura. The user likes them there
 - [ ] Round 1: listen to the wheel and Sakura for two inside the game. The wheel takes about two minutes on Easy: right for a beginner's sixth song?
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
@@ -52,7 +56,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] New folk songs to fill the regions, own arrangements of the old tunes: Saitarō Bushi and Aizu Bandaisan (North), Kokiriko Bushi (Centre), Konpira Fune Fune (Inland Sea), Kuroda Bushi and Itsuki Lullaby (Kyūshū), Tinsagu nu Hana and Asadoya Yunta with an Okinawan tuning
 - [ ] More songs with pulls and tremolos, so that each is in three songs (plan, section 3)
 - [ ] A clean note list of Rokudan, all six sections, from the [koto book of 1888](https://dl.ndl.go.jp/info:ndljp/pid/857651), the first in staff notation. The first section is in the game, read from recordings (plan, section 3)
-- [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
+- [ ] Rhythms of the koto and of Japan: how to introduce them without complicating things (what there is: plan, section 4)
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
 - [ ] Try the new start screen and room on a real phone: does everything fit above the browser's bars, and is "All songs" found?
@@ -76,7 +80,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Listen on a phone: are the blossoms clearly in front of the koto's own notes now, and are p and f in "Sakura, long" strong enough?
 - [ ] Try on an iPhone with Screen Distance on: does "iPhone Is Too Close" pause the song (`docs/away.js`)? Built from the signs a page may get, not confirmed
 - [ ] Try the curved border on a phone: enough room to push strings 5 to 8, and no harmonic or mute caught by mistake?
-- [ ] Pushes on every string (the user, 24 December 2026): remove the limit on strings 1 to 4 (`FIRST` in `docs/left-hand.js`), and let the border between the hands end not in the upper left corner but further right, to leave room for a thumb (`curve` in `docs/left-show.js`). The marks for harmonics on strings 2 and 3 have to move right with it (`mark` in `docs/game-stage.js`; numbers in the plan, section 4)
+- [x] Pushes on every string (the user, 24 December 2026): strings 1 to 4 too, the border between the hands ends further right at the top, and on phones the koto is seen straight from above, so string 13 has room below it for a swipe. With a high string 1 (some Hirajōshi have it an octave higher) the border follows its bridge
+- [ ] Try on a real phone: the new view of the koto. Are the gaps at the rings, 21 to 23 points, wide enough for tapping?
 - [ ] Does free play sound better than songs on a phone? The user thought so, then doubted it (21 December 2026). Measured on the computer: same engine, same commands, the same ten notes of Sakura at most 1.6 dB apart. A busy phone calculates fewer resonances until the page is loaded again: under 1 dB in every band even at the fewest (60), the last seconds of the ringing up to 2.5 dB softer. Below that it changes to stored notes, where strings no longer ring along. If it comes up again: settings, "Show graphics and sound details", and compare the sound line in a song and in free play. Also to try: a finger left of the rings mutes the string, and in songs that area is wider
 - [ ] Listen to the vibrato: is it deep enough (60 cents), is five times a second right, and may it start after 0.35 s (0.2 s on pink notes)?
 - [ ] Vibrato: the pink long notes of the right hand are the places for it. New levels put them where a player would let the note sway, not on every note that is long; the songs we have are checked for that too
