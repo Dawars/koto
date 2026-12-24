@@ -1,7 +1,7 @@
 // The hands of a player on the big screen (together.html?hands=1, a trial): how they stand and move. hands-view.js draws them. Nothing here knows the screen, so it can be tested alone.
 // The right hand waits at the string of the next blossom, and only the stroke waits for the touch. No touch ever waits for a hand: the hand hurries after it. The key poses were read from videos of koto lessons (reports/Hands on the big screen.md) and corrected by eye.
 // Metres and radians, in the directions of the koto (body-view.js). In a hand: x to the fingertips, y towards the thumb, z out of its back; the left hand is the mirrored right one. 21 angles: thumb [bend, spread, twist, middle, end], then index, middle, ring and little finger [bend, spread, middle, end].
-import { onString, seatOf, woodTop } from './body-view.js'; import { GEOM, STRING } from './koto-model.js'; import { PICKS, tsumeShape } from './tsume.js'; import { RING } from './game-stage.js'; import { createPosture } from './posture.js';
+import { onString, seatOf, woodTop } from './body-view.js'; import { GEOM, STRING } from './koto-model.js'; import { PICKS, tsumeShape } from './tsume.js'; import { RING } from './game-stage.js'; import { createPosture } from './posture.js'; import { JI } from './ji.js';
 export const SIZE = .92, FINGERS = ['thumb', 'index', 'middle'];      // SIZE: of the hand, against the average one of the model.
 // The picks as this hand wears them, measured on close pictures of a player: the plate as wide as the finger, its playing edge about 5.5 mm past the fingertip, the ring 6 mm long just behind the nail. The picks of the other scenes (tsume.js) are larger. edge: how far the playing edge is from the last joint.
 export const WORN = { thumb: { W: .0180, L: .0250, T: .0018, R: .0094, edge: .0315 }, index: { W: .0143, L: .0215, T: .0016, R: .0074, edge: .0277 }, middle: { W: .0148, L: .0225, T: .0016, R: .0077, edge: .0293 } };
@@ -37,9 +37,36 @@ export const POSES = {
   ring: pose([.44, -.82, -.38], [-.31, -.50, .81], [14, -8, 2, 34, 22], [52, 4, 62, 30], [56, 2, 66, 32], [15, -2, 30, 10], [16, -6, 30, 16]),      // the ring finger, which wears no pick: the same hanging hand, the fingers with picks closed
   rest: pose([0.59, -0.8, -0.05], [-0.08, -0.13, 0.99], [14, 12, 3, 20, 9], [24, 0, 29, 14], [23, -1, 34, 14], [22, 0, 24, 6], [20, -4, 14, 7]),
   flat: pose([.44, -.89, -.08], [-.10, -.14, .98], [6, 20, 0, 8, 8], [16, 4, 14, 6], [16, 1, 16, 8], [18, -1, 16, 8], [20, -5, 14, 6]),      // the left hand lies on the strings
-  press: pose([.72, -.65, -.28], [-.02, -.41, .91], [12, 1, 4, 3, -18], [40, -3, 27, 11], [33, 3, 24, 11], [19, 8, 20, 1], [-8, -1, 15, 8]),      // and presses, with index and middle finger: the middle of eight real ones
+  // Presses, with index and middle finger, again one hand for each string: like the middle of eight real ones, but bent a little more [middle joint about 40 degrees instead of 27], so that at every depth down to 4 cm no finger cuts through the strings beside it
+  press: [pose([.167, -.603, -.78], [-.314, -.782, .538], [25, 24, -8, 13, 8], [37, 6, 41, 28], [39, 2, 39, 22], [33, -4, 40, 21], [23, -9, 28, 14]),
+    pose([.225, -.69, -.688], [-.086, -.717, .691], [25, 26, -8, 12, 6], [38, 2, 39, 23], [34, -2, 41, 25], [21, -5, 40, 20], [22, -8, 28, 14]),
+    pose([.229, -.942, -.244], [.208, -.198, .958], [9, -15, -11, 9, 7], [51, -5, 32, 11], [38, -10, 41, 28], [10, -1, 28, 13], [22, -9, 30, 12]),
+    pose([.195, -.938, -.288], [.003, -.293, .956], [25, -6, -9, 12, 6], [45, -2, 33, 22], [39, -7, 35, 30], [11, 0, 25, 15], [21, -9, 29, 11]),
+    pose([.059, -.968, -.242], [-.242, -.249, .938], [26, 18, -8, 9, 7], [40, 0, 39, 26], [41, -4, 39, 21], [14, 0, 23, 21], [30, -8, 32, 15]),
+    pose([.125, -.969, -.214], [-.069, -.223, .972], [22, 0, -10, -5, 4], [43, -1, 39, 21], [39, -7, 39, 28], [10, -3, 28, 20], [18, -5, 28, 14]),
+    pose([.443, -.845, -.3], [.131, -.269, .954], [23, 12, -8, 13, 7], [45, -1, 40, 14], [33, -1, 43, 28], [34, -5, 40, 21], [11, -8, 28, 13]),
+    pose([.451, -.857, -.249], [.117, -.22, .968], [24, 7, -9, 12, 7], [43, -2, 40, 16], [32, -1, 42, 28], [21, -4, 40, 22], [4, -9, 27, 13]),
+    pose([.396, -.912, -.104], [.055, -.09, .994], [24, 7, -7, 12, 6], [46, 3, 40, 14], [38, 0, 37, 30], [28, -3, 41, 19], [10, -10, 28, 14]),
+    pose([.334, -.941, -.057], [.125, -.015, .992], [25, 3, -7, 13, 6], [47, 1, 45, 18], [36, -4, 46, 35], [23, -3, 40, 20], [12, -9, 28, 15]),
+    pose([.126, -.991, .034], [-.011, .033, .999], [22, 14, -10, 13, 5], [36, 1, 39, 18], [31, -3, 41, 25], [15, -4, 39, 19], [12, -6, 31, 13]),
+    pose([.25, -.964, .088], [.297, .162, .941], [24, 11, -8, 14, 5], [44, 3, 43, 20], [29, -2, 56, 31], [33, -5, 42, 20], [23, -6, 27, 14]),
+    pose([-.02, -.997, .068], [.236, .061, .97], [25, 12, -8, 13, 7], [45, 6, 40, 22], [34, -6, 56, 32], [33, -4, 41, 20], [23, -6, 28, 14])],
   pinch: pose([.295, -.945, .141], [.224, .212, .951], [17, 20, -4, 6, 5], [51, 4, 36, 20], [38, -1, 51, 28], [30, -1, 42, 23], [39, -1, 4, 2]),      // grips a string to pull it: the five fingertips in a row along it, thumb and little finger press from the player's side, the three others from the far side
   bare: pose([-.44, -.82, -.38], [.31, -.50, .81], [15, 7, 4, 24, 5], [11, -4, 24, 14], [23, -6, 26, 12], [17, -2, 30, 10], [-4, -3, 28, 16]),      // plucks with the fingertip, without a pick: the hand hangs from a high wrist [measured: the middle of seven plucks of one player]
+  // Holds a bridge to move it, one hand for each string from the far one to the near one. Low, the thumb on the right side, index and middle finger on the left [seen from three cameras, and taught]. The fingers go down through the gaps between the strings: thumb and index finger on the player's side of its string, the middle finger on the far side. Looked for by computer: these three points, an easy wrist, nothing of hand and forearm in a string, in this bridge or in the next two
+  grip: [pose([.326, -.337, -.883], [.086, -.92, .383], [-12, 9, -13, 54, 47], [46, -27, 41, 21], [27, 26, 51, 24], [19, 2, 41, 21], [23, -9, 25, 16]),
+    pose([.363, -.591, -.72], [.207, -.702, .681], [-7, 10, -12, 54, 31], [42, -27, 36, 26], [20, 23, 57, 19], [13, 0, 39, 21], [20, 0, 28, 17]),
+    pose([.301, -.643, -.704], [.314, -.631, .71], [-3, 9, -12, 45, 26], [40, -18, 39, 14], [21, 23, 58, 0], [11, 8, 34, 20], [9, -1, 25, 12]),
+    pose([.283, -.628, -.725], [.218, -.694, .686], [-6, 13, -14, 50, 38], [46, -25, 29, 25], [20, 21, 57, 21], [25, -3, 39, 19], [25, -6, 30, 16]),
+    pose([.259, -.621, -.74], [.303, -.675, .672], [-5, 14, -14, 48, 35], [43, -22, 31, 27], [17, 22, 57, 26], [19, -3, 39, 19], [22, -4, 25, 18]),
+    pose([.277, -.657, -.701], [.286, -.64, .713], [-3, 12, -9, 47, 31], [46, -22, 23, 25], [19, 21, 56, 24], [25, -2, 41, 19], [24, -7, 26, 15]),
+    pose([.271, -.727, -.631], [.279, -.568, .774], [-1, 8, -8, 43, 31], [42, -19, 27, 29], [15, 21, 57, 24], [8, -8, 40, 20], [20, -8, 28, 14]),
+    pose([.284, -.806, -.52], [.262, -.456, .851], [-2, 11, -12, 46, 31], [43, -21, 26, 29], [16, 20, 56, 24], [11, 6, 40, 21], [24, -5, 28, 13]),
+    pose([.228, -.861, -.454], [.245, -.401, .883], [-5, 14, -17, 49, 31], [44, -21, 27, 30], [16, 21, 60, 22], [14, -1, 39, 21], [23, -6, 27, 15]),
+    pose([.077, -.94, -.331], [.335, -.289, .897], [1, 8, -9, 35, 28], [43, -18, 26, 32], [16, 20, 56, 24], [20, -1, 40, 20], [24, -8, 28, 15]),
+    pose([.044, -.945, -.325], [.314, -.296, .902], [1, 11, -14, 41, 21], [42, -22, 28, 29], [14, 17, 60, 25], [23, -4, 40, 19], [28, -9, 28, 14]),
+    pose([.001, -.975, -.223], [.358, -.208, .91], [3, 11, -8, 33, 24], [46, -22, 27, 25], [18, 17, 57, 25], [27, -3, 41, 20], [30, -10, 28, 14]),
+    pose([.05, -.997, -.057], [.388, -.033, .921], [8, 10, -5, 25, 29], [43, -19, 28, 25], [16, 19, 55, 30], [24, -1, 40, 23], [22, -9, 27, 15])],
   graze: pose([.48, -.87, -.10], [.02, -.12, .99], [8, 18, 0, 8, 8], [24, 3, 12, 5], [20, 0, 18, 8], [22, -2, 20, 10], [24, -6, 18, 8]),      // touches a string for a harmonic
 };
 // The hands to choose from. size: against SIZE, with everything on the hand; poses: its own ways to play. The large one was measured on another player whom three cameras show at once, so no finger had to be guessed (reports/Hands on the big screen.md). It plucks with index and middle finger from flatter, straighter fingers, and presses with straight ones, square to the strings.
@@ -60,7 +87,6 @@ export const HANDS = { first: { size: 1, poses: POSES }, large: { size: .98 / SI
   pinch: pose([.24, -.971, .009], [.152, .046, .987], [17, 10, -1, 7, 1], [33, 6, 51, 28], [25, 4, 60, 33], [20, 4, 48, 26], [35, 3, 3, 2]),
   rest: pose([.48, -.86, -.19], [-.15, -.29, .94], [28, 2, 4, 27, 5], [22, -13, 42, 22], [20, -5, 40, 18], [26, 0, 30, 10], [29, 0, 33, 17]),
   flat: pose([.35, -.93, .15], [.26, .25, .93], [8, -5, 3, 9, 5], [12, 4, 18, 17], [5, 3, 15, 17], [5, 7, 12, 7], [13, 4, 10, 8]),
-  press: pose([.13, -.97, -.19], [.08, -.18, .98], [4, -18, 17, 8, -17], [45, -17, -1, -3], [46, -11, -5, 0], [39, -2, -4, -2], [27, 2, 2, -2]),
 } } };
 
 // ---- how deep to press ---- [calculated from the string that sounds, koto-model.js] A pushed string goes round a longer way, so it is stretched, over its whole length, because it slides on its bridge. a: metres from the bridge to the first finger, b: from the last finger to the left end.
@@ -153,8 +179,10 @@ export function flights(events) {
 // place: { lengths: L, mark: s => where a harmonic is touched }. Then: touch(e, ms) for every touch as phones report it ('p', 'b', 'r', 't', together.js), and at(ms, song) for the two hands now. song: { blossoms, t, speed } or nothing.
 const AHEAD = 1.3, EVERY = 175, SAME = 60, STAY = 240, WAITS = .36, SWING = .01, IDLE = 2600, MID = 6;      // AHEAD: seconds before a blossom at which the hand sets out. EVERY: ms between touches of one movement (tremolo, slide). SAME: ms within which strings are plucked together. STAY: how long a pick rests on the next string after its stroke. WAITS: s between two notes below which another finger already waits at the second one; with more time the hand need not stretch for it. SWING: how far a finger goes aside after its stroke, in radians
 // view: up to where the koto is in the picture, metres from its right end
+// Moving a bridge [measured on a teacher's left hand, three cameras]: a whole tone is one slide of .4 to .7 s and at the end a last push of a millimetre. at: seconds since it began, long: of the slide; gives how much of the way is done.
+export const slid = (at, long = .5) => { const e = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u); return .95 * e(at / long) + .05 * e((at - long - .25) / .13); };
 export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2, view = () => 9, calm = () => false, style = 'square', who = 'first' }) {
-  const { size, poses: POSE } = HANDS[who] ?? HANDS.first, S = skeleton(rig, size), P = (s, x) => onString(s, lengths()[s], x), R = follower(FAST.right), L = follower(FAST.left), elbows = [follower(), follower()], weight = follower(), told = { ms: null, hands: null }, right = { group: null, fired: new Map(), t: -1e9, kind: 'rest', side: 1, every: 100, k: null }, left = { kind: 'rest', s: MID, t: -1e9, semis: 0 }, lying = { k: null, at: null, hold: 0, ms: 0 }, turns = new Map();
+  const { size, poses: POSE } = HANDS[who] ?? HANDS.first, S = skeleton(rig, size), P = (s, x) => onString(s, lengths()[s], x), R = follower(FAST.right), L = follower(FAST.left), elbows = [follower(), follower()], weight = follower(), told = { ms: null, hands: null }, right = { group: null, fired: new Map(), t: -1e9, kind: 'rest', side: 1, every: 100, k: null }, left = { kind: 'rest', s: MID, t: -1e9, semis: 0 }, tuner = { on: false, all: new Map(), s: null }, lying = { k: null, at: null, hold: 0, ms: 0 }, turns = new Map();
   // The whole hand so that its first finger touches a point, and the others theirs. touches: [finger, point]
   // Body: the player behind them. The hand turns about the point it touches until its wrist is at ease (posture.js).
   const Body = createPosture({ style }), wrists = [[.06, .01, .19], [.62, .12, .2]];
@@ -178,7 +206,9 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
     wrists[mirror ? 1 : 0] = T;
     for (const [f, q] of touches.slice(1)) a = S.reach(a, f, into(q), pick, 14, pick && !p.across ? along(W, u) : null);
     // the other fingers lie on the strings, not in them
-    for (let f = 0; f < 5; f++) if (!touches.some(q => q[0] === f) && !(f === 4 && k !== null)) { const q = S.tip(a, f, pick && f < 3), at = world(q), s = clamp(Math.round(MID + at[1] / .0175), 0, 12); if (Math.abs(at[1]) > .115 || at[0] < .02) continue; const h = P(s, at[0])[2] + clear - at[2]; if (h > 0) { a = [...a]; const m = S.own(f)[0]; for (let n = 0, up = h; n < 4 && up > 3e-4; n++) { a[m] = Math.max(-.5, a[m] - clamp(up / .075, 0, .3)); up = P(s, at[0])[2] + clear - world(S.tip(a, f, pick && f < 3))[2]; } } }
+    // how much too low a finger is: its tip, and the middle of its last segment, which is 6 mm thick to each side
+    const sunk = (a, f) => { const q = S.tip(a, f, pick && f < 3), end = S.bones(a)[3 * f + 3][0]; let most = -1; for (const [c, air] of [[q, clear], [end.map((v, i) => .5 * (v + q[i])), .006], [end, .007]]) { const at = world(c); if (Math.abs(at[1]) > .115 || at[0] < .02) continue; const y = MID + at[1] / .0175; for (const s of new Set([Math.floor(y), Math.ceil(y)])) if (s >= 0 && s < 13 && Math.abs(y - s) < .7) most = Math.max(most, P(s, at[0])[2] + air - at[2]); } return most; };
+    for (let f = 0; f < 5; f++) if (!(p.own && f) && !touches.some(q => q[0] === f) && !(f === 4 && k !== null)) { let up = sunk(a, f); if (up <= 0) continue; a = [...a]; const m = S.own(f)[0]; for (let n = 0; n < 5 && up > 3e-4; n++) { a[m] = Math.max(-.5, a[m] - clamp(up / .075, 0, .3)); up = sunk(a, f); } }
     return pack(T, W[1], W[3], pick ? S.apart(a, touches.map(q => q[0])) : a);
   };
   // A slow stroke of the thumb, measured on two players: the hand draws back a little before it and goes forward with it, over its fingertips, which stay where they lie.
@@ -237,7 +267,10 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
 
   const tsume = b => !left_(b), due = (song, need, far) => { if (!song) return null; const z = b => (b.t - song.t) / song.speed; for (const b of song.blossoms) { const d = z(b); if (d > far) return null; if (d > -.16 && !b.state && need(b)) return { b, wait: Math.max(0, d) }; } return null; };
   function goalR(ms, song) {
-    const g = right, age = ms - g.t; g.k = null; if (calm()) { const m = due(song, tsume, AHEAD); return [lifted(ready(deal([m?.b.lane ?? g.s ?? MID])), .012), 5]; }
+    const g = right, age = ms - g.t; g.k = null;
+    // While somebody tunes, the right hand stays at the string whose bridge is moved, and plucks it whenever it sounds. If the hand is still on its way to another string, its stroke comes a moment later than the sound.
+    if (tuner.on && !calm() && (tuner.s !== null || g.kind === 'pluck')) { const own = g.kind === 'pluck' && (tuner.s === null || g.group.some(q => mine(q, tuner.s))), group = own ? g.group : deal([tuner.s]); if (own && age >= 0 && age < STAY) { g.k = g.held; return [ready(group, g.fired, g.held), 80]; } if (g.kind === 'pluck' || own || tuner.s !== null) { g.k = group.length < 3 ? settle(group, g.held ?? null) : null; const v = ready(group, undefined, g.k), d = R.now ? over(R.now, v) : 0; return [lifted(v, d > .012 ? Math.min(.02, .4 * d) : 0), age < 0 ? 45 : 20]; } }
+ if (calm()) { const m = due(song, tsume, AHEAD); return [lifted(ready(deal([m?.b.lane ?? g.s ?? MID])), .012), 5]; }
     const n = due(song, tsume, AHEAD); g.soon = n?.b; let to = null; if (n) { const { b } = n, items = plain(b) ? aims(b, song) : null, k = items ? planned(song).right.get(b)?.k ?? null : null, v = b.roll?.strings.length > 1 ? steady(shared(b.roll.strings)) : b.roll ? lifted(rolling(b.lane, .005), .004) : b.slide ? sweeping(b.lane, b.slide.dir) : b.rub ? lifted(scraping(b.rub.one ? b.lane : Math.min(12, b.lane + 1), 0, b.rub.one), .006) : ready(items, undefined, k), d = R.now ? over(R.now, v) : 0; to = { b, items, v, d, k, wait: n.wait, up: items ? planned(song).right.get(b)?.up ?? 0 : 0 }; }
     const stay = (long, short) => age < short || age < long && !(to && to.wait < 1.25 * least(to.d, FAST.right) + .06);      // the hand leaves in time for the next note
     if (g.kind === 'roll' && stay(EVERY + 60, 110)) return [swung(g, age), 75]; if (g.kind === 'rock' && stay(EVERY + 60, 110)) return [rocking(g, ms), 90]; if (g.kind === 'sweep' && stay(EVERY, 90)) return [sweeping(g.s, g.dir), 70];
@@ -254,19 +287,27 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
   const deepAt = (s, semis) => { const x = spot(s), [, y, z] = P(s, x); return Math.min(pressDepth(semis, x - seatOf(s, lengths()[s]).x, GEOM.headX + GEOM.total - x - .02), z - woodTop(x, y) - .004); };      // never into the wood
   // How heavily the player leans on the string; the hand's pose is worked out for the body that leans so.
   const loadOf = (s, semis) => { if (!(semis > 0)) return 0; const x = spot(s); return pressForce(semis, x - seatOf(s, lengths()[s]).x, GEOM.headX + GEOM.total - x - .02) / HEAVY; }, leaning = (load, f) => { const was = Body.load; Body.load = load; const v = f(); Body.load = was; return v; };
-  const pressing = (s, deep) => stand(POSE.press, [[1, add(P(s, spot(s)), [0, .002, .003 - deep])], [2, add(P(s, spot(s) + .020), [0, -.001, .003 - deep])]], false, true);
+  const pressing = (s, deep) => stand({ ...POSE.press[s], turn: [0, 0, 0], own: true }, [[1, add(P(s, spot(s)), [0, .002, .003 - deep])], [2, add(P(s, spot(s) + .020), [0, -.001, .003 - deep])]], false, true);
   // A pull: all fingertips stand in a row along the string, so that it is held between thumb and little finger on the one side and the three others on the other. Then the hand pulls it towards the bridge. open: m between a fingertip and the string.
   const hold = s => between(s, .078, .078, [[-.057, .056]]), ROW = [-.024, 0, .018, .035, .054].map(v => v * size), pulling = (s, deep, open = .0015) => stand(POSE.pinch, [1, 2, 3, 0, 4].map(f => [f, add(P(s, hold(s) - deep + ROW[f]), [0, f % 4 ? -open : open, -.002])]), false, true);
   // Plucking with bare fingers, between the right hand and the bridge: index or middle finger towards the player, the thumb, for a nearer string at the same time, away. The last segment hooks a little behind the string and closes [HOOK, CLOSE: measured, mostly the two outer joints], and the hand springs up at once [AWAY], so that it clears the next string.
   const BARE = s => Math.min(.275, seatOf(s, lengths()[s]).x - .04), picking = (group, gone, up = 0) => { const at = ({ s, f }, k) => add(P(s, BARE(group[0].s)), f ? HOOK : k ? [0, -.011, .008] : [0, .002, -.001]), v = stand(POSE.bare, group.map(g => [g.f, at(g, 0)]), false, true); if (!gone) return v; const W = placed(v, true); let a = v.slice(9); for (const g of group) if (g.f) a = closed(a, g.f); else { const d = add(at(g, 1), W[0], -1); a = S.reach(a, g.f, [1, 2, 3].map(i => dot(d, W[i]))); } return lifted([...v.slice(0, 9), ...a], AWAY + up); };
+  // The hand at a bridge. on: a point of the bridge, b metres left of its middle, u towards the player, w up. open: 0 holds it, 1 is about to
+  const on = (s, b, u, w) => { const q = seatOf(s, lengths()[s]), [y, z] = q.place(u, w); return [q.x + b, y, z]; }, gripping = (s, open = 0) => { const k = JI.kindOf[s] === 'small' ? .85 : 1, o = .016 * open; return stand({ ...POSE.grip[s], turn: [0, 0, 0], own: true }, [[1, on(s, .0092 + o, .0088, .020 * k)], [2, on(s, .0092 + o, -.0088, .020 * k)], [0, on(s, -.0100 - o, .0088, .040 * k)]], false, true); };
   // A harmonic, touched by one finger; another finger may wait over the next one, or go as far towards it as the wrist allows.
   const graze = (s, up = .002) => add(P(s, mark(s)), [0, 0, up]), grazing = (s, f = 1, more = []) => stand(POSE.graze, [[f, graze(s)], ...more], false, true, .010);
   const bell = (b, song) => {
     const p = planned(song).left.get(b); if (!p) return grazing(b.lane); if (p.v) return p.v; const m = p.next, one = p.v = grazing(b.lane, p.w.f), gap = m ? m.t - b.t / (song.speed || 1) : 9; if (gap > .7 || m.w.f === p.w.f || m.w.s === b.lane) return one;
     const W = placed(one, true), q = S.tip(one.slice(9), m.w.f, false), from = [0, 1, 2].map(k => W[0][k] + W[1][k] * q[0] + W[2][k] * q[1] + W[3][k] * q[2]), to = graze(m.w.s, gap < .05 ? .002 : .008), much = Math.max(.2, strain(placed(one, true), true)); for (const k of [1, .8, .6, .4, .2]) { const v = grazing(b.lane, p.w.f, [[m.w.f, add(from, add(to, from, -1), k)]]); if (strain(placed(v, true), true) <= much) return p.v = v; } return one;
   };
+  const HIGH_UP = .075;
   function goalL(ms, song) {
     const g = left, age = ms - g.t; if (!calm()) {
+      // A bridge: the open hand comes from above, goes down beside it, closes, and then stays there and goes with it, also between two slides [measured: .3 s until the fingers are under it, .3 s to close].
+      const m = song?.moves?.find(m => song.t < m.t + m.end + .4 && song.t > m.t - 1.6), s = m ? m.s : g.kind === 'bridge' && (tuner.on || age < 1500) ? g.s : tuner.on ? tuner.s : null;
+      // Its fingers stand between the strings. So it first goes straight up, then over the strings to the next place, and there straight down again.
+      if (g.deep !== undefined && g.deep !== s) { const up = lifted(gripping(g.deep, 1), HIGH_UP); if (L.now && L.now[2] < up[2] - .015) return [up, 40]; g.deep = undefined; }
+      if (s !== null) { const v = gripping(s, 1), d = L.now ? over(L.now, v) : 0, wait = m ? m.t - song.t : 0; g.home = s; if (!L.now || d < .012 && L.now[2] - v[2] < .02) g.deep = s; if (g.deep === s && !(wait > .1 && !(g.kind === 'bridge' && g.s === s))) return [gripping(s), g.kind === 'bridge' && age < 400 || m ? 90 : 45]; const above = g.deep === s ? 0 : HIGH_UP * clamp((d - .008) / .02, 0, 1); return [lifted(v, above), above ? 24 : 45]; }
       if (g.kind === 'press') { if (g.semis) return [g.semis > 0 ? leaning(loadOf(g.s, g.semis), () => pressing(g.s, .0025 + deepAt(g.s, g.semis))) : pulling(g.s, .010 - .004 * g.semis), g.w]; if (age < 260) return [g.pulled ? pulling(g.s, 0, .005) : pressing(g.s, 0), 30]; }
       if (g.kind === 'graze') { if (age < 60) return [g.held ?? grazing(g.s), 60]; if (age < 420 && !(song && due(song, b => b.bell, .9))) return [lifted(g.held ?? grazing(g.s), .030), 24]; } if (g.kind === 'mute' && age < 500) return [flat(g.s), 40];
       const own = song?.blossoms.find(b => b.state === 'good' && (b.pull || b.push) && song.t >= b.t - .2 && song.t < b.t + (b.pull ?? b.push).rise + .25); if (own && g.kind !== 'press') { const q = own.pull ?? own.push; g.home = q.s; return [own.pull ? pulling(q.s, 0) : pressing(q.s, 0), 40]; }      // plucked: the push or pull that belongs to it comes now
@@ -277,7 +318,12 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
   }
   return { S, Body, pose: (s, f, k = null) => { const v = ready([{ s, f }], undefined, k); return { W: placed(v), a: v.slice(9) }; },
     touch([what, s, v, x], ms) {
+      if (what === 'm') {      // a bridge moves, v: its new length. Many at once are a new tuning, which no hand does. One that is pushed into others takes them along: the hand is at the hindmost
+        const way = Math.sign(v - lengths()[s]), all = tuner.all; for (const [k, t] of all) if (ms - t > 60) all.delete(k); all.set(s, ms); if (all.size > 5) { if (left.kind === 'bridge') left.kind = 'rest'; tuner.s = null; return; } if (!way) return;
+        if (left.kind === 'bridge' && left.s !== s && ms - left.t < 250 && !(ms - left.first < 40 && way * (v - left.to) < 0)) return; if (left.kind !== 'bridge' || left.s !== s) left.first = ms; Object.assign(left, { kind: 'bridge', s, to: v, t: ms }); tuner.s = s; return;
+      }
       s = clamp(s, 0, 12); const g = right, d = ms - g.t; if (what === 'p') {
+        if (tuner.on) { if (v < .25) return; /* a bridge knocked against another */ if (v > .4 && !(left.kind === 'bridge' && ms - left.t < 400)) tuner.s = s; if (!(g.kind === 'pluck' && Math.abs(d) < SAME) && Math.abs(d) > EVERY) { const group = deal([s]), far = R.now ? over(R.now, ready(group)) : 0; Object.assign(g, { kind: 'pluck', group, held: settle(group, lying.k), fired: new Map([[s, ms]]), s, t: ms + (far > .03 ? Math.min(400, 1100 * least(far, FAST.right)) : 0) }); return; } }
         const bare = left.soon?.group ?? (left.kind === 'pick' && ms - left.t < SAME ? left.group : null); if (bare?.some(q => q.s === s)) { Object.assign(left, { kind: 'pick', group: bare, s, t: ms }); return; }      // the left hand plucks it
         const n = g.next, known = g.kind !== 'roll' && g.soon && plain(g.soon) && g.soon.notes.some(q => q.s === s); if (x > 0) Object.assign(left, { kind: 'graze', s, t: ms, held: left.soon?.s === s ? left.soon.v : null });
         if (d < SAME && g.kind === 'pluck' && g.s !== s) { if (!g.group.some(q => mine(q, s))) g.group = deal([...g.group.flatMap(q => q.over === undefined ? [q.s] : [q.s, q.over]), s]); g.fired.set(s, ms); g.s = s; }      // together with the last one
@@ -296,7 +342,7 @@ export function createHands(rig, { lengths, mark = s => RING + lengths()[s] / 2,
     dent(h) { if (left.kind !== 'press' || left.pulled) return null; const s = left.s, at = [1, 2].map(f => { const q = S.tip(h.a, f), [x, , z] = [0, 1, 2].map(i => h.W[0][i] + h.W[1][i] * q[0] + h.W[2][i] * q[1] + h.W[3][i] * q[2]), p = P(s, x); return [x, p[1], Math.min(p[2], z)]; }).sort((a, b) => a[0] - b[0]); return at.some(p => P(s, p[0])[2] - p[2] > .001) ? { s, at } : null; },
     // elbow: where the arm comes from, in the directions of the hand; hands-view.js bends the wrist that way
     at(ms, song) {
-      if (ms === told.ms) return told.hands; told.ms = ms;      // the same moment again: the same hands
+      if (ms === told.ms) return told.hands; told.ms = ms; tuner.on = !!song?.tune;      // the same moment again: the same hands
       // the body is heavy: it starts to lean a moment before the push, and follows more slowly than the hand
       const soon = song && !calm() && left.kind !== 'press' ? due(song, b => b.push, .35) : null; Body.load = Math.max(0, weight.step([left.kind === 'press' ? loadOf(left.s, left.semis) : soon ? .25 * loadOf(soon.b.push.s, soon.b.push.up) : 0], 11, ms)[0]);
       const [a, wa] = goalR(ms, song), [b, wb] = goalL(ms, song), v = [R.step(a, wa, ms), L.step(b, wb, ms)], T = Body.trunk(v[0], v[1]); return told.hands = v.map((v, i) => { if (!i) S.apart(v.slice(9), (/pluck|rock/.test(right.kind) && ms - right.t < STAY ? right.group : right.items)?.map(q => q.f)).forEach((q, k) => { v[9 + k] = q; }); const W = placed(v, !!i); if (!i) { const a = this.lie(W, v.slice(9), ms); v = [...v.slice(0, 9), ...a]; } const d = add(elbows[i].step(Body.arm(T, W, !!i).elbow, 16, ms), W[0], -1); return { W, bones: S.bones(v.slice(9)), a: v.slice(9), left: !!i, size, elbow: unit([1, 2, 3].map(k => dot(d, W[k]))) }; }); },
