@@ -1,5 +1,5 @@
 // Checks of the songs that come after the menu (duets.js): the pieces for two kotos, and Maritsuki and Rokudan from the piece player. They are in the game, each level is a part a player can play, and the second koto plays along. node test/duets.test.mjs
-import { readFileSync, existsSync } from 'node:fs'; import { SONGS, LEVELS, TUNE, addSakura, chart, Game, slowed, opening, HARD, partsOf } from '../game-core.js'; import { REGIONS, PATH, ORDER, isOpen, pass, skillOf } from '../progress.js';
+import { readFileSync, existsSync } from 'node:fs'; import { SONGS, LEVELS, TUNE, addSakura, chart, Game, slowed, opening, HARD, partsOf } from '../game-core.js'; import { REGIONS, PATH, ORDER, isOpen, pass, skillOf, WAYS } from '../progress.js';
 import { SCALES, scaleOf } from '../scales.js'; import { GEOM, lengthFor } from '../koto-model.js'; import { IDS, record, pack, rival } from '../replay.js'; import { EN } from '../texts.js'; import { phraseOf, cut } from '../daily.js'; import { noteEvents } from '../note-events.js';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; }, here = f => new URL('../' + f, import.meta.url), read = f => readFileSync(here(f), 'utf8');
 addSakura(JSON.parse(read('pieces/sakura.json'))); const before = SONGS.length, day = n => { const { song, part, parts } = phraseOf(n, SONGS.filter(p => !p.late)); return `${song} ${part}/${parts}`; }      /* which song and part; expression.js stretches the time of the songs a little */, days = Array.from({ length: 400 }, (_, n) => day(n)).join();
@@ -23,6 +23,7 @@ ok(Object.keys(SCALES).every(k => PATH.some(id => scaleOf(id) === k)) && SCALES.
   const near = p => partsOf(p).slice(1).every(q => { const on = p.warp ? p.notes.map(n => n.t) : [], first = Math.min(...on.filter(t => t >= q.t - .02)), W = p.warp, w = p.written?.parts; return !w || w.some(t => Math.abs(W(t) - q.t) < 1e-9) && first - q.t < 1; });
   ok(['sakura-long', 'kojo'].every(id => { const p = SONGS.find(p => p.id === id); return p.written?.parts.length === 3 && near(p); }), 'the numbers move with the time that expression.js gives a song'); }
 // ---- the path: a piece opens after the song before it ----
+WAYS.open = true;      // the map is open
 for (const p of LATE) { const { songs } = REGIONS.find(r => r.songs.includes(p.id)), prev = songs[songs.indexOf(p.id) - 1], three = ['sakura easy', 'hotaru easy', 'usagi easy'];
   ok(prev && !isOpen(three, p.id, 'easy') && isOpen(pass(three, prev, 'easy'), p.id, 'easy') && !isOpen(pass(three, prev, 'easy'), p.id, 'normal') && isOpen(pass(pass(three, prev, 'easy'), p.id, 'easy'), p.id, 'normal'), `${p.title}: locked until ${prev} was played, then level after level`); }
 // ---- the mark for levels in chart (game-core.js) ----

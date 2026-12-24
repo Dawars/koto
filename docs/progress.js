@@ -1,5 +1,5 @@
 // What a player can reach beyond points: five petals for each song, and a path through the songs of each region that "Next" follows. Songs open one after the other along their path (isOpen), and nothing is ever lost again.
-// The map has a path for each region. The first path, "All over Japan", is the start for everybody. After three songs the whole map is open, and its paths can be walked side by side: whoever is stuck goes on somewhere else.
+// The start is Round 1, a straight line of songs on Easy (ROUND). After it the whole map is open: a path for each region, and they can be walked side by side, so whoever is stuck goes on somewhere else.
 // A song stands on its path once. Its levels belong to it: the same song with more techniques and more notes, never another stop. So nobody meets Sakura in three places and wonders why.
 // Where a song belongs: where it comes from or where its story plays (the game plan, section 3, names the sources). Music from abroad, and what Japan wrote after hearing it, lies across the sea. A region without songs is on the map already and waits for them.
 // On a path the easier songs come first. scene: what stands behind the path (looks.js).
@@ -15,20 +15,36 @@ export const REGIONS = [
   { id: 'okinawa', scene: 'coral', songs: [] },
 ];
 export const PATH = REGIONS.flatMap(r => r.songs);
+// Round 1: each song brings something new, and a teacher plays along on a second koto (round.js). It stands on the page "Your paths" like a region; its songs also have their place on the map.
+// songs: in this order. One that the game does not have would keep the map closed for good, so the wheel ('wheel') and Sakura for two ('sakura-duo') are added here in the same commit that brings them to duets.js. sign: its picture (map.js).
+export const ROUND = { id: 'round1', scene: 'sakura', sign: 'japan', songs: ['sakura', 'kagome', 'tetsudo', 'usagi', 'edo'] };
+// What else opens songs for this player. The page sets it from what the browser keeps.
+// before: they played before there were rounds, so everything also opens as it did then, and nothing they had is locked again. open: the map was open once, and stays so when a song joins the round later.
+// ahead: they know music and want the harder versions at once. asks(song, level): the techniques of a version (techniques.js).
+export const WAYS = { before: false, open: false, ahead: false, asks: () => [] };
+// Where a technique is practised: the version of a song that has to be played before others that ask for it open early (ahead). A version never waits for the technique it is there for.
+export const PRACTICE = { push: ['usagi', 'easy'], two: ['edo', 'normal'], bell: ['mushi', 'normal'], pull: ['sakura', 'normal'], roll: ['sakura-long', 'normal'], rub: ['soran', 'normal'] };
 export const regionOf = song => REGIONS.find(r => r.songs.includes(song)) ?? REGIONS[0];
 // played: the song was passed on some level. The level does not matter for the path.
 export const played = (passed, song) => passed.some(x => x.split(' ')[0] === song), playedIn = (passed, region) => region.songs.filter(s => played(passed, s)).length;
 export const regionDone = (passed, region) => region.songs.length > 0 && playedIn(passed, region) === region.songs.length;
-// The map opens after three different songs, whichever they are. A path on which something was played already is open anyway.
-export const OPENS = 3, mapOpen = passed => songsPassed(passed) >= OPENS, regionOpen = (passed, region) => region === REGIONS[0] || mapOpen(passed) || playedIn(passed, region) > 0;
-// What is open. The first song of a path is open with its path. Every other song opens when the one before it on its path was passed, on any level. A harder level opens when the one below it was passed. A song on no path (a test level) is open. What was passed once stays open.
+// The map opens after Round 1. Before there were rounds it took three different songs (OPENS), and a path on which something was played was open anyway. The songs of the round open no path of their own.
+export const OPENS = 3, roundPlayed = passed => ROUND.songs.filter(s => played(passed, s)).length, roundDone = passed => roundPlayed(passed) === ROUND.songs.length, mapOpen = passed => WAYS.open || roundDone(passed) || WAYS.before && songsPassed(passed) >= OPENS;
+export const regionOpen = (passed, region) => mapOpen(passed) || WAYS.before && (region === REGIONS[0] || playedIn(passed, region) > 0) || region.songs.some(s => !ROUND.songs.includes(s) && played(passed, s));
+// What is open. In Round 1 a song opens when the one before it was played, on any level. On the map the first song of a path is open with its path, and every other one after the song before it. A harder level opens when the one below it was passed. A song on no path (a test level) is open. What was passed once stays open.
 export function isOpen(passed, song, level) {
-  if (!PATH.includes(song)) return true; if (passed.includes(`${song} ${level}`)) return true; const l = ORDER.indexOf(level); if (l > 0) return passed.includes(`${song} ${ORDER[l - 1]}`);
-  const home = regionOf(song), { songs } = home, i = songs.indexOf(song); return i < 1 ? regionOpen(passed, home) : played(passed, song) || played(passed, songs[i - 1]);
+  if (!PATH.includes(song) || passed.includes(`${song} ${level}`)) return true; const l = ORDER.indexOf(level); if (l > 0) return passed.includes(`${song} ${ORDER[l - 1]}`) || l === 1 && early(passed, song);
+  const k = ROUND.songs.indexOf(song), home = regionOf(song), i = home.songs.indexOf(song);
+  return played(passed, song) || k === 0 || k > 0 && (WAYS.ahead || played(passed, ROUND.songs[k - 1])) || regionOpen(passed, home) && (i < 1 || played(passed, home.songs[i - 1])) || early(passed, song);
 }
-// What has to be passed first, as [song, level], or null when it is open. For a locked song that is the song before it, whichever level was asked for; on a path that is still closed, the next song of the start.
+// Normal without Easy before it (WAYS.ahead): for the songs of the round and the ones that practise a technique, as soon as the other techniques in it have been practised. missing: the versions that are still to be played for that.
+const missing = (passed, song) => WAYS.asks(song, 'normal').map(k => PRACTICE[k]).filter(p => p && !(p[0] === song && p[1] === 'normal') && !passed.includes(p.join(' ')));
+const early = (passed, song) => WAYS.ahead && (ROUND.songs.includes(song) || Object.values(PRACTICE).some(p => p[0] === song)) && !missing(passed, song).length;
+// What has to be passed first, as [song, level], or null when it is open. For a locked song that is the song before it, whichever level was asked for; on a path that is still closed, the next song of the round.
 export function waitsFor(passed, song, level) {
-  if (isOpen(passed, song, level)) return null; if (!isOpen(passed, song, 'easy')) { const home = regionOf(song), { songs } = home; if (!regionOpen(passed, home)) return [REGIONS[0].songs.find(id => !played(passed, id)), 'easy']; return [songs[songs.indexOf(song) - 1], 'easy']; } return [song, ORDER[ORDER.indexOf(level) - 1]];
+  if (isOpen(passed, song, level)) return null; const k = ROUND.songs.indexOf(song), { songs } = regionOf(song);
+  if (!isOpen(passed, song, 'easy')) return [k > 0 ? ROUND.songs[k - 1] : regionOpen(passed, regionOf(song)) ? songs[songs.indexOf(song) - 1] : ROUND.songs.find(id => !played(passed, id)), 'easy'];
+  return WAYS.ahead && level === 'normal' && missing(passed, song)[0] || [song, ORDER[ORDER.indexOf(level) - 1]];
 }
 // The level to show when a song is chosen: the wanted one if it is open, or else the hardest open one below it, or the easiest open one. null: the whole song is locked.
 export const levelFor = (passed, song, want) => { const open = ORDER.filter(l => isOpen(passed, song, l)); return open.includes(want) ? want : open.filter(l => ORDER.indexOf(l) < ORDER.indexOf(want)).at(-1) ?? open[0] ?? null; };
@@ -72,8 +88,14 @@ export function looksFor(earned, own, last = null) {
 }
 // A stop of the path is passed when the song was played through on its level or a harder one. passed: a list like ['sakura easy', 'usagi normal'].
 export const pass = (passed, song, level) => [...new Set([...passed, ...ORDER.slice(0, ORDER.indexOf(level) + 1).map(l => `${song} ${l}`)])];
-// The next stop that is still open, other than the song just played. When all are passed: nothing.
+// The next stop of Round 1, or null when there is none. Ahead: first what is new, so the songs on Normal, then the versions that practise a technique. Easy comes last there, for a song that would otherwise keep the map closed.
+export function roundNext(passed, song = '', level = '') {
+  const easy = ROUND.songs.filter(id => !played(passed, id)).map(id => [id, 'easy']), all = WAYS.ahead && played(passed, ROUND.songs[0]) ? [...ROUND.songs.map(id => [id, 'normal']), ...Object.values(PRACTICE), ...easy] : easy;
+  const n = all.find(([id, l]) => !passed.includes(`${id} ${l}`) && isOpen(passed, id, l) && !(id === song && l === level) && !(WAYS.ahead && l === 'normal' && missing(passed, id).length)); return n ? { song: n[0], level: n[1] } : null;
+}
+// The next stop that is still open, other than the song just played: in Round 1 along its line, then on the map. When all are passed: nothing.
 export const nextStop = (passed, song = '', level = '') => {
+  if (!mapOpen(passed)) { const n = roundNext(passed, song, level); if (n) return n; }
   const home = regionOf(song), start = REGIONS[0], out = home === start && mapOpen(passed) && !REGIONS.some(r => r !== start && playedIn(passed, r)), others = REGIONS.filter(r => r !== home), rows = out ? [...others, home] : [home, ...others], free = (r, l) => r.songs.find(id => !passed.includes(`${id} ${l}`) && isOpen(passed, id, l) && !(id === song && l === level));      /* out: the map has just opened, so "Next" leads out into it */
   for (const [r, l] of [...rows.flatMap(r => [[r, 'easy'], [r, 'normal']]), ...rows.map(r => [r, 'full'])]) { const id = free(r, l); if (id) return { song: id, level: l }; } return null;
 };
