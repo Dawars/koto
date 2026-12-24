@@ -38,9 +38,10 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
 - [ ] Round 2, the autumn night, after the music of round 1. It needs: the line, a second koto for Kōjō no Tsuki on Normal without pulls and tremolos, and a night scene for Mushi no Koe and Edo Lullaby (plan, section 3)
-- [ ] The koto school (`docs/school.js`, branch `claude/koto-school`, `#/path/school`): try it on a phone and decide: does it go online, and does "press first" come into the rounds? Its words are only in English so far (plan, section 3)
+- [ ] The koto school (`docs/school.js`, `#/path/school`), online as a trial: try it on a phone and decide: does "press first" come into the rounds? Its words are only in English so far (plan, section 3)
+- [ ] Kotomen's school (`docs/kotomen.js`, `#/path/kotomen`), online as a trial: the six songs are in and agree with both versions of the scores. Compare each with its video by ear, above all the speeds, and try the quick pushes of Lupinus on a phone. The songs come out again if anything in the game is ever sold (plan, section 3)
 - [ ] A little piece of our own for the back-stroke, 8 to 12 bars, like those of the koto school
-- [ ] To decide: a link "See it on a real koto" on the cards of the techniques, to Kotomen's lessons; and whether to ask Ōkawa Yoshiaki for the six practice pieces (plan, section 3)
+- [ ] To decide: a link "See it on a real koto" on the cards of the techniques, to Kotomen's lessons (plan, section 3)
 - [x] The first time through with the teacher shows no points, no run and no bloom
 - [ ] Notes for Miyagi's Haru no Umi and Kinuta (two kotos), from bought scores: only what Miyagi wrote, and the pages stay private (shopping list and rules: plan, section 3). Allowed since 24 December 2026: whatever is free in Japan and the EU
 - [ ] Open the paths of the map again once a region has at least three songs that belong there. Today only Tokyo has (plan, section 3)
