@@ -61,7 +61,7 @@ export function bendingHand({ st, now, push, stage, score, free = () => false, s
     clear() { [...down.keys()].forEach(A.lift); },
     // Blossom b has just been caught. How far its note is bent already, in half tones: 0 when no hand is there, or only one that lies further off.
     ready(b) {
-      for (const h of down.values()) { if (!sure(h.own, b, h.kind)) continue; const p = b[h.kind]; if (h.b) held(h); if (h.s !== p.s) loose(h); take(h, b); stage.push[p.s] = Math.sign(h.d) * performance.now(); return h.d; } return 0;
+      for (const h of down.values()) { if (!sure(h.own, b, h.kind)) continue; const p = b[h.kind]; if (h.b) held(h); if (p.on) h.paid = false;      /* pressed first, and the same string again: the hand stays down, only deeper or less deep */ if (h.s !== p.s) loose(h); take(h, b); stage.push[p.s] = Math.sign(h.d) * performance.now(); return h.d; } return 0;
     },
     // String s is plucked, and no tail asks for a bend. How far a hand that lies there bends it all the same. One that has only just finished its tail lets go of it.
     bent(s) { for (const h of down.values()) if (h.on && h.s === s) { if (h.over !== null && now() - h.over < SPARE * st.game.c.speed) { h.on = false; stage.push[s] = 0; continue; } return h.d; } return 0; },

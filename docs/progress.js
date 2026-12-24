@@ -60,7 +60,7 @@ const got = b => b.state === 'perfect' || b.state === 'good', did = (g, k) => ({
 // A try under half in bloom fails. The song still plays to its end, and then nothing of it counts: no petal, no best score, no stop on the path, and "Next" is not offered.
 export const through = bloom => bloom >= THROUGH;
 // How many different songs have been passed, on any level. The left hand becomes the player's after three.
-export const songsPassed = passed => new Set(passed.map(x => x.split(' ')[0])).size;
+export const songsPassed = passed => new Set(passed.map(x => x.split(' ')[0]).filter(id => !id.startsWith('school-'))).size;      // the pieces of the koto school (school.js) stand beside the paths and open nothing on them
 export function earned(g, { read = false, ear = false, lax = false } = {}) {      // lax: debug mode, where a try under half passes too
   if (!through(g.bloom) && !lax) return ear ? ['ear'] : [];
   const k = read ? null : skillOf(g.c), [n, all] = k ? did(g, k) : [0, 0], out = []; if (g.bloom >= THROUGH || lax) out.push(read ? 'read' : 'end'); if (g.bloom >= FULL) out.push('bloom'); if (k && all && n >= Math.ceil(all * MOSTLY)) out.push('skill'); if (ear) out.push('ear'); return out;
