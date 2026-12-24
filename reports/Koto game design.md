@@ -245,6 +245,40 @@ Checked in the game's files: each version needs only techniques from its own rou
 - **The same piece can grow in between.** The game can switch harmonics, tremolos and scrapes on one at a time (`chart` in `game-core.js`) [C]. So after step 3 the player could already hear it with pairs.
 - **The other route goes by scale:** round 3 stays in Hirajōshi. Ameagari is only two strings away from Sakura [C].
 
+*What Kōjō no Tsuki still needs as the showcase* (counted on 24 December 2026 [C]):
+
+| Part | State |
+|---|---|
+| The song on Easy and Normal, its scene, its tuning | Ready |
+| Techniques on Normal: pairs, 11 harmonics, 4 short slides, long notes, 7 pushes | Each has its exercise |
+| A second koto for the teacher | Missing. The two duets have one, but they also ask for pulls and tremolos, which come in round 3 |
+| Round 2 as a line, like round 1 | Missing |
+| A night scene for Mushi no Koe and Edo Lullaby | Missing |
+
+- **Its pushes are all of one kind:** pluck, then press half a beat later. Five go up a whole tone, two a half tone. None comes before or with the pluck. The other songs of ours have none either; only the koto itself plays some in Rokudan (6), Maritsuki (8) and "Sakura, long" (1) [C].
+- **A koto player would play it differently** [J]: in plain Hirajōshi, without moving 13 bridges, and pressing the four notes that are missing, before the pluck. That version exists now as the last piece of the koto school below.
+- **My proposal:** round 2 ends with the version we have. The pressed one becomes the song's last form, in round 3 or later, once "press first" has proved itself in the school. Otherwise round 2 would bring three new techniques.
+
+**The koto school, a trial route** (asked for by the user on 24 December 2026, built the same day on `claude/koto-school`, not online). A path of its own beside the numbered rounds, `#/path/school`, with nine small pieces after the order of Kotomen's lessons:
+
+| | Piece | After lesson | Teaches |
+|---|---|---|---|
+| 1 | Down and up again | 2 | Every string once, letting notes ring |
+| 2 | Two hands | 3 | Two strings together |
+| 3 | Three picks | 4 | Pairs in quick succession |
+| 4 | **Press, then pluck** | 5 | Press first (先, 押し手): **new in the game** |
+| 5 | **Pluck, then press** | 5 | The push we have, a beat later and right after the pluck |
+| 6 | **Three ways to press** | 5 | All of them in one piece |
+| 7 | A long breath | 7 | Tremolo on one string |
+| 8 | Two at once | 8 | Tremolo on two strings |
+| 9 | **Kōjō no Tsuki, pressed** | | The tune by Taki in Hirajōshi, 13 pressed notes |
+
+- **The music is ours,** 24 to 45 seconds each. That a game is free does not make somebody else's notes free, and they are not in it. Each stop links to its lesson. Lesson 6, plucking with the bare little fingers, and lesson 1, picks and sitting, have no piece.
+- **One tuning for all,** Hirajōshi. The pieces in the lessons have a tuning each.
+- **Press first, how it works:** the golden bar runs 0.7 seconds ahead of its blossom. The hand goes down when the bar reaches the ring, and the bar turns green. Whoever is late hears the open string. "With the pluck" counts as well, up to 0.15 seconds after it. On the same string the hand may stay down and only goes deeper or less deep.
+- **It counts for nothing else:** open from the start, no petals, nothing opens on the map. The points of all other songs are unchanged.
+- **To find out by playing:** is 0.7 seconds the right lead? Is it clear that the hand comes first? Are the pieces worth playing twice?
+
 **After the tutorial, one question about music.** Decided on 24 December 2026 (the user): the game asks whether the player has played an instrument, and whether the harder parts should open at once. Whoever says yes still has to finish the technique pieces with their exercises. My proposal [J]:
 
 | Question | Answers |
@@ -652,7 +686,7 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | 3. Two together, 合せ爪 | Thumb and index finger of the right hand | Two keys | Two blossoms, one bar | Two strings, one sound. | Both in the window. One alone still counts as one | The first song on Normal. Built |
 | 4. Push after, 後押し | Right thumb taps, then left thumb swipes down | Key, then ↓ | Golden tail | Pluck, then swipe down with the left. Hear it rise. | Bonus for pressing in time and holding | Usagi (4 pushes) |
 | 5. Pull, 引き色 | Right thumb taps, then left thumb swipes right | Key, then ↑ | Blue tail that dips | Pluck, then swipe right with the left. It sinks. | Bonus | Sakura, Normal (4 pulls) |
-| 6. Push before, 押し手 | Left thumb holds, right thumb taps | Hold ↓, then key | Tail in front, mark 押 | Left hand first. Then pluck. | Held at the moment of the pluck | Tōryanse, new note list |
+| 6. Push before, 押し手 | Left thumb swipes down and holds, right thumb taps | Hold ↓, then key | Golden bar that runs ahead of its blossom | Left hand first. Then pluck. | Held at the moment of the pluck, and to the end | Built in the koto school, a trial (section 3). Later Tōryanse |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | To be decided | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
 | 8. Harmonic | The left hand rests in the middle of the string, the right one taps its ring | Space bar and the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time and string of the right hand, place of the left | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
 | 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap ↓ again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
@@ -1542,6 +1576,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | The tutorial stays Sakura, alone. After it the player learns together with a teacher on a second koto, and comes back to the tunes in later rounds with more notes and techniques. Taught as adults are: a few real pieces, with small tunes between them (a proposal after the user's own lessons). For these tunes this replaces "a duet opens at 85% on Normal" of 19 December. Order and details in section 3 are a proposal |
 | 24 December 2026 | Music that is free in Japan and in the EU may be used, Miyagi's included. The USA is not a condition (section 3) |
 | 24 December 2026 | Rounds are a straight line and end with a showcase piece. The songs before it practise its techniques. The next round has another showcase, starts with its easy version and builds it up; its songs match by theme or scale. A few seconds let the player hear how a piece will sound later. This replaces "all songs in all regions" as the way through the game. Which pieces: a proposal in section 3 |
+| 24 December 2026 | Pushes before, with and after the pluck are taught, first in a trial route after Kotomen's lessons, outside the numbered rounds (section 3) |
 | 24 December 2026 | Pushes are possible on every string. This replaces "strings 1 to 4 can't be pushed" of 21 December. Later the border between the hands starts further right at the top, to leave room for it (section 4) |
 | 24 December 2026 | Muting is added only when a song uses it. This settles the question of 21 December |
 | 24 December 2026 | "Clearing sky" is Hirajōshi and shares its seal |

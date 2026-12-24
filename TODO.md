@@ -37,8 +37,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1, when the music is there: add `wheel` and `sakura-duo` to `ROUND.songs` in `docs/progress.js` and to `LATER` in `docs/round.js`, make `SHOWCASE` Sakura for two, and give Kagome, Usagi and Edo Lullaby their written second voices (`teacher`)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
-- [ ] Round 2, the autumn night with Kōjō no Tsuki (plan, section 3), after the music of round 1
-- [ ] Little pieces of our own, 8 to 12 bars, for techniques without a fitting song: the back-stroke and the push before the pluck (plan, section 3, "Kotomen's lessons")
+- [ ] Round 2, the autumn night, after the music of round 1. It needs: the line, a second koto for Kōjō no Tsuki on Normal without pulls and tremolos, and a night scene for Mushi no Koe and Edo Lullaby (plan, section 3)
+- [ ] The koto school (`docs/school.js`, branch `claude/koto-school`, `#/path/school`): try it on a phone and decide: does it go online, and does "press first" come into the rounds? Its words are only in English so far (plan, section 3)
+- [ ] A little piece of our own for the back-stroke, 8 to 12 bars, like those of the koto school
 - [ ] To decide: a link "See it on a real koto" on the cards of the techniques, to Kotomen's lessons; and whether to ask Ōkawa Yoshiaki for the six practice pieces (plan, section 3)
 - [ ] The first time through with the teacher does not count, but the points, the bloom and the run are shown as always. Hide them there, so that "Nothing counts yet" is clear
 - [ ] Notes for Miyagi's Haru no Umi and Kinuta (two kotos), from bought scores: only what Miyagi wrote, and the pages stay private (shopping list and rules: plan, section 3). Allowed since 24 December 2026: whatever is free in Japan and the EU
@@ -57,7 +58,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Is 0.32 s the right limit? Just above it lie Mushi no Koe (0.34 s), Furusato (0.36 s), Usagi (0.42 s) and Edo Lullaby (0.43 s), now taps
 - [ ] Try on a phone: is a short slide of two or three strings easy to hit, and does the finger stay down into the next note? A glissando into a tremolo: tried in the browser in the solo Sakura of the test levels, where it comes twice (2 to 12, then 13, and 10-11-12, then 13); no song of the game itself has one yet
 - [ ] Duets, the rest: "Swap parts" on the result page, Hotaru no Hikari as an echo, second voices for Sakura and Edo Lullaby (plan, section 8). Built: Kōjō no Tsuki twice, Furusato and Ameagari, and playing together on a big screen
-- [ ] More techniques, one at a time: pushing before the pluck, and exact depth. Vibrato is built as the long press
+- [ ] More techniques, one at a time: exact depth. Pushing before the pluck is built in the koto school, vibrato as the long press
 - [ ] Try pushes, pulls and glissandi of one's own on a phone: is one string of help enough for a thumb, does the finger that plucks start a glissando by mistake, and is Good for a note bent without need fair?
 - [ ] White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked, also in free play. Today the touch goes by level (plan, section 3, "Touching the strings opens with its technique")
 - [ ] Harmonics: the ring around the white blossom, for the left hand, should not shrink, because the finger may lie there early. Only the ring of the right hand closes (plan, section 4, rule book)
