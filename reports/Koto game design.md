@@ -196,7 +196,7 @@ The rest of this part is my proposal [J].
 
 Checked in the game's files: each version needs only techniques from its own round or an earlier one [C].
 
-*Round 1, next to real lessons:*
+*Round 1, next to real lessons* (to be built, the user on 24 December 2026):
 
 | | In real lessons | Piece there | May we? | In our round 1, on Easy | What the teacher plays | Ready? |
 |---|---|---|---|---|---|---|
@@ -212,7 +212,7 @@ Checked in the game's files: each version needs only techniques from its own rou
 - **Hanaikada's place is round 3,** as Ameagari. The solo Sakura's place is "Sakura, long", and one day Miyagi's Sakura Variations.
 - **The taste of later:** after the tutorial eight seconds of "Sakura for two". After each practice piece five seconds of the same song in its last form. The game can do that already: `opening` plays the line everybody knows of any song at any level [C].
 
-*Round 2, the autumn night.* Moon, insects, a ruined castle. Usagi and Kōjō no Tsuki have a night scene already; Mushi no Koe and Edo Lullaby still show the cherry blossoms [C].
+*Round 2, the autumn night.* Its showcase, Kōjō no Tsuki, is decided (the user, 24 December 2026). Moon, insects, a ruined castle. Usagi and Kōjō no Tsuki have a night scene already; Mushi no Koe and Edo Lullaby still show the cherry blossoms [C].
 
 | | Piece | New | Length |
 |---|---|---|---|
@@ -257,9 +257,9 @@ We take what they teach, not a single note.
 | **A wheel of our own** | Exactly what is needed. Silk spinners really sang at work: there are [reeling songs from Okaya](https://note.com/cute_auk833/n/nd79b6543b77f) in the Alps and [from Amami](https://kudadon.amamin.jp/e182231.html) in the south, and one of these tunes could be its heart | Has to be composed, and the tune checked |
 | **Miyagi's Tanima no suisha,** the water wheel in the valley | Allowed since the decision below | For koto and shakuhachi. We have no notes and do not know how hard it is |
 
-My choice: Tetsudō Shōka now, our own wheel next.
+Decided on 24 December 2026: our own wheel gets composed. Tetsudō Shōka comes before it as the first step towards an even flow.
 
-*The wheel, what it needs* (to be written by us, once the user says so) [J]:
+*The wheel, what it needs* (being composed since 24 December 2026) [J]:
 
 1. About 90 seconds, in Hirajōshi, the scale of Sakura.
 2. The player: about two notes a second at full speed, nine of ten steps to the next string, no push, one string at a time.
@@ -283,14 +283,15 @@ My choice: Tetsudō Shōka now, our own wheel next.
 | 3 and 4 | Adds pulls, tremolos and scrapes | Plays a richer part, no longer helps |
 | 5 | Has every note | Rests: the tune alone, or "Swap parts" and the player accompanies |
 
-*How to build it, smallest step first:*
+*How to build it, smallest step first* [J]:
 
-1. **Give the notes that the koto plays by itself on Easy to a second koto,** beside the player's, for the tunes of round 1. The second koto exists since the duets [C]. Tetsudō Shōka has 126 such notes, so it comes first. That needs no new music.
-2. **Write short second parts** where there is too little: Sakura has 11 such notes, Edo Lullaby 10, Kagome 19, Usagi 20 [C].
-3. **The listening phrase, the tune played along, and the help.**
-4. **New tunes** from the list below.
+1. **The round as a line.** Sakura, Kagome, Tetsudō Shōka, Usagi, Edo Lullaby, the wheel, Sakura for two, one after the other on Easy. Until round 2 is built, the map opens after round 1 as it does today. What somebody has opened already stays open.
+2. **Tetsudō Shōka gets its train.** The 126 notes that the koto plays by itself on Easy come from the second koto. No new music needed.
+3. **Two times through** in the small tunes. Only the second time counts, and it is the song as it is today. So best scores, petals and challenge links stay valid. Kagome in both orders, to compare.
+4. **The taste of later,** and the question about music after the tutorial.
+5. **The new music:** the wheel, Sakura for two, and second voices for Kagome, Usagi and Edo Lullaby. In the last one the koto plays the four pushes on string 3 itself, because strings 1 to 4 can't be pushed.
 
-To be tried: whether a phone calculates two kotos and the player's touch without trouble. The light version uses stored notes.
+On phones the second koto comes from stored notes already [C], so it costs hardly any computing.
 
 *Songs for this, and may we use them?* The tune only, never a printed arrangement. The words are not needed. Japan protects 70 years after death, but whoever died before 1968 is free there already, because the old limit was 50 years. The EU counts 70 years, but probably lets go of a foreign work when its own country does [S]. This is no legal advice.
 
@@ -1517,6 +1518,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | The tutorial stays Sakura, alone. After it the player learns together with a teacher on a second koto, and comes back to the tunes in later rounds with more notes and techniques. Taught as adults are: a few real pieces, with small tunes between them (a proposal after the user's own lessons). For these tunes this replaces "a duet opens at 85% on Normal" of 19 December. Order and details in section 3 are a proposal |
 | 24 December 2026 | Music that is free in Japan and in the EU may be used, Miyagi's included. The USA is not a condition (section 3) |
 | 24 December 2026 | Rounds are a straight line and end with a showcase piece. The songs before it practise its techniques. The next round has another showcase, starts with its easy version and builds it up; its songs match by theme or scale. A few seconds let the player hear how a piece will sound later. This replaces "all songs in all regions" as the way through the game. Which pieces: a proposal in section 3 |
+| 24 December 2026 | Round 1 is built now, with our own wheel composed for it. The showcase of round 2 is Kōjō no Tsuki |
 | 24 December 2026 | The paths of the map open later, when a region has enough music that belongs there |
 | 24 December 2026 | After the tutorial the game asks about experience with music. Who has it may open the harder versions at once, but still finishes the exercise and the practice piece of every technique |
 | 24 December 2026 | Planned for later: a classical route with Rokudan, a Miyagi route (free or paid is open), and pieces for three and more kotos in "Play together", whose parts can be practised alone (section 3) |
@@ -1525,10 +1527,6 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 **Open**
 
 **Does the teacher first play the tune along, or first the second koto?** My choice: the tune along first, as in real lessons. Best decided by listening to both in Kagome Kagome (section 3, "Inside one tune").
-
-Is Kōjō no Tsuki, the autumn night, the showcase of round 2? Or Ameagari, in the scale of Sakura? My choice: Kōjō no Tsuki in round 2, Ameagari in round 3 (section 3).
-
-Shall we compose the wheel, and may it use an old silk spinners' song? (Section 3.)
 
 Is the Miyagi route free or paid? My advice: decide when it exists (section 3, "Three routes for later").
 
