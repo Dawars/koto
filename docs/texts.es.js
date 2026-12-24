@@ -148,6 +148,7 @@ export default {
   'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'La canción del ferrocarril. Un tren de vapor rueda bajo la melodía.',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Canción de Hokkaidō', 'song.soran.about': 'Pescadores de arenques recogen la red. Cada roce es un tirón de la cuerda, y cada trémolo, un grito.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'La luna sobre un castillo en ruinas. La vieja melodía, con nuestra propia parte de koto alrededor.',
+  'song.imayo.title': 'Etenraku Imayō', 'song.imayo.by': 'Antigua melodía de la corte, arreglada para este juego', 'song.imayo.about': 'Con un shakuhachi, la flauta de bambú. A mitad de camino toma la melodía, y tú acompañas.',
   'song.kojo-duo.title': 'Kōjō no Tsuki, dúo', 'song.kojo-duo.by': 'Rentarō Taki, 1901, con arreglo para este juego', 'song.kojo-duo.about': 'Una pieza de concierto en seis partes. Un segundo koto toca contigo.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, de noche', 'song.kojo-night.by': 'Rentarō Taki, 1901, con arreglo para este juego', 'song.kojo-night.about': 'Una noche en las ruinas, para dos kotos. La melodía entera llega solo al final.',
   'song.furusato-duo.title': 'Furusato, dúo', 'song.furusato-duo.by': 'Teiichi Okano, 1914, con arreglo para este juego', 'song.furusato-duo.about': 'Para dos kotos. A la mitad cambian de papel, y tú tocas por encima de la melodía.',

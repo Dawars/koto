@@ -36,17 +36,18 @@ function line(text, { t0, beat, strings, bar, second, quarter, name, even }) {
 }
 // even: all notes of the tune are equally strong, as a player reads a sheet that gives no loudness; a piece without it stresses the first beat of each bar.
 // A piece from its sections: each has a speed and both parts. Returns the song as the game wants it, with koto 2 in `second` (its own tuning, its notes ready to play).
+// mark: how loud a section is, 'p' or 'mf' as in dynamics.js; it holds for the kotos, not for the band.
 // players: who else accompanies (band.js), as [{ kind: 'shakuhachi' | 'shamisen' | 'bass' | 'koto', tuning, pan, gain }], and in each section `band` with one part for each of them, written as band-score.js says (a koto: as here). Without `two` there is no second koto.
 export function piece({ id, title, strings, second, sections, taste, bar = 4, players = [], ...rest }) {
-  const notes = [], other = [], band = players.map(p => ({ ...p, notes: [] })), quarter = 60 / sections[taste[0]].bpm, starts = []; let t0 = .3;
+  const notes = [], other = [], band = players.map(p => ({ ...p, notes: [] })), quarter = 60 / sections[taste[0]].bpm, starts = [], marks = []; let t0 = .3;
   for (const [i, S] of sections.entries()) {
     const beat = 60 / S.bpm, o = { t0, beat, bar: S.bar ?? bar, quarter, even: rest.even }, all = [].concat(S.one).map(x => line(x, { ...o, strings, name: `${title}, part ${i + 1}, koto 1` })), two = [].concat(S.two ?? []).map(x => line(x, { ...o, strings: second, second: true, name: `${title}, part ${i + 1}, koto 2` })), n = all[0].beats;
     if ([...all, ...two].some(l => l.beats !== n)) throw new Error(`${title}, part ${i + 1}: the lines have ${[...all, ...two].map(l => l.beats)} beats`);
     band.forEach((p, k) => { const o2 = { t0, beat, bar: o.bar, tuning: p.tuning, name: `${title}, part ${i + 1}, ${p.kind} ${k + 1}` }, x = S.band?.[k]; if (x) p.notes.push(...p.kind === 'koto' ? line(x, { ...o, strings: p.tuning, second: true, name: o2.name }).notes : PARTS[p.kind](x, o2)); });
-    notes.push(...all.flatMap(l => l.notes)); other.push(...two.flatMap(l => l.notes)); starts.push({ t: t0, beat, name: S.name, bar: o.bar }); t0 += n * beat;
+    notes.push(...all.flatMap(l => l.notes)); other.push(...two.flatMap(l => l.notes)); starts.push({ t: t0, beat, name: S.name, bar: o.bar }); if (S.mark) marks.push([Math.max(0, t0 - .06), S.mark]); t0 += n * beat;
   }
   const [k, from, to] = taste, at = b => starts[k].t + b * starts[k].beat; TUNE[id] = [at(from) - .02, at(to) - .1];
-  return { ...rest, id, title, quarter, tuning: { strings }, notes, seconds: t0 + 1.2, starts, ...(second ? { second: prepare({ tuning: { strings: second }, notes: other }) } : {}), ...(band.length ? { band: band.map(p => p.kind === 'koto' ? prepare(p) : p) } : {}) };
+  return { ...rest, id, title, quarter, tuning: { strings }, notes, seconds: t0 + 1.2, starts, ...(marks.length ? { dynamics: marks } : {}), ...(second ? { second: prepare({ tuning: { strings: second }, notes: other }) } : {}), ...(band.length ? { band: band.map(p => p.kind === 'koto' ? prepare(p) : p) } : {}) };
 }
 // ---- the pieces ----
 // The tune: Rentarō Taki, 1901 (he died in 1903), as the first print has it, with the E sharp; it is the one in game-core.js. Everything else is ours.
@@ -222,6 +223,33 @@ const SAKURA2 = piece({ id: 'sakura-duo', title: 'Sakura for two', strings: HIRA
     one: '>13-1 2,r 2|A3/D4/D5 4',
     two: 'D5° 1,A4° 1,D4° 1,r 1|D3/A3/D4 4' },
 ] });
+// ---- Etenraku Imayō (越天楽今様), for koto and shakuhachi ----
+// The tune: the melody of the court piece Etenraku, to which verses have been sung since the Middle Ages (imayō); nobody is named as its author. Children in Japan learn it in the sixth year of school, and Kuroda Bushi, the song of Fukuoka, came from it. Taken note for note from a school sheet with its four lines of four bars (checked on 24 December 2026). Everything else is ours.
+// It has five tones, A B D E G, which are the open strings of Nogijōshi, the tuning of Kagome Kagome: no string is ever pushed.
+// The shakuhachi is a player of the band (band.js, its notation in band-score.js). Morning: the flute alone over three low strings · the tune on the koto, the flute answers in its breaths and climbs above the last line · the flute has the tune and the koto accompanies in steps over neighbouring strings (eighths from Normal on) · the last line once more, both together, a slide, and the flute goes last.
+const COURT = [62, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81];
+const IMAYO = piece({ id: 'imayo', title: 'Etenraku Imayō', strings: COURT, taste: [1, 0, 7.9], players: [{ kind: 'shakuhachi' }], sections: [
+  { name: 'morning', bpm: 58, mark: 'mf',
+    one: ['A3 4|G3 2,A3 2|G3 2,A3 2', 'r 2,n:E4_ 2|n:D4_ 2,n:E4_ 2|r 2,n:E4_ 1,n:A4° 1'],
+    band: ['A4^w 3,r 1|B4 1,-D5 1,-E5w 2|D5 1,-B4 1,-A4w> 2'] },
+  { name: 'tune', bpm: 84,
+    one: ['G4 2,A4 .75,f:A4- .25,A4 1|E4 .75,f:E4- .25,E4 1,D4 1,E4 1|A4 1,A4 .75,f:A4- .25,A4t2 1,G4 1|A4w 3,r 1|G4 2,A4 .75,f:A4- .25,A4 1|B4 .75,f:B4- .25,B4 1,D5t2 1,B4 1|A4 1,A4 .75,f:A4- .25,A4 1,G4 1|A4w 3,r 1'
+      + '|E4 1,E4 .75,f:E4- .25,E4 1,E4 1|E4w 2,D4 1,B3 1|E4 1,E4 .75,f:E4- .25,D4 1,E4 1|A4 2,E4 1,D4 1|B4 1,B4 .75,f:B4- .25,D5 1,D5 1|E5 1,E5 .75,f:E5- .25,D5 1,B4 1|A4 1,A4 .75,f:A4- .25,A4t2 1,G4 1|A4w 3,r 1',
+      'n:G3_ 2,n:A3_ 2|n:A3_ 2,n:G3_ 1,r 1|n:A3_ 2,r 1,n:G3_ 1|n:A3_ 3,n:E4° 1|n:G3_ 2,n:A3_ 2|n:B3_ 2,n:G3_ 2|n:A3_ 2,r 1,n:G3_ 1|n:A3_ 3,n:E4° 1'
+      + '|n:A3_ 2,n:B3_ 2|n:A3_ 2,n:G3_ 2|n:A3_ 2,n:G3_ 1,r 1|n:D4_ 2,n:A3_ 1,n:G3_ 1|n:B3_ 2,n:D4_ 2|n:E4_ 2,n:G3_ 1,n:B3_ 1|n:A3_ 2,r 1,n:G3_ 1|n:A3_ 4'],
+    band: ['r 4|r 4|r 4|r 1,E5_ 1,-D5 1,-E5 1|-D5w 4|G5 2,-B5 1,-G5 1|A5 3,-G5 1|-E5w> 3,r 1|r 2,B4_ 2|-A4 2,-B4 1,-G4 1|r 4|r 2,E5 1,-G5 1|-B5 2,-A5 2|G5 2,-B5 1,-G5 1|-E5 3,-D5 1|-E5w> 3,r 1'] },
+  { name: 'flute', bpm: 88, mark: 'p',
+    one: ['D4 .5,n:G4 .5,B3 .5,n:G4 .5,E4 .5,n:A4 .5,D4 .5,n:A4 .5|A3 .5,n:E4 .5,B3 .5,n:E4 .5,G3 .5,n:D4 .5,A3 .5,n:E4 .5|E4 .5,n:A4 .5,D4 .5,n:A4 .5,E4 .5,n:A4 .5,B3 .5,n:G4 .5|A3 .5,n:E4 .5,D4 .5,n:A4 .5,E4 .5,n:A4 .5,G4 .5,n:B4 .25,f:D5 .25'
+      + '|G4 .5,n:D5 .5,D4 .5,n:G4 .5,E4 .5,n:A4 .5,D4 .5,n:A4 .5|G4 .5,n:B4 .5,E4 .5,n:G4 .5,G4 .5,n:D5 .5,E4 .5,n:G4 .5|D4 .5,n:A4 .5,E4 .5,n:A4 .5,D4 .5,n:A4 .5,B3 .5,n:G4 .5|A3 .5,n:E4 .5,D4 .5,n:A4 .5,E4 .5,n:A4 .5,D4 .5,n:A4 .25,f:B4 .25'
+      + '|A3 .5,n:E4 .5,B3 .5,n:E4 .5,A3 .5,n:E4 .5,G3 .5,n:E4 .5|B3 .5,n:E4 .5,A3 .5,n:E4 .5,G3 .5,n:D4 .5,B3 .5,n:D4 .5|A3 .5,n:E4 .5,B3 .5,n:E4 .5,G3 .5,n:D4 .5,A3 .5,n:E4 .5|D4 .5,n:A4 .5,E4 .5,n:A4 .5,A3 .5,n:E4 .5,G3 .5,n:D4 .5'
+      + '|G3 .5,n:D4 .5,B3 .5,n:G4 .5,D4 .5,n:G4 .5,B3 .5,n:G4 .5|E4 .5,n:G4 .5,B3 .5,n:G4 .5,A3 .5,n:D4 .5,G3 .5,n:D4 .5|A3 .5,n:D4 .5,E4 .5,n:D4 .5,A3 .5,n:E4 .5,D4 .5,n:B3 .5|A3 .5,n:E4 .5,D4 .5,n:E4 .5,A4 .5,n:D5 .5,B4 .5,n:E5 .25,f:G5 .25',
+      'f:G3_ 2,f:A3_ 2|r 1,f:G4 1,r 2|f:A3_ 2,f:A3_ 2|r 3,f:G3_ 1|f:G3_ 2,f:A3_ 2|f:G3_ 2,f:G3_ 2|f:A3_ 2,f:A3_ 2|r 2,f:A3_ 2|r 1,f:B4 1,r 1,f:B4 1|r 1,f:A4 1,r 2|r 1,f:G4 1,r 2|f:D4_ 2,r 2|r 2,f:G3_ 2|f:A3_ 2,r 2|r 2,f:E4 2|r 2,f:A3_ 2'],
+    band: ['G5 2,-A5 1,-A5 1|-E5 1,-E5 1,-D5 1,-E5 1|A5 1,-A5 1,-A5 1,-G5 1|-A5w> 3,r 1|G5 2,-A5 1,-A5 1|-B5 1,-B5 1,-D6 1,-B5 1|A5 1,-A5 1,-A5 1,-G5 1|-A5w> 3,r 1'
+      + '|E5^ 1,-E5 1,-E5 1,-E5 1|-E5w 2,-D5 1,-B4 1|E5 1,-E5 1,-D5 1,-E5 1|/A5 2,-E5 1,-D5 1|B4 1,-B4 1,-D5 1,-D5 1|-E5 1,-E5 1,-D5 1,-B4 1|A4 1,-A4 1,-A4 1,-G4 1|-A4w> 3,r 1'] },
+  { name: 'together', bpm: 64, mark: 'mf',
+    one: ['B4 1,B4 1,D5 1,D5 1|E5 1,E5 1,D5 1,B4 1|A4 1,A4 1,A4 1,G4 1|A3/E4/A4w 4|>13-1 2,r 2|A4 4', 'n:B3_ 1,r 1,n:D4_ 1,r 1|n:E4_ 1,r 1,n:D4_ 1,n:B3_ 1|n:A3_ 1,r 1,n:A3_ 1,n:G3_ 1|r 4|r 2,n:E4° 1,n:A4° 1|n:E4_ 4'],
+    band: ['B5 2,-D6 2|-B5 2,-A5 1,-G5 1|A5 3,-G5 1|-A5w 4|r 1,E5_ 1,-D5 1,-B4 1|-A4w> 4'] },
+] });
 // ---- second voices for three songs of the first list ----
 // The teacher's koto in round 1, for the songs as they are: not one of their own notes changes, so best scores and challenge links stay valid. Koto 2 has the tuning of the song, so it can also play any note of koto 1. Round 1 uses it on Easy, where the notes that the koto plays by itself rest when a teacher plays. So each voice is the whole accompaniment: what is written here, and with it every note of the song that Easy leaves to the koto (its low notes, and the quick notes of the tune that follow too closely for Easy), copied from the song itself (`song` on the note).
 // It is kept beside the song as `teacher` ({ tuning, notes }, ready to play like the `second` of a duet), not as its `second`: so the song stays a song for one koto everywhere (the menu, two players in a room, the editor) until the round hands it to the second koto: c.second = c.teacher.
@@ -245,9 +273,10 @@ export const CLASSIC = CLASSICS.map(classic);
 // ---- into the game ----
 // Each piece: where it stands on the map (after the songs that are there), its scale, its scene, and its own number in challenge links (replay.js). The numbers start at 40 and never change, so that songs added to the first list later do not move them.
 // Their words in English are here; the other languages have them in their lists. scores/ (beside docs/) has each piece as a page to read, its story, and a script that plays it into a file.
-export const DUETS = [KOJO, NIGHT, FURUSATO, AME], ROUND1 = [WHEEL, SAKURA2], WORDS = {      // ROUND1: the two pieces written for round 1, the practice piece and the showcase (the line of the round itself is ROUND in progress.js)
+export const DUETS = [KOJO, NIGHT, FURUSATO, AME], ROUND1 = [WHEEL, SAKURA2], WINDS = [IMAYO] /* with a shakuhachi in place of the second koto */, WORDS = {      // ROUND1: the two pieces written for round 1, the practice piece and the showcase (the line of the round itself is ROUND in progress.js)
   'song.sakura-duo.title': SAKURA2.title, 'song.sakura-duo.by': 'Traditional, arranged for this page', 'song.sakura-duo.about': 'The tune of your first minute, now with a second koto that has a voice of its own.',
   'song.wheel.title': WHEEL.title, 'song.wheel.by': 'Written for this page', 'song.wheel.about': 'A spinning wheel, for two kotos: you turn it evenly, string after string, and the second koto runs twice as fast.',
+  'song.imayo.title': IMAYO.title, 'song.imayo.by': 'Old court melody, arranged for this page', 'song.imayo.about': 'With a shakuhachi, the bamboo flute. Half way through it takes the tune, and you accompany.',
   'song.kojo-duo.title': KOJO.title, 'song.kojo-duo.by': 'Rentarō Taki, 1901, arranged for this page', 'song.kojo-duo.about': 'A concert piece in six parts. A second koto plays along with you.',
   'song.kojo-night.title': NIGHT.title, 'song.kojo-night.by': 'Rentarō Taki, 1901, arranged for this page', 'song.kojo-night.about': 'A night at the ruin, for two kotos. The whole tune comes only at the end.',
   'song.furusato-duo.title': FURUSATO.title, 'song.furusato-duo.by': 'Teiichi Okano, 1914, arranged for this page', 'song.furusato-duo.about': 'For two kotos. Half way through they change places, and you play above the tune.',
@@ -255,8 +284,8 @@ export const DUETS = [KOJO, NIGHT, FURUSATO, AME], ROUND1 = [WHEEL, SAKURA2], WO
   'song.maritsuki.title': 'Maritsuki', 'song.maritsuki.by': 'Michio Miyagi', 'song.maritsuki.about': 'Bouncing a ball: the first page of a piece for children.',
   'song.rokudan.title': 'Rokudan, first dan', 'song.rokudan.by': 'Attributed to Yatsuhashi Kengyō, 17th century', 'song.rokudan.about': 'The most famous piece for koto alone has six parts, called dan. This is the first.',
 };
-const PLACE = { 'kojo-duo': ['kyushu', 'castle', 'castle', 40], 'kojo-night': ['kyushu', 'castle', 'castle', 41], 'furusato-duo': ['centre', 'major', 'alps', 42], maritsuki: ['kansai', 'hira', 'sakura', 43], rokudan: ['kansai', 'hira', 'kyoto', 44], ameagari: ['japan', 'clear', 'sakura', 45], wheel: ['centre', 'hira', 'alps', 46], 'sakura-duo': ['japan', 'hira', 'sakura', 47] };      // Miyagi was born in Kobe, and Yatsuhashi worked in Kyoto
-export const LATE = [...ROUND1, ...DUETS, ...CLASSIC];      // late: the phrase of the day is never taken from them, so it is the same before and after they have loaded
+const PLACE = { 'kojo-duo': ['kyushu', 'castle', 'castle', 40], 'kojo-night': ['kyushu', 'castle', 'castle', 41], 'furusato-duo': ['centre', 'major', 'alps', 42], maritsuki: ['kansai', 'hira', 'sakura', 43], rokudan: ['kansai', 'hira', 'kyoto', 44], ameagari: ['japan', 'clear', 'sakura', 45], wheel: ['centre', 'hira', 'alps', 46], 'sakura-duo': ['japan', 'hira', 'sakura', 47], imayo: ['kansai', 'nogi', 'kyoto', 48] };      // Miyagi was born in Kobe, and Yatsuhashi worked in Kyoto
+export const LATE = [...ROUND1, ...DUETS, ...CLASSIC, ...WINDS];      // late: the phrase of the day is never taken from them, so it is the same before and after they have loaded
 for (const p of LATE) if (!SONGS.includes(p)) { const [region, scale, scene, n] = PLACE[p.id]; p.late = true; SONGS.push(p); IDS[n] = p.id; REGIONS.find(r => r.id === region).songs.push(p.id); PATH.push(p.id); if (!SCALES[scale].songs.includes(p.id)) SCALES[scale].songs.push(p.id); SONG_SCENE[p.id] = scene; }
 Object.assign(EN, WORDS);
 // ---- the second koto in the game ----
