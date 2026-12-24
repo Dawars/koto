@@ -24,6 +24,17 @@ export const onKoto = ({ x, y, turn }, [a, b, c]) => { const C = cos(turn), S = 
 const EDGE = [[-.06, .13, .08], [1.88, .13, .08], [1.88, -.13, .08], [-.06, -.13, .08], [-.06, .13, 0]];
 export const boxOf = place => EDGE.map(p => onKoto(place, p));
 
+// ---- the mats ---- one whole rectangle under each koto, with room for the player behind it when the audience looks. They reach only as far past the ends of the koto as the arc allows without one lying on another (OVER, metres). Along the long sides runs a border as on tatami (heri), HERI wide.
+export const OVER = .055, HERI = .045, matOf = (p, front, from = 0, to = 1) => { const near = front ? .82 : .34, at = k => near + (-.2 - near) * k; return [[-OVER, at(from)], [LONG + OVER, at(from)], [LONG + OVER, at(to)], [-OVER, at(to)]].map(([a, b]) => onKoto(p, [a, b, 0]).slice(0, 2)); };
+
+// A tatami: woven rush, and a border of cloth in the player's colour with small light diamonds in it.
+const STRAW = [.50, .47, .22], THICK = .022, DIAMOND = [.016, .0085], EVERY = .064;
+function tatami(M, p, front, { deep, main, light }) {
+  const near = front ? .82 : .34, h = HERI / (.2 + near), cloth = deep.map((v, k) => mix(v, main[k], .22)), rush = RUSH + Math.atan2(sin(p.turn) * Math.sign(cos(p.turn)), abs(cos(p.turn))) / 2, up = (q, z) => q.map(v => [v[0], v[1], z]), flat = (q, z, ink, kind) => { const [a, b, c, d] = up(q, z); M.quad(a, d, c, b, ink, kind); };
+  const c = matOf(p, front), hi = up(c, THICK), lo = up(c, 0); flat(c, THICK, STRAW, rush); for (let k = 0; k < 4; k++) M.quad(lo[(k + 1) % 4], lo[k], hi[k], hi[(k + 1) % 4], k % 2 ? STRAW.map(v => v * .7) : cloth, FELT);
+  for (const b0 of [near - HERI / 2, -.2 + HERI / 2]) { const edge = b0 > 0 ? [0, h] : [1 - h, 1]; flat(matOf(p, front, ...edge), THICK + .002, cloth, FELT); for (let a = EVERY / 2 - OVER; a < LONG + OVER; a += EVERY) { const q = [[a - DIAMOND[0], b0], [a, b0 + DIAMOND[1]], [a + DIAMOND[0], b0], [a, b0 - DIAMOND[1]]].map(([x, y]) => onKoto(p, [x, y, 0])); flat(q, THICK + .003, light.map(v => v * .8), FELT); } }
+}
+
 // ---- the camera ---- { eye, p: how far it looks down, f: focal length and cy, cx: the middle of the picture, all in parts of the height (cx: of the width) }
 export function frameOf(cam) { const z = [0, -cos(cam.p), sin(cam.p)]; return { x: [1, 0, 0], y: [0, sin(cam.p), cos(cam.p)], z }; }
 export function seen(cam, W, H, at) { const A = frameOf(cam), d = sub(at, cam.eye), far = -dot(A.z, d); return [cam.cx * W + cam.f * H * dot(A.x, d) / far, cam.cy * H - cam.f * H * dot(A.y, d) / far, far]; }
@@ -46,7 +57,7 @@ export function lookFrom(cam, place, W, H, left) {
 }
 
 // ---- building ---- one list of triangles for all that stands still: place, direction, colour, kind of surface
-const WOOD = 1, FELT = 2, GRAVEL = 3, LIGHT = 4, GLOSS = 5, GRASS = 7, ROCK = 8, WING = 11, EARTH = 12;
+const WOOD = 1, FELT = 2, GRAVEL = 3, LIGHT = 4, GLOSS = 5, GRASS = 7, ROCK = 8, WING = 11, EARTH = 12, RUSH = 13;      // RUSH: tatami; how far the mat is turned (up to a quarter of a circle) is told in what comes after the point, halved
 function maker() {
   const d = [], M = { d, vert(p, n, c, k) { d.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], k); } };
   M.quad = (a, b, c, e, col, k = 0) => { const n = unit(cross(sub(b, a), sub(c, a))); for (const p of [a, b, c, a, c, e]) M.vert(p, n, col, k); };
@@ -121,6 +132,7 @@ void main() { int K = int(k + .5); vec3 N = normalize(n), C = c * tint.rgb; floa
   else if (K == 5) g = .7;
   else if (K == 7) { float q = cloudy(p * 2.3), b = noise(p * 38.); C *= .62 + .55 * q + .35 * b * smoothstep(14., 4., length(eye - w)); N = normalize(N + vec3(noise(p * 21.) - .5, noise(p * 21. + 7.) - .5, 0.) * .5); g = 0.; }
   else if (K == 8) { vec2 q = w.xy * 5. + w.z * 6.; C *= .62 + .7 * cloudy(q) ; N = normalize(N + (vec3(noise(q * 4.), noise(q * 4. + 5.), noise(q * 4. + 9.)) - .5) * .7); g = .06; }
+  else if (K == 13) { float t = (k - 13.) * 2.; vec2 q = vec2(p.x * cos(t) - p.y * sin(t), p.x * sin(t) + p.y * cos(t)); float u = q.y / .021, a = fwidth(u), show = smoothstep(.8, .2, a), rib = cos(u * 6.2832), strand = noise(vec2(q.x * 260., floor(u) * 7.)) * smoothstep(7., 2., length(eye - w)); C *= (.90 + .13 * rib * show) * (.90 + .18 * strand) * (.92 + .14 * cloudy(q * vec2(.9, 2.2))); N = normalize(N + vec3(sin(t), cos(t), 0.) * sin(u * 6.2832) * .22 * show); g = .07; }
   else if (K == 12) { C *= .6 + .7 * cloudy(p * 1.4) + .15 * noise(p * 30.); g = 0.; }
   o = vec4(film(far(lit(C, N, w, g), w)), 1.); }`;
 // The audience: drawn in together-crowd.js, flat and in their own colours like the backdrops. who_: figure, pose, face, haze. fan_: its colour, and how big the figure is drawn. mood_: leaning, leaping, size, which hand has the fan. head_: how far the head is tilted, turned (1 as drawn, -1 to the other side) and raised, and how far the fan is open. move_: how far the fan swings, breath.
@@ -182,7 +194,7 @@ export function createWorld(canvas, { calm = () => false } = {}) {
   A.set = (name, w, h, d, places, colours, cam, facing_ = false, taken = []) => {
     W = w; H = h; D = gl.one ? min(1, d) : d; made++; kotos = places; const other = name !== setting || facing_ !== front; if (other || facing_) { setting = name; front = facing_; still?.free(); const M = maker(); set = front ? PLACES[name] ? buildFront(name, M, floorAt(cam, .86), KINDS, COATS[PLACES[name].like]) : FRONT[name](M, floorAt(cam, .86), KINDS) : SET[name](M); life = LIFE[name]; BITS = (life.bits ?? []).map(raw); still = solid(M.d); if (front) { set.hang.z = heightAt(cam, set.hang.y, .06); set.rows = [{ z: 0 }]; stalls(cam, taken); } else people(); if (other) hangPrints(); } size(); const M = maker(), n = places.length; const colour = colours.map(c => ({ main: rgb(c.main), deep: rgb(c.deep), light: rgb(c.light), ink: raw(c.main) }));
     if (name === 'hall') { const all = places.flatMap(p => [[-.1, front ? .85 : .27], [1.92, front ? .85 : .27], [1.92, -.22], [-.1, -.22]].map(([a, b]) => onKoto(p, [a, b, 0]))), X = all.map(q => q[0]), Y = all.map(q => q[1]), x0 = min(...X), x1 = max(...X), y0 = front ? max(min(...Y), floorAt(cam, .86) + .07) : min(...Y), y1 = max(...Y); M.box((x0 + x1) / 2, (y0 + y1) / 2, 0, x1 - x0, y1 - y0, .012, [.56, .020, .012], FELT); }
-    places.forEach((p, i) => { if (name !== 'hall') { const c = [[-.13, front ? .82 : .36], [1.97, front ? .82 : .36], [1.97, -.22], [-.13, -.22]].map(([a, b]) => onKoto(p, [a, b, 0])), at = v => c.map(q => [q[0], q[1], v]), up = at(.014), lo = at(0); M.quad(up[0], up[3], up[2], up[1], colour[i].deep, FELT); for (let k = 0; k < 4; k++) M.quad(lo[(k + 1) % 4], lo[k], up[k], up[(k + 1) % 4], colour[i].deep, FELT); } for (const a of [.12, 1.7]) for (const b of [-.075, .075]) { const q = onKoto(p, [a, b, 0]); M.box(q[0], q[1], 0, .035, .05, RAISED + .03, [.05, .02, .012], GLOSS, -p.turn); } }); own?.free(); own = M.d.length ? solid(M.d) : null;
+    places.forEach((p, i) => { if (name !== 'hall') tatami(M, p, front, colour[i]); for (const a of [.12, 1.7]) for (const b of [-.075, .075]) { const q = onKoto(p, [a, b, 0]); M.box(q[0], q[1], 0, .035, .05, RAISED + .03, [.05, .02, .012], GLOSS, -p.turn); } }); own?.free(); own = M.d.length ? solid(M.d) : null;
     const body = maker(); for (const p of places) { const L = 12, ring = a => { const h = SHAPE.top(a, 0); return [[-.125, .03], [.125, .03], [.125, .06], [0, h + .02], [-.125, .06]].map(([b, z]) => onKoto(p, [a, b, z])); }; for (let i = 0; i < L; i++) { const a = ring(1.88 * i / L), b = ring(1.88 * (i + 1) / L); for (let k = 0; k < 5; k++) body.quad(a[k], b[k], b[(k + 1) % 5], a[(k + 1) % 5], [0, 0, 0]); } for (const e of [ring(0), ring(1.88)]) { body.quad(e[0], e[1], e[2], e[4], [0, 0, 0]); body.quad(e[4], e[2], e[3], e[3], [0, 0, 0]); } } A.body?.free(); A.body = solid(body.d);
     // the upper side of each koto, for the polish
     const shell = [], NX = 40, NY = 14, half = x => .125 * TOPY(x), sheetOf = (p, f, nx, ny) => { const at = (i, j) => f(GEOM.length * i / nx, j / ny), norm = (i, j) => { const e = .02, [a, b] = [i, j], X = sub(f(GEOM.length * a / nx + e, b / ny), f(GEOM.length * a / nx - e, b / ny)), Y = sub(f(GEOM.length * a / nx, b / ny + e), f(GEOM.length * a / nx, b / ny - e)); const n = unit(cross(X, Y)); return n; }, put = (i, j) => { const o = at(i, j), n = norm(i, j), w = onKoto(p, o), t = onKoto(p, [o[0] + n[0], o[1] + n[1], o[2] + n[2]]); shell.push(...w, ...sub(t, w), ...o); }; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) put(i + a, j + b); };
