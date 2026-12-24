@@ -39,4 +39,7 @@ export const SCENES = {
   snow: { words: 'night', back: behind('snow'), open: opens('snow'), note: crest, plain: BLUE, flake: ['#ffffff', PALE, 3.4, 3.4], storm: ['#ffffff', PALE, '#ffffff', '#ffffff'], air: [.62, .76, .94], lamp: [1, .82, .66], ink: '#14275e' },
   coral: { back: behind('coral'), open: opens('coral'), note: blossom, flake: ['#ff9a8f', PALE, 8, 5], storm: ['#ffffff', PALE, '#ffd0c8', '#ff9a8f'], air: [.50, .90, .92], lamp: [1, .96, .80], ink: '#7d1630' },
   ship: { words: 'night', back: behind('ship'), open: opens('ship'), note: crest, plain: BLUE, flake: ['#ffe6a6', PALE, 3.4, 3.4], storm: ['#ffffff', PALE, '#e8fbf6', '#ffe6a6'], air: [.52, .80, .80], lamp: [1, .88, .62], ink: '#14275e' },
+  rain: { back: behind('rain'), open: opens('rain'), note: blossom, flake: ['#b9c6fa', PALE, 6, 5], storm: ['#ffffff', PALE, '#e3e8fd', '#b9c6fa'], air: [.56, .70, .72], lamp: [.86, .94, .90], ink: '#7d1630' },
+  stars: { words: 'wish', back: behind('stars'), open: opens('stars'), note: crest, plain: RED, flake: ['#dfe2ff', PALE, 3.4, 3.4], storm: ['#ffffff', PALE, '#fff0c0', '#cfd6ff'], air: [.30, .34, .86], lamp: [.86, .90, 1], ink: '#6d1410' },
+  winter: { back: behind('winter'), open: opens('winter'), note: blossom, flake: ['#ffffff', PALE, 5, 5], storm: ['#ffffff', PALE, '#f3f6ff', '#f2a3ac'], air: [.62, .66, .92], lamp: [1, .82, .60], ink: '#7d1630' },
 };

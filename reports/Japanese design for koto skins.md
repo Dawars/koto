@@ -341,15 +341,15 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 | **4** | Layered sleeves 襲 | Novel | One version per season | Formal | Built | 15.2 | 13.6 |
 | 5 | Flight of bridges 雁行 | Novel | Autumn | Middle | Easy | 12.8 | 11.4 |
 | 6 | Kasugano 春日野 | Authentic | Spring | Middle | Easy | 5.5 | 5.6 |
-| 7 | Bridges on the water 琴柱に流水 | Novel | Summer, all year | Informal | Easy | 9.2 | 8.2 |
-| 8 | Plain koto 素箏 | Authentic | None | Informal | Easy | 6.6 | 6.8 |
+| 7 | Bridges on the water 琴柱に流水 | Novel | Summer, all year | Informal | Built | 9.2 | 8.2 |
+| 8 | Plain koto 素箏 | Authentic | None | Informal | Built | 6.6 | 6.8 |
 | 9 | Court koto 楽箏 | Authentic | None | Formal | Easy, slow to draw well | 5.6 | 7.7 |
-| 10 | Bell cricket 鈴虫 | Novel | Autumn | Middle | Easy | 11.7 | 10.4 |
-| 11 | One bellflower 一輪桔梗 | Novel | All year | Middle | Easy | 12.8 | 11.4 |
-| 12 | Eight Bridges 八橋 | Authentic | Early summer | Middle | Easy | 15.2 | 13.6 |
-| 13 | Tonight's moon 今宵の月 | Novel | Every night | Middle | Easy to medium | 15.2 | 13.6 |
-| 14 | Edo stripe 間道 | Novel | None | Informal | Easy | 9.2 | 8.2 |
-| 15 | Kasuga stream 春日の流水 | Authentic | None | Formal | Medium, slow to draw well | 11.0 | 13.5 |
+| 10 | Bell cricket 鈴虫 | Novel | Autumn | Middle | Built | 11.7 | 10.4 |
+| 11 | One bellflower 一輪桔梗 | Novel | All year | Middle | Built | 12.8 | 11.4 |
+| 12 | Eight Bridges 八橋 | Authentic | Early summer | Middle | Built | 15.2 | 13.6 |
+| 13 | Tonight's moon 今宵の月 | Novel | Every night | Middle | Built | 15.2 | 13.6 |
+| 14 | Edo stripe 間道 | Novel | None | Informal | Built | 9.2 | 8.2 |
+| 15 | Kasuga stream 春日の流水 | Authentic | None | Formal | Built | 11.0 | 13.5 |
 
 **Build first: 1, 2, 3 and 4.** Together they give an autumn plain, a formal court-style head, a quiet poetic skin in a new colour, and a bright one. All four come from the koto's own world, and none needed new shader code beyond the long picture.
 
@@ -463,7 +463,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** white cloth between the curves is the light on the water.
 - **Based on:** an 18th-century robe of white ramie with [bridges on flowing water][ik88] in the Kyoto National Museum. A removable brocade cap on the head is [real and common][suzuki-cap]; its use for such a cloth is ours.
 - **Avoid:** copying the robe's layout; real ji colour for the drawn bridges, so that nobody mistakes them for playable ones.
-- **Difficulty:** easy. This is also the clearest small picture after Musashino (ours).
+- **As built:** seven lines of water in two blues and six bridges in red, ochre and dark green, a cloth with the usual sewn edge. It goes with any wood.
 
 ### 8. Plain koto 素箏
 
@@ -478,8 +478,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** everything.
 - **Based on:** the grades of present koto in the shops [Ideguchi][ideguchi] and [Karin][karin]: round whorls in the grain, hardwood parts, white edges.
 - **Avoid:** adding a small flower "so that there is something"; orange wood.
-- **Difficulty:** easy. Coloured end bridges and a trim line along the sides would help (medium). A better grade could be shown by more white lines, as in real shops.
-- **As built in part:** the three plain woods of the game are now seared, with dark brown rings, and rubbed light where the bridges stand, after a photo of a used koto. That takes the place of the even `#6B4630`. The hardwood border at the head is not drawn.
+- **As built:** the plate of dark hardwood with a white line and a thin gold one is the picture "Hardwood frame"; the wood shows in its middle. The three plain woods are seared, with dark brown rings, and rubbed light where the bridges stand, after a photo of a used koto. That takes the place of the even `#6B4630`.
 - **Name:** 素箏 is our word. "玉杢の箏" is safer if a Japanese reader finds it odd.
 
 ### 9. Court koto 楽箏
@@ -510,7 +509,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the dark between the antennae: the quiet in which one hears.
 - **Based on:** 17th-century lacquers with bell crickets at the [Suntory Museum][Suntory suzumushi] (extract). The large scale is ours.
 - **Avoid:** a cockroach look: keep the wings broad and round, the body small. Test this with people.
-- **Difficulty:** easy. Dew that lights up with a note would be charming (medium).
+- **As built:** as planned, with a ground of its own in dark brown-red. In English it is called "Singing cricket", because the word "bell" already means a harmonic in the game.
 
 ### 11. One bellflower 一輪桔梗
 
@@ -524,7 +523,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the far left corner, about a third.
 - **Based on:** the huge chrysanthemum on a [robe of about 1670][bunka-kiku] and the one by [Moriguchi Kakō][wp-kako]; [scratched veins][kb-kodaiji] in Kōdaiji lacquer.
 - **Avoid:** a star with straight sides; the crest form, which belongs to families.
-- **Difficulty:** easy, the quickest of all.
+- **As built:** the flower is violet with gold veins instead of flat gold, so that it differs from the many gold pictures, and it lies on the wood itself.
 
 ### 12. Eight Bridges 八橋
 
@@ -538,7 +537,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the gold is both water and air.
 - **Based on:** a koto of 1442 decorated with the [eight-plank bridge][hikone], whose details are not described; the box and screens by Kōrin at the [Tokyo National Museum][tnm-box] and the [Nezu Museum][nezu-irises].
 - **Avoid:** repeating Kōrin's arrangement; yellow marks on the flowers; eight planks, because three are enough.
-- **Difficulty:** easy.
+- **As built:** three double planks and three groups of irises on a ground of gold leaf, whose joints show.
 
 ### 13. Tonight's moon 今宵の月
 
@@ -552,7 +551,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the sky. On a new moon it is nearly all there is, which is the point.
 - **Based on:** the custom of [moon viewing][KB tsukimi]; the blackened silver moon on a [Musashino screen][japansearch-moon]. The live phase is ours.
 - **Avoid:** craters; a face; a blue glow.
-- **Difficulty:** easy drawing, a little logic for the date. The picture must be drawn again when the day changes. In the southern hemisphere the phase looks mirrored; decide whether that matters.
+- **As built:** with the moon a little left of the end, three bands of cloud, and pampas grass in every season. It is the moon as seen from the northern half of the earth. The picture is drawn anew when the page is opened, not at midnight.
 
 ### 14. Edo stripe 間道
 
@@ -566,7 +565,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** none in the cloth; the plain wood is the rest.
 - **Based on:** [Kuki Shūzō][kuki]'s essay of 1930: parallel vertical stripes, greys, browns, blues.
 - **Avoid:** black and white; stripes parallel to the strings, which look like more strings; a fourth colour.
-- **Difficulty:** easy.
+- **As built:** stripes of three widths in the colours above, across the strings.
 
 ### 15. Kasuga stream 春日の流水
 
@@ -580,7 +579,11 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Empty space:** the two banks: dark, with few plants.
 - **Based on:** the 12th-century koto of Kasuga Taisha ([Nogawa][nogawa]; motifs from a [programme report][kasuga-blog], a blog), known for its [graded gold][kb-makie].
 - **Avoid:** a reconstruction claim; a pattern of equal strength everywhere, which would hide ji and notes.
-- **Difficulty:** medium, and slow to draw well. The long picture it needs exists since *Musashino*. The kimono layouts of note 04 are possible with it too.
+- **As built:** the skin "Golden stream". The river crosses the koto twice, because a stream along one edge alone looked like a border. Plovers and floating maple leaves instead of the insects. The name makes no claim to be a copy.
+
+### Built later, beyond the fifteen
+
+Ours, from the motif tables above unless a source stands there: *Snow on bamboo grass* 雪持ち笹, *Floating fans* 扇流し, *Hares on the waves* 波に兎 and the cloth *Vine scrolls* 唐草; *Amber lacquer* 溜塗 and *Mother-of-pearl* 微塵貝 (shell dust in black lacquer); bridges of rosewood with an ivory tip (see finding 8), jade and cherry pink; strings in wisteria and young leaf. Still open from the list: *Flight of bridges*, *Kasugano* and *Court koto*.
 
 ### Ideas we left out
 
