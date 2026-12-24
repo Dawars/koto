@@ -1,5 +1,5 @@
 // What happens on a string, the same on every screen. A screen says what is played; how a string sounds and swings is here and nowhere else, and the light along it in left-show.js (strings.test.mjs looks for copies).
-import { GEOM, DEFAULTS, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { noteEvents, slideNotes } from './note-events.js';
+import { GEOM, DEFAULTS, stringY, evenly } from './koto-model.js'; import { JI } from './ji.js'; import { noteEvents, slideNotes } from './note-events.js';
 // ---- the picture ----
 // The part of a string that swings goes from its right end to the right edge of its bridge. freeEnd: that edge, for a string of length L.
 export const freeEnd = L => GEOM.headX + L - JI.depth / 2;
@@ -14,8 +14,6 @@ export const handAt = (push, sway, ms, calm = false) => push > 0 ? 2 : push < 0 
 export const crossed = (stage, x, y0, y1) => { const hit = stage.rows(Math.max(GEOM.headX + .01, stage.alongAt(x))).flatMap((r, s) => r !== y0 && (r - y0) * (r - y1) <= 0 ? [s] : []); return y1 < y0 ? hit.reverse() : hit; };
 // Where a finger at screen x plucks string s: at the rings as always, left of them as much further, past the end bridge 6 mm from it.
 export const RING = GEOM.headX + 0.055, pluckAt = (stage, s, x) => { if (x === undefined) return {}; let lo = GEOM.headX, hi = lo + stage.L[s]; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (stage.at(s, m)[0] > x) lo = m; else hi = m; } const P = DEFAULTS.pluckPos, a = GEOM.headX; return { pluckPos: lo < RING ? .006 + (lo - a) * (P - .006) / (RING - a) : Math.min(.46 * stage.L[s], P + lo - RING) }; };
-// made up: louder further along
-export const evenly = pos => pos ? (DEFAULTS.pluckPos / pos) ** .8 : 1;
 // ---- the sound ---- bent(s): how far a hand bends string s now, in half tones; lies(s): a fingertip lies on it
 export function strings({ st, sound, stage, wake, bent = () => 0, lies = () => false }) {
   const H = {

@@ -54,6 +54,9 @@ export const Z0 = Math.sqrt(STRING.tension * STRING.mu);
 export const lengthFor = f => waveSpeed() / (2 * f);
 export const freqFor = (L, semis = 0) => waveSpeed(semis) / (2 * L);
 
+// How hard to pluck at a place (m from the end), so that it is about as loud as at the usual place: the same force further in bends the string more, and the sound went far over the limit (string 7 of the lab, 8 cm in: 1.9 instead of .7 at most). Made up, and more than a real koto does by itself: there the player holds back. The highest peak even falls a little: string 7 has .44 at the usual place, .34 at 8 cm, .20 at 25 cm
+export const evenly = (pos, from = DEFAULTS.pluckPos) => pos ? (from / pos) ** .8 : 1;
+
 // [P] intervals in semitones from string 1; string 1 = D4 is a choice that fits the 47.5 cm bridge position of string 7
 export const TUNINGS = {
   hirajoshi: { label: 'Hirajōshi', steps: [0, -7, -5, -4, 0, 1, 5, 7, 8, 12, 13, 17, 19] },

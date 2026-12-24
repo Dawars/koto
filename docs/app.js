@@ -1,5 +1,5 @@
 import { createSound, meshFile, loadMesh } from './sound.js'; import { choices } from './places.js'; import { loadKotos, fillPicker, fillJi } from './kotos.js'; import { roomPicker } from './room-sound.js'; import { foldView } from './body-view.js'; import { jiPath } from './ji-draw.js';
-import { NS, GEOM, DEFAULTS, TUNINGS, tuningLengths, lengthFor, freqFor, sketchBody, meshBody, placeBody, admittanceCurve } from './koto-model.js';
+import { NS, GEOM, DEFAULTS, TUNINGS, tuningLengths, lengthFor, freqFor, sketchBody, meshBody, placeBody, admittanceCurve, evenly } from './koto-model.js';
 import { binary } from './binary.js'; await loadMesh();
 
 const $ = id => document.getElementById(id);
@@ -36,11 +36,12 @@ const cents = c => c ? `${c > 0 ? '+' : '−'}${Math.abs(c)} cents` : 'in tune';
 // Left-hand techniques: a touch at the middle of the string (harmonic), or a push or pull beyond the bridge just after the pluck.
 let hKey = false; const tech = () => hKey ? 'harmonic' : state.tech, gesture = new Map();
 const HAND = { push: [1, 'pushed'], pull: [-1, 'pulled'] };
+const level = (pos = state.params.pluckPos) => evenly(pos, base.pluckPos);      // plucked further in, a string would be far too loud
 function pluck(s, vel = 0.8, opt, how = tech()) {
   select(s); state.flash[s] = performance.now(); endGesture(s);
   if (how === 'harmonic') { opt = { ...opt, touch: 0.5 }; if (opt.pluckPos > 0.35 * state.L[s]) delete opt.pluckPos;   // plucking at the still point would give no octave at all
     state.touched[s] = performance.now(); }
-  const sent = send({ type: 'pluck', s, vel, opt });
+  const sent = send({ type: 'pluck', s, vel: vel * level(opt?.pluckPos), opt });
   if (HAND[how] && !held.has(s)) sent.then(() => {                              // pluck, bend, then let the string come back
     endGesture(s); const semis = HAND[how][0], mark = { x: (X(state.L[s]) + X(GEOM.total)) / 2, semis };
     gesture.set(s, { mark, ids: [setTimeout(() => { if (held.has(s)) return; held.set(s, mark); press(s, semis, 0.05); }, 260), setTimeout(() => endGesture(s), 900)] });
@@ -206,8 +207,8 @@ const SAKURA = [...A, ...B, ...B, ...A, [5, 1], [6, 1], [8, .5], [7, .5], [6, 1]
 // The scale in the calibration video, with its timing: strings 13 to 1, then 1 to 13.
 const DOWN = [0, .438, .755, 1.054, 1.336, 1.611, 1.854, 2.086, 2.326, 2.571, 2.843, 3.126, 3.496], UP = [4.942, 5.347, 5.651, 5.904, 6.142, 6.355, 6.592, 6.795, 7.03, 7.264, 7.502, 7.766, 8.144];
 const TUNES = {
-  song: () => { let t = 0; return SAKURA.map(([n, b], i) => { const o = { type: 'pluck', s: n - 1, t, vel: i % 4 ? 0.62 : 0.78 }; t += b * 0.72; return o; }); },
-  scale: () => [...DOWN.map((t, i) => [12 - i, t]), ...UP.map((t, i) => [i, t])].map(([s, t]) => ({ type: 'pluck', s, t, vel: 0.8 })),
+  song: () => { let t = 0; return SAKURA.map(([n, b], i) => { const o = { type: 'pluck', s: n - 1, t, vel: level() * (i % 4 ? 0.62 : 0.78) }; t += b * 0.72; return o; }); },
+  scale: () => [...DOWN.map((t, i) => [12 - i, t]), ...UP.map((t, i) => [i, t])].map(([s, t]) => ({ type: 'pluck', s, t, vel: 0.8 * level() })),
 };
 const LABEL = { song: 'Play Sakura', scale: 'Play scale' }; let playing = '';
 const songEnded = () => { playing = ''; for (const k in LABEL) $(k).textContent = LABEL[k]; };
