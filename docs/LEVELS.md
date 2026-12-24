@@ -63,6 +63,7 @@ Only share music you may share: your own, or tunes that are old enough to be fre
 | `low` | `true` for accompaniment. On Easy the koto plays it |
 | `koto` | Levels on which the koto plays this note by itself, such as `"easynormal"` |
 | `tech` | See below. Left out: a plain pluck |
+| `bare` | Only for a plain pluck: `"left"` or `"right"`, the hand that plucks with a bare finger instead of a pick. It sounds softer and rounder. The player taps it like any other note |
 
 | `tech` | Meaning | Its own fields |
 |---|---|---|
