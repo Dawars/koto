@@ -215,7 +215,9 @@ export function partner({ st, sound, loud, touch = false }) {
     if (m.type === 'stop' || m.type === 'silence') { turn++; post(m); } else if (m.type === 'volume') post({ ...m, value: m.value * QUIET });
     else if (m.type === 'song') { const c = st.game?.c, on = c?.second && !st.lesson && (st.mode === 'play' || st.mode === 'menu'); if (on) start(c, st.from, st.mode === 'menu' ? TUNE[c.id][1] : Infinity, m.at0); else { turn++; post({ type: 'stop' }); two?.apart(false); } }
   };
-  return { get on() { return !!(two?.node || soft); }, get light() { return !!soft; } };
+  // More notes for the second koto while it plays, as [note, ...] of the song on the strings of c.second: the teacher helps (round.js). warm: gets it ready before it is needed, so that its first note is not late.
+  return { add(notes) { const c = st.game?.c, now = sound.ctx.currentTime; if (!c?.second || sound.silent) return; post({ type: 'add', at0: now, notes: notes.flatMap(n => noteEvents(n, t => (t - st.from) / c.speed)).map(e => ({ ...e, t: st.at + e.t - now })).filter(e => e.t > 0) }); }, warm(strings) { if (sound.ctx && !sound.silent) ready(lengths(strings)).catch(() => {}); },
+    get on() { return !!(two?.node || soft); }, get light() { return !!soft; } };
 }
 // Test levels from other people's sheets, only on this computer (test-levels.js). They join SONGS before play.js adds the new songs to the menu.
 if (['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) await import('./test-levels.js').then(m => m.addTests()).catch(() => {});
