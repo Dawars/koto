@@ -29,7 +29,7 @@ And from what we know of *sankyoku*: all follow one tune, not in step. The shami
 
 **Sōran Bushi.** Sung while herring was scooped out of the net with big hand nets ([ソーラン節](https://ja.wikid.org/%E3%82%BD%E3%83%BC%E3%83%A9%E3%83%B3%E7%AF%80)). One sings, the crew answers: in the four beats after each line shamisen and koto 2 have a two-bar figure that never changes, so the player learns to wait for it.
 
-**Rights of Sōran Bushi:** the work song has no known author, but it got its shamisen and its present form from the singer Imai 今井篁山 in 1935 ([paper that quotes 日本民謡大観](https://core.ac.uk/download/385941015.pdf), read as a search result). Our accompaniment is our own and was written without hearing or reading Imai's. Whether the *tune* the game already uses is the older song or Imai's form of it was not checked.
+**Rights of Sōran Bushi** (our reading, not legal advice): the tune is a work song with no known author. About 1935 the singer Imai 今井篁山 gave it a shamisen accompaniment and chose the verses for the stage ([Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%BC%E3%83%A9%E3%83%B3%E7%AF%80), [paper that quotes 日本民謡大観](https://core.ac.uk/download/385941015.pdf), both read as search results). We use neither: our accompaniment was written without hearing or reading Imai's, and the game has no words. Later versions by known singers are protected as arrangements and were not used either.
 
 ## Rules the parts keep (`node scores/check.mjs`)
 - No two players start a second, a seventh or a tritone together. Against a tone the flute holds, a few plucks are a half tone away, all in passing.
