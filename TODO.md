@@ -34,6 +34,9 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Learning with a teacher, the rest (plan, section 3; built with five songs on 24 December 2026): the teacher plays one phrase first, and players who answered "A little" are offered the harder versions when round 1 went well
 - [x] Decided on 24 December 2026: a song with a teacher goes slowly first with the tune together, 75 seconds at the most, then at full speed with the second koto
 - [x] Round 1 has its music: the wheel and Sakura for two (`docs/duets.js`) close the line, the taste after the tutorial is Sakura for two, and Kagome, Usagi and Edo Lullaby have written second voices (`teacher`)
+- [ ] **A livelier start, the main problem** (plan, section 3). First as a trial beside the old version: Kagome Kagome with question and answer, コロリン as one flick, and an exercise that runs in time. If it is more fun, the rest of round 1 follows
+- [ ] Room after every hold: at least 0.6 seconds before the next note of the player, short pushes on Easy, pink long notes only at the end of a phrase. Today 36 of the 38 pushes in rounds 1 and 2 end less than 0.25 seconds before the next note (`pushOf`, `longOf` in `docs/game-core.js`)
+- [ ] A test that keeps round 1 from getting monotone again: how many notes are equally far apart, how many are plain taps, how much time is left after a hold (limits in the plan, section 3)
 - [ ] Round 1: listen to the wheel and Sakura for two inside the game. The wheel takes about two minutes on Easy: right for a beginner's sixth song?
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
@@ -52,7 +55,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] New folk songs to fill the regions, own arrangements of the old tunes: Saitarō Bushi and Aizu Bandaisan (North), Kokiriko Bushi (Centre), Konpira Fune Fune (Inland Sea), Kuroda Bushi and Itsuki Lullaby (Kyūshū), Tinsagu nu Hana and Asadoya Yunta with an Okinawan tuning
 - [ ] More songs with pulls and tremolos, so that each is in three songs (plan, section 3)
 - [ ] A clean note list of Rokudan, all six sections, from the [koto book of 1888](https://dl.ndl.go.jp/info:ndljp/pid/857651), the first in staff notation. The first section is in the game, read from recordings (plan, section 3)
-- [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
+- [ ] The other koto rhythms, one at a time (table in the plan, section 4): the fulling block (砧) for the teacher in round 2, ツルテレ with the back-stroke, カーラリン at the end of Sakura, シャッテン in Rokudan. Needs the timing of カーラリン from someone who can hear it
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
 - [ ] Try the new start screen and room on a real phone: does everything fit above the browser's bars, and is "All songs" found?
