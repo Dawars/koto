@@ -160,7 +160,7 @@ Other sources agree in part [S]:
 
 - **As a method: very suitable.** One technique, one tiny piece of 20 to 45 seconds [calculated], first explained, then slowly together, then in tempo. **At the end Kotomen plays a rich version of the same piece.** That is our "taste of later", and it supports the user's idea.
 - **As music for round 1: no.** Five of the six need two strings at once from the first bars on, or a technique of a later round. Most have a tuning of their own with seven different notes, so nearly every piece would ask for a new tuning.
-- **May we use the pieces? Only after asking.** They are by Ōkawa, 2022, and protected. Much is allowed: the first score says "may be distributed and printed", and in the lessons Kotomen invites viewers to arrange the pieces, pass them on and post their playing. All of that is about practising and playing. A game with a store is something else.
+- **May we use the pieces? Yes, while the game is free** (the user, 24 December 2026: in the videos Kotomen allows free, non-commercial use). They are by Ōkawa, 2022, and stay protected. What I read myself: the first score says "may be distributed and printed", and in the lessons Kotomen invites viewers to arrange the pieces, pass them on and post their playing [S]. I did not find a sentence about games. Conditions we set: the name at every song, a link to its lesson, no money. The store in the game takes only petals. **If anything in the game is ever sold, a Miyagi route for example, these songs come out first, or we ask.**
 - **The order differs from ours:** pairs come before pushes. The online course above has it the other way round. So no reason to change ours [J].
 - **What we take over** [J]: where a technique has no song that fits, we write a little piece of our own of 8 to 12 bars. The back-stroke and the push before the pluck need one. And the card of a technique may link to the lesson, "See it on a real koto": 5 for the push, 4 for pairs, 7 and 8 for the tremolo.
 
@@ -259,7 +259,11 @@ Checked in the game's files: each version needs only techniques from its own rou
 - **A koto player would play it differently** [J]: in plain Hirajōshi, without moving 13 bridges, and pressing the four notes that are missing, before the pluck. That version exists now as the last piece of the koto school below.
 - **My proposal:** round 2 ends with the version we have. The pressed one becomes the song's last form, in round 3 or later, once "press first" has proved itself in the school. Otherwise round 2 would bring three new techniques.
 
-**The koto school, a trial route** (asked for by the user on 24 December 2026, built the same day on `claude/koto-school`, not online). A path of its own beside the numbered rounds, `#/path/school`, with nine small pieces after the order of Kotomen's lessons:
+**Two trial routes** (the user, 24 December 2026): our own koto school, and beside it Kotomen's school with Kotomen's songs. They do not mix, and "Next" never leads from one to the other.
+
+**Kotomen's school**, `#/path/kotomen`: the six songs of lessons 3 to 8, in that order, each with its own tuning, the name of its composer and a link to its lesson. The route is built (`docs/kotomen.js`), but **its notes are missing**. They are typed in from the free scores once those are in `koto-tabs`. Until then no button shows the route. New for it: plucks with the bare finger, a tuning for each song, two lines at once, marks for loudness, a short last bar. Tried with made-up songs, not with Kotomen's.
+
+**The koto school** (asked for by the user on 24 December 2026, built the same day on `claude/koto-school`, not online). A path of its own beside the numbered rounds, `#/path/school`, with nine small pieces after the order of Kotomen's lessons:
 
 | | Piece | After lesson | Teaches |
 |---|---|---|---|
@@ -273,7 +277,7 @@ Checked in the game's files: each version needs only techniques from its own rou
 | 8 | Two at once | 8 | Tremolo on two strings |
 | 9 | **Kōjō no Tsuki, pressed** | | The tune by Taki in Hirajōshi, 13 pressed notes |
 
-- **The music is ours,** 24 to 45 seconds each. That a game is free does not make somebody else's notes free, and they are not in it. Each stop links to its lesson. Lesson 6, plucking with the bare little fingers, and lesson 1, picks and sitting, have no piece.
+- **The music is ours,** 24 to 45 seconds each. Each stop links to its lesson. Lesson 6, plucking with the bare little fingers, and lesson 1, picks and sitting, have no piece.
 - **One tuning for all,** Hirajōshi. The pieces in the lessons have a tuning each.
 - **Press first, how it works:** the golden bar runs 0.7 seconds ahead of its blossom. The hand goes down when the bar reaches the ring, and the bar turns green. Whoever is late hears the open string. "With the pluck" counts as well, up to 0.15 seconds after it. On the same string the hand may stay down and only goes deeper or less deep.
 - **It counts for nothing else:** open from the start, no petals, nothing opens on the map. The points of all other songs are unchanged.
@@ -372,7 +376,7 @@ On phones the second koto comes from stored notes already [C], so it costs hardl
 | **Yes** | Aka tombo | Yamada Kōsaku, [1965](https://ja.wikipedia.org/wiki/山田耕筰): the same, without any doubt from 2036 | 1 | Round 2, an autumn evening |
 | **Yes** | **Maritsuki** | Miyagi Michio, written in [1943](https://hishidakoto.com/1834/): free in Japan and the EU, in the USA not before 2039. See "Miyagi's works" below | | In the game since 21 December 2026 |
 | **No** | Tulip, Umi | Inoue Takeshi, 1974 | 2, 1 | |
-| **Ask first** | Kotomen's six little pieces (above) | Ōkawa Yoshiaki, 2022. Free to print, share, arrange and play; a game is not mentioned | | Rounds 2, 3 and 5 |
+| **Yes, while the game is free** | Kotomen's six little pieces (above) | Ōkawa Yoshiaki, 2022. Protected; the user relies on the permission given in the videos for free, non-commercial use | | A route of their own, Kotomen's school |
 | **No** | Itoguruma, Hanaikada, the solo Sakura, Sandan no Shirabe, Tsuchi Ningyō, the teacher's duets by Yoshizaki, pop, film and anime | Modern. Sawai Tadao died in 1997: until the end of 2067 | | Models for our own pieces |
 
 "Books" counts the four song books above. Where no source is linked, "old" and "children's rhyme" are common knowledge and still need a source before a tune goes in, and so does its first print. The years of the songs by Kusakawa, Nakayama, Hirota and Motoori matter for the USA: anything printed before 1931 is free there. Nanatsu no ko is from 1921 and [Akai kutsu from 1922](https://www.asahi-net.or.jp/~cp7t-mrt/music/syouka05/akaikutu.html) [S]; the others were not found.
@@ -1576,6 +1580,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | The tutorial stays Sakura, alone. After it the player learns together with a teacher on a second koto, and comes back to the tunes in later rounds with more notes and techniques. Taught as adults are: a few real pieces, with small tunes between them (a proposal after the user's own lessons). For these tunes this replaces "a duet opens at 85% on Normal" of 19 December. Order and details in section 3 are a proposal |
 | 24 December 2026 | Music that is free in Japan and in the EU may be used, Miyagi's included. The USA is not a condition (section 3) |
 | 24 December 2026 | Rounds are a straight line and end with a showcase piece. The songs before it practise its techniques. The next round has another showcase, starts with its easy version and builds it up; its songs match by theme or scale. A few seconds let the player hear how a piece will sound later. This replaces "all songs in all regions" as the way through the game. Which pieces: a proposal in section 3 |
+| 24 December 2026 | Kotomen's songs may be in the game while it is free, on the permission given in the videos. They get a route of their own; our koto school stays beside it (section 3) |
 | 24 December 2026 | Pushes before, with and after the pluck are taught, first in a trial route after Kotomen's lessons, outside the numbered rounds (section 3) |
 | 24 December 2026 | Pushes are possible on every string. This replaces "strings 1 to 4 can't be pushed" of 21 December. Later the border between the hands starts further right at the top, to leave room for it (section 4) |
 | 24 December 2026 | Muting is added only when a song uses it. This settles the question of 21 December |
