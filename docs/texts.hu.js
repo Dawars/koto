@@ -680,6 +680,7 @@ export default {
   'details.why.battery': 'Az akku kímélésére kevesebb rezonanciát számol.',
   'details.why.picture': 'Az élőben számolt hangnak kellett a készülék ideje, ezért a koto állóképként jelenik meg.',
   'details.why.late': 'A hang túl sokáig készült, ezért kevesebb rezonanciát számol.',
+  'details.simple': 'durva helyettesítő, nem a kiszámolt koto', 'details.why.body': 'A koto testét leíró fájl másodszorra sem töltődött be. Töltsd újra az oldalt, és próbáld meg még egyszer.', 'details.why.spare': 'Marad idő, ezért több rezonanciát számol.', 'details.why.still': 'A mozgó 3D koto fényei és húrjai az élő hangot követik, ezért a koto állóképként jelenik meg.', 'details.near': 'Pontosság', 'details.nearFull': 'a teljes modell', 'details.nearText': 'átlagosan {db} dB eltérés a teljes modelltől, alig hallható', 'details.farText': 'átlagosan {db} dB eltérés a teljes modelltől, összehasonlítva hallható', 'details.changes': 'Váltások',
   'details.why.no3d': 'Az élő 3D-s kép nem tudott elindulni.',
   'details.why.webgpu': 'Ebben a böngészőben nincs WebGPU az élő 3D-s képhez.',
   'details.why.insecure3d': 'A cím nem biztonságos (https), ezért a böngésző letiltja az élő 3D-s képet.',

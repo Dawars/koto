@@ -85,6 +85,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `serve-lan.mjs` | Lets phones on the same Wi-Fi open the game from this computer, to try it before it is published. Hands out the game's files and nothing else |
 | `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
 | `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`), Maritsuki (Michio Miyagi, died 1956: free in Japan since 2007, elsewhere 70 years after death from 2027; first page only), Kōjō no Tsuki solo (Rentarō Taki, died 1903; arranged by 織姫, 2023, read from [the arranger's sheet](https://olihimestar.blogspot.com/2023/04/blog-post.html), loudness our own). The arrangement belongs to its arranger: it is in the player only, with credit, for non-commercial use, and comes out if the arranger asks |
+| `models.json`, `tools/models.mjs` | Versions of the koto models, and with which one every computed file was made ("Versions of the models") |
 | `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `docs/tools/even_loudness.mjs` |
 | `room.html/.js`, `room-sound.js` | Tatami room read from a video picture, echoes by mirror images |
 
@@ -147,15 +148,39 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
    - Metal vs 8 CPU processes: 10.3 s vs 17.8 s for 99 modes. Live audio stays on the CPU: no GPU access from the audio thread.
    - Holes, bars and taper come from close-up photos of a real koto's underside and a published survey (Nogawa 2011): holes 8.4 x 12.7 cm, 13 cm from the plucking end, and 8.4 x 12.9 cm, 5 cm from the other end; bars are flat boards on the back, not walls. Earlier both holes were in the wrong place and the bars closed half of the inside.
    - Set by hand to meet 85 Hz (air) and ~100 Hz (wood): only the extra hole length (3.7 cm; `gap.py` calculates 4.0) and the share of the fittings' weight at the ends (20%). Result 82 and 99 Hz without a floor close below, 80 and 99 Hz on the floor.
-   - NOT reproduced: the published 132 Hz mode has no partner (next ones are 166, 193, 208, 230 Hz). Frequencies in the hundreds of Hz are plausible, not verified.
+   - Against a whole koto (Coaldrake 2020, J. Acoust. Soc. Am. 148, 3153; doi 10.1121/10.0002427): first bending 99 Hz (measured on her koto 100, in her model 100), first twisting 193 (measured 190-195, model 184), air 82 and 166 (measured 85, model 85 and 157). Two of ours were set by hand to meet 85 and 100 (above), so only the twisting is a real test. Above that only the frequencies are published, not the shapes, so nothing can be paired for certain.
+   - Until December 2026 this list said that the published 132 Hz has no partner here. It needs none: 132, 181, 211, 365, 405 and 451 Hz are tones of Ando's loose back and top plates, not of a koto.
+   - **Newer wood values** (the same paper: 5.6 GPa along the grain instead of 7.3, shear 0.52 and 0.37 instead of 0.82 and 0.65) were tried and are not in use. In this shape they put bending at 87 Hz and twisting at 147, further from the real koto. They were not measured on a koto but on 13 boards from the American Paulownia Association (p. 3155), with a wide spread (5.6 ± 1.6). The 7.3 GPa in use is Yoshikawa's value for woods best suited to instruments (2007, J. Acoust. Soc. Am. 122, 568, table II); his table has only the stiffness along the grain, the rest is from Coaldrake's provisional set of 2012. Her own model gets 100 and 184 Hz with the softer wood and the exact shape of her koto from a CT scan. So our shape is probably a little too soft, and stiffer wood makes up for it.
    - Not set by hand, and plausible: admittance 5-8e-4 m/s/N (plate theory 6e-4), loudness about 75 dB at 1.5 m before fitting (published 65-80 dB(A)).
-2. **Simple guess**: 8 published frequencies with guessed shapes + 56 invented.
+2. **Simple guess**: 15 published frequencies of a whole koto (Coaldrake 2020) + 49 invented above 500 Hz. The shapes are simple curves, chosen after those of the 3D koto; masses and losses are assumed. When it plays: "Levels of the sound".
+
+## Versions of the models
+`models.json` names every version of the koto models and says with which one each computed file was made. `node tools/models.mjs` lists what is out of date and how to make it again; `test/models.test.mjs` runs the same check.
+- Five kinds: `body` (the 3D koto), `simple` (the rough stand-in), `settings` (the fitted strings, pluck and losses), `sound` (what a plucked string then sounds like) and `knock` (a falling bridge, a knock on the wood). Sound and knock are recognised by listening to a few notes, to .05 dB, so a tidier engine is still the same version.
+- After a wanted change: `node tools/models.mjs new sound "why"`. Everything made with the older one is then out of date. The tools note by themselves what they have just made.
+- A file can stay out of date for a written reason (`known`). Now: the settings were fitted with `body-1`, whose soundholes were in the wrong place. Fitting them again gains 1%.
+- The versions of the 3D body are in `body_fem/versions.py`. `body-3` is a test and not on the website: the same shape with wood as measured (Coaldrake 2020). It bends at 87 Hz and twists at 147 Hz; a real koto was measured at 100 and 190-195 Hz, `body-2` has 99 and 193 Hz. Against the recordings neither wins: with all settings fitted again `body-3` scores 9.81 on the fitted and 9.71 on the held-out recordings, `body-2` 9.68 and 9.98 (lower is better). `body-3` needs its motion turned down to a quarter for that, `body-2` to a third.
+
+## Levels of the sound
+The same notes (13 strings, 22 s of Sakura, 22 s of Rokudan) with each level, against the full calculation, equally loud:
+
+| Level | When | Work (M1 Max, one core) | Loud third-octaves, mean, worst 5% |
+|---|---|---|---|
+| All 718 resonances | computers, fast phones | 26.6% | the reference |
+| 289 | phones at first | 12.8% | 0.5 dB, over 1.4 dB |
+| 180 | saving battery | 9.7% | 0.8 dB, over 2.3 dB |
+| 60 | the least a slow phone calculates | 6.1% | 1.3 dB, over 3.8 dB |
+| Stored notes | no live sound possible, or too slow; in the game also when `body-mesh.bin` does not load, twice | nearly nothing | 2.2 dB, over 8.5 dB |
+| Simple body | `body-mesh.bin` does not load in the lab, the player, the room or the editor; in the game only if the stored notes do not load either | 6.2% | 4.0 dB, over 11 dB |
+
+- About 1 to 2 dB in one range of pitch is what listeners just notice in the literature, with noise and simple tones. So 289 is probably not heard, 180 hardly, 60 only side by side, stored notes and the simple body yes. Nobody has listened yet.
+- `sound.js` keeps every change with its time and reason (`levels`) and writes it to the console; the details view shows the level, the reason, the accuracy and the last changes.
 
 ## Calibration (2026-12-19), `calibration/`
 Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not redistribute. One koto, one player, phone-style stereo sound, unknown microphone.
 - `string_loss.py`: 29 clean partials, loss factor ~0.0010-0.0016 at 700-9000 Hz. Gives steady loss 0.0006 + bending tan delta 0.0095 on top of air.
 - Stiffness: partial 16 of string 1 is +24 cents; E = 10 GPa predicts about the same. Not fitted.
-- `fit.py` (pluck, body mobility, joint loss, room): mismatch over 14 bands x 13 moments x 26 notes. First version 10.1 dB, simple body 6.75, 3D body 6.54.
+- `fit.py` (pluck, body mobility, joint loss, room): mismatch over 14 bands x 13 moments x 26 notes. First version 10.1 dB, simple body 6.75 (with its old tones), 3D body 6.54.
   The real koto's two plucks of the same string differ by 7.2 dB on a similar measure, so this clip cannot rank models much more finely. The 0.2 dB lead of the 3D body is not evidence that it is better; the fit was also done on the 3D body.
 - Settings trade off against each other; mobility 1.48 hints that the real shell is thinner or softer than modelled.
 

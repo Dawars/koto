@@ -54,7 +54,7 @@ class KotoProcessor extends AudioWorkletProcessor {
   // Phones: as many resonances as wanted (saving battery) and as the device can do. Fewer at once, more only while no string sounds.
   aim() { return Math.min(this.order.length, this.want || 1e9, this.most || 1e9); }
   sized(b) { return this.order && b.kind === 'mesh' ? { ...b, modes: b.modes.slice(0, this.aim()) } : b; }
-  fit() { if (!this.order || this.e.body.kind !== 'mesh') return; const K = this.aim(), e = this.e; this.wider = K > e.K; if (K === e.K || this.wider && !e.asleep) return; e.burst = null; if (this.wider) e.useBody({ ...this.bodies.mesh, modes: this.bodies.mesh.modes.slice(0, K) }); else e.shrink(K); this.map = null; this.wider = false; }
+  fit() { if (!this.order || this.e.body.kind !== 'mesh') return; const K = this.aim(), e = this.e, was = e.K; this.wider = K > e.K; if (K === e.K || this.wider && !e.asleep) return; e.burst = null; if (this.wider) e.useBody({ ...this.bodies.mesh, modes: this.bodies.mesh.modes.slice(0, K) }); else e.shrink(K); this.map = null; this.wider = false; this.port.postMessage({ uses: e.K, why: this.want && K === this.want ? 'battery' : was < e.K ? 'spare' : 'late' }); }
   // Phones: measures how long the work takes (the clock here counts whole milliseconds, so over two seconds). Too much: first the page draws less
   // (once), then the quietest resonances go, and when even 60 are too many it says so (stored notes then). Time to spare: resonances come back,
   // up to all 718, but never again as many as were once too many. The work grows as 176 + K resonances (timed in Safari's and Chrome's engines).

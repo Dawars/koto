@@ -105,24 +105,32 @@ function beam(m, u) {
   return Math.exp(-b * u) + Math.SQRT2 * Math.cos(b * u + Math.PI / 4) + (m % 2 ? -1 : 1) * Math.exp(-b * (1 - u));
 }
 
-// Frequencies of the first eight are published. Which shape belongs to which is simplified from Ando's
-// nodal-line drawings [P/A]. All masses, Qs and radiation gains are assumed [A].
+// Frequencies: the whole koto, as Coaldrake 2020 (J. Acoust. Soc. Am. 148, 3153) calculated it and partly measured it [P]. Until December 2026 the list held 132, 181, 211, 365, 405 and
+// 451 Hz, which are tones of Ando's loose back and top plates, not of a koto. Only the shapes at 100 Hz (bending) and 184 Hz (twisting) are published; the others are those of our own
+// 3-D koto (body_fem/), paired by kind and order [A]. All masses, Qs and radiation gains are assumed [A].
 const NAMED = [
-  { f: 85, mass: 3.0, air: true, rad: 1.0, name: 'air in the box' },
-  { f: 100, mass: 6.6, m: 2, n: 0, rad: 0.8, name: 'whole body bending' },
-  { f: 132, mass: 6.6, m: 5, n: 0, rad: 0.5, name: 'body bending, 5 nodal lines' },
-  { f: 181, mass: 6.6, m: 6, n: 0, rad: 0.6, name: 'body bending, 6 nodal lines' },
-  { f: 211, mass: 6.6, m: 3, n: 1, rad: 0.4, name: 'twisting' },
-  { f: 365, mass: 4.5, m: 4, n: 2, rad: 0.8, name: 'shell flexing, 4 nodal lines' },
-  { f: 405, mass: 3.5, m: 0, n: 2, rad: 1.0, name: 'shell flexing across its width' },
-  { f: 451, mass: 3.5, m: 3, n: 2, rad: 0.9, name: 'shell flexing across its width' },
+  { f: 85, mass: 3.0, air: true, m: 1, rad: 1.0, name: 'air in the box, one half wave' },
+  { f: 100, mass: 6.6, m: 2, n: 0, rad: 0.8, name: 'whole body bending, 2 still lines' },
+  { f: 157, mass: 3.0, air: true, m: 2, rad: 0.6, name: 'air in the box, two half waves' },
+  { f: 184, mass: 6.6, m: 1, n: 1, rad: 0.4, name: 'twisting' },
+  { f: 202, mass: 6.6, m: 3, n: 0, rad: 0.6, name: 'whole body bending, 3 still lines' },
+  { f: 259, mass: 6.6, m: 4, n: 0, rad: 0.5, name: 'shell and air together' },
+  { f: 268, mass: 6.6, m: 2, n: 1, rad: 0.4, name: 'bending sideways, with a twist' },
+  { f: 286, mass: 6.6, m: 2, n: 1, rad: 0.4, name: 'twisting, 2 still lines' },
+  { f: 304, mass: 6.6, m: 4, n: 0, rad: 0.6, name: 'whole body bending, 4 still lines' },
+  { f: 352, mass: 6.6, m: 3, n: 1, rad: 0.4, name: 'twisting, 3 still lines' },
+  { f: 362, mass: 4.5, m: 0, n: 2, rad: 0.8, name: 'shell flexing across its width' },
+  { f: 398, mass: 4.5, m: 3, n: 0, rad: 0.8, name: 'shell flexing, 3 still lines' },
+  { f: 411, mass: 4.5, m: 5, n: 0, rad: 0.8, name: 'shell flexing, 5 still lines' },
+  { f: 444, mass: 4.5, m: 4, n: 1, rad: 0.6, name: 'twisting, 4 still lines' },
+  { f: 492, mass: 4.5, m: 4, n: 0, rad: 0.9, name: 'shell flexing, 4 still lines' },
 ];
 
 export function sketchBody(count = 64) {
   let seed = 20261218;
   const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
   const modes = NAMED.map(d => ({ ...d, known: true }));
-  // Filler above 451 Hz [A]: the real koto has modes here but none are published.
+  // Filler above 500 Hz [A]: the real koto has modes here but none are published.
   const n = Math.max(0, count - modes.length), step = 3600 / Math.max(1, n);
   for (let i = 0; i < n; i++) {
     const f = 500 + (i + 0.2 + 0.6 * rnd()) * step;
@@ -153,7 +161,7 @@ export const modeQ = (k, { bodyQ = 1, jointLoss = DEFAULTS.jointLoss } = {}) => 
 
 export function shapeAt(k, x, y) {                                             // x along the body, y across, metres
   const u = Math.min(1, Math.max(0, x / GEOM.length)), v = Math.min(1, Math.max(0, y / GEOM.width + 0.5));
-  if (k.air) return 2 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+  if (k.air) return 2 * Math.sin(Math.PI * k.m * u) * Math.sin(Math.PI * v);
   return beam(k.m, u) * beam(k.n, v);
 }
 

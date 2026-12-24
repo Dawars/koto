@@ -11,3 +11,4 @@ for (let m = 45; m <= 98; m++) {
   const p = Math.max(...row[0]); out[m] = [row[0].map(v => +(v / p).toFixed(4)), row[1].map(v => +v.toFixed(1))];
 }
 writeFileSync(new URL('../koto-partials.js', import.meta.url), `// Made by tools/build_partials.mjs: for each MIDI pitch, overtone levels and decay rates (1/s) of the simulated koto.\nexport const PARTIALS = ${JSON.stringify(out)};\n`); console.log(Object.keys(out).length, 'pitches');
+(await import('./models.mjs')).made('koto-partials.js');      // notes the versions of the models it was made with

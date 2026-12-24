@@ -13,3 +13,4 @@ for (let i = 0; i < all.length; i++) all[i] *= gain; const first = all.findIndex
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'f32le', '-ar', `${fs}`, '-ac', '2', '-i', raw, '-c:a', 'libmp3lame', '-q:a', '1', '-map_metadata', '-1', at('notes.mp3')]); unlinkSync(raw);
 writeFileSync(at('notes-map.json'), JSON.stringify({ vel: VEL, scale: 1 / gain, first: +first.toFixed(5), notes: table }));      // first: when the first note passes 1% of the peak, to find out how much silence a decoder adds in front
 console.log(`${MIDI.length} notes, ${(all.length / 2 / fs).toFixed(1)} s, peak ${peak.toFixed(3)}, ${(readFileSync(at('notes.mp3')).length / 1e6).toFixed(2)} MB`);
+(await import('./models.mjs')).made('notes.mp3');      // notes the versions of the models it was made with

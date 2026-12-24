@@ -21,3 +21,4 @@ print('flipped', (corr < 0).sum(), '| match with the bridge motion of the sound:
 su = np.abs(U).max((1, 2)); head = json.dumps(dict(n=n, quads=len(quads), K=K)).encode(); head += b' ' * (-(len(head) + 4) % 4)
 out = [np.array([len(head)], '<u4').tobytes(), head, pts.astype('<f4').tobytes(), np.array(quads, '<u4').tobytes(), np.stack([z['f'], z['air'], su]).astype('<f4').tobytes(), np.round(U / su[:, None, None] * 127).astype('i1').tobytes()]
 p = Path('../docs/body-motion.bin'); p.write_bytes(b''.join(out)); print(n, 'points', len(quads), 'tiles', round(p.stat().st_size / 1e6, 1), 'MB')
+import subprocess; subprocess.run(['node', str(Path(__file__).parent.parent / 'docs/tools/models.mjs'), 'made', 'body-motion.bin'])      # notes the version it was made with

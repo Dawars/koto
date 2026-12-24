@@ -15,7 +15,7 @@ const bodies = { sketch: sketchBody(), ...(meshFile ? { mesh: meshBody(meshFile)
 state.body = meshFile ? 'mesh' : 'sketch';
 const BODIES = {
   mesh: `A 3D model of the whole koto: thick arched shell, back, inner bars, the air inside and the two soundholes as measured on photos. Its ${bodies.mesh?.modes.length ?? 0} resonances and the sound each one sends to a listener 1.5 m away were worked out in advance.`,
-  sketch: 'The first version: eight published resonance frequencies with guessed shapes, and 56 invented ones above them.',
+  sketch: 'A rough version: fifteen published resonance frequencies of a whole koto with simplified shapes, and 49 invented ones above them.',
 };
 
 const GRID = Array.from({ length: 421 }, (_, i) => 50 * 80 ** (i / 420));
@@ -223,7 +223,7 @@ function paintPlot() {
   const [w, h] = fit(pc, pg), l = 44, r = 8, t = 20, b = 34, f0 = 50, f1 = 4000, hi = Math.log10(0.2), lo = Math.log10(3e-5), s = state.sel;
   const px = f => l + (w - l - r) * Math.log(f / f0) / Math.log(f1 / f0), py = v => t + (h - t - b) * (hi - Math.max(lo, Math.min(hi, Math.log10(v)))) / (hi - lo);
   pg.clearRect(0, 0, w, h); pg.font = '12px system-ui'; pg.textBaseline = 'middle';
-  if (state.body === 'sketch') { pg.fillStyle = 'rgba(86,96,73,.10)'; pg.fillRect(px(475), t, px(f1) - px(475), h - t - b); pg.fillStyle = '#566049'; pg.textAlign = 'right'; pg.fillText('resonances here are invented', px(f1) - 4, t + 26); }
+  if (state.body === 'sketch') { pg.fillStyle = 'rgba(86,96,73,.10)'; pg.fillRect(px(500), t, px(f1) - px(500), h - t - b); pg.fillStyle = '#566049'; pg.textAlign = 'right'; pg.fillText('resonances here are invented', px(f1) - 4, t + 26); }
   pg.strokeStyle = '#cdd4bd'; pg.lineWidth = 1; pg.textAlign = 'right';
   for (const v of [1e-4, 1e-3, 1e-2, 1e-1]) { pg.beginPath(); pg.moveTo(l, py(v)); pg.lineTo(w - r, py(v)); pg.stroke(); pg.fillStyle = '#566049'; pg.fillText({ 0.0001: '0.1', 0.001: '1', 0.01: '10', 0.1: '100' }[v], l - 6, py(v)); }
   pg.textAlign = 'center'; for (const f of [100, 200, 500, 1000, 2000, 4000]) pg.fillText(f < 1000 ? f : `${f / 1000}k`, Math.min(px(f), w - 12), h - b + 12);

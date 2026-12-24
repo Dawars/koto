@@ -10,3 +10,4 @@ if (process.argv[1]?.endsWith('string_loudness.mjs')) {
   const all = tunings(), rows = Array.from({ length: 13 }, (_, s) => { const ms = all.map(t => t[s]).filter(Number.isFinite), from = Math.min(...ms), to = Math.max(...ms); return [from, Array.from({ length: to - from + 1 }, (_, i) => +loudOf(s, from + i, all[0]).toFixed(1))]; });
   const src = readFileSync(at('dynamics.js'), 'utf8'); writeFileSync(at('dynamics.js'), src.replace(/export const LOUD = .*;/, `export const LOUD = ${JSON.stringify(rows)};`)); console.log(rows.map((r, s) => `${s + 1}: ${r[0]} ${r[1].join(' ')}`).join('\n'));
 }
+(await import('node:child_process')).execFileSync('node', [(await import('node:url')).fileURLToPath(new URL('./models.mjs', import.meta.url)), 'made', 'dynamics.js, LOUD']);      // notes the versions of the models it was made with

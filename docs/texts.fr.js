@@ -680,6 +680,7 @@ const FR = {
   'details.why.battery': 'Pour ménager la batterie, moins de résonances sont calculées.',
   'details.why.picture': 'Le son calculé en direct avait besoin du temps de l’appareil, alors le koto est dessiné en image fixe.',
   'details.why.late': 'Le son prenait trop de temps, alors moins de résonances sont calculées.',
+  'details.simple': 'un remplaçant approximatif, pas le koto calculé', 'details.why.body': 'Le fichier du corps du koto ne s’est pas chargé, même au deuxième essai. Recharge la page pour réessayer.', 'details.why.spare': 'Il reste du temps, alors plus de résonances sont calculées.', 'details.why.still': 'Les lueurs et les cordes du koto 3D animé suivent le son en direct, alors le koto est dessiné en image fixe.', 'details.near': 'Précision', 'details.nearFull': 'le modèle complet', 'details.nearText': 'en moyenne à {db} dB du modèle complet, à peine audible', 'details.farText': 'en moyenne à {db} dB du modèle complet, audible en comparant', 'details.changes': 'Changements',
   'details.why.no3d': 'La vue 3D animée n’a pas pu démarrer.',
   'details.why.webgpu': 'Ce navigateur n’a pas WebGPU pour la vue 3D animée.',
   'details.why.insecure3d': 'L’adresse n’est pas sécurisée (https), alors le navigateur bloque la vue 3D animée.',

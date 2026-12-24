@@ -53,3 +53,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(at('glow.json'), JSON.stringify({ w: W, h: H, long: LONG, wide: WIDE, key: KEY, step: +STEP.toFixed(5), loud }));
   console.log(`glow.png ${readFileSync(at('glow.png')).length} bytes`);
 }
+(await import('./models.mjs')).made('glow.png');      // notes the versions of the models it was made with
