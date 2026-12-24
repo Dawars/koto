@@ -1,7 +1,7 @@
 // The koto school, a trial: a path of its own beside Round 1 and the map, with a small piece for each technique. It is open from the start, gives no petals and counts for nothing else.
 // The order and the method follow a series of free video lessons, "Teach me, Kotomen!" by Yoshiaki Okawa (2022): one technique, one little piece written for it, slowly together, then in time. The pieces here are our own; no note, tuning or rhythm in them is taken from the videos. The songs of the lessons themselves are Okawa's and stand apart in kotomen.js, which says on what ground the game has them.
 // All of ours stand in Hirajoshi, the scale of Sakura, so nothing is tuned in between. A second koto plays along (partner in duets.js). Loaded when somebody opens the school (play.js). Its words are only here and only in English, until the trial is over.
-import { SONGS, TUNE } from './game-core.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { EN } from './texts.js'; import { prepare } from './note-events.js'; import { FINGER } from './tremolo.js'; import { SCORES } from './kotomen.js';
+import { SONGS, TUNE, LEVELS } from './game-core.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { EN } from './texts.js'; import { prepare } from './note-events.js'; import { FINGER } from './tremolo.js'; import { SCORES } from './kotomen.js';
 export const HIRA = [62, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81], LOW = [50, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81];      // string 1 of the second koto is an octave lower
 // ---- how a piece is written ----
 // Bars are separated by |, notes by commas: "7 1" is string 7 for one beat, "r 1" a rest, "7+2 2" two strings at once, the tune first.
@@ -68,7 +68,7 @@ export const PATHS = { school: SCHOOL, ...(HIS.length ? { kotomen: KOTOMEN } : {
 export const nextLesson = (passed, id) => { const R = Object.values(PATHS).find(r => r.songs.includes(id)), n = R?.songs[R.songs.indexOf(id) + 1]; return n ? { song: n, level: R.at[n] } : null; };
 export function pieces() {
   return STOPS.map(S => {
-    const beat = 60 / S.bpm, o = { beat, bar: S.bar ?? 4, short: !!S.his }, one = read(S.one, { ...o, name: `${S.title}, koto 1` }), two = S.two ? read(S.two, { ...o, second: true, name: `${S.title}, koto 2` }) : null; if (two && one.beats !== two.beats) throw new Error(`${S.title}: the two kotos have ${one.beats} and ${two.beats} beats`);
+    const beat = 60 / S.bpm * (S.his ? LEVELS[S.level].speed : 1) /* a level has its own speed; Okawa's songs sound at the one on the score */, o = { beat, bar: S.bar ?? 4, short: !!S.his }, one = read(S.one, { ...o, name: `${S.title}, koto 1` }), two = S.two ? read(S.two, { ...o, second: true, name: `${S.title}, koto 2` }) : null; if (two && one.beats !== two.beats) throw new Error(`${S.title}: the two kotos have ${one.beats} and ${two.beats} beats`);
     // played: written in even time, for both kotos; expressed: no timing or loudness is added
     return { id: S.id, title: S.title, quarter: beat, tuning: { strings: [...S.strings ?? HIRA] }, notes: one.notes, ...(S.marks ? { dynamics: S.marks.map(([b, ...m]) => [.3 + b * beat, ...m]) } : {}), seconds: .3 + one.beats * beat + 1.2, late: true, school: true, expressed: true, played: true, ...(two ? { second: prepare({ tuning: { strings: [...LOW] }, notes: two.notes }) } : {}) };
   });
