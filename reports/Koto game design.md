@@ -254,10 +254,10 @@ Checked in the game's files: each version needs only techniques from its own rou
 
 *Tried, and not taken into the game* (the user, 24 December 2026: it is not adding much and complicates things). Kagome Kagome was built anew as question and answer with the teacher, with コロリン in three rhythms, an exercise of its own before it, pale rings for the teacher's notes and a big slide whose last two strings are plucked.
 
-- **Liked:** the words ko, ro, rin beside the strings, right of the rings, that light up as each string sounds. They are not in the game. Today only Sakura names its コロリン, in a line at the top.
+- **Liked:** the words ko, ro, rin beside the strings, right of the rings, that light up as each string sounds. Tried in Sakura on the same day, in place of its line at the top, they did not look that good (the user). Now they are hidden, the line and the words, and so is their setting.
 - **Said about slides:** コロリン as one slide would be boring, and there is the risk that everything turns into slides. Since 22 December 2026 three quick notes on neighbouring strings become a short slide in all songs: on Easy 24 of all 47 slides, ten of them in Tōryanse and seven in the duet of Kōjō no Tsuki; on Normal 32 of 66 [C]. Whether these become taps again is open.
 - **What I take from it** [J]: the notes had become clearly less even (71% equally far apart, then 43%), and that alone did not make the song worth it. So these numbers show the problem but are not the goal. The next idea should make what is there better or take something away, not add a way of playing, an exercise and new marks at once.
-- **Where it is,** if a part is ever wanted: commits 9e45fd5 and 66b4cc9.
+- **Where it is,** if a part is ever wanted: the branch `experiment/kagome-question-and-answer`, with the words in Sakura.
 - **Still open, with or without all that:** the pushes that leave no time.
 
 *Round 2, the autumn night.* Its showcase, Kōjō no Tsuki, is decided (the user, 24 December 2026). Moon, insects, a ruined castle.
@@ -1661,7 +1661,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | The paths of the map open later, when a region has enough music that belongs there |
 | 24 December 2026 | After the tutorial the game asks about experience with music. Who has it may open the harder versions at once, but still finishes the exercise and the practice piece of every technique |
 | 24 December 2026 | Rhythms that belong to the koto and to Japan are introduced and taught. The main problem of the game is still its beginning: too many equal notes on neighbouring strings, and holds that run into the next note. Colours for the length of a note are not the answer (section 3, "The start is still monotone") |
-| 24 December 2026 | The trial of a livelier start (Kagome Kagome as question and answer) does not come into the game: it adds little and complicates things. The words ko, ro, rin beside the strings are liked (section 3) |
+| 24 December 2026 | The trial of a livelier start (Kagome Kagome as question and answer) does not come into the game: it adds little and complicates things. The names of figures in Sakura are hidden, at the top and beside the strings (section 3) |
 | 24 December 2026 | コロリン should not be a slide: that would be boring, and everything would turn into slides |
 | 24 December 2026 | Planned for later: a classical route with Rokudan, a Miyagi route (free or paid is open), and pieces for three and more kotos in "Play together", whose parts can be practised alone (section 3) |
 | 22 December 2026 | "Practice slowly" is in the pause menu too, and starts the song from the beginning. Polished kotos mirror the petals of the wind. Built |

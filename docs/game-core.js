@@ -172,7 +172,7 @@ export const NEARLY = .15, toBend = (c, kind, t) => c.blossoms.find(b => b[kind]
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
 // Sung figures (唱歌, shōga), for what the player plays: two strings at once are シャン (shan), three neighbouring strings going down, each at most 3/4 of a beat after the last, コロリン (kororin). More: README, "Notes to the code"
 // Returns the figures in the order of the song: { w: 'shan' or 'kororin', of: its blossoms }.
-export const SUNG = new Set(['sakura']);
+export const SUNG = new Set();      // hidden since 24 December 2026; Sakura was the example
 export function sung(c) {
   const figures = [], times = [...new Set(c.blossoms.map(b => b.t))].sort((a, b) => a - b), at = i => c.blossoms.filter(b => b.t === times[i]), near = .75 * (c.quarter ?? .5);
   for (let i = 0; i < times.length; i++) {
