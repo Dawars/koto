@@ -145,6 +145,8 @@ export default {
   'song.kojo-duo.title': 'Kōjō no Tsuki, dúo', 'song.kojo-duo.by': 'Rentarō Taki, 1901, con arreglo para este juego', 'song.kojo-duo.about': 'Una pieza de concierto en seis partes. Un segundo koto toca contigo.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, de noche', 'song.kojo-night.by': 'Rentarō Taki, 1901, con arreglo para este juego', 'song.kojo-night.about': 'Una noche en las ruinas, para dos kotos. La melodía entera llega solo al final.',
   'song.furusato-duo.title': 'Furusato, dúo', 'song.furusato-duo.by': 'Teiichi Okano, 1914, con arreglo para este juego', 'song.furusato-duo.about': 'Para dos kotos. A la mitad cambian de papel, y tú tocas por encima de la melodía.',
+  'song.wheel.title': 'La rueca', 'song.wheel.by': 'Escrita para este juego', 'song.wheel.about': 'Una rueca, para dos kotos: tú la haces girar con calma, cuerda tras cuerda, y el segundo koto corre el doble de rápido.',
+  'song.sakura-duo.title': 'Sakura para dos', 'song.sakura-duo.by': 'Canción tradicional japonesa, con arreglo para este juego', 'song.sakura-duo.about': 'La melodía de tu primer minuto, ahora con un segundo koto que tiene voz propia.',
   'song.ameagari.title': 'Ameagari', 'song.ameagari.by': 'Escrita para este juego', 'song.ameagari.about': 'Después de la lluvia, para dos kotos: las últimas gotas, el cielo que se abre, charcos para saltar.',
   'song.maritsuki.title': 'Maritsuki', 'song.maritsuki.by': 'Michio Miyagi', 'song.maritsuki.about': 'Botar la pelota: la primera página de una pieza para niños.',
   'song.rokudan.title': 'Rokudan, primer dan', 'song.rokudan.by': 'Atribuida a Yatsuhashi Kengyō, siglo XVII', 'song.rokudan.about': 'La pieza más famosa para koto solo tiene seis partes, llamadas dan. Esta es la primera.',

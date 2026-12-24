@@ -135,5 +135,59 @@ export default {
     "A rolled chord of open fifths, the half step once more, the last chord, and one harmonic of koto 2."
    ]
   }
+ },
+ "wheel": {
+  "title": "The wheel",
+  "by": "Written for this project, tune and all, for two kotos.",
+  "about": "The practice piece of round 1 for an even flow over all strings, in the Hirajōshi of Sakura. Koto 1 turns in even eighths, nearly always to the next string; koto 2 is the wheel and runs twice as fast. Loudness is even. From Normal on the first note of each half bar gets its octave, on Every note some bars get a back-stroke after each note.",
+  "parts": {
+   "start": [
+    "The wheel starts",
+    "Koto 2 alone: two slow turns, then the wheel runs. Koto 1 answers with two harmonics from Normal on."
+   ],
+   "turning": [
+    "Turning",
+    "The turn on strings 八 九 十 (A B♭ D): up and back, twice, with a close on A. The second time koto 2 moves up and shimmers in fourths, and the close reaches down to 七."
+   ],
+   "thread": [
+    "The thread runs",
+    "The same turn wanders: down two strings in every bar to the lowest string, then from string 一 up to 巾, and back to where it began. While koto 1 is low, koto 2 plays above it."
+   ],
+   "both": [
+    "Both, a little faster",
+    "The turn, a run to the top, the turn back, a run to the bottom and up again, the turn once more, then one run over eight strings downwards while koto 2 climbs against it."
+   ],
+   "rest": [
+    "The wheel comes to rest",
+    "A slide over all thirteen strings; koto 2 slows from sixteenths to eighths to one rolled chord."
+   ]
+  }
+ },
+ "sakura-duo": {
+  "title": "Sakura for two",
+  "by": "Tune: traditional. The second voice and everything around the tune written for this project.",
+  "about": "The showcase of round 1. Koto 1 has the tune as the first minute of the game teaches it, on the same strings. Koto 2 is a voice of its own on a lower tuning. Easy: taps, long notes, one push and the slide. Normal adds octaves and harmonics, Every note back-strokes.",
+  "parts": {
+   "petals": [
+    "Petals",
+    "Three long notes falling, D B♭ A, over low notes and harmonics of koto 2."
+   ],
+   "tune": [
+    "The tune",
+    "The whole tune, plain. Koto 2 gives a low note under the start of each bar and answers in the long notes: first a step down and back under the held A, then the turn A B♭ D B♭ of the wheel, later broken fifths that move against the tune."
+   ],
+   "wind": [
+    "Wind",
+    "The three long notes again; koto 2 runs in sixteenths and climbs into the second verse."
+   ],
+   "again": [
+    "The tune again",
+    "A little faster, over the turning figures of the wheel. Where the tune is low, koto 2 plays above it. At “izaya, izaya” koto 2 rolls a tremolo on D, then on E♭. In the last line the D is plucked once and pushed up to E♭: the one push of the piece."
+   ],
+   "fall": [
+    "The petals fall",
+    "A slide down over all strings, three harmonics of koto 2, and the last chord."
+   ]
+  }
  }
 };

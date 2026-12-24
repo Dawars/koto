@@ -145,6 +145,8 @@ export default {
   'song.kojo-duo.title': 'Kōjō no Tsuki, duett', 'song.kojo-duo.by': 'Rentarō Taki, 1901, a játékhoz átdolgozva', 'song.kojo-duo.about': 'Koncertdarab hat részben. Egy második koto játszik veled.',      // duets.js
   'song.kojo-night.title': 'Kōjō no Tsuki, éjjel', 'song.kojo-night.by': 'Rentarō Taki, 1901, a játékhoz átdolgozva', 'song.kojo-night.about': 'Egy éjszaka a romoknál, két kotóra. A teljes dallam csak a végén szólal meg.',
   'song.furusato-duo.title': 'Furusato, duett', 'song.furusato-duo.by': 'Teiichi Okano, 1914, a játékhoz átdolgozva', 'song.furusato-duo.about': 'Két kotóra. A közepén szerepet cserélnek, és te a dallam fölött játszol.',
+  'song.wheel.title': 'A rokka', 'song.wheel.by': 'A játékhoz írt darab', 'song.wheel.about': 'Rokka, két kotóra: te egyenletesen hajtod, húrról húrra, a második koto pedig kétszer olyan gyorsan fut.',
+  'song.sakura-duo.title': 'Sakura két kotóra', 'song.sakura-duo.by': 'Japán népdal, a játékhoz átdolgozva', 'song.sakura-duo.about': 'Az első perced dallama, most egy második kotóval, amelynek saját szólama van.',
   'song.ameagari.title': 'Ameagari', 'song.ameagari.by': 'A játékhoz írt darab', 'song.ameagari.about': 'Eső után, két kotóra: az utolsó cseppek, a kitisztuló ég, pocsolyák, amikbe bele lehet ugrani.',
   'song.maritsuki.title': 'Maritsuki', 'song.maritsuki.by': 'Michio Miyagi', 'song.maritsuki.about': 'Labdázás: egy gyerekeknek írt darab első oldala.',
   'song.rokudan.title': 'Rokudan, első dan', 'song.rokudan.by': 'Yatsuhashi Kengyōnak tulajdonítják, 17. század', 'song.rokudan.about': 'A legismertebb szóló kotodarab hat részből áll, ezeket dannak hívják. Ez az első.',
