@@ -14,12 +14,12 @@ function curve(A) {
   const part = y => 1 - round(1 - round((y - y0) / (y1 - y0))); let p = SWING; for (let s = 1; s < last; s++) { const [x, y] = A.at(s, middle(A, s)), v = part(y), free = (x - CLEAR - x0) / (x1 - x0 || 1); if (free < 1) p = Math.min(p, Math.log(1 - Math.max(.01, free)) / Math.log(1 - v)); } p = Math.max(1, p);
   const start = Math.min(A.at(0, freeEnd(A.L[0]) - .02)[0], A.at(0, middle(A, 0))[0] - TIP), more = Math.max(0, start - x0), first = [0, .5, 1].map(k => A.at(0, A.alongAt(x0 + k * more))[1]), top = Math.max(0, Math.min(...first) - ABOVE), low = Math.max(...first), ease = y => { const k = Math.max(0, Math.min(1, (y - low) / Math.max(6, y0 - low))); return (1 - k * k) ** 4; };
   // s: the string a finger means; without it, the line as it is drawn
-  const line = (y, s) => y < top ? 0 : x0 + (x1 - x0) * (1 - (1 - part(y)) ** p) + more * (s === undefined ? ease(y) : s ? 0 : 1); return { line, top, marks: clear(A, line) };
+  const line = (y, s) => y < top ? 0 : x0 + (x1 - x0) * (1 - (1 - part(y)) ** p) + more * (s === undefined ? ease(y) : s ? 0 : 1); return { line, top, marks: clear(A, line, x1 + TIP) };
 }
-// Where harmonics are pressed: the real middles, or, when the line reaches one of them, all of them squeezed together evenly toward the nearest one, until each is clear of it.
-function clear(A, line) {
-  const real = A.L.map((_, s) => middle(A, s)), near = Math.min(...real), put = f => real.map(v => near + (v - near) * f), free = f => put(f).every((x, s) => { const [px, y] = A.at(s, x); return px >= line(y, s) + CLEAR - 1; });
-  if (free(1)) return real; let lo = .2, hi = 1; for (let i = 0; i < 12; i++) { const f = (lo + hi) / 2; if (free(f)) lo = f; else hi = f; } return put(lo);
+// Where harmonics are pressed: the real middles, or, when the line reaches one of them, all of them squeezed together evenly toward the nearest one, until each is clear of it. In very low tunings even the nearest one lies too far left: then they all move right, to px.
+function clear(A, line, px) {
+  const real = A.L.map((_, s) => middle(A, s)), near = Math.min(...real), to = Math.min(near, A.alongAt(px)), put = f => real.map(v => to + (v - near) * f), free = f => put(f).every((x, s) => { const [px, y] = A.at(s, x); return px >= line(y, s) + CLEAR - 1; });
+  if (free(1)) return real; let lo = 0, hi = 1; for (let i = 0; i < 12; i++) { const f = (lo + hi) / 2; if (free(f)) lo = f; else hi = f; } return put(lo);
 }
 // How far right the line is at height y, for string s; mark: where the harmonic of string s is, in metres along the koto.
 export function divider(A) {
