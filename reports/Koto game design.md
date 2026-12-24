@@ -145,6 +145,25 @@ Other sources agree in part [S]:
 - **Together from the first day:** a teacher writes that most people play Sakura [in the first 30 minutes](https://lesson.mayukoto.com/faq/). In a 45-minute school visit the class plays it at the end while the teacher [adds a second koto](https://ameblo.jp/hagata47104/entry-12836979469.html).
 - **Why adults stop:** in studies of grown-up amateurs, music that was too hard and music that was too easy [were equally a problem](https://eprints.whiterose.ac.uk/id/eprint/101249) [S, from a search summary].
 
+*Kotomen's lessons, checked on 24 December 2026.* "Teach me, Kotomen!" (教えて！コトメン先生) by Ōkawa Yoshiaki is a [series of eight lessons](https://www.youtube.com/playlist?list=PLUr-_1dOcyOGRMs98eTJnD11C9wxbPmVi) from April to June 2022, made because school koto clubs asked how to teach their new members. From lesson 3 on each has a new little piece, written for that one technique. Read: the automatic captions and the first page view of all six scores; nobody listened to them [S].
+
+| Lesson | Teaches | Its piece | Where it would stand with us |
+|---|---|---|---|
+| [1](https://www.youtube.com/watch?v=zqXXQZ2Ac3E) | Picks, how to sit, letting go after each pluck | None | Only on a real koto |
+| [2](https://www.youtube.com/watch?v=CuP0efxUlDU) | A good tone, on 13 and 17 strings | None | Only on a real koto |
+| [3](https://www.youtube.com/watch?v=wc1WikyJv_A) | Right thumb and left middle finger together | Sumire no kaori, 9 bars | Round 2, pairs |
+| [4](https://www.youtube.com/watch?v=CjXu-znQSPQ) | All three picks | Nemophila, about 8 bars, 90 beats a minute | Round 2, pairs |
+| [5](https://www.youtube.com/watch?v=Tyd89C1-5Hg) | Pushes: before, with and after the pluck | Lupinus no shiori, up to 12 bars, 80 | Round 1 for the push after, later for the push before |
+| [6](https://www.youtube.com/watch?v=KPme2QoG1yY) | Plucking with the bare little fingers | Kalmia o hanatsu, about 8 bars, 60 | Not in the game |
+| [7](https://www.youtube.com/watch?v=obF91hwo17g) | Tremolo on one string | Blue Rose, about 8 bars, 78 | Round 3 |
+| [8](https://www.youtube.com/watch?v=1cEmpwb6Bls) | Tremolo on two strings, louder and softer | Suzuran no sasayaki, up to 12 bars, 65 | Round 5 |
+
+- **As a method: very suitable.** One technique, one tiny piece of 20 to 45 seconds [calculated], first explained, then slowly together, then in tempo. **At the end Kotomen plays a rich version of the same piece.** That is our "taste of later", and it supports the user's idea.
+- **As music for round 1: no.** Five of the six need two strings at once from the first bars on, or a technique of a later round. Most have a tuning of their own with seven different notes, so nearly every piece would ask for a new tuning.
+- **May we use the pieces? Only after asking.** They are by Ōkawa, 2022, and protected. Much is allowed: the first score says "may be distributed and printed", and in the lessons Kotomen invites viewers to arrange the pieces, pass them on and post their playing. All of that is about practising and playing. A game with a store is something else.
+- **The order differs from ours:** pairs come before pushes. The online course above has it the other way round. So no reason to change ours [J].
+- **What we take over** [J]: where a technique has no song that fits, we write a little piece of our own of 8 to 12 bars. The back-stroke and the push before the pluck need one. And the card of a technique may link to the lesson, "See it on a real koto": 5 for the push, 4 for pairs, 7 and 8 for the tremolo.
+
 *Why the spinning wheel works,* counted from the sheet, without copying a note [C]:
 
 | | Pupil's koto | Second koto | Our duets on Easy |
@@ -317,6 +336,7 @@ On phones the second koto comes from stored notes already [C], so it costs hardl
 | **Yes** | Aka tombo | Yamada Kōsaku, [1965](https://ja.wikipedia.org/wiki/山田耕筰): the same, without any doubt from 2036 | 1 | Round 2, an autumn evening |
 | **Yes** | **Maritsuki** | Miyagi Michio, written in [1943](https://hishidakoto.com/1834/): free in Japan and the EU, in the USA not before 2039. See "Miyagi's works" below | | In the game since 21 December 2026 |
 | **No** | Tulip, Umi | Inoue Takeshi, 1974 | 2, 1 | |
+| **Ask first** | Kotomen's six little pieces (above) | Ōkawa Yoshiaki, 2022. Free to print, share, arrange and play; a game is not mentioned | | Rounds 2, 3 and 5 |
 | **No** | Itoguruma, Hanaikada, the solo Sakura, Sandan no Shirabe, Tsuchi Ningyō, the teacher's duets by Yoshizaki, pop, film and anime | Modern. Sawai Tadao died in 1997: until the end of 2067 | | Models for our own pieces |
 
 "Books" counts the four song books above. Where no source is linked, "old" and "children's rhyme" are common knowledge and still need a source before a tune goes in, and so does its first print. The years of the songs by Kusakawa, Nakayama, Hirota and Motoori matter for the USA: anything printed before 1931 is free there. Nanatsu no ko is from 1921 and [Akai kutsu from 1922](https://www.asahi-net.or.jp/~cp7t-mrt/music/syouka05/akaikutu.html) [S]; the others were not found.

@@ -36,6 +36,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Compose "the wheel", "Sakura for two" and second voices for Kagome Kagome, Usagi and Edo Lullaby (what the wheel needs: plan, section 3). Under way since 24 December 2026
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] **Round 1 with its showcase** (plan, section 3): being built since 24 December 2026. Round 2, the autumn night with Kōjō no Tsuki, comes after it
+- [ ] Little pieces of our own, 8 to 12 bars, for techniques without a fitting song: the back-stroke and the push before the pluck (plan, section 3, "Kotomen's lessons")
+- [ ] To decide: a link "See it on a real koto" on the cards of the techniques, to Kotomen's lessons; and whether to ask Ōkawa Yoshiaki for the six practice pieces (plan, section 3)
 - [ ] A taste of later: a few seconds of the showcase in its last form at the start of a round, and of each song after it was played (`opening` in `docs/game-core.js` can play it)
 - [ ] After the tutorial, ask about experience with music, and open the harder versions for those who want it. Exercise and practice piece of every technique stay (plan, section 3)
 - [ ] Notes for Miyagi's Haru no Umi and Kinuta (two kotos), from bought scores: only what Miyagi wrote, and the pages stay private (shopping list and rules: plan, section 3). Allowed since 24 December 2026: whatever is free in Japan and the EU
