@@ -3,7 +3,7 @@ import sys; import numpy as np; from koto_fem import *
 def row(name,mesh={},**k):
     r=solve({**P,**k},nev=26,nair=16,verbose=False,**mesh); s=[f'{f:.0f}'+('a' if a>.5 else '') for f,a in zip(r['f'][:15],r['air'])]; print(f'{name:40s}',' '.join(s),flush=True)
 if __name__=='__main__':
-    print('target 85a 100 132 181 211 365 405 451')
+    print('whole koto (Coaldrake 2020)  85a 100 157a 184 202 259 261 268 286 299 304 352 362 398 411 444 492')
     row('as it is')
     for d in (.032,.045): row(f'hole_delta {d}',hole_delta=d)
     for e in (0.,.4,.6): row(f'end_share {e}',end_share=e)

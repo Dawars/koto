@@ -114,6 +114,7 @@ function ceiling(k) { const P = sheet(-7.6, 7.6, 0, 14, k); P.rect(-7.6, 0, 15.2
 // The sheets of a setting, the farthest first. at: its corners in the world, from below left around to above left as they are on the sheet. fine: 0 to 1, how many dots it gets.
 const up = (x0, x1, z0, z1, y) => [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]];
 export const PRINTS = {
+  far: f => ({ c: river(38 * f), at: up(-54, 54, -3, 21, 38) }), near: f => ({ c: province(38 * f), at: up(-54, 54, -3, 21, 38) }),      // alone, for the view from the audience (together-front.js)
   matsuri: f => [{ c: river(38 * f), at: up(-54, 54, -3, 21, 38) }, { c: shrine(66 * f), at: up(-31, 31, -1.2, 13.5, 19) }, { c: fair(112 * f), at: up(-18, 18, -1, 8.6, 10.4) }],
   garden: f => [{ c: province(38 * f), at: up(-54, 54, -3, 21, 38) }, { c: temple(66 * f), at: up(-31, 31, -1.2, 13.5, 21) }, { c: pines(106 * f), at: up(-19, 19, -.2, 9.5, 11.6), sway: .0011 }],
   hall: f => { const s = gallery(150 * f); return [{ c: ceiling(90 * f), at: [[-7.6, -1.8, 4.9], [7.6, -1.8, 4.9], [7.6, 12.2, 4.9], [-7.6, 12.2, 4.9]] }, { c: gold(230 * f), at: up(-7.6, 7.6, -1.05, 4.9, 12.2) }, { c: s, at: [[-7.6, -3, -1.05], [-7.6, 12.4, -1.05], [-7.6, 12.4, 4.9], [-7.6, -3, 4.9]] }, { c: s, at: [[7.6, -3, -1.05], [7.6, 12.4, -1.05], [7.6, 12.4, 4.9], [7.6, -3, 4.9]] }]; },

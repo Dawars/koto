@@ -31,3 +31,4 @@ let mod = null; const bytes = () => { const a = new Uint8Array(${bytes.length});
 // A new engine with its own memory of at least n bytes. exports: the koto_ functions of koto.h; memory: where all its numbers live.
 export function kotoWasm(n) { mod ??= new WebAssembly.Module(bytes()); const memory = new WebAssembly.Memory({ initial: Math.ceil(n / 65536) }); const { exp, cos, sin, atan2, log, pow } = Math; return { memory, ...new WebAssembly.Instance(mod, { env: { __linear_memory: memory, exp, cos, sin, atan2, log, pow } }).exports }; }
 `);
+(await import('node:child_process')).execFileSync('node', [(await import('node:url')).fileURLToPath(new URL('../tools/models.mjs', import.meta.url)), 'made', 'koto-wasm.js']);      // notes the versions of the models it was made with

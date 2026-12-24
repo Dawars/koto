@@ -4,11 +4,11 @@ Written 23 December 2026. A rough proof of concept: the big screen of "Play toge
 
 **To see it:** `node docs/serve.mjs`, then
 
-- `together.html?hands=1` for the big screen, with `&near=1` or `&near=2` for a closer look when one player plays alone. With several players every koto shows its player's hands, and `&near` comes as close as all kotos fit;
+- `together.html` for the big screen (from the players' side), with `?near=1` or `?near=2` for a closer look when one player plays alone. With several players every koto shows its player's hands, and `&near` comes as close as all kotos fit;
 - `&hand=large` on both pages for the hands of a larger player;
 - `/test/hands.html` for every movement by itself. "slow" slows it down, "view" comes closer, "body" shows the hidden player as lines.
 
-Without `?hands=1` nothing changes and nothing more is loaded.
+The hands are there by default since 23 December 2026. With `?hands=0` nothing of them is loaded.
 
 ## How it works
 
@@ -225,7 +225,7 @@ MacBook Pro M1 Max, window of 1400 × 800 points at double sharpness, Chromium.
 
 | What | Result |
 |---|---|
-| Extra download, only with `?hands=1` | About 67 kB packed: shape 27, `hands.js` 20, `tsume.js` 6, `hands-view.js` 11, `posture.js` 3 |
+| Extra download, not with `?hands=0` | About 67 kB packed: shape 27, `hands.js` 20, `tsume.js` 6, `hands-view.js` 11, `posture.js` 3 |
 | First load of the game | 249 kB as before (limit 250) |
 | Drawing both hands of one koto, graphics chip included | 2.7 ms with the whole koto in view, 4.8 ms close up; 19 of 20 pictures under 8 ms |
 | Pictures per second on the big screen, one player | The same with and without hands (about 30 in the test window) |

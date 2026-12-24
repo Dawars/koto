@@ -1,7 +1,7 @@
 """Outside skin of the koto with the motion of ALL resonances below 5 kHz -> docs/body-motion.bin for the live 3D view (docs/body-view.js).
 Same solve as export.py. Signs are matched to modes.npz, because the live view adds resonances together."""
-import json, numpy as np; from pathlib import Path; from koto_fem import *; from ports import ports; from places import mixed
-r = solve(nev=430, nair=420, hx=.03, ny=8, ncav=2, nsh=2); z = np.load('modes.npz'); K = len(z['f']); assert np.abs(z['f0'] - r['f'][:K]).max() < .05; m, g, bs = r['mesh'], r['g'], r['bs']
+import json, numpy as np; from pathlib import Path; from koto_fem import *; from versions import MODES; from ports import ports; from places import mixed
+r = solve(nev=MODES.get(VERSION, (430, 420))[0], nair=MODES.get(VERSION, (430, 420))[1], hx=.03, ny=8, ncav=2, nsh=2); z = np.load('modes.npz'); K = len(z['f']); assert np.abs(z['f0'] - r['f'][:K]).max() < .05; m, g, bs = r['mesh'], r['g'], r['bs']
 bf = m.boundary_facets(); bf = bf[~g['air'][m.f2t[0, bf]]]; c = m.facets[:, bf]; P0 = m.p                                    # outer faces of wood only; each becomes 2 x 2 tiles, using the middle points of the quadratic bricks
 quads, pts = [], []; num = {}
 def node(p):
@@ -21,3 +21,4 @@ print('flipped', (corr < 0).sum(), '| match with the bridge motion of the sound:
 su = np.abs(U).max((1, 2)); head = json.dumps(dict(n=n, quads=len(quads), K=K)).encode(); head += b' ' * (-(len(head) + 4) % 4)
 out = [np.array([len(head)], '<u4').tobytes(), head, pts.astype('<f4').tobytes(), np.array(quads, '<u4').tobytes(), np.stack([z['f'], z['air'], su]).astype('<f4').tobytes(), np.round(U / su[:, None, None] * 127).astype('i1').tobytes()]
 p = Path('../docs/body-motion.bin'); p.write_bytes(b''.join(out)); print(n, 'points', len(quads), 'tiles', round(p.stat().st_size / 1e6, 1), 'MB')
+import subprocess; subprocess.run(['node', str(Path(__file__).parent.parent / 'docs/tools/models.mjs'), 'made', 'body-motion.bin'])      # notes the version it was made with

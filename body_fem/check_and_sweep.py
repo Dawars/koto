@@ -14,7 +14,7 @@ a,_=modes_banded(asm(lap,B),asm(sm,B)/C_AIR**2,B.doflocs,12,1e4); print('air box
 # 2. which unknown details matter
 def row(name,**k):
     r=solve({**P,**k},nev=26,nair=16,verbose=False); i=int(np.argmax(r['air'][:4])); s=[f'{f:.0f}'+('a' if a>.5 else '') for f,a in zip(r['f'][:13],r['air'])]; print(f'{name:34s}',' '.join(s),flush=True)
-print('target (Ando 1986, Coaldrake 2019)  85a 100 132 181 211 365 405 451')
+print('whole koto (Coaldrake 2020)  85a 100 157a 184 202 259 261 268 286 299 304 352 362 398 411 444 492')
 row('base')
 for s in (.5,0.): row(f'end_share {s}',end_share=s)
 for h in (.010,.024): row(f'bars {h*1e3:.0f} mm high',brace_h=h)

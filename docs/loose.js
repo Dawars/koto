@@ -1,6 +1,6 @@
 // Draws what is loose on the koto, a pick or a bridge that tips over, on a small canvas of its own that is copied over the picture. So it fits all three ways in which the koto is drawn. Only the place where something moves is drawn, and only when it changed.
 // With WebGL: the koto is measured there (depth), so that it can hide things, and strings that run over a loose thing are drawn again on top of it. Without 3D the same from plain faces (ji-draw.js). Light and bridge colours are those of body-view.js.
-import { NS, GEOM } from './koto-model.js'; import { JI } from './ji.js'; import { IVORY } from './skins.js'; import { loose as skin, BAR, TOPY, jiShape, onString, seatOf, stringAcross, woodTop } from './body-view.js'; import { cutBack, ridges } from './tail.js'; import { tsumeFaces, tsumeShape } from './tsume.js'; import { jiFaces } from './ji-shape.js'; import { facing, jiSolid, paintFaces } from './ji-draw.js';
+import { NS, GEOM } from './koto-model.js'; import { JI } from './ji.js'; import { IVORY } from './skins.js'; import { loose as skin, BAR, TOPY, jiShape, lying, onString, seatOf, stringAcross, woodTop } from './body-view.js'; import { cutBack, ridges } from './tail.js'; import { tsumeFaces, tsumeShape } from './tsume.js'; import { jiFaces } from './ji-shape.js'; import { facing, jiSolid, paintFaces } from './ji-draw.js';
 const VS = `#version 300 es
 in vec3 x; in vec3 m; in vec4 c; uniform mat4 mvp; uniform mat3 R; uniform vec3 p; uniform vec4 floor_; uniform vec3 sun; out vec3 w; out vec3 n; out vec4 k; out vec3 r;
 void main() { w = R * x + p; n = R * m; k = c; r = x; if (floor_.w > -50.) { float t = (dot(floor_.xyz, w) + floor_.w) / dot(floor_.xyz, sun); w -= sun * max(t, 0.); } vec4 q = mvp * vec4(w, 1.); gl_Position = vec4(q.xy, 2. * q.z - q.w, q.w); }`;
@@ -19,7 +19,9 @@ precision mediump float; out vec4 o; void main() { o = vec4(.93, .87, .72, 1.); 
 const EYE3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], mul = (A, v) => [0, 1, 2].map(i => A[0][i] * v[0] + A[1][i] * v[1] + A[2][i] * v[2]);
 // How a bridge stands that leans by `lean` (radians) towards dir (-1: the plucking end, 1: away from it), turning about the edge of its feet.
 export function jiPose(s, L, lean, dir) {
-  const { x, place } = seatOf(s, L), [y, z] = place(0, 0, true), [y1, z1] = place(1, 0, true), c = y1 - y, n = z1 - z, e = dir * JI.depth / 2, C = Math.cos(lean), S = Math.sin(lean), tilt = v => [v[0], v[1] * c - v[2] * n, v[1] * n + v[2] * c], R = [tilt([C, 0, -dir * S]), tilt([0, 1, 0]), tilt([dir * S, 0, C])], q = mul(R, [e, 0, 0]); return { R, p: [x + e - q[0], y - q[1], z - q[2] + .0004] };
+  const { x, place } = seatOf(s, L), e = dir * JI.depth / 2, C = Math.cos(lean), S = Math.sin(lean); let [y, z] = place(0, 0, true); const [y1, z1] = place(1, 0, true); let c = y1 - y, n = z1 - z;
+  if (s % 12 === 0) { const [Y, Z, a] = lying(s, L), b = Math.atan2(n, c), t = b + (a - b) * S; y += (Y - y) * S; z += (Z - z) * S; c = Math.cos(t); n = Math.sin(t); }      // the two that hold on to the edges come to lie flat on the wood like the others
+  const tilt = v => [v[0], v[1] * c - v[2] * n, v[1] * n + v[2] * c], R = [tilt([C, 0, -dir * S]), tilt([0, 1, 0]), tilt([dir * S, 0, C])], q = mul(R, [e, 0, 0]); return { R, p: [x + e - q[0], y - q[1], z - q[2] + .0004] };
 }
 // The tip of a bridge, in radians, t seconds after it lost its balance: down in 0.04 s, two small bounces, still.
 export const leanAt = (t, slow = 1) => { t /= slow; const E = Math.PI / 2; return t <= 0 ? 0 : t < .04 ? E * (t / .04) ** 2.4 : t < .13 ? E - .2 * Math.sin(Math.PI * (t - .04) / .09) : t < .18 ? E - .06 * Math.sin(Math.PI * (t - .13) / .05) : E; };

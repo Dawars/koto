@@ -1,7 +1,7 @@
 // The player behind the hands (hands.js), who is never drawn: a body that kneels at the koto, so that a hand only takes a direction in which an arm could hold it. Measured on ten pictures from seven videos with SAM 3D Body (reports/Hands on the big screen.md).
 // Metres and radians in the directions of the koto (body-view.js): x to its left end, y towards the player, z up. A hand is its frame [wrist, to the fingertips, to the thumb, out of the back].
 const add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], len = a => Math.hypot(...a), unit = a => { const l = len(a) || 1; return a.map(v => v / l); }, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), RAD = Math.PI / 180;
-export const HIPS = [.28, .41, .03], CHEST = [.27, .39, .53], WIDE = .175, UPPER = .28, FORE = .255;      // the middle between the hips and between the shoulders, when nobody reaches for anything; half the shoulders; upper arm; forearm
+export const HIPS = [.28, .41, .044], CHEST = [.27, .39, .544], WIDE = .175, UPPER = .28, FORE = .255;      // the middle between the hips and between the shoulders, when nobody reaches for anything; half the shoulders; upper arm; forearm
 export const FACES = { square: 28 * RAD, round: 6 * RAD };      // how far the player is turned to the koto's left end. With the square picks of the Ikuta school one sits aslant, with the round ones of the Yamada school nearly straight
 // What the wrists of the players did, in radians: bent (+ towards the palm), leaning (+ towards the little finger), and the forearm turned (0: thumb up, + palm down). From 40 pictures: 19 of 20 lay within this.
 export const EASY = { bent: [-45 * RAD, 20 * RAD], leans: [-22 * RAD, 12 * RAD], turned: [8 * RAD, 58 * RAD] };
@@ -27,11 +27,13 @@ export function createPosture({ style = 'square' } = {}) {
     const f = unit(add(W[0], elbow, -1)), up = add(S, elbow, -1), t = unit(add(up, f, -dot(up, f))), over = isLeft ? cross(f, t) : cross(t, f); return { shoulder: S, elbow, bent: Math.atan2(dot(f, W[3]), dot(f, W[1])), leans: Math.asin(clamp(dot(f, W[2]), -1, 1)), turned: Math.atan2(dot(W[2], over), dot(W[2], t)), short: Math.max(0, d - UPPER - FORE) };
   };
   const spin = (v, r) => { const a = len(r); if (a < 1e-9) return v; const k = r.map(x => x / a), c = Math.cos(a), s = Math.sin(a), q = cross(k, v), d = dot(k, v) * (1 - c); return v.map((x, i) => x * c + q[i] * s + k[i] * d); };
+  // two turns one after the other, as one: first b, then a
+  const after = (a, b) => { const x = spin(spin([1, 0, 0], b), a), y = spin(spin([0, 1, 0], b), a), z = cross(x, y), c = clamp((x[0] + y[1] + z[2] - 1) / 2, -1, 1), t = Math.acos(c), k = t < 1e-6 ? 0 : t / (2 * Math.sin(t)); return [y[2] - z[1], z[0] - x[2], x[1] - y[0]].map(v => v * k); };
   const over = (v, [lo, hi]) => v > hi ? v - hi : v < lo ? v - lo : 0;
   const beyond = q => Math.max(...['bent', 'leans', 'turned'].map(k => Math.abs(over(q[k], EASY[k]))));
   // Where the wrist would have to bend too far, the elbow moves outwards instead.
   const arm = (body, W, isLeft) => { let best = null, least = 1e9; for (const wide of [.45, .8, 1.3, 2.2]) { const q = held(body, W, isLeft, wide), cost = beyond(q) + .06 * (wide - .45); if (cost < least) { least = cost; best = q; } if (!beyond(q)) break; } return best; };
-  return { trunk, arm, over: beyond, get load() { return load; }, set load(v) { load = v; },
+  return { trunk, arm, after, over: beyond, get load() { return load; }, set load(v) { load = v; },
     // Turns a hand no further than its wrist needs. frame(r): the hand turned by r (axis times angle); stiff: how unwillingly about each axis; other: the other wrist. Gives r.
     ease(frame, isLeft, other, stiff = [.22, .22, .22]) {
       const miss = r => { const W = frame(r), q = arm(isLeft ? trunk(other, W[0]) : trunk(W[0], other), W, isLeft); return [...['bent', 'leans', 'turned'].map(k => over(q[k], EASY[k])), ...r.map((v, i) => stiff[i] * v)]; };

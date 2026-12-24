@@ -3,15 +3,29 @@
 // [F] fitted to four recorded kotos at once (calibration/fit_multi.py); several settings trade off, so each single value is uncertain.
 
 import { JI } from './ji.js';
+export const WAVE = 96;      // points of a wave on a string that the engine hands to the picture (koto-engine.js, KOTO_WAVE in engine/koto.c). Here, so that the picture does not need the engine
 export const NS = 13;                 // strings
+export const RESONANCES = 720;         // of the 3D koto, below 5 kHz
 export const NP = 26;                 // bridge ports: 13 up-down, then 13 sideways
 
 export const GEOM = {
-  length: 1.82, width: 0.25,          // [P] Kita & Seo 2026; Ando drawing
-  headX: 0.09,                        // [A] fixed bridge (ryukaku) to the player's end
-  total: 1.50,                        // [P] string length between the fixed bridges: the left one 22.7 cm from the end on a photo of a modern koto, 12.5 % of the length on three old ones (Nogawa 2011)
+  length: 1.84, width: 0.246,         // [P] Kimi Coaldrake's koto (2020)
+  headX: 0.09,                        // [A] fixed bridge (ryukaku) to the player's end. On her koto it is 10.9 cm (CT picture); the pictures for the right end are made for 9
+  total: 1.50,                        // [P] string length between the fixed bridges: the left one 22.3 cm from the end in the CT picture, 22.7 on a photo of another modern koto, 12.5 % of the length on three old ones (Nogawa 2011)
   stringPitch: 0.0175,                // [A] spacing between strings
   minL: 0.15, maxL: 1.32,             // [P] speaking length about 0.16-1.3 m (Chinen 2011)
+};
+
+// The shape of the wood, the same numbers as body-4 in body_fem/versions.py (test/shape.test.mjs compares both with the calculated koto): Kimi Coaldrake's koto, measured in the CT pictures of her paper (2020, figure 1). x: metres from the player's end.
+// A table of [x, value], smoothed over 6 cm so that the light runs evenly over the wood.
+const along = rows => { const at = x => { const k = Math.max(1, rows.findIndex(r => r[0] >= x)), [a, b] = [rows[k - 1], rows[k]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }, end = GEOM.length, N = 184, t = Array.from({ length: N + 1 }, (_, i) => { let v = 0; for (let k = -3; k <= 3; k++) { const x = i * end / N, d = Math.min(x, end - x, .01 * Math.abs(k)) * Math.sign(k); v += at(x + d) / 7; } return v; }); return x => { const u = Math.min(N - 1e-9, Math.max(0, x / end * N)), i = Math.floor(u); return t[i] + (t[i + 1] - t[i]) * (u - i); }; };
+export const SHAPE = {
+  half: along([[0, .1197], [.45, .123], [.8, .1199], [1, .1199], [1.3, .1162], [1.6, .1119], [1.84, .1076]]),      // half the width
+  high: along([[0, .076], [.044, .078], [.14, .082], [.27, .0855], [.40, .088], [.55, .089], [.77, .0885], [1, .084], [1.17, .080], [1.33, .0766], [1.5, .0742], [1.69, .0733], [1.84, .072]]),      // height of the body in the middle, without the bow
+  thick: along([[0, .029], [.14, .029], [.27, .0305], [.40, .0315], [.50, .0375], [.60, .038], [.75, .0385], [.85, .037], [1, .0363], [1.15, .0343], [1.3, .0323], [1.4, .0305], [1.5, .0275], [1.6, .0266], [1.84, .0266]]),      // the shell in the middle
+  low: x => .028 * (1 - (2 * x / GEOM.length - 1) ** 2),      // the bow: how high the underside is
+  back: .0113, bars: [.427, .807, 1.187, 1.556], bar: [.030, .012], wall: [.069, .011],      // thickness of the back; the middles of the four bars, their width and height; the closed wall near the player: middle, thickness
+  top(x, y) { const H = SHAPE.high(x), v = Math.min(1, Math.abs(y) / SHAPE.half(x)), side = .045 * H / .085; return side + (H - side) * (1 - v * v) + SHAPE.low(x); },
 };
 
 export const STRING = {
@@ -52,6 +66,9 @@ export const waveSpeed = (semis = 0) => Math.sqrt(STRING.tension / STRING.mu) * 
 export const Z0 = Math.sqrt(STRING.tension * STRING.mu);
 export const lengthFor = f => waveSpeed() / (2 * f);
 export const freqFor = (L, semis = 0) => waveSpeed(semis) / (2 * L);
+
+// How hard to pluck at a place (m from the end), so that it is about as loud as at the usual place: the same force further in bends the string more, and the sound went far over the limit (string 7 of the lab, 8 cm in: 1.9 instead of .7 at most). Made up, and more than a real koto does by itself: there the player holds back. The highest peak even falls a little: string 7 has .44 at the usual place, .34 at 8 cm, .20 at 25 cm
+export const evenly = (pos, from = DEFAULTS.pluckPos) => pos ? (from / pos) ** .8 : 1;
 
 // [P] intervals in semitones from string 1; string 1 = D4 is a choice that fits the 47.5 cm bridge position of string 7
 export const TUNINGS = {
@@ -104,24 +121,32 @@ function beam(m, u) {
   return Math.exp(-b * u) + Math.SQRT2 * Math.cos(b * u + Math.PI / 4) + (m % 2 ? -1 : 1) * Math.exp(-b * (1 - u));
 }
 
-// Frequencies of the first eight are published. Which shape belongs to which is simplified from Ando's
-// nodal-line drawings [P/A]. All masses, Qs and radiation gains are assumed [A].
+// Frequencies: the whole koto, as Coaldrake 2020 (J. Acoust. Soc. Am. 148, 3153) calculated it and partly measured it [P]. Until December 2026 the list held 132, 181, 211, 365, 405 and
+// 451 Hz, which are tones of Ando's loose back and top plates, not of a koto. Only the shapes at 100 Hz (bending) and 184 Hz (twisting) are published; the others are those of our own
+// 3-D koto (body_fem/), paired by kind and order [A]. All masses, Qs and radiation gains are assumed [A].
 const NAMED = [
-  { f: 85, mass: 3.0, air: true, rad: 1.0, name: 'air in the box' },
-  { f: 100, mass: 6.6, m: 2, n: 0, rad: 0.8, name: 'whole body bending' },
-  { f: 132, mass: 6.6, m: 5, n: 0, rad: 0.5, name: 'body bending, 5 nodal lines' },
-  { f: 181, mass: 6.6, m: 6, n: 0, rad: 0.6, name: 'body bending, 6 nodal lines' },
-  { f: 211, mass: 6.6, m: 3, n: 1, rad: 0.4, name: 'twisting' },
-  { f: 365, mass: 4.5, m: 4, n: 2, rad: 0.8, name: 'shell flexing, 4 nodal lines' },
-  { f: 405, mass: 3.5, m: 0, n: 2, rad: 1.0, name: 'shell flexing across its width' },
-  { f: 451, mass: 3.5, m: 3, n: 2, rad: 0.9, name: 'shell flexing across its width' },
+  { f: 85, mass: 3.0, air: true, m: 1, rad: 1.0, name: 'air in the box, one half wave' },
+  { f: 100, mass: 6.6, m: 2, n: 0, rad: 0.8, name: 'whole body bending, 2 still lines' },
+  { f: 157, mass: 3.0, air: true, m: 2, rad: 0.6, name: 'air in the box, two half waves' },
+  { f: 184, mass: 6.6, m: 1, n: 1, rad: 0.4, name: 'twisting' },
+  { f: 202, mass: 6.6, m: 3, n: 0, rad: 0.6, name: 'whole body bending, 3 still lines' },
+  { f: 259, mass: 6.6, m: 4, n: 0, rad: 0.5, name: 'shell and air together' },
+  { f: 268, mass: 6.6, m: 2, n: 1, rad: 0.4, name: 'bending sideways, with a twist' },
+  { f: 286, mass: 6.6, m: 2, n: 1, rad: 0.4, name: 'twisting, 2 still lines' },
+  { f: 304, mass: 6.6, m: 4, n: 0, rad: 0.6, name: 'whole body bending, 4 still lines' },
+  { f: 352, mass: 6.6, m: 3, n: 1, rad: 0.4, name: 'twisting, 3 still lines' },
+  { f: 362, mass: 4.5, m: 0, n: 2, rad: 0.8, name: 'shell flexing across its width' },
+  { f: 398, mass: 4.5, m: 3, n: 0, rad: 0.8, name: 'shell flexing, 3 still lines' },
+  { f: 411, mass: 4.5, m: 5, n: 0, rad: 0.8, name: 'shell flexing, 5 still lines' },
+  { f: 444, mass: 4.5, m: 4, n: 1, rad: 0.6, name: 'twisting, 4 still lines' },
+  { f: 492, mass: 4.5, m: 4, n: 0, rad: 0.9, name: 'shell flexing, 4 still lines' },
 ];
 
 export function sketchBody(count = 64) {
   let seed = 20261218;
   const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
   const modes = NAMED.map(d => ({ ...d, known: true }));
-  // Filler above 451 Hz [A]: the real koto has modes here but none are published.
+  // Filler above 500 Hz [A]: the real koto has modes here but none are published.
   const n = Math.max(0, count - modes.length), step = 3600 / Math.max(1, n);
   for (let i = 0; i < n; i++) {
     const f = 500 + (i + 0.2 + 0.6 * rnd()) * step;
@@ -152,7 +177,7 @@ export const modeQ = (k, { bodyQ = 1, jointLoss = DEFAULTS.jointLoss } = {}) => 
 
 export function shapeAt(k, x, y) {                                             // x along the body, y across, metres
   const u = Math.min(1, Math.max(0, x / GEOM.length)), v = Math.min(1, Math.max(0, y / GEOM.width + 0.5));
-  if (k.air) return 2 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+  if (k.air) return 2 * Math.sin(Math.PI * k.m * u) * Math.sin(Math.PI * v);
   return beam(k.m, u) * beam(k.n, v);
 }
 

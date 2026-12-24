@@ -7,3 +7,4 @@ for (const k of kotos) {
   const rms = Math.sqrt(s); ref ||= rms; k.trim = +(ref / rms).toFixed(2); console.log(k.label, 'trim', k.trim, 'peak after', (pk * k.trim).toFixed(2));
 }
 writeFileSync(at('../kotos.json'), JSON.stringify(kotos, null, 1));
+(await import('node:child_process')).execFileSync('node', [(await import('node:url')).fileURLToPath(new URL('./models.mjs', import.meta.url)), 'made', 'kotos.json, loudness']);      // notes the versions of the models it was made with

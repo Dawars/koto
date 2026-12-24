@@ -54,10 +54,10 @@ class KotoProcessor extends AudioWorkletProcessor {
   // Phones: as many resonances as wanted (saving battery) and as the device can do. Fewer at once, more only while no string sounds.
   aim() { return Math.min(this.order.length, this.want || 1e9, this.most || 1e9); }
   sized(b) { return this.order && b.kind === 'mesh' ? { ...b, modes: b.modes.slice(0, this.aim()) } : b; }
-  fit() { if (!this.order || this.e.body.kind !== 'mesh') return; const K = this.aim(), e = this.e; this.wider = K > e.K; if (K === e.K || this.wider && !e.asleep) return; e.burst = null; if (this.wider) e.useBody({ ...this.bodies.mesh, modes: this.bodies.mesh.modes.slice(0, K) }); else e.shrink(K); this.map = null; this.wider = false; }
+  fit() { if (!this.order || this.e.body.kind !== 'mesh') return; const K = this.aim(), e = this.e, was = e.K; this.wider = K > e.K; if (K === e.K || this.wider && !e.asleep) return; e.burst = null; if (this.wider) e.useBody({ ...this.bodies.mesh, modes: this.bodies.mesh.modes.slice(0, K) }); else e.shrink(K); this.map = null; this.wider = false; this.port.postMessage({ uses: e.K, why: this.want && K === this.want ? 'battery' : was < e.K ? 'spare' : 'late' }); }
   // Phones: measures how long the work takes (the clock here counts whole milliseconds, so over two seconds). Too much: first the page draws less
   // (once), then the quietest resonances go, and when even 60 are too many it says so (stored notes then). Time to spare: resonances come back,
-  // up to all 718, but never again as many as were once too many. The work grows as 176 + K resonances (timed in Safari's and Chrome's engines).
+  // up to all 720, but never again as many as were once too many. The work grows as 176 + K resonances (timed in Safari's and Chrome's engines).
   balance() {
     const load = this.busy / (this.blocks * 128 / sampleRate * 1000); this.busy = this.blocks = 0; if (this.report) this.port.postMessage({ work: load, K: this.e.K }); if (!this.order) return; const K = this.e.K;
     if (load < .6) { this.bad = 0; const n = Math.min(this.order.length, Math.floor(.45 / Math.max(load, .05) * (176 + K) - 176), this.ceil ? Math.floor(.8 * this.ceil) : 1e9); if (n > K + 20 && K >= this.aim()) { this.most = n; this.fit(); } return; }
@@ -72,7 +72,7 @@ class KotoProcessor extends AudioWorkletProcessor {
     while (this.queue.length && this.queue[0].at <= currentTime) { const n = this.queue.shift(); this.run(n); this.port.postMessage({ played: n.s, left: this.queue.length }); }
     const r = R ?? L, e = this.e, n = L.length;
     if (this.watch && n === 128) {                                              // 23 times a second: a burst of 8 blocks (21 ms) of the body's movement, then the waves on the strings
-      const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const K = this.keep?.length ?? (this.order ? 718 : e.K), size = e.lookSize(K), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); if (this.keep || this.order) a.fill(0); e.burst = { a, n: 0, K, at: this.places() }; }
+      const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const K = this.keep?.length ?? (this.order ? 720 : e.K), size = e.lookSize(K), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); if (this.keep || this.order) a.fill(0); e.burst = { a, n: 0, K, at: this.places() }; }
       const slept = e.asleep; e.process(L, r, n);
       if (b === 7 && e.burst) { const { a, K } = e.burst; e.burst = null; if (a.length === e.lookSize(K)) { this.still = slept; if (slept) a.fill(0); e.lookStrings(a, 256 * K); this.port.postMessage({ look: a, K, mesh: e.body.kind === 'mesh', t: currentTime - 0.008, still: slept, hits: this.hits.splice(0) }, [a.buffer]); } }
     } else { e.burst = null; e.process(L, r, n); }

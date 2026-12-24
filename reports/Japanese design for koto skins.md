@@ -479,6 +479,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 - **Based on:** the grades of present koto in the shops [Ideguchi][ideguchi] and [Karin][karin]: round whorls in the grain, hardwood parts, white edges.
 - **Avoid:** adding a small flower "so that there is something"; orange wood.
 - **Difficulty:** easy. Coloured end bridges and a trim line along the sides would help (medium). A better grade could be shown by more white lines, as in real shops.
+- **As built in part:** the three plain woods of the game are now seared, with dark brown rings, and rubbed light where the bridges stand, after a photo of a used koto. That takes the place of the even `#6B4630`. The hardwood border at the head is not drawn.
 - **Name:** 素箏 is our word. "玉杢の箏" is safer if a Japanese reader finds it odd.
 
 ### 9. Court koto 楽箏

@@ -1,8 +1,8 @@
-import { GEOM } from './koto-model.js'; import { freeEnd } from './strings.js';
-// Light along the swinging part of string s: pushed, pulled, swaying, or the one being tuned. strokes: [colour, width, strength]. The round end stays right of the bridge's edge. from: where it starts, metres from the right end; L: its length, if not the one in the picture; k: strength of all strokes.
-export function litString(o, A, s, strokes, { from = GEOM.headX, L = A.L[s], dash = [], k = 1 } = {}) {
-  const a = A.at(s, from), b = A.at(s, freeEnd(L)), far = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; o.lineCap = 'round'; o.setLineDash(dash);
-  for (const [colour, w, alpha = 1] of strokes) { const u = w / 2 / far; o.globalAlpha = alpha * k; o.strokeStyle = colour; o.lineWidth = w; o.beginPath(); o.moveTo(...a); o.lineTo(b[0] + (a[0] - b[0]) * u, b[1] + (a[1] - b[1]) * u); o.stroke(); } o.setLineDash([]); o.globalAlpha = 1;
+import { GEOM } from './koto-model.js'; import { freeEnd, leftEnd, pressAt } from './strings.js';
+// Light along the swinging part of string s: pushed, pulled, swaying, or the one being tuned. strokes: [colour, width, strength]. The round end stays right of the bridge's edge. from: where it starts, metres from the right end; L: its length, if not the one in the picture; k: strength of all strokes. held: so many half tones a hand presses it down: then its left side is lit too, from the left edge of the bridge on.
+export function litString(o, A, s, strokes, { from = GEOM.headX, L = A.L[s], dash = [], k = 1, held = 0 } = {}) {
+  const a = A.at(s, from), b = A.at(s, freeEnd(L)), far = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; o.lineCap = o.lineJoin = 'round'; o.setLineDash(dash);
+  for (const [colour, w, alpha = 1] of strokes) { const u = w / 2 / far; o.globalAlpha = alpha * k; o.strokeStyle = colour; o.lineWidth = w; o.beginPath(); o.moveTo(...a); o.lineTo(b[0] + (a[0] - b[0]) * u, b[1] + (a[1] - b[1]) * u); o.stroke(); if (held > 0) { const e = A.at(s, leftEnd(L), held), m = A.at(s, pressAt(L), held), v = Math.min(.9, w / 2 / (Math.hypot(m[0] - e[0], m[1] - e[1]) || 1)); o.beginPath(); o.moveTo(e[0] + (m[0] - e[0]) * v, e[1] + (m[1] - e[1]) * v); o.lineTo(...m); o.lineTo(...A.at(s, GEOM.headX + GEOM.total)); o.stroke(); } } o.setLineDash([]); o.globalAlpha = 1;
 }
 // ---- the divider between the hands ----
 // Left of it the left hand pushes and pulls. On a koto that happens left of the bridges, so the line runs along their right side as one smooth curve, down to the bridge of string 13. Strings 1 to 4 can't be pushed, so it starts at the left edge just below string 1; from there it swings out to the right, because the bridges of strings 5 to 8 often lie outside the picture and a thumb needs room there.
@@ -35,7 +35,7 @@ export function showHands(o, A, { ms, gap, ring, font, calm, hands = [], signs: 
   const once = (key, bend, kind, s, x, y) => { seen.add(key); if (shown.get(key) === bend) return; shown.set(key, bend); signs.push({ kind, t: ms, at: x === undefined ? near(s) : signAt(x, y) }); };
   A.push.forEach((bend, s) => {
     const v = bend || A.sway[s]; if (!v) return; const kind = !bend ? 'sway' : v < 0 ? 'pull' : 'push', k = calm ? 1 : Math.min(1, Math.max(0, ms - Math.abs(v)) / 130) * (bend ? 1 : .7 + .3 * Math.sin((ms - v) * Math.PI / 100)) /* a string that sways glows by turns */;
-    litString(o, A, s, [[COLOUR[kind].fill, 9, .38], ['#fffbe9', 2.5, .95]], { from: ring, k });
+    litString(o, A, s, [[COLOUR[kind].fill, 9, .38], ['#fffbe9', 2.5, .95]], { from: ring, k, held: kind === 'pull' ? 0 : A.low?.[s] ?? 0 });
     if (bend ? !hands.some(h => h.on && h.s === s) : named) /* in songs the pink bar shows the vibrato, and a sign would cover other blossoms */ once(`s${s}`, kind, kind, s);
   });
   for (const h of hands) {

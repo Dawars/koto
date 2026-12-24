@@ -4,7 +4,7 @@
 // The picture is seen as the player sees the koto: right is the end they sit at, down is the side nearest to them. The metal is kept darker than the strings, and few flowers stand where the notes are caught, left of the end bridge, so that the strings and the coming blossoms stand out.
 const TAU = 2 * Math.PI, rand = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 const GOLD = '#98692b', PALE = '#b18e50', DEEP = '#66431b', SILVER = '#8b877c', RUST = '#7d3d22', INK = '#140d0b';
-export const END = .087 / 1.82;      // the part beyond the end bridge has a panel of its own
+export const END = .087 / 1.84;      // the part beyond the end bridge has a panel of its own
 export function paint(c, W, H) {
   const r = rand(23), k = H / 512, mix = (a, b) => a + (b - a) * r(), pick = l => l[r() * l.length | 0]; c.lineCap = c.lineJoin = 'round';
   // a leaf that tapers: from a point along a bent line, widest at a third of its length

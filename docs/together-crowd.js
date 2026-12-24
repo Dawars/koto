@@ -30,10 +30,10 @@ const PATTERNS = {
 };
 const NAMES = Object.keys(PATTERNS);
 // A piece of cloth: colour, pattern, outline.
-function cloth(P, p, col, name, ink, w = .0125) { const { g } = P; P.cut(p, col, w); if (name === 'plain') return; g.save(); g.beginPath(); for (const [x, z] of p) g.lineTo(x, z); g.closePath(); g.clip(); PATTERNS[name](g, ink, P); g.restore(); P.line(p, w, INK, true); }
+export function cloth(P, p, col, name, ink, w = .0125) { const { g } = P; P.cut(p, col, w); if (name === 'plain') return; g.save(); g.beginPath(); for (const [x, z] of p) g.lineTo(x, z); g.closePath(); g.clip(); PATTERNS[name](g, ink, P); g.restore(); P.line(p, w, INK, true); }
 
 // ---- the head ---- its middle at 0, 0; one unit is half its width or height. f: 1 looks to the right of the picture, -1 to the left. face: 0 calm, 1 laughing, 2 with closed eyes
-function head(P, x, z, f, who, face3, skin, roll) {
+export function head(P, x, z, f, who, face3, skin, roll) {
   const glad = face3 === 1, shut = face3 > 0;
   const A = .112, B = .148, at = ([a, b]) => [x + f * a * A, z + b * B], C = (p, closed = true) => curve(p.map(at), closed, 5), line = (p, w, col = INK) => P.line(C(p, false), w, col), man = isMan(who), old = who.startsWith('old'), hair = old ? GREY : HAIR, comb = old ? '#6f6d78' : '#59536a';
   const face = C([[.60, .56], [.66, .22], [.75, -.06], [.64, -.46], [.30, -.93], [-.14, -.90], [-.60, -.50], [-.82, -.05], [-.84, .50], [-.46, .96], [.18, 1.0]]), woman = !man && who !== 'child' && who !== 'scarf';

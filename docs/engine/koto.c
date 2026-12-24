@@ -41,8 +41,8 @@ IMPORT(exp) double k_exp(double); IMPORT(cos) double k_cos(double); IMPORT(sin) 
 #define T_MU 0.00105
 #define T_DIAM 0.0011
 #define T_E 10e9
-#define G_LENGTH 1.82
-#define G_WIDTH 0.25
+#define G_LENGTH 1.84
+#define G_WIDTH 0.246
 #define G_HEADX 0.09
 #define G_TOTAL 1.50
 #define G_PITCH 0.0175
@@ -141,7 +141,7 @@ static double beam(int32_t m, double u) {
 }
 static double shapeAt(Koto *k, int32_t j, double x, double y) {
   double u = mn_(1, mx_(0, x / G_LENGTH)), v = mn_(1, mx_(0, y / G_WIDTH + 0.5));
-  if (k->misAir[j]) return 2 * k_sin(PI * u) * k_sin(PI * v);
+  if (k->misAir[j]) return 2 * k_sin(PI * k->mm[j] * u) * k_sin(PI * v);
   return beam(k->mm[j], u) * beam(k->mn[j], v);
 }
 static void portShape(Koto *k, int32_t j, int32_t s, double L) {      // how strongly mode j moves the notch of bridge s, up-down and sideways
@@ -283,17 +283,20 @@ void koto_set(Koto *k, const KotoParams *p) {
 void koto_fill_sketch(Koto *k, int32_t count) {
   int64_t seed = 20261218;
 #define RND() ((double)(seed = (seed * 48271) % 2147483647) / 2147483647)
-  int32_t n = count - 8 > 0 ? count - 8 : 0; double step = 3600.0 / (n > 1 ? n : 1);
+  enum { KNOWN = 15 };                                                          // as NAMED in koto-model.js
+  int32_t n = count - KNOWN > 0 ? count - KNOWN : 0; double step = 3600.0 / (n > 1 ? n : 1);
   for (int32_t j = 0; j < count && j < k->Kmax; j++) { k->mtab[j] = 0; k->misAir[j] = 0; }
 #define NAMED(j, f_, mass_, air_, m_, n_, rad_) { k->mf[j] = f_; k->mmass[j] = mass_; k->misAir[j] = air_; k->mm[j] = m_; k->mn[j] = n_; k->mrad[j] = rad_; }
-  NAMED(0, 85, 3.0, 1, 0, 0, 1.0) NAMED(1, 100, 6.6, 0, 2, 0, 0.8) NAMED(2, 132, 6.6, 0, 5, 0, 0.5) NAMED(3, 181, 6.6, 0, 6, 0, 0.6)
-  NAMED(4, 211, 6.6, 0, 3, 1, 0.4) NAMED(5, 365, 4.5, 0, 4, 2, 0.8) NAMED(6, 405, 3.5, 0, 0, 2, 1.0) NAMED(7, 451, 3.5, 0, 3, 2, 0.9)
+  NAMED(0, 85, 3.0, 1, 1, 0, 1.0) NAMED(1, 100, 6.6, 0, 2, 0, 0.8) NAMED(2, 157, 3.0, 1, 2, 0, 0.6) NAMED(3, 184, 6.6, 0, 1, 1, 0.4)
+  NAMED(4, 202, 6.6, 0, 3, 0, 0.6) NAMED(5, 259, 6.6, 0, 4, 0, 0.5) NAMED(6, 268, 6.6, 0, 2, 1, 0.4) NAMED(7, 286, 6.6, 0, 2, 1, 0.4)
+  NAMED(8, 304, 6.6, 0, 4, 0, 0.6) NAMED(9, 352, 6.6, 0, 3, 1, 0.4) NAMED(10, 362, 4.5, 0, 0, 2, 0.8) NAMED(11, 398, 4.5, 0, 3, 0, 0.8)
+  NAMED(12, 411, 4.5, 0, 5, 0, 0.8) NAMED(13, 444, 4.5, 0, 4, 1, 0.6) NAMED(14, 492, 4.5, 0, 4, 0, 0.9)
 #undef NAMED
   for (int32_t i = 0; i < n; i++) {
-    int32_t j = 8 + i; double f = 500 + (i + 0.2 + 0.6 * RND()) * step; k->mf[j] = f; k->mmass[j] = 4; k->misAir[j] = 0;
+    int32_t j = KNOWN + i; double f = 500 + (i + 0.2 + 0.6 * RND()) * step; k->mf[j] = f; k->mmass[j] = 4; k->misAir[j] = 0;
     k->mm[j] = 2 + (int32_t)k_floor(RND() * 4 + f / 450); k->mn[j] = (int32_t)k_floor(RND() * 4); k->mrad[j] = 0.5 + 0.7 * RND();
   }
-  for (int32_t j = 0; j < 8 + n; j++) {
+  for (int32_t j = 0; j < KNOWN + n; j++) {
     double f = k->mf[j]; k->mQ[j] = k->misAir[j] ? 20 : f < 100 ? 15 : f < 500 ? 30 : 40;
     double s = RND() < 0.5 ? -1 : 1, spread = mn_(1, f / 1500) * (RND() - 0.5) * 1.2, hyp = k_sqrt(1 + (700 / f) * (700 / f));
     k->mrad[j] *= 1 / hyp; k->mradL[j] = k->mrad[j] * (f < 300 ? 1 : s) * (1 + spread); k->mradR[j] = k->mrad[j] * (f < 300 ? 1 : s) * (1 - spread);

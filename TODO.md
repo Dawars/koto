@@ -47,6 +47,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
 - [x] Only really quick notes are glissandi (at most 0.32 s apart); slow eighths, as in Kōjō no Tsuki and Sakura, are taps again. The grace notes of 織姫's Sakura (1-2-3-4, 2-3-4-5) are slides now
 - [x] A slide goes one way only. Where the direction changes, the ribbon ends and the next note or slide needs a new touch
+- [x] Start screen and "Play together" on a phone tidied up: one card and eight tiles, the songs and the room's settings on pages of their own, one red button each
+- [ ] Try the new start screen and room on a real phone: does everything fit above the browser's bars, and is "All songs" found?
 - [x] Without an orange ribbon, a finger that slides onto a string sounds it but does not catch the blossom there
 - [ ] Is 0.32 s the right limit? Just above it lie Mushi no Koe (0.34 s), Furusato (0.36 s), Usagi (0.42 s) and Edo Lullaby (0.43 s), now taps
 - [ ] Try on a phone: is a short slide of two or three strings easy to hit, and does the finger stay down into the next note? A glissando into a tremolo: tried in the browser in the solo Sakura of the test levels, where it comes twice (2 to 12, then 13, and 10-11-12, then 13); no song of the game itself has one yet
@@ -85,7 +87,11 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] A bridge can fall while tuning, from the fourth scale on: only after two hard knocks into the neighbour, and one tap stands it up where it was. Never in songs (plan, section 4)
 - [ ] Player feedback: Japanese figures that cheer along as the run grows, like in Taiko no Tatsujin, with clouds (plan, section 6). The petal storm is built, with its test scenes "Long runs"; it still has to be tried on a phone
 - [x] "Play together": replace the 3D people in the audience, who looked too much like the figures of a well-known game maker. They are now flat figures in the manner of woodblock prints (`docs/together-crowd.js`)
+- [ ] "Play together", one player alone: while they tune, the bridges on the big screen move in jerks, and the glow of the frequencies on the wood seems to flash with every update from the phone (seen by the author, 2026-12-23; cause not confirmed). Where to look: the phone sends a bridge's place at most every 50 ms (`TICK` in `together-solo.js`), and the big screen puts it there at once (`strung` in `together.js`), with nothing in between. Every such step also has the koto drawn anew (`A.lengths` in `game-stage.js`, `lengths` in `body-view.js`) and for 350 ms in the coarser resolution for movement (`slidAt`), so the glow may change its look each time. Since this was seen, the big screen's glow comes from `glow-bake.js`: look again first whether it still flashes. To try: let the bridges glide to their new places between two updates, on every picture, and keep resolution and glow steady while they move
 - [ ] The small cheering friends behind the koto (`docs/cheers.js`; no longer on the big screen of "Play together", but on the phones and when playing alone): check whether they too look like the figures of a well-known game maker
+- [ ] "Play together", while one player is on the big screen alone (solo): whoever opens the room's link then can play along on their own phone. They first get the page of the joined room with its settings, as now, and press Start. That drops them into the same song at the position where the player on the big screen is. It stays on their phone only: without sound, and not shown on the big screen
+- [ ] Idea, "Play together" with paid content (no payments, paid songs or bar trial exist yet): what one has bought, the whole room can play. If the bar or at least one player in the room has bought a song or other paid content, everybody there can play it for as long as the buyer is in the room. So a bar whose trial has run out can still play the songs its guests have bought
+  - Open: what happens when the buyer leaves or loses the connection in the middle of a song (finish the song?), and how a phone proves a purchase to the room, as the big screen is the host and there is no server of ours
 - [ ] Special sounds in certain songs at their points of highest tension, for example a roar (plan, section 6)
 - [ ] A gust along a slide that was played well, and a gust that blows the clouds away after a song with 85% in bloom (plan, section 6)
 - [ ] Petal colours with one meaning each, while playing and in the flower after a song (plan, section 6)
@@ -116,6 +122,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] One shared style file. The lab, player, 3D body and room pages still look like a different product than the game. The look to bring them to is written down in `docs/STYLE.md`
 
 **Graphics**
+- [ ] When an iPhone takes back its graphics memory during a song (tried in the simulator on 24 December 2026 by ending WebKit's graphics process), the sky, the petals and the string labels are gone and the koto can turn black, until the page is loaded again. No event tells the page. Notice it and paint the kept pictures and the koto again
 - [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
 - [ ] Scenery with more depth, and a scene per season
 - [ ] Better petals, hit effects and end of song

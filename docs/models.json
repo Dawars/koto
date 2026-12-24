@@ -1,0 +1,245 @@
+{
+ "about": "Versions of the koto models and what was computed with which. Kept by tools/models.mjs; README, \"Versions of the models\".",
+ "inUse": {
+  "body": "body-4",
+  "simple": "simple-2",
+  "settings": "settings-1",
+  "sound": "sound-2",
+  "knock": "knock-2"
+ },
+ "versions": {
+  "body-1": {
+   "date": "2026-12-19",
+   "about": "First 3D koto: both soundholes in the wrong place, bars that closed half of the inside. Commit a52d362.",
+   "is": {
+    "files": {
+     "body-mesh.bin": "f86192ef4b21"
+    }
+   }
+  },
+  "body-2": {
+   "date": "2026-12-20",
+   "about": "Soundholes, bars and outline after photos of a real koto. Older wood values (7.3 GPa along the grain). Bending 99 Hz, twisting 193 Hz; a real koto, measured: 100 and 190-195 Hz.",
+   "is": {
+    "solver": "0742fcb68be4",
+    "files": {
+     "body-mesh.bin": "d8de25d661e2",
+     "body-stand.bin": "f8fd517d37be",
+     "body-stage.bin": "421dab2c00fe",
+     "body-desk.bin": "7a494a025f33"
+    }
+   }
+  },
+  "body-3": {
+   "date": "2026-12-24",
+   "about": "Test only, not on the website: the shape of body-2 with wood as measured on 13 American boards, not on a koto (Coaldrake 2020; 5.6 GPa along the grain). Bending 87 Hz, twisting 147 Hz: further from a real koto than body-2. Compute it: body_fem/versions.py.",
+   "test": true
+  },
+  "simple-1": {
+   "date": "2026-12-19",
+   "about": "Eight tones, six of them of loose top and back plates (Ando), not of a koto.",
+   "is": {
+    "tones": "cc9a6e98ac58"
+   }
+  },
+  "simple-2": {
+   "date": "2026-12-24",
+   "about": "Fifteen tones of a whole koto (Coaldrake 2020), shapes after body-2.",
+   "is": {
+    "tones": "9bf6c6b6bae5"
+   }
+  },
+  "settings-1": {
+   "date": "2026-12-19",
+   "about": "Strings, pluck and losses fitted to four recordings.",
+   "is": {
+    "values": {
+     "tanDelta": 0.00767,
+     "stringLoss": 0.000251,
+     "pluckPos": 0.0115,
+     "pluckAngle": 71.9,
+     "release": 0.464,
+     "mobility": 0.681,
+     "jointLoss": 0.0297,
+     "scrape": 0.00553,
+     "hiss": 7.04,
+     "footStiff": 10500000,
+     "bridgeQ": 0.723
+    }
+   }
+  },
+  "sound-1": {
+   "date": "2026-12-24",
+   "about": "The koto as published in December 2026.",
+   "with": {
+    "body": "body-2",
+    "settings": "settings-1"
+   },
+   "is": {
+    "heard": [
+     [1.58, 1.82, 3.44, 3.26, -1.46, 3.75, 3.65, 4.33, 3.08, -2.29, 1.71, 1.22, 0.83, -2.11, -8.63],
+     [6.97, 6.58, 6.05, 3.72, -1.72, 8.64, 8.19, 7.34, 4.14, -2.1, 5.74, 5.2, 3.93, -0.31, -7.57],
+     [-4.16, -1.87, 1.41, 0.86, -4, -10.85, -8.43, -4.81, -4.66, -9.15, -22.63, -20.27, -16.97, -17.69, -23.35]
+    ]
+   }
+  },
+  "knock-1": {
+   "date": "2026-12-24",
+   "about": "Falling bridge and knock on the wood, as published in December 2026.",
+   "with": {
+    "body": "body-2",
+    "settings": "settings-1"
+   },
+   "is": {
+    "heard": [
+     [25.45, 21.3, 18.92, 13.69, 6.21, 19.12, 6.23, 4.93, 4.49, 1.75, 10.84, 5.16, 3.17, -0.96, -6.71],
+     [-12.6, -13.54, -14.57, -16.24, -19.36, -12.81, -13.81, -15.31, -18.94, -24.25, -14.34, -15.45, -17.24, -22.1, -29.58]
+    ]
+   }
+  },
+  "sound-2": {
+   "date": "2026-12-24",
+   "about": "The koto with the shape of body-4, December 2026.",
+   "with": {
+    "body": "body-2",
+    "settings": "settings-1"
+   },
+   "is": {
+    "heard": [
+     [1.04, 1.24, 3.01, 3.02, -1.61, 3.18, 3.03, 3.87, 2.79, -2.49, 1.28, 0.68, 0.3, -2.68, -9.22],
+     [1.78, 2.01, 3.25, 2.72, -2.07, 2.94, 3, 3.64, 2.25, -3.12, -0.23, -0.49, -0.85, -3.74, -10.17],
+     [-2.01, 0.22, 3.34, 2.22, -3.51, -2.47, -0.16, 2.91, 1.53, -4.82, -13.09, -10.77, -7.56, -8.53, -14.46]
+    ]
+   }
+  },
+  "knock-2": {
+   "date": "2026-12-24",
+   "about": "The koto with the shape of body-4, December 2026.",
+   "with": {
+    "body": "body-2",
+    "settings": "settings-1"
+   },
+   "is": {
+    "heard": [
+     [26.38, 22.96, 20.31, 14.87, 7.17, 18.11, 8.04, 6.4, 4.49, 1.29, 8.11, -0.15, -1.85, -4.67, -9.66],
+     [-11.58, -13.18, -14.61, -16.69, -19.68, -11.51, -13.43, -15.38, -19.28, -24.59, -12.77, -14.81, -16.99, -22.09, -29.73]
+    ]
+   }
+  },
+  "body-4": {
+   "date": "2026-12-24",
+   "about": "The shape of one real koto, Kimi Coaldrake's of 1981, measured in the CT pictures of her 2020 paper (CC BY): thickness of the shell along its length, height, bars, places of the holes, and the closed chamber at the player's end. Wood as in body-2, losses across the grain as in her table I. Hanging free: air 88 and 168, bending 96, twisting 192 Hz; her koto was measured at 83-88, 162-169, 100-102 and 190-195. Better on the recordings without any fitting: 9.68 and 9.71 instead of 9.89 and 10.07.",
+   "is": {
+    "solver": "fcf785645e17",
+    "files": {
+     "body-mesh.bin": "2116c80f6951",
+     "body-stand.bin": "dc3bb2de762a",
+     "body-stage.bin": "d1daeaef8a81",
+     "body-desk.bin": "fe4f56849b23"
+    }
+   }
+  }
+ },
+ "made": {
+  "settings": {
+   "with": {
+    "body": "body-1"
+   },
+   "is": "ce54726243b6",
+   "known": "fitted on body-1. On body-4 those that depend on the body were fitted again (jointLoss, mobility, footStiff, bridgeQ): 9.68 became 9.59 on the fitted recordings, but on the held-out ones it stayed at 9.71, so the old ones are as good."
+  },
+  "kotos.json, settings": {
+   "with": {
+    "body": "body-1"
+   },
+   "is": "1f8250faf596",
+   "known": "the single kotos were fitted on body-1 as well; only for the chooser in the lab and the player."
+  },
+  "kotos.json, loudness": {
+   "with": {
+    "sound": "sound-2"
+   },
+   "is": "60305ccce49b"
+  },
+  "body-motion.bin": {
+   "with": {
+    "body": "body-4"
+   },
+   "is": "d44f9170c731"
+  },
+  "mesh-view.bin": {
+   "with": {
+    "body": "body-4"
+   },
+   "files": {
+    "body-motion.bin": "d44f9170c731"
+   },
+   "is": "8ec91f1224fd"
+  },
+  "body-glow.bin.gz": {
+   "with": {
+    "body": "body-4"
+   },
+   "files": {
+    "body-motion.bin": "d44f9170c731"
+   },
+   "is": "e15409c40e14"
+  },
+  "notes.mp3": {
+   "with": {
+    "sound": "sound-2"
+   },
+   "files": {
+    "notes-map.json": "ba3670fe0ae7"
+   },
+   "is": "c214c271d0a6"
+  },
+  "fall.mp3": {
+   "with": {
+    "sound": "sound-2",
+    "knock": "knock-2"
+   },
+   "is": "83b02f6ba38f"
+  },
+  "glow.png": {
+   "with": {
+    "sound": "sound-2"
+   },
+   "files": {
+    "body-glow.bin.gz": "e15409c40e14",
+    "glow.json": "f2491f14a607"
+   },
+   "is": "95c45bb43f30"
+  },
+  "dynamics.js, LOUD": {
+   "with": {
+    "sound": "sound-2"
+   },
+   "is": "95231df6bdb2"
+  },
+  "koto-partials.js": {
+   "with": {
+    "sound": "sound-2"
+   },
+   "is": "1866bee264fd"
+  },
+  "koto-wasm.js": {
+   "with": {},
+   "files": {
+    "engine/koto.c": "f98bd1658e82",
+    "engine/koto.h": "fdf67a80f6ce",
+    "engine/ji-data.h": "ad81847d07be"
+   },
+   "is": "de43d5aedf61"
+  },
+  "order.json": {
+   "with": {
+    "sound": "sound-2"
+   },
+   "files": {
+    "body-glow.bin.gz": "e15409c40e14"
+   },
+   "is": "2ccc8b6fabc5"
+  }
+ }
+}
