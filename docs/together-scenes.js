@@ -35,9 +35,10 @@ export const PLACES = {
   kaguya: { ...night, like: 'garden', folk: 'tales', rows: 5, gap: .78, wood: brown, edge: [.09, .16, .11], land: [[.085, .15, .085], 'GRASS'], show: 'swarm', drift: 'fireflies', glow: [1, .84, .42], claps: .10, sky: [.18, .26, .30], fog: [.07, .14, .15], air: [.14, .26, .26, .06], low: [.18, .28, .24], lamps: [[-4.6, 6.2, .9, 1.9, 1.5, .7], [4.6, 6.2, .9, 1.9, 1.5, .7]] },
 };
 export const SCENIC = Object.keys(PLACES);
-const up = ([x0, x1, z0, z1], y) => [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], draw = (name, what, size, k) => { const P = sheet(...size, k); VIEWS[name][what](P); return P.print(); };
+const up = ([x0, x1, z0, z1], y) => [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], draw = (name, what, size, k, behind) => { const P = sheet(...size, k); (behind && VIEWS[name].other || VIEWS[name])[what](P); return P.print(); };
 // The three sheets of a place, the farthest first, as together-world.js hangs them. fine: 0 to 1, how many dots. near: how far away the last one stands
-export const sheetsOf = (name, fine, near = 10.6) => [{ c: draw(name, 'far', FAR, 38 * fine), at: up(FAR, 38) }, { c: draw(name, 'mid', MID, 66 * fine), at: up(MID, 20) }, { c: draw(name, 'near', NEAR, 106 * fine), at: up(NEAR, near), sway: ['sakura', 'moon', 'firefly', 'alps', 'coral', 'rain', 'stars', 'dolls', 'carp'].includes(name) ? .0010 : 0 }];
+// behind: seen from the audience, so this stands behind the players: the opposite side of the place, where one is drawn (other in views.js)
+export const sheetsOf = (name, fine, near = 10.6, behind = false) => [{ c: draw(name, 'far', FAR, 38 * fine, behind), at: up(FAR, 38) }, { c: draw(name, 'mid', MID, 66 * fine, behind), at: up(MID, 20) }, { c: draw(name, 'near', NEAR, 106 * fine, behind), at: up(NEAR, near), sway: ['sakura', 'moon', 'firefly', 'alps', 'coral', 'rain', 'stars', 'dolls', 'carp'].includes(name) ? .0010 : 0 }];
 // The boards the kotos lie on, the ground before them and the people on it. From the players' side the ground rises a little from row to row.
 const LOW = -.34, RISE = .12;
 const lightOf = q => Object.fromEntries(['key', 'sky', 'ground', 'fog', 'thick', 'air', 'top', 'low', 'stars', 'lamps'].filter(k => q[k] !== undefined).map(k => [k, q[k]]));
