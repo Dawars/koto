@@ -122,6 +122,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] One shared style file. The lab, player, 3D body and room pages still look like a different product than the game. The look to bring them to is written down in `docs/STYLE.md`
 
 **Graphics**
+- [ ] When an iPhone takes back its graphics memory during a song (tried in the simulator on 24 December 2026 by ending WebKit's graphics process), the sky, the petals and the string labels are gone and the koto can turn black, until the page is loaded again. No event tells the page. Notice it and paint the kept pictures and the koto again
 - [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
 - [ ] Scenery with more depth, and a scene per season
 - [ ] Better petals, hit effects and end of song
