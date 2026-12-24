@@ -16,7 +16,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] "Sakura, storm": one very hard song to show off and film, after the challenge links. First test on a phone whether about 8 blossoms a second can be played (plan, section 7)
 - [ ] More scenes for single songs: boats (Sōran Bushi), train (Tetsudō Shōka), shrine gate (Tōryanse), snow (Ode to Joy). Built: the moon night with lanterns for Usagi, the castle ruin with a vine for Kōjō no Tsuki and the fireflies for Hotaru no Hikari, shown full screen before the song and behind the result (`docs/looks.js`; plan, section 6)
 - [ ] Look at the castle ruin and the moon night on a real phone: are the red crests easy to tell from the green tremolo for colour-blind players, and are the lanterns bright enough?
-- [ ] Glow on the koto body: keep "embers" or switch back to the old colours? On trial since 19 December 2026 (plan, section 6)
 - [ ] Technique seals, the rest: a button "Let the koto do it" in every exercise, for hands or devices that cannot do it, and seals for the three techniques that are not built yet (先 push before the pluck, 低 low notes, 揺 vibrato). Built: round blue seals for the nine techniques of the game, each with a card and its exercise (`docs/techniques.js`)
 - [ ] Try "Play from the numbers" on a phone: can the line be read fast enough, and should the strings lose their labels there? The five petals per song are built
 - [ ] Tuning asks for a new skill with each scale: change four bridges, find the wrong string, tune from string to string, few plucks (plan, section 5). The three stages of help and the gold rim for a scale tuned by ear are built
@@ -116,6 +115,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 
 **Graphics**
 - [ ] When an iPhone takes back its graphics memory during a song (tried in the simulator on 24 December 2026 by ending WebKit's graphics process), the sky, the petals and the string labels are gone and the koto can turn black, until the page is loaded again. No event tells the page. Notice it and paint the kept pictures and the koto again
+- [ ] In the version without WebGPU the glow also lies over the bridges and the painted blossoms, so after a slide across all strings the bridges burn out to plain white (seen on 24 December 2026 with `?light=1`; the same with the "embers" colours before). The glow belongs on the wood only (`rim` in `docs/glow-bake.js`)
 - [ ] Better light and shadow on the wood, bridges and strings, and contact shadows under the bridges
 - [ ] Scenery with more depth, and a scene per season
 - [ ] Better petals, hit effects and end of song

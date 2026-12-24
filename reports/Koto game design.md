@@ -1148,14 +1148,14 @@ Hotaru has blue plain notes, so a pull there would need another look. It has non
 
 | Set | Low to high | Result |
 |---|---|---|
-| **Embers, in the game on trial** | `#c8321e` `#ee5a26` `#ff8a3c` `#ffbe66` `#ffeec4` | The wood itself seems to glow. Fits every scene, and pink notes stand out |
+| Embers, on trial from 19 to 24 December 2026 | `#c8321e` `#ee5a26` `#ff8a3c` `#ffbe66` `#ffeec4` | The wood itself seems to glow. Fits every scene, and pink notes stand out |
 | Rose | `#b3243f` `#e0506e` `#ff8096` `#ffb3b8` `#ffeae4` | Fits Sakura, but pink notes on pink wood stand out less |
 | Peach | `#c8321e` `#ee5a3c` `#ff8a70` `#ffb79a` `#ffeed6` | Between the two |
 | Dusk | `#5a3fc0` `#b8439a` `#f0604e` `#ffa64a` `#ffedb8` | Lively, but very red |
 | Moonlight | blues | Turns the wood grey |
 | Gold | browns and yellows | Hardly visible |
 
-Embers is in the game now, for the live koto and the light version [C]. To switch back, change `GLOWS.embers` to `GLOWS.candy` in `game-stage.js`. In all of the new sets low tones are dark and high tones are light, so the colour says something about the sound, also to colour-blind players.
+**Decided on 24 December 2026 (the user): the old colours stay,** red, orange, pink, violet and pale yellow, because purple and pink also fit the cherry blossoms. They are back in the live koto and in the stored picture for kotos without WebGPU [C]. In all of the new sets low tones are dark and high tones are light, so the colour says something about the sound, also to colour-blind players.
 
 **Earned looks.** Woods and pictures that are free now stay free. New ones are earned by petals: bridge and string colours, picks, a lacquer picture for each scale. There is a small store where petals are spent (below), but no real money, no chance boxes, no countdowns, no notifications. In one class study, badges and a leaderboard lowered motivation over a semester (71 students, [Hanus and Fox, 2015](https://www.smhp.psych.ucla.edu/pdfdocs/gamil.pdf)) [S]. So marks should describe skill and stay optional.
 
@@ -1523,6 +1523,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | Pushes are possible on every string. This replaces "strings 1 to 4 can't be pushed" of 21 December. Later the border between the hands starts further right at the top, to leave room for it (section 4) |
 | 24 December 2026 | Muting is added only when a song uses it. This settles the question of 21 December |
 | 24 December 2026 | "Clearing sky" is Hirajōshi and shares its seal |
+| 24 December 2026 | The glow on the wood goes back to its old colours. Purple and pink also fit the cherry blossoms. This ends the trial of "embers" |
 | 24 December 2026 | Round 1 is built now, with our own wheel composed for it. The showcase of round 2 is Kōjō no Tsuki |
 | 24 December 2026 | The paths of the map open later, when a region has enough music that belongs there |
 | 24 December 2026 | After the tutorial the game asks about experience with music. Who has it may open the harder versions at once, but still finishes the exercise and the practice piece of every technique |
@@ -1536,7 +1537,5 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 Is the Miyagi route free or paid? My advice: decide when it exists (section 3, "Three routes for later").
 
 From the fifth scale on: should the song sound the way the player tuned it, small mistakes included? My proposal is yes, with "Tune it exactly" in the pause menu.
-
-Does "embers" stay as the glow on the wood, or do we switch back? On trial since 19 December 2026 (section 6).
 
 Do you know a koto teacher or player who could check the technique table and the new Tōryanse version before we build step 8?

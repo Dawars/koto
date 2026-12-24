@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, unlinkSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url'; import { gunzipSync } from 'node:zlib';
 import { KotoEngine, WAVE } from '../koto-engine.js'; import { meshBody, tuningLengths, NS } from '../koto-model.js'; import { analyse } from '../body-worker.js';
 const at = n => fileURLToPath(new URL(`../${n}`, import.meta.url)), raw = n => { const f = readFileSync(at(n)); return f.buffer.slice(f.byteOffset, f.byteOffset + f.byteLength); };
-export const RANGES = [[75, 200], [200, 450], [450, 1000], [1000, 2200], [2200, 5001]], REACH = [.034, .028, .021, .015, .011], GLOW = ['#c8321e', '#ee5a26', '#ff8a3c', '#ffbe66', '#ffeec4'];      // as in body-view.js and game-stage.js
+export const RANGES = [[75, 200], [200, 450], [450, 1000], [1000, 2200], [2200, 5001]], REACH = [.034, .028, .021, .015, .011], GLOW = ['#ff4d3d', '#ffa52e', '#ff7d9c', '#c58bff', '#ffe08a'];      // as in body-view.js and game-stage.js
 export const W = 120, H = 16, LONG = 1.84, WIDE = .125, STEP = 2048 / 48000, KEY = .06;      // a strip: W along the koto, H across; KEY: the moment baked, in seconds after the pluck
 const fs = 48000, VEL = .7, SECONDS = 3, NB = RANGES.length, NW = 4 * NS, NH = WAVE / 2 - 8, edges = [...RANGES.map(r => r[0]), 5001];
 
