@@ -1,7 +1,7 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
-import { SONGS, LEVELS, FLOORS, chart, opening, freeScales, mostOf } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
-// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), one from before the points for playing at the same moment would show fewer (4), and one from before playing alone would take somebody else's piece for the open room (5), and one from before the sound check went would wait for its result (9), and a big screen from before the plucks said where along the string they were would drop them (10).
-export const SPEAKS = 10;
+import { SONGS, CREW, LEVELS, FLOORS, chart, opening, freeScales, mostOf } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
+// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), one from before the points for playing at the same moment would show fewer (4), and one from before playing alone would take somebody else's piece for the open room (5), and one from before the sound check went would wait for its result (9), and a big screen from before the plucks said where along the string they were would drop them (10), and a phone from before the songs that only a room has would not find them (11).
+export const SPEAKS = 11;
 // The koto somebody has made under "Your koto": { wood, art, ji, cord }, names from skins.js. A picture of their own comes apart from it, in pieces of PIECE characters, all together at most PICTURE.
 export const PIECE = 7000, PICTURE = 400000, skinOf = s => { const k = ['wood', 'art', 'ji', 'cord']; return s && typeof s === 'object' && k.every(k => typeof s[k] === 'string' && /^[a-z]{1,16}$/.test(s[k])) ? Object.fromEntries(k.map(k => [k, s[k]])) : null; };
 export const isPicture = s => typeof s === 'string' && s.length <= PICTURE && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
@@ -19,7 +19,7 @@ export const nameOf = s => [...String(s ?? '').normalize('NFC').replace(/\s+/g, 
 // ---- the parts ----
 // A duet has two parts already: koto 1 and koto 2, each with its own tuning. Any other song is shared phrase by phrase: one koto plays the tune of a phrase and the other the notes below it, and with the next phrase they change places. So both have the tune half of the time.
 // Both parts come from one song whose notes have their final times (expression.js, feel.js), so they keep one common map of time.
-export const songOf = id => SONGS.find(p => p.id === id);
+export const songOf = id => SONGS.find(p => p.id === id) ?? CREW.find(p => p.id === id);
 const timed = p => p.played || p.notes.some(n => n.at != null) ? p.notes : (() => { const notes = p.notes.map(n => ({ ...n })); feel([notes], { id: p.id, quarter: p.quarter ?? .9, pitch: n => p.tuning.strings[n.s], floors: FLOORS }); return notes; })();
 const written = n => n.was ?? n.at ?? n.t;
 // Where the kotos change places: with each phrase, and also at the longest wait inside a phrase that lasts more than ALONE seconds and has no notes below its tune, or the other player would sit there for too long.
@@ -32,7 +32,7 @@ export const EASY = .8;
 function easier(p) {
   const starts = p.starts ?? [], notes = p.second.notes.map(n => ({ ...n })); let last = -9, chord = -9;
   for (const n of [...notes].sort((a, b) => written(a) - written(b))) {
-    const t = written(n), S = starts.findLast(s => (s.written ?? s.t) <= t + .07), at = S ? (t - (S.written ?? S.t)) / S.beat : 0, on = Math.abs(at - Math.round(at)) < .05;
+    const t = written(n), S = starts.findLast(s => (s.written ?? s.t) <= t + .07), far = S ? (t - (S.written ?? S.t)) / S.beat : 0, at = S?.bar ? far - S.bar * Math.floor(far / S.bar + 1e-3) : far /* from the start of the bar: seven eighths are no whole number of beats */, on = Math.abs(at - Math.round(at)) < .05;
     if (Math.abs(t - chord) < .03) continue; if (on && t - last >= EASY - .01) { last = chord = t; continue; } if (!n.tech || n.tech === 'plain') n.koto = 'easy';
   } return notes;
 }

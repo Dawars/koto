@@ -1,6 +1,6 @@
 # Four new songs that are meant to stick
 
-Written on 24 December 2026. The notes are in `songs.mjs`, the pages to read are `kitsunebi.html`, `tako.html`, `tobi-ishi.html` and `yuki-no-eki.html`. They are not in the game. They were made by calculation and by rule, and nobody has played them on a koto.
+Written on 24 December 2026. The notes are in `../docs/originals.js`, the pages to read are `kitsunebi.html`, `tako.html`, `tobi-ishi.html` and `yuki-no-eki.html`. They are in "Play together" and not in the game for one player. They were made by calculation and by rule, and nobody has played them on a koto.
 
 | Song | Length | Task, in one sentence | Hook | Tuning of koto 1 | With |
 |---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Written on 24 December 2026. The notes are in `songs.mjs`, the pages to read are
 | **Tobi-ishi** 飛び石, stepping stones | 1:47 | Seven steps to a bar, and one stone is missing | D A G A C A, G F G D, stop | D G A C D F G A C D F G A | koto 2, shakuhachi 1.8, shamisen D A D |
 | **Yuki no eki** 雪の駅, the station in the snow | 2:30 | One falling line over four chords that go round | F E D A, E D B♭ A | G A B♭ C D E F A B♭ D E F A | koto 2, shakuhachi 1.8 |
 
-Koto 1 is the player, on three levels. Koto 2 can be a second player or accompaniment. Flute and shamisen only accompany, and each song is written to hold without them.
+Koto 1 and koto 2 are played by people, on three levels; with three to eight players both are doubled. Flute and shamisen only accompany, and each song is written to hold without them.
 
 ## What the rules were
 From the notes on composing in the knowledge base (`composing_step_by_step.md` and the report behind it) and one study of tunes that stick in the head.
@@ -53,7 +53,7 @@ The user liked the songs overall and named five places. What was behind them, an
 
 Rules from this for the next song:
 1. Nobody may stop the pulse except where the song means it.
-2. A change of speed is a curve, never a step (`bend` in `songs.mjs`). `node scores/joins.mjs` lists the speed of every bar, the largest change and the places where nobody plucks.
+2. A change of speed is a curve, never a step (`bend` in `../docs/originals.js`). `node scores/joins.mjs` lists the speed of every bar, the largest change and the places where nobody plucks.
 3. A new part grows out of the one before: its figure begins under the end of the old one.
 4. A player who has begun stays, softer if need be.
 5. A song arrives. The end is written first, and the last chord gets time to ring.
@@ -75,7 +75,7 @@ This is not legal advice.
 
 ## Still open
 - No koto player has tried them. The versions with the new endings have not been heard by anybody yet.
-- In the game expression.js would add its own slowing at the ends of phrases on top of these curves, and that would disturb the pulse. Mark the songs as `expressed`, or let that file leave the time alone.
+- In the game `expression.js` leaves them alone (`expressed`): it would slow down at the ends of phrases on top of these curves and disturb the pulse.
 - **A tick of the flute.** Around 0:51 the user noticed a jump in Kitsunebi and could not find it again. The beat is even there and the mix does nothing unusual. The likely cause is the calculated flute: from D5 to G5 in one breath (50.97 s) one sample stands out by about as much as the tone is high. The same happens, stronger, at 1:46, and in the other songs. The flute also climbs an octave within a second there, to its highest note so far, which is written that way. Left as it is for now, by the user's decision; the cause and a tried fix are in `TODO.md`.
-- "Play together" and the iPhone app do not have the flute and the shamisen yet.
-- In the game they would need words in six languages, a place on the paths, and cards.
+- The iPhone app does not have the flute and the shamisen yet.
+- For the game alone they would need words about each, a place on the paths, and cards.

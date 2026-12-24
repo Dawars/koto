@@ -1,5 +1,5 @@
-// Does a song of songs.mjs flow? The speed of each bar, the largest change from one bar to the next, every place where nobody plucks for clearly longer than a beat, and who plays the last note. node scores/joins.mjs [id]
-globalThis.location ??= { search: '?strict=1' }; const { piece } = await import('../docs/duets.js'), { songs } = await import('./songs.mjs'), only = process.argv[2], written = songs(piece, { steady: true }), played = songs(piece);
+// Does a song of ../docs/originals.js flow? The speed of each bar, the largest change from one bar to the next, every place where nobody plucks for clearly longer than a beat, and who plays the last note. node scores/joins.mjs [id]
+globalThis.location ??= { search: '?strict=1' }; const { piece } = await import('../docs/duets.js'), { originals } = await import('../docs/originals.js'), only = process.argv[2], written = originals(piece, { steady: true }), played = originals(piece);
 const plucks = p => [p.notes, p.second.notes, ...p.band.filter(b => b.kind === 'shamisen').map(b => b.notes)].flat().map(n => n.t);
 written.forEach((q, k) => { const p = played[k]; if (only && p.id !== only) return; const beat = q.starts[0].beat, bars = [];
   q.starts.forEach((s, i) => { const end = q.starts[i + 1]?.t ?? q.seconds - 1.2, n = Math.round((end - s.t) / beat / s.bar), z = p.starts[i + 1]?.t ?? NaN; for (let b = 0; b < n; b++) bars.push({ name: `${s.name} ${b + 1}`, a: s.t + b * s.bar * beat, z: s.t + (b + 1) * s.bar * beat, beats: s.bar }); });

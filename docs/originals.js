@@ -1,9 +1,9 @@
-// Four new songs of our own, made to be remembered: a short figure with a rhythm of its own that comes back often. Not in the game yet.
-// Written as docs/duets.js and docs/band-score.js say. songs.md has the pictures, the rules they were written by and what was thrown away.
-// Nothing here is taken from any song, score or recording. Each song has one task, in one sentence.
-import { prepare } from '../docs/note-events.js';
-// steady: every part at one speed, as the scripts need it that count beats (check.mjs, sheet.mjs, hooks.mjs). Without it the speed bends as written in `pace`.
-export function songs(piece, { steady = false } = {}) {
+// Four songs of our own for "Play together" (CREW in game-core.js): two kotos that people play, and shakuhachi and shamisen that nobody plays (band.js). Made to be remembered: a short figure with a rhythm of its own that comes back often.
+// Written as duets.js and band-score.js say; duets.js loads this file. ../scores/songs.md has the pictures, the rules they were written by and what was thrown away. Nothing here is taken from any song, score or recording. Each song has one task, in one sentence.
+import { TUNE } from './game-core.js'; import { prepare } from './note-events.js';
+// steady: every part at one speed, as the scripts in ../scores need it that count beats. Without it the speed bends as written in `pace`.
+// expressed: expression.js leaves them alone. It would slow down at the end of every phrase, and here the pulse has to go through; the speed they need is in pace.
+export function originals(piece, { steady = false } = {}) {
 // The speed of a song as a curve. The song is written at its fastest speed, and pace says for a part where in it (in beats) which speed is reached: { lights: [[0, 112], [28, 112], [32, 94]] }. Between two points it changes evenly; a part that is not named goes on as the one before ended. So nothing can come closer together than the check has seen.
 // swell: [part, beat] or [part, beat, mark]: from there the loudness of the kotos moves evenly to the next mark.
 function bend(p, pace, swell = []) {
@@ -13,9 +13,9 @@ function bend(p, pace, swell = []) {
   const points = p.starts.flatMap(q => (pace[q.name] ?? []).map(([b, bpm]) => [q.t + b * q.beat, bpm])), own = 60 / p.starts[0].beat, bpm = t => { const i = points.findLastIndex(q => q[0] <= t + 1e-9); if (i < 0) return points[0][1]; const [a, x] = points[i], [z, y] = points[i + 1] ?? [a, x]; return z > a ? x + (y - x) * (t - a) / (z - a) : x; };
   const step = .01, W = [0]; for (let i = 0; i < Math.ceil((p.seconds + 3) / step); i++) W.push(W[i] + step * own / bpm((i + .5) * step)); const w = t => { if (t <= 0) return t; const x = t / step, i = Math.min(W.length - 2, Math.floor(x)); return W[i] + (x - i) * (W[i + 1] - W[i]); };
   for (const q of p.starts) q.from = w(q.t); if (steady) return p;      // from: when the part begins as it is played
-  const move = n => { const t0 = n.t, t1 = w(t0); if (n.len) n.len = w(t0 + n.len) - t1; if (n.busy) n.busy = w(t0 + n.busy) - t1; if (n.curve?.length) n.curve = n.curve.map(([d, v]) => [w(t0 + d) - t1, v]); n.t = t1; };
+  const move = n => { const t0 = n.t, t1 = w(t0); if (n.len) n.len = w(t0 + n.len) - t1; if (n.busy) n.busy = w(t0 + n.busy) - t1; if (n.curve?.length) n.curve = n.curve.map(([d, v]) => [w(t0 + d) - t1, v]); n.t = t1; n.was ??= t0; };      // was, and written below: the time before the speed was bent, as expression.js keeps it; by them the beats are found (easier in together-core.js)
   p.notes.forEach(move); p.second.notes.forEach(move); prepare(p.second); for (const b of p.band ?? []) b.notes.forEach(move);
-  p.starts.forEach((q, i) => { const end = p.starts[i + 1]?.t ?? p.seconds - 1.2, beats = (end - q.t) / q.beat; q.until = w(end); q.beats = beats; }); p.starts.forEach(q => { q.t = w(q.t); q.beat = (q.until - q.t) / q.beats; delete q.until; delete q.beats; });
+  for (const q of p.starts) { q.written = q.t; q.t = w(q.t); } TUNE[p.id] = TUNE[p.id].map(w);
   p.dynamics = p.dynamics.map(([t, ...x]) => [w(t), ...x]); p.seconds = w(p.seconds); return p;
 }
 const flute = (gain, more) => ({ kind: 'shakuhachi', gain, ...more }), sangen = gain => ({ kind: 'shamisen', tuning: [50, 57, 62], gain });
@@ -36,7 +36,7 @@ const f1 = 'D3! .5,A3_ .5,r .5,D3! .5,A3_ .5,D4_ .5,A3! .5,G3_ .5', f2 = 'D3! .5
 const FOX_TWO = [f1, f2, f1, f4, f5, f6, f1, f8], LIGHTS_TWO = ['G3! .5,D4_ .5,G4_ .5,A3! .5,D4_ .5,G4_ .5,A3! .5,E4_ .5', 'D3! .5,A3_ .5,D4_ .5,G3! .5,D4_ .5,A3_ .5,D3! .5,A3_ .5', 'G3! .5,D4_ .5,G4_ .5,G3! .5,A3_ .5,D4_ .5,G3! .5,D4_ .5', 'G3! .5,D4_ .5,G4_ .5,D3! .5,G3_ .5,D4_ .5,D3! .5,A3_ .5', 'G3! .5,D4_ .5,G4_ .5,A3! .5,D4_ .5,G4_ .5,A3! .5,D4_ .5', 'G3! .5,D4_ .5,G4_ .5,A3! .5,D4_ .5,A3_ .5,D3! .5,A3_ .5'];
 const skip = b => b.split(',').map((x, i) => i === 5 ? `${x.replace(/ \.5$/, ' .25')},${x.replace(/!?_? \.5$/, '_ .25')}` : x).join(',');      // the note before the stroke on 4 twice as quick, down and up: at the same place in every bar of the chorus, and in every first bar of the hook
 const walk = (x, y, z, soft = '') => `${x}${soft || '!'} 1,D4${soft ? 'h_' : 'u'} .5,${y}${soft || '!'} 1,D4${soft ? 'h_' : 'u'} .5,${z}${soft || '!'} .5,${z}u${soft} .5`, WALK = soft => [walk('G3', 'A3', 'A3', soft), walk('D3', 'G3', 'D3', soft), walk('G3', 'G3', 'G3', soft), walk('G3', 'D3', 'D3', soft), walk('G3', 'A3', 'A3', soft), walk('G3', 'A3', 'D3', soft)].join('|');
-const FOX = bend(piece({ id: 'kitsunebi', title: 'Kitsunebi', even: true, strings: FOX1, second: FOX2, taste: [1, 0, 15.9], players: [flute(.31), sangen(.72)], sections: [
+const FOX = bend(piece({ id: 'kitsunebi', title: 'Kitsunebi', even: true, expressed: true, strings: FOX1, second: FOX2, taste: [1, 0, 15.9], players: [flute(.31), sangen(.72)], sections: [
   { name: 'field', bpm: 116, mark: 'mf', one: 'r 4|r 4|A4t1 .5,n:A4 .5,r 3|A4t1 .5,n:A4 .5,r 1,>13-1 2', two: `D3_ .5,A3_ .5,r .5,D3_ .5,A3_ .5,D4_ .5,A3_ .5,G3_ .5|${f1}|${f1}|D3! .5,A3_ .5,r .5,D3! .5,r 2`,
     band: ['r 4|A4^_w 3,r 1|r 4|r 4', 'r 4|r 4|r 2,A3h .5,A3h .5,r 1|r 4'] },
   { name: 'foxes', bpm: 116, one: [FOXES(LAND), FOXES_LOW], two: bold(FOX_TWO.join('|')), band: ['r 4|r 4|r 4|r 4|r 4|r 4|r 4|r 4', 'r 4|r 3,A3 .5,A3u .5|r 4|r 3,D4 .5,D4u .5|r 4|r 3,G3 .5,G3u .5|r 4|r 3,D3_ .5,A3h .5'] },
@@ -69,7 +69,7 @@ const THROW_LOW = 'r 1,f:G3_ 1,r .5,f:G3_ .5|r 1,f:B3_ 1,r .5,f:A3_ .5|r 1,f:G3_
 const FLOAT = 'G5 1.5,n:E5 .5,D5t2 1|E5 3|E5 1.5,n:D5 .5,B4t3 1|D5^2~ 3|D5t2 1.5,n:B4 .5,A4 1|B4 1,n:A4 .5,G4w 1.5', FLOAT_LOW = 'n:G4_ 2,r 1|n:G4_ 1,f:G3_ 1,f:G4_ 1|n:E4_ 2,r 1|n:G3_ 1,f:D4_ 1,f:G3_ 1|n:A3_ 2,r 1|f:E4_ 2,f:D4_ 1|r 3|n:A4_ 1,n:D4_ 1,f:A3_ 1';
 const k1 = 'G3! .5,D4_ .5,B3_ .5,D4! .5,G3_ .5,D4_ .5', k2 = 'E3! .5,B3_ .5,E4_ .5,B3! .5,A3_ .5,E4_ .5', k3 = 'G3! .5,D4_ .5,G4_ .5,C4! .5,G3_ .5,D4_ .5', k4 = 'D3! .5,A3_ .5,D4_ .5,D3! .5,A3_ .5,D4_ .5', k7 = 'C4! .5,G4_ .5,E4_ .5,G4! .5,D4_ .5,A3_ .5', k8 = 'D3! .5,G3 .5,D4_ .5,G4! .5,D4_ .5,B3_ .5', K_TWO = [k1, k2, k3, k4, k1, k2, k7, k8].join('|');
 const HIGH_TWO = 'C4! .5,G4_ .5,E4! .5,G4_ .5,G3! .5,E4_ .5|C4! .5,G4_ .5,E4! .5,G4_ .5,C4! .5,G4_ .5|B3! .5,E4_ .5,G4! .5,B3_ .5,E4! .5,G4_ .5|B3! .5,D4_ .5,G4! .5,D4_ .5,B3! .5,D4_ .5|A3! .5,E4_ .5,G4! .5,E4_ .5,A3! .5,E4_ .5|E3! .5,B3_ .5,A3! .5,B3_ .5,G3! .5,B3_ .5|D3! .5,G3_ .5,D4! .5,A3_ .5,G4! .5,D4_ .5|D3! .5,A3_ .5,D4! .5,A3_ .5,D4! .5,A4_ .5';
-const KITE = bend(piece({ id: 'tako', title: 'Tako', even: true, bar: 3, strings: KITE1, second: KITE2, taste: [1, 0, 11.9], players: [flute(.32, { lowest: 64 })], sections: [
+const KITE = bend(piece({ id: 'tako', title: 'Tako', even: true, expressed: true, bar: 3, strings: KITE1, second: KITE2, taste: [1, 0, 11.9], players: [flute(.32, { lowest: 64 })], sections: [
   { name: 'wind', bpm: 120, mark: 'mf', one: 'r 3|r 3|n:D4 .5,D5 2.5|n:D4 .5,D5 1,r 1.5', two: 'r 3|r 3|r 1,A4_ .5,D5_ .5,A4_ .5,D5_ .5|r 1.5,D5_ .5,A4_ .5,D4_ .5', band: ['E5^_< 2,-G5_ 1|-A5w 2.5,r .5|r 3|r 3'] },
   { name: 'throw', bpm: 120, one: [THROW, THROW_LOW], two: K_TWO, band: ['r 3|r 3|r 3|r 1.5,D5_ .5,-E5_ .5,-D5_ .5|r 3|r 3|r 3|r 1,D5_ .5,-E5_ .5,-G5_ 1'] },
   { name: 'climb', bpm: 120, one: [[t1, t7, 'n:G4 .5,G5 1,n:D5 .5,E5 1', t4, t1, t2, t7, t8].join('|'), THROW_LOW.split('|').map((x, i) => i === 1 ? 'r 1,f:G4_ 1,r .5,f:D4_ .5' : i === 2 ? 'r 1,f:B3_ 1,r .5,f:E4_ .5' : x).join('|')],
@@ -96,7 +96,7 @@ const WALK1 = ['D3! 1,G3 1,A3! 1,A3h .5', 'G3! 1,G3 .5,D3! .5,r 1,A3h .5', 'D3! 
 const w1 = 'D3! .5,D3u .5,G3 1,A3! .5,D4h .5,A3 .5', WALK2 = [w1, 'G3! .5,D4h .5,G3 .5,D3! .5,r 1,A3h .5', 'D3! .5,D3u .5,G3 1,A3! .5,A3u .5,D4h .5', 'A3! .5,A3u .5,C4 .5,A3! .5,r 1,C4h .5', 'D3! .5,D3u .5,D4 1,G3! .5,G3u .5,A3 .5', 'G3! .5,G3u .5,A3 1,D3! .5,D3u .5,D4h .5', w1, 'G3! .5,A3 .5,D3 .5,D3! .5,r 1,A3h .5'].join('|');
 const WATER = ['D3! 1,D4h_ 1,A3! 1,D4h_ 1', 'A3! 1,C4h_ 1,A3! 1,C4h_ 1', 'D3! 1,D4h_ 1,G3! 1,D4h_ 1', 'G3! 1,C4h_ 1,G3! 1,C4h_ 1', 'A3! 1,C4h_ 1,A3! 1,C4h_ 1', 'D3! 1,D4h_ 1,A3! 1,D4h_ 1', 'G3! 1,D4h_ 1,G3! 1,C4h_ 1', 'D3! 1,D4h_ 1,D3! .5,D3u .5,A3 .5,A3u .5'].join('|');
 const flow = (a, b, c, d) => `${a}! .25,${b}_ .25,${c}_ .25,${d}_ .25,${c}_ .25,${b}_ .25,${c}_ .25,${d}_ .25`;
-const STONE = bend(piece({ id: 'tobi-ishi', title: 'Tobi-ishi', even: true, bar: 3.5, strings: STONE1, second: STONE2, taste: [1, 0, 13.9], players: [flute(.33), sangen(.7)], sections: [
+const STONE = bend(piece({ id: 'tobi-ishi', title: 'Tobi-ishi', even: true, expressed: true, bar: 3.5, strings: STONE1, second: STONE2, taste: [1, 0, 13.9], players: [flute(.33), sangen(.7)], sections: [
   { name: 'bank', bpm: 124, mark: 'mf', one: ['r 3.5|r 3.5|D4 .5,n:A4 .5,r 2.5|D4 .5,n:A4 .5,r 2.5', 'r 3.5|r 3.5|r 3.5|r 2.5,f:D4_ .5,f:A3_ .5'], two: `D3! .5,A3_ .5,D3! .5,A3_ .5,r 1.5|D3! .5,A3_ .5,D3! .5,A3_ .5,r .5,D5 .5,A4_ .5|${r1}|D3! .5,A3_ .5,D3! .5,A3_ .5,r .5,D5 .5,A4_ .5`, band: ['r 3.5|r 3.5|r 3.5|r 3.5', `r 3.5|D3! .5,D3u .5,A3 .5,D3! .5,r 1,A3h .5|${z1}|D3! .5,D3u .5,A3 .5,D3 .5,r 1,A3h .5`] },
   { name: 'hop', bpm: 124, one: [HOP, HOP_LOW], two: HOP_TWO, band: ['r 3.5|r 3.5|r 3.5|r 3.5|r 3.5|r 3.5|r 3.5|r 3.5', WALK1] },
   { name: 'heron', bpm: 124, one: [[RUN, s2, s3, s4, 'D5 .5,n:D5 .5,F5 .5,n:D5 .5,G5+n:G4 1,n:F5 .5', 'D5 .5,n:C5 .5,A4 .5,n:C5 .5,D5w 1.5', RUN, s8].join('|'), HOP_LOW.replace('n:C4_ 1,r 1.5', 'n:G3_ 1,r 1.5')], two: [r1, r2, r3, r4, 'D3! .5,A3_ .5,D4! .5,A3_ .5,C4! .5,G3_ .5,A3_ .5', 'G3! .5,C4_ .5,F3! .5,A3_ .5,D3! .5,G3_ .5,D4_ .5', r1, r8].join('|'),
@@ -124,7 +124,7 @@ const V1_LOW = 'n:D4_ 1,r 2,f:A3_ 1|n:A#3_ 1,r 1,n:D4_ 1,f:A3_ 1|r 2,n:A#3_ 1,f:
 const v1 = 'D3 1,D4_ .5,A3_ .5,D3 1,A3_ 1|A#3 1,F3_ .5,A3_ .5,A#3 1,F4_ .5,D4_ .5|F3 1,D4_ .5,C4_ .5,A#3 1,F3 .5,C4_ .5|A3 .5,E4_ .5,A4_ .5,C5_ .5,E5_ 1,C5_ .5,A4_ .5', v2 = 'G3 1,D4_ .5,G3_ .5,D3 1,F3 .5,A3_ .5|A3 1,F3_ 1,D3 .5,A3_ .5,F4_ .5,A3_ .5|A#3 1,F3_ .5,D4_ .5,G3 1,F3 .5,A3_ .5|A3 .5,C4_ .5,E4_ .5,A4_ .5,C5_ .5,E5_ .5,r 1';
 const m1 = 'A#3! .5,F4_ .5,D4_ .5,A4_ .5,A#3! .5,F4_ .5,D4_ .5,F4_ .5', m2 = 'C4! .5,E4_ .5,C5_ .5,A3_ .5,G3! .5,C4_ .5,E4_ .5,C4_ .5', m3 = 'A3! .5,D4_ .5,E4_ .5,C4_ .5,E4! .5,A4_ .5,D4_ .5,C4_ .5', m4 = 'D3! .5,A3_ .5,D4_ .5,F4_ .5,A4_ .5,D5_ .5,E5_ .5,D5_ .5', m6 = 'C4! .5,E4_ .5,C5_ .5,A3_ .5,C4! .5,A3_ .5,C4_ .5,E4_ .5', m7 = 'G3! .5,D4_ .5,A#3_ .5,A3_ .5,G3! .5,D4_ .5,A3! .5,E4_ .5', m8 = 'D3! .5,A3_ .5,D4_ .5,F4_ .5,A4_ .5,F4_ .5,D4_ .5,A3_ .5', LAMP_TWO = [m1, m2, m3, m4, m1, m6, m7, m8].join('|');
 const wheels = (a, b, c = a, d = b) => [[a, b], [c, d]].map(([x, y]) => `${x}! .25,${x}_ .25,${y}_ .5`).join(',');
-const SNOW = bend(piece({ id: 'yuki-no-eki', title: 'Yuki no eki', even: true, strings: SNOW1, second: SNOW2, taste: [2, 0, 11.9], players: [flute(.36)], sections: [
+const SNOW = bend(piece({ id: 'yuki-no-eki', title: 'Yuki no eki', even: true, expressed: true, strings: SNOW1, second: SNOW2, taste: [2, 0, 11.9], players: [flute(.36)], sections: [
   { name: 'platform', bpm: 84, mark: 'mp', one: ['F5 1.5,n:E5 .5,D5t2 .5,A4^1~ 1.5|E5 1.5,n:D5 .5,A#4 .5,A4w 1.5|r 4|r 1,>13-1 2,r 1', 'r 4|r 4|r 2,n:A4° 2|r 4'], two: 'r 3,F4_ .5,D4_ .5|r 3,E4_ .5,C4_ .5|D3 1,A3_ 1,D4_ 1,A3_ 1|D3 1,D4_ .5,A3_ .5,D3 1,A3_ 1', band: ['r 4|r 4|r 1,D5_ 1.5,-F5_ 1.5|-F5_> 2,r 2'] },
   { name: 'footprints', bpm: 84, mark: 'mp', one: [`${V1}|${V2}`, `${V1_LOW}|${V2_LOW}`], two: `${v1}|${v2}`, band: ['r 4|r 4|r 4|r 4|r 4|r 2,F5_ 1.5,-E5_ .5|-D5_ 2,r 2|r 1,A4 .5,-D5 .5,-E5 1.5,r .5'] },
   { name: 'lamp', bpm: 84, mark: 'mf', one: [['A#3/F4/' + c1, ...LAMP.slice(1)].join('|'), LAMP_LOW], two: LAMP_TWO, band: ['D5 3,r 1|C5 3,r 1|r 4|r 1.5,A5 .5,-F5 .5,-D5 1.5|D5 3,r 1|C5 3,r 1|D5 3,-C5 1|-F5w 3,r 1'] },

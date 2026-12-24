@@ -34,7 +34,9 @@ export const SKINS = { wood: WOODS, ji: BRIDGES, cord: CORDS };      // and art:
 // A bridge too much like the wood, such as black on black lacquer, is lightened until it stands out: tuning needs to see it.
 export const light = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2], apart = (a, b) => (Math.max(light(a), light(b)) + .05) / (Math.min(light(a), light(b)) + .05);
 const clear = (ji, wood) => { let out = ji; for (let k = .02; apart(out, wood) < 2 && k < 1; k += .02) out = ji.map((v, i) => i < 3 ? v + (IVORY[i] - v) * k : v); return out; };
-export const lookOf = c => ({ ...WOODS[c.wood] ?? WOODS.flat, ji: clear((BRIDGES[c.ji] ?? BRIDGES.white).rgb, (WOODS[c.wood] ?? WOODS.flat).rgb), cord: (CORDS[c.cord] ?? CORDS.cream).rgb, over: WOODS[c.wood]?.board ? BOARD.x : ART.x, cloth: PICTURES[c.art]?.cloth ? WOODS[c.wood]?.board ? ART.x[1] : 1 : 0 });      // over: where the picture lies. cloth: how far from the right end it is cloth, in metres, or 0
+// tint: on the big screen of "Play together" the cloth at the head and the picture on the right end are in the colour of the player, { main, light, deep } as in together-stages.js, so everybody finds their koto. tail: the colour of that cloth, linear.
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), between = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+export const lookOf = (c, tint) => ({ ...tint ? { tail: between(rgbOf(tint.deep), rgbOf(tint.main), .75).map(v => (v / 255) ** 2.2) } : {}, ...WOODS[c.wood] ?? WOODS.flat, ji: clear((BRIDGES[c.ji] ?? BRIDGES.white).rgb, (WOODS[c.wood] ?? WOODS.flat).rgb), cord: (CORDS[c.cord] ?? CORDS.cream).rgb, over: WOODS[c.wood]?.board ? BOARD.x : ART.x, cloth: PICTURES[c.art]?.cloth ? WOODS[c.wood]?.board ? ART.x[1] : 1 : 0 });      // over: where the picture lies. cloth: how far from the right end it is cloth, in metres, or 0
 const GOLD = ['#f7dc96', '#d9a441', '#a8701f'], TAU = 2 * Math.PI, { W, H } = ART;
 const rand = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 const gold = (c, y0 = 0, y1 = H) => { const g = c.createLinearGradient(0, y0, W, y1); g.addColorStop(0, GOLD[0]); g.addColorStop(.5, GOLD[1]); g.addColorStop(1, GOLD[0]); return g; };
@@ -142,8 +144,14 @@ export function drawArt(id, own) {
 }
 // The picture for the 3D view: the one on the right end, or with a wood that has a board the whole koto, with that one in its place. null: nothing to show. The flowers are fetched when they are first needed: until then the lacquer is plain, and `came` is called when they are there.
 let makie = null, coming = null; const flowers = came => { if (makie) return true; (coming ??= import('./makie.js').then(m => { makie = m; }, () => { coming = null; })).then(() => { if (makie) came?.(); }); return false; };
-export function coverOf(choice, own, came) {
-  const end = !choice.art || choice.art === 'none' ? null : drawArt(choice.art, own); if (!WOODS[choice.wood]?.board) return end;
+// The picture in the colours of one player: what is dark in it becomes the deep one, what is light the light one, and where the wood would show through lies cloth in the player's colour. So the pattern stays and can be told at a glance from the next koto. A photo of the player's own keeps its colours and gets a frame.
+function inColour(id, own, { main, light, deep }) {
+  const s = drawArt(id, own), c = s.getContext('2d', { willReadFrequently: true }), M = rgbOf(main), L = rgbOf(light), D = between(rgbOf(deep), M, .3); if (id === 'own' && own) { c.lineWidth = 60; c.strokeStyle = main; c.strokeRect(0, 0, W, H); c.lineWidth = 5; c.strokeStyle = light; c.strokeRect(33, 33, W - 66, H - 66); return s; }
+  const p = c.getImageData(0, 0, W, H), a = p.data, open = seen(a, W, H) !== null, tone = l => open && l < .4 ? .3 * l : l;      /* open: on wood; there a red leaf would be as dark as the cloth and get lost, so it becomes darker */ for (let i = 0; i < a.length; i += 4) { const o = a[i + 3] / 255, y = tone((.2126 * a[i] + .7152 * a[i + 1] + .0722 * a[i + 2]) / 255) * o + .36 * (1 - o), k = y < .45 ? y / .45 : Math.min(1, (y - .45) / .4); for (let j = 0; j < 3; j++) a[i + j] = y < .45 ? D[j] + (M[j] - D[j]) * k : M[j] + (L[j] - M[j]) * k; a[i + 3] = 255; }
+  c.putImageData(p, 0, 0); if (!PICTURES[id]?.draw) hem(c, deep, light); return s;
+}
+export function coverOf(choice, own, came, tint) {
+  const end = tint ? inColour(choice.art, own, tint) : !choice.art || choice.art === 'none' ? null : drawArt(choice.art, own); if (!WOODS[choice.wood]?.board) return end;
   const s = Object.assign(document.createElement('canvas'), { width: BOARD.W, height: BOARD.H }), c = s.getContext('2d'), x = BOARD.W * (1 - ART.x[1] / BOARD.x[1]); if (flowers(came)) makie.paint(c, BOARD.W, BOARD.H); if (end) { c.clearRect(x, 0, BOARD.W, BOARD.H); c.imageSmoothingQuality = 'high'; c.drawImage(end, x, 0, BOARD.W - x, BOARD.H); } return s;
 }
 // The auto tuner: a bridge under its string that slides to and fro. tile: in colour on wood, for the store; otherwise in the colour of the words beside it.

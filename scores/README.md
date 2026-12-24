@@ -25,7 +25,7 @@ Three songs of the game for koto 1 (the player), koto 2 (a second player, or the
 `node scores/band.mjs edo-ensemble out.wav` plays one into a file, `only=koto1,koto2` leaves players out, and `loud` says how loud each player is in each part.
 
 ## Four new songs
-Our own from the first note, made to be remembered: `kitsunebi`, `tako`, `tobi-ishi`, `yuki-no-eki`. Not in the game. The notes are in `songs.mjs`; `songs.md` has the pictures, the rules and how they were checked for likeness to other pieces. They are played by `band.mjs`, checked by `check.mjs` and printed by `sheet.mjs` like the others. `hooks.mjs` counts how often each hook comes back, `alike.mjs` compares the tunes with the pieces that are here.
+Our own from the first note, made to be remembered: `kitsunebi`, `tako`, `tobi-ishi`, `yuki-no-eki`. In "Play together" only. The notes are in `../docs/originals.js`; `songs.md` has the pictures, the rules and how they were checked for likeness to other pieces. They are played by `band.mjs`, checked by `check.mjs` and printed by `sheet.mjs` like the others. `hooks.mjs` counts how often each hook comes back, `alike.mjs` compares the tunes with the pieces that are here.
 
 ## Reading, hearing and checking a piece
 - **Read:** `kojo-duo.html`, `kojo-night.html`, `furusato-duo.html`, `ameagari.html`, `wheel.html` and `sakura-duo.html` show both parts bar by bar in string numbers, with koto 1 in three colours for the three levels. `node scores/sheet.mjs kojo-duo` writes the page again after a change.
