@@ -27,6 +27,13 @@ function rope(c, W, H, rnd, buds) {
   for (let i = 0; i < n; i++) { const [a, b] = at(i), drop = r * .5; c.lineWidth = 1.2; c.beginPath(); c.moveTo(a, b); c.lineTo(a, b + drop); c.stroke(); buds.push([a, b + drop + r, r, 0]); }
   for (const [a, b, k] of buds) { c.fillStyle = 'rgba(92,34,38,.92)'; c.strokeStyle = '#1c0a10'; c.lineWidth = 1.2; c.beginPath(); c.ellipse(a, b, k * .78, k, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#1c0a10'; c.fillRect(a - k * .4, b - k - 1.5, k * .8, 3); c.fillRect(a - k * .4, b + k - 1.5, k * .8, 3); }
 }
+// Budapest: electric bulbs, and red, white and green pennants between them; the white ones have an embroidered tulip
+function bulbs(c, W, H, rnd, buds) {
+  const r = Math.max(7, H * .0145), n = Math.max(6, Math.round(W / (r * 4.7))), y = f => H * (.012 + .05 * 4 * f * (1 - f)), mark = (x, v, w, h, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(x, v - h); c.lineTo(x + w, v); c.lineTo(x, v + h); c.lineTo(x - w, v); c.fill(); };
+  c.strokeStyle = '#1d0f14'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 24; i++) c.lineTo(W * i / 24, y(i / 24)); c.stroke(); c.lineWidth = 1;
+  for (let i = 0; i <= n; i++) { const x = W * i / n, v = y(i / n), k = r * 1.05; c.fillStyle = ['#b8323a', '#f3ead6', '#3a7a4e'][i % 3]; c.beginPath(); c.moveTo(x - k, v); c.lineTo(x + k, v); c.lineTo(x, v + 2.5 * k); c.closePath(); c.fill(); c.stroke(); if (i % 3 === 1) { mark(x, v + 1.35 * k, .10 * k, .4 * k, '#3a7a4e'); mark(x, v + .75 * k, .24 * k, .44 * k, '#c2353a'); for (const s of [-1, 1]) mark(x + s * .28 * k, v + .72 * k, .15 * k, .34 * k, '#d9555c'); } }
+  for (let i = 0; i < n; i++) { const f = (i + .5) / n, a = W * f, b = y(f); buds.push([a, b + 1.6 * r, r, 0]); c.fillStyle = '#8a6a34'; c.fillRect(a - .3 * r, b, .6 * r, .8 * r); c.fillStyle = 'rgba(214,204,190,.55)'; c.beginPath(); c.arc(a, b + 1.6 * r, .82 * r, 0, 7); c.fill(); c.stroke(); }
+}
 function branch(c, W, H, rnd, buds) {
   c.strokeStyle = '#4a3029'; c.lineCap = 'round'; const u = H / 800;
   const limb = (x, y, dx, dy, w, n) => { for (let i = 0; i < n; i++) { const X = x + dx, Y = y + dy + (rnd() - .5) * 12 * u; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo((x + X) / 2, (y + Y) / 2 + (rnd() - .5) * 12 * u, X, Y); c.stroke(); for (let k = 0; k < 2; k++) buds.push([x + dx * rnd(), Math.max(8, y + dy * .5 + (rnd() - .5) * 30 * u), (8 + rnd() * 6) * u, rnd() * 7]); if (w > 3 * u && i % 2) limb(X, Y, dx * .5, (.15 + rnd() * .5) * 26 * u, w * .45, 2); x = X; y = Y; w *= .84; } };
@@ -36,7 +43,7 @@ function branch(c, W, H, rnd, buds) {
 export const suitOf = (player, look, drawn) => { const s = player?.skin; return !player ? look : !s || !Object.keys(FREE_SKIN).every(k => Object.hasOwn(SKINS[k], s[k])) ? FREE_SKIN : s.art === 'own' && !drawn ? { ...s, art: 'none' } : s; };
 // The scene and the koto of player i. place: a name for where they sit. span: over which part of their picture the lanterns hang; none in the front row, where they would hang in front of the row behind.
 export function dressing(setting, i, place = `${i}`, span = [0, 1]) {
-  const name = `${setting}-${place}`, p = colourOf(i), garden = setting === 'garden' || PLACES[setting]?.hang === 'blossom'; SCENES[name] = { ...LIGHT, back: (c, W, H, rnd, buds) => { if (!span) return; const mine = [], x = span[0] * W; c.save(); c.translate(x, 0); (garden ? branch : rope)(c, (span[1] - span[0]) * W, H, rnd, mine); c.restore(); for (const [a, ...b] of mine) buds.push([a + x, ...b]); }, open: garden ? rose : OPEN.lit, note: SCENES.sakura.note, flake: [p.mid, PALE, 8, 5], storm: ['#ffffff', p.light, p.mid, p.main], ink: SCENES.sakura.ink };
+  const name = `${setting}-${place}`, p = colourOf(i), garden = setting === 'garden' || PLACES[setting]?.hang === 'blossom'; SCENES[name] = { ...LIGHT, back: (c, W, H, rnd, buds) => { if (!span) return; const mine = [], x = span[0] * W; c.save(); c.translate(x, 0); (garden ? branch : PLACES[setting]?.bulbs ? bulbs : rope)(c, (span[1] - span[0]) * W, H, rnd, mine); c.restore(); for (const [a, ...b] of mine) buds.push([a + x, ...b]); }, open: garden ? rose : PLACES[setting]?.bulbs ? OPEN.budapest : OPEN.lit, note: SCENES.sakura.note, flake: [p.mid, PALE, 8, 5], storm: ['#ffffff', p.light, p.mid, p.main], ink: SCENES.sakura.ink };
   return { scene: name, koto: KOTOS[like(setting)][i % 4], colour: p };
 }
 
