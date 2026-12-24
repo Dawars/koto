@@ -59,5 +59,6 @@ export const SCENES = {
   ryugu: { words: 'jelly', back: behind('ryugu'), open: opens('ryugu'), note: crest, plain: RED, flake: ['#bfeef0', PALE, 4, 4], storm: ['#ffffff', PALE, '#dcfafa', '#a4ecf2'], air: [.36, .80, .82], lamp: [.90, 1, .94], ink: '#6d1410' },
   kaguya: { words: 'moonlight', back: behind('kaguya'), open: opens('kaguya'), note: crest, plain: RED, flake: ['#ffe696', PALE, 3.4, 3.4], storm: ['#ffffff', PALE, '#fff4c4', '#ffe696'], air: [.36, .56, .70], lamp: [1, .94, .70], ink: '#6d1410' },
   graves: { words: 'haunt', back: behind('graves'), open: opens('graves'), note: crest, plain: BLUE, flake: ['#d6e4f2', PALE, 5, 5], storm: ['#ffffff', PALE, '#e8f0f8', '#c4d6ea'], air: [.36, .44, .60], lamp: [.86, .94, .84], ink: '#14275e' },
+  wiesn: { words: 'heart', back: behind('wiesn'), open: opens('wiesn'), note: crest, plain: BLUE, flake: ['#a9d0ee', PALE, 5, 5], storm: ['#ffffff', PALE, '#dcecf8', '#8fc0e8'], air: [.42, .74, .94], lamp: [1, .96, .82], ink: '#14275e' },
   winter: { back: behind('winter'), open: opens('winter'), note: blossom, flake: ['#ffffff', PALE, 5, 5], storm: ['#ffffff', PALE, '#f3f6ff', '#f2a3ac'], air: [.62, .66, .92], lamp: [1, .82, .60], ink: '#7d1630' },
 };
