@@ -19,7 +19,7 @@ a.main { background: var(--red); border-color: var(--red); color: #fff; } a.quie
 
 body.concert #pause { display: none; }      /* nobody can stop the song for the others */
 
-.toHome .small { margin: 0 0 16px; } .hear { display: grid; gap: 8px; background: #fff; border-radius: 16px; padding: 12px 14px; } .hear p { margin: 0; } .hear .lead { font-size: 1rem; font-weight: 600; }      /* the sound check, on a phone */
+.toHome .small { margin: 0 0 16px; }
 
 /* one player alone: a line over the ordinary menu */
 #soloBar { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); bottom: max(8px, env(safe-area-inset-bottom)); display: flex; gap: 12px; align-items: center; width: max-content; max-width: calc(100vw - 24px); background: #fdebe6; border: 2px solid var(--ink); border-radius: 18px; padding: 6px 8px 6px 16px; font-size: .95rem; } .solo #menu { padding-bottom: 76px; } #soloBar[hidden] { display: none; } #soloBar button { flex: none; min-height: 44px; }
