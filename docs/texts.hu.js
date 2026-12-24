@@ -40,6 +40,7 @@ export default {
   'round.open': '1. kör: {n} / {all}',
   'round.done': 'Végigjátszottad az 1. kört!',
   'school.open': 'Kotoiskola (próba)',
+  'kotomen.open': 'Kotomen iskolája (próba)',
   'map.few': '{n} / {all}',
   'map.soon': 'hamarosan',
   'map.wait': 'Ez az út még a dalaira vár.',

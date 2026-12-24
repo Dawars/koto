@@ -51,6 +51,7 @@ export const EN = {
   'round.open': 'Round 1: {n} of {all}',
   'round.done': 'You have finished Round 1!',
   'school.open': 'Koto school (trial)',
+  'kotomen.open': 'Kotomen’s school (trial)',
   'map.few': '{n} of {all}',
   'map.soon': 'songs to come',
   'map.wait': 'This path is still waiting for its songs.',

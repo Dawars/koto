@@ -1,31 +1,33 @@
 // The koto school, a trial: a path of its own beside Round 1 and the map, with a small piece for each technique. It is open from the start, gives no petals and counts for nothing else.
-// The order and the method follow a series of free video lessons, "Teach me, Kotomen!" by Yoshiaki Okawa (2022): one technique, one little piece written for it, slowly together, then in time. The pieces here are our own. No note, tuning or rhythm is taken from the ones in the videos, which are protected; each stop links to its lesson instead.
-// All pieces stand in Hirajoshi, the scale of Sakura, so nothing is tuned in between. A second koto plays along (partner in duets.js). Loaded when somebody opens the school (play.js). Its words are only here and only in English, until the trial is over.
-import { SONGS, TUNE } from './game-core.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { EN } from './texts.js'; import { prepare } from './note-events.js';
+// The order and the method follow a series of free video lessons, "Teach me, Kotomen!" by Yoshiaki Okawa (2022): one technique, one little piece written for it, slowly together, then in time. The pieces here are our own; no note, tuning or rhythm in them is taken from the videos. The songs of the lessons themselves are Okawa's and stand apart in kotomen.js, which says on what ground the game has them.
+// All of ours stand in Hirajoshi, the scale of Sakura, so nothing is tuned in between. A second koto plays along (partner in duets.js). Loaded when somebody opens the school (play.js). Its words are only here and only in English, until the trial is over.
+import { SONGS, TUNE } from './game-core.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { EN } from './texts.js'; import { prepare } from './note-events.js'; import { FINGER } from './tremolo.js'; import { SCORES } from './kotomen.js';
 export const HIRA = [62, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81], LOW = [50, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81];      // string 1 of the second koto is an octave lower
 // ---- how a piece is written ----
 // Bars are separated by |, notes by commas: "7 1" is string 7 for one beat, "r 1" a rest, "7+2 2" two strings at once, the tune first.
-// "9<2 2" press first (押し手): the string is already pressed up by two half tones when it is plucked, and stays so for two beats. "9>2@1 3" pluck, then press (後押し), one beat after the pluck. "*10 3" a tremolo of three beats, "*9+7 2" one on two strings.
-export function read(text, { beat, bar = 4, second = false, name = '' }) {
+// "9<2 2" press first (押し手): the string is already pressed up by two half tones when it is plucked, and stays so for two beats. "9>2@1 3" pluck, then press (後押し), one beat after the pluck. "*10 3" a tremolo of three beats, "*9+7 2" one on two strings. "~7 1" a soft pluck with the bare finger (ピチカート).
+// Two lines that sound together are given as a list. short: the last bar may be shorter than the others. marks: [[beat, 'p'], [beat, 'f', true]], as in dynamics.js, but counted in beats.
+export function read(text, { beat, bar = 4, second = false, name = '', short = false }) {
+  if (Array.isArray(text)) { const L = text.map(x => read(x, { beat, bar, second, name, short })); if (L.some(l => l.beats !== L[0].beats)) throw new Error(`${name}: the lines have ${L.map(l => l.beats)} beats`); return { notes: L.flatMap((l, i) => i && !second ? l.notes.map(n => ({ ...n, low: true })) : l.notes).sort((a, b) => a.t - b.t), beats: L[0].beats }; }
   const notes = []; let t = 0;
-  text.split('|').forEach((b, i) => {
+  text.split('|').forEach((b, i, bars) => {
     const from = t; for (const w of b.split(',').map(x => x.trim()).filter(Boolean)) {
       const [q, d] = w.split(/\s+/), len = +d, at = .3 + t * beat; if (!(len > 0)) throw new Error(`${name}: "${w}" has no length`); t += len; if (q === 'r') continue;
       if (q[0] === '*') { const on = q.slice(1).split('+').map(x => +x - 1); notes.push({ t: at, s: Math.max(...on), g: .45, tech: 'tremolo', len: len * beat - .12, beats: len, ...(on.length > 1 ? { strings: on } : {}) }); continue; }
       q.split('+').forEach((x, k) => {
-        const m = /^(\d+)(?:<(\d)|>(\d)@([\d.]+))?$/.exec(x); if (!m || +m[1] < 1 || +m[1] > 13) throw new Error(`${name}: cannot read "${w}"`);
-        const n = { t: at, s: m[1] - 1, beats: len, g: second ? .26 : k ? .42 : t - len === from ? .56 : .5, ...(k && !second ? { low: true } : {}) }, end = len * beat - .1;
+        const bare = x[0] === '~', m = /^(\d+)(?:<(\d)|>(\d)@([\d.]+))?$/.exec(bare ? x.slice(1) : x); if (!m || +m[1] < 1 || +m[1] > 13) throw new Error(`${name}: cannot read "${w}"`);
+        const n = { t: at, s: m[1] - 1, beats: len, g: second ? .26 : k ? .42 : t - len === from ? .56 : .5, ...(k && !second ? { low: true } : {}), ...(bare ? { play: { opt: { ...FINGER, bare: true } } } : {}) }, end = len * beat - .1;
         if (m[2]) Object.assign(n, { tech: 'pushed', start: +m[2], press: end }); if (m[3]) { const rise = m[4] * beat; Object.assign(n, { tech: 'push', curve: [[0, 0], [rise - .06, 0], [rise, m[3] * .75], [rise + .05, +m[3]], [end, +m[3]]] }); } notes.push(n);
       });
     }
-    if (Math.abs(t - from - bar) > 1e-9) throw new Error(`${name}: bar ${i + 1} has ${t - from} beats, not ${bar}`);
+    if (Math.abs(t - from - bar) > 1e-9 && !(short && i === bars.length - 1 && t - from < bar)) throw new Error(`${name}: bar ${i + 1} has ${t - from} beats, not ${bar}`);
   });
   return { notes, beats: t };
 }
 // ---- the stops ----
 // lesson: its number in the series, video: its address there. level: the one it is played at; a piece has only this one. one: the player, two: the second koto.
 const VIDEO = 'https://www.youtube.com/watch?v=';
-export const STOPS = [
+const OURS = [
   { id: 'school-1', title: 'Down and up again', lesson: 2, video: 'CuP0efxUlDU', level: 'easy', bpm: 76, about: 'Every string once, from the nearest to the farthest and back. Let each note ring.',
     one: '13 1,12 1,11 1,10 1|9 1,8 1,7 2|8 1,7 1,6 1,5 1|4 1,3 1,2 2|2 1,3 1,4 1,5 1|6 1,7 1,8 2|9 1,10 1,11 1,12 1|10 1,8 1,7 2',
     two: '5 1,8 1,7 1,8 1|4 1,7 1,9 1,7 1|3 1,5 1,7 1,5 1|1 1,2 1,5 1,2 1|1 1,2 1,5 1,2 1|2 1,4 1,7 1,4 1|4 1,7 1,9 1,7 1|1 1,3 1,2 2' },
@@ -55,20 +57,27 @@ export const STOPS = [
     one: '8 .5,8 .5,10 .5,11<1 .5,11<2 .5,11<1 .5,10 1|9 .5,9 .5,8 .5,7<1 .5,8 2|8 .5,8 .5,10 .5,11<1 .5,11<2 .5,11<1 .5,10 1|9 .5,7 .5,8 .75,8 .25,5 2|6<2 .5,6<2 .5,6<1 .5,5 .5,9 .75,9 .25,8 1|7 .5,8 .5,9 .75,9 .25,8 2|8 .5,8 .5,10 .5,11<1 .5,11<2 .5,11<1 .5,10 1|9 .5,7 .5,8 .75,8 .25,5 2',
     two: '1 1,5 1,3 1,5 1|4 1,2 1,3 1,5 1|1 1,5 1,3 1,5 1|2 1,3 1,1 1,3 1|1 1,3 1,2 1,3 1|2 1,4 1,3 1,1 1|1 1,5 1,3 1,5 1|2 1,3 1,1 2' },
 ];
-// The path as "Your paths" shows it, like a region. at: the level of each piece. link: where to see it on a real koto.
-export const SCHOOL = { id: 'school', scene: 'sakura', sign: 'kansai', songs: STOPS.map(S => S.id), at: Object.fromEntries(STOPS.map(S => [S.id, S.level])), link: id => { const S = STOPS.find(q => q.id === id); return S?.video ? [`${VIDEO}${S.video}`, `See it on a real koto: lesson ${S.lesson}`] : null; } };
-export const nextLesson = (passed, id) => { const i = SCHOOL.songs.indexOf(id), n = SCHOOL.songs[i + 1]; return n ? { song: n, level: SCHOOL.at[n] } : null; };
+// Kotomen's songs (kotomen.js), for a route of their own: the very songs of the lessons, in their order. They stay away as long as their notes are not there.
+const HIS = SCORES.map(S => ({ ...S, his: true, by: 'Yoshiaki Ōkawa', about: `By Yoshiaki Ōkawa (KOTOMEN), 2022. ${S.about} Used with the permission given in the lessons, free of charge.` }));
+export const STOPS = [...OURS, ...HIS];
+// A route as "Your paths" shows it, like a region. at: the level of each piece. link: where to see it on a real koto.
+const route = (id, list, more) => ({ id, songs: list.map(S => S.id), at: Object.fromEntries(list.map(S => [S.id, S.level])), link: song => { const S = list.find(q => q.id === song); return S?.video ? [`${VIDEO}${S.video}`, `See it on a real koto: lesson ${S.lesson}`] : null; }, ...more });
+export const SCHOOL = route('school', OURS, { scene: 'sakura', sign: 'kansai' }), KOTOMEN = route('kotomen', HIS, { scene: 'sakura', sign: 'kansai' });
+// The two routes by name: our own pieces, and Kotomen's songs once they are there.
+export const PATHS = { school: SCHOOL, ...(HIS.length ? { kotomen: KOTOMEN } : {}) };
+export const nextLesson = (passed, id) => { const R = Object.values(PATHS).find(r => r.songs.includes(id)), n = R?.songs[R.songs.indexOf(id) + 1]; return n ? { song: n, level: R.at[n] } : null; };
 export function pieces() {
   return STOPS.map(S => {
-    const beat = 60 / S.bpm, one = read(S.one, { beat, name: `${S.title}, koto 1` }), two = read(S.two, { beat, second: true, name: `${S.title}, koto 2` }); if (one.beats !== two.beats) throw new Error(`${S.title}: the two kotos have ${one.beats} and ${two.beats} beats`);
+    const beat = 60 / S.bpm, o = { beat, bar: S.bar ?? 4, short: !!S.his }, one = read(S.one, { ...o, name: `${S.title}, koto 1` }), two = S.two ? read(S.two, { ...o, second: true, name: `${S.title}, koto 2` }) : null; if (two && one.beats !== two.beats) throw new Error(`${S.title}: the two kotos have ${one.beats} and ${two.beats} beats`);
     // played: written in even time, for both kotos; expressed: no timing or loudness is added
-    return { id: S.id, title: S.title, quarter: beat, tuning: { strings: [...HIRA] }, notes: one.notes, seconds: .3 + one.beats * beat + 1.2, late: true, school: true, expressed: true, played: true, second: prepare({ tuning: { strings: [...LOW] }, notes: two.notes }) };
+    return { id: S.id, title: S.title, quarter: beat, tuning: { strings: [...S.strings ?? HIRA] }, notes: one.notes, ...(S.marks ? { dynamics: S.marks.map(([b, ...m]) => [.3 + b * beat, ...m]) } : {}), seconds: .3 + one.beats * beat + 1.2, late: true, school: true, expressed: true, played: true, ...(two ? { second: prepare({ tuning: { strings: [...LOW] }, notes: two.notes }) } : {}) };
   });
 }
 let there = false;
 // Puts the pieces into the game, once. They stand on no path of the map, so all of them are open (isOpen in progress.js).
 export function enter() {
   if (there) return SCHOOL; there = true;
-  for (const [i, p] of pieces().entries()) { const S = STOPS[i]; SONGS.push(p); TUNE[p.id] = [0, .3 + 8 * p.quarter - .05]; SCALES.hira.songs.push(p.id); SONG_SCENE[p.id] = S.id === 'school-9' ? 'castle' : 'sakura'; Object.assign(EN, { [`song.${p.id}.title`]: S.title, [`song.${p.id}.by`]: S.by ?? 'Koto school', [`song.${p.id}.about`]: S.about }); }
-  Object.assign(EN, { 'region.school': 'Koto school', 'region.school.about': 'A trial: one small piece for each technique. The order follows the free video lessons “Teach me, Kotomen!” by Yoshiaki Ōkawa. The pieces are our own.' }); return SCHOOL;
+  for (const [i, p] of pieces().entries()) { const S = STOPS[i]; SONGS.push(p); TUNE[p.id] = [0, .3 + 8 * p.quarter - .05]; if (!S.strings) SCALES.hira.songs.push(p.id);      /* his songs have a tuning each, which is no scale of the game */ SONG_SCENE[p.id] = S.id === 'school-9' ? 'castle' : 'sakura'; Object.assign(EN, { [`song.${p.id}.title`]: S.title, [`song.${p.id}.by`]: S.by ?? 'Koto school', [`song.${p.id}.about`]: S.about }); }
+  Object.assign(EN, { 'region.school': 'Koto school', 'region.school.about': 'A trial: one small piece for each technique. The order follows the free video lessons “Teach me, Kotomen!” by Yoshiaki Ōkawa. The pieces are our own.',
+    'region.kotomen': 'Kotomen’s school', 'region.kotomen.about': 'A trial: the songs Yoshiaki Ōkawa wrote for the free video lessons “Teach me, Kotomen!”, one for each technique. Ōkawa did not make this game and has no part in it.' }); return SCHOOL;
 }
