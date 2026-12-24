@@ -264,9 +264,9 @@ Checked in the game's files: each version needs only techniques from its own rou
 | Sakura | | Stays as it is | |
 | **Kagome Kagome** | コロリン, all three rhythms | Ends each line with コロリン and plays low strings between. Then swapped. Then an echo: the same three strings and the same rhythm as the teacher just played | Asks with the tune, then answers |
 | **Tetsudō Shōka** | ピョンコ, the skip | First verse: the wheels, low and high in turn, with wide jumps. Second verse: the tune, skipping | First the skipping tune, then the wheels |
-| **Usagi** | The hop | The push as a jump: pluck, press, let go | Holds the low note |
+| **Usagi** | The hop, ツル: the same string twice | The rabbit hops: tap, tap. The push stays, as a jump | Holds the low note |
 | **Edo Lullaby** | 間, the breath | Waits, and comes in after the beat. It has twelve such places on Easy [C] | Plays in the rests |
-| **The wheel** | コーロリン, long first | The thread in turns with the teacher instead of 180 taps in a row, first even, then with the bounce | Twice as many notes |
+| **The wheel** | ツルテレ: twice on one string, twice on the next | The thread in turns with the teacher instead of 180 taps in a row, first even, then with the double taps it has already | Twice as many notes |
 | **Sakura for two** | All of them | At most six long presses instead of 25 | A voice of its own |
 
 - **The order with the teacher stays:** first slowly, both with the tune, then at full speed with the second koto. Question and answer belongs to the second time.
@@ -282,7 +282,7 @@ Checked in the game's files: each version needs only techniques from its own rou
 | Notes equally far apart | 71% | 43% |
 | Steps to the same string or the next one | 97% | 67% |
 | Least time after a push or long press | 0.14 s | 1 s |
-| Slides | 4 | 2, both over all strings |
+| Slides | 4 | 2, the big one with its two last strings plucked |
 | Length on Easy | 31 s | 72 s |
 
 - **Six lines asked by the teacher** and ended by the player, the big slide for "who stands behind you?", five lines swapped, then the echo: four figures, each repeated by the player two beats later.
@@ -869,6 +869,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 | Short slide over four or five strings | Both | Before a long note, in "Sakura, long". Not built yet; the game can already play it |
 | Back and forth over the whole koto | Both | The finale of "Sakura, long", as a showpiece |
 
+- **How a slide ends** (the user, 24 December 2026): traditionally it stops just before the last one or two strings, and those are plucked separately, in one go. Our notes say the same of all three old slides: カーラリン and サーラリン end with two strings together, シャーンレン on the two highest (table below) [S]. **In our songs none does:** all 17 written slides run to the very last string [C]. In the game, built in the trial of Kagome Kagome: the ribbon stops at string 11, the finger lifts, and a blossom of its own comes on the beat. One tap sounds both strings, as one stroke does on a real koto. If it feels right, the other 17 get such an end too, those going down with an octave pair, as カーラリン has it [J].
 - The speed of the finger is the speed of the slide. The ribbon shows how fast, and a slower or faster slide still counts [J].
 - As players do it, the first and last two or three strings sound louder and the ones between softer (both pages above) [S]. The game does this by itself.
 - A good slide gets "Good slide", not a sung word. カーラリン and シャーンレン are figures with their own rhythm (table below).
@@ -914,10 +915,24 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 | 砧, the fulling block | Down and up, with the weak beats dragging: relaxed and bouncy (Miki's book, page 148) [S]. Beating cloth is a [picture of autumn](https://kotobank.jp/word/%E7%A0%A7), and old pieces have a part named after it [S] | Round 2, the autumn night: the teacher plays it, the player hears it | None yet, to be composed |
 | ツルテレ | Down and back on one string, then on the next | Round 3, with the back-stroke | To be written |
 | カーラリン | Strong start, light run, two strings on the beat | Round 3, the end of Sakura | Needs its timing from a recording or a teacher |
-| シャッテン, シャシャテン | Two strings with one finger, then the thumb. シャシャテン is short, short, long | Classical route, Rokudan | Rokudan 11 and 1 |
+| シャッテン, シャシャテン | Two strings with one finger, then the thumb. シャシャテン is short, short, long | Classical route, Rokudan | シャッテン within one beat: Rokudan 2, Sōran Bushi 2. シャシャテン: Rokudan 1 |
 | 序破急 | Slow, moving, fast, and slow at the very end | Classical route, all of Rokudan | The wheel only a little: 69, 76, 60 beats a minute |
 | 閑掻, 早掻 | Two patterns of the court koto. One [starts on the second beat, the other on the first](https://gagaku.stanford.edu/en/strings/koto/) [S] | Classical route, if Etenraku Imayō gets one | None yet |
 
+- **Which figures do our songs really have?** Asked by the user on 24 December 2026. Counted in all 23 songs of the map, with the notes the koto plays by itself [C]. What to do with them is my proposal [J].
+
+| Figure | Times | Songs | Most of it in | How it could be played |
+|---|---|---|---|---|
+| Two strings an octave apart together (シャン) | 365 | 22 | The wheel 67, Sakura for two 14 | A strong beat to land on after a run or a breath |
+| The same string twice, quickly (ツル) | 183 | 16 | The wheel 32, Mushi no Koe 20, Usagi 6 | A double tap, later down and back with the pick. The rabbit hops, the insects chirp |
+| The skip, long and short (ピョンコ) | 152 | 11 | Tetsudō Shōka 47, Sakura for two 24 | The train: one koto the wheels, the other the skipping tune |
+| Long, short, short | 152 | 20 | Ameagari 20, Mushi no Koe 10 | The echo, as in Kagome Kagome |
+| Short, short, long | 128 | 19 | Ameagari 17, Kōjō no Tsuki 8 | The echo, as an answer to the one before |
+| Coming in on the half beat after a rest (間) | 70 | 19 | Rokudan 12, Ameagari 7, Edo Lullaby 4 | The teacher plays the beat, the player answers between |
+| Short, long, short | 66 | 14 | Ameagari 13, Mushi no Koe 8 | A stumble in the echo that surprises |
+| Three in the time of two (triplet) | 19 | 3 | Maritsuki 9, Ameagari 4 | The bouncing ball, the drops after the rain |
+
+- **What stands in the way:** the skip and the double tap are quicker than Easy and Normal allow the player, so there the koto plays the short note. Either the song is written slower for them, or both notes are one blossom with two dots: tap, tap. The second way needs no new speed limit.
 - **Left out until a song has them:** the five notes of かけ爪, and 三三七拍子, the clapping of three, three and seven. That one is known all over Japan but not old: [a cheer leader invented it in 1921](https://ja.wikipedia.org/wiki/%E4%B8%89%E4%B8%89%E4%B8%83%E6%8B%8D%E5%AD%90) [S].
 - **How a rhythm is taught** [J], about 15 seconds before the song:
   1. The teacher plays it twice. The syllables stand on the blossoms, close together or far apart as they sound: ko · ro · rin. Nobody sings, the koto says it.
@@ -1686,6 +1701,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | The paths of the map open later, when a region has enough music that belongs there |
 | 24 December 2026 | After the tutorial the game asks about experience with music. Who has it may open the harder versions at once, but still finishes the exercise and the practice piece of every technique |
 | 24 December 2026 | Rhythms that belong to the koto and to Japan are introduced and taught. The main problem of the game is still its beginning: too many equal notes on neighbouring strings, and holds that run into the next note. Colours for the length of a note are not the answer (section 3, "A livelier start") |
+| 24 December 2026 | A big slide stops before the last two strings, and these are plucked together on the beat, as players do it (section 4) |
 | 24 December 2026 | コロリン is tapped string by string in its rhythm, never slid: as a slide it is boring, and everything would turn into slides. Its words stand beside the strings |
 | 24 December 2026 | Planned for later: a classical route with Rokudan, a Miyagi route (free or paid is open), and pieces for three and more kotos in "Play together", whose parts can be practised alone (section 3) |
 | 22 December 2026 | "Practice slowly" is in the pause menu too, and starts the song from the beginning. Polished kotos mirror the petals of the wind. Built |

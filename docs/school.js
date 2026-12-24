@@ -5,7 +5,7 @@ import { SONGS, TUNE, LEVELS, slideNote } from './game-core.js'; import { SCALES
 export const HIRA = [62, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81], LOW = [50, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81];      // string 1 of the second koto is an octave lower
 // ---- how a piece is written ----
 // Bars are separated by |, notes by commas: "7 1" is string 7 for one beat, "r 1" a rest, "7+2 2" two strings at once, the tune first.
-// "9<2 2" press first (押し手): the string is already pressed up by two half tones when it is plucked, and stays so for two beats. "9>2@1 3" pluck, then press (後押し), one beat after the pluck. "*10 3" a tremolo of three beats, "*9+7 2" one on two strings. "~7 1" a soft pluck with the bare finger (ピチカート). ">1-13 2" a slide from string 1 to string 13 in two beats.
+// "9<2 2" press first (押し手): the string is already pressed up by two half tones when it is plucked, and stays so for two beats. "9>2@1 3" pluck, then press (後押し), one beat after the pluck. "*10 3" a tremolo of three beats, "*9+7 2" one on two strings. "~7 1" a soft pluck with the bare finger (ピチカート). ">1-13 2" a slide from string 1 to string 13 in two beats. "13&12 1" two neighbours with one stroke: one tap sounds both.
 // Two lines that sound together are given as a list. short: the last bar may be shorter than the others. marks: [[beat, 'p'], [beat, 'f', true]], as in dynamics.js, but counted in beats.
 export function read(text, { beat, bar = 4, second = false, name = '', short = false }) {
   if (Array.isArray(text)) { const L = text.map(x => read(x, { beat, bar, second, name, short })); if (L.some(l => l.beats !== L[0].beats)) throw new Error(`${name}: the lines have ${L.map(l => l.beats)} beats`); return { notes: L.flatMap((l, i) => i && !second ? l.notes.map(n => ({ ...n, low: true })) : l.notes).sort((a, b) => a.t - b.t), beats: L[0].beats }; }
@@ -15,6 +15,7 @@ export function read(text, { beat, bar = 4, second = false, name = '', short = f
       const [q, d] = w.split(/\s+/), len = +d, at = .3 + t * beat; if (!(len > 0)) throw new Error(`${name}: "${w}" has no length`); t += len; if (q === 'r') continue;
       if (q[0] === '*') { const on = q.slice(1).split('+').map(x => +x - 1); notes.push({ t: at, s: Math.max(...on), g: .45, tech: 'tremolo', len: len * beat - .12, beats: len, ...(on.length > 1 ? { strings: on } : {}) }); continue; }
       if (q[0] === '>') { const [a, z] = q.slice(1).split('-'); notes.push({ ...slideNote(at, a - 1, z - 1, len * beat - .1), beats: len }); continue; }
+      if (q.includes('&')) { const [a, z] = q.split('&'), n = { t: at, beats: len, g: second ? .26 : .5 }; notes.push({ ...n, s: a - 1 }, { ...n, s: z - 1, g: .8 * n.g, ...(second ? {} : { low: true, joins: true }) }); continue; }
       q.split('+').forEach((x, k) => {
         const bare = x[0] === '~', m = /^(\d+)(?:<(\d)|>(\d)@([\d.]+))?$/.exec(bare ? x.slice(1) : x); if (!m || +m[1] < 1 || +m[1] > 13) throw new Error(`${name}: cannot read "${w}"`);
         const n = { t: at, s: m[1] - 1, beats: len, g: second ? .26 : k ? .42 : t - len === from ? .56 : .5, ...(k && !second ? { low: true } : {}), ...(bare ? { play: { opt: { ...FINGER, bare: true } } } : {}) }, end = len * beat - .1;
