@@ -229,7 +229,7 @@ Checked in the game's files: each version needs only techniques from its own rou
 
 - **About five minutes of music,** six and a half with the wheel. Three tunings: Hirajōshi, Nogijōshi, Miyako-bushi, and back to Hirajōshi for the end.
 - **Hanaikada's place is round 3,** as Ameagari. The solo Sakura's place is "Sakura, long", and one day Miyagi's Sakura Variations.
-- **The taste of later:** after the tutorial eight seconds of "Sakura for two". After each practice piece five seconds of the same song in its last form. The game can do that already: `opening` plays the line everybody knows of any song at any level [C].
+- **The taste of later:** after the tutorial eight seconds of "Sakura for two". After each practice piece there were five seconds of the same song in its last form; they looked like a mistake and were taken out (the user, 24 December 2026). The game can do that already: `opening` plays the line everybody knows of any song at any level [C].
 
 *How a song with a teacher goes* (the user, 24 December 2026): the first time slowly, at 60 % of the speed, and the teacher plays the tune along; nothing counts. The second time at full speed, and the teacher plays the second koto. This holds for every song of both rounds with a teacher, until it has been passed on that level. "Skip" goes straight to the second time. The slow time stops at a breath of the tune after 75 seconds at the most (decided by the user on the same day; `SLOW_MOST` in `round.js`), because Sakura for two would take four minutes at that speed. What it leaves out: the second half of the wheel, of Sakura for two and of Kōjō no Tsuki, which brings new things, is never played slowly with the teacher. "Practice slowly" has the whole piece.
 
@@ -249,7 +249,7 @@ Checked in the game's files: each version needs only techniques from its own rou
 
 *Round 2 as it is now*, and what was counted for it on 24 December 2026 [C].
 
-Built on 24 December 2026 on `claude/round-2`, not online yet:
+Built on 24 December 2026 and online since the same day (the user's decision):
 
 - **The line** `#/path/round2` has the six stops of the table above. It opens after round 1. The showcase opens last. After it the map opens, no longer after round 1; whoever had the map open keeps it.
 - **A teacher at every stop.** New second voices for Kōjō no Tsuki and Mushi no Koe; Edo Lullaby and Usagi use the ones from round 1. In Kōjō no Tsuki the teacher plays the target note at the moment each of the seven pushes should arrive, so the player hears whether the push went far enough.

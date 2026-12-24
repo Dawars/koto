@@ -500,7 +500,6 @@ const JA = {
   'teach.voice': '今度は本来の速さで。¦先生が¦もうひとつのパートを弾きます。',
   'teach.free': 'まだ点数には入りません。',
   'teach.counts': '今度は点数に入ります。',
-  'later.song': 'いつか、¦こんなふうに弾けます。',
   'later.round': 'ラウンド{r}の終わりには、¦「{title}」を¦こんなふうに弾けます。',
   'first.later': 'もう少しあとで。',
   'first.earlier': 'もう少し早く。',

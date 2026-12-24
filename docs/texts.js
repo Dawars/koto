@@ -497,7 +497,6 @@ export const EN = {
   'teach.voice': 'Now at full speed: the teacher plays a second part.',
   'teach.free': 'Nothing counts yet.',
   'teach.counts': 'This time it counts.',
-  'later.song': 'One day you will play it like this.',
   'later.round': 'At the end of Round {r} you will play {title} like this.',
   'first.later': 'A little later.',
   'first.earlier': 'A little earlier.',

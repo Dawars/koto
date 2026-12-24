@@ -499,7 +499,6 @@ export default {
   'teach.voice': 'Jetzt im richtigen Tempo: Die zweite Koto spielt eine zweite Stimme.',
   'teach.free': 'Noch zählt nichts.',
   'teach.counts': 'Diesmal zählt es.',
-  'later.song': 'Eines Tages spielst du es so.',
   'later.round': 'So spielst du {title} am Ende von Runde {r}.',
   'first.later': 'Ein bisschen später.',
   'first.earlier': 'Ein bisschen früher.',

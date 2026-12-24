@@ -1,4 +1,4 @@
-// The rounds with a teacher (the game plan, section 3): who plays what on the second koto, a song that goes twice, help for a player who got lost, a taste of later, and the question about music after the tutorial. Which songs are in the round and when they open: progress.js.
+// The rounds with a teacher (the game plan, section 3): who plays what on the second koto, a song that goes twice, help for a player who got lost, a taste of the showcase of the round, and the question about music after the tutorial. Which songs are in the round and when they open: progress.js.
 // Loaded with the other files a song needs (play.js), before the first one starts.
 import { chart } from './game-core.js'; import { ROUND, WAYS, played, through, stopOf } from './progress.js'; import { t as tr } from './texts.js';
 // The small tunes with a teacher, on Easy. Sakura is played alone. The pieces for two kotos (duets.js) have a second part of their own; the teacher plays that one.
@@ -38,15 +38,13 @@ export function onto(n, from, to) {
   const m = from[n.s]; let s = -1; to.forEach((v, i) => { if (v <= m && m - v <= 2 && (s < 0 || v > to[s])) s = i; }); return s < 0 ? null : { ...n, s, start: (n.start ?? 0) + m - to[s] };
 }
 // ---- a taste of later ----
-// A few seconds of a song in its last form, on Every note, after it was passed for the first time; and at the start of the round some of its showcase. from and to: seconds of the song before feel.js spreads its chords (n.at), each time a whole line.
-export const LATER = { sakura: [52.4, 58.5], kagome: [0, 6.4], tetsudo: [0, 6.4], usagi: [0, 6.3], edo: [0, 6.5], wheel: [89.9, 96], 'sakura-duo': [109, 115], kojo: [44.9, 52.3], mushi: [30.8, 36.5] };
+// Before a round, once: some seconds of its showcase. For Round 1 that is after the tutorial, for Round 2 before its first stop. from and to: seconds of the song before feel.js spreads its chords (n.at), each time a whole line.
 export const SHOWCASE = { song: 'sakura-duo', level: 'full', from: 66.7, to: 73.5 }, SPARE = { song: 'sakura', level: 'normal', from: 7.4, to: 14 }, NIGHT = { song: 'kojo', level: 'normal', from: 44.9, to: 52.3 };      // SPARE: while the pieces for two kotos could not be loaded. NIGHT: before the first stop of Round 2, its showcase with the teacher
 export function excerpt(p, level, from, to, lead = 1) {
   const w = n => n.at ?? n.t, some = list => list.filter(n => w(n) >= from && w(n) <= to).map(n => ({ ...n })), notes = some(p.notes), other = p.second ? some(p.second.notes) : [], t0 = Math.min(...[...notes, ...other].map(n => n.t)) - lead;
   for (const n of [...notes, ...other]) { n.t -= t0; if (n.at != null) n.at -= t0; if (n.next != null) n.next -= t0; if (n.on != null) n.on -= t0; }
   const c = chart({ ...p, notes, second: undefined, parts: undefined, starts: undefined, dynamics: undefined, seconds: Math.max(...notes.map(n => n.t)) + 1.8 }, level); if (other.length) c.second = { ...p.second, notes: other }; return c;
 }
-export const laterOf = song => LATER[song] ? { song, level: 'full', from: LATER[song][0], to: LATER[song][1] } : null;
 // ---- the question ----
 // Once, after the tutorial: has the player made music before? Only who has for years is asked whether the harder versions should open at once (WAYS.ahead in progress.js). Nobody is asked for their age, and the answer to the second question can be changed in the settings.
 export const MUSIC = ['new', 'some', 'years'];
@@ -69,8 +67,6 @@ export function lessons({ st, sound, stage, el, say, keep, play, songChart, song
     const was = { game: st.game, auto: st.auto, demo: st.demo }, t0 = performance.now(), me = { skip: () => me.end(), tap() { if (performance.now() - t0 > 600) me.end(); }, end(away = false) { if (st.tease !== me) return; st.tease = null; quiet(); stage.holding.clear(); stage.push.fill(0); Object.assign(st, was, { mode: 'pause', pos: was.game ? was.game.c.seconds + 1 : 0 }); say(''); then(away); } };
     Object.assign(st, { tease: me, lesson: null, wait: false, auto: true, demo: false }); play(excerpt(dress(songOf(song)), level, from, to), .8); say(words);
   }
-  // After a song of the round was passed on Easy for the first time: how it sounds on Every note, and then the result. True while that plays.
-  function taste(finish) { if (st.tasted || st.auto || st.rival || inRoom() || st.game.c.slow || st.level !== 'easy' || !through(st.game.bloom) || played(passed(), st.song) || !loud()) return false; const o = laterOf(st.song); if (!o) return false; st.tasted = true; tease(o, tr('later.song'), () => finish()); return true; }
   // After the tutorial: the question about music, once, then some seconds of what the round leads to, then the whole song. unasked: the page was closed before the answer, or the game went from the browser to the Home Screen.
   const unasked = () => !keep.get('game-music', '') && known.size && !passed().length && !+keep.get('game-played', 0) && !st.rival && !inRoom() && st.song === ROUND.songs[0];
   function meet(prize = '') {
@@ -79,5 +75,5 @@ export function lessons({ st, sound, stage, el, say, keep, play, songChart, song
   // The first stop of Round 2, before it is played for the first time: some seconds of how the same song will sound at the end of the round.
   const nightfall = () => st.song === NIGHT.song && st.level === 'easy' && !st.slow && !st.reading && !st.rival && !inRoom() && loud() && !keep.get('game-night', '') && !played(passed(), NIGHT.song);
   function showNight() { st.game = null; st.pos = 0; tease(NIGHT, tr('later.round', { r: 2, title: tr(`song.${NIGHT.song}.title`) }), away => { if (away) return menu(); keep.set('game-night', 'seen'); begin(false); }, sung); }      // who leaves the page meanwhile hears it the next time
-  return { teaches, uncounted, says, takeTurns, secondTime, taste, unasked, meet, nightfall, showNight };
+  return { teaches, uncounted, says, takeTurns, secondTime, unasked, meet, nightfall, showNight };
 }
