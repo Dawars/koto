@@ -412,7 +412,24 @@ To be tried: whether a phone calculates two kotos and the player's touch without
 
 - **How the years in brackets were found:** a [complete edition on record](https://s.jtcf.jp/item.php?id=vzcg-8302) puts the works of each kind in the order in which they were written. Kinuta stands between Kyō no yorokobi (played in November 1929) and Haru no Umi (end of 1929), Tanima no suisha between the Sakura Variations and Seoto, both of 1923.
 - **What would settle it:** the [catalogue of Miyagi's works](https://rnavi.ndl.go.jp/mokuji_html/025932453.html) with its list of years, and the first prints in Japan's National Diet Library.
-- **Free means the music, not the edition.** Notes come from an old print or by ear, not from a new edition with its own additions, and never from somebody's recording. The violin version of Haru no Umi is by Renée Chemet and has rights of its own.
+- **Buying a score does not give any rights,** and it does not have to: the music is free. A bought score is a clean source to read the notes from. We write them down in our own form and keep the pages private: no scan, no photo, no copied layout.
+  - *Allowed to take:* what Miyagi wrote, that is strings, rhythm, tuning, techniques and both koto parts.
+  - *Not to take:* what somebody added later, such as an extra part, a new ending, fingerings, foreword or notes. Japanese law has [no right of the publisher in the printed page as such](https://www.kottolaw.com/column/231127.html), but creative additions can be protected. The EU lets its countries protect scholarly editions for [up to 30 years](https://www.legislation.gov.uk/eudr/2006/116/article/5); in Germany it is 25 [S].
+  - *Buy paper, not downloads.* Downloads often come with terms of their own.
+  - *Avoid these, although they carry a Miyagi title:* "編曲砧" and "編曲さらし風手事" (arranged) and "春の海幻想" (fantasy). The shop names Makino Yutaka as the composer of all three [S].
+- **Which ones to buy** (plain editions, collection 宮城道雄作曲集 of the publisher 大日本家庭音楽会, prices of 24 December 2026 in the [shop of the Miyagi association](https://miyagikai.gr.jp/product-category/score/)) [S]:
+
+  | Score | Yen | For |
+  |---|---|---|
+  | [砧 Kinuta](https://miyagikai.gr.jp/product/砧/) | 1,045 | First duet for two kotos |
+  | [春の海 Haru no Umi](https://miyagikai.gr.jp/product/春の海/) | 1,210 | Showcase of round 4. Look for an edition with the score in staff notation: the flute part is sold separately otherwise |
+  | 雲のあなたに・赤い牛の子・**谷間の水車** Tanima no suisha | 990 | A look at the water wheel |
+  | 独奏曲集: Counting-song Variations, Summer Pieces, **Three Games** | 1,265 | The missing rest of Maritsuki |
+  | さくら変奏曲 Sakura Variations | 1,210 | From Sakura to Sakura |
+  | Later: 春の訪れ・比良; 吹雪の花; 瀬音 | 1,155; 1,155; 1,210 | Miyagi route, four kotos, showpiece |
+
+  The shop is closed until 6 January 2027. The Miyagi museum in Tokyo is being rebuilt until spring 2027. The National Diet Library in Tokyo is open from 5 January, except 10 and 11 January; there one can look for first prints and their years.
+- **Never from somebody's recording.** The violin version of Haru no Umi is by Renée Chemet and has rights of its own.
 
 **The path: collect scales and techniques.** This is the progression of the whole game. Scales are unlocked today, with a seal, a card and a tuning. Techniques get the same: a seal, a card with one sentence and the Japanese name, and an exercise of about ten seconds in place of the tuning. Then the song starts and uses it at once.
 
@@ -786,7 +803,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 - **School clubs play something else:** modern pieces for three or more players with a bass koto. At the national festival from 2015 to 2023 one piece was played [23 times](https://www.youtube.com/watch?v=jFIwa8KOk1o), according to a video that counted the programmes [S]. The most watched koto piece of all comes from the manga and anime "Kono Oto Tomare!": [Tenkyū](https://www.youtube.com/watch?v=u5LDoMHlqHw), 18 million views [S]. All are protected.
 - **Pop songs** such as Senbonzakura and Lemon are watched by millions on the koto [S]. Protected too.
-- **"Yes" means the old tune is free.** The notes must still come from an old source or our own ears, never from a modern printed edition. Before any Miyagi piece goes in, check the rules of each country: he died in 1956.
+- **"Yes" means the old tune is free.** The notes must come from an old source, our own ears, or a bought edition without the additions of its editor (section 3, "Miyagi's works").
 - **What this means for the game** [J]: the first section of Rokudan is the most important new song, as the goal of the Kyoto path, because every player learns it and it is free. Then Chidori no Kyoku, for the Centre. Both need a clean note list first.
 
 **Where the game differs from a real koto.** The lesson should say the first one out loud, and that long notes are counted, not held.

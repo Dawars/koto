@@ -39,7 +39,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] **Rounds with a showcase** (plan, section 3; decided 24 December 2026): a straight line of songs on Easy in round 1, each round ends with a showcase and the songs before it practise its techniques. Replaces today's start and the open map as the way through the game
 - [ ] A taste of later: a few seconds of the showcase in its last form at the start of a round, and of each song after it was played (`opening` in `docs/game-core.js` can play it)
 - [ ] After the tutorial, ask about experience with music, and open the harder versions for those who want it. Exercise and practice piece of every technique stay (plan, section 3)
-- [ ] Notes for Miyagi's Haru no Umi and Kinuta (two kotos), from an old print or by ear (plan, section 3). Allowed since 24 December 2026: whatever is free in Japan and the EU
+- [ ] Notes for Miyagi's Haru no Umi and Kinuta (two kotos), from bought scores: only what Miyagi wrote, and the pages stay private (shopping list and rules: plan, section 3). Allowed since 24 December 2026: whatever is free in Japan and the EU
 - [ ] Open the paths of the map again once a region has at least three songs that belong there. Today only Tokyo has (plan, section 3)
 - [ ] Classical route, a trail of its own on the map: Himematsu, Rokudan, Hachidan, Midare, the prelude of Akikaze, Chidori no Kyoku, Godan Ginuta (plan, section 3)
 - [ ] Miyagi route, later; free or paid is open (plan, section 3)
