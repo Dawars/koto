@@ -208,7 +208,7 @@ About twelve minutes of music, with the wheel at a minute and a half. Hotaru no 
 
 To be tried: whether a phone calculates two kotos and the player's touch without trouble. The light version uses stored notes.
 
-*Songs for this, and may we use them?* The tune only, never a printed arrangement. The words are not needed. Japan protects 70 years after death, but whoever died before 1968 is free there already, because the old limit was 50 years. The EU counts 70 years [S]. This is no legal advice.
+*Songs for this, and may we use them?* The tune only, never a printed arrangement. The words are not needed. Japan protects 70 years after death, but whoever died before 1968 is free there already, because the old limit was 50 years. The EU counts 70 years, but probably lets go of a foreign work when its own country does [S]. This is no legal advice.
 
 | Flag | Tune | Who, and when they died | Books | Good for |
 |---|---|---|---|---|
@@ -228,15 +228,62 @@ To be tried: whether a phone calculates two kotos and the player's touch without
 | **Check first** | Chatsumi, Etenraku imayō | School song without a named author; old court tune | 1 each | Round 2 |
 | **Check first** | Takeda and Itsuki lullabies | Folk songs with a painful history; the known versions may be arrangements | 1 each | Later, with care |
 | **Not in the USA yet** | Ureshii hinamatsuri | Kawamura Kōyō, [1946](https://ja.wikipedia.org/wiki/河村光陽), from 1936. Free in Japan and the EU, in the USA probably from 2032 [calculated] | 1 | Later |
-| **Not in the EU yet** | Tanabata-sama | Shimofusa Kan'ichi, [1962](https://ja.wikipedia.org/wiki/下総皖一): EU from 2033 | 1 | Later |
-| **Not in the EU yet** | Aka tombo | Yamada Kōsaku, [1965](https://ja.wikipedia.org/wiki/山田耕筰): EU from 2036 | 1 | Later |
-| **Not in the EU yet** | **Maritsuki** and all of Miyagi | Miyagi Michio, 1956: EU from 1 January 2027. In the USA works from before 1931 are free ([Haru no Umi](https://imslp.org/wiki/Haru_no_Umi_(Miyagi,_Michio)) of 1929 is); the year of Maritsuki was not found | | In the game since 21 December 2026, a few days early |
+| **Check first** | Tanabata-sama | Shimofusa Kan'ichi, [1962](https://ja.wikipedia.org/wiki/下総皖一): free in Japan, so probably in the EU too (see "Miyagi's works" below), surely from 2033. The year of print decides for the USA | 1 | Later |
+| **Check first** | Aka tombo | Yamada Kōsaku, [1965](https://ja.wikipedia.org/wiki/山田耕筰): the same, surely from 2036 | 1 | Later |
+| **Not in the USA** | **Maritsuki** | Miyagi Michio, written in [1943](https://hishidakoto.com/1834/): in the USA protected until at least the end of 2038. See "Miyagi's works" below | | In the game since 21 December 2026 |
 | **No** | Tulip, Umi | Inoue Takeshi, 1974 | 2, 1 | |
 | **No** | Itoguruma, Hanaikada, the solo Sakura, Sandan no Shirabe, Tsuchi Ningyō, the teacher's duets by Yoshizaki, pop, film and anime | Modern. Sawai Tadao died in 1997: until the end of 2067 | | Models for our own pieces |
 
 "Books" counts the four song books above. Where no source is linked, "old" and "children's rhyme" are common knowledge and still need a source before a tune goes in, and so does its first print. The years of the songs by Kusakawa, Nakayama, Hirota and Motoori matter for the USA: anything printed before 1931 is free there. Nanatsu no ko is from 1921 and [Akai kutsu from 1922](https://www.asahi-net.or.jp/~cp7t-mrt/music/syouka05/akaikutu.html) [S]; the others were not found.
 
 **First choice** [J]: Haru no Ogawa, Momiji and the counting song for round 2, Hana for round 3. Hotaru koi, as an echo with the teacher, is a small extra.
+
+**Miyagi's works: what is free, and where** (24 December 2026, no legal advice). Miyagi Michio died on 25 June 1956.
+
+| Where | Rule | Since when |
+|---|---|---|
+| Japan | 50 years after death at that time. The longer term is only for people who [died in 1968 or later](https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/kantaiheiyo_chosakuken/1411890.html) [S] | 1 January 2007, everything |
+| EU | Protection of a foreign work ends when it [ends in its own country](https://www.legislation.gov.uk/eudr/2006/116/article/7) [S]. Some countries may have older exceptions | Probably 1 January 2007, surely **1 January 2027**, everything |
+| USA | 95 years after the first print, whatever the year of death. Everything [printed before 1931](https://guides.library.cornell.edu/copyright/publicdomain) is free [S] | **1 January 2027** also what was first printed in 1931 |
+
+**The USA is the narrow gate,** and the game cannot leave it out: the site and the repository lie with GitHub. So the year of the first print decides. A record is not a print there, as far as I know.
+
+*Free everywhere from 1 January 2027* [S]. Both were in print by September 1931, according to our own notes:
+
+| Piece | Year | For | In the game [J] |
+|---|---|---|---|
+| **Haru no Umi**, the sea in spring | 1929 | Koto and shakuhachi | The great goal of the Inland Sea. The second koto takes the flute's part |
+| **Sakura Variations** | 1923 | Two kotos and a bass koto | The last form of "from Sakura to Sakura" |
+
+*Very probably free too, once a first print from 1931 or earlier is found.* All without song:
+
+| Piece | Year | For | In the game [J] |
+|---|---|---|---|
+| **Kinuta**, the fulling block | 1928 or 1929 [from the order of a complete edition] | **Two kotos** | The first real Miyagi duet |
+| **Tanima no suisha**, the water wheel in the valley | about 1923 [the same] | Koto and shakuhachi | Could stand next to our own "wheel", or in its place |
+| **Seoto**, sound of the rapids | [1923](https://www.youtube.com/watch?v=uioySaeXQf4) | Koto and bass koto | A showpiece, hard |
+| Haru no otozure, spring comes | 1924 | Koto and shakuhachi | Calm duet |
+| Kotori no uta, song of the little birds | [1928](https://www.kotosangen.com/kotosangen/xiao_niaono_ge.html) | Koto and two shakuhachi | |
+| Kyō no yorokobi, joy of today | by 1929 | Koto and bass koto | |
+| Ochiba no odori, dance of the leaves | 1921 | Koto, shamisen, bass koto | The piece for muting |
+| Fubuki no hana, flowers in the snowstorm | 1919 | Four kotos | "Play together" |
+| Karaginuta | [1913](https://ja.wikipedia.org/wiki/唐砧) | Two kotos, two shamisen | |
+
+*Not yet, because of the USA.* The years are the earliest possible:
+
+| Piece | Written | Free in the USA from |
+|---|---|---|
+| Counting-song Variations, solo | [1940](https://www.kotosangen.com/kotosangen/shue_bei_bian_zou_qu.html) | 2036 |
+| Three Games: **Maritsuki**, Kakurenbo, Kisha gokko, solo | 1943 | 2039 |
+| Tegoto, solo | [1946](https://komuso.com/pieces/pieces.pl?piece=2620) | 2042 |
+| Sarashi-fū Tegoto, two kotos | [1952](https://ja.wikipedia.org/wiki/さらし風手事) | 2048 |
+| Fūrin and Senkō hanabi, Mushi no uta; Isuzugawa, Matsuri no taiko, Nakazora ginuta, London no yoru no ame, solos | After 1940, the last four after 1946 | 2036 or later, 2042 or later |
+
+*Left out:* songs and children's songs, because the game has no singing and the poets have rights of their own. Etenraku Variations, because others wrote the orchestra part.
+
+- **How the years in brackets were found:** a [complete edition on record](https://s.jtcf.jp/item.php?id=vzcg-8302) puts the works of each kind in the order in which they were written. Kinuta stands between Kyō no yorokobi (played in November 1929) and Haru no Umi (end of 1929), Tanima no suisha between the Sakura Variations and Seoto, both of 1923.
+- **What would settle it:** the [catalogue of Miyagi's works](https://rnavi.ndl.go.jp/mokuji_html/025932453.html) with its list of years, and the first prints in Japan's National Diet Library.
+- **Free means the music, not the edition.** Notes come from an old print or by ear, not from a new edition with its own additions, and never from somebody's recording. The violin version of Haru no Umi is by Renée Chemet and has rights of its own.
 
 **The path: collect scales and techniques.** This is the progression of the whole game. Scales are unlocked today, with a seal, a card and a tuning. Techniques get the same: a seal, a card with one sentence and the Japanese name, and an exercise of about ten seconds in place of the tuning. Then the song starts and uses it at once.
 
@@ -605,7 +652,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 | 1 | Children's songs: Kagome, Furusato, Usagi | Lesson books | 0.03 to 0.2 million | Thumb, two together | Yes, in the game |
 | 1 | Sandan no Shirabe, two kotos | Before grade 1 | 0.15 million | No pushes | No |
 | 2 | Hanaikada, two kotos | Grade 1 | 0.08 million | Parts that answer each other | No |
-| 2 | Maritsuki, two kotos | Grade 2 | few | Tune and second part | In Japan yes, in the EU from 2027. First page is in the piece player |
+| 2 | Maritsuki, two kotos | Grade 2 | few | Tune and second part | Not in the USA before 2039, see section 3. First page is in the piece player and in the game |
 | 2 | Tsuchi Ningyō, two kotos | Grade 2 | 0.15 million | Modern rhythm | No |
 | 3 | **Rokudan no Shirabe** | Grade 3, first diploma, and again in grade 8 | 2.3 million | Push after, pull, シャシャテン, コーロリン | Yes |
 | 3 | Kurokami, Yachiyo Jishi | First lessons to first diploma | 0.2 and 0.1 million | With singing and shamisen | Free, but left out: no singing |
@@ -615,11 +662,11 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 | 4 | Hachidan, Midare | Second diploma, middle level | 0.07 and 0.3 million | Like Rokudan, longer; Midare is freer | Yes |
 | 5 | OKOTO, two kotos | Grade 5 | 0.14 million | Rock rhythm | No |
 | 5 | Haru no Kyoku, Aki no Kyoku | Upper middle | 0.06 and 0.04 million | Long, with singing | Free, but left out: no singing |
-| 5 | Sakura Variations (Miyagi) | Second diploma | 1.4 million | Slides, harmonics, arpeggios | In Japan yes, elsewhere check |
-| 5 | Sarashi-fū Tegoto, two kotos | Grade 6, fourth diploma | 0.2 million | Fast dialogue | In Japan yes, elsewhere check |
+| 5 | Sakura Variations (Miyagi) | Second diploma | 1.4 million | Slides, harmonics, arpeggios | Yes, from 1 January 2027 |
+| 5 | Sarashi-fū Tegoto, two kotos | Grade 6, fourth diploma | 0.2 million | Fast dialogue | Not in the USA before 2048 |
 | 6 | Godan Ginuta, two kotos | Among the hardest | 0.1 million | Two equal parts | Yes |
-| 6 | **Haru no Umi**, koto and shakuhachi | Fourth diploma, advanced | 3.3 million | Everything; the New Year piece | In Japan yes, elsewhere check |
-| 6 | Tegoto, Seoto, London no Yoru no Ame | Fourth diploma | 1.8, 0.7 and 0.1 million | Solo showpieces | In Japan yes, elsewhere check |
+| 6 | **Haru no Umi**, koto and shakuhachi | Fourth diploma, advanced | 3.3 million | Everything; the New Year piece | Yes, from 1 January 2027 |
+| 6 | Tegoto, Seoto, London no Yoru no Ame | Fourth diploma | 1.8, 0.7 and 0.1 million | Showpieces | Seoto probably, Tegoto and London no: see section 3 |
 
 - **School clubs play something else:** modern pieces for three or more players with a bass koto. At the national festival from 2015 to 2023 one piece was played [23 times](https://www.youtube.com/watch?v=jFIwa8KOk1o), according to a video that counted the programmes [S]. The most watched koto piece of all comes from the manga and anime "Kono Oto Tomare!": [Tenkyū](https://www.youtube.com/watch?v=u5LDoMHlqHw), 18 million views [S]. All are protected.
 - **Pop songs** such as Senbonzakura and Lemon are watched by millions on the koto [S]. Protected too.
@@ -1153,7 +1200,7 @@ One rule keeps this clear: **in a duet, your own koto never plays by itself.** E
 
 | Order | Piece | Why | What is missing |
 |---|---|---|---|
-| 1 | Maritsuki | Grade 2, short, a real duet | The rest of the notes and the second part. Free in the EU only from 2027 |
+| 1 | Maritsuki | Grade 2, short, a real duet | The rest of the notes and the second part. Not free in the USA before 2039 |
 | 2 | Rokudan with its old second part, [Kumoi Rokudan](https://ja.wikipedia.org/wiki/%E5%85%AD%E6%AE%B5%E3%81%AE%E8%AA%BF) | Everybody learns Rokudan, and the second part is old too [S] | A clean note list of both |
 | 3 | Godan Ginuta | The classical koto duet, both parts equal. Very hard | Both parts |
 
