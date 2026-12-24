@@ -154,7 +154,7 @@ Other sources agree in part [S]:
 | [3](https://www.youtube.com/watch?v=wc1WikyJv_A) | Right thumb and left middle finger together | Sumire no kaori, 9 bars | Round 2, pairs |
 | [4](https://www.youtube.com/watch?v=CjXu-znQSPQ) | All three picks | Nemophila, about 8 bars, 90 beats a minute | Round 2, pairs |
 | [5](https://www.youtube.com/watch?v=Tyd89C1-5Hg) | Pushes: before, with and after the pluck | Lupinus no shiori, up to 12 bars, 80 | Round 1 for the push after, later for the push before |
-| [6](https://www.youtube.com/watch?v=KPme2QoG1yY) | Plucking with the bare little fingers | Kalmia o hanatsu, about 8 bars, 60 | Not in the game |
+| [6](https://www.youtube.com/watch?v=KPme2QoG1yY) | Plucking with the bare little fingers | Kalmia o hanatsu, 8 bars, 60 | Only the sound: the player taps as always |
 | [7](https://www.youtube.com/watch?v=obF91hwo17g) | Tremolo on one string | Blue Rose, about 8 bars, 78 | Round 3 |
 | [8](https://www.youtube.com/watch?v=1cEmpwb6Bls) | Tremolo on two strings, louder and softer | Suzuran no sasayaki, up to 12 bars, 65 | Round 5 |
 
@@ -261,7 +261,14 @@ Checked in the game's files: each version needs only techniques from its own rou
 
 **Two trial routes** (the user, 24 December 2026): our own koto school, and beside it Kotomen's school with Kotomen's songs. They do not mix, and "Next" never leads from one to the other.
 
-**Kotomen's school**, `#/path/kotomen`: the six songs of lessons 3 to 8, in that order, each with its own tuning, the name of its composer and a link to its lesson. The route is built (`docs/kotomen.js`), but **its notes are missing**. They are typed in from the free scores once those are in `koto-tabs`. Until then no button shows the route. New for it: plucks with the bare finger, a tuning for each song, two lines at once, marks for loudness, a short last bar. Tried with made-up songs, not with Kotomen's.
+**Kotomen's school**, `#/path/kotomen`: the six songs of lessons 3 to 8, in that order, each with its own tuning, the name of its composer and a link to its lesson. Built on 24 December 2026 on `claude/koto-school` (`docs/kotomen.js`), not online.
+
+- **The notes** come from the free scores. Each song has two versions, staff notation and string numbers. A script compared every note with both: no difference [C].
+- **Two places where the versions differ:** Blue Rose has the speed 78 with string numbers and 65 in the staff version; we took 78. In the last two bars of Suzuran no Sasayaki the tremolo goes on while the left hand plucks below it; the staff version ends it earlier. We took the version with string numbers.
+- **Sumire no Kaori has no speed on the sheet.** Ours is 80, a guess.
+- **Levels:** all on Normal, only Suzuran on Every note, because of its tremolos on two strings. There too it sounds at the speed on the sheet.
+- **What the koto plays by itself:** the low strings under a tremolo, since one hand cannot do both, and the middle note where three sound together.
+- **To check by ear, against the videos:** the speeds, the sound of the bare fingers in Kalmia, and whether the quick pushes in Lupinus no Shiori can be played on a phone (three of them come 0.4 seconds after the note before).
 
 **The koto school** (asked for by the user on 24 December 2026, built the same day on `claude/koto-school`, not online). A path of its own beside the numbered rounds, `#/path/school`, with nine small pieces after the order of Kotomen's lessons:
 
