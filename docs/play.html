@@ -73,12 +73,12 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       </div>
     </div>
     <div class="menu box path atlas" id="atlas" role="dialog" aria-labelledby="mapTitle" hidden>
-      <div class="head"><h2 id="mapTitle" data-t="map.title">Your paths</h2><p id="mapCount"></p><button type="button" class="quiet" id="roundOpen" data-t="region.round1">Round 1</button><button type="button" class="quiet" id="schoolOpen" data-t="school.open">Koto school (trial)</button><button type="button" class="quiet" id="kotomenOpen" hidden data-t="kotomen.open">Kotomen’s school (trial)</button></div>
+      <div class="head"><h2 id="mapTitle" data-t="map.title">Your paths</h2><p id="mapCount"></p><button type="button" class="quiet" id="roundOpen" data-t="region.round1">Round 1</button><button type="button" class="quiet" id="nightOpen" hidden>Round 2</button><button type="button" class="quiet" id="schoolOpen" data-t="school.open">Koto school (trial)</button><button type="button" class="quiet" id="kotomenOpen" hidden data-t="kotomen.open">Kotomen’s school (trial)</button></div>
       <div id="chart"></div>
       <div class="stop"><div><p id="mapName"></p><p id="mapText"></p></div><div class="go"><button type="button" class="main" id="mapGo" data-t="path.go">Continue</button><button type="button" id="mapBack" data-t="path.back">Back</button></div></div>
     </div>
     <div class="menu box path" id="path" role="dialog" aria-labelledby="pathTitle" hidden>
-      <div class="head"><span id="pathSign"></span><h2 id="pathTitle"></h2><p id="pathCount"></p><button type="button" class="quiet" id="roundMap" hidden data-t="path.map">Map</button><button type="button" class="quiet" id="schoolToo" hidden data-t="school.open">Koto school (trial)</button><button type="button" class="quiet" id="kotomenToo" hidden data-t="kotomen.open">Kotomen’s school (trial)</button><p id="pathAbout"></p></div>
+      <div class="head"><span id="pathSign"></span><h2 id="pathTitle"></h2><p id="pathCount"></p><button type="button" class="quiet" id="roundMap" hidden data-t="path.map">Map</button><button type="button" class="quiet" id="roundToo" hidden data-t="region.round1">Round 1</button><button type="button" class="quiet" id="nightToo" hidden>Round 2</button><button type="button" class="quiet" id="schoolToo" hidden data-t="school.open">Koto school (trial)</button><button type="button" class="quiet" id="kotomenToo" hidden data-t="kotomen.open">Kotomen’s school (trial)</button><p id="pathAbout"></p></div>
       <ol id="stops"></ol>
       <div class="stop"><div role="status"><p id="stopName"></p><p id="stopText"></p></div><div class="go"><button type="button" class="main" id="pathGo" data-t="path.play">Play</button><button type="button" id="pathBack" data-t="path.map">Map</button></div></div>
     </div>
