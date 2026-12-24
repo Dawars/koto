@@ -302,6 +302,8 @@ Decided on 24 December 2026: our own wheel gets composed. Tetsudō Shōka comes 
 | 3 and 4 | Adds pulls, tremolos and scrapes | Plays a richer part, no longer helps |
 | 5 | Has every note | Rests: the tune alone, or "Swap parts" and the player accompanies |
 
+**Built on 24 December 2026 with the five songs that exist** [C]: the line, the teacher, two times through, the taste of later and the question about music (`docs/round.js`). The wheel, Sakura for two and the second voices join when they are composed. Until then the teacher in Edo Lullaby has only 10 notes in 66 seconds, so there the second voice matters most [C]. Not built: the teacher playing one phrase first, and offering the harder versions to those who answered "A little".
+
 *How to build it, smallest step first* [J]:
 
 1. **The round as a line.** Sakura, Kagome, Tetsudō Shōka, Usagi, Edo Lullaby, the wheel, Sakura for two, one after the other on Easy. Until round 2 is built, the map opens after round 1 as it does today. What somebody has opened already stays open.
