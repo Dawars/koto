@@ -7,25 +7,28 @@ export function litString(o, A, s, strokes, { from = GEOM.headX, L = A.L[s], das
 // ---- the divider between the hands ----
 // Left of it the left hand pushes and pulls, every string. On a koto that happens left of the bridges, so the line runs along their right side as one smooth curve, down to the bridge of string 13. The bridges of the far strings mostly lie outside the picture: there it keeps TOP of the width free for a thumb, down to string 2, and swings out from there.
 // SWING: 1 is a straight line. It swings only as far as the middles of the strings allow, where harmonics are pressed: CLEAR points away from them, and a fingertip from that of string 13. ABOVE: so far above string 1 a finger still means that string. BEND: how round both ends are.
+// String 1 is often tuned like string 5 or lower, and its bridge is far to the left. Where it is tuned higher (some Hirajōshi have it an octave higher), its bridge stands further right than those of the next strings: there the line begins at that bridge and swings back to the left before string 2.
 const TOP = .17, SWING = 2, CLEAR = 28, TIP = 36, ABOVE = 20, BEND = .08, round = u => (u + Math.hypot(u, BEND)) / 2, middle = (A, s) => GEOM.headX + A.L[s] / 2;
 function curve(A) {
-  const last = A.L.length - 1, x0 = Math.max(0, A.at(0, GEOM.headX + GEOM.total)[0]) + A.W * TOP, far = A.alongAt(x0), top = Math.max(0, A.at(0, far)[1] - ABOVE), y0 = A.at(1, far)[1], y1 = A.at(last, GEOM.headX + A.L[last])[1], x1 = Math.max(A.W * .3, x0, Math.min(A.at(last, freeEnd(A.L[last]) - .02)[0], A.at(last, middle(A, last))[0] - TIP));
+  const last = A.L.length - 1, x0 = Math.max(0, A.at(0, GEOM.headX + GEOM.total)[0]) + A.W * TOP, far = A.alongAt(x0), y0 = A.at(1, far)[1], y1 = A.at(last, GEOM.headX + A.L[last])[1], x1 = Math.max(A.W * .3, x0, Math.min(A.at(last, freeEnd(A.L[last]) - .02)[0], A.at(last, middle(A, last))[0] - TIP));
   const part = y => 1 - round(1 - round((y - y0) / (y1 - y0))); let p = SWING; for (let s = 1; s < last; s++) { const [x, y] = A.at(s, middle(A, s)), v = part(y), free = (x - CLEAR - x0) / (x1 - x0 || 1); if (free < 1) p = Math.min(p, Math.log(1 - Math.max(.01, free)) / Math.log(1 - v)); } p = Math.max(1, p);
-  const line = y => y < top ? 0 : x0 + (x1 - x0) * (1 - (1 - part(y)) ** p); return { line, top, marks: clear(A, line) };
+  const start = Math.min(A.at(0, freeEnd(A.L[0]) - .02)[0], A.at(0, middle(A, 0))[0] - TIP), more = Math.max(0, start - x0), first = [0, .5, 1].map(k => A.at(0, A.alongAt(x0 + k * more))[1]), top = Math.max(0, Math.min(...first) - ABOVE), low = Math.max(...first), ease = y => { const k = Math.max(0, Math.min(1, (y - low) / Math.max(6, y0 - low))); return (1 - k * k) ** 4; };
+  // s: the string a finger means; without it, the line as it is drawn
+  const line = (y, s) => y < top ? 0 : x0 + (x1 - x0) * (1 - (1 - part(y)) ** p) + more * (s === undefined ? ease(y) : s ? 0 : 1); return { line, top, marks: clear(A, line) };
 }
 // Where harmonics are pressed: the real middles, or, when the line reaches one of them, all of them squeezed together evenly toward the nearest one, until each is clear of it.
 function clear(A, line) {
-  const real = A.L.map((_, s) => middle(A, s)), near = Math.min(...real), put = f => real.map(v => near + (v - near) * f), free = f => put(f).every((x, s) => { const [px, y] = A.at(s, x); return px >= line(y) + CLEAR - 1; });
+  const real = A.L.map((_, s) => middle(A, s)), near = Math.min(...real), put = f => real.map(v => near + (v - near) * f), free = f => put(f).every((x, s) => { const [px, y] = A.at(s, x); return px >= line(y, s) + CLEAR - 1; });
   if (free(1)) return real; let lo = .2, hi = 1; for (let i = 0; i < 12; i++) { const f = (lo + hi) / 2; if (free(f)) lo = f; else hi = f; } return put(lo);
 }
-// How far right the line is at height y; mark: where the harmonic of string s is, in metres along the koto.
+// How far right the line is at height y, for string s; mark: where the harmonic of string s is, in metres along the koto.
 export function divider(A) {
   let key = '', at = null; const now = () => { const { s, x, y, a, p } = A.look, k = `${A.L} ${s} ${x} ${y} ${a} ${p} ${A.W} ${A.H}`; if (k !== key) { key = k; at = curve(A); } return at; };
-  return Object.assign(y => now().line(y), { top: () => now().top, mark: s => now().marks[s] });
+  return Object.assign((y, s) => now().line(y, s), { top: () => now().top, mark: s => now().marks[s] });
 }
 // The left hand's side is a little lighter, and golden or blue while it bends a string.
 export function showZone(o, A, hands, H) {
-  const lit = hands?.find(h => h.on)?.kind, top = A.border.top?.() ?? 0, line = Array.from({ length: 41 }, (_, i) => top + (H - top) * i / 40).map(y => [A.border(y), y]), draw = q => { o.beginPath(); q.forEach(p => o.lineTo(...p)); };
+  const lit = hands?.find(h => h.on)?.kind, top = A.border.top?.() ?? 0, line = Array.from({ length: 121 }, (_, i) => top + (H - top) * i / 120).map(y => [A.border(y), y]), draw = q => { o.beginPath(); q.forEach(p => o.lineTo(...p)); };
   o.fillStyle = lit === 'push' ? 'rgba(255,212,94,.15)' : lit ? 'rgba(143,188,240,.18)' : 'rgba(255,225,170,.14)'; draw([[0, top], ...line, [0, H]]); o.fill(); draw(line); o.strokeStyle = 'rgba(255,240,215,.3)'; o.lineWidth = 2; o.lineJoin = 'round'; o.stroke();
 }
 // ---- the hand itself ----
