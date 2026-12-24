@@ -9,7 +9,7 @@ export function createSolo({ st, holding, send, clogged = () => false, own = () 
   const mine = () => on && state()?.phase === 'solo' && state().solo?.id === id();
   // ---- the strings ---- each with the time at which it sounds, on the clock of the room
   function tell(m, wait) {
-    const t = room() + 1000 * Math.max(0, wait), s = m.s; if (m.type === 'pluck') buf.push([t, 'p', s, r3(clip(m.vel ?? .6, 0, 1.5)), m.opt?.bare ? -1 : r3(clip(m.opt?.touch ?? 0, 0, 1))]); else if (m.type === 'rub') buf.push([t, 'r', s, r3(clip(m.vel ?? 1, 0, 1.5))]); else if (m.type === 'press') buf.push([t, 'b', s, r3(clip(m.semis, -4, 4)), r3(clip(m.time ?? .07, 0, 2))]); else if (m.type === 'land') buf.push([t, 't', s, m.opt?.mute ? 1 : 0]);
+    const t = room() + 1000 * Math.max(0, wait), s = m.s, at = m.opt?.place === undefined ? [] : [{ place: r3(clip(m.opt.place, 0, 1.9)) }]; if (m.type === 'pluck') buf.push([t, 'p', s, r3(clip(m.vel ?? .6, 0, 1.5)), m.opt?.bare ? -1 : r3(clip(m.opt?.touch ?? 0, 0, 1)), ...at]); else if (m.type === 'rub') buf.push([t, 'r', s, r3(clip(m.vel ?? 1, 0, 1.5)), ...at]); else if (m.type === 'press') buf.push([t, 'b', s, r3(clip(m.semis, -4, 4)), r3(clip(m.time ?? .07, 0, 2))]); else if (m.type === 'land') buf.push([t, 't', s, m.opt?.mute ? 1 : 0]);
     else if (m.type === 'fall') buf.push([t, 'f', s, m.dir < 0 ? -1 : 1, r3(clip(m.vel ?? .5, 0, 1.5))]); else if (m.type === 'hit' && s < 13) buf.push([t, 'h', s, r3(clip(m.speed, 0, 2)), r3(clip(m.opt?.at ?? .3, 0, 1.5))]); else if (m.type === 'stand') buf.push([t, 'u', s, r3(clip(m.L, .1, 1.5))]);
   }
   const hand = (m, wait) => { if (wait > SOON) queue.push({ m, at: clock() + 1000 * wait }); else tell(m, wait); };
@@ -18,7 +18,7 @@ export function createSolo({ st, holding, send, clogged = () => false, own = () 
     else if (m.type === 'move') { buf = buf.filter(e => e[1] !== 'm' || e[2] !== m.s); buf.push([0, 'm', m.s, r3(m.L)]); } else if (m.type === 'silence') buf.push([0, 'q', 0]); else tell(m, 0);
   }
   function flush() {
-    clearTimeout(hurry); hurry = 0; if (clogged()) buf = buf.filter(e => 'mbfuq'.includes(e[1])); if (!buf.length) return; const a = Math.round(room()), e = buf.map(([t, k, ...v]) => 'prbfh'.includes(k) ? [k, ...v, r3(clip((t - a) / 1000, 0, 12))] : [k, ...v]); buf = []; while (e.length) send({ k: 'str', e: e.splice(0, 60), a });
+    clearTimeout(hurry); hurry = 0; if (clogged()) buf = buf.filter(e => 'mbfuq'.includes(e[1])); if (!buf.length) return; const a = Math.round(room()), e = buf.map(([t, k, ...v]) => { const at = v.at(-1)?.place; if (at !== undefined) v.pop(); return 'prbfh'.includes(k) ? [k, ...v, r3(clip((t - a) / 1000, 0, 12)), ...(at === undefined ? [] : [at])] : [k, ...v]; }); buf = []; while (e.length) send({ k: 'str', e: e.splice(0, 60), a });
   }
   // Whatever the game tells its sound comes by here first. The phone keeps playing all of it, but without a sound while the big screen has it, so it can go on at once when the connection is lost.
   function hears(m) {

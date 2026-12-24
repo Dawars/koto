@@ -27,7 +27,7 @@ void main() {
   vec4 pic = ink(at) * inside * r.w * skin[1].z; vec3 raw = mix(c, skin[0].xyz, r.w) * figure; vec4 leaf = vec4(0.); if (skin[5].w > 0. && skin[1].w > 0.) { leaf = strewn(r.xyz); raw = mix(raw, gilt(raw, r.xyz, leaf, l), skin[1].w * r.w); } if (skin[7].w > 0.) { raw = mix(raw, seared(r.xyz, skin[0].w, skin[0].xyz, skin[7].xyz, smoothstep(.35, .6, abs(a.z))), r.w); figure = mix(figure, .35 + .65 * raw.y / skin[0].y, r.w); } vec3 own = raw * (1. - pic.a) + pic.rgb * mix(1., figure, .2);
   vec3 seen = own * lit + shine; if (skin[5].w > 0.) { vec3 to = bounce(r.xyz, a, v, skin[5].w * r.w); seen = own * lit * (1. - to.z) + heaven(to.xy, skin[5].xyz, skin[6].xyz, vec2(0.)) * to.z * 2.6 + glitter(lean(leaf, a, v, sun), leaf.z * skin[1].w * r.w * (1. - pic.a)) + shine * (1. - r.w); } if (skin[2].w > 0.) { vec2 woven = cloth(r.xyz, a, v, sun); seen = mix(seen, pic.rgb * (woven.x + woven.y) + .04 * woven.y, pic.a * step(r.x + 1e-5, skin[2].w)); }
   o = vec4(pow(seen, vec3(1. / 2.2)), 1.); }`;
-// Resolves when the browser has compiled the program, so that nothing stands still meanwhile. Most can be asked whether it is ready. In Safari (it alone knows GestureEvent) the question itself waits for the answer, and the page with it, for half a second and more on a first visit; so there nothing is asked for PATIENCE ms.
+// Resolves when the browser has compiled the program. In Safari (it alone knows GestureEvent) nothing is asked for PATIENCE ms, because the question itself would stop the page.
 const PATIENCE = 700;
 // The program and the shapes on one canvas. many: several kotos on one page share them (shop) and copy their picture from there, as a browser keeps only 16 WebGL canvases alive, on Android 8.
 let shop = null;
