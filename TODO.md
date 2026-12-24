@@ -38,7 +38,6 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
 - [ ] Round 2, the autumn night, is online: listen to the teacher in Kōjō no Tsuki and Mushi no Koe, and try it on a phone (plan, section 3)
-- [ ] Etenraku Imayō, our first song for koto and shakuhachi (branch `claude/shakuhachi-song`, brings the calculated band instruments with it): listen to it, then decide whether it goes online (plan, section 3)
 - [ ] The koto school (`docs/school.js`, `#/path/school`), online as a trial: try it on a phone and decide: does "press first" come into the rounds? Its words are only in English so far (plan, section 3)
 - [ ] Kotomen's school (`docs/kotomen.js`, `#/path/kotomen`), online as a trial: the six songs are in and agree with both versions of the scores. Compare each with its video by ear, above all the speeds, and try the quick pushes of Lupinus on a phone. The songs come out again if anything in the game is ever sold (plan, section 3)
 - [ ] A little piece of our own for the back-stroke, 8 to 12 bars, like those of the koto school
