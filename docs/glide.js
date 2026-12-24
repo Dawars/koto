@@ -46,9 +46,9 @@ export function wiping({ stage, lay, on, gap }) {
 export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, letGo, score, tr, gapAt, rubs, runs, holds, pressed, glide, zig }) {
   const spot = b => ({ b, far: 0, ripe: true }), over = b => now() > b.t + b.slide.end + 1.5 * st.game.c.speed;
   const S = {
-    sound(b, s, force = 1) { strike(s, Math.min(.9, slideNotes(b.notes[0])[b.slide.strings.indexOf(s)].vel * force)); },
+    sound(b, s, force = 1, x) { strike(s, Math.min(.9, slideNotes(b.notes[0])[b.slide.strings.indexOf(s)].vel * force), undefined, undefined, x); },
     hit(r, s, force) {
-      const b = r.b; if (!b.slide.strings.includes(s) || r.seen.has(s)) return; r.seen.add(s); S.sound(b, s, force);
+      const b = r.b; if (!b.slide.strings.includes(s) || r.seen.has(s)) return; r.seen.add(s); S.sound(b, s, force, r.x);
       if (r.seen.size >= b.slide.need && stage.holding.has(b) && st.game.held(b)) { stage.burst(s, b.state, b.slide.run ? undefined : tr('mark.slide')); score(); st.lesson?.slid?.(b.slide.dir); }
     },
     to(id, r, x, y, ms) {
@@ -82,7 +82,7 @@ export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, let
         if (q.way && (s - q.top) * q.way < 0) q.back = true; else { q.way ??= dir; q.top = s; }
         const t = now(), slide = q.back ? null : g.c.blossoms.find(b => b.slide && !b.state && g.due(b, t) && b.slide.dir === dir && Math.abs(b.lane - s) <= 1); q.hit = s; q.hitAt = ms;
         if (slide) { tap(slide.lane, ms, 0, spot(slide)); takeUp(id, slide, x, y); runs.delete(id); glide.up(id); hit.slice(i).forEach(k => S.hit(rubs.get(id), k, 1)); return; }
-        strike(s, loudAt(g.c, t, s) * Math.min(1, .7 + .3 * v)); stage.down[s] = performance.now();
+        strike(s, loudAt(g.c, t, s) * Math.min(1, .7 + .3 * v), undefined, undefined, x); stage.down[s] = performance.now();
       }
     },
     key(l, code) {

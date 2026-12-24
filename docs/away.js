@@ -10,3 +10,15 @@ export function watchAway({ playing, pause, shown, page = window, size = () => [
   page.addEventListener('pointercancel', e => { const inside = down.get(e.pointerId); down.delete(e.pointerId); if (inside) go(); }, true);
   every(() => { const t = clock(), late = t - was > 2 * EVERY, at = shown(); was = t; still = late || at !== last || !playing() ? 0 : still + 1; last = at; if (still >= STILL) { still = 0; go(); } }, EVERY);
 }
+// A phone sometimes takes a finger off the glass without telling the page, and its string stayed pushed. Every touch event brings the list of the fingers that are really there. Who is missing in it is lifted here, as if the news had come: each finger in the list belongs to the nearest one we know of, and what is left over is gone.
+// NEW: ms for which a finger may still be missing in the list, as it has only just come down. A page that is hidden has no fingers on it.
+export const NEW = 120;
+export function watchFingers({ page = window, doc = document, clock = () => performance.now(), up = id => new PointerEvent('pointerup', { pointerId: id, pointerType: 'touch', bubbles: true }) } = {}) {
+  const held = new Map(), lift = id => { const h = held.get(id); held.delete(id); h.target.dispatchEvent(up(id)); }, on = (k, f) => page.addEventListener(k, f, { capture: true, passive: true });
+  on('pointerdown', e => { if (e.pointerType === 'touch') held.set(e.pointerId, { x: e.clientX, y: e.clientY, t: clock(), target: e.target }); }); on('pointermove', e => { const h = held.get(e.pointerId); if (h) { h.x = e.clientX; h.y = e.clientY; } }); for (const k of ['pointerup', 'pointercancel']) on(k, e => held.delete(e.pointerId));
+  for (const k of ['touchstart', 'touchend', 'touchcancel']) on(k, e => {
+    if (held.size <= e.touches.length) return; const pairs = [...e.touches].flatMap((f, i) => [...held].map(([id, h]) => ({ i, id, d: Math.hypot(f.clientX - h.x, f.clientY - h.y) }))).sort((a, b) => a.d - b.d), there = new Set(), used = new Set(); for (const { i, id } of pairs) if (!used.has(i) && !there.has(id)) { used.add(i); there.add(id); }
+    for (const [id, h] of [...held]) if (!there.has(id) && clock() - h.t > NEW) lift(id);
+  });
+  doc.addEventListener('visibilitychange', () => { if (doc.hidden) [...held.keys()].forEach(lift); });
+}

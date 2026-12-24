@@ -3,6 +3,7 @@
 The order follows `reports/Koto game design.md`, which has the reasons and details. Finished items move out of this list.
 
 ## 1. Repairs first
+- [x] "Have you played an instrument before?" (the user, 24 December 2026: broken and unpolished) comes only at the end of the first tutorial, as a card with a bud, an opening and an open blossom, and goes on to the song without tuning again. Before, it also came at the first "Play" of a player who already knew a tuning, on an empty lesson screen, and led to the tuning (`meet` in `docs/round.js`)
 - [ ] Try the sound on a real iPhone with the ring switch set to silent. The game asks for it already (`navigator.audioSession` in `sound.js`); nobody has heard it yet
 
 ## 2. Game
@@ -34,6 +35,11 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Learning with a teacher, the rest (plan, section 3; built with five songs on 24 December 2026): the teacher plays one phrase first, and players who answered "A little" are offered the harder versions when round 1 went well
 - [x] Decided on 24 December 2026: a song with a teacher goes slowly first with the tune together, 75 seconds at the most, then at full speed with the second koto
 - [x] Round 1 has its music: the wheel and Sakura for two (`docs/duets.js`) close the line, the taste after the tutorial is Sakura for two, and Kagome, Usagi and Edo Lullaby have written second voices (`teacher`)
+- [ ] **The start is still monotone, the main problem** (measured in the plan, section 3). The trial of 24 December 2026 did not come into the game: it added little and complicated things. The next idea should make what is there better, not add more
+- [ ] Decide: do the short slides over three strings in the other songs become taps again? 24 on Easy, 32 on Normal, most in Tōryanse and Kōjō no Tsuki for two (`glissandi` in `docs/game-core.js`)
+- [ ] Pushes leave no time: 36 of the 38 in rounds 1 and 2 end less than 0.25 seconds before the next note. End a push as soon as the note is up, so that the hand is free (`pushOf` in `docs/game-core.js`; old challenge links must stay right)
+- [x] Strings break: the first in the hundredth song, at a random moment while it is played, then now and then with at least ten safe songs in between. A new one costs 2 petals, in a window at the next menu or start, or in the store (`docs/snap.js`)
+- [ ] Strings that break, on a real phone: listen to the snap, and is the chance for each song (5%, so about 30 songs between two breaks) right?
 - [ ] Round 1: listen to the wheel and Sakura for two inside the game. The wheel takes about two minutes on Easy: right for a beginner's sixth song?
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
@@ -52,7 +58,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] New folk songs to fill the regions, own arrangements of the old tunes: Saitarō Bushi and Aizu Bandaisan (North), Kokiriko Bushi (Centre), Konpira Fune Fune (Inland Sea), Kuroda Bushi and Itsuki Lullaby (Kyūshū), Tinsagu nu Hana and Asadoya Yunta with an Okinawan tuning
 - [ ] More songs with pulls and tremolos, so that each is in three songs (plan, section 3)
 - [ ] A clean note list of Rokudan, all six sections, from the [koto book of 1888](https://dl.ndl.go.jp/info:ndljp/pid/857651), the first in staff notation. The first section is in the game, read from recordings (plan, section 3)
-- [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
+- [ ] Rhythms of the koto and of Japan: how to introduce them without complicating things (what there is: plan, section 4)
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
 - [ ] Try the new start screen and room on a real phone: does everything fit above the browser's bars, and is "All songs" found?
@@ -88,7 +94,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Sound of a loose pick: a little rattle on every pluck
 - [ ] Try the petal storm and the cheering figures on a real phone: does it run smoothly, and do the figures have room above the points? Both are built
 - [x] "Play together": replace the 3D people in the audience, who looked too much like the figures of a well-known game maker. They are now flat figures in the manner of woodblock prints (`docs/together-crowd.js`)
-- [x] "Play together", one player alone: the bridges on the big screen moved in jerks while tuning. They now glide through every place between two messages (`createBridges`). Still to see on a real television: whether the glow on the wood flashes
+- [x] "Play together", one player alone: the bridges on the big screen moved in jerks while tuning. They now glide through every place between two messages (`createBridges`). The glow on the wood no longer flashes with every message: a moving bridge counted as a pluck (24 December 2026)
 - [ ] "Play together": try the new connection with real phones on a busy Wi-Fi. Rebuilt and tried with several players in one browser, with gaps of 5 s, dead lines and a closed room, but not with real devices (24 December 2026)
 - [ ] First visit on a real iPhone: does the page scroll at once now? The standstill was measured and fixed with WebKit on a Mac, up to 4.8 s before and 0.19 s after. To try it again as a first visit, delete the website's data in Safari's settings
 - [ ] "Play together" from outside the Wi-Fi: built and tried with a relay of our own on one computer (24 December 2026). Still to do by the owner of the Cloudflare account: create the TURN key and publish the program, five steps in `relay/README.md`. Then try it with a phone on mobile data. Until then nothing of it shows
