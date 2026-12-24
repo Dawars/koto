@@ -1,11 +1,11 @@
 {
  "about": "Versions of the koto models and what was computed with which. Kept by tools/models.mjs; README, \"Versions of the models\".",
  "inUse": {
-  "body": "body-2",
+  "body": "body-4",
   "simple": "simple-2",
   "settings": "settings-1",
-  "sound": "sound-1",
-  "knock": "knock-1"
+  "sound": "sound-2",
+  "knock": "knock-2"
  },
  "versions": {
   "body-1": {
@@ -96,6 +96,48 @@
      [-12.6, -13.54, -14.57, -16.24, -19.36, -12.81, -13.81, -15.31, -18.94, -24.25, -14.34, -15.45, -17.24, -22.1, -29.58]
     ]
    }
+  },
+  "sound-2": {
+   "date": "2026-12-24",
+   "about": "The koto with the shape of body-4, December 2026.",
+   "with": {
+    "body": "body-2",
+    "settings": "settings-1"
+   },
+   "is": {
+    "heard": [
+     [1.04, 1.24, 3.01, 3.02, -1.61, 3.18, 3.03, 3.87, 2.79, -2.49, 1.28, 0.68, 0.3, -2.68, -9.22],
+     [1.78, 2.01, 3.25, 2.72, -2.07, 2.94, 3, 3.64, 2.25, -3.12, -0.23, -0.49, -0.85, -3.74, -10.17],
+     [-2.01, 0.22, 3.34, 2.22, -3.51, -2.47, -0.16, 2.91, 1.53, -4.82, -13.09, -10.77, -7.56, -8.53, -14.46]
+    ]
+   }
+  },
+  "knock-2": {
+   "date": "2026-12-24",
+   "about": "The koto with the shape of body-4, December 2026.",
+   "with": {
+    "body": "body-2",
+    "settings": "settings-1"
+   },
+   "is": {
+    "heard": [
+     [26.38, 22.96, 20.31, 14.87, 7.17, 18.11, 8.04, 6.4, 4.49, 1.29, 8.11, -0.15, -1.85, -4.67, -9.66],
+     [-11.58, -13.18, -14.61, -16.69, -19.68, -11.51, -13.43, -15.38, -19.28, -24.59, -12.77, -14.81, -16.99, -22.09, -29.73]
+    ]
+   }
+  },
+  "body-4": {
+   "date": "2026-12-24",
+   "about": "The shape of one real koto, Kimi Coaldrake's of 1981, measured in the CT pictures of her 2020 paper (CC BY): thickness of the shell along its length, height, bars, places of the holes, and the closed chamber at the player's end. Wood as in body-2, losses across the grain as in her table I. Hanging free: air 88 and 168, bending 96, twisting 192 Hz; her koto was measured at 83-88, 162-169, 100-102 and 190-195. Better on the recordings without any fitting: 9.68 and 9.71 instead of 9.89 and 10.07.",
+   "is": {
+    "solver": "fcf785645e17",
+    "files": {
+     "body-mesh.bin": "2116c80f6951",
+     "body-stand.bin": "dc3bb2de762a",
+     "body-stage.bin": "d1daeaef8a81",
+     "body-desk.bin": "fe4f56849b23"
+    }
+   }
   }
  },
  "made": {
@@ -104,7 +146,7 @@
     "body": "body-1"
    },
    "is": "ce54726243b6",
-   "known": "fitted on body-1. Fitted again on body-2, the score only went from 9.89 to 9.76, and from 10.07 to 9.98 on recordings that were held out: too little to change the sound for."
+   "known": "fitted on body-1. On body-4 those that depend on the body were fitted again (jointLoss, mobility, footStiff, bridgeQ): 9.68 became 9.59 on the fitted recordings, but on the held-out ones it stayed at 9.71, so the old ones are as good."
   },
   "kotos.json, settings": {
    "with": {
@@ -115,89 +157,89 @@
   },
   "kotos.json, loudness": {
    "with": {
-    "sound": "sound-1"
+    "sound": "sound-2"
    },
-   "is": "f74aab1b052b"
+   "is": "60305ccce49b"
   },
   "body-motion.bin": {
    "with": {
-    "body": "body-2"
+    "body": "body-4"
    },
-   "is": "5b06981f9e78"
+   "is": "d44f9170c731"
   },
   "mesh-view.bin": {
    "with": {
-    "body": "body-2"
+    "body": "body-4"
    },
    "files": {
-    "body-motion.bin": "5b06981f9e78"
+    "body-motion.bin": "d44f9170c731"
    },
-   "is": "3d1eb3a262a1"
+   "is": "8ec91f1224fd"
   },
   "body-glow.bin.gz": {
    "with": {
-    "body": "body-2"
+    "body": "body-4"
    },
    "files": {
-    "body-motion.bin": "5b06981f9e78"
+    "body-motion.bin": "d44f9170c731"
    },
-   "is": "71763ec30115"
+   "is": "e15409c40e14"
   },
   "notes.mp3": {
    "with": {
-    "sound": "sound-1"
+    "sound": "sound-2"
    },
    "files": {
-    "notes-map.json": "18c45a43b271"
+    "notes-map.json": "ba3670fe0ae7"
    },
-   "is": "660fd3e8416e"
+   "is": "c214c271d0a6"
   },
   "fall.mp3": {
    "with": {
-    "sound": "sound-1",
-    "knock": "knock-1"
+    "sound": "sound-2",
+    "knock": "knock-2"
    },
-   "is": "d82a2bcee4e5"
+   "is": "83b02f6ba38f"
   },
   "glow.png": {
    "with": {
-    "sound": "sound-1"
+    "sound": "sound-2"
    },
    "files": {
-    "body-glow.bin.gz": "71763ec30115",
-    "glow.json": "ab5a6e014f7a"
+    "body-glow.bin.gz": "e15409c40e14",
+    "glow.json": "f2491f14a607"
    },
-   "is": "cae1d62bcc2d"
+   "is": "95c45bb43f30"
   },
   "dynamics.js, LOUD": {
    "with": {
-    "sound": "sound-1"
+    "sound": "sound-2"
    },
-   "is": "e2c6699492c1"
+   "is": "95231df6bdb2"
   },
   "koto-partials.js": {
    "with": {
-    "sound": "sound-1"
+    "sound": "sound-2"
    },
-   "is": "cebb2ef0ebd3"
+   "is": "1866bee264fd"
   },
   "koto-wasm.js": {
    "with": {},
    "files": {
-    "engine/koto.c": "2b88fcfeef3c",
+    "engine/koto.c": "f98bd1658e82",
     "engine/koto.h": "fdf67a80f6ce",
     "engine/ji-data.h": "ad81847d07be"
    },
-   "is": "69dbf8c6a44d"
+   "is": "de43d5aedf61"
   },
   "order.json": {
    "with": {
-    "sound": "sound-1"
+    "sound": "sound-2"
    },
    "files": {
-    "body-glow.bin.gz": "71763ec30115"
+    "body-glow.bin.gz": "e15409c40e14"
    },
-   "is": "43f55ac6781b"
+   "is": "2ccc8b6fabc5"
   }
  }
 }

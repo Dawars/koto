@@ -1,7 +1,7 @@
 """Solver bricks + air pressure of the lowest resonances -> docs/mesh-view.bin, for looking inside the koto in the live 3D view (docs/body-inside.js).
 Same solve as export.py. The wood's movement comes from body-motion.bin (run export_motion.py first), so the sign of each pressure is matched to it."""
-import json, numpy as np; from pathlib import Path; from koto_fem import *; from ports import ports; from places import mixed
-NM = 48; F_ = np.load('modes.npz')['f']; r = solve(nev=430, nair=420, hx=.03, ny=8, ncav=2, nsh=2); m, g = r['mesh'], r['g']; ms, ma, bs, ba = r['ms'], r['ma'], r['bs'], r['ba']
+import json, numpy as np; from pathlib import Path; from koto_fem import *; from versions import MODES; from ports import ports; from places import mixed
+NM = 48; F_ = np.load('modes.npz')['f']; r = solve(nev=MODES.get(VERSION, (430, 420))[0], nair=MODES.get(VERSION, (430, 420))[1], hx=.03, ny=8, ncav=2, nsh=2); m, g = r['mesh'], r['g']; ms, ma, bs, ba = r['ms'], r['ma'], r['bs'], r['ba']
 from scipy.spatial import cKDTree
 tree = cKDTree(m.p.T); vs = tree.query(ms.p.T)[1]; va = tree.query(ma.p.T)[1]; N = m.p.shape[1]
 U = np.zeros((NM, N, 3)); P = np.zeros((NM, N)); onwood = np.zeros(N, np.uint8); onwood[vs] = 1

@@ -5,5 +5,5 @@ for name, out in (('modes', 'mesh'), ('modes-stand', 'stand'), ('modes-stage', '
     file = (TEST or HERE) / f'{name}.npz'
     if not file.exists(): continue
     d = np.load(file); f, H, port, xs = d['f'], d['H'], d['port'].astype(np.float64), d['xs']; K, n = len(f), len(port); top = np.abs(port).max((1, 2, 3)); q = np.round(port / top[:, None, None, None] * 32767).astype('<i2'); top = np.r_[top, np.zeros(K - n)]
-    head = np.array([K, len(xs), xs[0] - .09, xs[1] - xs[0]] if n == K else [K, len(xs), n, 0], '<f4'); per = np.stack([f, d['wood'], d['rad'], d['air'], H[0].real, H[0].imag, H[1].real, H[1].imag, top]).astype('<f4')
+    head = np.array([K, len(xs), xs[0] - float(d['head']), xs[1] - xs[0]] if n == K else [K, len(xs), n, 0], '<f4'); per = np.stack([f, d['wood'], d['rad'], d['air'], H[0].real, H[0].imag, H[1].real, H[1].imag, top]).astype('<f4')
     p = (TEST or HERE.parent / 'docs') / f'body-{out}.bin'; p.write_bytes(head.tobytes() + per.tobytes() + q.tobytes()); print(out, K, 'modes', p.stat().st_size / 1e6, 'MB')

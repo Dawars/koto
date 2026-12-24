@@ -77,5 +77,5 @@ export function next(kind, about) {
 if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const [what, a, b] = process.argv.slice(2);
   if (what === 'new') console.log(`${next(a, b)} is in use now`); if (what === 'made') made(...process.argv.slice(3));
-  const reg = register(), list = check(reg); console.log(`In use: ${Object.values(reg.inUse).join(', ')}`); for (const q of list) console.log(`${q.bad ? 'OUT OF DATE' : 'known'}  ${q.name}: ${q.text}`); const n = list.filter(q => q.bad).length; console.log(n ? `${n} to do` : `${Object.keys(MADE).length} computed things are up to date${list.length ? `, except the ${list.length} known` : ''}`); process.exit(n ? 1 : 0);
+  const reg = register(), list = check(reg); console.log(`In use: ${Object.values(reg.inUse).join(', ')}`); for (const q of list) console.log(`${q.bad ? 'OUT OF DATE' : 'known'}  ${q.name}: ${q.text}`); const n = list.filter(q => q.bad).length; console.log(n ? `${n} to do` : `${Object.keys(MADE).length} computed things are up to date${list.length ? `, except the ${list.length} known` : ''}`); process.exit(n && !what ? 1 : 0);      // a tool that notes one file must not fail because others are still old
 }

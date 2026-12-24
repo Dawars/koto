@@ -1,8 +1,8 @@
 // The gold of a koto with gold dust, seen from as far away as on the big screen. In the game every flake is drawn in the picture of the koto (lacquer.js); from here they are smaller than a dot of the screen, and the koto is a still picture.
 // So the few flakes that throw the light into the eye just now are drawn as small stars on top of it. As in the game each lies at its own random angle, the light sways slowly, and a string that is plucked shakes the flakes near it. together-world.js draws them, for WebGL 2 only.
 // Everything in metres on the koto: x from its right end, y towards the player, z up.
-import { sway } from './lacquer.js'; import { TOPY, woodTop, stringAcross } from './body-view.js'; import { GEOM } from './koto-model.js';
-const COUNT = 1250, LONG = 1.82, SHARP = 230, SEEN = .05, STRINGS = 13, half = x => .125 * TOPY(x), fract = v => v - Math.floor(v), dice = s => () => (s = s * 48271 % 2147483647) / 2147483647;
+import { sway } from './lacquer.js'; import { TOPY, woodTop, stringAcross } from './body-view.js'; import { GEOM, SHAPE } from './koto-model.js';
+const COUNT = 1250, LONG = GEOM.length, SHARP = 230, SEEN = .05, STRINGS = 13, half = x => .125 * TOPY(x), fract = v => v - Math.floor(v), dice = s => () => (s = s * 48271 % 2147483647) / 2147483647;
 // The same clouds of gold as in lacquer.js, so the stars light up where the picture has its gold.
 const rnd = (x, y) => { const a = fract(x * .1031 + .07), b = fract(y * .1130 + .07), d = a * (b + 33.33) + b * (a + 33.33); return fract((a + b + 2 * d) * (a + d)); }, step = (a, b, v) => { const f = Math.max(0, Math.min(1, (v - a) / (b - a))); return f * f * (3 - 2 * f); };
 const soft = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = step(0, 1, x - i), v = step(0, 1, y - j), row = k => rnd(i, k) * (1 - u) + rnd(i + 1, k) * u; return row(j) * (1 - v) + row(j + 1) * v; };
@@ -11,7 +11,7 @@ export const lineOf = stringAcross;      // how far across the koto a string lie
 let all = null;      // { at, n: which way it faces, lean: how it lies, big, own: its own number }
 export function flakes() {
   if (all) return all; const roll = dice(41); all = []; while (all.length < COUNT) {
-    const x = LONG * roll(), w = half(x), v = roll(), side = v < .6 ? 0 : 1 /* the long side towards the player; the other one is not in the picture of the koto */, y = side ? w : w * (2 * roll() - 1), low = .025 * (1 - (2 * x / GEOM.length - 1) ** 2), z = side ? low + (woodTop(x, y) - low) * roll() : woodTop(x, y); if (roll() > .18 + .82 * cloud(x, y + z)) continue;
+    const x = LONG * roll(), w = half(x), v = roll(), side = v < .6 ? 0 : 1 /* the long side towards the player; the other one is not in the picture of the koto */, y = side ? w : w * (2 * roll() - 1), low = SHAPE.low(x), z = side ? low + (woodTop(x, y) - low) * roll() : woodTop(x, y); if (roll() > .18 + .82 * cloud(x, y + z)) continue;
     const far = .24 * Math.sqrt(-2 * Math.log(1 - .96 * roll())), a = 2 * Math.PI * roll(); all.push({ at: [x, y, z], n: side ? [0, side, 0] : [0, 0, 1], lean: [far * Math.cos(a), far * Math.sin(a)], big: roll() ** 2, own: roll() });
   } return all;
 }

@@ -1,7 +1,7 @@
 // "Show graphics and sound details": says whether the high quality or the optimized way is in use, and why. In the settings, or with ?debug=1 in the address. Stays on in this browser until switched off.
-import { stepTime, SLOW, alive } from './quick.js'; import { EASY } from './sound.js'; import { showCommit } from './settings.js'; import { t as tr, num } from './texts.js';
+import { stepTime, SLOW, alive } from './quick.js'; import { EASY } from './sound.js'; import { RESONANCES } from './koto-model.js'; import { showCommit } from './settings.js'; import { t as tr, num } from './texts.js';
 const WHERE = { loading: 'details.where.loading', 'while starting': 'details.where.starting', 'in the menu': 'details.where.menu', 'while playing': 'details.where.playing' }, place = w => WHERE[w] ? tr(WHERE[w]) : w;      // what alive.js has noted
-export const ALL = 718, REASONS = {
+export const ALL = RESONANCES, REASONS = {
   asked: () => tr('details.why.asked'),
   'no WebAssembly': () => tr('details.why.wasm'),
   'no sound thread': s => tr(s.secure ? 'details.why.thread' : 'details.why.insecure'),

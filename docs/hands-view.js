@@ -40,7 +40,7 @@ vec3 skinOf(vec3 s) {
 void main() {
   float a = smoothstep(-.092, -.034, rest.x);
   if (how.x == 0. && a < .97 != how.z > .5) discard;      // first the solid part, then the fading wrist over it
-  if (how.x == 2.) { if (abs(w.y) > .124 || w.x < 0. || w.x > 1.82) discard; o = vec4(vec3(.05, .02, .03) * a, a); return; }
+  if (how.x == 2.) { if (abs(w.y) > .122 || w.x < 0. || w.x > 1.84) discard; o = vec4(vec3(.05, .02, .03) * a, a); return; }
   if (how.x == 1.) { vec3 ink = c.w < .5 ? vec3(.30, .13, .10) : c.w < 1.5 ? vec3(.36, .27, .16) : c.w < 2.5 ? vec3(.20, .02, .04) : vec3(.42, .20, .16); a = .8 * smoothstep(-.050, -.012, rest.x); o = vec4(ink * a, a); return; }
   vec3 q = normalize(n), v = normalize(eye - w), sun = normalize(vec3(-.45, .35, .85)); if (dot(q, v) < 0.) q = -q; if (c.w < .5) q = bumped(q); float l = dot(q, sun), up = .5 + .5 * q.z, rim = pow(1. - max(dot(q, v), 0.), 3.), gloss = max(dot(q, normalize(sun + v)), 0.); vec3 s;
   if (c.w < .5) { float day = smoothstep(-.45, .85, l), half_ = smoothstep(-.05, .30, l); vec3 skin = skinOf(c.rgb); vec2 d = max(vec2(max(-nail.x, nail.x - 1.) * 11.5, (abs(nail.y) - 1.) * 4.7), 0.); float beside = smoothstep(.15, .5, nail.z) * smoothstep(1.7, .0, length(d));      // the skin close around a nail: a small wall with its shade

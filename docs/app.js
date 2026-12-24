@@ -14,7 +14,7 @@ const state = { L: tuningLengths('hirajoshi'), bend: new Float32Array(NS), level
 const bodies = { sketch: sketchBody(), ...(meshFile ? { mesh: meshBody(meshFile) } : {}) };
 state.body = meshFile ? 'mesh' : 'sketch';
 const BODIES = {
-  mesh: `A 3D model of the whole koto: thick arched shell, back, inner bars, the air inside and the two soundholes as measured on photos. Its ${bodies.mesh?.modes.length ?? 0} resonances and the sound each one sends to a listener 1.5 m away were worked out in advance.`,
+  mesh: `A 3D model of the whole koto: thick arched shell, back, inner bars, the air inside and two soundholes. Its shape was measured in the CT pictures of a real koto, made in Tokyo in 1981. Its ${bodies.mesh?.modes.length ?? 0} resonances and the sound each one sends to a listener 1.5 m away were worked out in advance.`,
   sketch: 'A rough version: fifteen published resonance frequencies of a whole koto with simplified shapes, and 49 invented ones above them.',
 };
 

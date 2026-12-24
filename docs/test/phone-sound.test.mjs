@@ -1,5 +1,5 @@
 // How the sound thread of a phone (koto-processor.js with `few`) follows what the phone can do: it starts with the 289 resonances heard most,
-// adds more up to all 718 while the phone keeps up, first asks the page to draw less when it does not, then drops resonances, and only at the
+// adds more up to all 720 while the phone keeps up, first asks the page to draw less when it does not, then drops resonances, and only at the
 // end changes to stored notes. The phone's speed is played here by the clock the thread reads (Date.now): the work grows as 176 + K.
 import { readFileSync } from 'node:fs'; import { tuningLengths } from '../koto-model.js';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
@@ -22,10 +22,10 @@ const ring = (k, load) => { for (let i = 0; i < 40 && !k.e.asleep; i++) run(k, 2
 const per = (at, K) => at / (176 + K);
 
 { const k = phone(), fast = K => per(.2, 289) * (176 + K); ok(k.e.K === 289, `a phone starts with the 289 resonances heard most (${k.e.K})`);
-  run(k, 800, fast); ok(k.e.K === 289, 'while strings sound, none are added'); ring(k, fast); ok(k.e.K === 718, `a phone that keeps up gets all 718 once the strings rest (${k.e.K})`);
-  run(k, 1600, fast); ok(k.e.K === 718 && !posts.some(m => m.heavy || m.slow), 'and keeps them while it keeps up'); }
+  run(k, 800, fast); ok(k.e.K === 289, 'while strings sound, none are added'); ring(k, fast); ok(k.e.K === 720, `a phone that keeps up gets all 720 once the strings rest (${k.e.K})`);
+  run(k, 1600, fast); ok(k.e.K === 720 && !posts.some(m => m.heavy || m.slow), 'and keeps them while it keeps up'); }
 { const k = phone(), mid = K => per(.3, 289) * (176 + K); run(k, 800, mid); ring(k, mid); const K = k.e.K, then = mid(K);
-  ok(K > 289 && K < 718 && then < .5, `a slower one gets as many as fit in less than half its time (${K}, then ${(100 * then).toFixed(0)}%)`); }
+  ok(K > 289 && K < 720 && then < .5, `a slower one gets as many as fit in less than half its time (${K}, then ${(100 * then).toFixed(0)}%)`); }
 { const k = phone({ ease: true }), slow = K => per(.75, 289) * (176 + K); run(k, 800, slow);
   ok(posts.filter(m => m.heavy).length === 1 && k.e.K === 289, 'too slow: first it asks the page to draw less, and keeps its resonances');
   run(k, 800, slow); ok(k.e.K < 289 && posts.filter(m => m.heavy).length === 1, `still too slow: then it drops the quietest (${k.e.K})`);
@@ -38,5 +38,5 @@ const per = (at, K) => at / (176 + K);
 { const k = phone(); k.port.onmessage({ data: { type: 'body', body: 'sketch' } }); k.port.onmessage({ data: { type: 'body', body: 'mesh' } }); ok(k.e.K === 289, `back to the 3D body: as many as before, not all at once (${k.e.K})`); }
 { const k = phone({ ease: true }), slow = K => per(.75, 289) * (176 + K); run(k, 800, slow); const late = posts.filter(m => m.uses), n = k.e.K; ok(!late.length || late.every(m => m.why === 'late' && m.uses < 289), 'fewer resonances: it says how many are left, and that the sound was late'); run(k, 1600, slow);
   const all = posts.filter(m => m.uses); ok(all.length > 0 && all.at(-1).uses === k.e.K && all.every(m => m.why === 'late'), `the last one it named is what it uses (${n}, then ${k.e.K})`); ok(!posts.some(m => m.uses && typeof m.uses !== 'number'), 'and it is a number: other messages have other names');
-  const b = phone(); b.port.onmessage({ data: { type: 'few', n: 180 } }); ok(posts.some(m => m.uses === 180 && m.why === 'battery'), 'saving battery is named as the reason'); const f = phone(); run(f, 800, () => .1); ring(f, () => .1); ok(posts.some(m => m.uses === 718 && m.why === 'spare'), 'time to spare too'); }
+  const b = phone(); b.port.onmessage({ data: { type: 'few', n: 180 } }); ok(posts.some(m => m.uses === 180 && m.why === 'battery'), 'saving battery is named as the reason'); const f = phone(); run(f, 800, () => .1); ring(f, () => .1); ok(posts.some(m => m.uses === 720 && m.why === 'spare'), 'time to spare too'); }
 console.log(fails ? `${fails} FAILED` : 'all checks passed'); process.exitCode = fails ? 1 : 0;

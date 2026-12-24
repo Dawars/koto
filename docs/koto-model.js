@@ -5,14 +5,27 @@
 import { JI } from './ji.js';
 export const WAVE = 96;      // points of a wave on a string that the engine hands to the picture (koto-engine.js, KOTO_WAVE in engine/koto.c). Here, so that the picture does not need the engine
 export const NS = 13;                 // strings
+export const RESONANCES = 720;         // of the 3D koto, below 5 kHz
 export const NP = 26;                 // bridge ports: 13 up-down, then 13 sideways
 
 export const GEOM = {
-  length: 1.82, width: 0.25,          // [P] Kita & Seo 2026; Ando drawing
-  headX: 0.09,                        // [A] fixed bridge (ryukaku) to the player's end
-  total: 1.50,                        // [P] string length between the fixed bridges: the left one 22.7 cm from the end on a photo of a modern koto, 12.5 % of the length on three old ones (Nogawa 2011)
+  length: 1.84, width: 0.246,         // [P] Kimi Coaldrake's koto (2020)
+  headX: 0.09,                        // [A] fixed bridge (ryukaku) to the player's end. On her koto it is 10.9 cm (CT picture); the pictures for the right end are made for 9
+  total: 1.50,                        // [P] string length between the fixed bridges: the left one 22.3 cm from the end in the CT picture, 22.7 on a photo of another modern koto, 12.5 % of the length on three old ones (Nogawa 2011)
   stringPitch: 0.0175,                // [A] spacing between strings
   minL: 0.15, maxL: 1.32,             // [P] speaking length about 0.16-1.3 m (Chinen 2011)
+};
+
+// The shape of the wood, the same numbers as body-4 in body_fem/versions.py (test/shape.test.mjs compares both with the calculated koto): Kimi Coaldrake's koto, measured in the CT pictures of her paper (2020, figure 1). x: metres from the player's end.
+// A table of [x, value], smoothed over 6 cm so that the light runs evenly over the wood.
+const along = rows => { const at = x => { const k = Math.max(1, rows.findIndex(r => r[0] >= x)), [a, b] = [rows[k - 1], rows[k]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }, end = GEOM.length, N = 184, t = Array.from({ length: N + 1 }, (_, i) => { let v = 0; for (let k = -3; k <= 3; k++) { const x = i * end / N, d = Math.min(x, end - x, .01 * Math.abs(k)) * Math.sign(k); v += at(x + d) / 7; } return v; }); return x => { const u = Math.min(N - 1e-9, Math.max(0, x / end * N)), i = Math.floor(u); return t[i] + (t[i + 1] - t[i]) * (u - i); }; };
+export const SHAPE = {
+  half: along([[0, .1197], [.45, .123], [.8, .1199], [1, .1199], [1.3, .1162], [1.6, .1119], [1.84, .1076]]),      // half the width
+  high: along([[0, .076], [.044, .078], [.14, .082], [.27, .0855], [.40, .088], [.55, .089], [.77, .0885], [1, .084], [1.17, .080], [1.33, .0766], [1.5, .0742], [1.69, .0733], [1.84, .072]]),      // height of the body in the middle, without the bow
+  thick: along([[0, .029], [.14, .029], [.27, .0305], [.40, .0315], [.50, .0375], [.60, .038], [.75, .0385], [.85, .037], [1, .0363], [1.15, .0343], [1.3, .0323], [1.4, .0305], [1.5, .0275], [1.6, .0266], [1.84, .0266]]),      // the shell in the middle
+  low: x => .028 * (1 - (2 * x / GEOM.length - 1) ** 2),      // the bow: how high the underside is
+  back: .0113, bars: [.427, .807, 1.187, 1.556], bar: [.030, .012], wall: [.069, .011],      // thickness of the back; the middles of the four bars, their width and height; the closed wall near the player: middle, thickness
+  top(x, y) { const H = SHAPE.high(x), v = Math.min(1, Math.abs(y) / SHAPE.half(x)), side = .045 * H / .085; return side + (H - side) * (1 - v * v) + SHAPE.low(x); },
 };
 
 export const STRING = {

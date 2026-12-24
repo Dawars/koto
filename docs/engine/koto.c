@@ -41,8 +41,8 @@ IMPORT(exp) double k_exp(double); IMPORT(cos) double k_cos(double); IMPORT(sin) 
 #define T_MU 0.00105
 #define T_DIAM 0.0011
 #define T_E 10e9
-#define G_LENGTH 1.82
-#define G_WIDTH 0.25
+#define G_LENGTH 1.84
+#define G_WIDTH 0.246
 #define G_HEADX 0.09
 #define G_TOTAL 1.50
 #define G_PITCH 0.0175
