@@ -498,7 +498,6 @@ export default {
   'teach.voice': 'A tanár második szólamot játszik.',
   'teach.free': 'Még semmi sem számít.',
   'teach.counts': 'Ez most már számít.',
-  'later.song': 'Egyszer majd így fogod játszani.',
   'later.round': 'Az 1. kör végén így fogod játszani: {title}.',
   'first.later': 'Kicsit később.',
   'first.earlier': 'Kicsit korábban.',
