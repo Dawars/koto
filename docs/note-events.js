@@ -7,7 +7,7 @@ export const slideStrings = n => n.run ? n.run.map(q => q.s) : Array.from({ leng
 export const slideNotes = n => n.run ? n.run.map(q => ({ ...q, vel: n.vel * q.k })) : slideStrings(n).map((s, i, all) => ({ s, t: n.t + n.len * slideTime(i / (all.length - 1)), vel: n.vel * slideForce(i, all.length), tech: 'plain', curve: [], start: 0, next: Infinity }));
 // What the two hands do for one note: set the press, pluck, then bend the string along its curve. at(t) turns piece time into seconds from now. Shared by the piece player and the game.
 // n.play (tremolo.js, only in the player): dt = earlier or later, gain, opt = how the string is touched, bend = the left hand sways a long tremolo, held = it does so already when this stroke comes.
-// n.bare ('left' or 'right', whose hand): plucked with a finger that wears no pick. Nobody is asked for it: the player taps as always, and the string sounds that way by itself.
+// n.bare: 'left' or 'right', plucked without a pick (LEVELS.md)
 export function noteEvents(n, at, soonest = 0.03) {
   if (n.tech === 'rub') return rubPair(n.s).map((s, i) => ({ type: 'rub', s, vel: n.v ?? 1, opt: { time: .09, to: i ? .14 : .15 }, t: Math.max(soonest, at(n.t) + i * .004) }));
   if (n.tech === 'tremolo') return roll(n).flatMap(q => noteEvents(q, at, soonest));      // drawn anew every time
