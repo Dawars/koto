@@ -7,16 +7,33 @@ const mix = (a, b, f) => a + (b - a) * f, dot = (a, b) => a[0] * b[0] + a[1] * b
 const chance = (s, n) => { const v = sin(s * 127.1 + n * 311.7) * 43758.5453; return v - floor(v); }, smooth = (a, b, v) => { const f = max(0, min(1, (v - a) / (b - a))); return f * f * (3 - 2 * f); };
 const raw = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), rgb = h => raw(h).map(v => v ** 2.2), dice = s => () => (s = s * 48271 % 2147483647) / 2147483647;
 
-// ---- where the kotos lie ---- like in a concert: almost along the edge of the stage, the left end nearer to the audience, each a little further back than the one to its left. More than three in two rows.
-export const TURN = .15, RAISED = .075;      // TURN: how far a koto is turned, in radians. RAISED: how high its lower edge lies over the floor
-// front: seen from the audience (together-front.js). Then everything is turned by half a circle, and the camera stays as it is.
+// ---- where the kotos lie ---- in an arc that is open towards the audience, so that all players look at the middle: end to end, GAP between the right end of one and the left end of the next, and each turned by FAN against its neighbour, as Okimasa Kazushi lays them out (youtube.com/watch?v=Mxg9iqCWOQY, from 3:00). FAN is read off his drawing. The outermost are never turned by more than FAN, so four in a row stand closer to a line.
+// More than three lie in two such rows. His teacher sits opposite, with the back to where the audience would be; at a concert nobody does. One koto alone is a little slanted.
+export const TURN = .15, GAP = .25, FAN = PI / 6, ROWS = 1.5, RAISED = .075, LONG = 1.82;      // TURN, FAN: radians. GAP, ROWS (from row to row), LONG: metres. RAISED: how high the lower edge of a koto lies over the floor
+function arc(m, back) {
+  if (m === 1) return [{ x: .93, y: back, turn: TURN }]; const step = min(FAN, 2 * FAN / (m - 1)), all = []; let x = 0, y = 0;
+  for (let i = 0; i < m; i++) { const turn = ((m - 1) / 2 - i) * step; if (i) { x += GAP * cos(turn + step / 2); y -= GAP * sin(turn + step / 2); } x += LONG * cos(turn); y -= LONG * sin(turn); all.push({ x, y, turn }); }
+  const low = min(...all.flatMap(p => [p.y, p.y + LONG * sin(p.turn)])); return all.map(p => ({ x: p.x - x / 2, y: p.y - low + back, turn: p.turn }));
+}
+// front: seen from the audience (together-front.js). Then everything is turned by half a circle, and the camera stays as it is; the row behind sits between those before it.
 export function places(n, front = false) {
-  const row = (m, y, gap, back) => Array.from({ length: m }, (_, i) => ({ x: (i - (m - 1) / 2) * gap + .93, y: y + back * i })), k = floor(n / 2);
-  const all = n < 4 ? row(n, 0, n === 2 ? 1.62 : 1.72, .34) : [...row(k, 1.25, 1.98, .1), ...row(n - k, 0, 1.98, .1)]; return all.map(({ x, y }) => { if (!front) return { x, y, turn: TURN }; const near = n > 3 && y > 1; /* two rows: those behind sit between those before them */ return { x: -x + (n > 3 && n % 2 === 0 ? near ? -.5 : .5 : 0), y: near ? -y - .55 : -y, turn: TURN + PI, near, far: n > 3 && !near }; });
+  const k = n < 4 ? 0 : floor(n / 2), all = [...arc(n - k, 0)]; if (k) all.unshift(...arc(k, ROWS)); if (!front) return all;
+  return all.map(({ x, y, turn }, i) => { const near = i < k; return { x: -x + (k && n % 2 === 0 ? near ? -.5 : .5 : 0), y: near ? -y - .3 : -y, turn: turn + PI, near, far: k > 0 && !near }; });
 }
 export const onKoto = ({ x, y, turn }, [a, b, c]) => { const C = cos(turn), S = sin(turn); return [x - C * a - S * b, y + S * a - C * b, c + RAISED]; };      // from the koto's own metres (a: from its right end to the left, b: towards the player, c: up) into the world
 const EDGE = [[-.06, .13, .08], [1.88, .13, .08], [1.88, -.13, .08], [-.06, -.13, .08], [-.06, .13, 0]];
 export const boxOf = place => EDGE.map(p => onKoto(place, p));
+
+// ---- the mats ---- one whole rectangle under each koto, with room for the player behind it when the audience looks. They reach only as far past the ends of the koto as the arc allows without one lying on another (OVER, metres). Along the long sides runs a border as on tatami (heri), HERI wide.
+export const OVER = .055, HERI = .045, matOf = (p, front, from = 0, to = 1) => { const near = front ? .82 : .34, at = k => near + (-.2 - near) * k; return [[-OVER, at(from)], [LONG + OVER, at(from)], [LONG + OVER, at(to)], [-OVER, at(to)]].map(([a, b]) => onKoto(p, [a, b, 0]).slice(0, 2)); };
+
+// A tatami: woven rush, and a border of cloth in the player's colour with small light diamonds in it.
+const STRAW = [.50, .47, .22], THICK = .022, DIAMOND = [.016, .0085], EVERY = .064;
+function tatami(M, p, front, { deep, main, light }) {
+  const near = front ? .82 : .34, h = HERI / (.2 + near), cloth = deep.map((v, k) => mix(v, main[k], .22)), rush = RUSH + Math.atan2(sin(p.turn) * Math.sign(cos(p.turn)), abs(cos(p.turn))) / 2, up = (q, z) => q.map(v => [v[0], v[1], z]), flat = (q, z, ink, kind) => { const [a, b, c, d] = up(q, z); M.quad(a, d, c, b, ink, kind); };
+  const c = matOf(p, front), hi = up(c, THICK), lo = up(c, 0); flat(c, THICK, STRAW, rush); for (let k = 0; k < 4; k++) M.quad(lo[(k + 1) % 4], lo[k], hi[k], hi[(k + 1) % 4], k % 2 ? STRAW.map(v => v * .7) : cloth, FELT);
+  for (const b0 of [near - HERI / 2, -.2 + HERI / 2]) { const edge = b0 > 0 ? [0, h] : [1 - h, 1]; flat(matOf(p, front, ...edge), THICK + .002, cloth, FELT); for (let a = EVERY / 2 - OVER; a < LONG + OVER; a += EVERY) { const q = [[a - DIAMOND[0], b0], [a, b0 + DIAMOND[1]], [a + DIAMOND[0], b0], [a, b0 - DIAMOND[1]]].map(([x, y]) => onKoto(p, [x, y, 0])); flat(q, THICK + .003, light.map(v => v * .8), FELT); } }
+}
 
 // ---- the camera ---- { eye, p: how far it looks down, f: focal length and cy, cx: the middle of the picture, all in parts of the height (cx: of the width) }
 export function frameOf(cam) { const z = [0, -cos(cam.p), sin(cam.p)]; return { x: [1, 0, 0], y: [0, sin(cam.p), cos(cam.p)], z }; }
@@ -27,6 +44,9 @@ export function cameraFor(places, W, H, { x0 = .06, x1 = .94, low = .84, sky = .
   for (let i = 0; i < 44; i++) { const t = (near + far) / 2; cam.eye[1] = foot[1] - t * cos(down); cam.eye[2] = foot[2] + t * sin(down); let l = 9e9, r = -9e9, deep = -9e9, zl = 1, zr = 1; for (const q of pts) { const [x, y, z] = seen(cam, W, H, q); if (x < l) { l = x; zl = z; } if (x > r) { r = x; zr = z; } if (y > deep) { deep = y; foot = q; } } cam.eye[0] += ((l + r) / 2 - cam.cx * W) / (f * H) * (zl + zr) / 2 * .8; if (r - l > (x1 - x0) * W) near = t; else far = t; if (i === 20) { near *= .8; far *= 1.25; } }
   return cam;
 }
+// How many of the dots this computer can draw in time: k, from 1 down to about .4. step(ms): the time since the last picture; true when k has changed. A window that was covered, or a computer that was busy with something else, is only slow for a while, so when it goes well again for LONG_WELL pictures the dots come back, at most RETRY times.
+export const LONG_WELL = 450, RETRY = 4;
+export function createPace() { let k = 1, slow = 20, well = 0, tries = 0; return { get k() { return k; }, step(ms) { slow = mix(slow, ms, .04); if (slow > 45 && k > .5) { k *= .8; slow = 20; well = 0; return true; } well = slow < 36 ? well + 1 : 0; if (k < 1 && well > LONG_WELL && tries < RETRY) { k = min(1, k / .8); tries++; well = 0; return true; } return false; } }; }
 export const between = (a, b, k) => ({ eye: a.eye.map((v, i) => mix(v, b.eye[i], k)), p: mix(a.p, b.p, k), f: mix(a.f, b.f, k), cy: mix(a.cy, b.cy, k), cx: mix(a.cx, b.cx, k) });
 // How large a blossom is on a koto, in metres from its middle: as on the phone, .92 of the way from string to string, so that it belongs to the koto and not to the screen.
 export const BLOSSOM = .92 * .0175;
@@ -37,7 +57,7 @@ export function lookFrom(cam, place, W, H, left) {
 }
 
 // ---- building ---- one list of triangles for all that stands still: place, direction, colour, kind of surface
-const WOOD = 1, FELT = 2, GRAVEL = 3, LIGHT = 4, GLOSS = 5, GRASS = 7, ROCK = 8, WING = 11, EARTH = 12;
+const WOOD = 1, FELT = 2, GRAVEL = 3, LIGHT = 4, GLOSS = 5, GRASS = 7, ROCK = 8, WING = 11, EARTH = 12, RUSH = 13;      // RUSH: tatami; how far the mat is turned (up to a quarter of a circle) is told in what comes after the point, halved
 function maker() {
   const d = [], M = { d, vert(p, n, c, k) { d.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], k); } };
   M.quad = (a, b, c, e, col, k = 0) => { const n = unit(cross(sub(b, a), sub(c, a))); for (const p of [a, b, c, a, c, e]) M.vert(p, n, col, k); };
@@ -112,6 +132,7 @@ void main() { int K = int(k + .5); vec3 N = normalize(n), C = c * tint.rgb; floa
   else if (K == 5) g = .7;
   else if (K == 7) { float q = cloudy(p * 2.3), b = noise(p * 38.); C *= .62 + .55 * q + .35 * b * smoothstep(14., 4., length(eye - w)); N = normalize(N + vec3(noise(p * 21.) - .5, noise(p * 21. + 7.) - .5, 0.) * .5); g = 0.; }
   else if (K == 8) { vec2 q = w.xy * 5. + w.z * 6.; C *= .62 + .7 * cloudy(q) ; N = normalize(N + (vec3(noise(q * 4.), noise(q * 4. + 5.), noise(q * 4. + 9.)) - .5) * .7); g = .06; }
+  else if (K == 13) { float t = (k - 13.) * 2.; vec2 q = vec2(p.x * cos(t) - p.y * sin(t), p.x * sin(t) + p.y * cos(t)); float u = q.y / .021, a = fwidth(u), show = smoothstep(.8, .2, a), rib = cos(u * 6.2832), strand = noise(vec2(q.x * 260., floor(u) * 7.)) * smoothstep(7., 2., length(eye - w)); C *= (.90 + .13 * rib * show) * (.90 + .18 * strand) * (.92 + .14 * cloudy(q * vec2(.9, 2.2))); N = normalize(N + vec3(sin(t), cos(t), 0.) * sin(u * 6.2832) * .22 * show); g = .07; }
   else if (K == 12) { C *= .6 + .7 * cloudy(p * 1.4) + .15 * noise(p * 30.); g = 0.; }
   o = vec4(film(far(lit(C, N, w, g), w)), 1.); }`;
 // The audience: drawn in together-crowd.js, flat and in their own colours like the backdrops. who_: figure, pose, face, haze. fan_: its colour, and how big the figure is drawn. mood_: leaning, leaping, size, which hand has the fan. head_: how far the head is tilted, turned (1 as drawn, -1 to the other side) and raised, and how far the fan is open. move_: how far the fan swings, breath.
@@ -164,7 +185,7 @@ export function createWorld(canvas, { calm = () => false } = {}) {
   const SEES = [1024, 512], FROM = [0, .4, .25], [XS, ZL, ZH] = [1.6, -.22, 1.1], INTO = (() => { const N = .1, F = 90, q = (F + N) / (F - N), e = FROM, b = 2 / (ZH - ZL), c = -(ZH + ZL) / (ZH - ZL); return [1 / XS, 0, 0, 0, 0, c, q, 1, 0, b, 0, 0, -e[0] / XS, -b * e[2] - c * e[1], -q * e[1] - 2 * F * N / (F - N), -e[1]]; })();
   const sees = gl.createTexture(), seer = gl.createFramebuffer(); if (!gl.one) { gl.bindTexture(gl.TEXTURE_2D, sees); gl.texStorage2D(gl.TEXTURE_2D, 5, gl.RGBA8, ...SEES); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); const deep = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, deep); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, ...SEES); gl.bindFramebuffer(gl.FRAMEBUFFER, seer); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sees, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, deep); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
   const DIR = unit([.42, -.5, .95]), sunView = (() => { const z = DIR, x = unit(cross([0, 0, 1], z)), y = cross(z, x), c = [0, 4.2, 0], R = 8.6, far = 14; return [x[0] / R, y[0] / R, -z[0] / far, 0, x[1] / R, y[1] / R, -z[1] / far, 0, x[2] / R, y[2] / R, -z[2] / far, 0, -dot(x, c) / R, -dot(y, c) / R, dot(z, c) / far, 1]; })();
-  let W = 0, H = 0, D = 1, set = null, life = LIFE.hall, BITS = [], setting = '', still = null, own = null, front = false, hung = [], data = new Float32Array(0), stale = true, before = 0, applause = 0, slow = 0, shrink = 1, kotos = [], made = 0;
+  let W = 0, H = 0, D = 1, set = null, life = LIFE.hall, BITS = [], setting = '', still = null, own = null, front = false, hung = [], data = new Float32Array(0), stale = true, before = 0, applause = 0, pace = createPace(), shrink = 1, kotos = [], made = 0;
   // The pictures of what stands still, for WebGL 1: the sky, and the floor with all that stands on it. seenAs: what they were taken of; wasAs: the frame before.
   const kept = gl.one ? { sky: blank(), floor: blank(), seenAs: '', wasAs: '' } : null;
   const viewOf = cam => { const { x, y, z } = frameOf(cam), e = cam.eye, N = .1, F = 90, a = 2 * cam.f * H / W, b = 2 * cam.f, ox = 2 * cam.cx - 1, oy = 1 - 2 * cam.cy, q = (F + N) / (F - N), r = -2 * F * N / (F - N), out = []; for (let i = 0; i < 4; i++) { const t = v => i < 3 ? v[i] : -dot(v, e), w = -t(z); out.push(a * t(x) + ox * w, b * t(y) + oy * w, q * w + (i === 3 ? r : 0), w); } return out; };
@@ -173,7 +194,7 @@ export function createWorld(canvas, { calm = () => false } = {}) {
   A.set = (name, w, h, d, places, colours, cam, facing_ = false, taken = []) => {
     W = w; H = h; D = gl.one ? min(1, d) : d; made++; kotos = places; const other = name !== setting || facing_ !== front; if (other || facing_) { setting = name; front = facing_; still?.free(); const M = maker(); set = front ? PLACES[name] ? buildFront(name, M, floorAt(cam, .86), KINDS, COATS[PLACES[name].like]) : FRONT[name](M, floorAt(cam, .86), KINDS) : SET[name](M); life = LIFE[name]; BITS = (life.bits ?? []).map(raw); still = solid(M.d); if (front) { set.hang.z = heightAt(cam, set.hang.y, .06); set.rows = [{ z: 0 }]; stalls(cam, taken); } else people(); if (other) hangPrints(); } size(); const M = maker(), n = places.length; const colour = colours.map(c => ({ main: rgb(c.main), deep: rgb(c.deep), light: rgb(c.light), ink: raw(c.main) }));
     if (name === 'hall') { const all = places.flatMap(p => [[-.1, front ? .85 : .27], [1.92, front ? .85 : .27], [1.92, -.22], [-.1, -.22]].map(([a, b]) => onKoto(p, [a, b, 0]))), X = all.map(q => q[0]), Y = all.map(q => q[1]), x0 = min(...X), x1 = max(...X), y0 = front ? max(min(...Y), floorAt(cam, .86) + .07) : min(...Y), y1 = max(...Y); M.box((x0 + x1) / 2, (y0 + y1) / 2, 0, x1 - x0, y1 - y0, .012, [.56, .020, .012], FELT); }
-    places.forEach((p, i) => { if (name !== 'hall') { const c = [[-.13, front ? .82 : .36], [1.97, front ? .82 : .36], [1.97, -.22], [-.13, -.22]].map(([a, b]) => onKoto(p, [a, b, 0])), at = v => c.map(q => [q[0], q[1], v]), up = at(.014), lo = at(0); M.quad(up[0], up[3], up[2], up[1], colour[i].deep, FELT); for (let k = 0; k < 4; k++) M.quad(lo[(k + 1) % 4], lo[k], up[k], up[(k + 1) % 4], colour[i].deep, FELT); } for (const a of [.12, 1.7]) for (const b of [-.075, .075]) { const q = onKoto(p, [a, b, 0]); M.box(q[0], q[1], 0, .035, .05, RAISED + .03, [.05, .02, .012], GLOSS, -p.turn); } }); own?.free(); own = M.d.length ? solid(M.d) : null;
+    places.forEach((p, i) => { if (name !== 'hall') tatami(M, p, front, colour[i]); for (const a of [.12, 1.7]) for (const b of [-.075, .075]) { const q = onKoto(p, [a, b, 0]); M.box(q[0], q[1], 0, .035, .05, RAISED + .03, [.05, .02, .012], GLOSS, -p.turn); } }); own?.free(); own = M.d.length ? solid(M.d) : null;
     const body = maker(); for (const p of places) { const L = 12, ring = a => { const h = SHAPE.top(a, 0); return [[-.125, .03], [.125, .03], [.125, .06], [0, h + .02], [-.125, .06]].map(([b, z]) => onKoto(p, [a, b, z])); }; for (let i = 0; i < L; i++) { const a = ring(1.88 * i / L), b = ring(1.88 * (i + 1) / L); for (let k = 0; k < 5; k++) body.quad(a[k], b[k], b[(k + 1) % 5], a[(k + 1) % 5], [0, 0, 0]); } for (const e of [ring(0), ring(1.88)]) { body.quad(e[0], e[1], e[2], e[4], [0, 0, 0]); body.quad(e[4], e[2], e[3], e[3], [0, 0, 0]); } } A.body?.free(); A.body = solid(body.d);
     // the upper side of each koto, for the polish
     const shell = [], NX = 40, NY = 14, half = x => .125 * TOPY(x), sheetOf = (p, f, nx, ny) => { const at = (i, j) => f(GEOM.length * i / nx, j / ny), norm = (i, j) => { const e = .02, [a, b] = [i, j], X = sub(f(GEOM.length * a / nx + e, b / ny), f(GEOM.length * a / nx - e, b / ny)), Y = sub(f(GEOM.length * a / nx, b / ny + e), f(GEOM.length * a / nx, b / ny - e)); const n = unit(cross(X, Y)); return n; }, put = (i, j) => { const o = at(i, j), n = norm(i, j), w = onKoto(p, o), t = onKoto(p, [o[0] + n[0], o[1] + n[1], o[2] + n[2]]); shell.push(...w, ...sub(t, w), ...o); }; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) put(i + a, j + b); };
@@ -222,7 +243,7 @@ export function createWorld(canvas, { calm = () => false } = {}) {
   // cam: the camera. t, beat: the song's time and the length of a beat in seconds. music: something is played now. clap: some may clap along. live: people play now, so nobody waves a fan of their own accord. mirror(canvas): is called when the canvas holds nothing but the light on the polished kotos
   A.draw = (ms, cam, { t = 0, beat = .7, music = false, moved = false, clap = false, live = false, mirror = null } = {}) => {
     const calmly = calm(), step = ms - before, dt = min(.05, step / 1000); before = ms; if (!set || A.lost || !W) return; const sway = music && !calmly; A.alive = !calmly; if (!A.busy && !stale && calmly && !moved) return; stale = false; const T = calmly ? 3 : ms / 1000; let busy = sway; const long = beat < .45 ? 2 * beat : beat, ease = k => calmly ? 1 : 1 - Math.exp(-dt * k);
-    if (step < 200 && (!kept || kept.seenAs === kept.wasAs) && (slow = mix(slow, step, .04)) > 45 && shrink > .5) { shrink *= .8; slow = 20; size(); }      // too much for this computer: fewer dots
+    if (step < 200 && (!kept || kept.seenAs === kept.wasAs) && pace.step(step)) { shrink = pace.k; size(); }
     for (const p of A.parts) { p.level += (p.want - p.level) * ease(4); if (abs(p.want - p.level) > .01) busy = true; else p.level = p.want; if (ms - p.leapt < 3900) busy = true; p.shows = p.shows.filter(q => ms - q.t < (life.show === 'fireworks' ? 2300 : 6200)); if (p.shows.length) busy = true; }
     for (const q of hung) { const on = q.order < A.parts[q.part].bloom - 1e-6 ? 1 : 0; q.on += (on - q.on) * ease(5); if (abs(on - q.on) < .01) q.on = on; else busy = true; }
     A.people.forEach((m, i) => {
