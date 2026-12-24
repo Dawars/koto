@@ -261,8 +261,6 @@ export default {
   'hud.full': 'Pantalla completa',
   'hud.pause': 'Pausa',
   'hud.back': 'Atrás',
-  'hud.push': 'Presión: más aguda',
-  'hud.pull': 'Tirón: más grave',
   'play.ready': 'Preparando el koto…',
   'play.noSound': 'Aquí no hay sonido: este navegador lo bloquea, como el modo de aislamiento del iPhone.',
   'play.soundFailed': 'El sonido no pudo empezar. Vuelve a cargar la página para intentarlo otra vez.',

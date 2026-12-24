@@ -7,6 +7,7 @@
 - On real kotos the bridge of the 1st string does not stand on top of the koto. It is hooked over the far edge: one foot on the wood, the other against the side. It leans out by about 50 to 57 degrees, and its string runs outside the koto.
 - The 13th hangs on the near edge with its hook and leans out by about 34 degrees.
 - In the game the 1st stood about 4 cm too high and 4 cm too far in. The 13th was about 2 cm too far in and hardly too high. Both are corrected in the picture. The sound model is unchanged.
+- Since 24 December 2026 phones show the old positions again, because the strings then have more room there. Computers and the big screen keep the measured ones.
 
 ## What was measured
 

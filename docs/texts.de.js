@@ -261,8 +261,6 @@ export default {
   'hud.full': 'Ganzes Bild',
   'hud.pause': 'Pause',
   'hud.back': 'Zurück',
-  'hud.push': 'Drücken: höher',
-  'hud.pull': 'Ziehen: tiefer',
   'play.ready': 'Die Koto wird vorbereitet…',
   'play.noSound': 'Hier gibt es keinen Ton: Dieser Browser blockiert ihn, wie der Blockierungsmodus auf iPhones.',
   'play.soundFailed': 'Der Ton konnte nicht starten. Lade die Seite neu und versuch es noch mal.',
