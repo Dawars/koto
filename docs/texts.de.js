@@ -42,7 +42,7 @@ export default {
   'round.open': 'Runde {r}: {n} von {all}',
   'round.done': 'Runde {r} ist geschafft!',
   'school.open': 'Koto-Schule (Versuch)',
-  'kotomen.open': 'Kotomens Schule (Versuch)', 'lively.open': 'Ein lebendigerer Anfang (Versuch)',
+  'kotomen.open': 'Kotomens Schule (Versuch)',
   'map.few': '{n} von {all}',
   'map.soon': 'Lieder folgen',
   'map.wait': 'Dieser Weg wartet noch auf seine Lieder.',

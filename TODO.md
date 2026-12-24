@@ -34,12 +34,10 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Learning with a teacher, the rest (plan, section 3; built with five songs on 24 December 2026): the teacher plays one phrase first, and players who answered "A little" are offered the harder versions when round 1 went well
 - [x] Decided on 24 December 2026: a song with a teacher goes slowly first with the tune together, 75 seconds at the most, then at full speed with the second koto
 - [x] Round 1 has its music: the wheel and Sakura for two (`docs/duets.js`) close the line, the taste after the tutorial is Sakura for two, and Kagome, Usagi and Edo Lullaby have written second voices (`teacher`)
-- [ ] **A livelier start, the main problem** (plan, section 3). The trial is built: Kagome Kagome with question and answer, コロリン tapped in three rhythms and an exercise that runs in time (`docs/lively.js`, `#/path/lively`). Play it on a phone beside the old version. If it is more fun, the rest of round 1 follows
+- [ ] **The start is still monotone, the main problem** (measured in the plan, section 3). The trial of 24 December 2026 did not come into the game: it added little and complicated things. The next idea should make what is there better, not add more
 - [ ] Decide: do the short slides over three strings in the other songs become taps again? 24 on Easy, 32 on Normal, most in Tōryanse and Kōjō no Tsuki for two (`glissandi` in `docs/game-core.js`)
-- [ ] If the end of the big slide feels right in the trial: give all 17 written slides such an end. They stop before the last two strings, and one tap on the beat plucks those together (`13&12` in `docs/school.js`; plan, section 4)
-- [ ] The next rhythms for round 1: the skip in Tetsudō Shōka, the double tap in Usagi and the wheel, the breath in Edo Lullaby (counted in the plan, section 4). First decide how a quick double tap looks: one blossom with two dots?
-- [ ] Room after every hold: at least 0.6 seconds before the next note of the player, short pushes on Easy, pink long notes only at the end of a phrase. Today 36 of the 38 pushes in rounds 1 and 2 end less than 0.25 seconds before the next note (`pushOf`, `longOf` in `docs/game-core.js`). The trial has the rule already (`roomy` in `docs/lively.js`)
-- [ ] A test that keeps round 1 from getting monotone again: how many notes are equally far apart, how many are plain taps, how much time is left after a hold (limits in the plan, section 3)
+- [ ] Pushes leave no time: 36 of the 38 in rounds 1 and 2 end less than 0.25 seconds before the next note. End a push as soon as the note is up, so that the hand is free (`pushOf` in `docs/game-core.js`; old challenge links must stay right)
+- [ ] To decide: the words ko, ro, rin beside the strings, right of the rings, in place of the line at the top of Sakura. The user likes them there
 - [ ] Round 1: listen to the wheel and Sakura for two inside the game. The wheel takes about two minutes on Easy: right for a beginner's sixth song?
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
@@ -58,7 +56,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] New folk songs to fill the regions, own arrangements of the old tunes: Saitarō Bushi and Aizu Bandaisan (North), Kokiriko Bushi (Centre), Konpira Fune Fune (Inland Sea), Kuroda Bushi and Itsuki Lullaby (Kyūshū), Tinsagu nu Hana and Asadoya Yunta with an Okinawan tuning
 - [ ] More songs with pulls and tremolos, so that each is in three songs (plan, section 3)
 - [ ] A clean note list of Rokudan, all six sections, from the [koto book of 1888](https://dl.ndl.go.jp/info:ndljp/pid/857651), the first in staff notation. The first section is in the game, read from recordings (plan, section 3)
-- [ ] The other koto rhythms, one at a time (table in the plan, section 4): the fulling block (砧) for the teacher in round 2, ツルテレ with the back-stroke, カーラリン at the end of Sakura, シャッテン in Rokudan. Needs the timing of カーラリン from someone who can hear it
+- [ ] Rhythms of the koto and of Japan: how to introduce them without complicating things (what there is: plan, section 4)
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
 - [ ] Try the new start screen and room on a real phone: does everything fit above the browser's bars, and is "All songs" found?

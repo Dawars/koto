@@ -42,7 +42,7 @@ export default {
   'round.open': 'Ronda {r}: {n} de {all}',
   'round.done': '¡Has terminado la ronda {r}!',
   'school.open': 'Escuela de koto (prueba)',
-  'kotomen.open': 'Escuela de Kotomen (prueba)', 'lively.open': 'Un comienzo más animado (prueba)',
+  'kotomen.open': 'Escuela de Kotomen (prueba)',
   'map.few': '{n} de {all}',
   'map.soon': 'próximamente',
   'map.wait': 'Este camino todavía espera sus canciones.',

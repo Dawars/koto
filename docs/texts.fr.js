@@ -42,7 +42,7 @@ const FR = {
   'round.open': 'Manche {r} : {n} sur {all}',
   'round.done': 'Tu as fini la manche {r} !',
   'school.open': 'École de koto (essai)',
-  'kotomen.open': 'École de Kotomen (essai)', 'lively.open': 'Un début plus vivant (essai)',
+  'kotomen.open': 'École de Kotomen (essai)',
   'map.few': '{n} sur {all}',
   'map.soon': 'bientôt',
   'map.wait': 'Ce chemin attend encore ses chansons.',

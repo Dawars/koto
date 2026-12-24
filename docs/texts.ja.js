@@ -43,7 +43,7 @@ const JA = {
   'round.open': 'ラウンド{r}：{all}曲中{n}曲',
   'round.done': 'ラウンド{r}、終わりました！',
   'school.open': '箏の教室（試作）',
-  'kotomen.open': 'コトメン先生の教室（試作）', 'lively.open': 'もっと楽しい始まり（試作）',
+  'kotomen.open': 'コトメン先生の教室（試作）',
   'map.few': '{all}曲中{n}曲',
   'map.soon': '準備中',
   'map.wait': 'この道の曲は準備中です。',

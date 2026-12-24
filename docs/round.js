@@ -3,11 +3,10 @@
 import { chart } from './game-core.js'; import { ROUND, WAYS, played, through, stopOf } from './progress.js'; import { t as tr } from './texts.js';
 // The small tunes with a teacher, on Easy. Sakura is played alone. The pieces for two kotos (duets.js) have a second part of their own; the teacher plays that one.
 // In Round 2 every stop has one, on the level it is played at there.
-export const TAUGHT = ['kagome', 'tetsudo', 'usagi', 'edo', 'wheel', 'sakura-duo'], taught = (song, level, p) => !!p?.talks || level === 'easy' && TAUGHT.includes(song) || stopOf(song, level) >= 0;
+export const TAUGHT = ['kagome', 'tetsudo', 'usagi', 'edo', 'wheel', 'sakura-duo'], taught = (song, level) => level === 'easy' && TAUGHT.includes(song) || stopOf(song, level) >= 0;
 // What the teacher plays. tune: the player's part along with them, with the quick notes that Easy leaves out. voice: the second part, `teacher` of the song ({ tuning: { strings }, notes }, as `second` in duets.js), or, while it has none, the notes that the koto plays by itself in this song. The voice is written for Easy and has the notes the koto plays there (`song`); on a harder level the player has some of them, so there it is what was written for it and the notes that are left.
 // The player's koto then plays nothing by itself. What the player catches is the same either way, so points, petals and links are those of the song as it always was. The notes are copies, because dynamics.js gives each its loudness.
 export function withTeacher(c, p, part = 'voice') {
-  if (p.talks) { const c2 = p.talks(c, p, part); return part === 'tune' ? firstPart(c2, p) : c2; }      /* question and answer: lively.js */
   if (p.second && part === 'voice') return c;
   const copy = n => ({ ...n }), own = c.blossoms.flatMap(b => b.notes), second = part === 'tune' ? { tuning: c.tuning, notes: [...own, ...c.auto.filter(n => !n.low)].map(copy).sort((a, b) => a.t - b.t) } : p.teacher ? { tuning: p.teacher.tuning, notes: (c.level === 'easy' ? p.teacher.notes : [...p.teacher.notes.filter(n => !n.song), ...c.auto].sort((a, b) => a.t - b.t)).map(copy) } : { tuning: c.tuning, notes: c.auto.map(copy) };
   const out = { ...c, auto: [], second, part }; return part === 'tune' ? firstPart(out, p) : out;
@@ -56,11 +55,11 @@ export function question({ el, say, keep, lead = '', ahead, then }) {
 }
 // ---- in the game ---- what play.js asks for; o: its functions and state
 // st.turns: how often the song goes and what the teacher plays each time ('tune', 'voice'), or nothing for a song without a teacher; st.turn: which time it is. "Play again" after the counted one is that one alone.
-export function lessons({ st, sound, stage, el, say, keep, play, songChart, songOf, mode, menu, begin, letAllGo, offerHome, loud, lead, known, passed, ring, now }) {
+export function lessons({ st, sound, stage, el, say, keep, play, songChart, songOf, mode, menu, begin, letAllGo, offerHome, loud, lead, known, passed }) {
   const sung = p => p.teacher ? { ...p, second: { tuning: p.teacher.tuning, notes: p.teacher.notes.filter(n => !n.song) } } : p, uncounted = () => !st.auto && !st.lesson && !!st.turns && st.turn < st.turns.length - 1, quiet = () => { sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); };
   // teaches: is there a teacher in the song that is chosen now? Not in a room on a big screen: that one hears only what the player's own koto does (together-solo.js), so there the koto plays its part as it always did, and nothing goes twice.
-  const inRoom = () => { try { return !!st.room || !!st.guest || !!sessionStorage.getItem('together-in'); } catch { return !!st.room || !!st.guest; } }, teaches = () => taught(st.song, st.level, songOf(st.song)) && !inRoom();
-  const says = () => [tr(`teach.${st.turns[st.turn]}${songOf(st.song).talks ? 'Talks' : ''}`), tr(uncounted() ? 'teach.free' : 'teach.counts')].join(tr('join.text'));
+  const inRoom = () => { try { return !!st.room || !!st.guest || !!sessionStorage.getItem('together-in'); } catch { return !!st.room || !!st.guest; } }, teaches = () => taught(st.song, st.level) && !inRoom();
+  const says = () => [tr(`teach.${st.turns[st.turn]}`), tr(uncounted() ? 'teach.free' : 'teach.counts')].join(tr('join.text'));
   function takeTurns(auto, same) { const did = st.turns && st.turn === st.turns.length - 1, all = auto || st.slow || st.reading || st.rival || !teaches() ? null : turnsOf(st.song, st.level, passed()); st.turns = all && same && did ? all.slice(-1) : all; st.turn = 0; }
   function secondTime() { letAllGo(); quiet(); st.turn++; play(songChart(), lead); say(says(), 3600); }
   // The koto plays a few seconds of a song by itself, and nothing is counted. A tap, a key or "Skip" ends it; so does leaving the page (away). Afterwards everything is as it was, and `then` goes on.
@@ -76,10 +75,5 @@ export function lessons({ st, sound, stage, el, say, keep, play, songChart, song
   // The first stop of Round 2, before it is played for the first time: some seconds of how the same song will sound at the end of the round.
   const nightfall = () => st.song === NIGHT.song && st.level === 'easy' && !st.slow && !st.reading && !st.rival && !inRoom() && loud() && !keep.get('game-night', '') && !played(passed(), NIGHT.song);
   function showNight() { st.game = null; st.pos = 0; tease(NIGHT, tr('later.round', { r: 2, title: tr(`song.${NIGHT.song}.title`) }), away => { if (away) return menu(); keep.set('game-night', 'seen'); begin(false); }, sung); }      // who leaves the page meanwhile hears it the next time
-  // An exercise of the song's own, before it is played for the first time (lively.js). True when it has begun; `then` goes on with the song.
-  function rehearse(c, then) { const p = songOf(st.song), seen = keep.get('game-rhythms', '').split(',').filter(Boolean); if (!p.drill || seen.includes('kororin') || st.rival || inRoom()) return false; p.drill({ st, ring, say, play, now, quarter: p.quarter, strings: c.tuning.strings, done() { keep.set('game-rhythms', [...seen, 'kororin'].join(',')); then(); } }); return true; }
-  // Where the teacher asks, a pale ring shows each of their notes on its string, so that the question can be seen as well as heard.
-  const watcher = () => { const h = helper(); let i = 0; return { get on() { return h.on; }, step(g, t) { if (g.c.names) g.c.draw ??= (o, A) => g.c.names(o, A, now(), ring);      /* the words of the figures, beside the strings */
-    if (g.c.talks) for (const N = g.c.second.notes; i < N.length && N[i].t <= t; i++) if (N[i].g > .4 && t - N[i].t < .2 && !(g.c.part === 'tune' && g.c.blossoms.some(b => Math.abs(b.t - N[i].t) < .02))) stage.ghost(N[i].s); return h.step(g, t); } }; };
-  return { teaches, uncounted, says, takeTurns, secondTime, unasked, meet, nightfall, showNight, rehearse, helper: watcher };
+  return { teaches, uncounted, says, takeTurns, secondTime, unasked, meet, nightfall, showNight };
 }
