@@ -76,5 +76,6 @@ This is not legal advice.
 ## Still open
 - No koto player has tried them. The versions with the new endings have not been heard by anybody yet.
 - In the game expression.js would add its own slowing at the ends of phrases on top of these curves, and that would disturb the pulse. Mark the songs as `expressed`, or let that file leave the time alone.
+- **A tick of the flute.** Around 0:51 the user noticed a jump in Kitsunebi and could not find it again. The beat is even there and the mix does nothing unusual. The likely cause is the calculated flute: from D5 to G5 in one breath (50.97 s) one sample stands out by about as much as the tone is high. The same happens, stronger, at 1:46, and in the other songs. The flute also climbs an octave within a second there, to its highest note so far, which is written that way. Left as it is for now, by the user's decision; the cause and a tried fix are in `TODO.md`.
 - "Play together" and the iPhone app do not have the flute and the shamisen yet.
 - In the game they would need words in six languages, a place on the paths, and cards.
