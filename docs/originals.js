@@ -3,10 +3,9 @@
 import { TUNE } from './game-core.js'; import { prepare } from './note-events.js';
 // steady: every part at one speed, as the scripts in ../scores need it that count beats. Without it the speed bends as written in `pace`.
 // expressed: expression.js leaves them alone. It would slow down at the end of every phrase, and here the pulse has to go through; the speed they need is in pace.
-export function originals(piece, { steady = false } = {}) {
 // The speed of a song as a curve. The song is written at its fastest speed, and pace says for a part where in it (in beats) which speed is reached: { lights: [[0, 112], [28, 112], [32, 94]] }. Between two points it changes evenly; a part that is not named goes on as the one before ended. So nothing can come closer together than the check has seen.
 // swell: [part, beat] or [part, beat, mark]: from there the loudness of the kotos moves evenly to the next mark.
-function bend(p, pace, swell = []) {
+export const speeds = steady => function bend(p, pace, swell = []) {
   const at = (name, b) => { const q = p.starts.find(x => x.name === name); return q.t + b * q.beat; }, level = t => p.dynamics.filter(q => q[0] <= t + .1).at(-1)[1];
   for (const [name, b, mark] of swell) { const t = at(name, b), old = p.dynamics.find(q => Math.abs(q[0] - t) < .1); if (old) old[2] = true; else p.dynamics.push([t, mark ?? level(t), true]); p.dynamics.sort((a, b) => a[0] - b[0]); }
   for (const q of p.starts) { const now = pace[q.name]?.map(x => Math.round(x[1])); q.pace = now ? [...new Set(now)].join(' to ') : undefined; } let last = ''; for (const q of p.starts) { q.pace ??= last; last = q.pace.split(' to ').at(-1); }
@@ -17,8 +16,11 @@ function bend(p, pace, swell = []) {
   p.notes.forEach(move); p.second.notes.forEach(move); prepare(p.second); for (const b of p.band ?? []) b.notes.forEach(move);
   for (const q of p.starts) { q.written = q.t; q.t = w(q.t); } TUNE[p.id] = TUNE[p.id].map(w);
   p.dynamics = p.dynamics.map(([t, ...x]) => [w(t), ...x]); p.seconds = w(p.seconds); return p;
-}
-const flute = (gain, more) => ({ kind: 'shakuhachi', gain, ...more }), sangen = gain => ({ kind: 'shamisen', tuning: [50, 57, 62], gain });
+};
+// Who sits beside the kotos: gain is how loud, against the seats in band.js.
+export const flute = (gain, more) => ({ kind: 'shakuhachi', gain, ...more }), sangen = (gain, tuning = [50, 57, 62]) => ({ kind: 'shamisen', tuning, gain });
+export function originals(piece, { steady = false } = {}) {
+const bend = speeds(steady);
 // gallop: a soft note that leads into a stressed one is struck twice, down and up
 const gallop = s => s.replace(/([A-G]#?\d)_ \.5(?=,[A-G]#?\d!)/g, '$1_ .25,$1_ .25');
 // bold: a part that has to drive: its off-beats are as strong as its other notes

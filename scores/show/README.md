@@ -1,0 +1,98 @@
+# Show pieces: one for each stage
+
+Fourteen backdrops of "Your koto" are also stages of "Play together", with a place, a season and listeners of their own: cats in a park at dusk, ghosts in a graveyard, fish in kimono. Each gets one piece of about two minutes that shows the place, the listeners, and one thing a koto can do. Every piece is our own from the first note.
+
+Two kotos are played by people (with more players both are doubled). Shakuhachi, shamisen and bass koto only accompany, and nobody plays them.
+
+Each piece is one file, `<id>.mjs`, with its story in `<id>.md`. `../show.mjs` loads them. They are not in the game yet.
+
+## The file
+```js
+// Name, in one line. The task of the piece in one sentence.
+export const hook = ['drops', 0, 4];      // part, from beat, to beat: the figure that should stay in the ear, where it stands for the first time
+export default function ({ piece, bend, strings, flute, sangen, bass, bars, times, rests, up, soft, plain }) {
+  const ONE = strings('D3 G3 A3 A#3 D4 D#4 G4 A4 A#4 D5 D#5 G5 A5'), TWO = strings('D3 G3 A3 A#3 D4 D#4 G4 A4 A#4 D5 D#5 G5 A5');      // 13 strings each, between D3 and D#6. The two may differ
+  const HOOK = 'A4 .5,n:A4 .5,r .5,D5+n:D4 .5,r .5,n:A#4 .5,A4 .5,n:G4 .5';
+  return bend(piece({
+    id: 'example', title: 'Example', scene: 'rain', even: true, expressed: true, strings: ONE, second: TWO,
+    bar: 4,                                       // beats in a bar; a part may have its own (bar: 3.5). For 6/8 write bar: 3 with notes of .5, for a swung 4/4 bar: 6 with pairs of 1 and .5
+    taste: [1, 0, 15.9],                          // the line the menu plays: number of the part (from 0), from beat, to beat. 3 to 9 seconds with 8 notes or more
+    players: [flute(.33), sangen(.7), bass(.12)], // how loud; these are good values to begin with. flute(.31, { lowest: 64 }) is the shakuhachi in E, sangen(.7, strings('D3 G3 D4')) another tuning, bass(.12, strings('… 17 names')). Leave out who does not play
+    sections: [
+      { name: 'eaves', bpm: 96, mark: 'mp', one: [bars(HOOK, 'r 4'), rests(2, 4)], two: bars('D3 1,A3_ 1,D4_ 1,A3_ 1', 'G3 1,D4_ 1,G4_ 1,D4_ 1'), band: [rests(2, 4), rests(2, 4), rests(2, 4)] },
+      { name: 'drops', bpm: 96, one: '…', two: '…', band: ['…', '…', '…'] },
+    ],
+  }), { eaves: [[0, 84], [8, 92]], drops: [[0, 92], [28, 92], [32, 80]] }, [['eaves', 4], ['drops', 24]]);
+}
+```
+- **`bpm` is the same in every part:** the fastest the piece ever goes. How fast it really goes stands in the second argument of `bend`, as points `[beat in the part, speed]`; between two points it changes evenly, and a part that is not named goes on as the one before ended. No point may be faster than `bpm`.
+- **`mark`** (`pp p mp mf f ff`) holds for the kotos from the start of its part on. Always mark the first part. The third argument of `bend` lists swells, `[part, beat]` or `[part, beat, mark]`: from there the loudness moves evenly to the next mark. The band does not know marks, so in a `p` part the shakuhachi is louder than the koto unless it is written `_`, and in an `f` part softer. On the bass koto a bare finger (`p`) is 12 dB softer than a pick.
+- **Several lines in `one` or `two`** sound together. In `one`, the first is the tune, the second what lies under it.
+- **Helpers:** `bars(a, b, c)` joins bars, `times(4, a)` repeats, `rests(8, 4)` eight empty bars of 4, `up(text, 5)` the same five half tones higher, `soft(text)` and `plain(text)` with and without `_` on every note.
+
+## How notes are written
+Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is `D#`. Every bar has to be full.
+
+| Koto | |
+|---|---|
+| `F#4 .5` | a note of half a beat; `r 1` a rest |
+| `D5+n:D4 1` | two strings at once, the first is the tune |
+| `G3/D4/A4/D5 2` | a rolled chord; the last note falls on the beat |
+| `n:` `f:` before a note | the player's from Normal on, only on Every note. What a level leaves out the koto plays by itself |
+| `_` `!` after it | soft (accompaniment), stressed |
+| `A4° 1` | harmonic, sounds an octave higher; only with `n:` or `f:` |
+| `A4^1 2` `D5^2~ 2` | push after the pluck by a half or whole tone; `~` lets it go again; `^1@.5` after half a beat |
+| `A4v1 1` | pull: it sinks a half tone and comes back |
+| `A4t1 1` `D5t2 1` | a quick touch of the left hand after the pluck |
+| `D5w 2` | the left hand sways a long note |
+| `*A4 4` `*D4+A4 4` | tremolo; only with `n:` or `f:` |
+| `>13-1 2` `>1-13 1.5` | slide over the strings, in two beats |
+| `~G3 4 4` | four scrapes in four beats, always Every note |
+| `A4p 1` `A4- .25` | plucked with the bare finger; back-stroke |
+
+| Shakuhachi | |
+|---|---|
+| `A5 2` `-G5 1` | a tone with its own breath; the breath goes on |
+| `/G5 1` | the pitch slides there |
+| after it | `^` from half a tone below, `w` sway, `_` very soft, `!` blast of air, `'` sharp start, `<` swells, `>` sinks, `.` short |
+
+| Shamisen | |
+|---|---|
+| `D3 1` `D3+A3 1` | a stroke down; two strings |
+| after it | `u` up-stroke, `h` plucked by the left hand, `t` hammered, `x` stopped at once, `!` strong, `_` soft; `/A3 1` slides there |
+
+| Bass koto (17 strings, C2 to E4 unless tuned otherwise) | |
+|---|---|
+| `D2 2` `D2+A2 1` | a note; two strings |
+| after it | `p` bare finger, `°` harmonic, `^1` push, `x` stopped at once, `!` strong, `_` soft; `*D2 4` tremolo, `>1-9 2` slide |
+
+## What the hands can do
+`node scores/check.mjs <id>` says when one of these is broken.
+- **Levels of koto 1.** Easy: one string at a time, at least .36 s from note to note, and the tune can be recognised from it. Normal: more than .24 s, two strings at once, 1.3 times as many notes as Easy. Every note: more than .143 s, three strings, 1.2 times as many as Normal. So half beats are for Easy up to 84 beats a minute (above that every second one gets `n:`), for Normal up to 124, and quarter beats for Every note up to 104. Koto 2 has no levels here; the game thins it out by itself.
+- **The left hand** presses, touches, sways and pulls only on strings 5 to 10. A second and a half lie between a push or pull and the next push, pull or harmonic.
+- **Easy has slides and pushes**, Normal harmonics, pulls and tremolos too, Every note also scrapes. Each piece has at least one slide on Easy. No other note of the same koto falls into a slide, a tremolo or a scrape.
+- **No string twice within a tenth of a second.**
+- **Started together, no two players make a second, seventh or tritone.** One after the other everything is allowed. A piece that wants such a clash says how many: `rough: 4`.
+- **Shakuhachi:** a breath lasts less than 9 seconds, with a rest after it now and then; from its lowest note (D4; E4 on the shorter one) two octaves up. Its open notes sound best: D F G A C on the usual one, E G A B D on the shorter.
+- **Shamisen:** up to an octave above each open string; the hand does not leap more than five half tones in .4 s.
+- **Koto 2** never leaves the player alone for more than six seconds, unless others play.
+
+## What makes them worth hearing
+From the notes on composing (`../composing.md`, `../songs.md`) and from listening to our first four songs.
+1. **One picture, one task.** The task is one sentence, written down first.
+2. **A hook** of one or two bars with a rhythm that is recognised when it is only clapped, a hole or a note off the beat, and one step that is not expected. It is heard within ten seconds and comes back at least six times, a little different each time.
+3. **Questions and answers.** Phrases come in pairs, one open, one closed. A second tune contrasts: longer notes, higher, another rhythm. The highest note of the piece is kept for one place.
+4. **The bass goes somewhere.** Each bar has a lowest note, and those notes make a line of their own.
+5. **Few notes, many colours.** Most strings are in five-note scales. Ornaments of the left hand on 14 to 22 % of the tune's notes, on those that matter.
+6. **The pulse goes through.** Nobody stops it except where the story means it, and then the bars before prepare it: softer, slower, one tone held across.
+7. **Speed is a curve, never a step.** Not more than about 15 % from bar to bar.
+8. **A new part grows out of the old one.** Its figure begins under the end of the one before.
+9. **Who has begun stays**, softer if need be. Nobody disappears for half a minute.
+10. **A piece arrives.** It does not thin out or stop. The end is written first: the hook once more with everybody, slower over five bars and more, a way down or up to the home note, one last chord that all play together, and time for it to ring: koto 2 opens it upwards, the shakuhachi sinks from the fifth to the home note, one harmonic remains.
+11. **The listeners are in the music.** What they do is heard: they call, clap, drum on their bellies, sit down one by one.
+
+## Scripts
+All from the root of the repository.
+- `node scores/try.mjs <id>` runs all the checks at once in two seconds; `node scores/try.mjs <id> sound` also plays the piece into a file and measures how loud everybody is, in about twenty.
+- `node scores/roll.mjs <id> [part]` writes the score as text, everybody under each other. `node scores/sheet.mjs <id>` writes a page to read.
+- `node scores/joins.mjs <id>` speed of every bar, open places, who is silent for long, the end. `node scores/hooks.mjs <id>` counts the hook. `node scores/alike.mjs [folder] <id>` compares the tune with the others here.
