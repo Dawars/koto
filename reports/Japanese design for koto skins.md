@@ -583,7 +583,7 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 
 ### Built later, beyond the fifteen
 
-Ours, from the motif tables above unless a source stands there: *Snow on bamboo grass* 雪持ち笹, *Floating fans* 扇流し, *Hares on the waves* 波に兎 and the cloth *Vine scrolls* 唐草; *Amber lacquer* 溜塗 and *Mother-of-pearl* 微塵貝 (shell dust in black lacquer); bridges of rosewood with an ivory tip (see finding 8), jade and cherry pink; strings in wisteria and young leaf. Still open from the list: *Flight of bridges*, *Kasugano* and *Court koto*.
+Ours, from the motif tables above unless a source stands there: *Snow on bamboo grass* 雪持ち笹, *Floating fans* 扇流し, *Hares on the waves* 波に兎 and the cloth *Vine scrolls* 唐草; *Amber lacquer* 溜塗 and *Mother-of-pearl* 微塵貝 (shell dust in black lacquer); bridges of rosewood with an ivory tip (see finding 8), jade and cherry pink; strings in wisteria and young leaf. For the festivals of the year: *Pine, bamboo, plum* 松竹梅 (New Year), *Paper dolls* 立雛 (3 March), *Carp streamers* 鯉のぼり (5 May) and *Fireworks* 花火 (summer). The first belongs to the tables above; the other three are drawn from general knowledge, without a source looked up. Still open from the list: *Flight of bridges*, *Kasugano* and *Court koto*.
 
 ### Ideas we left out
 
