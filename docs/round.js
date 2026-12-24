@@ -78,6 +78,6 @@ export function lessons({ st, sound, stage, el, say, keep, play, songChart, song
   }
   // The first stop of Round 2, before it is played for the first time: some seconds of how the same song will sound at the end of the round.
   const nightfall = () => st.song === NIGHT.song && st.level === 'easy' && !st.slow && !st.reading && !st.rival && !inRoom() && loud() && !keep.get('game-night', '') && !played(passed(), NIGHT.song);
-  function showNight() { keep.set('game-night', 'seen'); st.game = null; st.pos = 0; tease(NIGHT, tr('later.round', { r: 2, title: tr(`song.${NIGHT.song}.title`) }), away => { if (away) menu(); else begin(false); }, sung); }
+  function showNight() { st.game = null; st.pos = 0; tease(NIGHT, tr('later.round', { r: 2, title: tr(`song.${NIGHT.song}.title`) }), away => { if (away) return menu(); keep.set('game-night', 'seen'); begin(false); }, sung); }      // who leaves the page meanwhile hears it the next time
   return { teaches, uncounted, says, takeTurns, secondTime, taste, unasked, meet, nightfall, showNight };
 }
