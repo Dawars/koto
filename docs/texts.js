@@ -686,6 +686,7 @@ export const EN = {
   'details.why.battery': 'To save battery, fewer resonances are calculated.',
   'details.why.picture': 'The live sound needed the device’s time, so the koto is drawn as a still picture.',
   'details.why.late': 'The sound took too long, so fewer resonances are calculated.',
+  'details.simple': 'a rough stand-in, not the computed koto', 'details.why.body': 'The file with the koto’s body did not load, also not at the second try. Reload the page to try again.', 'details.why.spare': 'There is time to spare, so more resonances are calculated.', 'details.why.still': 'The glow and the strings of the live 3D koto follow the live sound, so the koto is drawn as a still picture.', 'details.near': 'Accuracy', 'details.nearFull': 'the full model', 'details.nearText': 'on average {db} dB off the full model, hardly audible', 'details.farText': 'on average {db} dB off the full model, audible when compared', 'details.changes': 'Changes',
   'details.why.no3d': 'The live 3D view could not start.',
   'details.why.webgpu': 'This browser has no WebGPU for the live 3D view.',
   'details.why.insecure3d': 'The address is not secure (https), so the browser blocks the live 3D view.',

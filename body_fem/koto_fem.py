@@ -19,6 +19,8 @@ P = dict(
     ends=(.012, .042),                                      # [P] board at the head, block at the tail (Ando drawing)
     holes=('head', 'tail'), hole_delta=.037,                # HOLES below; extra air length outside each hole, set with end_share to meet 85/100 Hz: theory for this size 3.2-4.5 cm
     end_share=.2,                                           # [A] share of the fittings' weight at the ends; the rest is spread over the body
+    head_x=.09,                                             # [A] from the player's end to the fixed bridge there, as headX in docs/koto-model.js; on Coaldrake's koto 10.9 cm
+    walls=(), top_at=None, height_at=None,                  # full-height walls inside, as (x, thickness); thickness of the shell along the middle and height of the body, as (x, value) from a scan, instead of crown and height
     ridge=0., ridge_k=(.1, .1, .1), ridge_w=1/3, thin=0.,    # carved zigzag: depth, and the carved layer's share of solid wood's stiffness along, across, in shear, and weight (ridges.py); thin: wood taken off the inside evenly
     rho=260., mass=6.6, extra=None,                                     # [P] Yoshikawa 2008; Kita & Seo 2026
     EL=7.3e9, ER=.437e9, ET=.189e9, GLR=.819e9, GLT=.649e9, GRT=.068e9, nLR=.34, nLT=.52, nRT=.56,   # [P] EL Yoshikawa; rest Coaldrake 2012 "provisional"
@@ -64,16 +66,16 @@ def stiffness(p, loss=False, axes='LTR'):
     return np.linalg.inv(S)
 
 def build(p, hx=.035, ny=8, ncav=2, nsh=2):
-    L, W = p['length'], p['width']; bt = p['brace_t']; e0, e1 = p['ends']; px, pt = p['partition']; bars = [*((b, bt) for b in p['braces']), (px, pt)]; H = [rect(h)[:2] for h in p['holes']]
-    marks = sorted({0, L, e0, L - e1, *[b + k * t/2 for b, t in bars for k in (-1, 1)], *[v for h in H for v in h]})
+    L, W = p['length'], p['width']; bt = p['brace_t']; e0, e1 = p['ends']; bars = [*((b, bt) for b in p['braces']), *([p['partition']] if p['partition'] else [])]; walls = p['walls']; H = [rect(h)[:2] for h in p['holes']]
+    marks = sorted({0, L, e0, L - e1, *[b + k * t/2 for b, t in [*bars, *walls] for k in (-1, 1)], *[v for h in H for v in h]})
     xs = np.unique(np.round(np.concatenate([np.linspace(a, b, max(1, int(np.ceil((b - a) / hx - .2))) + 1) for a, b in zip(marks[:-1], marks[1:])]), 9))
     wi = W/2 - p['side']; hw = .045
     yi = np.concatenate([np.linspace(-wi, -hw, max(1, ny//4) + 1), np.linspace(-hw, hw, ny//2 + 1)[1:], np.linspace(hw, wi, max(1, ny//4) + 1)[1:]])
     ys = np.concatenate([[-W/2], yi, [W/2]]); zs = np.arange(1 + ncav + nsh + 1.)           # z is a layer index until mapped
     cut = p['ridge'] > 0; zs = np.append(zs, zs[-1] + 1) if cut else zs; m = MeshHex.init_tensor(xs, ys, zs); X = m.p.copy(); mid = X[:, m.t].mean(1)
     def mapz(x, y, lay):
-        u = 2*x/L - 1; H = p['height'] - (p['height'] - p['height_end']) * u**2; v = np.clip(np.abs(2*y/W), 0, 1)
-        hs = p['side_h'] * H / p['height']; top = hs + (H - hs) * (1 - v**2); t = p['crown'] * (H / p['height'])**.5 * (1 - (1 - p['shoulder']) * v); ct = np.maximum(top - t + p['thin'], p['back'] + .004); cs = ct + p['ridge']      # cs: the bottom of the grooves
+        u = 2*x/L - 1; H = np.interp(x, *p['height_at']) if p['height_at'] else p['height'] - (p['height'] - p['height_end']) * u**2; v = np.clip(np.abs(2*y/W), 0, 1)
+        hs = p['side_h'] * H / p['height']; top = hs + (H - hs) * (1 - v**2); t = (np.interp(x, *p['top_at']) if p['top_at'] else p['crown'] * (H / p['height'])**.5) * (1 - (1 - p['shoulder']) * v); ct = np.maximum(top - t + p['thin'], p['back'] + .004); cs = ct + p['ridge']      # cs: the bottom of the grooves
         h = ct - p['back']; low = np.minimum(p['brace_h'], h / ncav)                            # the lowest layer of the hollow is as high as the bars
         z = np.where(lay <= 1, lay * p['back'], np.where(lay <= 2, p['back'] + (lay - 1) * low, np.where(lay <= 1 + ncav, p['back'] + low + (lay - 2) / max(1, ncav - 1) * (h - low), np.where(lay <= 2 + ncav, ct + (lay - 1 - ncav) * p['ridge'], cs + (lay - 2 - ncav) / nsh * (top - cs)) if cut else ct + (lay - 1 - ncav) / nsh * (top - ct))))
         return z + p['bow'] * (1 - u**2)
@@ -81,6 +83,7 @@ def build(p, hx=.035, ny=8, ncav=2, nsh=2):
     x, y, lay = mid; inside = (np.abs(y) < wi) & (x > e0) & (x < L - e1)
     cav = inside & (lay > 1) & (lay < 1 + ncav); brace = np.zeros_like(cav)
     for b, t in bars: brace |= cav & (np.abs(x - b) < t/2) & (lay < 2)
+    for b, t in walls: brace |= cav & (np.abs(x - b) < t/2)
     hole = np.zeros_like(cav)
     for a, b in H: hole |= (lay < 1) & (x > a) & (x < b) & (np.abs(y) < hw)
     air = (cav & ~brace) | hole; ends = (x < e0) * 1 + (x > L - e1) * 2; carved = inside & (lay > 1 + ncav) & (lay < 2 + ncav) & cut
@@ -128,10 +131,12 @@ def solve(p=P, nev=220, nair=90, verbose=True, **mesh):
     Cp = np.zeros((U.shape[1], R.shape[1])); Sr = S.tocsr() @ R
     for k in range(3):
         I, J = np.flatnonzero(ca == k), np.flatnonzero(cs == k); d, q = cKDTree(bs.doflocs[:, J].T).query(bav.doflocs[:, I].T); ok = d < 1e-8; Cp += U[J[q[ok]]].T @ Sr[I[ok]]
-    ra = np.sqrt(np.maximum(a2, 0)); n = len(w2); A = np.block([[np.diag(w2) + Cp @ Cp.T, -Cp * ra], [-(Cp * ra).T, np.diag(a2)]]); lam, Q = eigh(A); om = np.sqrt(np.abs(lam))
+    ra = np.sqrt(np.maximum(a2, 0)); n = len(w2); A = np.block([[np.diag(w2) + Cp @ Cp.T, -Cp * ra], [-(Cp * ra).T, np.diag(a2)]]); lam, Q = eigh(A); q = lam > (2*np.pi*5)**2; lam, Q = lam[q], Q[:, q]; om = np.sqrt(np.abs(lam))      # without the even pressure of a closed chamber: it stiffens the wood (Cp @ Cp.T), but is no resonance
     Uc = U @ Q[:n]; pr = R @ (ra[:, None] * Q[n:] - Cp.T @ Q[:n]); air = (Q[n:]**2).sum(0)
     eta = np.einsum('ij,ij->j', Uc, Ki @ Uc) / lam; say('coupled', [(round(f), f'{a:.2f}') for f, a in zip(om[:16]/2/np.pi, air[:16])])
     return dict(p=p, mesh=m, g=g, ms=ms, ma=ma, bs=bs, ba=ba, cs=cs, U=Uc, pr=pr, f=om/2/np.pi, air=air, eta=eta, hole_facets=hf, f_dry=np.sqrt(w2)/2/np.pi, f_air=np.sqrt(np.abs(a2))/2/np.pi, wood=wood)
+
+import os; from versions import use as _use, IN_USE; VERSION = os.environ.get('KOTO_BODY', IN_USE); _use(VERSION, P, HOLES)      # P above is body-2; this makes it the koto in use, or another one for a test
 
 if __name__ == '__main__':
     np.set_printoptions(precision=1, suppress=True, linewidth=180)

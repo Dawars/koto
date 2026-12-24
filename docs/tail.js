@@ -1,8 +1,8 @@
 // The left end of the koto (ryubi), as the photos show it: the end is cut in a shallow curve, and behind the left string ridge lie a dark plate with the string holes, the oak leaf (kashiwaba),
-// the cloth the strings run over, the strings themselves, and the spare string in two coils. Measured on a photo of a whole koto with its camera worked out: ridge 22.7 cm from the end (three old koto: 12.5 % of the length), corners 3 cm back.
+// the cloth the strings run over, the strings themselves, and the spare string in two coils. Measured on a photo of a whole koto with its camera worked out: ridge 22.7 cm from the end, 22.3 cm in the CT picture of another (three old koto: 12.5 % of the length), corners 3 cm back.
 import { GEOM, NS } from './koto-model.js'; import { stringAcross, TOPY, woodTop } from './body-view.js';
 
-const half = x => TOPY(x) / 8, LEN = GEOM.length, CUT = .030, FROM = 1.66, TAU = 2 * Math.PI;
+const half = x => TOPY(x) / 8, LEN = GEOM.length, CUT = .030, FROM = LEN - .16, TAU = 2 * Math.PI;
 // Where a point of a koto with square ends lies once the left end is cut round.
 export const cutBack = (x, y) => x > FROM ? x - CUT * Math.min(1, y / half(x)) ** 2 * (x - FROM) / (LEN - FROM) : x;
 const endAt = y => LEN - CUT * Math.min(1, Math.abs(y) / half(LEN)) ** 2;

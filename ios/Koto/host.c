@@ -175,7 +175,7 @@ double host_now(void) {
   return atomic_load_explicit(&clockFrames, memory_order_relaxed) / H.fs + fmin(fmax(since, 0), 0.1);
 }
 static int setUp(Player *p, const double *lengths, int32_t kind, int32_t want) {      // a koto, its strings and body, with nothing yet to play
-  const int32_t Kmax = 718; free(p->mem); p->mem = calloc(1, koto_size(Kmax)); if (!p->mem) return 0; p->k = koto_init(p->mem, Kmax, H.fs);
+  const int32_t Kmax = 720; free(p->mem); p->mem = calloc(1, koto_size(Kmax)); if (!p->mem) return 0; p->k = koto_init(p->mem, Kmax, H.fs);
   p->place = NULL; p->want = want; p->most = 0; p->wider = 0; p->qh = p->qn = 0; p->volume = 1; p->pan = 0;
   koto_lengths(p->k, lengths); p->kind = H.mesh && kind == KOTO_MESH ? KOTO_MESH : KOTO_SKETCH;
   if (p->kind == KOTO_MESH) meshOf(p, aim(p)); else { koto_fill_sketch(p->k, 64); koto_use_body(p->k, 64, KOTO_SKETCH); }
@@ -187,7 +187,7 @@ Player *host_second_new(const double *lengths, int32_t kind, int32_t want) {
 }
 int host_open(double fs, const void *mesh, const int32_t *order, int32_t norder, const double *lengths, int32_t kind, int32_t want) {
   atomic_store(&H.ready, 0); if (!tick_s) { mach_timebase_info_data_t tb; mach_timebase_info(&tb); tick_s = (double)tb.numer / tb.denom * 1e-9; }
-  H.fs = fs; H.mesh = mesh; H.order = order; H.norder = order ? norder : 718; host_player_free(H.two); H.two = NULL;
+  H.fs = fs; H.mesh = mesh; H.order = order; H.norder = order ? norder : 720; host_player_free(H.two); H.two = NULL;
   if (!setUp(&H.one, lengths, kind, want)) return 0;
   H.report = 0; H.bad = 0; H.tick = 0; H.busy = 0; H.blocks = 0; H.have = 0; H.frames = 0;
   if (H.room) host_conv_free(H.room); if (H.tone) host_conv_free(H.tone); H.room = H.tone = NULL; H.wet = H.wetT = 0.55; H.trim = H.trimT = 1; H.toneG = H.toneT = 0; H.step = 1 - exp(-1 / (fs * 0.02));      // setTargetAtTime(v, t, 0.02)

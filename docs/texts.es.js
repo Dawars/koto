@@ -680,6 +680,7 @@ export default {
   'details.why.battery': 'Para ahorrar batería se calculan menos resonancias.',
   'details.why.picture': 'El sonido en vivo necesitaba el tiempo del dispositivo, así que el koto se dibuja como imagen fija.',
   'details.why.late': 'El sonido tardaba demasiado, así que se calculan menos resonancias.',
+  'details.simple': 'un sustituto aproximado, no el koto calculado', 'details.why.body': 'El archivo con el cuerpo del koto no se cargó, tampoco al segundo intento. Recarga la página para probar otra vez.', 'details.why.spare': 'Sobra tiempo, así que se calculan más resonancias.', 'details.why.still': 'Los brillos y las cuerdas del koto 3D en movimiento siguen el sonido en vivo, así que el koto se dibuja como imagen fija.', 'details.near': 'Precisión', 'details.nearFull': 'el modelo completo', 'details.nearText': 'de media a {db} dB del modelo completo, apenas audible', 'details.farText': 'de media a {db} dB del modelo completo, audible al comparar', 'details.changes': 'Cambios',
   'details.why.no3d': 'La vista 3D en vivo no pudo empezar.',
   'details.why.webgpu': 'Este navegador no tiene WebGPU para la vista 3D en vivo.',
   'details.why.insecure3d': 'La dirección no es segura (https), así que el navegador bloquea la vista 3D en vivo.',

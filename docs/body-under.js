@@ -1,15 +1,14 @@
 // What the close-up photos show under the koto and at its right end: the rims of the two sound holes, the carved zigzag (ayasugi) seen through them, the bars inside, the strips the left end stands on, the plates for the legs and the mouth.
 // Only for the 3D view that can be turned round; the game never looks from below. Everything moves with the closest point of the outer wood, like the bricks of body-inside.js.
-import { TOPY, woodTop } from './body-view.js'; import { tail } from './tail.js';
+import { GEOM, SHAPE } from './koto-model.js'; import { TOPY, woodTop } from './body-view.js'; import { tail } from './tail.js';
 
-const LEN = 1.82, base = x => .025 * (1 - (2 * x / LEN - 1) ** 2), half = x => TOPY(x) / 8, wall = x => .11 * TOPY(x);
+const LEN = GEOM.length, base = SHAPE.low, half = x => TOPY(x) / 8, wall = x => .11 * TOPY(x);
 // Traced from the photos, the same numbers as HOLES in body_fem/koto_fem.py: x of both ends, half width, then share of the length -> share of the half width.
 export const HOLES = {
-  head: [.130, .214, .0635, [[0, 0], [.01, .279], [.03, .466], [.06, .626], [.10, .756], [.16, .870], [.23, .940], [.31, .980], [.40, .998], [.50, .997], [.60, .976], [.70, .925], [.78, .850], [.85, .745], [.91, .606], [.95, .465], [.98, .301], [.993, .180], [1, 0]]],
-  tail: [1.687, 1.771, .0645, [[0, 0], [.01, .298], [.03, .498], [.06, .667], [.10, .802], [.16, .916], [.23, .978], [.31, 1], [.40, .988], [.50, .947], [.60, .888], [.70, .822], [.80, .761], [.90, .722], [1, .700]]],
+  head: [.143, .235, .0635, [[0, 0], [.01, .279], [.03, .466], [.06, .626], [.10, .756], [.16, .870], [.23, .940], [.31, .980], [.40, .998], [.50, .997], [.60, .976], [.70, .925], [.78, .850], [.85, .745], [.91, .606], [.95, .465], [.98, .301], [.993, .180], [1, 0]]],
+  tail: [1.703, 1.796, .056, [[0, 0], [.01, .298], [.03, .498], [.06, .667], [.10, .802], [.16, .916], [.23, .978], [.31, 1], [.40, .988], [.50, .947], [.60, .888], [.70, .822], [.80, .761], [.90, .722], [1, .700]]],
 };
-const BARS = [[.261, .030], [.609, .030], [.957, .030], [1.305, .030], [1.653, .012]];
-const ceiling = (x, y) => { const u = 2 * x / LEN - 1, H = .085 - .023 * u * u, v = Math.min(1, Math.abs(y) / half(x)), t = .032 * Math.sqrt(H / .085) * (1 - .22 * v); return Math.max(woodTop(x, y) - t, base(x) + .014); };      // the inside of the shell, as in koto_fem.py
+const ceiling = (x, y) => { const v = Math.min(1, Math.abs(y) / half(x)), t = SHAPE.thick(x) * (1 - .22 * v); return Math.max(woodTop(x, y) - t, base(x) + .014); };      // the inside of the shell, as in koto_fem.py
 
 export const UNDER = `
 struct B_ { @builtin(position) p: vec4f, @location(0) w: vec3f, @location(1) n: vec3f, @location(2) x: vec3f, @location(3) @interpolate(flat) kind: f32 };
@@ -51,10 +50,11 @@ export function under(X) {
   // a bar with square ends that follows the bow: from x a to b, y c to d (numbers or functions of x), z up from the underside
   const box = (a, b, c, d, lo, hi, k, N = 1) => { const f = v => typeof v === 'function' ? v : () => v, [C, D] = [f(c), f(d)], at = (x, i) => [x, (i & 1 ? D : C)(x), base(x) + (i & 2 ? hi : lo)]; for (let j = 0; j < N; j++) { const x = a + (b - a) * j / N, X = a + (b - a) * (j + 1) / N; for (const [p, q] of [[0, 1], [1, 3], [3, 2], [2, 0]]) quad(at(x, p), at(X, p), at(X, q), at(x, q), k); } for (const x of [a, b]) quad(at(x, 0), at(x, 1), at(x, 3), at(x, 2), k); };
 
-  grid(91, 16, 1, (i, j) => { const x = .012 + 1.766 * i, y = (2 * j - 1) * wall(x); return [x, y, ceiling(x, y)]; });                                                          // the inside of the shell
-  for (const s of [-1, 1]) grid(91, 1, 2, (i, j) => { const x = .012 + 1.766 * i, y = s * wall(x); return [x, y, j ? ceiling(x, y) : base(x) + .0005]; });
-  for (const x of [.0125, 1.7775]) grid(1, 12, 2, (i, j) => { const y = (2 * j - 1) * wall(x); return [x, y, i ? ceiling(x, y) : base(x) + .0005]; });
-  for (const [x, t] of BARS) box(x - t / 2, x + t / 2, y => -wall(x), y => wall(x), .010, .027, 2);
+  grid(91, 16, 1, (i, j) => { const x = .012 + (LEN - .054) * i, y = (2 * j - 1) * wall(x); return [x, y, ceiling(x, y)]; });                                                          // the inside of the shell
+  for (const s of [-1, 1]) grid(91, 1, 2, (i, j) => { const x = .012 + (LEN - .054) * i, y = s * wall(x); return [x, y, j ? ceiling(x, y) : base(x) + .0005]; });
+  for (const x of [.0125, LEN - .0425]) grid(1, 12, 2, (i, j) => { const y = (2 * j - 1) * wall(x); return [x, y, i ? ceiling(x, y) : base(x) + .0005]; });
+  const [thick, high] = SHAPE.bar, B = SHAPE.back; for (const x of SHAPE.bars) box(x - thick / 2, x + thick / 2, () => -wall(x), () => wall(x), B, B + high, 2);
+  { const [m, t] = SHAPE.wall; for (const x of [m - t / 2, m + t / 2]) grid(1, 12, 2, (i, j) => { const y = (2 * j - 1) * wall(x); return [x, y, i ? ceiling(x, y) : base(x) + .0005]; }); }      // the closed wall near the player
 
   // rims: 9 mm of dark wood, rounded, 2 mm proud of the back, and a smooth edge through its thickness
   const CUT = [[.002, .010], [0, -.0008], [.0022, -.0021], [.0048, -.0024], [.0072, -.0018], [.009, .0006]];
@@ -62,9 +62,9 @@ export function under(X) {
     const ring = line.map(([x, y], i) => CUT.map(([r, z]) => { const X = x + nrm[i][0] * r; return [X, y + nrm[i][1] * r, base(X) + z]; })), soft = (i, j) => { const a = CUT[Math.max(0, j - 1)], b = CUT[Math.min(CUT.length - 1, j + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), r = (b[1] - a[1]) / l, z = -(b[0] - a[0]) / l; return [nrm[i][0] * r, nrm[i][1] * r, z]; };
     for (let i = 0; i < (shut ? n : n - 1); i++) { const e = (i + 1) % n; for (let j = 0; j + 1 < CUT.length; j++) for (const [q, w] of [[i, j], [e, j], [e, j + 1], [i, j], [e, j + 1], [i, j + 1]]) put(ring[q][w], soft(q, w), 0); } }
 
-  box(1.771, 1.8205, -.043, .043, -.0024, .010, 0, 3);                                                                                                                         // the plate the strings run over on their way out of the bell
+  box(LEN - .049, LEN + .0005, -.043, .043, -.0024, .010, 0, 3);                                                                                                                         // the plate the strings run over on their way out of the bell
   for (const s of [-1, 1]) {
-    box(1.58, 1.8205, x => s * (half(x) - .0125), x => s * (half(x) - .0012), -.017, .001, 0, 8); box(1.808, 1.8205, s * .043, x => s * (half(x) - .002), -.010, .001, 0);         // the strips the left end stands on (ryusoku, 18-22 cm x 1.1 x 1.7)
+    box(LEN - .24, LEN + .0005, x => s * (half(x) - .0125), x => s * (half(x) - .0012), -.017, .001, 0, 8); box(LEN - .012, LEN + .0005, s * .043, x => s * (half(x) - .002), -.010, .001, 0);         // the strips the left end stands on (ryusoku, 18-22 cm x 1.1 x 1.7)
     box(.006, .034, x => s * .081, x => s * (half(x) - .004), -.0016, .001, 0); const c = [.020, s * .0985]; for (let i = 0; i < 16; i++) { const p = j => { const a = Math.PI * j / 8, x = c[0] + .0048 * Math.cos(a); return [x, c[1] + .0048 * Math.sin(a), base(x) - .0018]; }; tri([c[0], c[1], base(c[0]) - .0018], p(i), p(i + 1), 3, [0, 0, -1]); } }      // plates with the holes for the legs
   const rim = (y, d) => { const Y = half(0) - d; return [y * Y, Math.max(.001, woodTop(0, y * half(0)) - d)]; }, N = 24; for (let i = 0; i < N; i++) { const a = 2 * i / N - 1, b = 2 * (i + 1) / N - 1, x = -.0006, [y0, z0] = rim(a, 0), [y1, z1] = rim(b, 0), [Y0, Z0] = rim(a, .009), [Y1, Z1] = rim(b, .009); quad([x, y0, z0], [x, y1, z1], [x, Y1, Z1], [x, Y0, Z0], 0); quad([x, y0, 0], [x, y1, 0], [x, Y1, .009], [x, Y0, .009], 0); quad([x, Y0, .009], [x, Y1, .009], [x, Y1, Z1], [x, Y0, Z0], 3); }      // the mouth at the right end
   for (const s of [-1, 1]) quad([-.0006, s * half(0), 0], [-.0006, s * (half(0) - .009), .009], [-.0006, ...rim(s, .009)], [-.0006, ...rim(s, 0)], 0);

@@ -1,7 +1,7 @@
 """Solver bricks + air pressure of the lowest resonances -> docs/mesh-view.bin, for looking inside the koto in the live 3D view (docs/body-inside.js).
 Same solve as export.py. The wood's movement comes from body-motion.bin (run export_motion.py first), so the sign of each pressure is matched to it."""
-import json, numpy as np; from pathlib import Path; from koto_fem import *; from ports import ports; from places import mixed
-NM = 48; F_ = np.load('modes.npz')['f']; r = solve(nev=430, nair=420, hx=.03, ny=8, ncav=2, nsh=2); m, g = r['mesh'], r['g']; ms, ma, bs, ba = r['ms'], r['ma'], r['bs'], r['ba']
+import json, numpy as np; from pathlib import Path; from koto_fem import *; from versions import MODES; from ports import ports; from places import mixed
+NM = 48; F_ = np.load('modes.npz')['f']; r = solve(nev=MODES.get(VERSION, (430, 420))[0], nair=MODES.get(VERSION, (430, 420))[1], hx=.03, ny=8, ncav=2, nsh=2); m, g = r['mesh'], r['g']; ms, ma, bs, ba = r['ms'], r['ma'], r['bs'], r['ba']
 from scipy.spatial import cKDTree
 tree = cKDTree(m.p.T); vs = tree.query(ms.p.T)[1]; va = tree.query(ma.p.T)[1]; N = m.p.shape[1]
 U = np.zeros((NM, N, 3)); P = np.zeros((NM, N)); onwood = np.zeros(N, np.uint8); onwood[vs] = 1
@@ -20,3 +20,4 @@ sp_ = np.maximum(np.abs(P).max(1), 1e-30); q = lambda a: np.round(a * 32767).ast
 head = json.dumps(dict(nv=N, ne=m.t.shape[1], nm=NM, faces=[[int(i) for i in f] for f in F], f=[round(float(v), 1) for v in F_[:NM]], air=[round(float(v), 2) for v in r['air'][:NM]], wood=round(float(r['wood']), 2), dofs=int(bs.N + ba.N), modes=int((r['f'] < 5000).sum()))).encode(); head += b' ' * (-(len(head) + 4) % 4)
 parts = [np.array([len(head)], '<u4').tobytes(), head, m.p.T.astype('<f4').tobytes(), m.t.T.astype('<u4').tobytes(), q(P / sp_[:, None]).tobytes(), kind.tobytes()]
 p = Path('../docs/mesh-view.bin'); p.write_bytes(b''.join(parts)); z = np.load('modes.npz'); print(N, 'points', m.t.shape[1], 'bricks', np.bincount(kind), p.stat().st_size / 1e6, 'MB; frequencies match demo body:', np.abs(z['f0'][:NM] - r['f'][:NM]).max()); print(F); print([(round(f), round(a, 2)) for f, a in zip(F_[:NM], r['air'])])
+import subprocess; subprocess.run(['node', str(Path(__file__).parent.parent / 'docs/tools/models.mjs'), 'made', 'mesh-view.bin'])      # notes the version it was made with

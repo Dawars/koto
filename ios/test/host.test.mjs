@@ -42,8 +42,8 @@ function compare(name, K, blocks, script, set = {}) {
   ok(got.length === out.length && peak > 0.01 && gap / peak < 1e-4, `${name}: largest gap ${(gap / peak).toExponential(1)} of the loudest sample (${got.length / 2} samples, buffers of 100, 156, 256 and 37)`);
 }
 compare('a pluck on the room, 289 resonances', 289, 300, [[0, 'pluck 6 0.8']]);
-compare('notes on time, push, other volume, trim and room', 718, 400, [[0, 'pluck 3 0.7'], [2, 'queue 0.2 8 0.9'], [2, 'queue 0.1 5 0.6'], [60, 'press 3 2'], [150, 'queue 0.5 1 1']], { wet: 0.3, trim: 0.8, volume: 1.6 });
-compare('a duet: the second koto on the right with its own notes on the same clock, the player’s on the left', 718, 400, [[0, 'pluck 3 0.7'], [0, '+queue 0.05 6 0.8'], [2, 'queue 0.2 8 0.9'], [2, '+queue 0.2 10 0.9'], [40, '+press 6 2'], [150, '+queue 0.5 1 1'], [150, 'queue 0.5 1 1']], { second: 289, pan: -0.35, pan2: 0.35, volume2: 0.8, wet: 0.4 });
+compare('notes on time, push, other volume, trim and room', 720, 400, [[0, 'pluck 3 0.7'], [2, 'queue 0.2 8 0.9'], [2, 'queue 0.1 5 0.6'], [60, 'press 3 2'], [150, 'queue 0.5 1 1']], { wet: 0.3, trim: 0.8, volume: 1.6 });
+compare('a duet: the second koto on the right with its own notes on the same clock, the player’s on the left', 720, 400, [[0, 'pluck 3 0.7'], [0, '+queue 0.05 6 0.8'], [2, 'queue 0.2 8 0.9'], [2, '+queue 0.2 10 0.9'], [40, '+press 6 2'], [150, '+queue 0.5 1 1'], [150, 'queue 0.5 1 1']], { second: 289, pan: -0.35, pan2: 0.35, volume2: 0.8, wet: 0.4 });
 { const r = spawnSync(bin, [docs('body-mesh.bin'), docs('order.json')], { input: `open 289\nqueue 0.1 5 0.6\nqueue 0.05 8 0.9\nqueue 0.3 2 0.5\nrender 9600\n`, maxBuffer: 1 << 28 }), told = r.stderr.toString().trim().split('\n');
   ok(told.join(', ') === 'played 8 left 2, played 5 left 1', `notes come in time order and are told back: ${told.join(', ')}`); }
 rmSync(bin); rmSync(roomFile); console.log(fails ? `${fails} FAILED` : 'all checks passed'); process.exitCode = fails ? 1 : 0;

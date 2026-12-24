@@ -9,7 +9,7 @@ const PATHS = { string: 0, one: 1, two: 2 }, JIS = { plastic: 0, ivory: 1 };
 // koto.h: koto_get and koto_addr
 const G = { ASLEEP: 0, K: 1, KIND: 2, FALLEN: 3, TIPPED: 4, TIP: 5, TIP_LEFT: 6, DOWN: 7, DOWN_STILL: 8, EX_RUB: 9, W: 10, PER: 11, L: 12, BEND: 13, LEVEL: 14, U: 15, YP: 16, MODE_F: 17, RUBBING: 18, D: 19 };
 const A = { LEVEL: 0, BEND: 1, L: 2, PER: 3, MF: 4, MMASS: 5, MQ: 6, MWOOD: 7, MRAD: 8, MAIR: 9, MAL: 10, MBL: 11, MAR: 12, MBR: 13, MTOP: 14, MX0: 15, MDX: 16, MNX: 17, MTAB: 18, MRADL: 19, MRADR: 20, MM: 21, MN: 22, MISAIR: 23, U: 24, YP: 25 };
-const FULL = 718, BASE = 1024;
+const FULL = 720, BASE = 1024;
 
 export class WasmKoto {
   constructor(fs, { body = sketchBody(), lengths = tuningLengths('hirajoshi'), Kmax = FULL } = {}) {

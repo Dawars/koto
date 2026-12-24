@@ -1,0 +1,14 @@
+// The drawn koto (SHAPE in koto-model.js) has the shape of the calculated one (mesh-view.bin, written by body_fem/export_view.py): the top, the underside, the edges, the thickness of the shell, the bars and the closed wall.
+import { readFileSync } from 'node:fs'; import { GEOM, SHAPE, RESONANCES, meshBody } from '../koto-model.js';
+let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
+const b = readFileSync(new URL('../mesh-view.bin', import.meta.url)), hl = b.readUInt32LE(0), H = JSON.parse(b.subarray(4, 4 + hl)), P = new Float32Array(b.buffer.slice(b.byteOffset + 4 + hl, b.byteOffset + 4 + hl + 12 * H.nv)), kind = b.subarray(b.length - H.ne), hex = new Uint32Array(b.buffer.slice(b.byteOffset + 4 + hl + 12 * H.nv, b.byteOffset + 4 + hl + 12 * H.nv + 32 * H.ne));
+// the points one above the other, by place
+const col = new Map(); for (let i = 0; i < H.nv; i++) { const [x, y, z] = P.subarray(3 * i, 3 * i + 3), k = `${x.toFixed(4)} ${y.toFixed(4)}`; if (!col.has(k)) col.set(k, [x, y, []]); col.get(k)[2].push(z); }
+let top = 0, low = 0, thick = 0, wide = 0; const edge = new Map(); for (const [x, y, z] of col.values()) { if (z.length < 5) continue; z.sort((a, b) => a - b); top = Math.max(top, Math.abs(z.at(-1) - SHAPE.top(x, y))); low = Math.max(low, Math.abs(z[0] - SHAPE.low(x))); if (Math.abs(y) < 1e-4) thick = Math.max(thick, Math.abs(z.at(-1) - z.at(-3) - SHAPE.thick(x))); edge.set(x.toFixed(4), Math.max(edge.get(x.toFixed(4)) ?? 0, y)); }
+for (const [x, y] of edge) if (y > .95 * SHAPE.half(+x)) wide = Math.max(wide, Math.abs(y - SHAPE.half(+x)));      // the outermost points; the bricks beside a hole are bent, and end further in
+ok(top < .0012 && low < .0003, `the top is drawn within ${(1000 * top).toFixed(1)} mm of the calculated wood, the underside within ${(1000 * low).toFixed(1)}`); ok(wide < .0008 && thick < .0025, `its edges within ${(1000 * wide).toFixed(1)} mm, the shell's thickness within ${(1000 * thick).toFixed(1)}`);
+const xs = []; for (let e = 0; e < H.ne; e++) if (kind[e] === 1) { let a = 0; for (let i = 0; i < 8; i++) a += P[3 * hex[8 * e + i]] / 8; xs.push(a); }
+const at = [...new Set(xs.map(x => x.toFixed(3)))].map(Number), all = [SHAPE.wall[0], ...SHAPE.bars]; ok(all.every(m => at.some(x => Math.abs(x - m) < .016)) && at.every(x => all.some(m => Math.abs(x - m) < .016)), `four bars and the wall stand where they are calculated (${[...new Set(at.map(x => all.find(m => Math.abs(x - m) < .016)))].join(', ')} m)`);
+ok(Math.max(...[...col.values()].map(c => c[0])) === Math.fround(GEOM.length), 'and it is as long');
+{ const m = readFileSync(new URL('../body-mesh.bin', import.meta.url)), n = meshBody(m.buffer.slice(m.byteOffset, m.byteOffset + m.length)).modes.length; ok(n === RESONANCES, `the number of resonances in every text and engine is right (${n})`); }
+console.log(fails ? `${fails} failed` : 'all checks passed'); process.exit(fails ? 1 : 0);

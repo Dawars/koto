@@ -1,7 +1,7 @@
 // Live 3D view of the vibrating koto. The audio thread sends bursts of its real movement, body-worker.js sorts them by frequency; here every frequency is slowed down
 // to a speed the eye can follow and made larger, each range by its own amount. Shapes come from body_fem/export_motion.py.
 import { binary } from './binary.js';
-import { WAVE, NS, GEOM, inharmonicity, jiStand, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { giveWay, TOWARDS, DOWN } from './strings.js'; import { ART, IVORY } from './skins.js'; import { jiCurve } from './ji-shape.js'; import { COAT, CLOTH, SEAR, sway } from './lacquer.js'; import { cutBack, ridges, tail, TONES } from './tail.js';
+import { WAVE, NS, GEOM, SHAPE, inharmonicity, jiStand, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { giveWay, TOWARDS, DOWN } from './strings.js'; import { ART, IVORY } from './skins.js'; import { jiCurve } from './ji-shape.js'; import { COAT, CLOTH, SEAR, sway } from './lacquer.js'; import { cutBack, ridges, tail, TONES } from './tail.js';
 
 export const RANGES = [[75, 200, '#d03b3b'], [200, 450, '#c98500'], [450, 1000, '#0f9a8a'], [1000, 2200, '#3f7fe8'], [2200, 5001, '#d55181']];   // colours checked for colour blindness, neighbour against neighbour
 // A string lies still in the groove and swings from the edge of its bridge on, on both sides: the first piece of each curve goes from the middle of the bridge to its edge.
@@ -11,8 +11,7 @@ const REACH = [.034, .028, .021, .015, .011], SWING = .034;                     
 const slow = f => 0.75 * (Math.max(40, f) / 85) ** 0.25;                        // shown cycles per second: higher tones still move faster, but only a little
 const rgb = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2), short = v => { if (!(v > 0)) return '–'; const e = 10 ** (Math.floor(Math.log10(v)) - 1); v = Math.round(v / e) * e; return v >= 1e6 ? `${+(v / 1e6).toPrecision(2)} million` : Math.round(v).toLocaleString('en'); };
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
-export const TOPY = x => x < .72 ? .965 + .035 * x / .72 : 1 - .065 * (x - .72) / 1.1;      // narrowest at the left end, as `taper` in koto_fem.py
-function topZ(x, y) { const u = 2 * x / 1.82 - 1, H = .085 - .023 * u * u, v = Math.min(1, Math.abs(8 * y / TOPY(x))), hs = .045 * H / .085; return hs + (H - hs) * (1 - v * v) + .025 * (1 - u * u); }   // same surface as koto_fem.py
+export const TOPY = x => 8 * SHAPE.half(x), topZ = SHAPE.top;      // the outside of the wood; TOPY: its width in quarters of a metre
 
 const shader = (wood, thick, rigid, tints, under) => `
 struct Tile { mvp: mat4x4f, eye: vec4f, on: array<vec4f, 2>, tint: vec4f, px: vec4f };   // on: which ranges count in this picture; tint: string colour; px: 2/width, 2/height, tile, pixel ratio
@@ -110,7 +109,7 @@ struct W { @builtin(position) p: vec4f, @location(0) g: vec4f };
 @fragment fn thread(i: L) -> @location(0) vec4f { let a = clamp(i.h + .5 - abs(i.e), 0., min(1., 2. * i.h)) * textureSampleCompareLevel(deep, nearer, i.p.xy * t.px.xy * .5, i.p.z); return vec4f(i.c.xyz * a, a); }` : ''}${under}`;
 const MOVE = `
 struct One { shape: u32, range: u32, re: f32, im: f32 };
-@group(0) @binding(0) var<storage, read> U: array<u32>;                        // shapes: 718 x points, three signed bytes each
+@group(0) @binding(0) var<storage, read> U: array<u32>;                        // shapes: 720 x points, three signed bytes each
 @group(0) @binding(1) var<storage, read> Q: array<One>;
 @group(0) @binding(2) var<storage, read> R: array<vec4f>;                      // per range: first, last + 1, moving 0/1, 1 / reach
 @group(0) @binding(3) var<storage, read_write> D: array<vec4f>;
@@ -149,7 +148,7 @@ export const BAR = [[-.0065, -.004], [-.006, .008], [-.0042, .0132], [0, .0155],
 // Both feet, or the two corners it rests on: [across, up, across, up], from the audience's side to the player's.
 function feet(s, x, D, flat = false) {
   const e = TOPY(x) / 8, h = topZ(x, e);
-  if (!s && !flat) { const b = e - .0225, z = topZ(x, b), u = .12 * e, v = h - .025 * (1 - (2 * x / GEOM.length - 1) ** 2), l = Math.hypot(u, v), p = ((z - h) * v - .0225 * u) / l, t = Math.sqrt(p * p - .0225 ** 2 - (z - h) ** 2 + .0324 ** 2) - p; return [t * u / l - e, h - t * v / l, -b, z]; }
+  if (!s && !flat) { const b = e - .0225, z = topZ(x, b), u = .12 * e, v = h - SHAPE.low(x), l = Math.hypot(u, v), p = ((z - h) * v - .0225 * u) / l, t = Math.sqrt(p * p - .0225 ** 2 - (z - h) ** 2 + .0324 ** 2) - p; return [t * u / l - e, h - t * v / l, -b, z]; }
   if (s === 12 && !flat) { let y = e - .028, z = 0; for (let i = 0; i < 9; i++) { z = topZ(x, y); y = e - Math.sqrt(.03326 ** 2 - (z - h) ** 2); } const a = Math.atan2(h - z, e - y) - .157; return [y, z, y + D * Math.cos(a), z + D * Math.sin(a)]; }
   const m = .113 - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
 }
@@ -173,11 +172,11 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   const { BRICK = '', PANEL = '', bricks } = drive ? {} : await import('./body-inside.js');      // looking inside: only where the koto can be turned by hand
   if (drive) root.classList.add('bare');                                        // before the loading starts: the game never shows these controls
   root.innerHTML = `<div class="vib-bar"><div class="seg three" role="radiogroup" aria-label="Layout"><label><input type="radio" name="vib-lay" value="all" checked><span>All in one</span></label><label><input type="radio" name="vib-lay" value="split"><span>Side by side</span></label></div>
-    <label class="inline">Exaggeration <input type="range" data-k="amp" min="0" max="3" step="0.05" value="1"></label><label class="inline">Slow motion speed <input type="range" data-k="speed" min="0.1" max="3" step="0.05" value="1"></label><button type="button" class="vib-near" aria-pressed="false">Close-up of the strings</button><button type="button" class="vib-below" aria-pressed="false">From below</button></div>
+    <label class="inline">Exaggeration <input type="range" data-k="amp" min="0" max="3" step="0.05" value="0.5"></label><label class="inline">Slow motion speed <input type="range" data-k="speed" min="0.1" max="3" step="0.05" value="1"></label><button type="button" class="vib-near" aria-pressed="false">Close-up of the strings</button><button type="button" class="vib-below" aria-pressed="false">From below</button></div>
     <div class="vib-stage"><canvas class="vib" tabindex="0" aria-label="The koto in 3D, vibrating with the sound. Drag up or down to tip it, pinch or press plus and minus to zoom, arrow keys also work."></canvas><canvas class="vib-marks" aria-hidden="true"></canvas><div class="vib-names" aria-hidden="true"></div><p class="vib-msg" role="status">Loading the 3D koto…</p></div>${PANEL}
     <div class="vib-ranges" role="group" aria-label="Frequency ranges. Press one to see it alone."></div>
     <div class="vib-bar"><label class="check"><input type="checkbox" data-k="move" ${calm ? '' : 'checked'}> Movement</label><label class="check"><input type="checkbox" data-k="true"> True proportions</label><label class="check"><input type="checkbox" data-k="halves"> Show the two travelling waves</label></div><p class="vib-hands">White marks show the hands: a pick where a string is plucked, a finger where it is pushed, pulled or lightly touched.</p><p class="vib-note" aria-live="polite"></p><p class="vib-note vib-facts" hidden></p>`;
-  const q = s => root.querySelector(s), cv = q('canvas'), msg = q('.vib-msg'), names = q('.vib-names'), note = q('.vib-note'), st = { lay: 'all', solo: -1, amp: 1, swing: 1, speed: 1, move: !calm, true: false, halves: false, cut: 'whole', lines: false, air: false, mode: 0, yaw: -.36, pitch: .5, roll: 0, dist: 1, cx: .82 }; if (height) cv.style.height = height;
+  const q = s => root.querySelector(s), cv = q('canvas'), msg = q('.vib-msg'), names = q('.vib-names'), note = q('.vib-note'), st = { lay: 'all', solo: -1, amp: drive ? 1 : .5 /* as the slider starts */, swing: 1, speed: 1, move: !calm, true: false, halves: false, cut: 'whole', lines: false, air: false, mode: 0, yaw: -.36, pitch: .5, roll: 0, dist: 1, cx: .82 }; if (height) cv.style.height = height;
   const fail = t => { msg.hidden = false; msg.textContent = t; return null; };
   const adapter = await navigator.gpu?.requestAdapter(); if (!adapter) return fail('The 3D view needs WebGPU, which this browser does not offer. The sound works without it.');
   let B; try { B = await load(motion); } catch (e) { return fail(`The 3D koto could not be loaded: ${e.message}`); } const { n, K, X, f } = B;
@@ -359,7 +358,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   // ---- turning and zooming ----
   if (drive) cv.removeAttribute('tabindex');
   const ptr = new Map(); let gap = 0; if (!drive) {                                // the koto only tips toward or away from you, so its long axis never moves on the picture
-  const tip = d => { st.roll = Math.max(-1.5 - st.pitch, Math.min(1.4 - st.pitch, st.roll - d)); wake(); }, slide = d => { if (st.dist < .9) { st.cx = Math.max(0, Math.min(1.82, st.cx + d * st.dist * 1.6)); wake(); } }, zoom = k => { st.dist = Math.max(.15, Math.min(2.5, st.dist * k)); wake(); };
+  const tip = d => { st.roll = Math.max(-1.5 - st.pitch, Math.min(1.4 - st.pitch, st.roll - d)); wake(); }, slide = d => { if (st.dist < .9) { st.cx = Math.max(0, Math.min(GEOM.length, st.cx + d * st.dist * 1.6)); wake(); } }, zoom = k => { st.dist = Math.max(.15, Math.min(2.5, st.dist * k)); wake(); };
   cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; }); cv.addEventListener('pointermove', e => { const a = ptr.get(e.pointerId); if (!a) return; const b = [e.clientX, e.clientY]; if (ptr.size === 1) { tip((a[1] - b[1]) * .008); slide((b[0] - a[0]) / cv.clientWidth); } ptr.set(e.pointerId, b); if (ptr.size === 2) { const [u, v] = [...ptr.values()], g = Math.hypot(u[0] - v[0], u[1] - v[1]); if (gap) zoom(gap / g); gap = g; } }); for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { ptr.delete(e.pointerId); gap = 0; });
   cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY * .008)); }, { passive: false });      // a pinch on the trackpad zooms; plain scrolling moves the page
   cv.addEventListener('keydown', e => { const k = { ArrowLeft: () => slide(-.06), ArrowRight: () => slide(.06), ArrowUp: () => tip(.1), ArrowDown: () => tip(-.1), '+': () => zoom(.9), '=': () => zoom(.9), '-': () => zoom(1.1) }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); k(); } }); }

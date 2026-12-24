@@ -681,6 +681,7 @@ const JA = {
   'details.why.battery': 'バッテリーを節約するため、計算する共鳴を減らしています。',
   'details.why.picture': 'ライブの音の計算に端末の時間が必要なので、琴を静止画で表示しています。',
   'details.why.late': '音の計算に時間がかかりすぎたので、共鳴を減らしています。',
+  'details.simple': 'おおまかな代用で、計算した箏ではありません', 'details.why.body': '箏の胴のファイルを2回試しても読み込めませんでした。ページを再読み込みしてください。', 'details.why.spare': '計算に余裕があるので、共鳴を増やしています。', 'details.why.still': '動く3Dの箏の光と弦はライブの音に合わせて動くので、箏を静止画で表示しています。', 'details.near': '正確さ', 'details.nearFull': '完全なモデル', 'details.nearText': '完全なモデルとの差は平均{db} dB、ほとんど聞き分けられません', 'details.farText': '完全なモデルとの差は平均{db} dB、比べると聞き分けられます', 'details.changes': '切り替え',
   'details.why.no3d': '動く3D表示を始められませんでした。',
   'details.why.webgpu': 'このブラウザには、動く3D表示に必要なWebGPUがありません。',
   'details.why.insecure3d': '安全な接続（https）ではないため、ブラウザが動く3D表示を止めています。',

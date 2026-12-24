@@ -12,6 +12,10 @@ const dB = v => 20 * Math.log10(v);
 const want = TUNINGS.hirajoshi.steps.map(s => D4 * 2 ** (s / 12));
 
 const partial = (f, n) => n * f * Math.sqrt((1 + inharmonicity(lengthFor(f)) * n * n) / (1 + inharmonicity(lengthFor(f))));
+// The simple body: tones of a whole koto, not of Ando's loose back and top plates (132, 181, 211, 365, 405, 451 Hz), and near the 3-D koto where the shape is known
+{ const known = bodies.sketch.modes.filter(m => m.known), at = f => known.find(m => Math.abs(m.f - f) < 1), near = f => Math.min(...bodies.mesh.modes.map(m => Math.abs(m.f / f - 1)));
+  ok(known.length === 15 && bodies.sketch.modes.length === 64 && [132, 181, 211, 365, 405, 451].every(f => !at(f)), 'the simple body has no tones of loose plates');
+  ok(at(100).m === 2 && at(100).n === 0 && at(184).m === 1 && at(184).n === 1 && near(100) < .06 && near(184) < .07, `bending and twisting: 3-D koto ${(near(100) * 100).toFixed(0)} % and ${(near(184) * 100).toFixed(0)} % off the published koto`); }
 for (current of ['sketch', 'mesh']) {
 console.log(`\n===== ${current} body =====`);
 for (const fs of [44100, 48000]) {

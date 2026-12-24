@@ -44,7 +44,7 @@
    0.76
   ],
   "about": "Fitted to 10 clean notes from youtube.com/watch?v=y44s0GHRFks. Includes that recording's room level and microphone tone. Few clean notes, so this one is rough.",
-  "trim": 1.41
+  "trim": 1.47
  },
  {
   "id": "TMJA-cwsvxU",
@@ -69,7 +69,7 @@
    1.19
   ],
   "about": "Fitted to 25 clean notes from youtube.com/watch?v=TMJA-cwsvxU. Includes that recording's room level and microphone tone.",
-  "trim": 0.4
+  "trim": 0.39
  },
  {
   "id": "pmtP5S43JW0",
@@ -94,7 +94,7 @@
    0.53
   ],
   "about": "Fitted to 11 clean notes from youtube.com/watch?v=pmtP5S43JW0. Includes that recording's room level and microphone tone. Few clean notes, so this one is rough.",
-  "trim": 1.31
+  "trim": 1.34
  },
  {
   "id": "tfJVnklPTHw",
@@ -119,7 +119,7 @@
    0.87
   ],
   "about": "Fitted to 13 clean notes from youtube.com/watch?v=tfJVnklPTHw. Includes that recording's room level and microphone tone.",
-  "trim": 0.71
+  "trim": 0.68
  },
  {
   "id": "qSYQPFxqDBw",
@@ -144,7 +144,7 @@
    0.14
   ],
   "about": "Fitted to 14 clean notes from youtube.com/watch?v=qSYQPFxqDBw. Includes that recording's room level and microphone tone.",
-  "trim": 1.16
+  "trim": 1.2
  },
  {
   "id": "qOGoKR64xtA",
@@ -194,7 +194,7 @@
    0.75
   ],
   "about": "Fitted to 11 clean notes from youtube.com/watch?v=nQH4jZq6FTc. Includes that recording's room level and microphone tone. Few clean notes, so this one is rough.",
-  "trim": 0.89
+  "trim": 0.9
  },
  {
   "id": "ref",
@@ -219,7 +219,7 @@
    0.01
   ],
   "about": "Fitted to 24 clean notes from youtube.com/watch?v=hLRsKmGXdaA. Includes that recording's room level and microphone tone.",
-  "trim": 1.43
+  "trim": 1.45
  },
  {
   "id": "Juq8Wq57ALQ",
@@ -269,7 +269,7 @@
    0.39
   ],
   "about": "Fitted to 32 clean notes from youtube.com/watch?v=QFbX-8CKY3Y. Includes that recording's room level and microphone tone.",
-  "trim": 1.33
+  "trim": 1.39
  },
  {
   "id": "wAU3iHjaMIY",
@@ -319,7 +319,7 @@
    0.03
   ],
   "about": "Fitted to 16 clean notes from youtube.com/watch?v=1PNl_ePC3bY. Includes that recording's room level and microphone tone.",
-  "trim": 0.7
+  "trim": 0.69
  },
  {
   "id": "AmljZH7OrZg",
@@ -344,7 +344,7 @@
    1.34
   ],
   "about": "Fitted to 18 clean notes from youtube.com/watch?v=AmljZH7OrZg. Includes that recording's room level and microphone tone.",
-  "trim": 0.86
+  "trim": 0.85
  },
  {
   "id": "uOuk1SsvWug",
@@ -369,6 +369,6 @@
    1.01
   ],
   "about": "Fitted to 21 clean notes from youtube.com/watch?v=uOuk1SsvWug. Includes that recording's room level and microphone tone.",
-  "trim": 1.73
+  "trim": 1.74
  }
 ]

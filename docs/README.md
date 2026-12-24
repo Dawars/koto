@@ -7,7 +7,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `koto-model.js` | Every parameter with an evidence tag: published [P], borrowed [B], assumed [A], fitted [F] |
 | `koto-engine.js` | 13 strings x 2 directions x 2 segments, string stiffness, pick noise, exact two-way bridge solution |
 | `kernel/`, `modal-kernel.js` | Body resonances in WebAssembly SIMD (`node docs/kernel/build.mjs`, needs Apple clang) |
-| `body-mesh.bin` | Precomputed 3-D body: 718 resonances, bridge motion at 62 positions per string, sound to two ears. The koto lies on the floor |
+| `body-mesh.bin` | Precomputed 3-D body: 720 resonances, bridge motion at 62 positions per string, sound to two ears. The koto lies on the floor |
 | `body-stand.bin`, `body-stage.bin`, `body-desk.bin` | What changes when the same koto is on a light stand, a concert stand or a desk; the lab loads one when it is chosen ("Stands on") |
 | `koto-processor.js`, `sound.js`, `app.js`, `lab.html`, `style.css` | Audio thread, shared sound path (koto, microphone tone, room, soft limit) and main page |
 | `play.html/.js/.css`, `game-core.js`, `game-stage.js`, `tutorial.js` | The game for everyone: page and modes, rules and songs, picture, lesson |
@@ -77,7 +77,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `pace.js` | Fewer pixels while the graphics chip is too slow, all of them again later |
 | `tools/publish_copy.py` | Copy for hosts without binary files |
 | `body-inside.js` | Looking inside in the live 3D view: koto cut open, bricks, air, single resonances |
-| `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (18 MB, all 718 resonances; the game uses `body-glow`, the 119 strongest and only the sides that are seen, 0.40 MB packed) |
+| `body-view.js`, `body-worker.js`, `body-motion.bin` | Live 3D view on both playing pages: wood, bridges and strings in slow motion (WebGPU). Shapes: `body_fem/export_motion.py` (18 MB, all 720 resonances; the game uses `body-glow`, the 119 strongest and only the sides that are seen, 0.40 MB packed) |
 | `body-under.js` | The underside in the 3D view: rims of the two holes, carved ceiling, bars, strips and legs. `test/under.test.mjs` checks it against the solver's holes |
 | `user-levels.js` | Levels made by players. A file dropped anywhere on the game, or chosen with "Add a level" beside the song list (the way in on phones), becomes a song with all its levels: from the song editor (`.koto.json`), written by hand (`.json`, see [LEVELS.md](LEVELS.md)), MIDI or MusicXML (also `.mxl`). Every value is checked, wrong files are refused with the reason. All go through the reader of `song-file.js`, so they play as with "Try it in the game". Their ids are `level-…`, they stay in the browser (`game-levels`), stand on no path, keep a best score and earn no petals. `test/levels.test.mjs` |
 | `editor.html/.js/.css`, `song-file.js` | The song editor: every property of a song of the game on one picture (strings, bars, loudness, bends, slides, who plays which note on each level, breathing, parts, a second koto), changed by mouse, finger, keys or a panel, with undo. `song-file.js` holds the model without drawing: songs as they are written (`globalThis.KOTO_WRITTEN`, called by `duets.js` before `expression.js`), all changes, checks, files. Your versions stay in the browser (`koto-songs`); the game's songs are never changed. “Try it in the game” opens `play.html?draft=<id>`: that song joins the game for this visit, without cards, petals or best results. `test/editor.test.mjs` |
@@ -85,6 +85,7 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 | `serve-lan.mjs` | Lets phones on the same Wi-Fi open the game from this computer, to try it before it is published. Hands out the game's files and nothing else |
 | `player.html/.js`, `score.js`, `transcribe.js`, `transcribe-worker.js`, `koto-partials.js` | Plays pieces and shows plucks, pushes, pulls and harmonics. Opens recordings (note detector), MIDI, MusicXML, typed tablature. Own pieces stay in the browser (IndexedDB) |
 | `pieces/` | Built in: Sakura (folk tune, own arrangement, `tools/make_sakura.mjs`), Rokudan (17th century, from three recordings, `tools/agree.mjs`), Maritsuki (Michio Miyagi, died 1956: free in Japan since 2007, elsewhere 70 years after death from 2027; first page only), Kōjō no Tsuki solo (Rentarō Taki, died 1903; arranged by 織姫, 2023, read from [the arranger's sheet](https://olihimestar.blogspot.com/2023/04/blog-post.html), loudness our own). The arrangement belongs to its arranger: it is in the player only, with credit, for non-commercial use, and comes out if the arranger asks |
+| `models.json`, `tools/models.mjs` | Versions of the koto models, and with which one every computed file was made ("Versions of the models") |
 | `kotos.json`, `kotos.js` | Fitted kotos, one per video. Rebuild: `calibration/export_kotos.py`, then `docs/tools/even_loudness.mjs` |
 | `room.html/.js`, `room-sound.js` | Tatami room read from a video picture, echoes by mirror images |
 
@@ -148,17 +149,51 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
    - `koto_fem.py` solver and dimensions, `radiate.py` CPU sound solver, `radiate_mps.py` Metal version, `export.py` full run (~2.5 min), `pack.py` writes `body-mesh.bin`.
    - Checked: solid bar ~0.1%, air box 0.05%, pulsating and shaking sphere within 0.6%, two koto meshes agree to 0.1-4% (one faint mode 7%), Metal = CPU to 1.2e-4.
    - Metal vs 8 CPU processes: 10.3 s vs 17.8 s for 99 modes. Live audio stays on the CPU: no GPU access from the audio thread.
-   - Holes, bars and taper come from close-up photos of a real koto's underside and a published survey (Nogawa 2011): holes 8.4 x 12.7 cm, 13 cm from the plucking end, and 8.4 x 12.9 cm, 5 cm from the other end; bars are flat boards on the back, not walls. Earlier both holes were in the wrong place and the bars closed half of the inside.
-   - Set by hand to meet 85 Hz (air) and ~100 Hz (wood): only the extra hole length (3.7 cm; `gap.py` calculates 4.0) and the share of the fittings' weight at the ends (20%). Result 82 and 99 Hz without a floor close below, 80 and 99 Hz on the floor.
-   - NOT reproduced: the published 132 Hz mode has no partner (next ones are 166, 193, 208, 230 Hz). Frequencies in the hundreds of Hz are plausible, not verified.
+   - **Shape** (`body-4` in `versions.py`, since 24 December 2026): one real koto, Kimi Coaldrake's, made in 1981 in the Masuda workshop, Tokyo (2020, J. Acoust. Soc. Am. 148, 3153; doi 10.1121/10.0002427, CC BY). Its lengthwise CT cut (figure 1) was measured at .8 mm per dot: the shell is 29 mm thick at the player's end, 38 in the front third, 27 at the left end (before: 32 at most, 27 at both ends); the body is 72 to 89 mm high (before: 62 to 85); four bars at 43, 81, 119 and 156 cm; a wall closes off a small chamber at the player's end; the back is 11 mm. Still assumed: the shape across (side walls 15 mm, shoulders), which fits her cross-sections, and 9 cm from the player's end to the string ridge (hers: 10.9).
+   - Outlines of the holes: close-up photos of a real koto's underside and a survey (Nogawa 2011); their places: her CT picture.
+   - Set by hand, for the older shape and not touched since: the extra hole length (3.7 cm; `gap.py` calculates about 4) and the share of the fittings' weight at the ends (20%).
+   - Against the same koto, hanging free, nothing adjusted:
+
+     | Hz | air | bending | air | twisting | bending | |
+     |---|---|---|---|---|---|---|
+     | measured (4 methods) | 83-88 | 100-102 | 162-169 | 190-195 | 200-219 | |
+     | `body-4` | 88 | 96 | 168 | 192 | 207 | in use |
+     | `body-2` | 82 | 99 | 166 | 193 | 208 | another shape, set to 85 and 100 by hand |
+     | `body-4` with the wood of `body-3` | 89 | 79 | 152 | 147 | 184 | |
+
+     Her plucked strings also show 133, 233, 265 and 293 Hz on nearly every string; we have 231, 246 and 286, and nothing at 133.
+   - Until December 2026 this list said that the published 132 Hz has no partner here. It needs none: 132, 181, 211, 365, 405 and 451 Hz are tones of Ando's loose back and top plates, not of a koto.
+   - **Newer wood values** (the same paper: 5.6 GPa along the grain instead of 7.3, shear 0.52 and 0.37 instead of 0.82 and 0.65) were tried and are not in use. They make every shape we tried too low: bending 87 Hz and twisting 147 in the shape of `body-2`, 79 and 147 in that of `body-4`. They were not measured on a koto but on 13 boards from the American Paulownia Association (p. 3155), with a wide spread (5.6 ± 1.6). The 7.3 GPa in use is Yoshikawa's value for woods best suited to instruments (2007, J. Acoust. Soc. Am. 122, 568, table II); his table has only the stiffness along the grain, the rest is from Coaldrake's provisional set of 2012. Her own model gets 100 and 184 Hz with the softer wood; why ours does not is open. From her measurements we use how fast the wood fades (Q 140 along the grain, 60 across).
    - Not set by hand, and plausible: admittance 5-8e-4 m/s/N (plate theory 6e-4), loudness about 75 dB at 1.5 m before fitting (published 65-80 dB(A)).
-2. **Simple guess**: 8 published frequencies with guessed shapes + 56 invented.
+2. **Simple guess**: 15 published frequencies of a whole koto (Coaldrake 2020) + 49 invented above 500 Hz. The shapes are simple curves, chosen after those of the 3D koto; masses and losses are assumed. When it plays: "Levels of the sound".
+
+## Versions of the models
+`models.json` names every version of the koto models and says with which one each computed file was made. `node tools/models.mjs` lists what is out of date and how to make it again; `test/models.test.mjs` runs the same check.
+- Five kinds: `body` (the 3D koto), `simple` (the rough stand-in), `settings` (the fitted strings, pluck and losses), `sound` (what a plucked string then sounds like) and `knock` (a falling bridge, a knock on the wood). Sound and knock are recognised by listening to a few notes, to .05 dB, so a tidier engine is still the same version.
+- After a wanted change: `node tools/models.mjs new sound "why"`. Everything made with the older one is then out of date. The tools note by themselves what they have just made.
+- A file can stay out of date for a written reason (`known`). Now: the settings were fitted with `body-1`, whose soundholes were in the wrong place. They still fit: fitting those that depend on the body again on `body-4` leaves the held-out recordings where they are (9.71).
+- The versions of the 3D body are in `body_fem/versions.py`. Against the recordings, with the settings of today (fitted ones, held-out ones; lower is better): `body-4` 9.68 and 9.71, `body-2` 9.89 and 10.07, `body-3` 10.09 and 10.24. `body-3` is a test: the shape of `body-2` with the wood of 13 American boards.
+
+## Levels of the sound
+The same notes (13 strings, 22 s of Sakura, 22 s of Rokudan) with each level, against the full calculation, equally loud:
+
+| Level | When | Work (M1 Max, one core) | Loud third-octaves, mean, worst 5% |
+|---|---|---|---|
+| All 720 resonances | computers, fast phones | 26.6% | the reference |
+| 289 | phones at first | 12.8% | 0.5 dB, over 1.4 dB |
+| 180 | saving battery | 9.7% | 0.8 dB, over 2.3 dB |
+| 60 | the least a slow phone calculates | 6.1% | 1.3 dB, over 3.8 dB |
+| Stored notes | no live sound possible, or too slow; in the game also when `body-mesh.bin` does not load, twice | nearly nothing | 2.2 dB, over 8.5 dB |
+| Simple body | `body-mesh.bin` does not load in the lab, the player, the room or the editor; in the game only if the stored notes do not load either | 6.2% | 4.0 dB, over 11 dB |
+
+- About 1 to 2 dB in one range of pitch is what listeners just notice in the literature, with noise and simple tones. So 289 is probably not heard, 180 hardly, 60 only side by side, stored notes and the simple body yes. Nobody has listened yet.
+- `sound.js` keeps every change with its time and reason (`levels`) and writes it to the console; the details view shows the level, the reason, the accuracy and the last changes.
 
 ## Calibration (2026-12-19), `calibration/`
 Recording: youtube.com/shorts/hLRsKmGXdaA, kept only in `reference/`, do not redistribute. One koto, one player, phone-style stereo sound, unknown microphone.
 - `string_loss.py`: 29 clean partials, loss factor ~0.0010-0.0016 at 700-9000 Hz. Gives steady loss 0.0006 + bending tan delta 0.0095 on top of air.
 - Stiffness: partial 16 of string 1 is +24 cents; E = 10 GPa predicts about the same. Not fitted.
-- `fit.py` (pluck, body mobility, joint loss, room): mismatch over 14 bands x 13 moments x 26 notes. First version 10.1 dB, simple body 6.75, 3D body 6.54.
+- `fit.py` (pluck, body mobility, joint loss, room): mismatch over 14 bands x 13 moments x 26 notes. First version 10.1 dB, simple body 6.75 (with its old tones), 3D body 6.54.
   The real koto's two plucks of the same string differ by 7.2 dB on a similar measure, so this clip cannot rank models much more finely. The 0.2 dB lead of the 3D body is not evidence that it is better; the fit was also done on the 3D body.
 - Settings trade off against each other; mobility 1.48 hints that the real shell is thinner or softer than modelled.
 
@@ -433,7 +468,7 @@ The left hand comes to the middle of a string for a harmonic and the right hand 
 ## The game on phones
 - While playing, the koto is seen almost from above and fills the phone's height, so the strings are 24 to 30 points apart on a 375-point screen (before: 15 to 24). Buttons and points stand at the right end, beyond the plucking place. Larger screens keep the old view.
 - The koto stands still, so it is drawn once and kept. Each picture adds only the glow, the strings and the blossoms; nothing is drawn while nothing changes. At most 60 pictures a second on touch screens. The picture equals the old one (under 0.2% of the pixels differ clearly).
-- Phones calculate the 289 resonances heard most (98% of the heard energy, loudness 0.4 dB off) instead of 718. The audio thread measures its own load, drops more when needed and at last changes to the stored notes.
+- Phones calculate the 289 resonances heard most (98% of the heard energy, loudness 0.4 dB off) instead of 720. The audio thread measures its own load, drops more when needed and at last changes to the stored notes.
 - Light version: chosen by itself when the browser has no WebAssembly (SIMD), no audio thread, or runs JavaScript without its compiler (more than 20 ns per simple step). GrapheneOS's Vanadium switches the compiler off unless the user allows it for a site, and the iPhone's Lockdown Mode also blocks sound and 3D. `?light=1` and `?light=0` force the choice. The details view (menu, or `?debug=1`) says which way is in use and why.
 - Light sound: 14 stored notes, the nearest one played a little faster or slower. Within about 2.3 dB per third-octave of the live koto. Missing: strings ringing along with each other, and the tone changing with the strength of the pluck. The glow on the wood is simplified too.
 - "Your koto": a tap on a scene shrinks the panel to a bar with two arrows (`peek` in `play.js`, `looks.peek` in `game-stage.js`), so that the whole background can be seen. Dragging sideways pushes the koto past the player's eyes (`A.slide`, `look.m` in metres), dragging up or down turns it about its long axis (`A.tilt`, `look.p`, between `TILT`): down to look on it from above, up to look along it. One drag keeps to one of the two. The koto stays where it is and the eyes move, so the reflection on the lacquer really changes.
@@ -456,7 +491,7 @@ The left hand comes to the middle of a string for a harmonic and the right hand 
 - **Floor, stands, desk** (`places.py`, `gap.py`): the traditional place is the floor, 2.5 to 8 cm below the holes; it lowers the lowest air tone from 82 to 80 Hz. Against it, bands differ by 3.0 dB on a light stand, 3.5 dB on a concert stand with its slanted board, 2.7 dB on a desk: clearly heard, most at 250 to 500 Hz. Left out: boards do not swing along, and the player's body is missing. Rebuild: `export.py`, `pack.py`, `export_motion.py`, `export_view.py`, then in `docs/tools`: pack, order_modes, even_loudness, make_notes, make_fall, build_partials.
 
 ## Live 3D view
-- The audio thread records 21 ms bursts of the real speed of all 718 resonances, 23 times a second, plus the waves stored on each string. A worker splits them by the frequency actually present (not the resonance's own: a 4600 Hz resonance is also pushed along at 800 Hz). Cost about 1-2% of real time, nothing while folded.
+- The audio thread records 21 ms bursts of the real speed of all 720 resonances, 23 times a second, plus the waves stored on each string. A worker splits them by the frequency actually present (not the resonance's own: a 4600 Hz resonance is also pushed along at 800 Hz). Cost about 1-2% of real time, nothing while folded.
 - Wood moves 10-100 nm (low) to below 1 nm (high) for one pluck, strings about 0.2 mm. Five ranges, each with its own enlargement and slow-down (shown on the page). Timing between resonances driven by the same overtone is kept. "True proportions" uses one enlargement for all.
 - Strings: sum of the two stored travelling waves; both can be shown. After a pluck the shape is copied exactly, then runs on in slow motion while its size follows the sound.
 - **The left end** (`tail.js`, the same triangles for all ways of drawing): measured on an archive photo of a whole koto after working out where its camera stood. The string ridge stands 22.7 cm from the end (12.5 % of the length on three old koto, Nogawa 2011), the end is cut in a shallow curve with its corners 3 cm back. Behind the ridge: dark plate with the string holes, oak leaf, cloth, the strings in three bundles, the spare string in two coils. Before, the ridge was guessed at 8 cm from the end and the wood behind it was bare. The sound uses the same string length, 1.50 m instead of 1.65 m: only the parts left of the bridges change, on average 0.5 dB per band; the lowest band of high strings dies away sooner, and the distance to the recordings stays the same (9.89 and 10.07, before 9.88 and 10.06). The round cut is only drawn, the calculated body still ends square.

@@ -680,6 +680,7 @@ export default {
   'details.why.battery': 'Um den Akku zu schonen, werden weniger Resonanzen berechnet.',
   'details.why.picture': 'Der live berechnete Ton brauchte die Zeit des Geräts, darum wird die Koto als Standbild gezeichnet.',
   'details.why.late': 'Der Ton hat zu lange gebraucht, darum werden weniger Resonanzen berechnet.',
+  'details.simple': 'ein grober Ersatz, nicht die berechnete Koto', 'details.why.body': 'Die Datei mit dem Korpus der Koto wurde nicht geladen, auch nicht beim zweiten Versuch. Lade die Seite neu, um es noch einmal zu versuchen.', 'details.why.spare': 'Es ist Zeit übrig, darum werden mehr Resonanzen berechnet.', 'details.why.still': 'Leuchten und Saiten der bewegten 3D-Koto folgen dem Live-Ton, darum wird die Koto als Standbild gezeichnet.', 'details.near': 'Genauigkeit', 'details.nearFull': 'das vollständige Modell', 'details.nearText': 'im Mittel {db} dB neben dem vollständigen Modell, kaum hörbar', 'details.farText': 'im Mittel {db} dB neben dem vollständigen Modell, im Vergleich hörbar', 'details.changes': 'Wechsel',
   'details.why.no3d': 'Das lebendige 3D-Bild konnte nicht starten.',
   'details.why.webgpu': 'Diesem Browser fehlt WebGPU für das lebendige 3D-Bild.',
   'details.why.insecure3d': 'Die Adresse ist nicht sicher (https), darum blockiert der Browser das lebendige 3D-Bild.',

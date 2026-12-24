@@ -1,12 +1,12 @@
 // The glow on the wood for kotos drawn without WebGPU (the still and the flat koto, and every koto of the big screen in together.html): worked out beforehand.
 // Each string is plucked once on the simulated koto (all resonances, tuned to hirajoshi). The movement of the body is taken apart into the five ranges as for the live
 // glow (body-worker.js), and the glow of body-view.js is worked out from it on the top of the wood, as the light it adds there, at the brightest moment of the note.
-// Out: glow.png, a picture of 13 strips, each the top of the koto seen from above (along: x 0 to 1.82 m, across: y -0.125 to 0.125 m), and glow.json, how strong each one is over time. node tools/bake_glow.mjs (needs ffmpeg)
+// Out: glow.png, a picture of 13 strips, each the top of the koto seen from above (along: x 0 to 1.84 m, across: y -0.125 to 0.125 m), and glow.json, how strong each one is over time. node tools/bake_glow.mjs (needs ffmpeg)
 import { readFileSync, writeFileSync, unlinkSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url'; import { gunzipSync } from 'node:zlib';
 import { KotoEngine, WAVE } from '../koto-engine.js'; import { meshBody, tuningLengths, NS } from '../koto-model.js'; import { analyse } from '../body-worker.js';
 const at = n => fileURLToPath(new URL(`../${n}`, import.meta.url)), raw = n => { const f = readFileSync(at(n)); return f.buffer.slice(f.byteOffset, f.byteOffset + f.byteLength); };
 export const RANGES = [[75, 200], [200, 450], [450, 1000], [1000, 2200], [2200, 5001]], REACH = [.034, .028, .021, .015, .011], GLOW = ['#c8321e', '#ee5a26', '#ff8a3c', '#ffbe66', '#ffeec4'];      // as in body-view.js and game-stage.js
-export const W = 120, H = 16, LONG = 1.82, WIDE = .125, STEP = 2048 / 48000, KEY = .06;      // a strip: W along the koto, H across; KEY: the moment baked, in seconds after the pluck
+export const W = 120, H = 16, LONG = 1.84, WIDE = .125, STEP = 2048 / 48000, KEY = .06;      // a strip: W along the koto, H across; KEY: the moment baked, in seconds after the pluck
 const fs = 48000, VEL = .7, SECONDS = 3, NB = RANGES.length, NW = 4 * NS, NH = WAVE / 2 - 8, edges = [...RANGES.map(r => r[0]), 5001];
 
 // The glow's resonances and their shapes, read as body-view.js reads them (mirrored across, so that the plucking end is on the player's right).
@@ -53,3 +53,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(at('glow.json'), JSON.stringify({ w: W, h: H, long: LONG, wide: WIDE, key: KEY, step: +STEP.toFixed(5), loud }));
   console.log(`glow.png ${readFileSync(at('glow.png')).length} bytes`);
 }
+(await import('./models.mjs')).made('glow.png');      // notes the versions of the models it was made with
