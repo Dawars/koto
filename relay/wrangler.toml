@@ -1,0 +1,25 @@
+# Settings for publishing worker.js at Cloudflare: see README.md. The two secrets are not here and do not belong in any file.
+name = "koto-relay"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+# Only below /relay/, so the website itself never depends on it.
+routes = [{ pattern = "dawars.me/koto/relay/*", zone_name = "dawars.me" }]
+workers_dev = false
+preview_urls = false
+
+[vars]
+ORIGINS = "https://dawars.me"
+# Passwords handed out in one day (UTC), for everybody together
+DAILY = "1000"
+
+[[durable_objects.bindings]]
+name = "GATE"
+class_name = "Gate"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Gate"]
+
+# No logs: they would hold visitors' addresses.
+[observability]
+enabled = false

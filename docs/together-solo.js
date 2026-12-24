@@ -4,7 +4,7 @@ import { markOf, packChart, PIECE } from './together-core.js';
 export const TICK = 50, HURRY = 25, SOON = .4, FRESH = 3000, DONE = 20000, DRIFT = .03;      // TICK: ms between two looks. HURRY: ms after which what the strings and bridges did leaves at the latest. SOON: seconds by which the koto's own notes go ahead to the big screen. FRESH: ms after which somebody who does nothing no longer asks for the stage. DONE: ms for which a result stays there. DRIFT: seconds the big screen's clock of the song may be wrong
 // What is going on, in one word; '' is nothing to watch (the menu, the dressing table). 'demo': the koto plays the song by itself.
 export const kindOf = ({ mode, lesson, plain, auto }) => mode === 'done' ? 'done' : mode === 'tune' ? 'tune' : mode === 'unlock' || lesson || plain && mode === 'play' ? 'learn' : mode === 'free' ? 'free' : mode === 'play' || mode === 'pause' ? auto ? 'demo' : 'song' : '';
-export function createSolo({ st, holding, send, clogged = () => false, room, state, id, later, now, heard, audio = () => 0, clock = () => performance.now() }) {
+export function createSolo({ st, holding, send, clogged = () => false, own = () => false, room, state, id, later, now, heard, audio = () => 0, clock = () => performance.now() }) {
   let on = false, timer = 0, hurry = 0, buf = [], queue = [], was = '', act = -1e9, doneAt = 0, asked = -1e9, real = false, word = '', fresh = true, chart, told = new Map(), sum = '', at = null, muted = false, volume = null, sent = -1e9; const L = new Array(13).fill(null), r3 = v => Math.round(v * 1000) / 1000, clip = (v, a, b) => Math.min(b, Math.max(a, v));
   const mine = () => on && state()?.phase === 'solo' && state().solo?.id === id();
   // ---- the strings ---- each with the time at which it sounds, on the clock of the room
@@ -38,7 +38,7 @@ export function createSolo({ st, holding, send, clogged = () => false, room, sta
   }
   function tick() {
     const S = state(), ms = clock(), kind = kindOf(st); if (kind !== was) { if (kind === 'done') { doneAt = ms; real = was === 'song'; } was = kind; act = ms; } const due = queue.filter(q => q.at - ms < 1000 * SOON); if (due.length) { queue = queue.filter(q => !due.includes(q)); if (mine() && !fresh) for (const q of due) tell(q.m, (q.at - ms) / 1000); }
-    mute(mine() && S.voice === 'screen'); if (!S) { fresh = true; buf = []; return; } const live = kind && !(kind === 'done' && (!real || ms - doneAt > DONE)), say = JSON.stringify([kind, st.song, st.level]);
+    mute(mine() && S.voice === 'screen' && !own()); if (!S) { fresh = true; buf = []; return; } const live = kind && !(kind === 'done' && (!real || ms - doneAt > DONE)), say = JSON.stringify([kind, st.song, st.level]);
     if (!mine()) { fresh = true; buf = []; if (live && kind !== 'done' && S.phase === 'lobby' && !S.film && ms - act < FRESH && ms - asked > 1000) { asked = ms; word = say; send({ k: 'solo', kind, song: st.song, level: st.level }); } return; }
     if (!live) { if (ms - asked > 1000) { asked = ms; send({ k: 'solo', on: false }); } return; } if (say !== word) { word = say; send({ k: 'solo', kind, song: st.song, level: st.level }); }
     const G = st.game, c = ['play', 'pause', 'lesson'].includes(st.mode) && G ? G.c : null; if (fresh) { fresh = false; music(c); } else if (kind !== 'done' && c !== chart) music(c); if (G && G.c === chart) { hits(chart, G); if (c) time(c); } flush();

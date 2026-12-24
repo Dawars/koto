@@ -1,0 +1,4 @@
+# What wrangler keeps while publishing
+.wrangler/
+# Secrets for trying it out, if anybody makes such a file
+.dev.vars
