@@ -264,8 +264,6 @@ const FR = {
   'hud.full': 'Plein écran',
   'hud.pause': 'Pause',
   'hud.back': 'Retour',
-  'hud.push': 'Appui : plus aigu',
-  'hud.pull': 'Tiré : plus grave',
   'play.ready': 'On prépare le koto…',
   'play.noSound': 'Pas de son ici : ce navigateur le bloque, comme le mode Isolement des iPhone.',
   'play.soundFailed': 'Le son n’a pas pu démarrer. Recharge la page pour réessayer.',

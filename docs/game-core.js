@@ -82,7 +82,7 @@ export const SONGS = [
     tune: '~G3 4 2|G4,A4 .5,C5 .5|E5,D5 .5,C5 .5|E5,D5 .5,C5 .5|D5,C5 .5,G4 .5|A4,C5 .5,G4 .5|*A4 4|~G3 4 2|r .5,D5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,D5 .5,C5 .5,A4 .5|r .5,E4 .5,G4 .5,E4 .5|G4 .5,A4 .5,D5 .5,C5 1.5|D5 .5,E5 .5|C5 .5,D5 .25,C5 .25,A4 .5,G4 .5|~G3 4 2|A4,G4 .5,G4 .5|A4 .5,C5 .5,E5|E5 1.5,G5 .5|D5 .5,C5,G4 .5|*A4 4|~G3 4 2|A4 .5,A4 .5,A4 .75,A4 .25|A4 .5,A4 .5,*D4+A4 4',
     bass: '-|-|C4 G3|A3 E4|A3 E4|G3 C4|A3 E4|A3 A3|A3 A3|-|-|A3 E4|A3 E4|A3 E4|D4 A3|A3 E4|G3 A3|A3 E4|D4 G3|-|-|A3 E4|A3 E4|A3 E4|G3 C4|A3 A3|A3 A3|-|-|A3 E4|A3 A3' }),
   // parts: when part I, II and III start, in seconds. Here: the moon rises over a plain verse; wind in the empty castle; the verse with running notes, and the moon sets.
-  // The tune of the first print of 1901, with its E sharp and its short notes: 中学唱歌, page 75, seen at ne.jp/asahi/sayuri/home/doyobook/doyo00taki.htm on 2026-12-19. Taki died in 1903. Everything around the tune is ours: the moon rises, a plain verse, wind in the empty castle (rubbing), a verse with running notes and bells, and the moon sets.
+  // The tune of the first print of 1901 (source: README, "Notes to the code"); everything around it is ours.
   song({ id: 'kojo', title: 'Kōjō no Tsuki', bpm: 66, parts: [0, 36.6, 43.9], strings: [59, 54, 55, 59, 61, 62, 64, 65, 66, 67, 71, 73, 74],
     tune: `B3 .5,D4 .5,F#4 .5,B4 .5,D5 2|G4 .5,F4 .5,F#4 3|${CASTLE}|r 4|D5 .5,C#5 .5,B4 .5,G4 .5,F#4 .5,F4 .5,F#4|${CASTLE}|B4 .5,F#4 .5,D4 .5,C#4 .5,B3 2|B3 .25,F#4 .25,B4 .25,D5 3.25`,
     more: [
@@ -121,8 +121,8 @@ export const STAY = { share: .55, least: .45, most: 1.5 };
 const longOf = (n, quarter, until, speed) => { const room = Math.min(n.t + n.beats * quarter, n.next ?? 1e9, until) - n.t; return { s: n.s, room: room - .12, end: Math.min(room - .12, Math.max(STAY.least * speed, Math.min(STAY.most * speed, STAY.share * room))) }; };
 // The song as a koto player times it (feel.js), the same on every level. A duet comes timed already, both kotos by one map (duets.js), and so does a piece read from a person's playing (p.played).
 const played = p => p.played || p.notes.some(n => n.at != null) ? p : (feel([p.notes], { id: p.id ?? p.title ?? '', quarter: p.quarter ?? .9, pitch: n => p.tuning.strings[n.s], floors: FLOORS }), p);
-// Quick notes in one direction are one movement and become a short slide: three neighbouring strings or more, at most an eighth apart, or four notes at most a sixteenth apart that may skip strings (those stay silent; three are enough for grace notes, except on Easy). QUICK: the most seconds from note to note, neighbours, with skipped strings, grace notes; slower ones are easy to tap, and stand far apart in the picture.
-// It ends on its last string or runs into a blossom of its own (last): one with a tail, a tremolo, two at once, or the note of the tune that grace notes lead to. The notes between come alone. The accompaniment (low) counts too, but not on Easy, where the koto plays it. Where the koto plays more than half of them on this level, they stay as they are. All this in written time, before the music breathes (n.was, expression.js).
+// Quick notes in one direction become a short slide: README, "Notes to the code". QUICK: the most seconds from note to note, neighbours, with skipped strings, grace notes.
+// (What it ends on and what stays out: README, "Notes to the code".) In written time, before the music breathes (n.was, expression.js).
 export const QUICK = { near: .32, skip: .25, grace: .15 };
 export function glissandi({ notes, quarter = 0 }, V, level, rolls) {
   const at = n => n.was ?? n.at ?? n.t, easy = V.most === 1, koto = n => n.koto?.includes(level), times = [], out = new Set(notes); for (const n of notes) { const g = times.at(-1); if (g && at(n) - at(g[0]) < .03) g.push(n); else times.push([n]); }
@@ -166,7 +166,7 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
 // What plays when a song is chosen: the line everybody knows, not the introduction or a scrape before it. From and to in seconds of the song, as in its notes; the end falls where the sung line takes a breath. Sakura: "sakura, sakura". Kojo no Tsuki: "haru koro no hana no en".
 export const TUNE = { sakura: [7.4, 13.1], 'sakura-long': [7.4, 13.1], usagi: [0, 2.9], kagome: [0, 3.1], edo: [0, 6.4], toryanse: [0, 3.6], zuizui: [0, 3.1], furusato: [0, 6.8], hotaru: [0, 5.5], mushi: [0, 4.5], tetsudo: [2.5, 6.5], soran: [2.4, 5.9], kojo: [7.4, 12.7], ode: [0, 5] };
 export function opening(c) { const [from, to] = TUNE[c.id], w = n => n.at ?? n.t, notes = [...c.auto, ...c.blossoms.flatMap(b => b.notes)].filter(n => w(n) >= from && w(n) <= to).sort((a, b) => a.t - b.t); return { from: Math.min(from, ...notes.map(n => (n.on ?? n.t) - .01)), notes }; }      // the line is chosen in written time; a player may start it a moment early
-// The blossom that the left hand bends now: plucked, and its tail is not over. Pressing right after the pluck counts too, although the note rises before the tail does. A press more than NEARLY seconds after the rise only gets points for the rest of the tail (loosen); many tails last less than half a second.
+// The blossom that the left hand bends now: plucked, and its tail is not over. NEARLY: README, "Notes to the code"
 export const NEARLY = .15, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
@@ -195,7 +195,7 @@ export const windFor = (times, { calm = false, easy = false } = {}) => calm ? 0 
 export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 === 0;
 // Points come from a list that a link can carry: for each blossom whether it was caught and how early or late, how much of its long press was held, and where the wrong taps fell. STEP: taps are rounded to this many seconds, and one letter of a link holds -31 to 31 steps.
 export const STEP = .008, MOST = 31;
-// A tail (long note, push, pull) is worth 50 points, given in PARTS steps by the share of it that was held. All of them only when it was held to its end, or as good as (FULL); letting go LAST seconds early is the end. A tremolo counts the same way, by how long it sounded (zigzag.js). The other techniques are done or not done: all steps or none. b.part: how many steps, b.held: all of them.
+// A tail (long note, push, pull) is worth 50 points, in PARTS steps by the share that was held: README, "Notes to the code". b.part: how many steps, b.held: all of them.
 export const PARTS = 5, FULL = .95, LAST = .12, tailOf = b => b.long ?? b.push ?? b.pull, canHold = b => !!(b.long || b.push || b.pull || b.rub || b.roll || b.slide);      // canHold: is there anything beyond the tap that brings points?
 // Counts a performance, blossom by blossom in the order of the song, so that the result never depends on which of two taps arrived first. strays: for each wrong tap the number of the blossom it came before. A blossom that is still to come is left out.
 export function tally(blossoms, strays, strict) {
@@ -239,7 +239,7 @@ export class Game {
   soften(b) { if (b.state !== 'perfect') return; this.perfect--; this.good++; b.state = 'good'; b.off = (b.off < 0 ? -1 : 1) * (Math.floor(this.V.perfect / STEP + 1e-6) + 1); this.sum = null; }
   // The technique was done too: a long note or a push held to its end, the swipe along the string, a zigzag that lasted, or a slide over most of its strings. Extra points, no penalty without it. Returns the points it gave.
   held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; b.part = PARTS; b.grip = null; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
-  // A tail in the hand. grip: from now on it is held; first: the hand was there in time, so it counts from where the tail starts. loosen: let go, or over; what was held before is added. Returns the points that brings. open: can the tail still be taken up? A long note also when its blossom was missed; a push or pull only bends a string that was plucked.
+  // A tail in the hand: grip, loosen (returns the points that brings), open: can it still be taken up? README, "Notes to the code"
   reach(b) { const p = tailOf(b), from = p.rise ?? 0; return [from, Math.max(from + .01, p.end - LAST * this.c.speed)]; }
   open(b, t) { if (!tailOf(b) || b.held || !(b.state === 'missed' ? b.long : b.state)) return false; const at = t - b.t; return at > 0 && at < this.reach(b)[1]; }
   grip(b, t, first = false) { const [from, to] = this.reach(b); b.grip = first ? from : Math.max(from, Math.min(to, t - b.t)); }

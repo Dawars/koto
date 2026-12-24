@@ -265,8 +265,6 @@ const JA = {
   'hud.full': '全画面',
   'hud.pause': '一時停止',
   'hud.back': 'もどる',
-  'hud.push': '押す：高く',
-  'hud.pull': '引く：低く',
   'play.ready': '箏を準備しています…',
   'play.noSound': '音が出ません。¦このブラウザが¦音を止めています¦（iPhoneの¦ロックダウンモードなど）。',
   'play.soundFailed': '音を出せませんでした。¦ページを¦読み込み直してください。',
