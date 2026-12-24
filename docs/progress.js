@@ -84,7 +84,7 @@ export const count = (kept, song) => PETALS.filter(p => has(kept, song, p)).leng
 export const GOODS = { tuner: { price: 10 }, ...Object.fromEntries(Object.entries({ 'wood-red': 4, 'wood-indigo': 4, 'wood-gold': 6, 'wood-musashino': 6, 'art-fuji': 4, 'art-wisteria': 4, 'art-cranes': 4, 'art-koi': 4, 'ji-black': 3, 'ji-red': 3, 'ji-gold': 4, 'cord-gold': 3, 'cord-rose': 2, 'cord-sky': 2 }).map(([id, price]) => [id, { price, skin: id.split('-') }])) };
 // May this skin be worn? The ones without a price are free.
 export const mayWear = (own, kind, name) => !GOODS[`${kind}-${name}`] || `${kind}-${name}` in own;
-export const bought = kept => Object.fromEntries(String(kept ?? '').split(',').map(x => x.split(':')).filter(([k, p]) => GOODS[k] && /^\d+$/.test(p ?? '')).map(([k, p]) => [k, +p]));
+export const bought = kept => Object.fromEntries(String(kept ?? '').split(',').map(x => x.split(':')).filter(([k, p]) => (GOODS[k] || k === 'string' /* snap.js */) && /^\d+$/.test(p ?? '')).map(([k, p]) => [k, +p]));
 export const purse = (earned, own) => Math.max(0, earned - Object.values(own).reduce((a, p) => a + p, 0));
 // Returns the new text to keep, or null if it is theirs already or the petals are not enough.
 export const buy = (kept, id, earned) => { const own = bought(kept); return !GOODS[id] || id in own || purse(earned, own) < GOODS[id].price ? null : Object.entries({ ...own, [id]: GOODS[id].price }).map(([k, p]) => `${k}:${p}`).join(','); };

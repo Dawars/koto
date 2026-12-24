@@ -144,8 +144,8 @@ const follows = (b, x, quarter) => { const { to, dir, end } = b.slide, d = (x.t 
 // koto: levels on which the koto plays this note by itself, like 'easynormal' (the pieces of duets.js say for each note from which level on it is the player's).
 // one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest. Only here a long press pushes the string (押). Otherwise a long press is a long note.
 // left: the player's left hand pushes, and from Normal on pulls too (ヒ): the right hand plucks, then the left side of the screen or the space bar bends the note. Without it the koto bends by itself.
-export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more, rolls = LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
-  const V = LEVELS[level], alone = one || !V.twin, q = prepare(played({ ...p, notes: p.notes.map((n, nth) => ({ ...n, nth })) })), groups = []; if (sliding) q.notes = glissandi(q, V, level, rolls); const auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub'), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
+export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more || !!p.levels, bells = !!p.levels || LEVELS[level].more, rolls = !!p.levels || LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
+  const V = LEVELS[level], alone = one || !V.twin, q = prepare(played({ ...p, notes: (p.levels?.[level] ?? p.notes).map((n, nth) => ({ ...n, nth })) })), groups = []; if (sliding) q.notes = glissandi(q, V, level, rolls); const auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub' && !auto.includes(n)), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
   q.notes = q.notes.filter(n => !auto.includes(n)); if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Every note. Below it, and with one hand, the player rolls one string and the koto the other
   if (sliding) mine.push(...slides.map(n => ({ t: n.run ? n.on ?? n.t : n.t, lane: n.s, notes: [n], state: '', push: null, slide: slideOf(n) }))); else auto.push(...slides);
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
@@ -174,7 +174,7 @@ export const NEARLY = .15, toBend = (c, kind, t) => c.blossoms.find(b => b[kind]
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
 // Sung figures (唱歌, shōga), for what the player plays: two strings at once are シャン (shan), three neighbouring strings going down, each at most 3/4 of a beat after the last, コロリン (kororin). More: README, "Notes to the code"
 // Returns the figures in the order of the song: { w: 'shan' or 'kororin', of: its blossoms }.
-export const SUNG = new Set(['sakura']);
+export const SUNG = new Set();      // hidden since 24 December 2026; Sakura was the example
 export function sung(c) {
   const figures = [], times = [...new Set(c.blossoms.map(b => b.t))].sort((a, b) => a - b), at = i => c.blossoms.filter(b => b.t === times[i]), near = .75 * (c.quarter ?? .5);
   for (let i = 0; i < times.length; i++) {
@@ -225,7 +225,7 @@ export class Game {
   due(b, t) { const d = (t - b.t) / this.c.speed; return d >= -(b.bell ? Math.max(REACT, this.V.good) : this.V.good) - 1e-9 && d <= this.V.late + 1e-9; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
-  tap(lane, t, reach = this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
+  tap(lane, t, reach = lane === this.c.cut ? 0 : this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
     const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + Math.max(w, REACT * this.c.speed); i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : b.roll ? Math.min(...b.roll.strings.map(s => Math.abs(s - lane))) : b.slide ? Math.max(0, Math.abs(b.lane - lane) - 1) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
     return best ? this.take(best, t) : count ? this.miss(t, lane) : null;
   }
@@ -233,7 +233,8 @@ export class Game {
   miss(t = this.c.blossoms[this.next]?.t ?? 1e9, lane = 0) { this.strays++; let i = this.next; while (i < this.total && this.c.blossoms[i].t <= t) i++; this.where.push(i); this.lanes.push(lane); this.sum = null; return null; }
   forgive(lane) { const i = this.lanes.lastIndexOf(lane); if (i < 0) return; this.strays--; this.where.splice(i, 1); this.lanes.splice(i, 1); this.sum = null; }      // the last wrong tap on this string was none
   // How early or late, in steps of STEP seconds as the player hears them. Perfect and good are judged from the rounded number, the one a link carries.
-  take(best, t) { return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
+  // cut: the string of the player that is missing (snap.js). Its blossoms come all the same, and a tap on one is a miss.
+  take(best, t) { if (best.lane === this.c.cut) { best.state = 'missed'; this.missed++; this.sum = null; return best; } return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
   set(best, off) {
     if (best.bell) this.rung++; best.off = off; best.state = Math.abs(off) * STEP <= this.V.perfect + 1e-9 ? 'perfect' : 'good'; this[best.state]++; this.sum = null; return best;
   }
@@ -243,8 +244,8 @@ export class Game {
   held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; b.part = PARTS; b.grip = null; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
   // A tail in the hand: grip, loosen (returns the points that brings), open: can it still be taken up? README, "Notes to the code"
   reach(b) { const p = tailOf(b), from = p.rise ?? 0; return [from, Math.max(from + .01, p.end - LAST * this.c.speed)]; }
-  open(b, t) { if (!tailOf(b) || b.held || !(b.state === 'missed' ? b.long : b.state)) return false; const at = t - b.t; return at > 0 && at < this.reach(b)[1]; }
-  grip(b, t, first = false) { const [from, to] = this.reach(b); b.grip = first ? from : Math.max(from, Math.min(to, t - b.t)); }
+  open(b, t) { if (b.lane === this.c.cut || !tailOf(b) || b.held || !(b.state === 'missed' ? b.long : b.state)) return false; const at = t - b.t; return at > 0 && at < this.reach(b)[1]; }
+  grip(b, t, first = false) { if (b.lane === this.c.cut) return; const [from, to] = this.reach(b); b.grip = first ? from : Math.max(from, Math.min(to, t - b.t)); }
   loosen(b, t) { if (b.grip == null) return 0; const [from, to] = this.reach(b); b.stay = (b.stay ?? 0) + Math.max(0, Math.min(to, t - b.t) - b.grip); b.grip = null; return this.share(b, b.stay / (to - from)); }
   share(b, x) { if (x >= FULL && b.state !== 'missed') return this.held(b); const n = Math.min(PARTS - 1, Math.round(x * PARTS)); if (b.held || n <= (b.part ?? 0)) return 0; const was = this.points; b.part = n; this.sum = null; return this.points - was; }
   get toHold() { return this.c.blossoms.filter(b => b.long).length; }
