@@ -285,7 +285,7 @@ new ResizeObserver(([e]) => { const w = e.target.offsetWidth; if (w) $('stage').
 // ---- free play ----
 const jam = () => { st.lesson = null; st.game = null; st.pos = 0; $('watching').hidden = true; tune(FREE[st.tuning][1]); mode('free'); stage.show('free'); };      // also free style in a room (together-phone.js)
 async function free() { whole(); try { await open(); } catch { return; } st.place = { screen: 'free' }; jam(); const tips = ['free.tip1', 'free.tip2', 'free.tip3'].map(k => trw(k, touch.matches)); const tell = k => { if (st.mode !== 'free' || k && st.told !== k) return; say(tips[k], 5000); st.told = k + 1; if (tips[k + 1]) st.tip = setTimeout(() => tell(k + 1), 5200); }; clearTimeout(st.tip); tell(0); }
-for (const [k, [name]] of Object.entries(FREE)) $('tuning').append(new Option(name, k)); $('tuning').onchange = () => { st.tuning = $('tuning').value; tune(FREE[st.tuning][1]); $('tuning').blur(); spot(); };
+for (const [k, [name]] of Object.entries(FREE)) $('tuning').append(new Option(name, k)); $('tuning').onchange = () => { st.tuning = $('tuning').value; letAllGo(); tune(FREE[st.tuning][1]); $('tuning').blur(); spot(); };
 // ---- the left hand: fingers ----
 // The same hand in songs and in free play (left-hand.js): keys, the bend wheel, fingers, and the two buttons of free play.
 function padDown(id, x, y, s) { $('game').setPointerCapture(id); pads.set(id, { x, y, x1: x, y1: y, s, kind: null }); wake(); }
@@ -325,7 +325,7 @@ addEventListener('keydown', e => {
   if (st.mode === 'play') { const l = CODES.indexOf(e.code); if (l >= 0 && skipIntro()) { e.preventDefault(); return; } if (l >= 0) { e.preventDefault(); if (!e.repeat && !(!st.auto && (slideKey(l, e.code) || zig.join('keys', l) || zig.again(l) || rightHand(l, e.timeStamp) || pickUp(e.code, l)))) { const b = tap(l, e.timeStamp); if (!st.auto) { if (glides()) glide.key(tapped(l), !!b); rubs.delete('keys'); if (!takeUp('keys', b) && !b?.bell) hold(e.code, b ? b.notes[0].s : l, b); } } } return; } if (!loose()) return; const s = CODES.indexOf(e.code);
   if (s >= 0) { e.preventDefault(); if (!e.repeat && !strum(s)) hold(e.code, s); } else if (spaceOf(e)) { e.preventDefault(); if (!e.repeat && freely()) rest(e.code, null, null); }
 }); addEventListener('blur', () => { pressed.clear(); letAllGo(); }); addEventListener('keyup', e => { pressed.delete(e.code); laid.delete(e.code); rests.delete(e.code); handL.lift(e.code); letGo(e.code); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); pause(); } }); if (touch.matches) setTimeout(() => import('./away.js').then(m => m.watchAway({ playing: () => st.mode === 'play', pause, shown: () => cameAt }), () => {}), 1500);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); pause(); } }); if (touch.matches) setTimeout(() => import('./away.js').then(m => m.watchAway({ playing: () => st.mode === 'play', pause, shown: () => cameAt }) || m.watchFingers(), () => {}), 1500);
 
 // ---- "Can you beat me?": a performance in a link (replay.js) ----
 // st.dare: a challenge that came with the address and waits on its card. st.rival: the one being played against. st.mine: the last finished game, ready to send. Nothing leaves the device unless the player shares the link.
