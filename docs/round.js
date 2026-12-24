@@ -1,6 +1,6 @@
 // Round 1 with a teacher (the game plan, section 3): who plays what on the second koto, a song that goes twice, help for a player who got lost, a taste of later, and the question about music after the tutorial. Which songs are in the round and when they open: progress.js.
 // Loaded with the other files a song needs (play.js), before the first one starts.
-import { chart } from './game-core.js'; import { ROUND, played } from './progress.js'; import { t as tr } from './texts.js';
+import { chart } from './game-core.js'; import { ROUND, WAYS, played, through } from './progress.js'; import { t as tr } from './texts.js';
 // The small tunes with a teacher, on Easy. Sakura is played alone, and the pieces for two kotos (duets.js) have a second part of their own.
 export const TAUGHT = ['kagome', 'tetsudo', 'usagi', 'edo'], taught = (song, level) => level === 'easy' && TAUGHT.includes(song);
 // What the teacher plays. tune: the player's part along with them, with the quick notes that Easy leaves out. voice: the second part, `teacher` of the song ({ tuning: { strings }, notes }, as `second` in duets.js), or, while it has none, the notes that the koto plays by itself in this song.
@@ -47,4 +47,27 @@ export function question({ el, say, keep, lead = '', ahead, then }) {
   const card = (text, small, answers) => { const d = el('div'), row = el('div'); row.className = 'go'; d.className = 'ask'; if (lead && small === null) d.append(el('p', lead)); d.append(el('b', text)); if (small) d.append(el('p', small)); for (const [words, act] of answers) { const b = el('button', words); b.type = 'button'; b.onclick = act; row.append(b); } d.append(row); say(d); row.firstChild.focus({ preventScroll: true }); };
   const done = () => { say(''); then(); };
   card(tr('ask.music'), null, MUSIC.map(k => [tr(`ask.${k}`), () => { keep.set('game-music', k); if (k !== 'years') return done(); card(tr('ask.ahead'), tr('ask.aheadText'), [[tr('ask.open'), () => { ahead(true); done(); }], [tr('ask.steps'), () => { ahead(false); done(); }]]); }]));
+}
+// ---- in the game ---- what play.js asks for; o: its functions and state
+// st.turns: how often the song goes and what the teacher plays each time ('tune', 'voice'), or nothing for a song without a teacher; st.turn: which time it is. "Play again" after the counted one is that one alone.
+export function lessons({ st, sound, stage, el, say, keep, play, songChart, songOf, mode, menu, begin, letAllGo, offerHome, loud, lead, known, passed }) {
+  const wish = new URLSearchParams(location.search).get('teacher'), uncounted = () => !st.auto && !st.lesson && !!st.turns && st.turn < st.turns.length - 1, quiet = () => { sound.later({ type: 'stop' }); sound.later({ type: 'silence' }); };
+  // teaches: is there a teacher in the song that is chosen now? Not in a room on a big screen: that one hears only what the player's own koto does (together-solo.js), so there the koto plays its part as it always did, and nothing goes twice.
+  const inRoom = () => { try { return !!st.room || !!st.guest || !!sessionStorage.getItem('together-in'); } catch { return !!st.room || !!st.guest; } }, teaches = () => taught(st.song, st.level) && !inRoom();
+  const says = () => [tr(`teach.${st.turns[st.turn]}`), tr(uncounted() ? 'teach.free' : 'teach.counts')].join(tr('join.text'));
+  function takeTurns(auto, same) { const did = st.turns && st.turn === st.turns.length - 1, all = auto || st.slow || st.reading || st.rival || !teaches() ? null : orderOf(st.song, passed(), wish); st.turns = all && same && did ? all.slice(-1) : all; st.turn = 0; }
+  function secondTime() { letAllGo(); quiet(); st.turn++; play(songChart(), lead); say(says(), 3600); }
+  // The koto plays a few seconds of a song by itself, and nothing is counted. A tap, a key or "Skip" ends it; so does leaving the page (away). Afterwards everything is as it was, and `then` goes on.
+  function tease({ song, level, from, to }, words, then) {
+    const was = { game: st.game, auto: st.auto, demo: st.demo }, t0 = performance.now(), me = { skip: () => me.end(), tap() { if (performance.now() - t0 > 600) me.end(); }, end(away = false) { if (st.tease !== me) return; st.tease = null; quiet(); stage.holding.clear(); stage.push.fill(0); Object.assign(st, was, { mode: 'pause', pos: was.game ? was.game.c.seconds + 1 : 0 }); say(''); then(away); } };
+    Object.assign(st, { tease: me, lesson: null, wait: false, auto: true, demo: false }); play(excerpt(songOf(song), level, from, to), .8); say(words);
+  }
+  // After a song of the round was passed on Easy for the first time: how it sounds on Every note, and then the result. True while that plays.
+  function taste(finish) { if (st.tasted || st.auto || st.rival || inRoom() || st.game.c.slow || st.level !== 'easy' || !through(st.game.bloom) || played(passed(), st.song) || !loud()) return false; const o = laterOf(st.song); if (!o) return false; st.tasted = true; tease(o, tr('later.song'), () => finish()); return true; }
+  // After the tutorial: the question about music, once, then some seconds of what the round leads to, then the whole song. unasked: the page was closed before the answer, or the game went from the browser to the Home Screen.
+  const unasked = () => !keep.get('game-music', '') && known.size && !passed().length && !+keep.get('game-played', 0) && !st.rival && !inRoom() && st.song === ROUND.songs[0];
+  function meet(prize = '') {
+    st.lesson = {}; st.game = null; st.pos = 0; mode('lesson'); stage.show('learn'); question({ el, say, keep, lead: prize, ahead(on) { st.ahead = WAYS.ahead = on; keep.set('game-ahead', on ? 'yes' : 'no'); }, then: () => offerHome(() => { const go = away => { st.lesson = null; st.plain = false; if (away) menu(); else begin(false); }; if (loud()) tease(SHOWCASE, tr('later.round', { title: tr(`song.${SHOWCASE.song}.title`) }), go); else go(); }) });
+  }
+  return { teaches, uncounted, says, takeTurns, secondTime, taste, unasked, meet };
 }

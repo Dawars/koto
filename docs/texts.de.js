@@ -143,7 +143,7 @@ export default {
   'song.furusato.title': 'Furusato', 'song.furusato.by': 'Teiichi Okano, 1914', 'song.furusato.about': 'Heimweh nach den Hügeln und Bächen der Kindheit.',
   'song.hotaru.title': 'Hotaru no Hikari', 'song.hotaru.by': 'Auld Lang Syne', 'song.hotaru.about': 'Eine schottische Melodie. In Japan singt man sie bei Abschlussfeiern, und Läden spielen sie kurz vor Ladenschluss.',
   'song.mushi.title': 'Mushi no Koe', 'song.mushi.by': 'Schullied, 1910', 'song.mushi.about': 'Grillen zirpen in einer Herbstnacht. Ihre Stimmen sind Flageoletts: hohe Töne wie Glöckchen.',
-  'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'Das Eisenbahnlied. Du bist die Dampflok: Wische über die Saiten!',
+  'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'Das Eisenbahnlied. Unter der Melodie fährt ein Dampfzug mit.',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Volkslied aus Hokkaidō', 'song.soran.about': 'Heringsfischer holen das Netz ein. Jeder Wischer ist ein Ruck am Seil, jedes Tremolo ein Ruf.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'Der Mond über einer Burgruine. Die alte Melodie mit unserer eigenen Koto-Stimme.',
   'song.kojo-duo.title': 'Kōjō no Tsuki, Duett', 'song.kojo-duo.by': 'Rentarō Taki, 1901, für dieses Spiel bearbeitet', 'song.kojo-duo.about': 'Ein Konzertstück in sechs Teilen. Eine zweite Koto spielt mit dir.',      // duets.js
@@ -493,7 +493,7 @@ export default {
   'teach.free': 'Noch zählt nichts.',
   'teach.counts': 'Diesmal zählt es.',
   'later.song': 'Eines Tages spielst du es so.',
-  'later.round': 'So spielst du {title} am Ende von Runde 1.',
+  'later.round': 'So spielst du {title} schon bald.',
   'first.later': 'Ein bisschen später.',
   'first.earlier': 'Ein bisschen früher.',
   'first.closer': 'Eine Saite näher zu dir.',

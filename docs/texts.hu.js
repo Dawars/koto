@@ -143,7 +143,7 @@ export default {
   'song.furusato.title': 'Furusato', 'song.furusato.by': 'Teiichi Okano, 1914', 'song.furusato.about': 'Honvágy a gyerekkor dombjai és patakjai után.',
   'song.hotaru.title': 'Hotaru no Hikari', 'song.hotaru.by': 'Auld Lang Syne', 'song.hotaru.about': 'Skót dallam. Japánban ballagáskor éneklik, és záráskor ez szól a boltokban.',
   'song.mushi.title': 'Mushi no Koe', 'song.mushi.by': 'Iskolai dal, 1910', 'song.mushi.about': 'Tücskök énekelnek egy őszi éjszakán. A hangjuk üveghang: magas és csengő.',
-  'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'A vasút dala. Te vagy a gőzmozdony: suhints a húrokon!',
+  'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'A vasút dala. A dallam alatt egy gőzös zakatol.',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Népdal Hokkaidóról', 'song.soran.about': 'Heringhalászok húzzák be a hálót. Minden suhintás egy rántás a kötélen, minden tremoló egy kiáltás.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'Hold egy várrom fölött. A régi dallam, köré írt saját kotoszólammal.',
   'song.kojo-duo.title': 'Kōjō no Tsuki, duett', 'song.kojo-duo.by': 'Rentarō Taki, 1901, a játékhoz átdolgozva', 'song.kojo-duo.about': 'Koncertdarab hat részben. Egy második koto játszik veled.',      // duets.js
@@ -493,7 +493,7 @@ export default {
   'teach.free': 'Még semmi sem számít.',
   'teach.counts': 'Ez most már számít.',
   'later.song': 'Egyszer majd így fogod játszani.',
-  'later.round': 'Az 1. kör végén így fogod játszani: {title}.',
+  'later.round': 'Hamarosan így fogod játszani: {title}.',
   'first.later': 'Kicsit később.',
   'first.earlier': 'Kicsit korábban.',
   'first.closer': 'Egy húrral közelebb magadhoz.',

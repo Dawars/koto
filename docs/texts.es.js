@@ -143,7 +143,7 @@ export default {
   'song.furusato.title': 'Furusato', 'song.furusato.by': 'Teiichi Okano, 1914', 'song.furusato.about': 'Nostalgia de las colinas y los ríos de la infancia.',
   'song.hotaru.title': 'Hotaru no Hikari', 'song.hotaru.by': 'Auld Lang Syne', 'song.hotaru.about': 'Una melodía escocesa. En Japón se canta en las graduaciones y suena en las tiendas a la hora de cerrar.',
   'song.mushi.title': 'Mushi no Koe', 'song.mushi.by': 'Canción escolar, 1910', 'song.mushi.about': 'Los grillos cantan en una noche de otoño. Sus voces son armónicos: notas agudas como campanitas.',
-  'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'La canción del ferrocarril. La locomotora de vapor eres tú: ¡roza las cuerdas!',
+  'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'La canción del ferrocarril. Un tren de vapor rueda bajo la melodía.',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Canción de Hokkaidō', 'song.soran.about': 'Pescadores de arenques recogen la red. Cada roce es un tirón de la cuerda, y cada trémolo, un grito.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'La luna sobre un castillo en ruinas. La vieja melodía, con nuestra propia parte de koto alrededor.',
   'song.kojo-duo.title': 'Kōjō no Tsuki, dúo', 'song.kojo-duo.by': 'Rentarō Taki, 1901, con arreglo para este juego', 'song.kojo-duo.about': 'Una pieza de concierto en seis partes. Un segundo koto toca contigo.',      // duets.js
@@ -493,7 +493,7 @@ export default {
   'teach.free': 'Todavía no cuenta nada.',
   'teach.counts': 'Esta vez cuenta.',
   'later.song': 'Algún día la tocarás así.',
-  'later.round': 'Al final de la ronda 1 tocarás {title} así.',
+  'later.round': 'Pronto tocarás {title} así.',
   'first.later': 'Un poquito más tarde.',
   'first.earlier': 'Un poquito antes.',
   'first.closer': 'Una cuerda más cerca de ti.',

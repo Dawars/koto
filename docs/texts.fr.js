@@ -143,7 +143,7 @@ const FR = {
   'song.furusato.title': 'Furusato', 'song.furusato.by': 'Teiichi Okano, 1914', 'song.furusato.about': 'La nostalgie des collines et des rivières de l’enfance.',
   'song.hotaru.title': 'Hotaru no Hikari', 'song.hotaru.by': 'Auld Lang Syne', 'song.hotaru.about': 'L’air de « Ce n’est qu’un au revoir ». Au Japon, on le chante aux remises de diplômes, et les magasins le passent avant de fermer.',
   'song.mushi.title': 'Mushi no Koe', 'song.mushi.by': 'Chanson d’école, 1910', 'song.mushi.about': 'Des grillons chantent une nuit d’automne. Leurs voix sont des harmoniques : des notes aiguës comme des clochettes.',
-  'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'La chanson du chemin de fer. La locomotive à vapeur, c’est toi : frotte les cordes !',
+  'song.tetsudo.title': 'Tetsudō Shōka', 'song.tetsudo.by': 'Umewaka Ōno, 1900', 'song.tetsudo.about': 'La chanson du chemin de fer. Un train à vapeur roule sous la mélodie.',
   'song.soran.title': 'Sōran Bushi', 'song.soran.by': 'Chant de Hokkaidō', 'song.soran.about': 'Des pêcheurs de harengs remontent leur filet. Chaque frotté est un coup sur la corde, chaque trémolo un cri.',
   'song.kojo.title': 'Kōjō no Tsuki', 'song.kojo.by': 'Rentarō Taki, 1901', 'song.kojo.about': 'La lune sur un château en ruine. L’air ancien, entouré de notre propre partie de koto.',
   'song.kojo-duo.title': 'Kōjō no Tsuki, en duo', 'song.kojo-duo.by': 'Rentarō Taki, 1901, arrangé pour ce jeu', 'song.kojo-duo.about': 'Une pièce de concert en six parties. Un second koto joue avec toi.',      // duets.js
@@ -493,7 +493,7 @@ const FR = {
   'teach.free': 'Rien ne compte encore.',
   'teach.counts': 'Cette fois, ça compte.',
   'later.song': 'Un jour, tu la joueras comme ça.',
-  'later.round': 'À la fin de la manche 1, tu joueras {title} comme ça.',
+  'later.round': 'Bientôt, tu joueras {title} comme ça.',
   'first.later': 'Un peu plus tard.',
   'first.earlier': 'Un peu plus tôt.',
   'first.closer': 'Une corde plus près de toi.',

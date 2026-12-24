@@ -144,7 +144,7 @@ const JA = {
   'song.furusato.title': 'ふるさと', 'song.furusato.by': '岡野貞一 作曲、1914年', 'song.furusato.about': '子どものころの山や川をなつかしむ歌。',
   'song.hotaru.title': '蛍の光', 'song.hotaru.by': 'スコットランド民謡', 'song.hotaru.about': '卒業式の歌、そして閉店の合図でおなじみです。',
   'song.mushi.title': '虫のこえ', 'song.mushi.by': '文部省唱歌、1910年', 'song.mushi.about': '秋の夜に虫たちが鳴いています。その声はハーモニクス、鈴のような高い音です。',
-  'song.tetsudo.title': '鉄道唱歌', 'song.tetsudo.by': '多 梅稚（おおの うめわか）作曲、1900年', 'song.tetsudo.about': '汽車の歌。あなたが蒸気機関車になって、弦をシュッとこすります。',
+  'song.tetsudo.title': '鉄道唱歌', 'song.tetsudo.by': '多 梅稚（おおの うめわか）作曲、1900年', 'song.tetsudo.about': '汽車の歌。メロディーの下を、蒸気機関車が走ります。',
   'song.soran.title': 'ソーラン節', 'song.soran.by': '北海道民謡', 'song.soran.about': 'ニシン漁の網を引く歌。散らし爪は綱をぐいっと引くところ、トレモロは掛け声です。',
   'song.kojo.title': '荒城の月', 'song.kojo.by': '瀧 廉太郎 作曲、1901年', 'song.kojo.about': '荒れた城を照らす月。昔のメロディーに、このゲームのための箏の伴奏をつけました。',
   'song.kojo-duo.title': '荒城の月（二面の箏）', 'song.kojo-duo.by': '瀧 廉太郎 作曲、1901年、このゲームのための編曲', 'song.kojo-duo.about': '六つの部分からなる演奏会用の曲。もう一面の箏がいっしょに弾きます。',      // duets.js
@@ -494,7 +494,7 @@ const JA = {
   'teach.free': 'まだ点数には入りません。',
   'teach.counts': '今度は点数に入ります。',
   'later.song': 'いつか、¦こんなふうに弾けます。',
-  'later.round': 'ラウンド1の終わりには、¦「{title}」を¦こんなふうに弾けます。',
+  'later.round': 'もうすぐ、¦「{title}」を¦こんなふうに弾けます。',
   'first.later': 'もう少しあとで。',
   'first.earlier': 'もう少し早く。',
   'first.closer': 'ひとつ手前の弦です。',
