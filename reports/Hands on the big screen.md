@@ -164,6 +164,13 @@ The game turned its hand to reach the second string. Now it keeps its direction 
 
 A finger also no longer stretches for the next note early if there are more than 0.36 s to it. That had turned the hand in leaps.
 
+
+**Trill, pull, scrape, bare fingers.** These four follow a description by a koto player, checked against clips where they show enough.
+
+- **Trill** (two strings in turn; a *roll* in the game is a tremolo, one string repeated with the index pick): the hand stays and each finger goes round at its own string. Every pick now passes through its string with its touch, at most 17 ms and 5 mm beside it on nine pairs of strings and with both hands. Before, only the whole hand swayed and no pick reached a string. On neighbouring strings index and middle finger play, because the picks of thumb and index finger have no room there.
+- **Pull**: the five fingertips stand in a row along the string, the thumb nearest to the bridge. That row can be seen in two clips. Thumb and little finger press from the player's side and the three others from the far side, so that the string is held; then the hand pulls it 14 mm towards the bridge. Which finger presses from which side comes from the description: the clips are too small (320 × 240) to show it.
+- **Scrape** (*shu*): the only stroke for which the plates stand across the strings. In the clip the middle finger's plate looks along the string before the stroke. In the game the plates of index and middle finger are at most 27° (first hand) and 15° (large hand) off.
+- **Bare fingers**: the left index finger plucks towards the player, right of the bridges; for two strings together the thumb takes the nearer one. This was not measured, and no song uses it yet: it is on the test page, for notes marked `bare`.
 **The idle left hand** lies in the lap in these lessons, or moves while its player speaks. Resting it on the strings is a wish, not a measurement.
 
 **Tremolo.** From 22 s of the second lesson: about 5 swings, so 10 strokes a second. The wrist moves only about 2 mm to each side, the knuckles 5 to 7, the tip of the index finger 7 to 9 (up to 15 when loud). So the hand rocks about a nearly still wrist. Thumb and index finger hold the pick between them. The pose is the middle of about 570 pictures; the ring and little finger differ most between them. Both hands use it.
@@ -210,7 +217,7 @@ MacBook Pro M1 Max, window of 1400 × 800 points at double sharpness, Chromium.
 
 | What | Result |
 |---|---|
-| Extra download, only with `?hands=1` | About 60 kB packed: shape 27, `hands.js` 15, `tsume.js` 6, `hands-view.js` 9, `posture.js` 3 |
+| Extra download, only with `?hands=1` | About 65 kB packed: shape 27, `hands.js` 20, `tsume.js` 6, `hands-view.js` 9, `posture.js` 3 |
 | First load of the game | 249 kB as before (limit 250) |
 | Drawing both hands of one koto, graphics chip included | 2.7 ms with the whole koto in view, 4.8 ms close up; 19 of 20 pictures under 8 ms |
 | Pictures per second on the big screen, one player | The same with and without hands (about 30 in the test window) |
@@ -244,6 +251,8 @@ Two and four players at once were tried with simulated phones, all inside one pa
 - **Along the arm**: when the left hand is far to the left, the camera looks straight along the arm, and the fading stump looks odd for a moment.
 - **Depth**: hands are drawn over everything, so a finger never goes behind a bridge.
 - There are two hands to choose from, but everybody at the screen has the same one, and one skin colour.
+- **Two strings together**: the forearm still swings visibly between the first and the second pair (by up to about 28°), because the hidden elbow finds another easy place.
+- **From low angles** on the test page one can look into the faded end of the arm.
 - With WebGL 1 there are no hands.
 - **Fingering** is calculated, not learned from players; a teacher would choose differently here and there.
 - The two hands do not know of each other: with harmonics on the shortest strings they could come very close.
