@@ -139,7 +139,7 @@ export default {
  "wheel": {
   "title": "The wheel",
   "by": "Written for this project, tune and all, for two kotos.",
-  "about": "The practice piece of round 1 for an even flow over all strings, in the Hirajōshi of Sakura. Koto 1 turns in even eighths, nearly always to the next string; koto 2 is the wheel and runs twice as fast. Loudness is even. From Normal on the first note of each half bar gets its octave, on Every note some bars get a back-stroke after each note.",
+  "about": "The practice piece of round 1 for an even flow over all strings, in the Hirajōshi of Sakura. Koto 1 turns in even eighths, nearly always to the next string; koto 2 is the wheel and runs twice as fast. Loudness is even in koto 1; koto 2 stresses the low note that starts each bar, like a foot on the treadle. From Normal on the first note of each half bar gets its octave, on Every note some bars get a back-stroke after each note.",
   "parts": {
    "start": [
     "The wheel starts",
@@ -159,7 +159,7 @@ export default {
    ],
    "rest": [
     "The wheel comes to rest",
-    "A slide over all thirteen strings; koto 2 slows from sixteenths to eighths to one rolled chord."
+    "A slide over all thirteen strings and one long D, with its unison from Normal on; koto 2 slows from sixteenths to eighths to one rolled chord."
    ]
   }
  },

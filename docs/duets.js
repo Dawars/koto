@@ -171,11 +171,12 @@ const AME = piece({ id: 'ameagari', title: 'Ameagari', even: true, strings: CLEA
 ] });
 // ---- The wheel, for two kotos ----
 // Our own piece, tune and all, in the Hirajōshi of Sakura: a spinning wheel. It is the practice piece of round 1 for an even flow over all strings: koto 1 moves in even eighths, nearly always to the next string, in a turn of four notes that keeps coming back; koto 2, the wheel itself, runs twice as fast under it and never stops.
-// The wheel starts · turning: the turn on three strings (8, 9, 10) · the thread runs: the same turn wanders down to the lowest string and up to the highest, and koto 2 changes places with it · both, a little faster · the wheel comes to rest.
-// Koto 2 is tuned lower: D3 E♭3 G3 A3 B♭3 D4 E♭4 G4 A4 B♭4 D5 E♭5 G5. Its beat is always low, middle, high, middle; W writes one bar of it from the three notes of each beat.
+// The wheel starts · turning: the turn on three strings (8, 9, 10) · the thread runs: the same turn wanders down to the lowest string and up to the highest, and koto 2 changes places with it · both, a little faster · the wheel comes to rest: a slide over all strings and one long D.
+// Koto 2 is tuned lower: D3 E♭3 G3 A3 B♭3 D4 E♭4 G4 A4 B♭4 D5 E♭5 G5. Its beat is always low, middle, high, middle; W writes one bar of it from the three notes of each beat (B: one beat).
 const HIRA = [62, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81], TREADLE = [50, 51, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79];
 const TURN = { a: 'D3 A3 D4', g: 'G3 A#3 D4', e: 'D#3 G3 A#3', d: 'D3 G3 D4', q: 'D3 G3 A#3', m: 'A#3 D4 G4', p: 'A3 D4 G4', k: 'A3 D4 A4', h: 'G3 D4 G4', u: 'D3 A#3 D#4', n: 'D#3 A#3 D#4', r: 'D3 D4 G4', s: 'G3 D4 A4', A: 'D4 A4 D5', G: 'G4 A#4 D5', E: 'D#4 G4 A#4', D: 'D4 G4 D5' };
-const B = c => { const [x, y, z] = TURN[c].split(' '); return `${x} .25,${y}_ .25,${z}_ .25,${y}_ .25`; }, W = bars => bars.split(' ').map(b => [...b].map(B).join(',')).join('|');
+// The low note of a beat is a little stronger than the three after it, and the one that starts a bar is stressed: the foot on the treadle. A turn written with a capital letter lies above the tune (koto 1 is low there), so all of it is soft.
+const B = (c, first = false) => { const [x, y, z] = TURN[c].split(' '); return `${x}${c < 'a' ? '_' : first ? '!' : ''} .25,${y}_ .25,${z}_ .25,${y}_ .25`; }, W = bars => bars.split(' ').map(b => [...b].map((c, i) => B(c, !i)).join(',')).join('|');
 // The levels above Easy, written by rule: from Normal on the first note of every `pair` beats gets its octave (two strings at once, 合せ爪); on Every note each eighth of the bars in `back` is followed by a soft back-stroke on the same string (すくい爪).
 const OCT = { G3: 'G4', A3: 'A4', 'A#3': 'A#4', D4: 'D5', 'D#4': 'D#5', G4: 'G3', A4: 'A3', 'A#4': 'A#3', D5: 'D4', 'D#5': 'D#4', G5: 'G4', A5: 'A4', s1: 'D5' };
 const dress = (bars, { pair = 2, back = [] } = {}) => bars.split('|').map((b, i) => { let t = 0; return b.split(',').map(w => { const [q, d] = w.trim().split(' '), on = t % pair === 0 && OCT[q] ? `+n:${OCT[q]}` : ''; t += +d; return d === '.5' && back.includes(i + 1) ? `${q}${on} .25,f:${q}- .25` : `${q}${on} ${d}`; }).join(','); }).join('|');
@@ -194,7 +195,7 @@ const WHEEL = piece({ id: 'wheel', title: 'The wheel', even: true, strings: HIRA
     one: dress(`${SPIN}|D5 .5,D#5 .5,G5 .5,D#5 .5,G5 .5,A5 .5,G5 1|G5 .5,D#5 .5,D5 .5,A#4 .5,D5 .5,A#4 .5,A4 1|A4 .5,G4 .5,D#4 .5,G4 .5,D#4 .5,D4 .5,A#3 1`
       + `|A#3 .5,A3 .5,G3 .5,A3 .5,A#3 .5,D4 .5,D#4 .5,G4 .5|${ON}|D5 .5,A#4 .5,A4 .5,G4 .5,D#4 .5,D4 .5,A#3 .5,A3 .5|G3 .5,A3 .5,A#3 .5,D4 .5,D4 2`, { pair: 1, back: [1, 2, 3, 4, 6] }),
     two: W('rgrg qesh egqa rege ADGE rmrm gpmA Dgaa') },
-  { name: 'rest', bpm: 60, one: '>13-1 2,r 2', two: 'D3 .25,A3_ .25,D4_ .25,A3_ .25,D3 .5,A3_ .5,D3/A3/D4 2' },
+  { name: 'rest', bpm: 60, one: '>13-1 2,D4+n:s1 2', two: 'D3 .25,A3_ .25,D4_ .25,A3_ .25,D3 .5,A3_ .5,D3/A3/D4 2' },
 ] });
 // ---- Sakura for two ----
 // The showcase of round 1: the tune everybody knows from the first minute of the game, in koto 1, and a second voice of its own in koto 2. The tune is the old one, written out here from memory of the song; every other note is ours.
