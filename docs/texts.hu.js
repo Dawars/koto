@@ -645,7 +645,7 @@ export default {
   'set.eyes': 'Hangolás virágokkal',
   'set.eyesText': 'A hangoló mindig mutatja a virágokat és a nyilat. Akkor jó, ha hang nélkül játszol, vagy rosszul hallasz.',
   'set.mishaps': 'Balesetek',
-  'set.mishapsText': 'Hangolás közben eldőlhet egy húrláb, és egy nagyon jól eljátszott dal után lerepülhet egy pengető. Semmi sem vész el.',
+  'set.mishapsText': 'Hangolás közben eldőlhet egy húrláb, egy nagyon jól eljátszott dal után lerepülhet egy pengető, és 100 eljátszott dal után elszakadhatnak a húrok.',
   'set.friends': 'Szurkoló figurák',
   'set.friendsText': 'Hosszú sorozatnál egy daruma, egy szerencsemacska és a barátaik kinéznek a koto mögül, és szurkolnak neked.',
   'set.figures': 'A figurák neve',

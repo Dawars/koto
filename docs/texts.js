@@ -643,7 +643,7 @@ export const EN = {
   'set.eyes': 'Tune with blossoms',
   'set.eyesText': 'The tuner always shows its blossoms and arrow. For playing without sound, or when hearing is hard.',
   'set.mishaps': 'Mishaps',
-  'set.mishapsText': 'A bridge can fall over while you tune, and a pick can fly off after a song played very well. Nothing is lost.',
+  'set.mishapsText': 'A bridge can fall over while you tune, a pick can fly off after a song played very well, and once you have played 100 songs, strings can break.',
   'set.friends': 'Cheering figures',
   'set.friendsText': 'In a long run a daruma, a lucky cat and their friends look over the koto and cheer you on.',
   'set.figures': 'Names of figures',

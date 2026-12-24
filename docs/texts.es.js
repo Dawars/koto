@@ -645,7 +645,7 @@ export default {
   'set.eyes': 'Afinar con flores',
   'set.eyesText': 'El afinador muestra siempre sus flores y su flecha. Para jugar sin sonido, o si no oyes bien.',
   'set.mishaps': 'Percances',
-  'set.mishapsText': 'Un puente puede caerse mientras afinas, y una púa puede salir volando después de una canción muy bien tocada. No se pierde nada.',
+  'set.mishapsText': 'Un puente puede caerse mientras afinas, una púa puede salir volando después de una canción muy bien tocada, y cuando hayas tocado 100 canciones pueden romperse cuerdas.',
   'set.friends': 'Figuras que animan',
   'set.friendsText': 'En una racha larga, un daruma, un gato de la suerte y sus amigos se asoman por detrás del koto y te animan.',
   'set.figures': 'Nombres de las figuras',
