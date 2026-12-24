@@ -497,7 +497,6 @@ export default {
   'teach.voice': 'El segundo koto toca una segunda voz.',
   'teach.free': 'Todavía no cuenta nada.',
   'teach.counts': 'Esta vez cuenta.',
-  'later.song': 'Algún día la tocarás así.',
   'later.round': 'Al final de la ronda 1 tocarás {title} así.',
   'first.later': 'Un poquito más tarde.',
   'first.earlier': 'Un poquito antes.',

@@ -497,7 +497,6 @@ const FR = {
   'teach.voice': 'Le second koto joue une deuxième voix.',
   'teach.free': 'Rien ne compte encore.',
   'teach.counts': 'Cette fois, ça compte.',
-  'later.song': 'Un jour, tu la joueras comme ça.',
   'later.round': 'À la fin de la manche 1, tu joueras {title} comme ça.',
   'first.later': 'Un peu plus tard.',
   'first.earlier': 'Un peu plus tôt.',
