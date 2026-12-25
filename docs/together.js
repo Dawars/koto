@@ -65,7 +65,7 @@ function pluck(k, e, at0, wait = 0) {      // at0, wait: when, in a performance 
 
 // A phone measures how late this screen is heard (together-mic.js): a tune, due at a moment that the phone knows too, and as if no delay were set. When it cannot be on time, it is left out: a late one would be measured as delay.
 let chime = null; async function tune(at) {
-  quietly(); if (hushed() || sound.silent || sound.ctx?.state !== 'running') return; const c = sound.ctx, M = await import('./together-mic.js'); if (chime?.sampleRate !== c.sampleRate) { const x = M.phrase(c.sampleRate, M.SCREEN); chime = c.createBuffer(1, x.length, c.sampleRate); chime.copyToChannel(x, 0); }
+  quietly(); if (hushed() || sound.silent || !sound.ctx) return; if (sound.ctx.state !== 'running') await sound.wake(); if (sound.ctx.state !== 'running') return; const c = sound.ctx, M = await import('./together-mic.js'); if (chime?.sampleRate !== c.sampleRate) { const x = M.phrase(c.sampleRate, M.SCREEN); chime = c.createBuffer(1, x.length, c.sampleRate); chime.copyToChannel(x, 0); }
   const t = audioAt(at) + lag; if (t < c.currentTime + .01) return; const s = new AudioBufferSourceNode(c, { buffer: chime }), g = new GainNode(c, { gain: 1.6 * loud() }); s.connect(g).connect(sound.out); s.onended = () => g.disconnect(); s.start(t);
 }
 
