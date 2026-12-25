@@ -136,6 +136,8 @@ export function mark(game, [n, state, off, part, how], find = game.byN ??= new M
 // The big screen's clock is the one of the room. A device asks for the time again and again: the answer s was written about half way between asking (c) and hearing (r). The quicker the round trip, the surer that is, so the quickest of the last KEEP ms counts. Its error is at most half that trip.
 // A better answer moves the clock by a few ms a second, never with a jump that eyes or ears could notice, unless it was far off.
 export const KEEP = 40000, SLEW = .02, FAR = 150;
+// The volume from the settings of the game (settings.js), which keep it in percent, as text: 0 to 1; all of it where nobody has chosen. The sound multiplies by it, so a number that is taken as it stands makes everything a hundred times too strong.
+export const volumeOf = v => { const n = parseFloat(v); return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) / 100 : 1; };
 // Whether an answer of the big screen is overdue. A phone asks once a second and is answered within a few hundredths; the oldest question without an answer says how long it has been waiting. SLOW: ms from which it shows that (a spinning circle).
 export const SLOW = 800;
 export function createWaiting() { const open = []; return { asked(t) { open.push(t); }, heard(t) { while (open.length && open[0] <= t) open.shift(); }, since: now => open.length ? now - open[0] : 0 }; }

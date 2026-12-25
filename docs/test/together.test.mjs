@@ -45,6 +45,10 @@ ok(Array.from({ length: 200 }, () => C.room()).every(C.isRoom) && !C.isRoom('AB1
   const S = C.createSame(); ok(S.hit('a', 1, 1000) === null && S.hit('a', 2, 1010) === null, 'one player alone is never "at the same moment"'); const w = S.hit('b', 1, 1040); ok(w?.who.length === 2 && w.who[0][1] === 2, 'two players within 50 ms are, with the nearest note'); ok(S.hit('c', 1, 1055) === w && w.who.length === 3, 'a third one joins in'); ok(S.hit('b', 2, 1300) === null && S.hit('a', 3, 1351) === null && S.hit('a', 4, 1350)?.who.length === 2, '51 ms are too far, 50 are not');
   const A = l => [0, 1].map(k => C.chartOf('furusato-duo', k, { level: l }, .8)), duo = C.worthOf(A('normal'), 'together'), all = [null, null].map(() => C.chartOf('furusato-duo', null, { level: 'normal' }, 1)), duel = C.worthOf(all, 'duel'); ok(duo.most > 10 && duo.worth > 0 && duo.worth <= C.DEAR && duo.most * duo.worth <= C.GIFT * 1.02, `the moments of a song share the extra points (${duo.most} of ${duo.worth})`); ok(duel.most === all[0].blossoms.length && duel.worth === C.FLAT, 'in a duel every blossom can be one'); ok(C.worthOf([A('easy')[0]], 'together').worth === 0, 'alone there are none');
 }
+// ---- the volume ----
+{
+  const { readSettings } = await import('../settings.js'), of = v => readSettings({ get: (k, d) => k === 'game-volume' && v !== null ? v : d }).volume; ok([null, '', '0', '1', '35', '100', '1000', '-5', 'x'].every(v => C.volumeOf(v) === of(v === '' ? null : v) && C.volumeOf(v) <= 1) && C.volumeOf('100') === 1 && C.volumeOf('50') === .5, 'the big screen reads the volume as the settings write it, in percent'); ok(!/get\('localStorage', 'game-volume'\)(?!\))/.test(readFileSync(new URL('../together.js', import.meta.url), 'utf8')), 'and never takes that number as it stands');
+}
 // ---- waiting for an answer ----
 {
   const w = C.createWaiting(); ok(w.since(5) === 0, 'nothing asked, nothing to wait for'); let worst = 0; for (let t = 1000; t < 20000; t += 1000) { w.asked(t); worst = Math.max(worst, w.since(t + 60)); w.heard(t); worst = Math.max(worst, w.since(t + 999)); } ok(worst < C.SLOW, 'on a healthy line no circle spins');
