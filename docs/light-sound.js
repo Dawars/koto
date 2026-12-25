@@ -58,7 +58,7 @@ export function lightKoto(c, notes, out, lengths, said) {
     if (m.type === 'pluck') pluck(m.s, m.vel, m.opt, t); else if (m.type === 'press') { bend[m.s] = Math.min(4, Math.max(-2, m.semis)); glide(m.s, t, m.time ?? .025); } else if (m.type === 'move') { L[m.s] = m.L; glide(m.s, t, .02); }
   }
   // notes of a song wait here and are handed over a little before their time
-  const feed = () => { const now = c.currentTime; while (queue.length && queue[0].at < now + AHEAD) { const m = queue.shift(); run(m, Math.max(now, m.at)); said?.({ played: m.s, left: queue.length }); } if (!queue.length) { clearInterval(timer); timer = 0; } else timer ||= setInterval(feed, 40); };
+  const feed = () => { const now = c.currentTime; while (queue.length && queue[0].at < now + AHEAD) { const m = queue.shift(); run(m, Math.max(now, m.at)); said?.({ played: m.s, by: m.type, left: queue.length }); } if (!queue.length) { clearInterval(timer); timer = 0; } else timer ||= setInterval(feed, 40); };
   const later = (list, t0) => { queue = queue.concat(list.map(n => ({ ...n, at: t0 + n.t }))).sort((a, b) => a.at - b.at); feed(); };
   return {
     post(m) {

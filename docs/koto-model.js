@@ -3,6 +3,7 @@
 // [F] fitted to four recorded kotos at once (calibration/fit_multi.py); several settings trade off, so each single value is uncertain.
 
 import { JI } from './ji.js';
+export const STEADY = { rise: 2.5, fall: .15, eye: [.2126, .7152, .0722], shown: .784 };      // how fast the glow may change, so that it never flashes: glow-light.js. Here, because every way of drawing it loads this file
 export const WAVE = 96;      // points of a wave on a string that the engine hands to the picture (koto-engine.js, KOTO_WAVE in engine/koto.c). Here, so that the picture does not need the engine
 export const NS = 13;                 // strings
 export const RESONANCES = 720;         // of the 3D koto, below 5 kHz
