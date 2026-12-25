@@ -59,10 +59,11 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
             <div id="mini"></div><ol id="homeSteps" aria-labelledby="pathFew"></ol>
           </div>
           <h2 id="upSong" data-t="menu.loading">Loading the game…</h2>
-          <button type="button" class="main" id="continuePlay" disabled aria-describedby="upSong upLevel"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z"/></svg><span data-t="first.play">Play</span></button>
+          <button type="button" class="main" id="continuePlay" disabled aria-busy="true" aria-describedby="upSong upLevel"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z"/></svg><span data-t="first.play">Play</span><span class="busy"><svg aria-hidden="true" viewBox="-12 -12 24 24"><path d="M0-1.5C-4.5-4-4-10.5-1-11L0-9.5 1-11C4-10.5 4.5-4 0-1.5Z" transform="rotate(0)" opacity="1"/><path d="M0-1.5C-4.5-4-4-10.5-1-11L0-9.5 1-11C4-10.5 4.5-4 0-1.5Z" transform="rotate(72)" opacity="0.8"/><path d="M0-1.5C-4.5-4-4-10.5-1-11L0-9.5 1-11C4-10.5 4.5-4 0-1.5Z" transform="rotate(144)" opacity="0.6"/><path d="M0-1.5C-4.5-4-4-10.5-1-11L0-9.5 1-11C4-10.5 4.5-4 0-1.5Z" transform="rotate(216)" opacity="0.42"/><path d="M0-1.5C-4.5-4-4-10.5-1-11L0-9.5 1-11C4-10.5 4.5-4 0-1.5Z" transform="rotate(288)" opacity="0.28"/></svg><span></span></span></button>
         </div>
         <nav class="shortcuts">
           <a class="button" id="withOthers" href="together.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 2q4 1 4 7"/></svg><span data-t="menu.together">Play together</span></a>
+          <button type="button" id="style"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 3.5C15 5 10.5 9.5 8.5 13l2.5 2.5c3.5-2 8-6.5 9.5-12zM8 14.5c-2.5 0-3.7 1.7-3.7 3.7 0 1.3-.8 2-1.8 2.3 3 1.3 8 .6 8-3.5"/></svg><span data-t="menu.style">Your koto</span><small id="petalsLeft"></small></button>
           <button type="button" id="setOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg><span data-t="menu.settings">Settings</span></button>
         </nav>
         <button type="button" id="allSongs" hidden class="quiet" data-t="first.all">All songs</button>
@@ -103,15 +104,18 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       <div class="stop"><div role="status"><p id="stopName"></p><p id="stopText"></p></div><div class="go"><button type="button" class="main" id="pathGo" data-t="path.play">Play</button><button type="button" id="pathBack" data-t="path.map">Map</button></div></div>
     </div>
     <div class="menu dress" id="dress" hidden>
-      <h2 data-t="dress.title">Your koto</h2>
+      <header><h2 data-t="dress.title">Your koto</h2><p class="purse" id="purse" role="status"></p></header>
       <div class="racks">
+      <div id="missing"></div>
       <p class="keys" id="pushHint" data-t="dress.push">Drag the koto sideways to see all of it, or up and down to turn it and see the light on it change.</p>
       <fieldset class="swatches" id="woods"><legend data-t="dress.wood">Wood</legend></fieldset>
       <fieldset class="swatches" id="jis"><legend data-t="dress.ji">Bridges</legend></fieldset>
       <fieldset class="swatches" id="cords"><legend data-t="dress.cord">Strings</legend></fieldset>
       <fieldset class="swatches" id="arts"><legend data-t="dress.art">Picture or cloth at the right end</legend></fieldset>
-      <fieldset class="levels" id="scenes" style="--n: 2"><legend data-t="dress.scene">Scene</legend></fieldset>
       <p class="keys" id="ownText" hidden><button type="button" id="pickOwn" data-t="dress.pick">Choose a picture</button> <span data-t="dress.stays">It stays on this device. Only in “Play together” does the big screen show it too.</span></p><input type="file" id="file" accept="image/*" hidden>
+      <div id="goods"></div>
+      <p class="keys" data-t="store.lead">You earn petals by playing. Your songs keep theirs when you spend them here.</p>
+      <fieldset class="levels" id="scenes" style="--n: 2"><legend data-t="dress.scene">Scene</legend></fieldset>
       </div>
       <div class="trying" id="trying" role="status" hidden></div>
       <div class="go"><button type="button" class="main" id="dressed" data-t="dress.done">Done</button><button type="button" id="shot"></button></div>
@@ -137,7 +141,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
     <div class="menu settings" id="settings" role="dialog" aria-labelledby="setTitle" hidden>
       <h2 id="setTitle" data-t="set.title">Settings</h2>
       <p class="build" id="build" hidden><span data-t="set.version">Version</span> <a target="_blank" rel="noopener"></a></p>
-      <nav class="tiles" data-menu><button type="button" id="daily"><span data-t="menu.daily">Keep practicing</span><small id="dailyFew"></small></button><button type="button" id="free"><span data-t="menu.free">Free play</span></button><button type="button" id="learn"><span data-t="menu.learn">Learn how</span></button><button type="button" id="style"><span data-t="menu.style">Your koto</span></button><button type="button" id="storeOpen"><span data-t="menu.store">Store</span><small id="storeFew"></small></button></nav>
+      <nav class="tiles" data-menu><button type="button" id="daily"><span data-t="menu.daily">Keep practicing</span><small id="dailyFew"></small></button><button type="button" id="free"><span data-t="menu.free">Free play</span></button><button type="button" id="learn"><span data-t="menu.learn">Learn how</span></button></nav>
       <div class="col">
         <h3 data-t="set.any">Any time</h3>
         <fieldset class="levels" id="graphics" style="--n: 4"><legend data-t="set.graphics">Graphics</legend></fieldset>
@@ -158,7 +162,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
         <fieldset class="levels" id="language"><legend data-t="set.language">Language</legend></fieldset>
         <label class="check"><input type="checkbox" id="ahead"><span><span data-t="set.ahead">Harder versions at once</span><small data-t="set.aheadText">The songs of Round 1 open on Normal too. A version with a new technique opens once you have played the song that practises it.</small></span></label>
         <label class="check"><input type="checkbox" id="oneHand"><span><span data-t="set.one">Play with one hand</span><small data-t="set.oneText">Never two blossoms at once. A long press pushes the string (押), and the note rises. One press plays a harmonic.</small></span></label>
-        <label class="check"><input type="checkbox" id="tuneFirst"><span><span data-t="set.tune">Tune by hand before a song</span><small id="tuneText" data-t="set.tuneText">The auto tuner from the store can do it for you.</small></span></label>
+        <label class="check"><input type="checkbox" id="tuneFirst"><span><span data-t="set.tune">Tune by hand before a song</span><small id="tuneText" data-t="set.tuneText">The auto tuner can do it for you. You find it in “Your koto”.</small></span></label>
         <label class="check"><input type="checkbox" id="tuneEyes"><span><span data-t="set.eyes">Tune with blossoms</span><small data-t="set.eyesText">The tuner always shows its blossoms and arrow. For playing without sound, or when hearing is hard.</small></span></label>
         <label class="check"><input type="checkbox" id="mishaps"><span><span data-t="set.mishaps">Mishaps</span><small data-t="set.mishapsText">A bridge can fall over while you tune, a pick can fly off after a song played very well, and once you have played 100 songs, strings can break.</small></span></label>
         <label class="check"><input type="checkbox" id="perfectDemo"><span><span data-t="set.demo">Perfect-score demo</span><small data-t="set.demoText">“Listen first” then shows points and effects, as if nobody could miss. Nothing is saved.</small></span></label>
@@ -183,16 +187,6 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
         <li><span data-t="home.step3">Open <b>Koto</b> from your Home Screen.</span></li>
       </ol>
       <div class="go"><button type="button" class="main" id="playHere" data-t="home.here">Play here</button><button type="button" id="toHomeBack" data-t="home.back">Back</button></div>
-    </dialog>
-    <dialog class="toHome store" id="store" aria-labelledby="storeTitle">
-      <h2 id="storeTitle" data-t="store.title">Store</h2>
-      <p class="purse" id="purse" role="status"></p>
-      <p class="lead" data-t="store.lead">You earn petals by playing. Your songs keep theirs when you spend them here.</p>
-      <div id="goods"></div>
-      <h3 data-t="store.skins">Skins for your koto</h3>
-      <p class="lead" data-t="store.skinsText">Choose one to try it on. You pay only if you keep it.</p>
-      <div id="skins"></div>
-      <div class="go"><button type="button" id="storeDone" data-t="store.done">Done</button></div>
     </dialog>
     <div class="menu box" id="done" hidden>
       <div class="head"><h2 id="result"></h2><p class="lead" id="verdict"></p></div><div class="tally" id="score"></div><p class="keys" id="petalLine"></p><div class="days" id="days" role="img" hidden></div><div class="looks" id="looks" role="group" aria-labelledby="looksText" hidden><p id="looksText"></p><div id="looksRow"></div></div><p class="keys" id="doneOthers" hidden></p>
