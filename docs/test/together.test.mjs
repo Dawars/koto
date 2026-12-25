@@ -266,6 +266,8 @@ for (const [place, what, all, under] of [['budapest', 'the Chain Bridge', 'LAMPS
 
 // ---- the stage in three dimensions: one camera for the scene and for every koto ----
 // ---- the view from the audience ---- the players behind their kotos, all in the picture, and nobody behind somebody else
+// ---- the notes on the strings ----
+{ const T = await import('../together-stages.js'), { SCENES, STILL } = await import('../looks.js'), off = C.SETTINGS.filter(s => { const d = T.dressing(s, 0, 'test'), n = SCENES[d.scene], own = SCENES[s] ?? SCENES.sakura; return n.note !== own.note || n.plain !== own.plain || STILL.has(d.scene) !== STILL.has(s); }); ok(!off.length && SCENES.alps.note !== SCENES.sakura.note && STILL.has('alps'), `the notes on the big screen have the shape of the setting, as on a phone ${off}`); }
 // ---- who sounds ----
 { const id = 'furusato-duo', full = p => C.allNotes(id, p).notes, easy = C.chartOf(id, 0, { level: 'easy' }, 1), here = () => false, gone = t => t > 10, P = (o = {}) => ({ seated: true, on: true, away: false, koto: 0, loud: 'normal', ...o });
   ok(C.screenPlays(id, 0, [{ chart: easy, away: here, own: true }]).length === 0 && C.screenPlays(id, 1, []).length === full(1).length, 'a phone plays its whole part, also what is too hard on Easy, and the big screen the koto that nobody has'); const late = C.screenPlays(id, 0, [{ chart: easy, away: gone, own: true }]); ok(late.length && late.length === full(0).filter(n => n.t > 10).length, 'when a phone is gone, the big screen plays all of its part from there on'); ok(C.screenPlays(id, 0, [{ chart: easy, away: gone, own: true }, { chart: easy, away: here, own: true }]).length === 0, 'unless somebody else is on that koto');
