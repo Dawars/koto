@@ -323,8 +323,8 @@ export function partner({ st, sound, loud, touch = false }) {
   const alone = m => { call++; band?.post(m); };
   sound.later = m => {
     later(m); if (!sound.ctx || sound.silent) return;
-    if (m.type === 'stop' || m.type === 'silence') alone(m); else if (m.type === 'volume') band?.post({ ...m, value: m.value * QUIET }); else if (m.type === 'song') { const c = st.game?.c; if (c?.band?.length && !st.lesson && (st.mode === 'play' || st.mode === 'menu')) join(c, st.from, st.mode === 'menu' ? TUNE[c.id][1] : Infinity, m.at0); else alone({ type: 'stop' }); }
-    if (m.type === 'stop' || m.type === 'silence') { turn++; post(m); } else if (m.type === 'volume') post({ ...m, value: m.value * QUIET });
+    if (m.type === 'stop' || m.type === 'silence') alone(m); else if (m.type === 'volume') band?.post({ ...m, value: st.silent ? 0 : m.value * QUIET }); else if (m.type === 'song') { const c = st.game?.c; if (c?.band?.length && !st.lesson && (st.mode === 'play' || st.mode === 'menu')) join(c, st.from, st.mode === 'menu' ? TUNE[c.id][1] : Infinity, m.at0); else alone({ type: 'stop' }); }
+    if (m.type === 'stop' || m.type === 'silence') { turn++; post(m); } else if (m.type === 'volume') post({ ...m, value: st.silent ? 0 : m.value * QUIET });
     else if (m.type === 'song') { const c = st.game?.c, on = c?.second && !st.lesson && (st.mode === 'play' || st.mode === 'menu'); if (on) start(c, st.from, st.mode === 'menu' ? TUNE[c.id][1] : Infinity, m.at0); else { turn++; post({ type: 'stop' }); two?.apart(false); } }
   };
   // More notes for the second koto while it plays, as [note, ...] of the song on the strings of c.second: the teacher helps (round.js). warm: gets it ready before it is needed, so that its first note is not late.
