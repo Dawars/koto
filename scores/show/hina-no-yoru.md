@@ -64,3 +64,6 @@ In the first version koto 2 was the clock and a drum for most of the piece, the 
 - B B F♯ B · C: a rattle drum, a rhythm without a tune.
 - Three second tunes: one jumped to and fro in sixths, one had the gait of *Kimi o nosete*, one was only long and plain.
 - A first form in which every verse went back a step before climbing on: the climb is the piece, so each step comes once.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). Down the corridor the plucks go further in, and they get clearer as the dolls climb. On tiptoe the answers grow over the last two steps. The place at 0:17 stays free of the bass.

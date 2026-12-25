@@ -13,7 +13,14 @@ export const about = {
     water: ['On the water', 'One last leaf, let go by both together. It swings down from koto to koto on its dark side, turns, comes down once more from the top on its bright side, and both land it.'],
   },
 };
-export default function ({ piece, bend, strings, bars, rests, up, flute }) {
+export default function ({ piece: build, phrased, bend, strings, bars, rests, up, flute }) {
+  // two fingers that a phone can hold, and how the lines are shaped (phrased in ../../docs/shows.js); the values are Codex's
+  const piece = score => phrased(build(score), {
+    grips: [{ '7/5': 10, '11/9': 4, '7/6': 1, '12/10': 5, '13/13': 8 }, { '4/2': 8, '3/1': 7 }],
+    sway: [3.95, 15], breath: [195, 21],
+    arcs: { leaf: [.3, .8, .2, -.6, .4, 1.1, -1.2], 'after leaf': [-.6, .6, 1, .15, -.6, .9, .1, 1.25, -.9], cloth: [.5, -.2, .9, -.4, 1.2, -1.1], gust: [-.2, 1.8, .1], float: [.5, -.4, .6, -.7, .35, -.8, -1.4], 'all the leaves': [0, .5, 1, .35, 1.2, .8, 1.5, .2], water: [.2, -.6, -1, -1.4, -2.3] },
+    trim: { shakuhachi: 1.4 }, shape: (part, k, beat, along) => part === 'float' || part === 'leaf' ? (k ? -.65 : .25) : 0, quicker: part => part === 'gust' ? .85 : 0,
+  });
   // Koto 1 lies higher: the whole leaf above, and its low octave for the evening. Koto 2 has its leaf where the left hand can press, A flat and A side by side, D F G for the bass, and above them A C D G, so that in the big fall the two can take turns note by note
   const ONE = strings('D#3 G3 G#3 C4 D4 D#4 G4 A4 C5 D5 D#5 G5 A5'), TWO = strings('D3 F3 G3 G#3 A3 C4 D4 D#4 G4 A4 C5 D5 G5');
 
@@ -40,14 +47,14 @@ export default function ({ piece, bend, strings, bars, rests, up, flute }) {
         two: [bars(LOW('G3'), 'G#3w!+n:F3 3', LOW('F3').replace(/C4t2 .5$/, 'D4 .5'), 'C4 .5,A3 .5,G3 .5,D3! 1.5', 'G3- 1,D4- 1,G4- .5,f:D4_ .5', 'G#3- .5,f:C4_ .5,D#4- 1,C4- 1', low(FALLS, 'F3'), 'G3 1,f:D4_ 1,D3- 1', 'G3- 2,n:D4_ .5,f:C4_ .5'), bars('r 3', small('D#4', 'C4', 'G#3'), rests(7, 3))],
         band: ['r .5,D5_ 2.5|-C5_ 3|=C5_ 3|-A4_ 1.5,r .5,D5^_ 1|=D5 3|r 3|r 3|r 3|r 3'] },
       // The second tune, A C D, C A G, A D C: koto 2 low, koto 1 high, koto 2 low; each line ends on a sigh of the left hand. The last line is one note, struck by both in turn, quicker and quicker. After each line the other one's fan, two taps. The F of the shakuhachi is the light: neither tune has it
-      { name: 'light', bpm: 82, mark: 'mf', lead: '2 2 1 1 2 2 12 12',
+      { name: 'light', place: ['.85 .85 .1 .2 .85 .85 .2 .4', '.1 .2 .85 .85 .1 .2 .2 .4'], bpm: 82, mark: 'mf', lead: '2 2 1 1 2 2 12 12',
         one: [bars('r 1,D5- .5,C5- .5,A4- 1', 'G4+n:G5 1,G4 1,n:G5_ .25,f:D#5_ .25,n:D5_ .5', 'C5w!+n:C4 2,A4! 1', 'G4^1~@1!+n:D#4 3 2.3', 'r 1,G5- .5,D5- .5,A4- 1', 'G4+n:D#5 1,G4 1,n:A4_ .5,f:C5_ .5', 'D5t1+n:G4 2,D5 1', 'D5 .5,D5 .5,>13-7 1.5,r .5'), bars(rests(3, 3), 'r 2,f:G3_ 1', rests(4, 3))],
         two: [bars('A3w!+n:F3 2,C4 1', 'D4^1~@1!+n:G3 3 2.3', 'F3- 1,D#4- .5,D4- .5,C4- 1', 'C5+n:C4 1,C5 1,n:D#4_ .25,f:D4_ .25,n:C4_ .5', 'A3w!+n:F3 2,D4 1', 'C4^2~@1! 3 2.3', 'G3- 1,D5 1.5,D5 .5', 'r .25,n:D5 .5,f:D5 .25,G4+n:G3 1,G4 1'), bars('r 3', 'r 2,f:D3_ 1', rests(3, 3), 'r 2,f:F3_ 1', rests(2, 3))],
         band: ['F5_ 3|=F5_ 2,r 1|F4_ 3|r 3|F5_ 3|=F5_ 2,r 1|G4_< 3|=G4_ 1,r 2'] },
       // Evening: the leaf low and dark. Whoever does not have it beats cloth with the bare finger, always on the first beat; the other strokes and the strings change, and the quick stroke before a strong one is the way back. No wind
-      { name: 'cloth', bpm: 82, mark: 'p', lead: '2 2 1 1 2 1',
+      { name: 'cloth', place: ['1 .95 .3 .45 1 .3', '.3 .45 1 .95 .3 1'], bpm: 82, mark: 'p', lead: '2 2 1 1 2 1',
         one: ['C5p- 1.25,f:C5p- .25,C5p- 1.5|C5p- .75,f:D#5p- .25,D#5p- .75,f:C5p- .25,C5p- 1|n:D#3_ .5,C4 .5,D#4+n:G3 1,D4t1 .5,C4 .5|r .5,G#3 1,C4 .5,D4w 1|C5p- 1.25,f:D5p- .25,D5p- 1,n:C5p_ .5|r .5,G4 .5,C5w 2', bars(rests(5, 3), 'r 2,n:D#4_ .5,f:G4_ .5')],
-        two: [bars(LOW('G3'), 'n:F3_ .5,G#3w 2.5', 'G4p- 1.25,f:G4p- .25,G4p- 1.5', 'G4p-+n:D3 .75,f:C5p- .25,C5p- 2', 'n:G3_ .5,D4 .5,G4w 2', 'G#3- 3'), bars(rests(5, 3), 'n:*G#3+D#4 3')], band: [rests(6, 3)] },
+        two: [bars(LOW('G3'), 'n:F3_ .5,G#3w 2.5', 'G4p- 1.25,f:G4p- .25,G4p- 1.5', 'G4p-+n:D3 .75,f:C5p- .25,C5p- 2', 'n:G3_ .5,D4 .5,G4w 2', 'G#3- 3'), bars(rests(5, 3), 'n:*D#4 3')], band: [rests(6, 3)] },
       // One rising line, thrown to and fro: three notes each, two, one, and a sweep from each. Whoever does not have it strikes the ground note, and on Hard scrapes the wind on the strings beside it
       { name: 'gust', bpm: 82, mark: 'mf', lead: '2/1 12 2/1',
         one: ['G3- .5,~G#3 1 2,A4 .5,G4 .5,C5 .5|D4- .5,~G#3 .5 1,C5 .5,D#5+n:G4 .5,r .5,G5+n:D5 .5|r 1.5,>4-12 1.5', 'r 1.75,f:D#4_ .25,r .25,f:C5_ .25,r .25,f:G4_ .25|r 1.25,f:D#5_ .25,r .25,f:C5_ .25,r 1|r 3'],
@@ -64,7 +71,7 @@ export default function ({ piece, bend, strings, bars, rests, up, flute }) {
         band: ['F5_ 3|=F5_ 2.5,r .5|G5_ 3|=G5_ 2.5,r .5|A5_ 3|=A5_ 3|=A5_ 2.5,r .5|r 3'] },
       // The leaf once more, both together. Koto 1 lands on A and lets it sink to the dark side for a moment; then it swings down, two notes from koto 2, two from koto 1, and koto 2 lands on A flat and presses it up to A. The highest A answers, and the leaf swings down once more, now without a dark note, and both land on G
       { name: 'water', bpm: 82, mark: 'mf', lead: '12 12 2 12 12', place: [null, '1 1 1 1 0'],
-        one: [bars(LEAF, 'A4v1+n:D4 2,D4 .5,C4 .5', 'r 2,C5- 1', 'A5 2,C5 .5,A4 .5', 'G3/D4/G4! 3')], two: [bars(low(LEAF, 'G3'), 'n:F3_ 1,G4 .5,D#4 1.5', 'A3 1,G#3^1@1!+n:F3 2 2.9', 'r 1,G5 .5,D5 .5,r 1', 'G3!+n:D3+f:D4 3')], band: ['G4_ 2.5,r .5|F4_ 2.5,r .5|r 3|r 3|G4w_> 3'] },
+        one: [bars(LEAF, 'A4v1+n:D4 2,D4 .5,C4 .5', 'r 2,C5- 1', 'A5 2,C5 .5,A4 .5', 'G3/D4/G4! 3')], two: [bars(low(LEAF, 'G3'), 'n:F3_ 1,G4 .5,D#4 1.5', 'A3 1,G#3^1@1!+n:F3 2 2.9', 'r 1,G5 .5,D5 .5,r 1', 'G3!+n:D3 3')], band: ['G4_ 2.5,r .5|F4_ 2.5,r .5|r 3|r 3|G4w_> 3'] },
     ],
   });
   // Three things the notation has no sign for. Tremolos and scrapes lie under the tune. The A flat on which koto 2 lands is its weakest string, so it is plucked harder. And the shakuhachi does not know the marks of the kotos: it is told how strongly to blow, so that it stays about ten decibels behind them everywhere (its low tones need more breath than the high ones, and where few play it blows less)

@@ -55,3 +55,6 @@ Koto 1 has a tune for 69 % of the time, koto 2 for 60 %. Plucks on Easy: 135 and
 - Three shells that all burst on the same B, and a second tune that only went down.
 - The second tune as long, short, long: the rhythm of a well-known lullaby.
 - Runs of neighbouring strings in the series: they met Tobi-ishi; now they are links of the second tune.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The two makers trade sharp calls and round answers. The shakuhachi lets go before koto 2 takes its second long note. The late scrapes fall on even beats, and tremolos on two strings lie on one.

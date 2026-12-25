@@ -48,3 +48,6 @@ Thrown away:
 - In the second version: the water of the first try as quick slides of koto 2 (nothing to hum), and the tune over the edge with an echo of the other koto half a beat later (it would have sounded like two players who are not together).
 
 Written from nothing; no song, score or recording was opened. `alike.mjs` finds no more than seven notes in a row with the same steps as in another piece on this computer, and no more than five in the same rhythm. The clapping rhythms are common property.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). Koto 2 keeps its high line, but its two lowest notes lie an octave higher, within reach. Every climb pushes more strongly into its summit: the first leaves room, the second leans forward, the third goes to and fro between the two. The pool is nearly still. In the wind the two hands move along the strings in opposite directions.

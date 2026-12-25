@@ -65,3 +65,6 @@ A second opinion found two things more, and both are in now. In the hush the bas
 | Low E, B, high E, C B, F | A fanfare. So the ground under the hook is always softer than the hook |
 | B E C B, F | Stops after the sentence and not in the middle, so nothing hangs in the silence |
 | For the long line: two sighs, the second a fourth below the first | A well-known Russian romance |
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The place of the pluck follows each sentence, and each sentence lifts and settles. At the camellia the answer begins with a clearer stroke. On Hard koto 1 has a few answers of two strings more; the silences stay empty.

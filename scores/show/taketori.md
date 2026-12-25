@@ -55,3 +55,6 @@ Under the tunes there are bare fifths and nearly no thirds, so that it does not 
 | A G A D · B♭ A E♭ D | A cradle song like many |
 
 Lines that were changed because they came too close to something: F E F D (the *Dies irae*), F E D before B♭ G A D (*Kōjō no Tsuki*), D E D B♭ A (*Sakura*).
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The tune gains strength with every reply. In the farewell one hand goes further in along the strings while the other comes back towards the end bridge, and one koto fades while the other grows.

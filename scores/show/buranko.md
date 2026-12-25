@@ -80,3 +80,6 @@ Also: a closing line that walked down the scale (too close to Kōjō no Tsuki), 
 
 ## Still open
 Whether seven against six is heard as two swings or as a muddle. Measured it is clean: while koto 1 calls, the creak lies an octave below, six to nine decibels softer in the first four bars and two to four in the next four. Nobody has listened yet.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The accompaniment keeps clear of the finger that has the tune when the swings fall into step. Each swing has a gentle swell. Both hands come towards the end bridge together, and for the last glimmer they go far in.

@@ -51,3 +51,6 @@ The big beat grows from 88 to 104 at the meeting and slows to about 55 at the en
 | D B, 2 9 | Only a shout. It became the end of the hook, and the opening |
 | B A B D B A G, 2 1 2 1 2 1 3 | Skips like a jig |
 | A A D D B, 3 3 2 2 2 | The rhythm belongs to a song from a musical |
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The two get equally bright until they meet. Under the first notes of the sky koto 2 has a D nearby in place of its lowest string. The shakuhachi leaves the last word of every exchange to a koto.

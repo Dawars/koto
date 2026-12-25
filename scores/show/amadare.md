@@ -91,3 +91,6 @@ In the first version the shakuhachi sang the whole second tune, and koto 2 mostl
 | Tremolos all through the downpour | They sounded like one held chord. Now there are three gusts, and holes between them |
 
 A script compared both kotos with the 52 other pieces here: in no part are more than 5 notes in a row alike in steps and rhythm.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). Fewer tremolos overlap, and when the sun comes the bass lies nearer to the upper notes. The clear sound changes hands every two bars. Around the single drop the shakuhachi lets go earlier, so that the next stroke stands alone.

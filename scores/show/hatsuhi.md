@@ -54,3 +54,6 @@ The second tune (kites) is the opposite. The first leaps up and steps down, shor
 | D, E, F♯, A, one note for each hit | The beginning of too many songs. The idea stayed: one more each time |
 
 The first close, E D B A D D, was dropped because many tunes end that way. Every note was written here from nothing.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The bass at the beginning is softer. In the fourth bar of the game the shamisen leaves the floor to the kotos, who throw to each other in crisp half bars before the long lines of the kites. The fifths get clearer as they climb, and the bow at the end is softer.

@@ -20,7 +20,14 @@ export const about = {
     places: ['In their places', 'The first step again, all in perfect order: the late landing is exactly on the beat, as if nothing had happened. A long bow, and the clock goes on, high and low.'],
   },
 };
-export default function ({ piece, bend, strings, flute, sangen, bass, bars, times, rests }) {
+export default function ({ piece: build, phrased, bend, strings, flute, sangen, bass, bars, times, rests }) {
+  // two fingers that a phone can hold, and how the lines are shaped (phrased in ../../docs/shows.js); the values are Codex's
+  const piece = score => phrased(build(score), {
+    grips: [{ '1/2': 7, '8/6': 11, '9/9': 4, '13/12': 7, '11/9': 4 }, { '10/9': 4, '8/7': 2, '6/6': 11 }],
+    sway: [4.5, 15], breath: [175, 26],
+    arcs: { lamps: [-1, 1, -1], company: [.5, -.4, 1.1, -.4, .8, -.4, 1.6, -.6], corridor: [-1, .3, 1, -1.7], tiptoe: [-1, 1.2], up: [0, 1.5], top: [0, .4, 1, .1, 1.5, 0, .7, 1.7, 1, -.8], places: [.6, -.3, -1.3, -1.9, -2.6] },
+    under: { 'fans 4': -1.6, 'top 2': -1, 'top 8': -1 }, shape: (part, k, beat, along) => part === 'tiptoe' ? (along-.5) * 1.7 : 0,
+  });
   // Nearly the same strings, because both climb. Koto 1 has the D of the top step, koto 2 a low G for the voice of the emperor
   const ONE = strings('E3 B3 C4 E4 F#4 G4 B4 C5 E5 F#5 G5 B5 D6'), TWO = strings('E3 G3 B3 C4 E4 F#4 G4 B4 C5 E5 F#5 G5 B5'), one = step => step + 2, two = step => step + 3;      // the string on which a step begins, on each koto
   const hop = (s, on = '') => `s${s} 1,s${s + 3} .5,n:s${s + 2} .5,r .5,s${s + 4}${on} .5,r 1`, bow = (s, on = '') => `s${s + 3} 1,s${s + 3}${on} 1,r .5,n:s${s + 2} .5,s${s + 1} 1`;      // on: what the left hand does on the landing, and on the second step
@@ -48,13 +55,13 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
         two: bars('E3- 1,G3- .5,n:C4- .5,r .5,f:G3_ .5,E4- 1', 'G4- 1,E4- 1,>1-13 1.5,r .5', 'E3/B3/F#4w 2,E4 .5,n:F#4 .5,B3 1', 'G3! 4', 'E3- 1,G3- .5,n:B3- .5,r .5,f:G3_ .5,C4- 1', 'B3- 1,E4- 1,>13-1 1.5,r .5', 'E3/G3/C4w! 2,B3! .5,n:C4 .5,F#4t1! 1', 'E4^2~@.25! 1.5,r 2.5'),
         band: [bars('r 3,E5^_ 1', '=E5w_> 3,r 1', 'r 1,A4^_ 3', '-B4w_> 3,r 1', 'r 2,E5^_ 2', '=E5w_> 3,r 1', 'r 2.5,A4^_ 1.5', '-G4w> 3,r 1'), bars('r 1,E4x 1,r 1,E4x 1', 'r 1,E4x_ 1,r 1,E4x 1', 'r 1,E4x 1,r 1,B3x 1', 'r 1,E4x_ 1,r 1,E4x 1', 'r 1,E4x 1,r 1,E4x 1', 'r 1,E4x_ 1,r 1,E4x 1', 'r 1,E4x 1,r 1,B3x 1', 'r 1,E4x 1,r 2'), 'C3_ 4|B2p 4|A2 4|G2 4|E2 4|D2 4|A2 2,B2p 2|E2 4'] },
       // Step five stops in the air; tick, the small drum is late, tock. Then even the clock holds its breath. Whoever walks there has the tune in their feet, straight, one step to a beat; one floorboard creaks. The leg in the air trembles. The steps go, the clock goes on
-      { name: 'corridor', bpm: 104, lead: '1 2 2 1', one: ['B4 1,F#5 .5,n:E5 .5,r 2|r 4|E5- 4|G4v1 2,E4w 2', 'r 4|r 4|n:*E5 3.5,r .5|r 4'], two: 'G3- 2,E5\' 1,B4p 1|E3 1,B3 1,G3 1,C4^2~@.2 1|B3 1,B3 1,G3 1,E3 1|E5\' 1,B4p 1,E5\' 1,B4p 1',
+      { name: 'corridor', place: ['0>.7 1.1 1.1 .65>.15', '.75 .25 .45 .9'], bpm: 104, lead: '1 2 2 1', one: ['B4 1,F#5 .5,n:E5 .5,r 2|r 4|E5- 4|G4v1 2,E4w 2', 'r 4|r 4|n:*E5 3.5,r .5|r 4'], two: 'G3- 2,E5\' 1,B4p 1|E3 1,B3 1,G3 1,C4^2~@.2 1|B3 1,B3 1,G3 1,E3 1|E5\' 1,B4p 1,E5\' 1,B4p 1',
         band: [rests(4, 4), 'r 2.5,E4x_ .5,r 1|r 4|r 4|r 4', rests(4, 4)] },
-      { name: 'tiptoe', bpm: 104, mark: 'p', lead: '12 12', one: 'B4p 1,F#5p .5,n:E5p .5,r .5,G5p .5,r 1|F#5p 1,F#5pt1 1,r .5,n:E5p .5,C5p 1', two: 'r 1,B3p 1,F#4p .5,n:E4p .5,r .5,G4p .5|r 1,F#4p 1,F#4pt1 1,r .5,n:E4p .5', band: [rests(2, 4), rests(2, 4), rests(2, 4)] },
+      { name: 'tiptoe', place: ['1.1>.75 .75>.4', '1.1>.75 .75>.4'], bpm: 104, mark: 'p', lead: '12 12', one: 'B4p 1,F#5p .5,n:E5p .5,r .5,G5p .5,r 1|F#5p 1,F#5pt1 1,r .5,n:E5p .5,C5p 1', two: 'r 1,B3p 1,F#4p .5,n:E4p .5,r .5,G4p .5|r 1,F#4p 1,F#4pt1 1,r .5,n:E4p .5', band: [rests(2, 4), rests(2, 4), rests(2, 4)] },
       { name: 'up', bpm: 104, mark: 'mf', lead: '2 2', one: `E4- 1,r .5,f:B3_ .5,${PON}- 1,G4- .5,n:F#4- .5|E4t1- 1,r 1,>1-12 2`, two: bars(HOP(two(6)).replace(/^s9/, 'C5+n:C4'), BOW(two(6), '', '+f:G4')),
         band: ['r 2,B4_ 2|=B4_< 2,r 2', 'r .5,E4xu .5,E4x 1,r 1,B3x .5,B3xu .5|B3x .5,B3xu .5,B3x .5,B3xu .5,r 2', 'A2_ 2,G2_ 2|B2p 2,r 2'] },
       // Step seven, in octaves. Then she sings and he hops, steps one and three; then he sings, low, and she hops above him, steps five and seven: one tune sinks while the other climbs. The turn of the head in the second phrase goes up a third now, so that both fit
-      { name: 'top', bpm: 104, mark: 'ff', lead: '12 12 12 12 12 12 2 2 2 2',
+      { name: 'top', place: ['.4 .35 .3 .2 .1 0 .75', '.4 .35 .3 .2 .1 0 .15'], bpm: 104, mark: 'ff', lead: '12 12 12 12 12 12 2 2 2 2',
         one: bars('E4/B4/E5! .5,f:F#5_ .25,f:G5_ .25,B5!+n:B4 .5,n:G5 .5,r .5,D6!+n:B5 .5,r 1', 'B5+n:B4 1,B5+f:B4 .5,f:B5- .5,r .5,n:G5 .5,F#5t1 1', 'G5!+f:E5 2,F#5 .5,n:G5 .5,D6!+f:B5 1', 'B5!+n:B4 2,G5 .5,n:B5 .5,G5+f:B4 1', 'F#5w! 2,E5 .5,n:G5 .5,B5!+n:B4 1', 'G5! 1,f:E5_ .5,f:C5_ .5,>1-12 1.5,r .5', HOP(one(5)), BOW(one(5), 't2', '+f:B4'), HOP(one(7)), BOW(one(7), '', '+f:B4')),
         two: [bars('E4!+f:E3 .5,f:F#4_ .25,f:G4_ .25,B4 .5,n:G4 .5,r .5,B4!+n:G4 .5,r 1', 'B4 1,B4t1 .5,f:B4- .5,r .5,n:G4 .5,F#4 1', HOP(two(1), 't1'), BOW(two(1), 't2'), HOP(two(3), 't1'), BOW(two(3), 't2'), 'E3/B3/E4w! 2,C4! .5,n:E4 .5,G4t1!+n:G3 1', 'F#4! 4', 'E3/G3/C4w!+n:C5 2,B3!+n:B4 .5,n:C4 .5,F#4t1!+n:F#5 1', 'E4!+n:E3 1,f:B3_ .5,f:E4_ .5,>1-13 1.5,r .5'), bars(rests(7, 4), 'n:*F#4 3,f:E4_ .5,f:G4_ .5', rests(2, 4))],
         band: [bars('B4 4', '=B4> 2,-A4 1.5,r .5', 'E5 4', '=E5> 3,r 1', 'D5> 4', '-C5 2,r 2', 'B4 2,-A4 2', '=A4 3,r 1', 'A4 2,-B4 2', '-E5 2.5,r 1.5'),

@@ -64,3 +64,6 @@ The user heard stumbles at 0:13, 0:19 and 0:31. They were the bells of the herd:
 - **The dance between the songs, faster each time** (3:19): too long, and the change from slow to fast comes three times, so it is no event.
 - **Without *Csitári*** (2:36): its last minute brings nothing new.
 - **Kept: the bridge.** The lament and the dance are the two pillars, the stars hang between them, and the fourth song needs no time of its own.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The low answers stay within reach of a second finger. The two banks answer each other clear and round. The lamps get brighter in waves, and the last one dies away before koto 1 takes the same A. The last claps of the shamisen are softer.

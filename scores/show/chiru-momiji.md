@@ -59,3 +59,6 @@ In 3/4, beginning after the beat unless it says otherwise. A dash is a held note
 | D– C– A G between the beats | A walk down the scale |
 
 An opening of two bare lifts went out as well, because Akatombo begins like that.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). Whoever catches a leaf plucks more lightly than whoever let it go. The gust rises quickly, and the long notes sway slowly and only a little.

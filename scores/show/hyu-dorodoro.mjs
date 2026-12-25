@@ -16,7 +16,14 @@ export const about = {
     bow: ['One last turn', 'Lower and slower, as if they sank into the ground, and the last three steps together. The bell, and all lie down. A child waves once more, and between the two notes of its wave one bone knocks.'],
   },
 };
-export default function ({ piece, bend, strings, flute, sangen, bass, bars, times, rests, up }) {
+export default function ({ piece: build, phrased, bend, strings, flute, sangen, bass, bars, times, rests, up }) {
+  // two fingers that a phone can hold, and how the lines are shaped (phrased in ../../docs/shows.js); the values are Codex's
+  const piece = score => phrased(build(score), {
+    grips: [{ '1/2': 7, '5/3': 8, '4/2': 7, '9/7': 2, '6/4': 1, '10/8': 3, '11/9': 4, '12/11': 6, '3/1': 9, '2/1': 9, '8/6': 11 }, { '1/2': 7, '2/1': 9, '4/2': 7, '6/4': 1, '5/3': 8, '11/9': 4, '12/11': 6, '7/6': 11 }],
+    sway: [4.9, 19], breath: [175, 35],
+    arcs: { mist: [0, .4, -.5, .3, 0, -.4, .7, 0, 1.5, .6, 1.1, 1.6], partners: [0, .7, -.3, 1, .1, .7, -.3, 1.1, -.2, 1.35], moon: [0, .6, 1, -.5, 0, .6, 1, -.5, .3, 1, .3, 1.1, .6, 1.2, .7, -.7], bow: [.1, .8, .1, -.6, .3, -.6, -1.1, -.3, -1.5, -2] },
+    under: { 'mist 9': -2.8, 'partners 10': -1 }, solo: { 'partners 10': 1 }, trim: { shamisen: 1.15 }, balance: { shakuhachi: { 'moon 4': -1.3 }, shamisen: { 'partners 3': -1, 'partners 10': -1.2, 'everybody 1': -1, 'everybody 10': -1 } },
+  });
   const BOTH = strings('D3 A3 A#3 D4 D#4 F#4 A4 A#4 D5 D#5 F#5 A5 A#5');      // the same for both kotos, so that they can change places at any moment. G is missing: the bass stands on it, and at the end of "moon" both press a string up to it
   const DEEP = strings('D2 D2 D#2 F#2 G2 A2 A#2 D3 D#3 F#3 G3 A3 A#3 D4 D#4 F#4 A4');      // two strings on D2: the first is the temple bell and may ring, the second is the drum
   // ---- the tune ---- the steps: plain, opened by a rolled chord, with a laugh in it, light, broad, an octave lower; then the same figure looks out of another window, from A and from B flat; and the way home
@@ -33,17 +40,17 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
   const ROLL = [null, ['p_', 'p_'], ['p', 'p_'], ['p!', 'p'], ['_', 'p!'], ['', '_'], ['!', '']], beat = (k, one) => k ? [0, 1, 1, 1].map(i => `s${k < 0 ? 3 : 2}${ROLL[Math.min(6, Math.abs(k) + (one && !i ? 1 : 0))][i]} .25`).join(',') : 'r 1', roll = (...n) => n.map((k, i) => beat(k, !i)).join(','), bell = (...n) => `D2_ 1,${n.map(k => beat(k)).join(',')}`;
   const heart = (x = 'D2') => `${x}p! .5,${x}p .5,r 2`;
   const p = piece({
-    id: 'hyu-dorodoro', title: 'Hyū-dorodoro', scene: 'graves', both: true, even: true, expressed: true, strings: BOTH, second: BOTH, bar: 3, taste: [1, 0, 17.9], players: [flute(.85), sangen(1.55), bass(.145, DEEP)],
+    id: 'hyu-dorodoro', title: 'Hyū-dorodoro', scene: 'graves', both: true, even: true, expressed: true, strings: BOTH, second: BOTH, bar: 3, taste: [1, 0, 17.9], players: [flute(.85), sangen(1.43), bass(.135, DEEP)],
     sections: [
       // The hook three times as slow: three steps, a hole, a wail. First koto 1 steps and koto 2 wails, then the other way round. Whoever does not step rolls the drum and knocks, on two, on three, on both: that will be the waltz. Then "do" on the beat (koto 1) and "ro" after it (koto 2), and behind them the hyū of the shakuhachi
       { name: 'mist', bpm: 148, mark: 'mp', lead: '1 1 1 2 2 2 2 1 12 12 12 2', place: ['1 1 1 1 1 1 1 1 1 1 1 .3', '1 1 1 1 1 1 1 1 1 1 1 .3'],
-        one: [bars('D5w!+n:D4 3', 'r 2,A#4!+n:A#3 1', 'A4w!+n:A3 3', 'r 2,A#3p! 1', 'D3- 3', 'n:A4° 1,D4p! 1,r 1', 'r 1,D4p! 1,D4p! 1', 'r 1,D5^1!+n:D4 2', 'D3 1,D3 1,D3 1', 'D3! 1,D3! 1,D3! 1', 'r 1,D4p! 1,D4p! 1', 'r 1,D4p! 1,D4p! 1'),
-          bars(rests(4, 3), 'n:*A3+D3 3', rests(3, 3), times(2, 'r .5,f:D3_ .5,r .5,f:D3_ .5,r .5,f:D3_ .5'), rests(2, 3))],
+        one: [bars('D5w!+n:D4 3', 'r 2,A#4!+n:A#3 1', 'A4w!+n:A3 3', 'r 2,A#3p! 1', 'D3- 3', 'n:A4° 1,D4p! 1,r 1', 'r 1,D4p! 1,D4p! 1', 'r 1,D5^1!+n:D4 2', 'D3! 1,D3 1,D3 1', 'D3! 1,D3! 1,D3! 1', 'r 1,D4p! 1,D4p! 1', 'r 1,D4p! 1,D4p! 1'),
+          bars(rests(4, 3), 'n:*A3 3', rests(3, 3), times(2, 'r .5,f:D3_ .5,r .5,f:D3_ .5,r .5,f:D3_ .5'), rests(2, 3))],
         two: [bars('D3- 3', 'n:A3° 1,D4p! 1,r 1', 'r 2,D4p! 1', 'r 1,A4^1~!+n:D4 2', 'D4w!+n:D3 3', 'r 2,A#3!+n:A#4 1', 'A3!+n:D3 3', 'r 2,A#3p! 1', 'r .5,A3 1,A3 1,A3 .5', 'r .5,A#3! 1,A#3! 1,A#3! .5', 'r .5,A3! 1,A3! 1.5', '>1-13 2.5,r .5'),
-          bars('n:*A3+D3 3', rests(7, 3), times(2, 'f:D3_ .5,r .5,f:D3_ .5,r .5,f:D3_ .5,r .5'), 'f:D3_ 1,f:D3_ 2', 'r 3')],
+          bars('n:*A3 3', rests(7, 3), times(2, 'f:D3_ .5,r .5,f:D3_ .5,r .5,f:D3_ .5,r .5'), 'f:D3_ 1,f:D3_ 2', 'r 3')],
         band: [bars('r 3', 'r 1,D4^_ 2', '=D4_> 2.5,r .5', 'r 3', 'r 1,D5^_ 2', '=D5w_ 3', `=D5_ .875,${swoop('D5', -5, .25)},/A4_> .625,r .5`, 'r 3', 'r 3', `D5^_ .875,${swoop('D5', 7, .25)},/A5w_ .625`, '=A5_ 3', '-A5_< 2.5,r .5'),
           bars(rests(4, 3), 'r 2,D4x_ 1', rests(5, 3), bones('D4', 'D4', '_'), bones('D4')),
-          bars(bell(0, 1), roll(2, 3, 3), roll(3, 3, 3), roll(3, 2, 1), bell(1, 2), roll(2, 3, 3), roll(3, 3, 3), roll(3, 2, -2), bell(1, 2), roll(2, 3, 3), roll(4, 4, 4), roll(4, 4, 5))] },
+          bars(bell(0, 1), roll(2, 3, 3), roll(3, 3, 3), roll(3, 2, 1), bell(1, 2), roll(2, 3, 3), roll(3, 3, 3), roll(3, 2, -2), bell(0, 1), roll(2, 3, 3), roll(4, 4, 4), roll(4, 4, 5))] },
       // Steps in one koto, floating up in the other, and whoever has no tune knocks on two and three. After eight bars they change places. In the holes only the bass koto sounds, where the foot of the living would be; at the end of every eight bars the foot does land
       { name: 'waltz', bpm: 148, mark: 'mf', lead: '1 2 1 2 1 1 2 2 2 1 2 1 2 2 1 1', place: ['-1 0 -1 0 -1 -1 0 0 0 .5 0 .5 0 0 .5 .5', '0 .5 0 .5 0 0 .5 .5 -1 0 -1 0 -1 -1 0 0'],
         one: [bars(OPEN, knock('F#4', 'D#4', 'A#3'), FALL, knock('F#4', 'D4', 'A3'), 'D#5 1,D5 1,A#4 1', 'D5 1,A4^1~@.5! 2', knock('D5', 'D5', 'D4', 'A4'), 'r 1,F#5-+n:A4_ 1,D5-+n:F#4_ 1',
@@ -75,9 +82,9 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
         band: [bars('=A4_> 1,r 2', 'r 2,F#5_ 1', '=F#5w_> 3', 'r 3', 'r 2,D5^_ 1', '=D5w_> 2,r 1', 'r 1,F#5^_ 2', '=F#5_> 1,r 2', 'r 1,D4^_ 2', '=D4_> 2,r 1'),
           bars(bones('D4'), rattle('A3'), bones('D4'), rattle('A3'), bones('A#3'), rattle('D4'), bones('A#3'), bones('A3'), bones('A3'), bones('D4', 'D4', '_')), bars(low('D2 F#2 A2 D2 A#2_ A2 D#2 D2 D2'), 'D2x_ 2,r 1')] },
       // The second tune, short and long, sighs by half steps: four bars koto 1, four bars koto 2, two, two, one, one, and the end together. Whoever does not sing sighs back in the long notes. The shakuhachi, a second voice in slow notes, sighs from G down to F sharp; in the last bar both kotos press F sharp up to the G of the bass. One after the other the bones fall silent
-      { name: 'moon', bpm: 148, mark: 'mp', lead: '1 1 1 1 2 2 2 2 1 1 2 2 1 2 12 12',
+      { name: 'moon', place: ['.15 .25 .4 .55 .95 .95 .95 .95 .2 .3 .8 .8 .3 .8 .4 .35', '.95 .95 .95 .95 .15 .25 .4 .55 .8 .8 .2 .3 .8 .3 .4 .35'], bpm: 148, mark: 'mp', lead: '1 1 1 1 2 2 2 2 1 1 2 2 1 2 12 12',
         one: [bars('D#5 1,D5w+n:D4 2', 'A#4w!+n:F#4 3', 'A4t1 1.5,f:A#4 .5,D5 1', 'F#5!+n:F#4 3', 'r 1,A#3-+n:D3_ 1,D4- 1', 'r 1,D4- 1,F#4t1- 1', 'r 1,D#5- 1,D5t1- 1', 'r 1,F#5- 1,D5- 1',
-          'D#5+n:D#4 1,D5w+n:D4 2', 'A#4w!+n:F#4+f:A#3 3', 'D4- 1,F#4- 2', 'r 1,D#5- 1,A#4- 1', 'A5+n:A4 1,F#5+n:F#4 2', 'r 1,A#3- 1,D4- 1', 'A#4!+n:A#3 1,A4w!+n:A3 2', 'F#4^1@1! 3'),
+          'D#5+n:D#4 1,D5w+n:D4 2', 'A#4w!+n:F#4 3', 'D4- 1,F#4- 2', 'r 1,D#5- 1,A#4- 1', 'A5+n:A4 1,F#5+n:F#4 2', 'r 1,A#3- 1,D4- 1', 'A#4!+n:A#3 1,A4w!+n:A3 2', 'F#4^1@1! 3'),
           bars(rests(4, 3), 'r .5,f:D4_ .5,r 1.5,f:A#3_ .5', 'n:D3_ .5,f:F#4_ .5,r .5,f:A3_ .5,r .5,f:D4_ .5', 'n:A#3_ .5,f:F#4_ .5,r .5,f:A#4_ .5,r .5,f:F#4_ .5', 'n:D4_ .5,f:F#4_ .5,r .5,f:F#4_ .5,r .5,f:F#4_ .5',
             rests(2, 3), 'r .5,f:A3_ .5,r .5,f:D4_ .5,n:D4_ .5,f:A3_ .5', 'n:A#3_ .5,f:F#4_ .5,r .5,f:F#4_ .5,r .5,f:F#4_ .5', 'r 3', 'n:F#4_ .5,f:D4_ .5,r 1.5,f:A#3_ .5', rests(2, 3))],
         two: [bars('A#3- 3', 'r 1,D#4- 1,D4t1- 1', 'D4- 1,F#4- 2', 'r 1,A4- 1,F#4- 1', 'D#5+n:D#4 1,D5w+n:D4 2', 'A#4!+n:A#3 1,A4w!+n:A3 2', 'F#4w! 3', 'A4^1~!+n:D4 3',
@@ -92,13 +99,13 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
         two: 'r 3|A#3! 1,r 2|r 2,D5^2~@1! 1 4|~D3 1 1,r 2|D4! 1.5,f:A#3 .5,A3! 1|~D3 1 1,r 1.5,f:F#5_ .5|r .5,F#5 1,F#5 1,f:F#5 .5|A5 .5,f:F#5 .5,A5 .5,f:F#5 .5,A5! 1',
         band: [bars('=D5_> 1,r 2', rests(6, 3), 'r 1,F#5^_< 1.5,r .5'), bars(rests(3, 3), 'r 1.5,A#3x_ 1,A#3x_ .5', 'r 3', 'r 2,D4x_ 1', bones('D4', 'D4', '_'), bones('D4')), bars(times(3, heart()), heart('D#2'), heart(), heart(), roll(1, 2, 2), roll(3, 4, 5))] },
       // Eight bars koto 2 with the tune, koto 1 as the skeleton that throws the lady up. Then koto 1, and koto 2 follows a bar behind and an octave lower, so that its steps fall into the holes. Three calls, the middle one light; the third takes a run-up to the highest note, over E flat major for once. The way home in two voices, and both wave. When a string lets go of a floating note, the shakuhachi holds it on
-      { name: 'everybody', bpm: 148, mark: 'mf', lead: '12 12 12 12 2 2 2 2 1 12 12 12 12 12 1 2 2 12 12 1',
+      { name: 'everybody', place: ['-.15 0 -.15 0 .75 .75 .75 .75 .1 .1 .2 .2 .1 0 0 .75 .75 .25 .25 .1', '.35 .4 .35 .4 .15 .15 .15 .15 .75 .2 .2 .2 .1 .4>0 .15 0 .2 .25 .25 .8'], bpm: 148, mark: 'mf', lead: '12 12 12 12 2 2 2 2 1 12 12 12 12 12 1 2 2 12 12 1',
         one: [bars('r 1,A#3! 1,D4! 1', 'D#4! .5,f:F#4 .5,A#4 .5,f:D5 .5,F#5 1', 'r 1,A#3! 1,D4! 1', 'F#4! .5,f:A4 .5,D5 .5,f:F#5 .5,A5 1', 'F#4 2,D#4w 1', 'r 1,D4 2', 'A#3 2,A3 1', 'r 1,D4 .5,f:F#4 .5,A4t1 1',
           BROAD, HIGH, LIGHT, HIGHER, BROAD, '>1-13 2.5,r .5', 'A#5+n:A#4 1,n:*A#5 2', 'A#3 2,D#4 1', 'r 1,D4 2', HOME, 'D5w+n:D4 3', WAVE),
           bars(rests(4, 3), 'r 1,n:A#3p_ .5,f:A#3p_ .5,r 1', 'n:A3p_ .5,f:A3p_ .5,r 1,n:A3p_ .5,f:A3p_ .5', 'r 1,n:D4p_ .5,f:D4p_ .5,r 1', 'n:D3_ 1,r 2',
             'r 1,n:D4_ .5,f:F#4_ .5,r .5,f:D4_ .5', 'r 2,n:A4_ .5,f:D4_ .5', 'r 1,n:D4_ .5,f:F#4_ .5,r 1', 'r 2,n:F#4_ .5,f:D4_ .5', 'r 1,n:A3_ .5,f:F#4_ .5,r 1', 'r 3', 'r 3', 'r 1,n:A#3p_ .5,f:A#3p_ .5,r 1', 'n:A3p_ .5,f:A3p_ .5,r 1,n:D4p_ .5,f:D4p_ .5', rests(3, 3))],
         two: [bars('D4/F#4/D5!+n:D4 1.5,f:A#4 .5,A4t1+n:A3 1', GLIDE, 'D5!+n:D4 1.5,f:A#4 .5,A4+n:A3 1', HIGH, 'D#5+n:D#4 1,D5+n:D4 1,A#4+n:A#3 1', 'D5+n:D4 1,A4^1~@.5! 2', FROM_B, 'A4w!+n:A3 3',
-          BONES, LOW, 'r 1,F#4w 2', LOW, HIGH, 'A#3 .5,f:D4 .5,F#4 .5,f:A#4 .5,D5 .5,f:F#5 .5', 'D#4/A#4! 1,D#5 .5,f:A#4 .5,D#5 1', 'F#5+n:F#4 1,D#5+n:D#4 1,A#4+n:A#3 1', 'F#4 1,A4^1~@.5! 2', 'A#3 1.5,f:D4 .5,D#4 1', 'F#4 1,A5+n:A4 1,F#5+n:F#4 1', 'D4-+n:A3_ 3'),
+          BONES, LOW, 'r 1,F#4w 2', LOW, HIGH, 'A#3 .5,f:D4 .5,F#4 .5,f:A#4 .5,D5 1', 'A#4! 1,D#5 1,D#5 1', 'F#5+n:F#4 1,D#5+n:D#4 1,A#4+n:A#3 1', 'F#4 1,A4^1~@.5! 2', 'A#3 1.5,f:D4 .5,D#4 1', 'F#4 1,A5+n:A4 1,F#5+n:F#4 1', 'D4-+n:A3_ 3'),
           bars('r 3', 'r 2,n:A#3_ .5,f:F#4_ .5', 'r 3', 'r 2,n:D4_ .5,f:A4_ .5', 'r 3', 'r 2,n:D4_ .5,f:F#4_ .5', 'r 1,n:D4_ 1,r 1', 'r 1,n:D4_ .5,f:F#4_ .5,r 1', 'r 3', 'r 1,n:D3_ 1,r 1', 'r 2,n:D4_ .5,f:A4_ .5', 'r 1,n:D3_ 1,r 1', 'r 2,n:D4_ .5,f:A4_ .5', rests(7, 3))],
         band: [bars('F#5_ 3', '=F#5w_ 3', '=F#5_> 2,r 1', 'r 2,F#5_ 1', '=F#5_> 2,r 1', 'r 1,F#5^_ 2', '=F#5w_ 3', '=F#5_> 2,r 1', 'r 3', 'r 2,F#5_ 1', '=F#5_> 2,r 1', 'r 2,A5_ 1', '=A5_> 2,r 1', 'F#5_< 2.5,r .5', 'r 1,G5^_ 2', '/F#5_> 2,r 1', 'r 1,F#5^_ 2', '=F#5_ 3', '-D5w_> 2,r 1', 'r 3'),
           bars(full('D3', 'D4'), full('D#3', 'A#3'), full('F#3', 'D4'), full('A3', 'A3'), full('A#3', 'A#3'), full('A3', 'D4'), full('F#3', 'D4'), full('D3', 'D4'), full('D3', 'D4'), full('F#3', 'D4'), full('A3', 'D4'), full('D3', 'D4'), full('A3', 'D4'), 'A#3 .5,A#3u .5,A#3 .5,A#3u .5,A#3 .5,A#3u .5', 'G3+D#4_ 1,D#4x .5,D#4ux_ .5,D#4x 1', full('F#3', 'A#3'), full('A3', 'D4'), 'D#3 1,A#3x 1,A#3x 1', full('D3', 'D4'), 'D3 1,D4x 1,D4x 1'),

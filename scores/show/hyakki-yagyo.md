@@ -93,3 +93,6 @@ Koto 1 has a tune for 67 % of the time, koto 2 for 76 %, and nobody waits for on
 | D D A♭ G, D D A♭ (.5 .5 1 1 .5 .5 1) | The last step is missing: the best joke, but there is no hole for the others. The idea became the task |
 | D, D G D · A♭ G (1 .5 .5 1 · .5 1) | The odd note comes too late |
 | D, D A♭ G · E♭ D (1 .5 .5 1 · .5 1) | The whole night in one bar, but the end is no echo |
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The rolls lie on one string and leave a finger free for the belly drum. The bends grow after the pluck. Half way through the dance the hard sound changes hands together with the tune.

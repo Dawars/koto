@@ -41,6 +41,13 @@ After the first listening the user said: "each player koto need to be fun to pla
 
 Every part says bar by bar who has the tune (`lead`), and `node scores/lead.mjs <id>` checks the shares. With sound (`try.mjs <id> sound`) it also listens: the two kotos together are the loudest for at least 85 % of the time (80 % when all three others play), and the koto with the tune is at least 4 dB above all others. `lanchid.mjs` is the example.
 
+## Two fingers, and the shape of a line
+The third version of all fifteen is by Codex (25 December 2026), taken over note for note at the user's wish. It moves no beat and leaves every tune with the kotos. What it adds is one tool with values for each piece, `phrased` in `../../docs/shows.js`:
+- **Two strings at once at most**, in the music itself, three to eight strings apart (`grips` moves the second string where the written pair lies closer or further). The game would allow more: where the music has three at once the koto plays the middle one by itself, so that a third string is a question of sound and not of fingers. A held note ends where an answer comes that a second finger could not reach. The distance is a proposal for phones and has not been measured.
+- **Pressure:** the first stroke of a bar is a little stronger, the middle of the bar carries, the end gives way. Every part has an arc in decibels, bar by bar, for whoever leads (`arcs`).
+- **The left hand** leans on long notes only after they have been struck and is back before they end (`sway`), on strings 4 to 10.
+- **The shakuhachi breathes:** a tone comes from a little below and ends before the next breath (`breath`), and where a koto has the last word it lets go.
+
 ## The file
 ```js
 // Name, in one line. The task of the piece in one sentence.
@@ -66,6 +73,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
 - **`place`** says for every bar where along the strings each koto plucks: `place: ['0', '1 1 .5 0']`, koto 1 and koto 2. `0` as usual, `1` ten centimetres further in (a fifth of a short string), `2` twice that, dark and hollow, `-1` close to the end bridge; `0>1` moves within the bar, `0/1` changes in its middle, and the last one holds to the end of the part. `null`: by itself, as `lead` asks for.
 - **`lead`** says for every bar who has the tune: `1` koto 1, `2` koto 2, `12` both at once, `1/2` koto 1 in the first half of the bar and koto 2 in the second (for a pick-up), `-` nobody. Whoever does not have it is played about 3.5 dB softer, by itself.
 - **Several lines in `one` or `two`** sound together. The first is what the player plucks on every level, the second what lies under it.
+- **`phrased(piece({ … }), { grips, sway, breath, arcs, … })`** shapes the finished notes, before `bend` gives them their speed. What each value means stands beside the function in `../../docs/shows.js`. A piece without it is played as it is written.
 - **Helpers:** `bars(a, b, c)` joins bars, `times(4, a)` repeats, `rests(8, 4)` eight empty bars of 4, `up(text, 5)` the same five half tones higher, `soft(text)` and `plain(text)` with and without `_` on every note, `round(text)` with `o` on every note.
 
 ## How notes are written

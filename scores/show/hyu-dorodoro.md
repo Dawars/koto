@@ -59,3 +59,6 @@ Koto 1 has the tune for 64 % of the time, koto 2 for 65 %, both together for abo
 Thrown away in the second version: a G string in koto 2 (its high F sharp came to lie on a string that is 6 dB weaker, and nobody should have the ground before the end), a third wave in the shakuhachi, knocks beside the beat, and the old last bars, which other pieces had, too.
 
 Every note was written for this piece. Beside the repeated notes of the drum, `alike.mjs` finds at most six notes in the same rhythm as in another piece on this computer, in the laugh, and none of them in the hook.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The user had heard a stumble in koto 2 at 1:48. There a run in quick notes landed on a chord whose first note came 0.06 seconds early, and another quick note followed at once. Now the climb ends in five even beats: the early note, the last step of the run and the quick note after the chord are gone. In the moon the long notes sway only after they have been struck, and in the mist the drum steps back.

@@ -61,3 +61,6 @@ A second opinion added three things:
 The climax was changed twice. At first it had the same seven steps as a passage of *Sakura*, then five of a lullaby. Now it begins like the jellyfish and leaps from E to the high A.
 
 `alike.mjs`, 52 pieces, both kotos: at most 5 notes with the same steps in the same rhythm, at most 6 in another rhythm. Songs that are not on this computer were only compared from memory.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The low F lies an octave higher where the hand would have to span all thirteen strings, and koto 2 has short answers of two strings on Hard. Under the sea the kotos swell against each other. The old call sways more slowly.

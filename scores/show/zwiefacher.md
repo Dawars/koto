@@ -66,3 +66,6 @@ The user called the piece solid, so its tunes, harmony, speed and form are the o
 | D G B E, D B G′ | Broken chords from end to end: an exercise and no tune |
 
 A script compared both kotos with 52 other pieces: no more than six notes in a row with the same steps and rhythm, and those are only repeated notes and steps in the last dance and a broken chord in the song.
+
+## Third version
+By Codex, 25 December 2026, on the second one, without moving a beat: at most two strings at once in each koto, three to eight strings apart, so that two fingers on a phone can hold them, and a shape for every line (`phrased`, see `README.md`). The thirds of the dance are wider pairs now, and the bass under the bent note lies an octave higher. The wheel gathers weight in four waves. In the toasts the two change from hard to round and back within a bar.

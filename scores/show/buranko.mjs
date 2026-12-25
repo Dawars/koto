@@ -21,7 +21,14 @@ export const about = {
     light: ['A window goes on', 'The last chord. Koto 1 presses D up to D sharp: a light. The other swing creaks once more, and once again, softer.'],
   },
 };
-export default function ({ piece, bend, strings, flute }) {
+export default function ({ piece: build, phrased, bend, strings, flute }) {
+  // two fingers that a phone can hold, and how the lines are shaped (phrased in ../../docs/shows.js); the values are Codex's
+  const piece = score => phrased(build(score), {
+    grips: [{ '8/6': 1, '10/10': 5, '6/5': 10, '6/4': 9, '10/8': 3, '8/7': 2 }, { '6/4': 11, '3/1': 8, '9/7': 2, '12/10': 5, '4/2': 9, '7/5': 12 }],
+    sway: [4.1, 16], breath: [215, 22],
+    arcs: { push: [0, .8, .2, -.7], call: [0, .9, .3, -.5, .1, 1, .25, -.8], 'in step': [0, .7, .15, -.55, .1, .9, .35, -.6], together: [.25, .9, .1, -.3, .5, 1.1, .5, -.8], home: [.1, -.2, -.7, -1], light: [-.9] },
+    under: { 'light 1': -1.8 }, balance: { shakuhachi: { 'windows 6': -1.2, 'windows 7': -1.3 } }, shape: (part, k, beat, along) => part === 'in step' ? .85 * Math.sin(2 * Math.PI * (beat-.2)) : 0,
+  });
   // One word for each eighth, six to a bar (bar: 16 for the one long bar of "light"): a note lasts until the next word that is not "."; "-" is a rest; "a&b" two sixteenths; "=2" after a push: it is held for two beats, past the bar line. "|" and ":" are only for the eye, ":" after each turn of the empty swing.
   const six = (text, bar = 6) => { const w = text.split(/\s+/).filter(x => x && x !== '|' && x !== ':'); if (w.length % bar) throw new Error(`${w.length} eighths do not fill bars of ${bar}: ${text.trim().slice(0, 50)}`);
     return Array.from({ length: w.length / bar }, (_, b) => { const out = []; for (const x of w.slice(bar * b, bar * b + bar)) if (x === '.' && out.length) out.at(-1)[1] += .5; else if (x.includes('&')) out.push(...x.split('&').map(y => [y, .25])); else out.push([x === '.' || x === '-' ? 'r' : x, .5]); return out.map(([x, d]) => { const [, note, hold] = /^(.+)=([\d.]+)$/.exec(x) ?? [0, x === '-' ? 'r' : x]; return `${note} ${d}${hold ? ` ${hold}` : ''}`; }).join(','); }).join('|'); };
@@ -65,21 +72,21 @@ export default function ({ piece, bend, strings, flute }) {
         one: six('F#3 . G3 D4v1 . . | - . C#4 F#3 . . | F#3- . . . . . | G3- . . . . . | F#4 . G4 D5w . . | - . . . . .'),
         two: six('- . . . . . | - . . . . . | - . . F#3p G3p D4p | - . . B3p C#4p F#4p | - . . . . . | A4 . E4w+n:E3 . . .') },
       // koto 1 calls, koto 2 answers with the creak on A; koto 2 calls, koto 1 answers with the creak on B, the only one she has; then call and creak at once, on D, A, E and A. The cat's A is held on, then E
-      { name: 'in step', bpm: 99, mark: 'p', lead: '1 12 2 12 12 12 12 12',
-        one: six('F#4 . G4 D5w . . | - . C#5 F#4t1 . . | - . . . . n:B5 | F#5 . n:D5 C#5w . . | D5+f:D4 . n:F#5 G5+f:B3 . . | - . n:F#5 D5w+f:D4 . . | G4t2+f:G3 . B4+f:B3 . D5+f:D4 . | C#5+f:C#4 . . >1-13 . .'),
+      { name: 'in step', place: ['.2 .4 .85 .4 .35 .25 .15 0', '1.2 .6 .1 .45 .35 .25 .15 0'], bpm: 99, mark: 'p', lead: '1 12 2 12 12 12 12 12',
+        one: six('F#4 . G4 D5w . . | - . C#5 F#4t1 . . | - . . . . n:B5 | F#5 . n:D5 C#5w . . | D5+f:D4 . n:F#5 G5+f:B4 . . | - . n:F#5 D5w+f:D4 . . | G4t2+f:G3 . B4+f:B3 . D5+f:D4 . | C#5+f:C#4 . . >1-13 . .'),
         two: six('- . . . . A4 | E4+f:E3 . C#4 B3 . . | F#3! . n:G3! D4w! . . | - . n:B3! C#4^1~! . n:D4 | A3+f:D3 . n:F#4 E4+f:E3 . n:A4 | E4w+f:E3 . n:C#4 B3+f:G3 . n:E4 | B3t2+f:E3 . n:G3 F#3 . n:A4 | E4w+f:A3 . n:C#4 B3 . .'),
         band: [six('- . . . . . | - . . . . . | - . . . . . | - . . . A4^_ . | =A4 . . . . . | =A4w . . . . - | E5_< . . . . . | =E5 . . . . -')] },
       // the call an octave apart, in koto 2 with the answer in it: F# G D A, E C# F#. The second time koto 1 answers too, a sixth higher. Under it a line goes down, D C# B A G F# E A, and the shakuhachi with it in thirds
-      { name: 'together', bpm: 99, mark: 'f', lead: '12 12 12 12 12 12 12 12',
+      { name: 'together', place: ['0 .2 .35 .6 .4 .25 .1 0', '.6 .35 .2 0 .4 .25 .1 0'], bpm: 99, mark: 'f', lead: '12 12 12 12 12 12 12 12',
         one: six('F#4+f:D4 f:F#4- n:G4 D5w+f:F#4 . . | - . n:C#5 F#4t1+f:C#4 f:F#4- . | F#4+f:D4 f:F#4- n:G4 D5+f:B4 . n:F#5 | C#5 . n:B4 C#5t1+f:C#4 f:C#5- . | D5+f:B4 f:D5- n:F#5 G5 . n:G5 | F#5 . n:F#5 D5w+f:F#4 . . | G4t2 . B4+f:G4 . D5+f:B4 . | C#5w+f:C#4 . . . . .'),
-        two: six('F#3!+n:D3 . n:G3! D4! f:D4- n:A4 | E4!+f:C#4 f:E4- n:C#4 F#3! . . | F#3!+n:B3 . n:G3! D4! f:D4- n:A4 | E4!+n:A3 f:E4- n:B3 C#4! . . | D4+n:G3 . n:F#4 G4 f:G4- n:B4 | A4+n:F#3 f:A4- n:F#4 D4t1 . . | G3!+n:E3 . B3t2! . D4! . | C#4+n:A3 . . >13-1 . .'),
+        two: six('F#3!+n:D3 . n:G3! D4! f:D4- n:A4 | E4!+f:C#4 f:E4- n:C#4 F#3! . . | F#3!+n:B3 . n:G3! D4! f:D4- n:A4 | E4!+n:A3 f:E4- n:B3 C#4! . . | D4+n:G3 . n:F#4 G4 f:G4- n:B4 | A4+n:F#4 f:A4- n:F#4 D4t1 . . | G3!+n:E3 . B3t2! . D4! . | C#4+n:A3 . . >13-1 . .'),
         band: [six('F#5 . . . . . | -E5 . . . . . | -D5 . . . . . | -C#5 . . . . - | B4 . . . . . | -A4 . . . . . | -G4 . . . . . | -A4> . . . . -')] },
       // G is pressed up to A. Koto 2 climbs E F# G A, and its answer, A E C# B, now ends at home
       { name: 'home', bpm: 99, mark: 'mf', lead: '12 12 12 12',
         one: six('F#4+f:D4 . n:G4 D5w+f:F#4 . . | - . n:C#5 F#4t1+f:C#4 . . | G4^2 . . B4 . D5 | C#5w . . . . .'),
         two: six('F#3+n:D3 . n:G3 D4 . n:A4 | E4w+f:E3 . n:C#4 F#3 . . | E3+f:B3 . . F#3 . G3 | A4+n:A3 . . E4 . C#4'), band: [six('B4_ . . . . . | =B4w . . . . - | - . . . . . | - . . . . .')] },
       // the last chord, all together; the window; and the other swing has the last word
-      { name: 'light', bpm: 99, mark: 'mf', bar: 8, lead: '12',
+      { name: 'light', place: ['0>1.3', '0>1.3'], bpm: 99, mark: 'mf', bar: 8, lead: '12',
         one: six('B3/F#4/B4! . . D5^1@.5 . . . . . . . . . . . .', 16),
         two: six('F#3/B3! . . . . B4 F#4t1 . . . . B4 F#4 . . .', 16),
         band: [six('F#4> . . - . . . . . . . . . . . .', 16)] },
