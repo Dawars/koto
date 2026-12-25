@@ -304,7 +304,7 @@ export const secondNotes = (c, from, to = Infinity, heard = -9) => c.second.note
 export function partner({ st, sound, loud, touch = false }) {
   let two = null, soft = null, turn = 0, band = null, call = 0; const lengths = m => m.map(v => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((v - 69) / 12))))), post = m => { if (soft) soft.post(m); else two?.later(m); }, later = sound.later;
   async function ready(L) {
-    if (soft) return; if (sound.light || touch && !sound.node?.app || !sound.node) {      // phones: stored notes, but not in the iPhone app, whose own sound thread has the time
+    if (soft) return; if (sound.light || touch || !sound.node) {      // phones: stored notes
      if (two) { two.later({ type: 'quit' }); two.node.disconnect(); two = null; } const { loadNotes, lightKoto } = await import('./light-sound.js'), notes = await loadNotes(sound.ctx); if (soft) return; const out = new StereoPannerNode(sound.ctx, { pan: PAN }); out.connect(sound.bus); soft = lightKoto(sound.ctx, notes, out, L, () => {}); soft.post({ type: 'volume', value: loud() * QUIET }); return; }
     if (!two) { const { secondKoto } = await import('./second-koto.js'); two ??= secondKoto(sound, { params: () => ({ ...DEFAULTS }), volume: () => loud() * QUIET }); } await two.begin(L);
   }
@@ -319,7 +319,7 @@ export function partner({ st, sound, loud, touch = false }) {
     const now = sound.ctx.currentTime, heard = st.heardTo ?? -9; band.play(c.band, at, at0, n => n.t <= from + .02 || n.t > to || n.t < heard || at0 + at(n.t) < now + .01);
   }
   // The first koto is made in another way (the settings): the second follows when it next plays.
-  sound.onturn = () => { turn++; if (two) { two.later({ type: 'quit' }); two.node?.disconnect(); two = null; } if (soft && !sound.light && (!touch || sound.node?.app)) { soft.close(); soft = null; } };
+  sound.onturn = () => { turn++; if (two) { two.later({ type: 'quit' }); two.node?.disconnect(); two = null; } if (soft && !sound.light && !touch) { soft.close(); soft = null; } };
   const alone = m => { call++; band?.post(m); };
   sound.later = m => {
     later(m); if (!sound.ctx || sound.silent) return;

@@ -24,8 +24,7 @@ export function secondKoto(sound, { params, volume }) {
   const make = (c, L) => { const n = new AudioWorkletNode(c, 'koto', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { lengths: L, body: meshFile ? 'mesh' : 'sketch', mesh: meshFile, ...sound.fits?.share ? sound.fits : {} } }); n.up = new Promise((ok, no) => { n.onprocessorerror = () => no(new Error('the second koto could not start')); n.port.onmessage = () => { n.port.onmessage = heard; ok(); }; }); return n; };      // its first message: it is built and running
   const tell = () => { q.later({ type: 'set', params: params() }); q.later({ type: 'volume', value: volume() }); if (telling) q.report(true); if (watcher) q.watch(watcher, keep); };
   q.begin = L => ready ??= (async () => {
-    L.forEach((v, s) => { lengths[s] = v; }); if (sound.node.app) node = sound.node.second(L, meshFile ? 'mesh' : 'sketch');      // in the iPhone app: from the app's own sound thread, as the first
-    else { const c = sound.ctx; node = make(c, L); here = new StereoPannerNode(c); there = new StereoPannerNode(c); sound.node.disconnect(); sound.node.connect(here).connect(sound.bus); node.connect(there).connect(sound.bus); }
+    L.forEach((v, s) => { lengths[s] = v; }); const c = sound.ctx; node = make(c, L); here = new StereoPannerNode(c); there = new StereoPannerNode(c); sound.node.disconnect(); sound.node.connect(here).connect(sound.bus); node.connect(there).connect(sound.bus);
     tell(); await node.up;
   })();
   // Its own context has the same room and the same limit as sound.js. The two are only added after that, by the computer; together they stay below the limit (two kotos of a duet reach .6 of it).
@@ -40,11 +39,11 @@ export function secondKoto(sound, { params, volume }) {
     } catch (e) { console.warn('second koto stays where it is:', e.message); return over(); }
   }
   // Only while nothing sounds: what is still ringing ends.
-  q.settle = async () => { if (!q.tight || own || !node || node.app) return false; if (await threadsApart()) return settled(); q.tight = false; return false; };
+  q.settle = async () => { if (!q.tight || own || !node) return false; if (await threadsApart()) return settled(); q.tight = false; return false; };
   q.later = m => { if (m.type === 'move') lengths[m.s] = m.L; if (own && m.at0 !== undefined) { own.gap = follow(own.gap, ahead(sound.ctx, own.ctx)); m = { ...m, at0: m.at0 + own.gap }; } node?.port.postMessage(m); };
-  q.watch = (f, only = null) => { watcher = f; keep = only; if (!node || node.app) return; q.later({ type: 'watch', on: !!f, keep: only }); };      // what its wood does, for the live glow (glow-live.js), as sound.watch for the first koto
+  q.watch = (f, only = null) => { watcher = f; keep = only; if (!node) return; q.later({ type: 'watch', on: !!f, keep: only }); };      // what its wood does, for the live glow (glow-live.js), as sound.watch for the first koto
   q.report = on => { telling = on; q.later({ type: 'report', on }); };              // how busy its thread is, as sound.report: q.work and q.count
-  q.apart = on => { if (!node) return; if (node.app) { sound.node.port.postMessage({ type: 'pan', value: on ? -0.35 : 0 }); q.later({ type: 'pan', value: 0.35 }); } else { here.pan.value = on ? -0.35 : 0; if (!own) there.pan.value = 0.35; } };      // sit the two kotos side by side
+  q.apart = on => { if (!node) return; here.pan.value = on ? -0.35 : 0; if (!own) there.pan.value = 0.35; };      // sit the two kotos side by side
   q.wake = async () => { if (own && own.ctx.state !== 'running') await Promise.race([own.ctx.resume().catch(() => {}), pause(500)]); };
   q.quit = () => { q.later({ type: 'quit' }); node?.disconnect(); own?.end(); node = own = null; };
   q.lengths = lengths; return q;
