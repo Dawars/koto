@@ -37,17 +37,17 @@ export default function ({ piece, bend, strings, flute }) {
     taste: [1, 0, 11.9], players: [flute(.66)],
     sections: [
       // she pushes the empty swing, then sits down on her own; for one bar they start together
-      { name: 'push', bpm: 99, mark: 'mp', lead: '2 2 2 2', one: six('- . . . . . | - . . . . . | - . . . . . | F#3! . . C#4! . .'), two: low.slice(0, 4).join('|') },
+      { name: 'push', bpm: 99, mark: 'mp', lead: '2 2 2 2', place: [null, '-1'], one: six('- . . . . . | - . . . . . | - . . . . . | F#3! . . C#4! . .'), two: low.slice(0, 4).join('|') },
       // the second line is her own swing, low, once in a bar: in the hole one hears only that
-      { name: 'call', bpm: 99, lead: '1 1 1 1 12 12 12 12',
+      { name: 'call', bpm: 99, lead: '1 1 1 1 12 12 12 12', place: [null, '-1 -1 -1 -1 -1 -1 0'],
         one: [six('F#4 . n:G4 D5w . . | - . n:C#5 F#4 . . | F#4 . n:G4 D5w . . | - . n:B4 C#5^1~ . . | D5 . n:F#5 G5 . . | - . n:F#5 D5 . . | G4t1 . B4 . D5 . | C#5 . . F#4w . .'), six('- . . . . . | f:F#3_ . . . . . | f:F#3_ . . . . . | f:F#3_ . . . . . | f:G3_ . . f:D4_ . . | f:B3_ . . . . . | - . . . f:D4_ . | - . . . . .')],
         two: low.slice(4).join('|'), band: [six('- . . . . . | - . . . . . | - . . B4_> . . | - . . . . . | - . . B4_> . - | - . . . . . | - . . . . . | - . . . D5^_> .')] },
       // they change places. The second line of the call begins on the tone of the cat, B
-      { name: 'again', bpm: 99, lead: '2 2 2 2 12 12 2 2',
+      { name: 'again', bpm: 99, lead: '2 2 2 2 12 12 2 2', place: ['-1 -1 -1 -1 0 0 -1', null],
         one: high,
         two: six('F#3! . n:G3! D4w!+f:D3 . . | - . n:C#4! F#3! . . | B3t2! . n:C#4 F#4!+f:F#3 . . | - . n:D4! G3w!+f:D3 . . | D4+f:G3 . n:F#4 G4+f:G3 . . | - . n:F#4 D4t1+f:D3 . . | G3! . B3t2! . D4! . | F#4w+f:B3 . . . . .'), band: [six('- . . . . . | - . . . B4^_> . | - . . D5_ . . | - . . . . . | B4_ . . . . - | - . . . . . | B4_ . . . . . | =B4 . . . - .')] },
       // a canon over the hum of the loudspeaker: the slow call with its echo one bar later, then the quick one with its echo half a bar later; from the seventh bar koto 2 goes first
-      { name: 'five', bpm: 99, lead: '1 12 12 12 12 12 12 12',
+      { name: 'five', bpm: 99, lead: '1 12 12 12 12 12 12 12', place: ['1 1 1 1 0 0 1', '1.5 1.5 1.5 1.5 1 1 0'],
         one: [six('F#4+n:F#3 . . . G4+n:G3 . | D5w+n:D4 . . . . . | - . . . C#5+n:C#4 . | F#4w+n:F#3 . . . . . | F#4 . n:G4 D5 . . | - . n:C#5 F#4 . . | - . . B4t2 . n:C#5 | F#5 . . . . .'), six('- . . f:B3_ . . | - . . f:B3_ . . | - . . f:B3_ . . | - . . f:B3_ . . | - . . . . . | - . . . . . | - . . . . . | - . . . . .')],
         two: six('- . . . . . | F#3 . . . G3 . | D4w . . . . . | - . . . C#4 . | F#3! . . F#3! . n:G3! | D4! . . . . n:C#4! | B3t2+f:G3 . n:C#4 F#4+f:B3 . . | - . n:D4 G3w+f:D3 . .'), band: [six('B4_ . . . . . | =B4w . . . . . | =B4> . . . - . | - . . . . . | - . . . . . | - . . . B4^_ . | - . . . . . | - . . . . .')] },
       // whoever does not sing swings slowly between two notes, and answers in the long notes. In the last bar the train is heard coming
@@ -56,12 +56,12 @@ export default function ({ piece, bend, strings, flute }) {
         two: six('B3- f:F#3_ n:D4_ F#4- f:D4_ . | G3- f:D3_ n:B3_ D4- . n:G4 | F#4 . n:D4 C#4 . n:B3 | C#4^1~ . . . . . | D4t1 . n:F#4 D4 . n:C#4 | G3- f:D3_ n:B3_ D4- f:B3_ . | G4+f:G3 . n:F#4 D4+f:D3 . . | D4t1 f:D4- n:C#4 B3w+f:F#3 . f:B3_&f:F#3_'),
         band: [six('B4_ . . . . . | =B4w> . . . . - | - . . . . . | - . . . . . | - . . B4_ . . | =B4w . . . . - | B4 . . . . . | -F#4> . . - . .')] },
       // the wheels: low and heavy in koto 2, then high in koto 1 with six strokes in a bar, four, two and one. The horn takes her last note, G, and the creak the last beat of the wheels. Koto 1 rolls its D from Normal on
-      { name: 'train', bpm: 99, lead: '1 1 2 2 - 2',
+      { name: 'train', bpm: 99, lead: '1 1 2 2 - 2', place: ['0 0 -1', '-1 -1 0'],
         one: [six('F#4 . n:G4 D5 . . | - . n:C#5 F#4 . . | D5- . n:F#5-&f:B4_ B4- . n:F#5-&f:D5_ | F#5- . n:D5_ B4- . n:D5_ | D5 . . B4 . . | D5- . . . . .'), six('- . . n:*D5 . . | - . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . . .')],
         two: six('D3!+n:D4 . n:B3&f:G3_ G3!+n:D4 . n:B3&f:F#3_ | F#3!+n:C#4 . n:C#4&f:F#3_ F#3!+n:C#4 . n:C#4&f:B3_ | B3t2! . n:C#4! F#4!+f:F#3 . . | - . n:D4! G4!+f:G3 . . | - . . . . . | - . . n:B4 F#4^1~@.5=2 .'),
         band: [six('- . . . . . | - . . . . . | - . . . . . | - . . . . . | G4_ . . /F#4_> . - | - . . . . .')] },
       // slow enough for Easy to have every note. Nothing is held under her, she is alone. In the last bar, on the strongest beat, where the hole has always been, is the answer
-      { name: 'dark', bpm: 99, mark: 'p', lead: '1 1 2 2 1 2',
+      { name: 'dark', bpm: 99, mark: 'p', lead: '1 1 2 2 1 2', place: ['1', '1 1 0 0 1 0'],
         one: six('F#3 . G3 D4v1 . . | - . C#4 F#3 . . | F#3- . . . . . | G3- . . . . . | F#4 . G4 D5w . . | - . . . . .'),
         two: six('- . . . . . | - . . . . . | - . . F#3p G3p D4p | - . . B3p C#4p F#4p | - . . . . . | A4 . E4w+n:E3 . . .') },
       // koto 1 calls, koto 2 answers with the creak on A; koto 2 calls, koto 1 answers with the creak on B, the only one she has; then call and creak at once, on D, A, E and A. The cat's A is held on, then E

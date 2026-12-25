@@ -33,11 +33,11 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
     id: 'hatsuhi', title: 'Hatsuhi', scene: 'newyear', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [8, 0, 15.9], rough: 1,      // the G under the second F# of the sunrise
     players: [flute(.45, { lowest: 64 }), { ...sangen(1.45), pan: .55 }, { ...bass(.09, GREAT), pan: -.55 }],
     sections: [
-      { name: 'night', bpm: 124, mark: 'mp', lead: '1 1/2 12',      // the tune at half its speed, thrown over once; where its F# belongs nobody plucks: the hole. Two claps of cold hands
+      { name: 'night', bpm: 124, mark: 'mp', lead: '1 1/2 12', place: ['1', '1'],      // the tune at half its speed, thrown over once; where its F# belongs nobody plucks: the hole. Two claps of cold hands
         one: ['D3! 2,D3! .5,n:A3 1.5|D3! .5,A3 1.5,r 2|r 1,D5 .5,B4 .5,A4 1,A4 1'],
         two: ['r 2,A3- 2|r 2,E4! .5,B4w 1.5|r 2,A4!+n:E4 1,A4!+n:E4 1'],
         band: ['r 2,A4_< 2|=A4 4|=A4_> 2,r 2', rests(3, 4), 'D2! 4|D2 4|r 2,A2x .5,r .5,A2x .5,r .5'] },
-      { name: 'edge', bpm: 124, mark: 'mp', lead: '1/2 12 1/2 1/2',      // from B up, by turns: a third, a fourth, a step more (pressed), and with the next bar line the fifth
+      { name: 'edge', bpm: 124, mark: 'mp', lead: '1/2 12 1/2 1/2', place: ['1>.75 .75>.5 .5>.25 .25>0', '1>.75 .75>.5 .5>.25 .25>0'],      // from B up, by turns: a third, a fourth, a step more (pressed), and with the next bar line the fifth
         one: ['D4 .5,A4w 1.5,A3- 1,n:E4_ 1|r 1,D5t2 .5,B4 .5,A4+n:E4 1,A4+n:E4 1|E4 .5,B4w 1.5,B3- 2|B4 .5,E5w 1.5,E4- .5,n:A4_ .5,A3- .5,n:A4_ .5', 'r 4|r 4|r 2,n:D4_ 1,f:B3_ 1|r 4'],
         two: ['D3- 1,n:A3_ 1,E4 .5,B4w 1.5|r 2,A4!+n:E4 1,A4!+n:E4 1|A3- 2,B4 .5,D5w 1.5|E4- .5,n:A4_ .5,E4- .5,n:A4_ .5,B4 .5,E5^1@.5 1.5', 'r 4|r 4|r 1,n:E4_ 1,r 2|r 4'],
         band: ['r 4|r 2,A4_ 2|=A4_ 2,-D5_ 2|-E5_ 3,/F5_ 1', rests(4, 4), 'D2 2,A2_ 2|D2_ 2,A2x .5,r .5,A2x .5,r .5|A2_ 4|B2_ 2,E2_ 2'] },

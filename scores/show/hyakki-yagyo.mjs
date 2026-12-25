@@ -41,18 +41,18 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
   const p = piece({
     id: 'hyakki-yagyo', title: 'Hyakki yagyō', scene: 'spirits', both: true, even: true, expressed: true, strings: strings(`${NIGHT} A5`), second: strings(`${NIGHT} G#5`), bar: 5, taste: [1, 0, 14.9], players: [sangen(1.12, strings('D3 G3 D4')), bass(.092, DEEP)],
     sections: [
-      { name: 'far', bpm: 124, mark: 'p', lead: '2 1/2 1/2 2/1',
+      { name: 'far', bpm: 124, mark: 'p', lead: '2 1/2 1/2 2/1', place: ['1 .8/1.2 .8/1.2 1/1.3', '1 1/1.3 1/1.3 .8/1.2'],
         one: [bars('D3- 3,G3- 2', call('D4p', 'G#4p', 'G4p'), call('C4p', 'D#4p', 'D4p'), foot('G3-', 'C4', 'G3-', 'D5p', 'C5p')), bars('r 5', UNDER, LAST, 'r 1,f:C4_ 1,r 3')],
         two: [bars('r 3.5,n:G#4p .5,G4p 1', foot('D3-', 'D4', 'G3-', 'G#4p', 'G4p'), foot('G3-', 'G3', 'D3-', 'D#4p', 'D4p'), call('G3p', 'D4p', 'C4p')), bars('r 5', TWO, TWO, LAST)],
         band: [rests(4, 5), 'D2_ 5|D2_ 5|G2_ 5|C2_ 5'] },
       // now koto 2 has the first call, and after two bars it goes to the other. In the second line koto 1 answers first as a giant, then as somebody tiny
-      { name: 'march', bpm: 124, mark: 'mp', lead: '2/1 2/1 1/2 1/2 2/1 2/1 1/2 12',
+      { name: 'march', bpm: 124, mark: 'mp', lead: '2/1 2/1 1/2 1/2 2/1 2/1 1/2 12', place: ['.6/1 .6/1 0/.6 0/.6 .6/1 .6/1 0/.6 0', '0/.6 0/.6 .6/1 .6/1 0/.6 0/.6 .6/1 0'],
         one: [bars(foot('D3', 'D4', 'G3', 'G#4', 'G4t1'), foot('G3', 'G3', 'D3', 'D#4', 'D4t1'), call('G4', 'D5', 'C5t2'), 'G#4 1,G4 .5,n:D#4 .5,C4t2 1,r .5,n:D#4- .5,C4- 1', foot('D3!+n:G3', 'D3', 'D3!+n:G3', 'G#3!+f:D#4', 'G3!+n:D4'), foot('G3', 'G3', 'D3', 'D#5+f:G#4°', 'D5+n:G4°'), 'C5t2+n:C4 1,C5 .5,n:D#5 .5,D5 1,r 2', 'G#4+n:G#3 1,D#4 .5,n:C4 .5,G3 1,D3 .5,n:G3- .5,D4w- 1'), bars(TWO, TWO, UNDER, 'r 3,f:G3_ 1.5,f:G3_ .5', TWO, TWO, UNDER, 'r 5')],
         two: [bars(call('D4', 'G#4', 'G4t1'), call('C4!', 'D#4', 'D4t1'), foot('C4', 'C4', 'G3', 'D5', 'C5t2'), 'G#3 2.5,n:G3- .5,G4w 2', call('D4', 'G#4', 'G4t1'), call('C4!', 'D#4', 'D4t1'), foot('G3', 'D4', 'G3', 'D#5', 'D5t1'), 'C5+n:C4 1,G#4 .5,n:G4 .5,D#4 1,D4w+n:D3 2'), bars(UNDER, LAST, TWO, 'r 1,f:D#4_ 1,r 3', LAST, LAST, 'r 1,f:G4_ 1,r 3', 'r 5')],
         band: [bars('D3 1,r 1,G3u_ 1,D3 1,G3u_ 1', 'G3 1,r 1,G3u_ 1,D3 1,G3u_ 1', 'C4 1,r 1,G3u_ 1,G3 1,C4u_ 1', 'G#3 1,r 1,C4u_ 1,G3_ 1,C4u_ .5,D3u_ .5', 'D3 1,G3u 1,D3 1,G3 1,D3u 1', 'G3 1,C4u 1,G3 1,D3 1,G3u 1', 'C4 1,G3u 1,D3 1,G3 1,D3u 1', 'G#3 1,C4u 1,G3 1,D3! 1,D3u 1'),
           'D2x 2,r 1,G2x .5,r 1.5|G2x 2,r 1,D2x .5,r 1.5|C2x 2,r 1,G2x .5,r 1.5|G#2x 2,r 1,G2x .5,r 1.5|D2x! 2,r 1,D2x .5,r 1.5|G2x 2,r 1,D2x .5,r 1.5|C2x! 2,r 1,G2x .5,r 1.5|G#2x! 2,r 1,D2x! 2'] },
       // koto 1 is the umbrella and says its name, kara-kasa-pyon, kasa-pyon, on one leg (the G); koto 2 is the lantern and opens its mouth over a fifth, and the second time a half step wider. Whoever is no spirit marches on, low
-      { name: 'one by one', bpm: 124, mark: 'mf', lead: '1 1 2 2',
+      { name: 'one by one', bpm: 124, mark: 'mf', lead: '1 1 2 2', place: ['-1 -1 .6', '.6 .6 0'],
         one: [bars('C5 .5,n:G4 .5,D5 .5,n:G4 .5,C5t2 1,D5 .5,n:G4 .5,C5t2 1', 'C5 .5,n:G4 .5,D#5 .5,n:G4 .5,D5t1 1,D#5 .5,n:G4 .5,D5t1 1', 'D3 1,D3 .5,n:G#3 .5,G3 1,r .5,n:G#3 .5,G3 1', 'G#3 1,G3 .5,n:D#4 .5,C4t2 1,r .5,n:D#4 .5,D4t1 1'), bars('r 2.5,f:C4_ .5,r 1.5,f:C4_ .5', 'r 2.5,f:C4_ .5,r 1.5,f:C4_ .5', 'r 2.5,f:D3_ .5,r 1.5,f:D3_ .5', LAST)],
         two: [bars('G3 1,G3 .5,n:D4 .5,C4t2 1,r .5,n:D4 .5,C4 1', 'C4 1,C4 .5,n:D#4 .5,D4t1 1,r .5,n:D#4 .5,D4 1', '>7-10 1,D5- 2,C5^2~@.5 2', '>8-11 1,D#5- 2,D5w 2'), bars(UNDER, UNDER, 'r 1,n:*D5 2,r 1.5,f:G4_ .5', 'r 1,n:*D#5 2,r 1.5,f:C5_ .5')],
         band: ['G3 .5,G3u .5,r 1.5,C4u! .5,D3 1,G3 1|G3 .5,G3u .5,r 1.5,C4u! .5,G#3 1,G3 1|D3 1,G3u 1,D3 1,C4 1,G3u 1|G#3 1,G3u 1,C4 1,D3 1,G3u 1', 'C2! 3,G2x .5,r 1.5|G2! 3,G#2x .5,r 1.5|D2! 3,G#2x .5,r 1.5|G#2! 3,D2! 2'] },
@@ -67,7 +67,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
         two: [bars('r .5,n:G#4° .5,C5 1.5,f:C4° .5,D#5 1.5,f:C5° .5', 'G5 1.5,n:G4° .5,C5 1.5,n:C5° .5,D5 1', 'D4+f:G3 1,D4 .5,n:G#4 .5,G4+f:D4 1,G#4 .5,n:G#4 .5,G4t1+f:D4 1', 'C5t2+f:G4 1,C5 .5,n:D#5 .5,D5 1,D5- 2'), 'r 5|r 5|r 5|r 3,n:*G4+D5 2'],
         band: ['G#3 1,r 1,G#3u_ 1,C4 1,G#3u_ 1|G3 1,r 1,C4u_ 1,C4 1,G3u_ 1|D3! 1,D3u 1,G3 1,G#3! 1,G3u 1|C4! 1,C4u 1,D3 1,D3! 1,D3u 1', 'G#2 3,D#2x .5,r 1.5|C2 3,G2x .5,r 1.5|D2! 3,G#2x .5,r 1.5|C2! 3,D2! 2'] },
       // koto 2 has the whole march for the first time, call and echo; koto 1 the second voice, which jumps up in the echo
-      { name: 'gate', bpm: 124, mark: 'f', lead: '2 2 2 2',
+      { name: 'gate', bpm: 124, mark: 'f', lead: '2 2 2 2', place: [null, '0/1'],
         one: bars('G3 .5,f:G3_ .5,G3 .5,n:D#4 .5,D4 .5,f:C4_ .5,r .5,n:D#5- .5,D5- .5,n:C5° .5', 'G3 .5,f:G3_ .5,G3 .5,n:G#3 .5,D3 .5,f:G3_ .5,r .5,n:G#4 .5,G4t1 .5,n:C5° .5', 'C4 .5,f:G3_ .5,C4 .5,n:G4 .5,G4t1 .5,f:C4_ .5,r .5,n:G5 .5,G5 .5,n:C5° .5', 'C4 .5,f:G#3_ .5,C4 .5,n:G#3 .5,G#3 1,>11-2 2'),
         two: [bars('D4+n:D3 1,D4 .5,n:G#4 .5,G4t1+n:G3 .5,~G3 .5 1,r .5,n:G#4 .5,G4+n:G3 1', 'C4+n:G3 1,C4 .5,n:D#4 .5,D4t1+n:G3 .5,~G3 .5 1,r .5,n:D#4 .5,D4+n:G3 1', 'G4+n:C4 1,G4 .5,n:D5 .5,C5t2+n:C4 .5,~G3 .5 1,r .5,n:D5 .5,C5+n:C4 1', 'G#4+n:G#3 1,G4 .5,n:D#4 .5,C4t2 1,G4w+n:C4 2'), bars(LAST, LAST, LAST, 'r 5')],
         band: [bars(S), bars(B)] },

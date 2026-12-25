@@ -30,14 +30,14 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
     players: [flute(.65, { lowest: 64 }), sangen(1.3, strings('D3 G3 D4')), bass(.15, DEEP)],
     sections: [
       // Four blows of the hammer, koto 2, and koto 1 counts: one, two, three, four. Foam, up to the last string but one; the band strikes up, and koto 1 claps
-      { name: 'barrel', bpm: 166, mark: 'f', lead: '12 12',
+      { name: 'barrel', bpm: 166, mark: 'f', lead: '12 12', place: ['-1', '-1'],
         one: bars('r 1,D5+n:D4 2,r 1,E5+n:E4 2,r 1,F#5+n:F#4 1,r 1,G5+n:G4 1', '>1-12 3,r 1,E5+n:C5 1,E5+n:C5 1,r 3,D5+n:A4 .5,f:D5- .5'),
         two: bars('D3/A3/D4! 3,E3/B3/E4! 3,F#3/D4/F#4! 2,G3/D4/G4! 2', 'r 3,A3! 1,E4+n:C4 1,E4+n:C4 1,D3! 1,F#4+n:A3 1,F#3! 1,D4+n:A3 .5,f:F#3_ .5'),
         band: [bars('r 10', 'r 3,A4< 6.5,r .5'),
           bars('r 10', 'r 3,A3! 1,E4 1,E4 1,D3! 1,D4 1,D3! 1,D4 1'),
           bars('D2x! .5,r 2.5,E2x! .5,r 2.5,F#2x! .5,r 1.5,G2x! .5,r 1.5', 'r 3,A2x 1,r 2,D3x 1,r 1,F#2x 1,r 1')] },
       // The figure from B (koto 1), from C (koto 2), from D (koto 1), where the last leap is missing and koto 2 claps into the hole all the same. Then the stairs in two voices, a tenth apart: so la so, la ti la, ti re, do. On the first beats D E F sharp G, as the blows of the hammer; the shakuhachi holds them
-      { name: 'dance', bpm: 166, mark: 'mf', lead: '1 2 1 12',
+      { name: 'dance', bpm: 166, mark: 'mf', lead: '1 2 1 12', place: ['0 -1 0', '-1 0 -1 0'],
         one: bars('B4 1,C5 1,B4 1,F#5t1+n:D5+f:A4 2.5,f:D5 .5,B4 1,C5 1,G5+n:D5+f:B4 2',
           'r 1,G5-+n:D5_ 1,E5-+n:C5_ 1,r 1,D5+n:B4 1,D5+n:B4 1,r 1,F#5-+n:D5_ 1,r 1,D5+n:A4 .5,f:F#5 .5',
           'D5t2+n:B4 1,E5+n:C5 1,D5+n:B4 1,A5+n:F#5+f:D5 2.5,f:F#5 .5,D5+n:B4 1,E5+n:C5 1,r 2',
@@ -65,7 +65,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
           bars('G3! 1,D4 1,D4 1,D3! 1,D4 1,D4 1,G3! 1,D4 1,G3! 1,G3 1', 'A3! 1,A3 1,A3 1,G3! 1,D4 1,D4 1,G3! 1,G3 1,D3! 1,D4 1', 'D3! 1,G3 1,G3 1,G3! 1,A3 1,G3 1,D3! 1,A3 1,G3! 1,G3 1', 'G3! 1,D4 1,D4 1,G3! 1,A3 1,G3 1,D3! 1,A3 1,G3! 1,r 1'),
           bars('G2 3,A2 3,B2_ 2,C3_ 2', 'A2_ 3,B2_ 3,C3_ 2,D3 2', 'B2_ 3,C3_ 3,D3 2,E3 2', 'G2 3,C3_ 3,D3 2,G2x 1,r 1')] },
       // Koto 2 is the tuba. Its left hand bends the F sharp up to G, where it belongs, and lets it fall back. Koto 1 plays after the beat, claps, and laughs in the last hole: the yodel of the wheel, only quicker. Then the stairs hand over hand, softer and slower
-      { name: 'again', bpm: 166, mark: 'mf', lead: '2 2 12',
+      { name: 'again', bpm: 166, mark: 'mf', lead: '2 2 12', place: ['-1 -1 0', '1 1 0'],
         one: bars('r 1,E5-+n:C5_ 1,D5-+n:B4_ 1,r 1,D5+n:A4 1,D5+n:A4 1,r 1,E5-+n:C5_ 1,G5 .5,f:B4- .5,G5+n:D5 1',
           'r 1,G5-+n:D5_ 1,E5-+n:C5_ 1,r 1,D5+n:B4 1,D5+n:B4 1,r 1,F#5-+n:D5_ 1,A5 .5,f:D5- .5,A5+n:F#5 1',
           'r 1,n:G4_ 1,n:B4_ 1,E5t2+n:C5 1,F#5+n:D5 1,E5+n:C5 1,r 1,n:D5_ 1,G5+n:B4 2'),
@@ -77,7 +77,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
           bars('G2x 1,r 2,D3x 1,r 2,G2x 1,r 1,G2x 1,r 1', 'C3x_ 1,r 2,G2x 1,r 2,A2x 1,r 1,D3x 1,r 1', 'G2_ 3,C3_ 3,D3_ 2,G2_ 2')] },
       // The Ferris wheel, all bars in three. Up: four bars koto 1 sings the figure from B and koto 2 turns the wheel, a string higher in every bar; four bars from C the other way round. Both take the two steps; the wheel stands still, and the leap is a far harmonic of koto 2, whose low notes are the dance down in the tent
       // Then koto 1 calls, G B G D, and a bar later the mountains answer: koto 2, lower and softer, while koto 1 keeps the beat. Down: the second tune, koto 2 a sixth below it, and the turning goes from one to the other
-      { name: 'wheel', bpm: 166, bar: 3, mark: 'mp', lead: '1 1 1 1 2 2 2 2 12 12 2 12 12 12 12 12',
+      { name: 'wheel', bpm: 166, bar: 3, mark: 'mp', lead: '1 1 1 1 2 2 2 2 12 12 2 12 12 12 12 12', place: [null, '.6 .6 .6 .6 0 0 0 0 0 .6 1.5 0'],
         one: [bars('B4+n:G4 1,C5+n:A4 1,B4+n:G4 1', 'F#5^1~+n:D5 2,D5+n:A4 1', 'B4w+n:G4 2,C5+n:A4 1', 'G5+n:E5 2,E5+n:C5 1',
           half('A4- f:C5_ D5- n:G5_ C5- f:A4_'), half('B4- f:D5_ G5- n:D5_ B4- f:G4_'), half('C5- f:E5_ A5- n:E5_ D5- f:B4_'), half('D5- f:F#5_ A5- n:F#5_ D5- f:A4_'),
           'D5w+n:B4 2,E5+n:C5 1', 'r 1,G5 .5,n:B4 .5,G5 1', 'D5w 3',

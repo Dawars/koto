@@ -30,12 +30,12 @@ export default function ({ piece, bend, strings, bars, rests, up, flute }) {
       // Two taps of a fan from koto 2, two from koto 1; after each pair the other one's leaf trembles
       { name: 'fans', bpm: 82, mark: 'p', lead: '2 1', one: ['r 3|D5+n:G4 1,D5 1,r 1', 'r 2,n:D4° 1|r 3'], two: ['G4+n:G3 1,G4 1,r 1|r 3', 'r 3|r 2,n:G4° 1'], band: ['r 3|r 3'] },
       // Koto 1 lets go, koto 2 catches a bar later and lands on A flat; for one beat it presses it up to A, and koto 1 adds the C: the bright side. Then koto 2 goes first, and koto 1 is a bar behind
-      { name: 'leaf', bpm: 82, mark: 'mp', lead: '1 2 2 2 12 12 1',
+      { name: 'leaf', bpm: 82, mark: 'mp', lead: '1 2 2 2 12 12 1', place: [null, '1'],
         one: [bars(LEAF, 'A4w+n:C4 3', 'r 1,C5- 1,n:D#5_ .5,f:C5_ .5', 'G4-+n:D#3 3', TURNS, 'A4+n:D4 .5,C5 1,D5w 1.5', FALLS), bars(rests(3, 3), small('D#5', 'C5', 'G4'), rests(3, 3))],
         two: [bars('G3- 1,D4_ 1,G4_ .5,f:C4_ .5', LOW('F3'), 'G#3^1~@1!+n:F3 3 2.3', low(TURNS), 'A3+n:D3 .5,C4 1,D4w 1.5', low(FALLS, 'F3'), 'G3 3'), bars(rests(6, 3), small('G4', 'D4', 'C4'))],
         band: ['r 3|r 3|r 3|r 3|F4_ 3|=F4_ 2.5,r .5|G4_ 2.5,r .5'] },
       // Koto 2 first. Its second leaf falls past the landing, down to the lowest string; the shakuhachi, until now the slowest leaf, breathes in, and koto 1 carries the leaf up again. The last line half a bar apart, and two taps
-      { name: 'after leaf', bpm: 82, mark: 'mf', lead: '2 1 2 2 1 1 12 12 1',
+      { name: 'after leaf', bpm: 82, mark: 'mf', lead: '2 1 2 2 1 1 12 12 1', place: [null, '1'],
         one: [bars('G4w+n:D4 3', LEAF, 'A4w+n:C4 3', 'r 3', 'r .5,D4 .5,G4 1,C5^2@.5 1', 'D#5+n:C5 1.5,D5t1 .5,C5w 1', 'r 2,A4 .5,D5 .5', 'r .5,C5 .5,A4 .5,G4w 1.5', 'D5+n:G4 1,D5 1,r 1'), bars(small('D5', 'C5', 'A4'), 'r 3', small('G5', 'D#5', 'C5'), 'r 3', 'r 1.5,f:A4_ .5,r 1', rests(4, 3))],
         two: [bars(LOW('G3'), 'G#3w!+n:F3 3', LOW('F3').replace(/C4t2 .5$/, 'D4 .5'), 'C4 .5,A3 .5,G3 .5,D3! 1.5', 'G3- 1,D4- 1,G4- .5,f:D4_ .5', 'G#3- .5,f:C4_ .5,D#4- 1,C4- 1', low(FALLS, 'F3'), 'G3 1,f:D4_ 1,D3- 1', 'G3- 2,n:D4_ .5,f:C4_ .5'), bars('r 3', small('D#4', 'C4', 'G#3'), rests(7, 3))],
         band: ['r .5,D5_ 2.5|-C5_ 3|=C5_ 3|-A4_ 1.5,r .5,D5^_ 1|=D5 3|r 3|r 3|r 3|r 3'] },
@@ -58,12 +58,12 @@ export default function ({ piece, bend, strings, bars, rests, up, flute }) {
         two: ['F3/C4/D4/A4! 1,C4- .5,f:A3_ .5,D4- .5,f:C4_ .5|A4- .5,f:D4_ .5,D5- .5,f:A4_ .5,G5 1|r 1,D5 1,r 1|A4t1 1,r 1,D#4t2 1|r 1,C4t2 1,r 1|G3 1,D3- 1,D4- 1|G4+n:G3 1,G4 1,r 1', 'r 3|r 3|r 1.25,f:A4_ .25,n:G4_ .25,f:D#4_ .25,r 1|r .25,f:G4_ .25,n:D#4_ .25,f:D4_ .25,r 1.25,f:D4_ .25,n:C4_ .25,f:A3_ .25|r 1.5,n:A3_ .5,r 1|r 3|r 3'],
         band: ['r 3|r 3|r 1,G5_ 2|/F5_ 3|/D5_> 1.5,r 1.5|r 3|r 3'] },
       // Both tunes at once, each heard alone before. Koto 1 has the light above and koto 2 the leaf below. With A and C koto 1 climbs into the D of the leaf, and the kotos change places: now the leaf is above. Where both hold a note, small leaves run from one koto into the other
-      { name: 'all the leaves', bpm: 82, mark: 'mf', lead: '12 12 12 12 12 12 12 12',
+      { name: 'all the leaves', bpm: 82, mark: 'mf', lead: '12 12 12 12 12 12 12 12', place: [null, '1 1 1 1 0'],
         one: [bars('A4w!+n:D4 1.5,A4- .5,C5 1', 'D5^1~@1! 3 2.3', 'C5w!+n:D#3 1.5,C5- .5,A4 1', 'D4- .5,G4! 1,A4- .5,C5- 1', stir(LEAF), 'A4w! 3', stir(FALLS), 'G4w!+n:D4 3'), bars('r 3', drop('G5', 'D#5', 'D5', 2.25), rests(3, 3), four('G5', 'D#5', 'C5', 'G4'), rests(2, 3))],
         two: [bars(stir(LOW('D3')), 'A3w+n:F3 3', stir(low(TURNS)), 'A3+n:D3 .5,C4 1,D4w 1.5', 'A3w!+n:D3 1.5,A3- .5,C4 1', 'D4^1~@1!+n:F3 3 2.3', 'C4w!+n:D3 1.5,C4- .5,A3 1', 'G3! 1,G4- 1,G4- 1'), bars('r 3', four('G4', 'D#4', 'C4', 'G3'), rests(3, 3), drop('A4', 'G4', 'D4', 2.25), rests(2, 3))],
         band: ['F5_ 3|=F5_ 2.5,r .5|G5_ 3|=G5_ 2.5,r .5|A5_ 3|=A5_ 3|=A5_ 2.5,r .5|r 3'] },
       // The leaf once more, both together. Koto 1 lands on A and lets it sink to the dark side for a moment; then it swings down, two notes from koto 2, two from koto 1, and koto 2 lands on A flat and presses it up to A. The highest A answers, and the leaf swings down once more, now without a dark note, and both land on G
-      { name: 'water', bpm: 82, mark: 'mf', lead: '12 12 2 12 12',
+      { name: 'water', bpm: 82, mark: 'mf', lead: '12 12 2 12 12', place: [null, '1 1 1 1 0'],
         one: [bars(LEAF, 'A4v1+n:D4 2,D4 .5,C4 .5', 'r 2,C5- 1', 'A5 2,C5 .5,A4 .5', 'G3/D4/G4! 3')], two: [bars(low(LEAF, 'G3'), 'n:F3_ 1,G4 .5,D#4 1.5', 'A3 1,G#3^1@1!+n:F3 2 2.9', 'r 1,G5 .5,D5 .5,r 1', 'G3!+n:D3+f:D4 3')], band: ['G4_ 2.5,r .5|F4_ 2.5,r .5|r 3|r 3|G4w_> 3'] },
     ],
   });

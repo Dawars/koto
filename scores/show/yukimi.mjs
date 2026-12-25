@@ -26,7 +26,7 @@ export default function ({ piece, bend, strings, bars, bass, sangen }) {
     players: [sangen(1.05, strings('E3 B3 E4')), bass(.255)],
     sections: [
       // The first flakes fall every one and a half beats, against the beat of the snow: two near (koto 2), one far (koto 1). The fourth is the first note of the tune
-      { name: 'first', bpm: 66, mark: 'p', lead: '-', one: 'r 3.5,B5- .5', two: 'r .5,E3- 1.5,B3- 2', band: [O, dm(E)] },
+      { name: 'first', bpm: 66, mark: 'p', lead: '-', place: ['1.5', '.7'], one: 'r 3.5,B5- .5', two: 'r .5,E3- 1.5,B3- 2', band: [O, dm(E)] },
       // Yuki ga ... furu. Then the long line, a bar each, over the same empty beat but upwards: from E to F, from B to C. In the last two bars the hook again, home this time. Whoever listens has the first two notes back, or slow single notes after the beat, a push that is let go again, a bell. The last answer is already the first fall of flakes
       { name: 'snow', bpm: 66, mark: 'p', lead: '1 2 2 1 2 1 1 2',
         one: bars('r 1,B4! 1,E5w! 1.5,C5t2! .5', 'r 3,B3- .5,E4- .5', 'r 1.5,E3- 1,A3- 1,E4- .5', 'r 1,F5!+f:F4 .5,E5! .5,C5v1! 1,B4!+n:B3 1', 'r .5,A3- 1,E4^1~@.5- 1.5 1.3,A3- .5,n:A4° .5', 'r 1,F4! .5,A4! .5,B4t1!+n:B3 2', 'r 1,B4!+f:B3 1,E5^1~@.5!+n:E4 1.5,C5! .5', 'r 2.5,F5p- .5,E5p- .5,C5p- .5'),
@@ -41,7 +41,7 @@ export default function ({ piece, bend, strings, bars, bass, sangen }) {
         band: [bars('r .5,E3h .5,r 1,E4_ 1,E4u_ .5,r .5', 'r .5,A3h .5,r 1,F3_ 1,B3h .5,A3h .5', 'r .5,E3h .5,r 1,C4_ .5,C4u_ .5,E4_ .5,E4h .5', 'r .5,F3h .5,r 1,C4_ .5,C4u_ .5,B3_ .5,A3h .5', 'r .5,C4h .5,r 1,A3_ 1,A3_ .5,A3u_ .5', 'r .5,A3h .5,r 1,B3_ .5,B3u_ .5,A3h .5,A3u_ .5', 'r .5,E3h .5,B3_ .5,E3u_ .5,E4 .5,E4u .5,E4x! .5,r .5', O),
           bars(dm(EE, E, EE, E), dm(D, D, F, D), dm(A), dm(F, F, F, D), dm(CE, C, CE), dm(D1), dm(E1), `E2p!+E3p! 1,${far},${far},${far}`)] },
       // Koto 1 begins the sentence and does not go on. The beat of the snow stops halfway. In the silence koto 2 breathes out: E, pressed up to F at once and let go
-      { name: 'hush', bpm: 66, mark: 'pp', lead: '12', one: 'r 1,B4! 1,E5w 2', two: 'r 2.5,E4^1~@.1 1.5 1', band: [O, `${far},${far},r 2`] },
+      { name: 'hush', bpm: 66, mark: 'pp', lead: '12', place: ['1', '1.6'], one: 'r 1,B4! 1,E5w 2', two: 'r 2.5,E4^1~@.1 1.5 1', band: [O, `${far},${far},r 2`] },
       // Hana ga ... saku, with the kotos the other way round. The F is pressed up to F sharp, first in koto 1, then in koto 2, where it rises on the empty first beat. From here on both have it on an open string. What falls in threes was snow; now three notes rise under the tune. In the fourth bar one after the other says "ah": koto 2 slides from E up to F sharp, then the shamisen. Then the long line in the warm colour with the hook over it, a beat to each note; then the same with the hook under it
       { name: 'camellia', bpm: 66, mark: 'mp', lead: '2 12 1 12 2 2 1 1',
         one: bars('r 1.5,E3- .5,B3- .5,E4w- 1.5', 'r 1.5,B4 .5,F4^1@.5 2 3', 'r 1,F#4 .5,A4+f:A3 .5,C5v1+n:E4 1.5,B4+f:B3 .5', 'r 1.5,A4+f:A3 .5,B4w+n:B3 2', 'r 1.5,B4-+f:E4 1,E5-+n:B4 1,C5- .5', 'r 2.5,B4- 1,F#4-+n:A3 .5', 'r .5,A3- .5,C5+n:E4 .5,B4+f:E4 .5,A4+n:A3 .5,B4+f:E4 .5,A4+n:E4 1', 'r 1,F#4 .5,A4+f:A3 .5,B4w+n:B3+f:F#4 2'),
@@ -49,7 +49,7 @@ export default function ({ piece, bend, strings, bars, bass, sangen }) {
         band: [bars(O, O, 'r .5,A3h! .5,r 3', 'r 3.5,A3_ .25,/B3_ .25', 'r .5,G3h! .5,r 2.5,G3h! .5', 'r .5,A3h! .5,r 2.5,F#3h! .5', 'r .5,E3h! .5,r .5,E4h! .5,r 1.5,A3h! .5', 'r .5,A3h! .5,r .5,A3_ .5,B3_ .5,B3u_ .5,F#4 .5,F#4u .5'),
           bars(dm(E1), dm(D1), dm(D1, D1, A1, D1), dm(G1), dm(C1, C1, C1, G1), dm(D1, D1, A1, D1), dm(A1), dm(D1))] },
       // Everybody. The tune in both kotos, an octave apart; koto 2 also has the flicker of the lamp between its notes. The line climbs to the highest A. The hook once more, slower and slower, and its last word lands on the first beat. Then furu, a note from each koto, and the flower under the snow: E and B in koto 2, F sharp in koto 1. Under it the beat of the snow is half as fast
-      { name: 'lamp', bpm: 66, mark: 'mf', lead: '12 12 12 12 12 12 12 12',
+      { name: 'lamp', bpm: 66, mark: 'mf', lead: '12 12 12 12 12 12 12 12', place: [null, '0 0 0 0 0 0 0 1'],
         one: [bars('r 1,B4!+n:E4 1,E5w!+n:B4 1.5,C5t2! .5', 'r 1.5,B4!+f:B3 .5,F4w!+n:A3 1.5,C5- .5', 'r 1,E5!+f:C5 .5,C5! .5,E5!+n:A4 .5,A3- .5,F5!+n:A4+f:F4 1', 'r 1,A5!+n:C5+f:F4 .5,F5!+f:A4 .5,E5!+n:A4+f:E4 .5,A3- .5,C5v1!+n:F4 1', 'r 1,B4!+n:E4 1,E5^1~@.5!+n:B4 1.5,C5! .5', 'r 1,B4!+n:B3 1,F4v1!+f:A3 2', 'E3/B3/E4 1.5,B4- 2.5', 'r 1.5,n:F#4° 2.5'), bars('r 1.5,f:E3_ 1.5,f:B3_ 1', O, O, O, 'r 1.5,f:E3_ 2.5', O, O, O)],
         two: [bars('r .5,E3- .5,B3 1,E4 .5,B3- 1,C4t2 .5', 'r .5,D3- 1,B3 .5,F3 1,A3- .5,C4- .5', 'r .5,E3- .5,E4 .5,C4 .5,E4+n:C4 1,F4+n:A3 .5,C4- .5', 'r .5,F3- .5,A4+n:C4 .5,F4+f:A3 .5,E4+n:C4 1,C4+n:F3 .5,A3- .5', 'r .5,E3- .5,B3 1,E4 .5,B3- 1,C4 .5', 'r .5,D3- .5,B3 1,A3w+n:D3 1,>1-13 1', 'E3+n:B3+f:E4 2,E4w-+f:B3_ 2', 'r 1,E3/B3- 3'),
           bars('r 3,f:E3_ 1', 'r 1,n:A3_ 1.5,f:D3_ 1.5', 'r 2.5,f:E3_ 1.5', 'r 2.5,f:E3_ 1.5', 'r 3,f:E3_ 1', 'r 1.5,f:D3_ 2.5', O, O)],

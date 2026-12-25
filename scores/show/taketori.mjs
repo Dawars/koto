@@ -23,7 +23,7 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
     id: 'taketori', title: 'Taketori', scene: 'kaguya', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [1, 0, 7.9], players: [flute(.27)],
     sections: [
       // the axe (koto 2) and its echo (koto 1); then a stalk shines. A game: three notes, and each koto adds one to what the other has just played; the sixth, the bright E, she adds before he has finished. The string that answers goes up with them, D, E♭, F, G
-      { name: 'stalk', bpm: 76, mark: 'mp', lead: '12 1 2 1 12',
+      { name: 'stalk', bpm: 76, mark: 'mp', lead: '12 1 2 1 12', place: ['1 0', '-1 0'],
         one: [bars(ECHO, 'D#4 .5,D4 .5,A4w 3', 'r 2,D#4-+n:D#3 2', 'D#4t1 .5,D4 .5,A4w 1.25,f:A4_ .25,A#4 .5,A4 1', 'r 2,G4-+n:D5 1.5,E5! .5'), bars('r 4', 'r 3,n:D4° 1', rests(3, 4))],
         two: [bars(AXE, 'r 2,D3- .5,A3- 1.5', 'D#3 .5,D3 .5,A3w 1.5,A#3 1.5', 'r 2,F3-+n:F4 2', 'D#3 .5,D3 .5,A3w 1.25,f:A3_ .25,A#3t1 .5,A3 1'), bars(rests(2, 4), 'r 3,n:D4° 1', rests(2, 4))], band: [rests(5, 4)] },
       // she is grown: the whole tune, two bars, two bars, one, one, a half and a half. Whoever does not sing has open fifths, and in the middle he has a wave that falls while she climbs. At the end he comes home to D, and she stays on A, where the moon's tune begins
@@ -34,12 +34,12 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
           'A4-+f:D4 .5,n:F4- .5,D4- .5,n:A3- .5,F3-+f:D4 .5,n:A3- .5,D4- .5,n:F4- .5', 'n:G3-+f:D3 1,F4 .75,f:F4_ .25,E4^1~@.3+n:A3 2 1.3', 'n:G3-+f:D3 1,D4t1 1,A#3 1,A3v1 1', 'D#3 1.5,D3 1.5,D3p- .5,D3p- .5')],
         band: [bars(rests(2, 4), 'r 2,G5^_ 2', '=G5 3,r 1', 'D5 4', '=D5 2,r 2', 'r 4', 'r 2,A5^_ 2')] },
       // autumn: the moon stands there, and the rabbit in it pounds rice (koto 2, bare finger), but only around her first line; then the tunes go on alone. She walks, he calls: the five notes of her name, then the same a fifth higher, then only two. In the holes of his call she answers with an open fifth
-      { name: 'moon', bpm: 76, mark: 'mp', lead: '1 12 12 12 1 12',
+      { name: 'moon', bpm: 76, mark: 'mp', lead: '1 12 12 12 1 12', place: [null, '.5 .5 .8 .8 1'],
         one: [bars('r 1,A4+f:D4 1,A#4w 2', 'D5^1~@.25 2.5 .95,D4- .5,A4- 1', 'r 1,A4 .5,D4- .5,A#4t1 .5,D4- .5,D5^2@.35 1 3', 'r 2.5,A4- .5,E5- 1', 'A4 .5,D4- .5,A#4 .5,D4- .5,D5t1+f:D4 .5,G4- .5,E5 .5,A4- .5', 'F5+n:D5+f:A4 1.5,n:F5- .5,A5+f:A4 1,A5- 1'), bars('r 1.5,n:D4_ .5,r .5,n:D4_ .5,r 1', rests(5, 4))],
         two: [bars('D3p- 3,D3p- .5,D3p- .5', 'r 1,D#3 .5,D3 .5,A3w+n:D3 1.25,f:A3_ .25,A#3 .5', 'A3w+f:D3 2,G3- 2', 'A3- 1,A#3 .5,A3 .5,E4w+n:A3 1.25,f:E4_ .25,F4 .5', 'E4+f:A3 2,A3-+n:D3 .5,f:D4_ .5,G3- .5,f:D4_ .5', 'F3- 1,F4 1,E4 2'), bars(rests(5, 4), 'r 2,n:*E4 2')],
         band: [bars('=A5_> 2,r 2', 'r 2,A5_ 2', '=A5_> 2,r 1,A5_ 1', '=A5_> 1,r 3', 'r 2,A5_ 2', '=A5_ 2,r 2')] },
       // they come, and nothing has weight any more. The first line of the tune upside down, half a bar too late, and note by note in turn: E F B♭, A B♭ E♭, D E♭ A. Then the players change places, and where the third D should be his heart begins to beat again
-      { name: 'cloud', bpm: 76, mark: 'mp', lead: '12 12 12 12',
+      { name: 'cloud', bpm: 76, mark: 'mp', lead: '12 12 12 12', place: ['1', '1'],
         one: [bars('>12-5 2,E5 1,A#4 1', 'r 1,A#4 2,D4 1', 'A4 2.5,F5 1.5', 'r .5,A4 1,D#4 2.5'), bars('r 4', 'r 4', 'n:*A4 2,r 2', 'r 4')],
         two: bars('~A3 2 2,r .5,n:F4° 1.5', 'r .5,A4 1,n:D#3° 2,n:D#3° .5', '>5-12 2,E5 1,A#4 1', 'r 1,A#4 2,D3 1'), band: [bars('A5_ 2,/G5_ 2', '=G5_> 4', 'r 2,G5_ 2', '-A5_> 1.5,r 2.5')] },
       // the farewell: he has the first tune on the lowest strings, she already the moon's, and where one holds a note the other moves. Then both have the same notes together, and only the last one is different
@@ -50,7 +50,7 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
           'D#3! .5,D3! .5,A3w!+n:D3 1.25,f:A3_ .25,A#3! .5,A3! .5,E4!+n:A3 .5', 'r 1,F4! .5,E4!+f:A3 .5,A3^1~@.5! 2 1.5')],
         band: [bars('r 2,G5 2', '=G5 2,r 2', 'r 4', 'A5 4', '=A5w 4', '=A5 2,r 2', rests(2, 4))] },
       // the axe and its echo; her name, shared by both. Then everybody: the first tune in koto 1 and the moon's in koto 2, after two bars the other way round. Both come home with the same line, he on D and she a fifth higher, and the lights go up from his strings to hers. After the last chord the axe, far away: one stroke with its echo, one without
-      { name: 'lights', bpm: 76, mark: 'p', lead: '12 1/2 12 12 12 12 12 12 12 12',
+      { name: 'lights', bpm: 76, mark: 'p', lead: '12 1/2 12 12 12 12 12 12 12 12', place: ['1 0 0 0 0 0 0 0 0/1 0', '-1 0 0 0 0 0 0 0 0/-1 -1'],
         one: [bars(ECHO, 'D#3 .5,D3 .5,A3 3', 'D#4t1 .5,D4 .5,A4w+n:D4 1.25,f:A4_ .25,A#4 .5,A4 .5,F5+n:D5 .5', 'r 1,E5+n:A4 .75,f:E5_ .25,D5+f:A4 .75,f:D5_ .25,E5t1+n:A4 .75,f:E5_ .25', 'A4+f:D4 .5,D4- .5,A#4 .5,D4- .5,D5t1 .5,A3- .5,E5 .5,A3- .5', 'F5+n:D5+f:A4 1.5,n:F5- .25,f:F5_ .25,A5+n:A4 1,f:A4- .25,f:D5- .25,f:E5- .25,f:F5- .25',
           'A5+n:D5+f:A4 1,n:A4- .5,n:D5- .5,F5+n:A#4 1,E5+n:A4 1', 'A#4+n:D#4 1.5,A4w+n:D4+f:A3 1.5,A4 .25,f:E5 .25,A5 .5', 'D6!+n:D5+f:A5 3,r .5,A3- .5', 'r 4'), bars(rests(8, 4), 'r 1,n:*D5+D6 1.5,r 1.5', 'r 4')],
         two: [bars(AXE, 'r 2.5,A#3 .5,A3w 1', 'G3 1,A3!+f:D3 .5,n:D4_ .5,A#3!+f:D3 .5,n:F4_ .5,D4!+f:A3 .5,n:A4_ .5', 'E4!+n:A3 1,f:A3_ .5,A3- .5,n:A3_ .5,A#3- .5,n:A3_ .5,D4- .5', 'F4!+n:F3 1,n:D4_ .5,n:F4- .5,A4t1!+n:D4 1,n:E4_ .5,n:A4- .5', 'n:D3- .5,n:A3- .5,F4! .75,f:F4_ .25,E4w!+n:A3 1,n:A3- .5,n:E4- .5',

@@ -28,12 +28,12 @@ export default function ({ piece, bend, strings, bars, up, flute, bass }) {
   const AGAIN = NAME.replace('A4', 'A4t1'), deep = text => up(text, -12), ring = text => text.replace('C5^2~@.35', 'C5^2~@.35+n:C4');      // the call once more, with a touch of the left hand; an octave lower; with an open string under the bent note
   const REST = 'r 3', step = (a, b) => `${a}p! 1.5,${b}p! 1.5`, BUBBLES = 'f:F4° .25,f:A4° .25,n:C5° .5';
   // ---- down: the slide, one long wave, the first call and its answer from the deep ----
-  const down = { lead: '1 2 1 2',
+  const down = { lead: '1 2 1 2', place: ['0>.3 .3>.6 .6>.9 .9', '0>.3 .3>.6 .6>.9 .9'],
     one: [bars('>13-5 2,r 1', REST, NAME, 'A3/C4/F4- 2,E4- .5,F4- .5'), bars(REST, `r 2,${BUBBLES}`, 'r .5,n:F4_ .5,r 2', 'r 1,f:C4_ .5,r 1.5')],
     two: [bars('r 1.5,F3 .5,C4 .5,E4 .5', 'A4w 1.5,E4 1,C4 .5', 'F3- 1.5,C4- 1,E4- .5', deep(ASKS)), bars(REST, 'r .5,f:C4_ .5,n:E4_ .5,r .5,f:A3_ .5,r .5', 'r 1,n:C4_ .5,r 1.5', 'n:F3_ .5,r 2,f:F3_ .5')],
     flute: bars('D5_> 3', REST, REST, REST), bass: bars(step('F2', 'C3'), step('F2', 'C3'), step('F2', 'C3'), step('F2', 'C3')) };
   // ---- the gate: call, answer, call: whoever has answered calls next ----
-  const gate = { lead: '2 1 1 2 2 1 12 12',
+  const gate = { lead: '2 1 1 2 2 1 12 12', place: [null, '.7'],
     one: [bars('A3- 2,F4- .5,E4- .5', ring(ASKS), LOWER, 'A3/C4/F4- 2,C4- .5,E4- .5', 'A3- .5,F4- 1.5,F4- .5,E4- .5', CRIES, DOWN, HIGH_HOME),
       bars('r 1,n:C4_ .5,f:E4_ .5,r 1', 'r 2.5,f:C4_ .5', 'f:A#3_ .5,n:C4_ .5,r 2', 'r 1,n:A3_ .5,r 1.5', 'r 1,f:C4_ .5,n:E4_ .5,r 1', 'r 2,f:C4_ .5,r .5', 'r .5,n:E4_ .5,r 2', 'r 2.5,f:C5_ .5')],
     two: [bars(`F3/F4/${NAME}`, 'A3/C4/F4- 1.5,E4- .5,C4- .5,A3- .5', 'A#3- 1,F4- 1,C4- 1', SAYS, `F3/C4/F4/${AGAIN}`, 'F3/A#3/F4- 2,A4- .5,A#4- .5', UNDER, 'F3- .5,C4 .5,E4 .5,F4w 1.5'),
@@ -41,7 +41,7 @@ export default function ({ piece, bend, strings, bars, up, flute, bass }) {
     flute: bars(REST, 'r 1.5,G4_< 1.5', '=G4 .5,r 1,D5_< 1.5', '=D5> 1.5,r 1.5', REST, 'r 1.5,D5_< 1.5', '=D5 .5,-G4_< 2,r .5', 'r 1.75,D5_> 1.25'),
     bass: bars(step('F2', 'C3'), step('F2', 'C3'), step('A#2', 'F2'), step('D2', 'A2'), step('F2', 'C3'), step('A#2', 'F2'), step('C3', 'A#2'), step('F2', 'C3')) };
   // ---- the lamps: up in two quick steps, as a jellyfish swims, and then it glides. While one glides, the other jumps. First koto 1 swims ahead, then koto 2 ----
-  const lamps = { lead: '1 2 1 2 2 1 12 1',
+  const lamps = { lead: '1 2 1 2 2 1 12 1', place: [null, '.7'],
     one: [bars('C5 .5,F5 .5,E5w+n:A4 2', 'C5- 2,F5- .5,C5- .5', 'A4 .5,E5 .5,C5^2~@.35 2 1.6', 'F5- 1.5,A#4- 1.5', 'A3- 1.5,C4- 1,E4- .5', 'F4 .5,A#4 .5,A4w 2', 'C4 1,E4 1,F4 1', 'C5^2~@.35 3 1.6'),
       bars('r 2.5,f:C5_ .5', 'r 1,n:F4_ .5,f:C4_ .5,r 1', 'r 2,n:F4_ .5,f:C4_ .5', `r 2,${BUBBLES}`, 'r .5,f:C4_ .5,n:E4_ .5,r 1.5', 'r 2,n:C4_ .5,f:E4_ .5', 'r 1.5,f:C4_ .5,r .5,n:C4_ .5', 'r .75,n:E4_ .75,r .75,n:E4_ .75')],
     two: [bars('A3- 1.5,C4- 1,E4- .5', 'F4 .5,A#4 .5,A4w 2', 'F4- 2,A#4- .5,F4- .5', 'C4^2@.1 .5 .4,A4 .5,F4w 2', 'C5 .5,F5 .5,E5+n:A4 2', 'C5- 1.5,F5- 1.5', 'E5 1,C5 1,A#4 1', 'r .75,C4- .75,r .75,C4- .75'),
@@ -61,15 +61,15 @@ export default function ({ piece, bend, strings, bars, up, flute, bass }) {
     two: [bars(`C4/F4/${AGAIN}`, 'C4/F4/A4- 2,C5- .5,A4- .5', LOWER, 'E4- 1.5,C4- 1.5'), bars('r .5,n:C4_ .5,r 2', 'r 1.5,n:F4_ .5,r 1', 'n:A#3_ .5,r .5,f:F3_ .5,r 1,f:C4_ .5', 'r 2.5,f:A3_ .5')],
     flute: bars('r 1.75,D5_< 1.25', '=D5> .75,r 2.25', 'D5_> 2,r 1', 'r 1.75,G4_> 1.25'), bass: bars(step('F2', 'C3'), step('F2', 'C3'), step('A#2', 'F2'), step('C3', 'A2')) };
   // ---- the box: nothing stops, only the light goes out. E sinks to E flat, and the line of koto 1 falls on, C, B flat, into the A flat with which koto 2 is old ----
-  const box = { lead: '1 2', one: [bars('D#4w! 3', 'C4- 1.5,A#3- 1.5'), bars(REST, 'r 1,n:F4_ .5,r 1,f:F4_ .5')], two: [bars('F3/G#3- 3', '>13-1 3'), bars('r 1,n:F4_ .5,f:C4_ .5,r .5,f:F4_ .5', REST)], flute: bars(REST, REST), bass: bars('C#2_ 3', REST) };
+  const box = { lead: '1 2', place: ['1', '0'], one: [bars('D#4w! 3', 'C4- 1.5,A#3- 1.5'), bars(REST, 'r 1,n:F4_ .5,r 1,f:F4_ .5')], two: [bars('F3/G#3- 3', '>13-1 3'), bars('r 1,n:F4_ .5,f:C4_ .5,r .5,f:F4_ .5', REST)], flute: bars(REST, REST), bass: bars('C#2_ 3', REST) };
   // ---- old: koto 2 has the same call an octave lower. Nobody answers, so it answers itself. In the holes the sea, far away: two notes, then three, at the end all eight strings of light. Koto 1 takes up the call (koto 2 has its last note), and E flat is lifted to E while koto 2 is still. Only then a G: C minor has turned into C major ----
-  const old = { lead: '2 2 2 2 1 1 12',
+  const old = { lead: '2 2 2 2 1 1 12', place: ['1', '1.3 1.3 1.2 1 .8 .5 .2'],
     one: [bars(REST, 'r 2,F4- .5,C5- .5', REST, 'r 1.5,F4- .5,C5- .5,F5- .5', 'D#4^2~@.35! 1,C4! .5,A#3! .5,r 1', 'r .5,C4! .5,D#4^1@.75! 2 3.5', 'F4 .75,>6-13 2.25')],
     two: [bars('G#3! 1,D#4! .5,C4! .5,A#3^2~@.35! 1 1.35', 'r .5,C4! .5,G#3! .5,C4w! 1.5', 'F3! 1,C4t1! .5,A#3! .5,G#3! 1', 'r .5,C4! .5,G#3! .5,F3! 1.5', 'r 2,G#3 1', REST, 'F3 1.5,C4 .5,F4 .5,C4 .5'),
       bars(REST, REST, REST, REST, REST, REST, 'r 1,n:C4_ .5,r 1.5')],
     flute: bars(REST, REST, REST, REST, REST, 'r 2,G4_ 1', '-A4_< 3'), bass: bars('C#2_ 1.5,G#2p! 1.5', 'G#2_ 1.5,D#3p! 1.5', 'C#2_ 1.5,F2p! 1.5', 'G#2_ 1.5,F2p! 1.5', 'G#2p! 1.5,C#2p! 1.5', 'C2_ 1.5,C3p_ 1.5', 'F2 1.5,C3p! 1.5') };
   // ---- the sea: three calls, each from higher up, and the echo comes closer: half a bar later, one beat later, and after a wave of koto 2 both at once. The third call has no hole: it begins like the jellyfish, swims through to the highest note and lands on F. The floor climbs under it, E F A B flat C ----
-  const sea = { lead: '12 12 12 12 12 12 12 12',
+  const sea = { lead: '12 12 12 12 12 12 12 12', place: ['0', '1 1 .8 .6 .4 .2 0'],
     one: [bars(`C4/F4/${AGAIN.replace('E5', 'E5+n:E4')}`, ring(ASKS), HIGHER.replace('F5', 'F5+n:F4'), HOPES, 'C5 .5,F5+n:A4 .5,E5 .5,A4/C5/A5 1.5', 'F5+n:A4 .5,C5 .5,E5+n:A4 .5,F5+n:F4 1.5', UNDER, 'A3- .5,C4 .5,E4 .5,F4w 1.5'),
       bars('r 2.5,f:F4_ .5', 'n:F4_ .5,r 2,f:F4_ .5', 'n:F4_ .5,r 2,f:A4_ .5', 'n:F4_ .5,r 2.5', 'r 1.5,n:*A5 1.5', 'r 2,f:A4_ .5,n:C5_ .5', 'n:E4_ .5,f:C4_ .5,r 1.5,n:C4_ .5', 'r 2,n:C4_ .5,f:A3_ .5')],
     two: [bars('F3/A3/C4 1.5,F3! 1,C4! .5', 'A#3! .5,A3! 1.5,C4 .5,A3 .5', 'F3 1,A3! 1,E4! .5,C4! .5', 'A#3^2~@.35! 1.5 1.35,C4 .5,>7-13 1', 'C4 .5,F4 .5,E4 .5,A4w+n:F3+f:C4 1.5', 'F4+n:A3 .5,C4 .5,E4 .5,F4w+n:F3 1.5', DOWN, HIGH_HOME),
@@ -77,7 +77,7 @@ export default function ({ piece, bend, strings, bars, up, flute, bass }) {
     flute: bars(REST, 'r 1.75,G4_< 1.25', 'D5_< 3', '=D5> 2,r 1', 'C5_< 3', '=C5> 2,r 1', REST, 'r 1.5,D5_> 1.5'),
     bass: bars('F2 1.5,C3 1.5', 'F2 1.5,A2 1.5', 'A#2 1.5,C3 1.5', 'F2 1.5,C3 1.5', 'E2 1.5,F2+C3! 1.5', 'A2 1.5,A#2 1.5', 'C3 1.5,A#2 1.5', 'C3 1.5,D2 1.5') };
   // ---- the sand: both call, koto 1 asks, koto 2 answers. The last way up is the whole scale, A B flat C E, and both left hands lift E to F. The last wave runs up the sand in koto 2, one string after the other, and comes back from the highest string of koto 1. It lands on the low F of everybody, and there is F once more, as a reflection in the water ----
-  const sand = { lead: '12 1 2 12 12 12 12',
+  const sand = { lead: '12 1 2 12 12 12 12', place: ['0 0 0 0 0 .5 1', '0 0 0 0 0 .5 1'],
     one: [bars(NAME, ring(ASKS), 'A#3/C4/F4- 2,A4- .5,A#4- .5', 'r .5,C5 .5,E5^1@.5 2', 'A4/C5/F5! 3', 'r 1,>13-6 2', 'A4+f:C5 3'), bars('r .5,n:F4_ .5,r 1.5,f:F4_ .5', 'r 2.5,f:C4_ .5', 'r 1,n:F4_ .5,f:C4_ .5,r 1', 'n:C4_ .5,r 2.5', REST, REST, 'r 1.5,n:F4° 1.5')],
     two: [bars(deep(NAME), 'A3/C4/F4- 1.5,E4- .5,C4- .5,A3- .5', SAYS, 'r .5,C4 .5,E4^1@.5 2', 'F3!+n:C4 1,C4 .5,F4 .5,A4 .5,C5 .5', 'F5+n:A4+f:C5 3', 'F3+n:C4 3'), bars('f:F3_ .5,n:C4_ .5,r 1.5,f:F3_ .5', 'r 1,n:C4_ .5,r 1.5', 'n:F3_ .5,r 1.5,f:C4_ .5,n:F3_ .5', 'r 2,f:A#3_ .5,n:C4_ .5', REST, REST, REST)],
     flute: bars(REST, 'r 1.75,G4_< 1.25', '-D5_ 2,r 1', 'G4_< 2.5,r .5', 'C5_> 3', REST, 'F4w_> 3'),
