@@ -7,6 +7,8 @@ export const SPAN = 30000, lateOf = (list, now) => { const q = (list ?? []).filt
 export function detailsView({ s: now, root }) {
   const box = Object.assign(document.createElement('div'), { className: 'details' }), list = document.createElement('dl'); box.append(list); root.append(box); let seen = 0, from = performance.now(), version = '';
   fetch(`version.json${globalThis.VERSION ?? ''}`).then(r => r.ok ? r.text() : '').then(readCommit).then(c => { version = c?.short ?? ''; }).catch(() => {});
+  // Does anything really come out? What the browser says of the sound, and the loudest moment of the last .7 s, measured behind everything the page does to it. In English everywhere: it is for whoever looks for a fault.
+  let ear = null, heard = null; const comes = ({ ctx, last, silent }) => { if (silent || !ctx || !last) return ctx?.state ?? 'none'; if (!ear || ear.context !== ctx) { ear = new AnalyserNode(ctx, { fftSize: 32768 }); last.connect(ear); heard = new Float32Array(32768); } ear.getFloatTimeDomainData(heard); let top = 0; for (const v of heard) top = Math.max(top, Math.abs(v)); return `${ctx.state}, ${top > 1e-5 ? `${Math.round(20 * Math.log10(top))} dB` : 'silence'}${navigator.audioSession ? `, ${navigator.audioSession.type}` : ''}`; };
   const rows = () => {
     const t = performance.now(), rate = Math.round(1000 * seen / (t - from)), q = now(), { sound, way, S } = q; seen = 0; from = t; box.classList.toggle('low', !q.playing);
     const about = (k, soft) => describe({ ready: true, still: true, whySound: way.sound, few: null, count: k.count, simple: sound.simple, lack: sound.levels?.at(-1)?.why === 'no body', soft, silent: sound.silent, secure: isSecureContext, gpu: true, why: way.graphics }), d = about(sound, sound.light), say = ([a, b]) => a ? `${a}: ${b}` : b, D = Math.min(2, devicePixelRatio || 1), pct = Math.round(100 * q.sharp);
@@ -17,6 +19,7 @@ export function detailsView({ s: now, root }) {
     const ears = S?.players.filter(p => p.dB !== null && p.dB !== undefined) ?? []; if (ears.length) out.push(['dB', ears.map(p => `${p.name} ${p.dB}`).join(', ')]); /* how loud the phones have heard themselves, to set the limits in together-mic.js by */
     // Before anybody plays: half the way there and back, as each phone measures it.
     const net = (S?.players ?? []).filter(p => p.on).flatMap(p => { const l = lateOf(q.lates?.get(p.id), t); return l ? [tr('together.d.late', { name: p.name, ...l })] : p.trip === undefined ? [] : [tr('together.d.trip', { name: p.name, ms: Math.round(p.trip / 2) })]; }); if (net.length) out.push([tr('together.d.net'), net.join(' · ')]);
+    out.push(['Audio', comes(sound)]);
     if (S) out.push([tr('together.lag'), `${Math.round(1000 * q.lag)} ms`]); if (version) out.push([tr('set.version'), version]); return out;
   };
   const show = () => list.replaceChildren(...rows().flatMap(([a, b]) => [Object.assign(document.createElement('dt'), { textContent: a }), Object.assign(document.createElement('dd'), { textContent: b })])); show(); setInterval(show, 1000); now().sound.report?.(true);

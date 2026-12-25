@@ -1,10 +1,8 @@
 {
-  "id": "together.html",
   "name": "Koto: Play together",
   "short_name": "Koto stage",
   "description": "The big screen for playing the koto together: everybody plays on their own phone, and this screen shows all kotos at once.",
   "lang": "en",
-  "start_url": "together.html",
   "scope": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
