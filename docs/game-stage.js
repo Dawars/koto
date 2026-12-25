@@ -96,7 +96,9 @@ export async function createStage({ sky, koto, top, sound, calm, light = false, 
     for (const [text, size, dy, c] of [[cheered.title, big, 0, cheered.times > 3 ? '#ffffff' : '#fff7ee'], [cheered.line, big * .56, big * .88, '#fff7ee']]) { if (!text) continue; o.font = `700 ${Math.round(size)}px ${FONT}`; o.lineWidth = Math.max(5, size * .2); o.strokeStyle = 'rgba(58,18,46,.88)'; o.strokeText(text, 0, dy); o.fillStyle = c; o.fillText(text, 0, dy); } o.restore();
   }
   // A run you can see: the wind rises (storm.js). README, "Notes to the code"
-  let storm = null, shareOf = null, warm = 0, sent = false, early = 0; A.wind = []; A.gust = run => { if (calm.matches) return; if (LOOK.tipsy) stirred?.reel?.(run); if (storm) storm.blow(run); else early = run; };
+  let storm = null, shareOf = null, warm = 0, sent = false, early = 0; A.wind = []; A.gust = run => { if (calm.matches) return; A.scenic(run); if (storm) storm.blow(run); else early = run; };
+  // onRun: what a scene does of its own in a long run (looks.js). It gets the layers of the picture and may not touch the notes; if it fails, the game goes on without it
+  A.scenic = run => { if (calm.matches || !LOOK.onRun) return; try { LOOK.onRun(run, { sky, koto, stirred, weak: easy || light && !many, gap: Math.abs(A.at(NS - 1, RING)[1] - A.at(0, RING)[1]) / (NS - 1) }); } catch (e) { console.warn('scene:', e.message); } };
   const bringStorm = () => { sent = true; import('./storm.js').then(m => { storm = m.createStorm(); shareOf = m.shareOf; A.wind = storm.petals; if (early) storm.blow(early); }).catch(() => {}); };      // loaded with the first song, not before the menu. Without it there is no wind, and the game goes on
   function wind(ms, dt, gap, on, clear, rx) {
     const thrifty = { easy, light }, blowing = on && A.heat > 1 && !calm.matches; warm += ((on && A.heat > 3 ? 1 : 0) - warm) * (calm.matches ? 1 : 1 - Math.exp(-dt * 1.5));
