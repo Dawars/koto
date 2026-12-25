@@ -1,26 +1,7 @@
 // Four songs of our own for "Play together" (CREW in game-core.js): two kotos that people play, and shakuhachi and shamisen that nobody plays (band.js). Made to be remembered: a short figure with a rhythm of its own that comes back often.
-// Written as duets.js and band-score.js say; duets.js loads this file. ../scores/songs.md has the pictures, the rules they were written by and what was thrown away. Nothing here is taken from any song, score or recording. Each song has one task, in one sentence.
-import { TUNE } from './game-core.js'; import { prepare } from './note-events.js';
-// steady: every part at one speed, as the scripts in ../scores need it that count beats. Without it the speed bends as written in `pace`.
-// expressed: expression.js leaves them alone. It would slow down at the end of every phrase, and here the pulse has to go through; the speed they need is in pace.
-// The speed of a song as a curve. The song is written at its fastest speed, and pace says for a part where in it (in beats) which speed is reached: { lights: [[0, 112], [28, 112], [32, 94]] }. Between two points it changes evenly; a part that is not named goes on as the one before ended. So nothing can come closer together than the check has seen.
-// swell: [part, beat] or [part, beat, mark]: from there the loudness of the kotos moves evenly to the next mark.
-export const speeds = steady => function bend(p, pace, swell = []) {
-  const at = (name, b) => { const q = p.starts.find(x => x.name === name); return q.t + b * q.beat; }, level = t => p.dynamics.filter(q => q[0] <= t + .1).at(-1)[1];
-  for (const [name, b, mark] of swell) { const t = at(name, b), old = p.dynamics.find(q => Math.abs(q[0] - t) < .1); if (old) old[2] = true; else p.dynamics.push([t, mark ?? level(t), true]); p.dynamics.sort((a, b) => a[0] - b[0]); }
-  for (const q of p.starts) { const now = pace[q.name]?.map(x => Math.round(x[1])); q.pace = now ? [...new Set(now)].join(' to ') : undefined; } let last = ''; for (const q of p.starts) { q.pace ??= last; last = q.pace.split(' to ').at(-1); }
-  const points = p.starts.flatMap(q => (pace[q.name] ?? []).map(([b, bpm]) => [q.t + b * q.beat, bpm])), own = 60 / p.starts[0].beat, bpm = t => { const i = points.findLastIndex(q => q[0] <= t + 1e-9); if (i < 0) return points[0][1]; const [a, x] = points[i], [z, y] = points[i + 1] ?? [a, x]; return z > a ? x + (y - x) * (t - a) / (z - a) : x; };
-  const step = .01, W = [0]; for (let i = 0; i < Math.ceil((p.seconds + 3) / step); i++) W.push(W[i] + step * own / bpm((i + .5) * step)); const w = t => { if (t <= 0) return t; const x = t / step, i = Math.min(W.length - 2, Math.floor(x)); return W[i] + (x - i) * (W[i + 1] - W[i]); };
-  for (const q of p.starts) q.from = w(q.t); if (steady) return p;      // from: when the part begins as it is played
-  const move = n => { const t0 = n.t, t1 = w(t0); if (n.len) n.len = w(t0 + n.len) - t1; if (n.busy) n.busy = w(t0 + n.busy) - t1; if (n.curve?.length) n.curve = n.curve.map(([d, v]) => [w(t0 + d) - t1, v]); n.t = t1; n.was ??= t0; };      // was, and written below: the time before the speed was bent, as expression.js keeps it; by them the beats are found (easier in together-core.js)
-  p.notes.forEach(move); p.second.notes.forEach(move); prepare(p.second); for (const b of p.band ?? []) b.notes.forEach(move);
-  for (const q of p.starts) { q.written = q.t; q.t = w(q.t); } TUNE[p.id] = TUNE[p.id].map(w);
-  p.dynamics = p.dynamics.map(([t, ...x]) => [w(t), ...x]); p.seconds = w(p.seconds); return p;
-};
-// Who sits beside the kotos: gain is how loud, against the seats in band.js.
-export const flute = (gain, more) => ({ kind: 'shakuhachi', gain, ...more }), sangen = (gain, tuning = [50, 57, 62]) => ({ kind: 'shamisen', tuning, gain });
-export function originals(piece, { steady = false } = {}) {
-const bend = speeds(steady);
+// Written as duets.js and band-score.js say; shows.js loads this file and hands it its tools (piece, bend, flute, sangen). ../scores/songs.md has the pictures, the rules they were written by and what was thrown away. Nothing here is taken from any song, score or recording. Each song has one task, in one sentence.
+// expressed: expression.js leaves them alone. It would slow down at the end of every phrase, and here the pulse has to go through; the speed they need is a curve (bend, speeds in shows.js).
+export function originals({ piece, bend, flute, sangen }) {
 // gallop: a soft note that leads into a stressed one is struck twice, down and up
 const gallop = s => s.replace(/([A-G]#?\d)_ \.5(?=,[A-G]#?\d!)/g, '$1_ .25,$1_ .25');
 // bold: a part that has to drive: its off-beats are as strong as its other notes

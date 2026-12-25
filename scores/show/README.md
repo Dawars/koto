@@ -4,7 +4,7 @@ Fifteen backdrops of "Your koto" are also stages of "Play together", with a plac
 
 Two kotos are played by people (with more players both are doubled). Shakuhachi, shamisen and bass koto only accompany, and nobody plays them.
 
-Each piece is one file, `<id>.mjs`, with its story in `<id>.md`. `../show.mjs` loads them. They are not in the game yet, and up to 25 December 2026 they were only checked and measured, not heard.
+Each piece is one file, `<id>.mjs`, with its story in `<id>.md`. `../show.mjs` loads them. Since 25 December 2026 they are in "Play together", as provisional pieces that are still being revised. After every change run `node scores/bundle.mjs`, which puts them into the game.
 
 | Piece | Stage | Length | With the two kotos | The idea |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ Found out by the composers while they measured.
 - **A long note that sways** does so in the game under the finger of whoever holds it. The recordings let it sway as written.
 
 ## What makes them worth hearing
-From the notes on composing (`../composing.md`, `../songs.md`) and from listening to our first four songs.
+From the notes on composing (`../composing.md`) and from listening to earlier songs of ours.
 1. **One picture, one task.** The task is one sentence, written down first.
 2. **A hook** of one or two bars with a rhythm that is recognised when it is only clapped, a hole or a note off the beat, and one step that is not expected. It is heard within ten seconds and comes back at least six times, a little different each time.
 3. **Questions and answers.** Phrases come in pairs, one open, one closed. A second tune contrasts: longer notes, higher, another rhythm. The highest note of the piece is kept for one place.

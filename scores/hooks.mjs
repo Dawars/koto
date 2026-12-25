@@ -1,9 +1,9 @@
 // How often does the hook of each new song come back, when is it first heard, and how is the tune made? node scores/hooks.mjs [ids]
-import './written.mjs'; const { piece } = await import('../docs/duets.js'), { originals } = await import('../docs/originals.js'), { show } = await import('./show.mjs'), ids = process.argv.slice(2);
+import './written.mjs'; const { piece } = await import('../docs/duets.js'), { songs } = await import('../docs/shows.js'), { show } = await import('./show.mjs'), ids = process.argv.slice(2);
 // the hook of each: steps in half tones and lengths in beats, from the first bar(s) of its main part; it counts at any height, and also with one step changed. A show piece says itself where its hook stands: hook = [part, from beat, to beat]
 const HOOK = { kitsunebi: [[0, 5], [.5, 1]], tako: [[12, -5, 2], [.5, 1, .5]], 'tobi-ishi': [[7, -2, 2, 3, -3], [.5, .5, .5, .5, 1]], 'yuki-no-eki': [[-1, -2, -5], [1.5, .5, .5]] }, NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], name = m => NAMES[m % 12] + (Math.floor(m / 12) - 1);
-const played = [...originals(piece), ...await show(ids)];
-for (const p of [...originals(piece, { steady: true }), ...await show(ids, { steady: true })].filter(p => !ids.length || ids.includes(p.id))) {
+const played = [...songs(), ...await show(ids)];
+for (const p of [...songs(true), ...await show(ids, { steady: true })].filter(p => !ids.length || ids.includes(p.id))) {
   const real = played.find(q => q.id === p.id), order = [...p.notes].sort((a, b) => a.t - b.t).map(n => n.t), turn = [...real.notes].sort((a, b) => a.t - b.t).map(n => n.t), sounds = t => t === undefined ? NaN : turn[order.findIndex(x => x >= t - 1e-6)];      // a moment of the score as it is played
   const S = p.tuning.strings, at = t => { const s = p.starts.filter(x => x.t <= t + .01).at(-1); return s; }, tune = new Map(); for (const n of p.notes) { if (n.low || ['slide', 'rub', 'harmonic', 'tremolo'].includes(n.tech)) continue; const k = Math.round(n.t * 100); if (!tune.has(k) || S[n.s] > S[tune.get(k).s]) tune.set(k, n); }
   const T = [...tune.values()].sort((a, b) => a.t - b.t), iv = T.slice(1).map((n, i) => S[n.s] - S[T[i].s]), len = T.slice(1).map((n, i) => (n.t - T[i].t) / at(T[i].t).beat); let figure = HOOK[p.id];

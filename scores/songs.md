@@ -53,7 +53,7 @@ The user liked the songs overall and named five places. What was behind them, an
 
 Rules from this for the next song:
 1. Nobody may stop the pulse except where the song means it.
-2. A change of speed is a curve, never a step (`bend` in `../docs/originals.js`). `node scores/joins.mjs` lists the speed of every bar, the largest change and the places where nobody plucks.
+2. A change of speed is a curve, never a step (`speeds` in `../docs/shows.js`, which the songs get as `bend`). `node scores/joins.mjs` lists the speed of every bar, the largest change and the places where nobody plucks.
 3. A new part grows out of the one before: its figure begins under the end of the old one.
 4. A player who has begun stays, softer if need be.
 5. A song arrives. The end is written first, and the last chord gets time to ring.
