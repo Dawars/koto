@@ -31,4 +31,9 @@ ok(/baked = \(\) => \{ A\.lit \?\?= import\('\.\/glow-bake\.js'\)/.test(stage) &
 ok(/A\.glow\?\.draw\(ms\)/.test(stage) && /const all = !A\.view && !calm\.matches && A\.look \?/.test(bake) && /live = calm\.matches \? null : A\.lights/.test(bake), 'it is drawn with the strings, and not over the live koto or with less motion');
 ok(/plus-lighter/.test(bake) && /SOFT = \.5/.test(bake), 'it adds its light to the wood, on a canvas of half the dots');
 
+// after a song: the picture goes on until the strings and their glow are at rest, and then stops, to save the battery
+{ const { steady } = await import('../glow-light.js'), play = readFileSync(new URL('../play.js', import.meta.url), 'utf8'), loop = play.split('\n').find(l => l.startsWith('  if (onScreen && !document.hidden')) ?? '';
+  ok(/stage\.springing \|\| stage\.ringing \|\|/.test(loop) && /A\.ringing = !A\.view && \(A\.glow\?\.on \|\| !calm\.matches && ms - Math\.max\(\.\.\.A\.shake\) < 3e3\)/.test(stage) && /t < 3 && !calm/.test(stage), 'the finish screen and a pause are drawn until no string swings and none glows');
+  const L = steady(1), dark = new Float32Array(3); L.have.fill(.78); let t = 0; while (L.step(dark, 1 / 60) && t < 60) t += 1 / 60; ok(t > .5 && t < 6, `the brightest glow is gone ${t.toFixed(1)} s after the music has ended, so the pictures do stop`); }
+
 if (fails) { console.log(`${fails} failed`); process.exit(1); } else console.log('all glow checks passed');
