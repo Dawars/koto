@@ -287,7 +287,7 @@ function heard(m) {
 // Something else was chosen on a phone. A song or a scale is heard at once, from here. The page remembers all of it for the next time.
 function chosen(was) {
   const keys = ['song', 'mode', 'scale', 'level', 'voice', 'setting', 'side', 'lag', 'tuned']; if (keys.some(k => JSON.stringify(was[k]) !== JSON.stringify(S[k]))) kept.set('localStorage', 'together-last', JSON.stringify({ ...Object.fromEntries(keys.filter(k => k !== 'voice' || !S.quiet).map(k => [k, S[k]])), sound: 2 }));
-  if (S.phase !== 'lobby' || was.phase !== 'lobby' || !S.players.some(p => (p.here ?? p.on))) return; if (free() ? was.scale !== S.scale : was.song !== S.song) queueMicrotask(() => { if (S?.phase === 'lobby') taste(); }); else if (was.mode !== S.mode || was.level !== S.level) quietly();
+  if (S.phase !== 'lobby' /* before it, it may have been the result of the last song */ || !S.players.some(p => (p.here ?? p.on))) return; if (free() ? was.scale !== S.scale : was.song !== S.song) queueMicrotask(() => { if (S?.phase === 'lobby') taste(); }); else if (was.mode !== S.mode || was.level !== S.level) quietly();
 }
 // What the phones cannot know: whether there is a performance to watch again, and whether it is on now.
 let reported = '', relayed = false; function report() { const m = { tape: !!tape?.good, film: !!film, wide: relayed }, s = JSON.stringify(m); if (s === reported || !desk) return; reported = s; say({ k: 'show', ...m }); }

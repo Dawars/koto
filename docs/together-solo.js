@@ -14,8 +14,10 @@ export function createSolo({ st, holding, send, clogged = () => false, own = () 
     if (own) for (const e of buf.slice(n)) e.own = true;
   }
   const hand = (m, wait, own) => { if (wait > SOON) queue.push({ m, own, at: clock() + 1000 * wait }); else tell(m, wait, own); };
-  function collect(m) {
-    if (m.type === 'song' || m.type === 'stop') queue = []; if (m.type === 'song' || m.type === 'add') { const ahead = m.at0 === undefined ? 0 : m.at0 - (audio() ? heard() : 0); for (const n of m.notes) hand(n, ahead + (n.t ?? 0), m.type === 'song'); }
+  // The koto's own notes are handed over once, at the start of the song, often before the big screen has given the stage. So they are always noted down, and told when their time comes, if this phone has the stage by then.
+  const timed = m => { queue = []; if (m.type === 'song') collect({ ...m, type: 'add' }, true); };
+  function collect(m, own = false) {
+    if (m.type === 'add') { const ahead = m.at0 === undefined ? 0 : m.at0 - (audio() ? heard() : 0); for (const n of m.notes) hand(n, ahead + (n.t ?? 0), own); }
     else if (m.type === 'move') { buf = buf.filter(e => e[1] !== 'm' || e[2] !== m.s); buf.push([0, 'm', m.s, r3(m.L)]); } else if (m.type === 'silence') buf.push([0, 'q', 0]); else tell(m, 0);
   }
   function flush() {
@@ -24,7 +26,7 @@ export function createSolo({ st, holding, send, clogged = () => false, own = () 
   // Whatever the game tells its sound comes by here first. The phone keeps playing all of it, but without a sound while the big screen has it, so it can go on at once when the connection is lost.
   function hears(m) {
     if (m.type === 'move') L[m.s] = m.L; if (m.type === 'press') bent[m.s] = m.semis; if (m.type === 'volume') { volume = m.value; if (muted !== 'all') return false; later({ ...m, value: 0 }); return true; } if (!on) return false;
-    if (m.type === 'pluck' || m.type === 'add' || m.type === 'rub' || m.type === 'song') act = clock(); if (mine() && !fresh) { collect(m); if (buf.length) hurry ||= setTimeout(() => { if (on && mine() && !fresh) flush(); else hurry = 0; }, HURRY); } return false;
+    if (m.type === 'pluck' || m.type === 'add' || m.type === 'rub' || m.type === 'song') act = clock(); if (m.type === 'song' || m.type === 'stop') { timed(m); if (!mine() || fresh) buf = []; } if (mine() && !fresh) { if (m.type !== 'song' && m.type !== 'stop') collect(m); if (buf.length) hurry ||= setTimeout(() => { if (on && mine() && !fresh) flush(); else hurry = 0; }, HURRY); } return false;
   }
   const mute = yes => { if (yes === muted) return; muted = yes; st.silent = !!yes; /* yes: 'all', or 'rest': the big screen plays the second koto and the band, the phone only the player's own. st.silent: a second koto or a band that is made only now starts without a sound too (partner in play.js) */ later({ type: 'volume', value: yes === 'all' ? 0 : volume ?? (st.mute ? 0 : st.volume) }); };
   // ---- the song ----
