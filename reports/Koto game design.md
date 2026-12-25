@@ -505,7 +505,8 @@ On phones the second koto comes from stored notes already [C], so it costs hardl
 | Three Games: **Maritsuki**, Kakurenbo, Kisha gokko, solo | 1943 | 2039 |
 | Tegoto, solo | [1946](https://komuso.com/pieces/pieces.pl?piece=2620) | 2042 |
 | Sarashi-fū Tegoto, two kotos | [1952](https://ja.wikipedia.org/wiki/さらし風手事) | 2048 |
-| Fūrin and Senkō hanabi, Mushi no uta; Isuzugawa, Matsuri no taiko, Nakazora ginuta, London no yoru no ame, solos | After 1940, the last four after 1946 | 2036 or later, 2042 or later |
+| **London no yoru no ame**, a night of rain in London, solo | [1953](https://www.kotosangen.com/kotosangen/rondonno_yeno_yu.html) | 2049 if it was first printed in 1953; in no case before 2048 (checked 25 December 2026; year of the first print not found) |
+| Fūrin and Senkō hanabi, Mushi no uta; Isuzugawa, Matsuri no taiko, Nakazora ginuta, solos | After 1940, the last three after 1946 | 2036 or later, 2042 or later |
 
 *Left out:* songs and children's songs, because the game has no singing and the poets have rights of their own. Etenraku Variations, because others wrote the orchestra part.
 
@@ -525,6 +526,7 @@ On phones the second koto comes from stored notes already [C], so it costs hardl
   | 雲のあなたに・赤い牛の子・**谷間の水車** Tanima no suisha | 990 | A look at the water wheel |
   | 独奏曲集: Counting-song Variations, Summer Pieces, **Three Games** | 1,265 | The missing rest of Maritsuki |
   | さくら変奏曲 Sakura Variations | 1,210 | From Sakura to Sakura |
+  | [ロンドンの夜の雨・衛兵の交替・泉](https://miyagikai.gr.jp/?s=ロンドンの夜の雨&post_type=product) London no yoru no ame | 1,210 | Solo showpiece, if we want it |
   | Later: 春の訪れ・比良; 吹雪の花; 瀬音 | 1,155; 1,155; 1,210 | Miyagi route, four kotos, showpiece |
 
   The shop is closed until 6 January 2027. The Miyagi museum in Tokyo is being rebuilt until spring 2027. The National Diet Library in Tokyo is open from 5 January, except 10 and 11 January; there one can look for first prints and their years.
