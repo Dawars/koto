@@ -21,6 +21,7 @@ export function toneFilter(c, [slope, curve]) {
 export const EASY = 180;      // to save battery, phones calculate this many resonances: about 15% less work, and the tone is hardly less exact (0.63 instead of 0.54 dB off on average)
 // light: play notes worked out beforehand (light-sound.js). few: on phones, calculate only the resonances that are heard most (order.json).
 // share: the kotos of this sound share one thread and its time (koto-processor.js); fits: what a second one has to know for it.
+// beside, set from outside: another sound of this page, whose context it shares (together-door.js)
 // spare: play the stored notes when the 3D body does not load; they are nearer to it than the simple body (README, "Levels of the sound"). For pages that need nothing but the notes: the lab, the player and the room change the koto itself, and that only works live.
 export function createSound({ start: first, onmessage, onerror, light = false, few = 0, share = false, spare = false }) {
   const q = { ctx: null, node: null, tone: null, room: 0.55, ready: null }; let wet, conv, filter, flat, gainFilter, trim, watcher = null, keep = null, telling = false, soft = null, loud = 1, easy = false, lack = ''; const lengths = []; let order = null, turning = Promise.resolve(), built = null, drops = 0;
@@ -31,7 +32,7 @@ export function createSound({ start: first, onmessage, onerror, light = false, f
     try {
       const Ctx = globalThis.AudioContext; if (!Ctx) { q.silent = true; q.ctx = { get currentTime() { return performance.now() / 1000; }, state: 'running', sampleRate: 48000, resume: async () => {} }; return; }      // no sound at all here: the game still runs, by the computer's clock
       if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch { /* older iPhones */ }      // otherwise the iPhone's silent switch also silences the koto
-      const c = q.ctx = new Ctx({ latencyHint: 'interactive' }), going = c.resume().catch(() => {});
+      const c = q.ctx = q.beside?.ctx ?? new Ctx({ latencyHint: 'interactive' }), going = c.resume().catch(() => {});
       const work = light ? null : thread(); work?.catch(() => {});      /* beside the body, not after it */ if (!light) { await loadMesh(); if (!meshFile && spare) { light = await import('./light-sound.js').then(m => m.fetchNotes()).then(() => true, () => false); lack = light ? 'no body' : ''; } } if (!light) await work; const o = first(); o.lengths.forEach((v, s) => { lengths[s] = v; }); loud = o.volume;
       if (!light) await quietly(() => make(o));
       flat = new GainNode(c); gainFilter = new GainNode(c, { gain: 0 }); filter = new ConvolverNode(c, { disableNormalization: true }); conv = new ConvolverNode(c, { buffer: q.roomBuffer?.(c) ?? smallRoom(c), disableNormalization: true }); wet = new GainNode(c, { gain: q.room });

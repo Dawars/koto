@@ -73,7 +73,7 @@ export function places({ history = globalThis.history, location = globalThis.loc
   }
   function arrive() { clearTimeout(busy); busy = null; stack = kept() ?? [now()]; settle(true); }
   // popstate and hashchange both come for one step of the browser; the second finds nothing left to do.
-  const moved = () => { if (busy) return arrive(); const h = now(), s = kept(); if (s && h === stack.at(-1) && s.length === stack.length) return; if (s) stack = s; else { stack = [...stack, '']; set(false, h); } /* an address typed by hand: the browser made a new entry for it */ want = null; if (open) go(read(h)); };
+  const moved = () => { if (/\/together(\.html)?$/.test(location.pathname)) return; if (busy) return arrive(); const h = now(), s = kept(); if (s && h === stack.at(-1) && s.length === stack.length) return; if (s) stack = s; else { stack = [...stack, '']; set(false, h); } /* an address typed by hand: the browser made a new entry for it */ want = null; if (open) go(read(h)); };
   listen('popstate', moved); listen('hashchange', moved);
   return {
     first,      // where the address pointed when the page loaded; null for an address that is not ours
@@ -84,7 +84,7 @@ export function places({ history = globalThis.history, location = globalThis.loc
   };
 }
 // ---- the other pages: the lab, the player and the room have one screen each ----
-// Their choices stand in the address as #piece=usagi&speed=0.8. A refresh keeps them, and a link can carry them. Only what differs from the page's own start is written, a moment after the last change and into the same entry of the history.
+// README, "The choices of the other pages"
 // controls: { name: an element, or the radio buttons of one group }. To be called when the page has set itself up: what the address names is then chosen, and each control is told as if a person had done it.
 export function choices(controls, { history = globalThis.history, location = globalThis.location, wait = 300 } = {}) {
   const group = c => !c.tagName, get = c => group(c) ? [...c].find(r => r.checked)?.value ?? '' : c.type === 'checkbox' ? c.checked ? 'yes' : 'no' : String(c.value), tell = (c, ...types) => { for (const t of types) c.dispatchEvent(new Event(t, { bubbles: true })); };

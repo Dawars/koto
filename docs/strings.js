@@ -1,5 +1,7 @@
 // What happens on a string, the same on every screen. A screen says what is played; how a string sounds and swings is here and nowhere else, and the light along it in left-show.js (strings.test.mjs looks for copies).
-import { GEOM, stringY, forceAt, USUAL, placeFor } from './koto-model.js'; import { JI } from './ji.js'; import { noteEvents, slideNotes } from './note-events.js';
+import { GEOM, stringY, forceAt, USUAL, placeFor, lengthFor } from './koto-model.js'; import { JI } from './ji.js'; import { noteEvents, slideNotes } from './note-events.js';
+// for a tuning (MIDI numbers): how much of each string sounds, m
+export const lengthsOf = tuning => tuning.map(m => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((m - 69) / 12)))));
 // ---- the picture ----
 // The part of a string that swings goes from its right end to the right edge of its bridge. freeEnd: that edge, for a string of length L.
 export const freeEnd = L => GEOM.headX + L - JI.depth / 2;
