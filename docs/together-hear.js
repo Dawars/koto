@@ -1,16 +1,17 @@
-// "Together", when the sound comes from the phones: can their players hear them? A page cannot read how loud the keys of a phone have set it, and the game does not ask for the microphone (the user had that check taken out), so each phone plays three notes and asks.
-// The phones take turns, GAP ms apart in the order of joining, or nobody could tell which one it was. "No" crosses the player out on the big screen (speaker 0) until they hear it. "Yes" is kept until the tab is closed.
-export const GAP = 1500, NOTES = [[4, 0], [7, .28], [9, .56]];      // NOTES: string, seconds
-// play(): sounds the notes. changed(): the page draws itself anew. store: { get(), set(text) }.
-export function createHearing({ play, changed, store, wait = setTimeout, drop = clearTimeout }) {
-  let state = store.get() === 'yes' ? 'yes' : '', timer = 0;      // '': nothing asked yet, 'soon': its turn comes, 'ask', 'no', 'yes'
+// "Together", when the sound comes from the phones: can their players be heard? A page cannot read how loud the keys of a phone have set it. So when a player presses "I'm ready", the phone plays a short tune and listens to itself (together-mic.js).
+// Heard: that is proof, and nobody is bothered. Not heard: the player is crossed out on the big screen (speaker 0) and told to turn the phone up; one tap says that they do hear it, as a phone may filter its own sound out. No microphone, or no permission: the phone only asks.
+// Once it is settled, it stays so until the tab is closed.
+// check(): plays and listens; resolves to 'heard', 'silent', 'denied' or 'no'. play(): only plays. changed(): the page draws itself anew. store: { get(), set(text) }.
+export function createHearing({ check, play, changed, store }) {
+  let state = store.get() === 'yes' ? 'yes' : '', turn = 0, listens = true, said = false;      // '': nothing known, 'listen', 'ask', 'no': not heard, 'yes'. listens: whether the microphone may be used. said: the player has said so, not the microphone
+  const to = s => { state = s; if (s === 'yes') store.set('yes'); changed(); };
+  async function go() { const mine = ++turn; said = false; to('listen'); const r = await check(() => mine === turn); if (mine !== turn) return; if (r === 'denied') listens = false; to(r === 'heard' ? 'yes' : r === 'silent' ? 'no' : 'ask'); if (r === 'denied' || r === 'no') play(); }
   return {
-    get state() { return state; }, get asks() { return state === 'ask' || state === 'no'; }, get deaf() { return state === 'no'; },
-    // needed: this phone has to sound, and its player looks at the open room. turn: how many phones play before it.
-    news(needed, turn = 0) {
-      if (needed && !state) { state = 'soon'; timer = wait(() => { timer = 0; if (state !== 'soon') return; state = 'ask'; play(); changed(); }, 600 + GAP * Math.max(0, turn)); }
-      else if (!needed && state === 'soon') { drop(timer); timer = 0; state = ''; } else if (!needed && state === 'ask') state = '';
-    },
-    more() { play(); }, answer(yes) { state = yes ? 'yes' : 'no'; if (yes) store.set('yes'); changed(); },
+    get state() { return state; }, get deaf() { return state === 'no'; }, get shows() { return ['listen', 'ask', 'no'].includes(state); },
+    // The player has pressed "I'm ready". needed: this phone has to sound.
+    ready(needed) { if (needed && !state) return go(); },
+    // The sound is back on the big screen, or a song begins: nobody listens or asks any more.
+    off() { if (state === 'listen' || state === 'ask') { turn++; state = ''; } },
+    more() { if (listens) return go(); play(); }, get said() { return said; }, answer(yes) { turn++; said = true; to(yes ? 'yes' : 'no'); },
   };
 }
