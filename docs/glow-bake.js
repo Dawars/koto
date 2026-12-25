@@ -1,6 +1,6 @@
 // The glow on the wood where it is not worked out live: the still and the flat koto, and every koto of the big screen in together.html. Loaded only there.
 // What each string lights up was worked out beforehand on the simulated koto (tools/bake_glow.mjs, glow.png and glow.json): the same resonances and colours as the live
-// glow of body-view.js, at the brightest moment of a note, then fading as the note does. What it cannot show: bridges moved for a song, strings ringing along with each other.
+// glow of body-view.js, at the brightest moment of a note, then fading as the note does. What it cannot show: bridges moved for a song, strings ringing along with each other. On the big screen the glow comes live from the sound instead where it can (A.lights).
 // The light is added to the wood (plus-lighter), as body-view.js does, on a canvas of its own at half the dots: it is soft anyway, and so weak graphics chips are spared.
 import { woodTop } from './body-view.js';
 const ver = globalThis.VERSION ?? '', SOFT = .5, NX = 12, NY = 2; let data = null;
@@ -8,6 +8,9 @@ const load = () => data ??= Promise.all([fetch(`glow.json${ver}`).then(r => r.js
 
 // How strong the glow of string s is, t seconds after its pluck, against the moment baked: as the note fades (glow.json), after a short rise.
 export const strength = ({ key, step, loud }, s, t) => { const L = loud[s], i = t / step, a = Math.floor(i); if (t < 0 || a >= L.length - 1) return 0; return Math.min(1, t / .03, (L[a] + (L[a + 1] - L[a]) * (i - a)) / L[Math.round(key / step)]); };
+
+// How much of each string's glow shows when several glow at once: as light simply added, thirteen would be white from end to end (four already in places). sum: of their strengths.
+export const share = sum => sum > 1 ? sum ** -.8 : 1;
 
 // A: the stage (game-stage.js): its camera (project), size and plucks (shake). top: its upper canvas; the glow goes just below it. rim(): the outline of the wood.
 export async function glowLayer(A, top, rim, calm) {
@@ -20,8 +23,8 @@ export async function glowLayer(A, top, rim, calm) {
     g.setTransform(SOFT * A_, SOFT * B, SOFT * C, SOFT * D, SOFT * (x0 - A_ * u0 - C * v0), SOFT * (y0 - B * u0 - D * v0)); g.drawImage(strip, 0, 0); g.restore(); };
   return {
     draw(ms) {
-      s2.clearRect(0, 0, W, H); s2.globalCompositeOperation = 'lighter'; let any = false;
-      if (!A.view && !calm.matches && A.look) for (let s = 0; s < 13; s++) { const a = strength(J, s, (ms - A.shake[s]) / 1000); if (a < .02) continue; any = true; s2.globalAlpha = a; s2.drawImage(pic, 0, s * H, W, H, 0, 0, W, H); }
+      s2.clearRect(0, 0, W, H); s2.globalCompositeOperation = 'lighter'; const all = !A.view && !calm.matches && A.look ? A.shake.map((t, s) => strength(J, s, (ms - t) / 1000)) : [], k = share(all.reduce((a, b) => a + b, 0)); let any = false; const live = calm.matches ? null : A.lights?.(ms) ?? null;      // lights: the glow from the sound of this moment (glow-live.js); false while the wood is still, null when there is none
+      if (live !== null) { if (live) { any = true; s2.globalAlpha = 1; s2.drawImage(live, 0, 0, W, H); } } else for (let s = 0; s < all.length; s++) { if (all[s] < .02) continue; any = true; s2.globalAlpha = all[s] * k; s2.drawImage(pic, 0, s * H, W, H, 0, 0, W, H); }
       if (!any) { if (shown) { c.style.display = 'none'; shown = false; } return; }
       const w = Math.round(A.W * SOFT), h = Math.round(A.H * SOFT); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } else g.clearRect(0, 0, w, h);
       if (!shown) { c.style.display = ''; shown = true; } g.save(); g.setTransform(SOFT, 0, 0, SOFT, 0, 0); g.clip(rim()); g.globalCompositeOperation = 'lighter';

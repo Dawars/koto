@@ -3,6 +3,7 @@
 The order follows `reports/Koto game design.md`, which has the reasons and details. Finished items move out of this list.
 
 ## 1. Repairs first
+- [x] "Have you played an instrument before?" (the user, 24 December 2026: broken and unpolished) comes only at the end of the first tutorial, as a card with a bud, an opening and an open blossom, and goes on to the song without tuning again. Before, it also came at the first "Play" of a player who already knew a tuning, on an empty lesson screen, and led to the tuning (`meet` in `docs/round.js`)
 - [ ] Try the sound on a real iPhone with the ring switch set to silent. The game asks for it already (`navigator.audioSession` in `sound.js`); nobody has heard it yet
 
 ## 2. Game
@@ -34,6 +35,11 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Learning with a teacher, the rest (plan, section 3; built with five songs on 24 December 2026): the teacher plays one phrase first, and players who answered "A little" are offered the harder versions when round 1 went well
 - [x] Decided on 24 December 2026: a song with a teacher goes slowly first with the tune together, 75 seconds at the most, then at full speed with the second koto
 - [x] Round 1 has its music: the wheel and Sakura for two (`docs/duets.js`) close the line, the taste after the tutorial is Sakura for two, and Kagome, Usagi and Edo Lullaby have written second voices (`teacher`)
+- [ ] **The start is still monotone, the main problem** (measured in the plan, section 3). The trial of 24 December 2026 did not come into the game: it added little and complicated things. The next idea should make what is there better, not add more
+- [ ] Decide: do the short slides over three strings in the other songs become taps again? 24 on Easy, 32 on Normal, most in Tōryanse and Kōjō no Tsuki for two (`glissandi` in `docs/game-core.js`)
+- [ ] Pushes leave no time: 36 of the 38 in rounds 1 and 2 end less than 0.25 seconds before the next note. End a push as soon as the note is up, so that the hand is free (`pushOf` in `docs/game-core.js`; old challenge links must stay right)
+- [x] Strings break: the first in the hundredth song, at a random moment while it is played, then now and then with at least ten safe songs in between. A new one costs 2 petals, in a window at the next menu or start, or in the store (`docs/snap.js`)
+- [ ] Strings that break, on a real phone: listen to the snap, and is the chance for each song (5%, so about 30 songs between two breaks) right?
 - [ ] Round 1: listen to the wheel and Sakura for two inside the game. The wheel takes about two minutes on Easy: right for a beginner's sixth song?
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)
 - [ ] Round 1 on a real phone: is the teacher loud enough, does the second koto start in time, and are the stored notes good enough for it? If not, the live koto can work out each part of the teacher once and store it as a sound file, with the strings ringing along
@@ -52,7 +58,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] New folk songs to fill the regions, own arrangements of the old tunes: Saitarō Bushi and Aizu Bandaisan (North), Kokiriko Bushi (Centre), Konpira Fune Fune (Inland Sea), Kuroda Bushi and Itsuki Lullaby (Kyūshū), Tinsagu nu Hana and Asadoya Yunta with an Okinawan tuning
 - [ ] More songs with pulls and tremolos, so that each is in three songs (plan, section 3)
 - [ ] A clean note list of Rokudan, all six sections, from the [koto book of 1888](https://dl.ndl.go.jp/info:ndljp/pid/857651), the first in staff notation. The first section is in the game, read from recordings (plan, section 3)
-- [ ] Real koto figures with their own rhythm and sung word (table in the plan, section 4): カーラリン at the end of Sakura, the three rhythms of コロリン, シャシャテン. Needs the timing of カーラリン from someone who can hear it
+- [ ] Rhythms of the koto and of Japan: how to introduce them without complicating things (what there is: plan, section 4)
 - [ ] A short slide over four or five strings before a long note, in "Sakura, long" (plan, section 4)
 - [ ] Try on a phone: does a zigzag of one's own start when it is meant, and never by a thumb that only rolls on a string?
 - [ ] Try the new start screen and room on a real phone: does everything fit above the browser's bars, and is "All songs" found?
@@ -63,7 +69,11 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] **Listen to the band** (`docs/band.html`): shakuhachi, shamisen and bass koto are calculated live and play behind the koto, so far by numbers only. Which one sounds wrong, and what? In the game: "Sakura with everybody" and four more trial songs, only on this computer
 - [x] Etenraku Imayō, the first song with a shakuhachi. The user listened to two versions of the flute and chose the first one (24 December 2026), so `docs/shakuhachi.js` stays as it is unless the user says otherwise
 - [ ] Etenraku Imayō on a real phone: does the flute come through, and are two and a half minutes on Easy right?
-- [ ] The band in "Play together": as players on the stage who are not people. And in the iPhone app, whose own sound thread does not have these instruments
+- [ ] The band in "Play together" sounds from the big screen (25 December 2026). Next: show its players on the stage. Listen in a real room: are shakuhachi, shamisen and bass koto loud enough beside eight kotos, and not too loud beside two?
+- [ ] The band in the iPhone app, whose own sound thread does not have these instruments
+- [ ] The fifteen show pieces (`scores/show/`) are in "Play together" as provisional ones, by the user's wish (25 December 2026). After listening to eight of them the user wants two changed: *Hina no yoru*, a single deep bass note at 0:17 is out of place; *Lánchíd*, stumbles at 0:13 and 0:19 and a change of rhythm that sounds like stumbling (the lamps, the dance and the way into the two banks are good). The other seven have no verdict yet
+- [ ] Koto 2 of three show pieces has nothing to pluck on Easy for long, because there it has only tremolos and harmonics: *Lánchíd* 38 s, *Amadare* 19 s, *Taketori* 17 s (`WAITS` in `together.test.mjs`). Write something for that player
+- [ ] The coast of Okinawa (`coral`) and London have no piece of their own yet
 - [ ] Notes for the nine pieces by Miyagi (1913 to 1928): no score can be read online. Ask the Miyagi Michio Memorial Museum for the years of the first prints (they decide for the USA), then notes from an old print, or by ear for the four pieces with old open recordings (Tanima no suisha, Seoto, Haru no otozure, Kotori no uta)
 - [ ] Try pushes, pulls and glissandi of one's own on a phone: is one string of help enough for a thumb, does the finger that plucks start a glissando by mistake, and is Good for a note bent without need fair?
 - [ ] White rings, harmonic circles and the touch that makes a harmonic show and work only after harmonics are unlocked, also in free play. Today the touch goes by level (plan, section 3, "Touching the strings opens with its technique")
@@ -76,7 +86,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Listen on a phone: are the blossoms clearly in front of the koto's own notes now, and are p and f in "Sakura, long" strong enough?
 - [ ] Try on an iPhone with Screen Distance on: does "iPhone Is Too Close" pause the song (`docs/away.js`)? Built from the signs a page may get, not confirmed
 - [ ] Try the curved border on a phone: enough room to push strings 5 to 8, and no harmonic or mute caught by mistake?
-- [ ] Pushes on every string (the user, 24 December 2026): remove the limit on strings 1 to 4 (`FIRST` in `docs/left-hand.js`), and let the border between the hands end not in the upper left corner but further right, to leave room for a thumb (`curve` in `docs/left-show.js`). The marks for harmonics on strings 2 and 3 have to move right with it (`mark` in `docs/game-stage.js`; numbers in the plan, section 4)
+- [x] Pushes on every string (the user, 24 December 2026): strings 1 to 4 too, the border between the hands ends further right at the top, and on phones the koto is seen straight from above, so string 13 has room below it for a swipe. With a high string 1 (some Hirajōshi have it an octave higher) the border follows its bridge
+- [ ] Try on a real phone: the new view of the koto. Are the gaps between the strings, 23 to 25 points, wide enough for tapping, and do strings 1 and 13 answer at the edge of the screen?
 - [ ] Does free play sound better than songs on a phone? The user thought so, then doubted it (21 December 2026). Measured on the computer: same engine, same commands, the same ten notes of Sakura at most 1.6 dB apart. A busy phone calculates fewer resonances until the page is loaded again: under 1 dB in every band even at the fewest (60), the last seconds of the ringing up to 2.5 dB softer. Below that it changes to stored notes, where strings no longer ring along. If it comes up again: settings, "Show graphics and sound details", and compare the sound line in a song and in free play. Also to try: a finger left of the rings mutes the string, and in songs that area is wider
 - [ ] Listen to the vibrato: is it deep enough (60 cents), is five times a second right, and may it start after 0.35 s (0.2 s on pink notes)?
 - [ ] Vibrato: the pink long notes of the right hand are the places for it. New levels put them where a player would let the note sway, not on every note that is long; the songs we have are checked for that too
@@ -87,7 +98,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Sound of a loose pick: a little rattle on every pluck
 - [ ] Try the petal storm and the cheering figures on a real phone: does it run smoothly, and do the figures have room above the points? Both are built
 - [x] "Play together": replace the 3D people in the audience, who looked too much like the figures of a well-known game maker. They are now flat figures in the manner of woodblock prints (`docs/together-crowd.js`)
-- [x] "Play together", one player alone: the bridges on the big screen moved in jerks while tuning. They now glide through every place between two messages (`createBridges`). Still to see on a real television: whether the glow on the wood flashes
+- [x] "Play together", one player alone: the bridges on the big screen moved in jerks while tuning. They now glide through every place between two messages (`createBridges`). The glow on the wood no longer flashes with every message: a moving bridge counted as a pluck (24 December 2026)
 - [ ] "Play together": try the new connection with real phones on a busy Wi-Fi. Rebuilt and tried with several players in one browser, with gaps of 5 s, dead lines and a closed room, but not with real devices (24 December 2026)
 - [ ] First visit on a real iPhone: does the page scroll at once now? The standstill was measured and fixed with WebKit on a Mac, up to 4.8 s before and 0.19 s after. To try it again as a first visit, delete the website's data in Safari's settings
 - [ ] "Play together" from outside the Wi-Fi: built and tried with a relay of our own on one computer (24 December 2026). Still to do by the owner of the Cloudflare account: create the TURN key and publish the program, five steps in `relay/README.md`. Then try it with a phone on mobile data. Until then nothing of it shows

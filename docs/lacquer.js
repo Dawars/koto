@@ -1,5 +1,5 @@
 // The look of the seared wood and of the cloth covers (both below), and the fancy look of the lacquered kotos: a clear, polished coat that mirrors the sky of the scene, and gold dust under it that glitters.
-// The glitter follows the idea of the sand in the game Journey: every flake lies at its own random angle and flashes only while it throws the light straight into the eye, so few flash at a time, and very brightly. There the player moves; here the light sways, and a ringing string shakes the flakes round it.
+// The glitter: every flake lies at its own angle and flashes only while it throws the light straight into the eye. README, "Notes to the code"
 // Written once, in the shader language of WebGPU with a type on every `let`; `glsl` turns it into the one of WebGL for the still koto (still-view.js), where the light stands still. Both call it only for the skins that need it: a coat costs plain wood nothing, and the char costs a lacquered koto nothing.
 // soft() is the smooth noise of the wood in body-view.js and still-view.js.
 export const COAT = `
@@ -13,9 +13,11 @@ fn flake(p: vec2f, turn: f32, size: f32, off: f32, few: f32, big: f32) -> vec4f 
 fn strewn(p: vec3f) -> vec4f {      // four sizes, the larger ones on top, turned against each other, so that no rows show
   let s: vec2f = vec2f(p.x, p.y + p.z); let k: f32 = cloud(s); var o: vec4f = flake(s, 2.2, 640., 900., .98 - .62 * k, .30) * vec4f(1., 1., .85, .62); let c: vec4f = flake(s, .5, 400., 10., .985 - .55 * k, .30); let b: vec4f = flake(s, 1.3, 215., 250., .99 - .34 * k, .30); let a: vec4f = flake(s, .9, 92., 400., .995 - .17 * k, .27);
   if (c.z > .12) { o = c * vec4f(1., 1., 1., .8); } if (b.z > .12) { o = b; } if (a.z > .12) { o = a; } return o; }
-fn gilt(under: vec3f, p: vec3f, o: vec4f, light: f32) -> vec3f { let k: f32 = cloud(vec2f(p.x, p.y + p.z)); let leaf: vec3f = vec3f(.80, .46, .12); return mix(under + leaf * (.004 + .045 * k * k) * light, leaf * (.10 + .42 * light) * o.w, o.z); }      // the gold in plain light; the finest powder cannot be seen one by one: a warm haze
+// Shell instead of gold (螺鈿, raden): thin mother-of-pearl, whose colour turns from green over blue to rose with the angle of the light.
+fn nacre(e: vec2f) -> vec3f { return vec3f(.46, .62, .64) + vec3f(.34, .24, .28) * cos(6.283 * (vec3f(0., .36, .64) + 2.1 * e.x + 1.3 * e.y)); }
+fn gilt(under: vec3f, p: vec3f, o: vec4f, light: f32, shell: f32) -> vec3f { let k: f32 = cloud(vec2f(p.x, p.y + p.z)); let leaf: vec3f = mix(vec3f(.80, .46, .12), nacre(o.xy), shell); return mix(under + leaf * (.004 + .045 * k * k) * light, leaf * (.10 + .42 * light) * o.w, o.z); }      // the gold in plain light; the finest powder cannot be seen one by one: a warm haze
 fn lean(o: vec4f, n: vec3f, v: vec3f, sun: vec3f) -> vec2f { let h: vec3f = normalize(sun + v); return o.xy + .6 * (n.xy - h.xy); }      // how far a flake is from throwing the light into the eye: 0, 0 is a flash
-fn glitter(e: vec2f, amount: f32) -> vec3f { let d: f32 = dot(e, e); return (vec3f(11., 8.4, 4.6) * exp(-330. * d) + vec3f(1.05, .60, .16) * exp(-18. * d)) * amount; }      // the flash, and the soft sheen of metal
+fn glitter(e: vec2f, amount: f32, shell: f32) -> vec3f { let d: f32 = dot(e, e); return (mix(vec3f(11., 8.4, 4.6), vec3f(7.4, 9.0, 9.0), shell) * exp(-330. * d) + mix(vec3f(1.05, .60, .16), 1.15 * nacre(e * 1.6), shell) * exp(-18. * d)) * amount; }      // the flash, and the soft sheen of metal
 // The way from the eye by the mirror to the sky. Out: sideways, up or down (0: straight above), how much is mirrored: little when one looks straight down on it, more at the far edge.
 fn bounce(p: vec3f, n: vec3f, v: vec3f, coat: f32) -> vec3f { let m: vec3f = normalize(n + .012 * vec3f(soft(p.xy * vec2f(17., 46.) + 5.) - .5, soft(p.xy * vec2f(13., 38.) + 90.) - .5, 0.)); let r: vec3f = reflect(-v, m); return vec3f(r.x, atan2(-r.y, r.z), (.055 + .945 * pow(1. - max(dot(m, v), 0.), 5.)) * coat); }
 // The sky in that mirror: the bright low sky with a few thin twigs before it, the sun or the moon as a long streak with its glow, the dark sky above, and toward the player the edge of a bright gap. way: where the light has swayed to.
@@ -32,7 +34,7 @@ fn cloth(p: vec3f, n: vec3f, v: vec3f, sun: vec3f) -> vec2f {
   let far: vec2f = fwidth(q); let seen: f32 = 1. - smoothstep(.30, .85, max(far.x, far.y)); let up: f32 = step(.25, fract((i.x + i.y) * .5)); let round_: f32 = mix(f.y, f.x, up); let along: f32 = mix(f.x, f.y, up); let thread: f32 = rnd(vec2f(mix(i.y, i.x, up), 31. * up + 7.));
   let tip: vec2f = mix(vec2f(1.1 * along, 1.7 * round_), vec2f(1.7 * round_, 1.1 * along), up) * seen; let m: vec3f = normalize(n + vec3f(tip.x, tip.y * (1. - side), tip.y * side)); let gap: f32 = 1. - seen * (.62 * pow(abs(2. * round_), 4.) + .22 * pow(abs(2. * along), 4.));
   let worn: f32 = (.80 + .40 * mix(.5, thread, .35 + .65 * seen)) * (.86 + .28 * soft(s * vec2f(150., 420.))) * (.90 + .20 * soft(s * vec2f(34., 30.) + 5.)); return vec2f((.30 + .88 * max(dot(m, sun), 0.)) * gap * worn, .22 * pow(1. - max(dot(n, v), 0.), 3.)); }`;
-// Seared wood. A koto of plain paulownia is burnt dark with a hot iron and brushed, so the soft part of every ring turns into a dark brown band and the hard part stays tan. Where the bridges stand and are pushed to and fro, tuning after tuning, they rub the char off again, and the light wood shows in streaks along the strings.
+// Seared wood: burnt dark and brushed; where the bridges are pushed to and fro the light wood shows. README, "Notes to the code"
 // bare: the wood itself. burnt: the char on it. cut: how the board was cut, as in grain(). top: 1 on the top, 0 on the sides, which no bridge ever touches.
 export const SEAR = `
 fn bands(p: vec3f, cut: f32) -> f32 {      // which growth ring this spot belongs to: wider and wavier than the fine lines of grain(), because fire takes several rings together

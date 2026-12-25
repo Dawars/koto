@@ -1,6 +1,6 @@
 // The rounds with a teacher (the game plan, section 3): who plays what on the second koto, a song that goes twice, help for a player who got lost, a taste of the showcase of the round, and the question about music after the tutorial. Which songs are in the round and when they open: progress.js.
 // Loaded with the other files a song needs (play.js), before the first one starts.
-import { chart } from './game-core.js'; import { ROUND, WAYS, played, through, stopOf } from './progress.js'; import { t as tr } from './texts.js';
+import { chart, TUNE } from './game-core.js'; import { ROUND, WAYS, played, through, stopOf } from './progress.js'; import { t as tr } from './texts.js';
 // The small tunes with a teacher, on Easy. Sakura is played alone. The pieces for two kotos (duets.js) have a second part of their own; the teacher plays that one.
 // In Round 2 every stop has one, on the level it is played at there.
 export const TAUGHT = ['kagome', 'tetsudo', 'usagi', 'edo', 'wheel', 'sakura-duo'], taught = (song, level) => level === 'easy' && TAUGHT.includes(song) || stopOf(song, level) >= 0;
@@ -40,18 +40,30 @@ export function onto(n, from, to) {
 // ---- a taste of later ----
 // Before a round, once: some seconds of its showcase. For Round 1 that is after the tutorial, for Round 2 before its first stop. from and to: seconds of the song before feel.js spreads its chords (n.at), each time a whole line.
 export const SHOWCASE = { song: 'sakura-duo', level: 'full', from: 66.7, to: 73.5 }, SPARE = { song: 'sakura', level: 'normal', from: 7.4, to: 14 }, NIGHT = { song: 'kojo', level: 'normal', from: 44.9, to: 52.3 };      // SPARE: while the pieces for two kotos could not be loaded. NIGHT: before the first stop of Round 2, its showcase with the teacher
+// The map unlocks many songs. Use the existing duet preview from central Japan.
+export function japanShowcase() {
+  const song = 'furusato-duo', [from, to] = TUNE[song];
+  return { song, level: 'full', from, to };
+}
 export function excerpt(p, level, from, to, lead = 1) {
   const w = n => n.at ?? n.t, some = list => list.filter(n => w(n) >= from && w(n) <= to).map(n => ({ ...n })), notes = some(p.notes), other = p.second ? some(p.second.notes) : [], t0 = Math.min(...[...notes, ...other].map(n => n.t)) - lead;
   for (const n of [...notes, ...other]) { n.t -= t0; if (n.at != null) n.at -= t0; if (n.next != null) n.next -= t0; if (n.on != null) n.on -= t0; }
   const c = chart({ ...p, notes, second: undefined, parts: undefined, starts: undefined, dynamics: undefined, seconds: Math.max(...notes.map(n => n.t)) + 1.8 }, level); if (other.length) c.second = { ...p.second, notes: other }; return c;
 }
 // ---- the question ----
-// Once, after the tutorial: has the player made music before? Only who has for years is asked whether the harder versions should open at once (WAYS.ahead in progress.js). Nobody is asked for their age, and the answer to the second question can be changed in the settings.
+// Once, right after the first tutorial and nowhere else: has the player made music before? Only who has for years is asked whether the harder versions should open at once (WAYS.ahead in progress.js). Nobody is asked for their age, and the answer to the second question can be changed in the settings.
 export const MUSIC = ['new', 'some', 'years'];
+// The pictures on the answers: a bud, a blossom that opens, an open blossom.
+const PETAL = '<path d="M0 0C-10-5-11-16-4-20L0-17 4-20C11-16 10-5 0 0Z" fill="#f7b3c4" stroke="#c9506f" stroke-width="1.2" stroke-linejoin="round"/>', petals = (turns, k = 1) => turns.map(a => `<g transform="rotate(${a}) scale(${k})">${PETAL}</g>`).join(''), STEM = '<path d="M0 0Q-1 8 1 15" fill="none" stroke="#6b4a3a" stroke-width="2.4" stroke-linecap="round"/><path d="M0 2C-5 1-7-3-7-6L0-3 7-6C7-3 5 1 0 2Z" fill="#8a3a52"/>';
+const PICTURES = {
+  bud: `<g transform="translate(24 30)"><path d="M0 0C-9-3-8-14 0-21 8-14 9-3 0 0Z" fill="#f08aa6" stroke="#c9506f" stroke-width="1.2"/>${STEM}</g>`,
+  half: `<g transform="translate(24 31)">${petals([-46, 46, -20, 20])}${STEM}</g>`,
+  open: `<g transform="translate(24 24)">${petals([0, 72, 144, 216, 288])}${[0, 72, 144, 216, 288].map(a => `<path transform="rotate(${a + 36})" d="M0 0V-7" stroke="#c9506f" stroke-width="1.2"/>`).join('')}<circle r="3" fill="#f2c84e"/></g>`,
+}, ON = { new: 'bud', some: 'half', years: 'open' };
 export function question({ el, say, keep, lead = '', ahead, then }) {
-  const card = (text, small, answers) => { const d = el('div'), row = el('div'); row.className = 'go'; d.className = 'ask'; if (lead && small === null) d.append(el('p', lead)); d.append(el('b', text)); if (small) d.append(el('p', small)); for (const [words, act] of answers) { const b = el('button', words); b.type = 'button'; b.onclick = act; row.append(b); } d.append(row); say(d); row.firstChild.focus({ preventScroll: true }); };
+  const card = (text, small, answers) => { const d = el('div'), row = el('div'); row.className = 'go'; d.className = 'ask'; if (lead && small === null) d.append(el('p', lead)); d.append(el('b', text)); if (small) d.append(el('p', small)); for (const [words, act, picture] of answers) { const b = el('button'), p = el('span'); p.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">${PICTURES[picture]}</svg>`; b.append(p, el('span', words)); b.type = 'button'; b.onclick = act; row.append(b); } d.append(row); say(d); row.firstChild.focus({ preventScroll: true }); };
   const done = () => { say(''); then(); };
-  card(tr('ask.music'), null, MUSIC.map(k => [tr(`ask.${k}`), () => { keep.set('game-music', k); if (k !== 'years') return done(); card(tr('ask.ahead'), tr('ask.aheadText'), [[tr('ask.open'), () => { ahead(true); done(); }], [tr('ask.steps'), () => { ahead(false); done(); }]]); }]));
+  card(tr('ask.music'), null, MUSIC.map(k => [tr(`ask.${k}`), () => { keep.set('game-music', k); if (k !== 'years') return done(); card(tr('ask.ahead'), tr('ask.aheadText'), [[tr('ask.open'), () => { ahead(true); done(); }, 'open'], [tr('ask.steps'), () => { ahead(false); done(); }, 'bud']]); }, ON[k]]));
 }
 // ---- in the game ---- what play.js asks for; o: its functions and state
 // st.turns: how often the song goes and what the teacher plays each time ('tune', 'voice'), or nothing for a song without a teacher; st.turn: which time it is. "Play again" after the counted one is that one alone.
@@ -67,13 +79,17 @@ export function lessons({ st, sound, stage, el, say, keep, play, songChart, song
     const was = { game: st.game, auto: st.auto, demo: st.demo }, t0 = performance.now(), me = { skip: () => me.end(), tap() { if (performance.now() - t0 > 600) me.end(); }, end(away = false) { if (st.tease !== me) return; st.tease = null; quiet(); stage.holding.clear(); stage.push.fill(0); Object.assign(st, was, { mode: 'pause', pos: was.game ? was.game.c.seconds + 1 : 0 }); say(''); then(away); } };
     Object.assign(st, { tease: me, lesson: null, wait: false, auto: true, demo: false }); play(excerpt(dress(songOf(song)), level, from, to), .8); say(words);
   }
-  // After the tutorial: the question about music, once, then some seconds of what the round leads to, then the whole song. unasked: the page was closed before the answer, or the game went from the browser to the Home Screen.
-  const unasked = () => !keep.get('game-music', '') && known.size && !passed().length && !+keep.get('game-played', 0) && !st.rival && !inRoom() && st.song === ROUND.songs[0];
+  // The end of the first tutorial (tuneNow in play.js): the question about music, then some seconds of what the round leads to, then the whole song. The koto is in tune already, so nothing is tuned again.
+  // Whoever leaves without an answer, or comes to the Home Screen with the tutorial behind them, is not asked later: on its own, before a song, the question looked like a second tutorial.
   function meet(prize = '') {
     st.lesson = {}; st.game = null; st.pos = 0; mode('lesson'); stage.show('learn'); question({ el, say, keep, lead: prize, ahead(on) { st.ahead = WAYS.ahead = on; keep.set('game-ahead', on ? 'yes' : 'no'); }, then: () => offerHome(() => { const show = songOf(SHOWCASE.song) ? SHOWCASE : SPARE, go = away => { st.lesson = null; st.plain = false; if (away) menu(); else begin(false); }; if (loud()) tease(show, tr('later.round', { r: 1, title: tr(`song.${show.song}.title`) }), go); else go(); }) });
   }
   // The first stop of Round 2, before it is played for the first time: some seconds of how the same song will sound at the end of the round.
   const nightfall = () => st.song === NIGHT.song && st.level === 'easy' && !st.slow && !st.reading && !st.rival && !inRoom() && loud() && !keep.get('game-night', '') && !played(passed(), NIGHT.song);
   function showNight() { st.game = null; st.pos = 0; tease(NIGHT, tr('later.round', { r: 2, title: tr(`song.${NIGHT.song}.title`) }), away => { if (away) return menu(); keep.set('game-night', 'seen'); begin(false); }, sung); }      // who leaves the page meanwhile hears it the next time
-  return { teaches, uncounted, says, takeTurns, secondTime, unasked, meet, nightfall, showNight };
+  function previewStage(japan, hint, back) {
+    const clip = japan ? japanShowcase() : NIGHT;
+    tease(clip, tr('song.' + clip.song + '.title') + ' · ' + hint, () => { menu(); back(); }, sung);
+  }
+  return { previewStage, teaches, uncounted, says, takeTurns, secondTime, meet, nightfall, showNight };
 }

@@ -84,7 +84,7 @@ export const count = (kept, song) => PETALS.filter(p => has(kept, song, p)).leng
 export const GOODS = { tuner: { price: 10 }, ...Object.fromEntries(Object.entries({ 'wood-red': 4, 'wood-indigo': 4, 'wood-gold': 6, 'wood-musashino': 6, 'art-fuji': 4, 'art-wisteria': 4, 'art-cranes': 4, 'art-koi': 4, 'ji-black': 3, 'ji-red': 3, 'ji-gold': 4, 'cord-gold': 3, 'cord-rose': 2, 'cord-sky': 2 }).map(([id, price]) => [id, { price, skin: id.split('-') }])) };
 // May this skin be worn? The ones without a price are free.
 export const mayWear = (own, kind, name) => !GOODS[`${kind}-${name}`] || `${kind}-${name}` in own;
-export const bought = kept => Object.fromEntries(String(kept ?? '').split(',').map(x => x.split(':')).filter(([k, p]) => GOODS[k] && /^\d+$/.test(p ?? '')).map(([k, p]) => [k, +p]));
+export const bought = kept => Object.fromEntries(String(kept ?? '').split(',').map(x => x.split(':')).filter(([k, p]) => (GOODS[k] || k === 'string' /* snap.js */) && /^\d+$/.test(p ?? '')).map(([k, p]) => [k, +p]));
 export const purse = (earned, own) => Math.max(0, earned - Object.values(own).reduce((a, p) => a + p, 0));
 // Returns the new text to keep, or null if it is theirs already or the petals are not enough.
 export const buy = (kept, id, earned) => { const own = bought(kept); return !GOODS[id] || id in own || purse(earned, own) < GOODS[id].price ? null : Object.entries({ ...own, [id]: GOODS[id].price }).map(([k, p]) => `${k}:${p}`).join(','); };
@@ -103,9 +103,26 @@ export function roundNext(passed, song = '', level = '') {
 }
 // The next stop of Round 2. Whoever is ahead goes to the harder versions first.
 export function nightNext(passed, song = '', level = '') { const free = S2.filter(s => !was(passed, s) && isOpen(passed, ...s) && !(s[0] === song && s[1] === level)), n = WAYS.ahead && free.find(s => s[1] !== 'easy') || free[0]; return n ? { song: n[0], level: n[1] } : null; }
-// The next stop that is still open, other than the song just played: along the rounds, then on the map. With the map open, whoever walks Round 2 from its start stays in it. When all are passed: nothing.
+// The next stop that is still open, other than the song just played: along the rounds, then on the map. With the map open, whoever walks Round 2 from its start stays in it. Full is always optional. Stop after Normal.
 export const nextStop = (passed, song = '', level = '') => {
   const at = stopOf(song, level), n = !mapOpen(passed) ? roundNext(passed, song, level) ?? (roundDone(passed) ? nightNext(passed, song, level) : null) : at >= 0 && S2.slice(0, at + 1).every(s => was(passed, s)) ? nightNext(passed, song, level) : null; if (n) return n;
   const home = regionOf(song), start = REGIONS[0], out = home === start && mapOpen(passed) && !REGIONS.some(r => r !== start && playedIn(passed, r)), others = REGIONS.filter(r => r !== home), rows = out ? [...others, home] : [home, ...others], free = (r, l) => r.songs.find(id => !passed.includes(`${id} ${l}`) && isOpen(passed, id, l) && !(id === song && l === level));      /* out: the map has just opened, so "Next" leads out into it */
-  for (const [r, l] of [...rows.flatMap(r => [[r, 'easy'], [r, 'normal']]), ...rows.map(r => [r, 'full'])]) { const id = free(r, l); if (id) return { song: id, level: l }; } return null;
+  for (const [r, l] of rows.flatMap(r => [[r, 'easy'], [r, 'normal']])) { const id = free(r, l); if (id) return { song: id, level: l }; } return null;
 };
+
+// A retry is still the next step. Do not exclude the song selected in the library.
+export function homeStop(passed) {
+  const next = nextStop(passed);
+  const { song, level } = next ?? { song: ROUND.songs[0], level: 'easy' };
+  // With early access to harder levels, a practice piece can be outside the round.
+  const round = roundDone(passed) ? ROUND2 : ROUND;
+  const inLine = round.stops ? stopOf(song, level) >= 0 : round.songs.includes(song);
+  const path = !mapOpen(passed) && inLine ? round : regionOf(song);
+  const items = path.stops ?? path.songs.map(id => [id, path === ROUND ? undefined : level]);
+  const steps = items.map(([id, difficulty]) => ({
+    id, difficulty,
+    done: difficulty ? was(passed, [id, difficulty]) : played(passed, id),
+    current: !!next && id === song && (!difficulty || difficulty === level),
+  }));
+  return { song, level, path: path.id, steps };
+}

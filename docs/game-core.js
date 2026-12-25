@@ -47,6 +47,8 @@ function pushes(notes, strings) {
     const end = d + Math.min(e - .12, 1.4); Object.assign(a, { tech: 'push', curve: [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]] }); notes.splice(notes.indexOf(b), 1); tune.splice(i + 1, 1); last = a.t;
   }
 }
+// Songs that only "Play together" offers (shows.js). They are not in SONGS, so the menu, the map, the petals and the phrase of the day know nothing of them.
+export const CREW = [];
 // Old Japanese melodies after the notations in Japanese Wikipedia (うさぎ, かごめかごめ, 江戸子守唄, 通りゃんせ, ずいずいずっころばし, 故郷), read 2026-12-19. The bass lines are ours.
 const MOON = 'F#4 .5,F#4 .5,B4 .5,C#5 .5,D5 .5,C#5 .5,B4|', NOW = 'G4 .5,E4 .5,F#4 .75,F#4 .25,B3,r', CASTLE = `${MOON}G4 .5,G4 .5,F#4 .5,F4 .5,F#4,r|${MOON}${NOW}|D4 .5,D4 .5,C#4 .5,B3 .5,G4 .75,G4 .25,F#4|E4 .5,F#4 .5,G4 .75,G4 .25,F#4,r|${MOON}${NOW}`, RUN = 'r .25,D4 .5,B3 .5,D4 .5,F#4 .5,F#4 .5,D4 .5,D4 .25,F#4 .25,D4 .25';
 const MUSHI = 'G4 .5,E4 .5,A4 .5,A4 .5,G4 .5,G4 .5,E4|C5 .5,C5 .5,A4 .5,A4 .5,G4,r|', CHIN = 'G4° .5,A4° .5,G4° .5,A4° .5,G4° .5,G4° .5,G4°|';
@@ -82,7 +84,7 @@ export const SONGS = [
     tune: '~G3 4 2|G4,A4 .5,C5 .5|E5,D5 .5,C5 .5|E5,D5 .5,C5 .5|D5,C5 .5,G4 .5|A4,C5 .5,G4 .5|*A4 4|~G3 4 2|r .5,D5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,E5 .5,E5 .5,E5 .5|D5 .5,D5 .5,C5 .5,A4 .5|r .5,E4 .5,G4 .5,E4 .5|G4 .5,A4 .5,D5 .5,C5 1.5|D5 .5,E5 .5|C5 .5,D5 .25,C5 .25,A4 .5,G4 .5|~G3 4 2|A4,G4 .5,G4 .5|A4 .5,C5 .5,E5|E5 1.5,G5 .5|D5 .5,C5,G4 .5|*A4 4|~G3 4 2|A4 .5,A4 .5,A4 .75,A4 .25|A4 .5,A4 .5,*D4+A4 4',
     bass: '-|-|C4 G3|A3 E4|A3 E4|G3 C4|A3 E4|A3 A3|A3 A3|-|-|A3 E4|A3 E4|A3 E4|D4 A3|A3 E4|G3 A3|A3 E4|D4 G3|-|-|A3 E4|A3 E4|A3 E4|G3 C4|A3 A3|A3 A3|-|-|A3 E4|A3 A3' }),
   // parts: when part I, II and III start, in seconds. Here: the moon rises over a plain verse; wind in the empty castle; the verse with running notes, and the moon sets.
-  // The tune of the first print of 1901, with its E sharp and its short notes: 中学唱歌, page 75, seen at ne.jp/asahi/sayuri/home/doyobook/doyo00taki.htm on 2026-12-19. Taki died in 1903. Everything around the tune is ours: the moon rises, a plain verse, wind in the empty castle (rubbing), a verse with running notes and bells, and the moon sets.
+  // The tune of the first print of 1901 (source: README, "Notes to the code"); everything around it is ours.
   song({ id: 'kojo', title: 'Kōjō no Tsuki', bpm: 66, parts: [0, 36.6, 43.9], strings: [59, 54, 55, 59, 61, 62, 64, 65, 66, 67, 71, 73, 74],
     tune: `B3 .5,D4 .5,F#4 .5,B4 .5,D5 2|G4 .5,F4 .5,F#4 3|${CASTLE}|r 4|D5 .5,C#5 .5,B4 .5,G4 .5,F#4 .5,F4 .5,F#4|${CASTLE}|B4 .5,F#4 .5,D4 .5,C#4 .5,B3 2|B3 .25,F#4 .25,B4 .25,D5 3.25`,
     more: [
@@ -121,8 +123,8 @@ export const STAY = { share: .55, least: .45, most: 1.5 };
 const longOf = (n, quarter, until, speed) => { const room = Math.min(n.t + n.beats * quarter, n.next ?? 1e9, until) - n.t; return { s: n.s, room: room - .12, end: Math.min(room - .12, Math.max(STAY.least * speed, Math.min(STAY.most * speed, STAY.share * room))) }; };
 // The song as a koto player times it (feel.js), the same on every level. A duet comes timed already, both kotos by one map (duets.js), and so does a piece read from a person's playing (p.played).
 const played = p => p.played || p.notes.some(n => n.at != null) ? p : (feel([p.notes], { id: p.id ?? p.title ?? '', quarter: p.quarter ?? .9, pitch: n => p.tuning.strings[n.s], floors: FLOORS }), p);
-// Quick notes in one direction are one movement and become a short slide: three neighbouring strings or more, at most an eighth apart, or four notes at most a sixteenth apart that may skip strings (those stay silent; three are enough for grace notes, except on Easy). QUICK: the most seconds from note to note, neighbours, with skipped strings, grace notes; slower ones are easy to tap, and stand far apart in the picture.
-// It ends on its last string or runs into a blossom of its own (last): one with a tail, a tremolo, two at once, or the note of the tune that grace notes lead to. The notes between come alone. The accompaniment (low) counts too, but not on Easy, where the koto plays it. Where the koto plays more than half of them on this level, they stay as they are. All this in written time, before the music breathes (n.was, expression.js).
+// Quick notes in one direction become a short slide: README, "Notes to the code". QUICK: the most seconds from note to note, neighbours, with skipped strings, grace notes.
+// (What it ends on and what stays out: README, "Notes to the code".) In written time, before the music breathes (n.was, expression.js).
 export const QUICK = { near: .32, skip: .25, grace: .15 };
 export function glissandi({ notes, quarter = 0 }, V, level, rolls) {
   const at = n => n.was ?? n.at ?? n.t, easy = V.most === 1, koto = n => n.koto?.includes(level), times = [], out = new Set(notes); for (const n of notes) { const g = times.at(-1); if (g && at(n) - at(g[0]) < .03) g.push(n); else times.push([n]); }
@@ -142,8 +144,8 @@ const follows = (b, x, quarter) => { const { to, dir, end } = b.slide, d = (x.t 
 // koto: levels on which the koto plays this note by itself, like 'easynormal' (the pieces of duets.js say for each note from which level on it is the player's).
 // one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest. Only here a long press pushes the string (押). Otherwise a long press is a long note.
 // left: the player's left hand pushes, and from Normal on pulls too (ヒ): the right hand plucks, then the left side of the screen or the space bar bends the note. Without it the koto bends by itself.
-export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more, bells = LEVELS[level].more, rolls = LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
-  const V = LEVELS[level], alone = one || !V.twin, q = prepare(played({ ...p, notes: p.notes.map((n, nth) => ({ ...n, nth })) })), groups = []; if (sliding) q.notes = glissandi(q, V, level, rolls); const auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub'), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
+export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more || !!p.levels, bells = !!p.levels || LEVELS[level].more, rolls = !!p.levels || LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
+  const V = LEVELS[level], alone = one || !V.twin, q = prepare(played({ ...p, notes: (p.levels?.[level] ?? p.notes).map((n, nth) => ({ ...n, nth })) })), groups = []; if (sliding) q.notes = glissandi(q, V, level, rolls); const auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub' && !auto.includes(n)), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
   q.notes = q.notes.filter(n => !auto.includes(n)); if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Every note. Below it, and with one hand, the player rolls one string and the koto the other
   if (sliding) mine.push(...slides.map(n => ({ t: n.run ? n.on ?? n.t : n.t, lane: n.s, notes: [n], state: '', push: null, slide: slideOf(n) }))); else auto.push(...slides);
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
@@ -166,13 +168,13 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
 // What plays when a song is chosen: the line everybody knows, not the introduction or a scrape before it. From and to in seconds of the song, as in its notes; the end falls where the sung line takes a breath. Sakura: "sakura, sakura". Kojo no Tsuki: "haru koro no hana no en".
 export const TUNE = { sakura: [7.4, 13.1], 'sakura-long': [7.4, 13.1], usagi: [0, 2.9], kagome: [0, 3.1], edo: [0, 6.4], toryanse: [0, 3.6], zuizui: [0, 3.1], furusato: [0, 6.8], hotaru: [0, 5.5], mushi: [0, 4.5], tetsudo: [2.5, 6.5], soran: [2.4, 5.9], kojo: [7.4, 12.7], ode: [0, 5] };
 export function opening(c) { const [from, to] = TUNE[c.id], w = n => n.at ?? n.t, notes = [...c.auto, ...c.blossoms.flatMap(b => b.notes)].filter(n => w(n) >= from && w(n) <= to).sort((a, b) => a.t - b.t); return { from: Math.min(from, ...notes.map(n => (n.on ?? n.t) - .01)), notes }; }      // the line is chosen in written time; a player may start it a moment early
-// The blossom that the left hand bends now: plucked, and its tail is not over. Pressing right after the pluck counts too, although the note rises before the tail does. A press more than NEARLY seconds after the rise only gets points for the rest of the tail (loosen); many tails last less than half a second.
+// The blossom that the left hand bends now: plucked, and its tail is not over. NEARLY: README, "Notes to the code"
 export const NEARLY = .15, toBend = (c, kind, t) => c.blossoms.find(b => b[kind] && (b.state === 'perfect' || b.state === 'good') && !b.held && t < b.t + b[kind].end) ?? null, bentInTime = (c, b, kind, t) => t < b.t + b[kind].rise + NEARLY * c.speed;
 // Which techniques a song asks for at this level, as the player has it: 'push', 'pull', 'bell', 'rub', 'roll', 'long'. The others are switched off in the song.
 export const asks = (c, kind) => c.blossoms.some(b => b[kind]);
 // Sung figures (唱歌, shōga), for what the player plays: two strings at once are シャン (shan), three neighbouring strings going down, each at most 3/4 of a beat after the last, コロリン (kororin). More: README, "Notes to the code"
 // Returns the figures in the order of the song: { w: 'shan' or 'kororin', of: its blossoms }.
-export const SUNG = new Set(['sakura']);
+export const SUNG = new Set();      // hidden since 24 December 2026; Sakura was the example
 export function sung(c) {
   const figures = [], times = [...new Set(c.blossoms.map(b => b.t))].sort((a, b) => a - b), at = i => c.blossoms.filter(b => b.t === times[i]), near = .75 * (c.quarter ?? .5);
   for (let i = 0; i < times.length; i++) {
@@ -195,7 +197,7 @@ export const windFor = (times, { calm = false, easy = false } = {}) => calm ? 0 
 export const runAt = n => n === 10 || n === 20 || n === 30 || n >= 50 && n % 25 === 0;
 // Points come from a list that a link can carry: for each blossom whether it was caught and how early or late, how much of its long press was held, and where the wrong taps fell. STEP: taps are rounded to this many seconds, and one letter of a link holds -31 to 31 steps.
 export const STEP = .008, MOST = 31;
-// A tail (long note, push, pull) is worth 50 points, given in PARTS steps by the share of it that was held. All of them only when it was held to its end, or as good as (FULL); letting go LAST seconds early is the end. A tremolo counts the same way, by how long it sounded (zigzag.js). The other techniques are done or not done: all steps or none. b.part: how many steps, b.held: all of them.
+// A tail (long note, push, pull) is worth 50 points, in PARTS steps by the share that was held: README, "Notes to the code". b.part: how many steps, b.held: all of them.
 export const PARTS = 5, FULL = .95, LAST = .12, tailOf = b => b.long ?? b.push ?? b.pull, canHold = b => !!(b.long || b.push || b.pull || b.rub || b.roll || b.slide);      // canHold: is there anything beyond the tap that brings points?
 // Counts a performance, blossom by blossom in the order of the song, so that the result never depends on which of two taps arrived first. strays: for each wrong tap the number of the blossom it came before. A blossom that is still to come is left out.
 export function tally(blossoms, strays, strict) {
@@ -223,7 +225,7 @@ export class Game {
   due(b, t) { const d = (t - b.t) / this.c.speed; return d >= -(b.bell ? Math.max(REACT, this.V.good) : this.V.good) - 1e-9 && d <= this.V.late + 1e-9; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
-  tap(lane, t, reach = this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
+  tap(lane, t, reach = lane === this.c.cut ? 0 : this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
     const w = Math.max(this.V.good, this.V.late) * this.c.speed; let best = null, far = 1e9; for (let i = this.next; i < this.total && this.c.blossoms[i].t <= t + Math.max(w, REACT * this.c.speed); i++) { const b = this.c.blossoms[i], off = b.rub ? Math.min(Math.abs(b.lane - lane), Math.abs(b.lane + 1 - lane)) : b.roll ? Math.min(...b.roll.strings.map(s => Math.abs(s - lane))) : b.slide ? Math.max(0, Math.abs(b.lane - lane) - 1) : Math.abs(b.lane - lane), d = off + Math.abs(b.t - t) / w * .9; if (!b.state && (bells || !b.bell) && off <= reach && this.due(b, t) && d < far) { best = b; far = d; } }
     return best ? this.take(best, t) : count ? this.miss(t, lane) : null;
   }
@@ -231,7 +233,8 @@ export class Game {
   miss(t = this.c.blossoms[this.next]?.t ?? 1e9, lane = 0) { this.strays++; let i = this.next; while (i < this.total && this.c.blossoms[i].t <= t) i++; this.where.push(i); this.lanes.push(lane); this.sum = null; return null; }
   forgive(lane) { const i = this.lanes.lastIndexOf(lane); if (i < 0) return; this.strays--; this.where.splice(i, 1); this.lanes.splice(i, 1); this.sum = null; }      // the last wrong tap on this string was none
   // How early or late, in steps of STEP seconds as the player hears them. Perfect and good are judged from the rounded number, the one a link carries.
-  take(best, t) { return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
+  // cut: the string of the player that is missing (snap.js). Its blossoms come all the same, and a tap on one is a miss.
+  take(best, t) { if (best.lane === this.c.cut) { best.state = 'missed'; this.missed++; this.sum = null; return best; } return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
   set(best, off) {
     if (best.bell) this.rung++; best.off = off; best.state = Math.abs(off) * STEP <= this.V.perfect + 1e-9 ? 'perfect' : 'good'; this[best.state]++; this.sum = null; return best;
   }
@@ -239,10 +242,10 @@ export class Game {
   soften(b) { if (b.state !== 'perfect') return; this.perfect--; this.good++; b.state = 'good'; b.off = (b.off < 0 ? -1 : 1) * (Math.floor(this.V.perfect / STEP + 1e-6) + 1); this.sum = null; }
   // The technique was done too: a long note or a push held to its end, the swipe along the string, a zigzag that lasted, or a slide over most of its strings. Extra points, no penalty without it. Returns the points it gave.
   held(b) { if (b.held || !b.state || b.state === 'missed') return 0; const was = this.points; b.held = true; b.part = PARTS; b.grip = null; this[b.rub ? 'rubbed' : b.roll ? 'rolled' : b.slide ? 'slid' : b.long ? 'kept' : 'pushed']++; this.sum = null; return this.points - was; }
-  // A tail in the hand. grip: from now on it is held; first: the hand was there in time, so it counts from where the tail starts. loosen: let go, or over; what was held before is added. Returns the points that brings. open: can the tail still be taken up? A long note also when its blossom was missed; a push or pull only bends a string that was plucked.
+  // A tail in the hand: grip, loosen (returns the points that brings), open: can it still be taken up? README, "Notes to the code"
   reach(b) { const p = tailOf(b), from = p.rise ?? 0; return [from, Math.max(from + .01, p.end - LAST * this.c.speed)]; }
-  open(b, t) { if (!tailOf(b) || b.held || !(b.state === 'missed' ? b.long : b.state)) return false; const at = t - b.t; return at > 0 && at < this.reach(b)[1]; }
-  grip(b, t, first = false) { const [from, to] = this.reach(b); b.grip = first ? from : Math.max(from, Math.min(to, t - b.t)); }
+  open(b, t) { if (b.lane === this.c.cut || !tailOf(b) || b.held || !(b.state === 'missed' ? b.long : b.state)) return false; const at = t - b.t; return at > 0 && at < this.reach(b)[1]; }
+  grip(b, t, first = false) { if (b.lane === this.c.cut) return; const [from, to] = this.reach(b); b.grip = first ? from : Math.max(from, Math.min(to, t - b.t)); }
   loosen(b, t) { if (b.grip == null) return 0; const [from, to] = this.reach(b); b.stay = (b.stay ?? 0) + Math.max(0, Math.min(to, t - b.t) - b.grip); b.grip = null; return this.share(b, b.stay / (to - from)); }
   share(b, x) { if (x >= FULL && b.state !== 'missed') return this.held(b); const n = Math.min(PARTS - 1, Math.round(x * PARTS)); if (b.held || n <= (b.part ?? 0)) return 0; const was = this.points; b.part = n; this.sum = null; return this.points - was; }
   get toHold() { return this.c.blossoms.filter(b => b.long).length; }

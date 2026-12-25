@@ -4,7 +4,7 @@
 // A key and the bend wheel have no place. They find the tail by themselves, wait for one that is in sight, and otherwise bend the string that sounded last.
 // Pressed after the pluck, the note bends when the hand does. Already down when the string is plucked, the note is bent from its first moment. Held to the end of the tail it gives all the extra points, for a part of it a share of them, also when it came late or was let go and pressed anew (Game.loosen). One press gives them for one tail only; a hand that stays down still bends the next one, and is told to press anew.
 import { toBend, bentInTime, asks, stepUp } from './game-core.js'; import { t as tr } from './texts.js';
-export const BESIDE = 1, SOON = 1, SIGHT = 2.5, OPEN = { push: 2, pull: -1 }, FIRST = 4, SPARE = .35, RINGS = 2500;      // BESIDE: strings a finger may be off. SOON, SIGHT: a tail comes so many seconds after now: a finger is taken to it, a key waits for it. OPEN: half tones without a tail; a push then goes as far as fits the string. RINGS: milliseconds after its pluck a string counts as sounding. FIRST: strings 1 to 4 can't be pushed, and a finger has no room there; a key or the wheel pulls them all the same. SPARE: a hand that leaves its tail so many seconds late bends nothing more
+export const BESIDE = 1, SOON = 1, SIGHT = 2.5, OPEN = { push: 2, pull: -1 }, SPARE = .35, RINGS = 2500;      // BESIDE: strings a finger may be off. SOON, SIGHT: a tail comes so many seconds after now: a finger is taken to it, a key waits for it. OPEN: half tones without a tail; a push then goes as far as fits the string. RINGS: milliseconds after its pluck a string counts as sounding. SPARE: a hand that leaves its tail so many seconds late bends nothing more
 // Vibrato (揺り色): whoever stays on a string after the pluck makes it sway, in free play and on the pink long notes. The string is pushed a little and let go, five times a second, after a moment of rest, first shallow and then deeper. A string that is pushed or pulled at the time does not sway as well.
 // AFTER: seconds of rest, fewer on a pink note, whose tail may be short. TURN: seconds up, and as many down. DEEP: half tones. LONGEST: seconds, after them the string has faded and the hand rests.
 export const SWAY = { AFTER: .35, TURN: .1, DEEP: .6, LONGEST: 7 };
@@ -31,8 +31,8 @@ export function bendingHand({ st, now, push, stage, score, free = () => false, s
   const near = own => ['push', 'pull'].map(k => A.due(k)).find(b => b && Math.abs(partOf(b).s - own) <= BESIDE) ?? (b => within(b, SOON) && Math.abs(partOf(b).s - own) <= BESIDE ? b : null)(next());
   const far = (kind, s) => kind !== 'push' ? OPEN[kind] : song() ? stepUp(st.game.c.tuning?.strings, s, st.game.c, now()) : stepUp(strings(), s);
   const sounding = own => {      // the string a finger on `own` means, without a tail. In free play it is always its own
-    if (!song()) return own; const age = s => performance.now() - (stage.shake?.[s] ?? -1e9), t = now(), c = st.game.c; if (own < FIRST || age(own) < RINGS || c.blossoms.some(b => !b.state && b.lane === own && b.t > t - .2 && b.t - t < SOON * c.speed)) return own;
-    return [own - 1, own + 1].filter(s => s >= FIRST && s < 13 && age(s) < RINGS).sort((a, b) => age(a) - age(b))[0] ?? own;
+    if (!song()) return own; const age = s => performance.now() - (stage.shake?.[s] ?? -1e9), t = now(), c = st.game.c; if (age(own) < RINGS || c.blossoms.some(b => !b.state && b.lane === own && b.t > t - .2 && b.t - t < SOON * c.speed)) return own;
+    return [own - 1, own + 1].filter(s => s >= 0 && s < 13 && age(s) < RINGS).sort((a, b) => age(a) - age(b))[0] ?? own;
   };
   const loose = h => { if (h.on) push(h.s, [...down.values()].find(q => q !== h && q.on && q.s === h.s)?.d ?? 0, .12); h.on = false; };      // another finger may still bend the same string
   const held = h => { const b = h.b; clearTimeout(h.timer); stage.holding.delete(b); h.b = null; h.over = now(); if (h.paid) { stage.burst(h.s, 'good', tr('mark.pressAnew')); return; } h.paid = true; const g = st.game, more = h.first ? g.held(b) : g.loosen(b, now()); if (b.held) { stage.burst(h.s, 'good', tr(h.kind === 'push' ? 'mark.pushed' : 'mark.pulled')); st.lesson?.pushed?.(h.s); } else if (more) stage.gain(h.s, more); score(); };
@@ -40,7 +40,7 @@ export function bendingHand({ st, now, push, stage, score, free = () => false, s
     const g = st.game, p = b[h.kind], t = now(); clearTimeout(h.timer); Object.assign(h, { b, s: p.s, d: p.up ?? p.down, on: true, over: null, first: bentInTime(g.c, b, h.kind, t) && b.stay === undefined }); if (!h.paid) g.grip(b, t, h.first); stage.holding.add(b); if (h.told !== b) sign(h, b); if (!h.first && b.stay === undefined) stage.burst(h.s, 'good', tr('mark.pressSooner'));
     h.timer = setTimeout(() => { if (h.b === b && g === st.game) held(h); }, Math.max(0, (b.t + p.end - t) / g.c.speed - .12) * 1000);
   }
-  function bend(h, s, d, time = .09) { if (s < FIRST && (h.kind === 'push' || h.own !== null)) return; Object.assign(h, { s, d, on: true }); if (h.up === undefined) sign(h, null); push(s, d, time); }      // without a tail
+  function bend(h, s, d, time = .09) { Object.assign(h, { s, d, on: true }); if (h.up === undefined) sign(h, null); push(s, d, time); }      // without a tail
   const A = {
     due: kind => song() ? toBend(st.game.c, kind, now()) : null,
     has: id => down.has(id),
@@ -56,7 +56,7 @@ export function bendingHand({ st, now, push, stage, score, free = () => false, s
     // Which bend the tail near string `own` asks for, or null: a slanted swipe counts as that one.
     wants(own) { const b = near(own); return b ? b.push ? 'push' : 'pull' : null; },
     lift(id) { const h = down.get(id); if (!h) return false; down.delete(id); clearTimeout(h.timer); if (h.b) { stage.holding.delete(h.b); if (!h.paid) { const more = st.game?.loosen(h.b, now()); if (more && !st.lesson) stage.gain(h.s, more); else stage.burst(h.s, 'good', tr('mark.holdLonger')); if (more) score(); } } loose(h); return true; },
-    // Free play: string s is about to be plucked. A key, the wheel or a button that is down goes along to it, so the note is bent from its first moment (押し手, the push before the note).
+    // Free play: string s is about to be plucked. A key or the wheel that is down goes along to it, so the note is bent from its first moment (押し手, the push before the note).
     follow(s) { for (const h of down.values()) if (h.own === null && !(h.on && h.s === s)) { loose(h); h.up = undefined; bend(h, s, far(h.kind, s), .006); } },
     clear() { [...down.keys()].forEach(A.lift); },
     // Blossom b has just been caught. How far its note is bent already, in half tones: 0 when no hand is there, or only one that lies further off.
