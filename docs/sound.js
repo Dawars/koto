@@ -39,10 +39,9 @@ export function createSound({ start: first, onmessage, onerror, light = false, f
       if (light) await toLight(lack); else tell(o); await Promise.race([going, new Promise(r => setTimeout(r, 400))]);
     } catch (e) { q.ready = null; onerror?.(`Sound could not start: ${e.message}`, 'start', e.message); throw e; }
   })();
-  // Making a koto keeps the audio thread busy for a tenth of a second and more. If the sound runs meanwhile it drops out, and on Android each dropout leaves about 5 ms of delay behind for good: 147 instead of 25 ms on a Pixel 8a, and outputLatency does not tell (README, "Late sound on Android").
-  // So the sound stands still while a koto is made. If it has dropped out all the same, stopping it for a moment takes the delay away: fresh(), before a song starts or goes on. Only where the browser counts its dropouts (Chrome and its relatives); an iPhone's sound is better left alone.
+  // On Android each dropout leaves some delay behind for good (README, "Late sound on Android"). So the sound stands still while a koto is made, and fresh() stops it for a moment if it has dropped out since. Only where the browser counts dropouts: not on iPhones.
   const soon = (p, ms = 500) => Promise.race([p.catch(() => {}), new Promise(r => setTimeout(r, ms))]), counts = () => !!q.ctx?.playbackStats;
-  async function quietly(make) { if (!counts()) return make(); const done = new Promise(r => { built = r; }); await soon(q.ctx.suspend()); try { make(); await soon(done, 3000); } finally { built = null; await soon(q.ctx.resume()); } }
+  async function quietly(make) { if (!counts()) return make(); const done = new Promise(r => { built = r; }); await soon(q.ctx.suspend()); try { make(); await soon(done, 15000); } finally { built = null; await soon(q.ctx.resume()); } }
   q.fresh = async () => { if (!counts() || q.ctx.state !== 'running') return; const n = q.ctx.playbackStats.underrunEvents; if (n < drops + 3) return; drops = n; await soon(q.ctx.suspend()); await soon(q.ctx.resume()); };
   // The live koto: what its thread needs, its node, and what it has to know at the start.
   let appNode; async function thread() { if (globalThis.KOTO_APP) ({ appNode } = await import('./native-koto.js')); if (few) order ??= await fetch(`order.json${globalThis.VERSION ?? ''}`).then(r => r.json()).catch(() => null); await q.ctx.audioWorklet.addModule('koto-processor.js'); }
@@ -57,6 +56,8 @@ export function createSound({ start: first, onmessage, onerror, light = false, f
   const post = m => { if (m.type === 'move') lengths[m.s] = m.L; else if (m.type === 'volume') loud = m.value; else if (m.type === 'body' && !soft) level(m.body === 'mesh' ? 'live' : 'simple', m.body === 'mesh' ? RESONANCES : 64, 'chosen'); if (soft) soft.post(m); else q.node?.port.postMessage(m); };
   // After a phone call or a change of app the sound may say that it runs while it stands still.
   q.wake = async () => { await turning; const c = q.ctx; if (!c || q.silent) return; if (c.state !== 'running') await soon(c.resume()); else await q.fresh(); const t = c.currentTime; await new Promise(r => setTimeout(r, 60)); if (c.currentTime === t) { await soon(c.suspend()); await soon(c.resume()); } };
+  // Seconds from the koto to the ear, as the browser says. Right after a start Android may say 3 s or 50: then what it said before.
+  let late; Object.defineProperty(q, 'late', { get() { const c = q.ctx, v = c?.outputLatency; if (v > 0 && v < .6) late = v; return late ?? c?.baseLatency ?? 0; } });
   q.send = async m => { await q.begin(); if (q.ctx.state !== 'running') await q.ctx.resume(); post(m); };
   q.later = m => { post(m); };                     // changes before the first note are picked up at start
   q.watch = (f, only = null) => { watcher = f; keep = only; q.node?.port.postMessage({ type: 'watch', on: !!f, keep }); };           // live pictures of the vibration for body-view.js

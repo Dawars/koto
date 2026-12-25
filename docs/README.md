@@ -203,8 +203,9 @@ Found on a Pixel 8a (Vanadium 159, 25 December 2026), with `AudioContext.playbac
 
 - Making a koto takes the audio thread about 0.1 s: nearly all of it is the second of practice notes in `warmUp`, about a tenth of that is compiling. If the sound runs meanwhile, it drops out about 20 times.
 - On Android every dropout leaves about 5 ms of delay behind that never goes away: 147 ms to the loudspeaker after the start and 193 after a change from stored to live sound, instead of 25. `outputLatency` goes on saying 25, so the blossoms were timed by that and the notes came late. On a Mac the dropouts are the same, but nothing stays behind.
+- Without a JavaScript compiler (Vanadium's usual setting) the practice notes took 3 s, so they stop after 0.15 s. Right after a start `outputLatency` may be nonsense there, 2.8 and once about 40 s, also before these changes; the song then waited that long. `sound.late` takes nothing above 0.6 s.
 - A sound effect during the start does not help: the same dropouts, tried on the Mac.
-- So the sound stands still while a koto is made (`quietly` in `sound.js`): no dropouts. If it has dropped out since, a stop of about 0.2 s before a song starts or goes on clears the delay (`fresh`). Browsers without `playbackStats`, among them Safari, do as before.
+- So the sound stands still while a koto is made (`quietly` in `sound.js`): no dropouts. The Pixel 8a then has 32 to 44 ms, also after a change of the sound in the middle of a song. If it has dropped out since, a stop of about 0.2 s before a song starts or goes on clears the delay (`fresh`). Browsers without `playbackStats`, among them Safari, do as before.
 
 ## Levels of the sound
 The same notes (13 strings, 22 s of Sakura, 22 s of Rokudan) with each level, against the full calculation, equally loud:
