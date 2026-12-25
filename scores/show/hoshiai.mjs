@@ -1,11 +1,24 @@
 // Hoshiai 星合, the meeting of the stars. Two kotos, one tune: they share it across the river of heaven and never strike together, until they meet in the middle.
 export const hook = ['across', 0, 6];
+export const about = { title: 'Hoshiai 星合, the meeting of the stars', by: 'Our own piece for two kotos and shakuhachi, written on 25 December 2026',
+  about: 'The night of the star festival. Two stars stand on the two banks of the river of heaven, and once a year they may cross it. The two kotos share one tune, a poem of 5, 7, 5, 7 and 7 notes like those on the paper strips: one asks and the other answers, and they never strike together until they meet in the middle.',
+  parts: {
+    dusk: ['Dusk', 'Four low steps in a bar, and two calls from one bank to the other. The paper strips rustle.'],
+    across: ['Across the river', 'Koto 1 asks in five notes, koto 2 answers in seven. Whoever has no tune plays softly in the holes of the other.'],
+    river: ['The river is wide', 'A second tune in long notes over waves. Its F sharp is on no string and has to be pressed for.'],
+    magpies: ['Magpies', 'The question climbs and the answer comes closer: half a bar, three eighths, and then two slides that cross.'],
+    meeting: ['The meeting', 'For the first time all five lines, both kotos together. The last line closes the hole of the first and goes home.'],
+    sky: ['Fireworks', 'The shakuhachi has the river tune, the crowd claps the rhythm of the question, and all three play the last line.'],
+    parting: ['Before morning', "Each now has the other's song. The last line is torn in two, and somebody waves."],
+    'next year': ['Until next year', 'The last line, together. Then one harmonic from each bank.'],
+  } };
 export default function ({ piece, bend, strings, flute, bars, rests }) {
   const ONE = strings('G3 A3 B3 D4 E4 G4 A4 B4 D5 E5 G5 A5 B5'), TWO = strings('D3 E3 G3 A3 B3 C4 D4 E4 G4 A4 B4 D5 E5');
   // The tune has the form of a poem on a strip of paper: lines of 5, 7, 5, 7 and 7 notes, one bar each. Koto 1 has the fives and koto 2 the sevens. The last line is the first one with its hole closed, and it goes home to G. It is not heard before the meeting.
   // The rhythm of the fives, 2 2 3 2 3 eighths, is the tuning G A B D E read as time (2 2 3 2 3 half steps). It can follow itself half a bar or one eighth later and no two strokes fall together: the magpies.
   const wind = (part, beat, mark) => [[part, beat - .3, mark], [part, beat, 'pp'], [part, beat + .5, mark]];      // the paper strips rustle: a quick slide of koto 2, so soft that one hardly notices it
-  // From "across" on every eighth is struck, before the meeting always by one koto only: whoever has no tune plays in the holes of the other. Koto 2 murmurs low under the questions, koto 1 twinkles in harmonics over the answers.
+  const swell = beat => [['across', beat, 'mf'], ['across', beat + 3, 'f'], ['across', beat + 5.2, 'mf']];      // each answer of koto 2 swells, so that it is heard as well as the question
+  // In "across", "river" and "parting" every eighth is struck, always by one koto only: whoever has no tune plays in the holes of the other. Koto 2 murmurs low under the questions, koto 1 twinkles in harmonics over the answers.
   return bend(piece({
     id: 'hoshiai', title: 'Hoshiai', scene: 'stars', even: true, expressed: true, strings: ONE, second: TWO, bar: 6, taste: [4, 0, 17.9], players: [flute(.55, { lowest: 64 })],
     sections: [
@@ -56,9 +69,9 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
         band: [bars('-D6> 4.5,r 1.5', 'r 6', 'r 3,G5^_ 3', '=G5_w 4.5,r 1.5', 'r 6', 'r 3,A5^< 3')] },
       { name: 'sky', bpm: 156, mark: 'mp',      // the shakuhachi has the river tune a fourth higher, and there the pressed note is an open one. The crowd claps the rhythm of the hook with bare fingers; then the last line, all three
         one: bars(
-          'G5+n:G4 1,f:B4_ .5,D5_ 1,f:A4_ .5,B4_ 1,f:A4_ .5,D5_ 1,f:B4_ .5', 'G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1.5,G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1.5',
-          'E5+n:B4 1,f:A4_ .5,B4_ 1,f:D5_ .5,A4_ 1,f:G4_ .5,B4_ 1,f:G4_ .5', 'A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1.5,A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1.5',
-          'D5+n:A4 1,f:E4_ .5,D5_ 1,f:B4_ .5,D5_ 1,f:B4_ .5,A4_ 1,f:E4_ .5', 'B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1.5,B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1.5',
+          'G5+n:G4 1,f:B4_ .5,n:D5_ 1,f:A4_ .5,B4 1,f:A4_ .5,n:D5_ 1,f:B4_ .5', 'G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1.5,G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1.5',
+          'E5+n:B4 1,f:A4_ .5,n:B4_ 1,f:D5_ .5,A4 1,f:G4_ .5,n:B4_ 1,f:G4_ .5', 'A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1.5,A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1.5',
+          'D5+n:A4 1,f:E4_ .5,n:D5_ 1,f:B4_ .5,D5 1,f:B4_ .5,n:A4_ 1,f:E4_ .5', 'B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1.5,B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1.5',
           'B4!+n:B3 1,A4+n:A3 1,E4t2 1,D5+n:D4 1,G5+n:G4 1,A5+n:A4 1', 'G4/D5/B5!+n:G5 3,>13-1 3'),
         two: bars(
           'D3+G3 .5,D4 1.5,G4 1,G3 .5,D4 1.5,G4 1', 'E4p!+C4p 1,E4p!+C4p 1,E4p!+C4p 1,G3!+C4! .5,E4p!+C4p 1,E4p!+C4p 1.5',
@@ -79,6 +92,6 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
         band: [bars('B4 1,-A4 1,-E4 1,-D5 1,-B4 1,-A4 1', '-G4w 4,r 2', 'D5w 6', '/G4> 5,r 1')] },
     ],
   }), { dusk: [[0, 132]], across: [[0, 138], [48, 144]], river: [[0, 144]], magpies: [[0, 140], [48, 156]], meeting: [[0, 156]], sky: [[0, 156], [42, 156]], parting: [[0, 150], [24, 132], [36, 117]], 'next year': [[0, 114], [6, 102], [12, 90], [24, 78]] },
-    [...wind('dusk', 2, 'mp'), ...wind('across', 23.5, 'mf'), ...wind('river', 47.5, 'mp').slice(0, 2), ['magpies', 0, 'f'], ['meeting', 30], ['sky', 6], ['sky', 18, 'mf'], ['sky', 30, 'f'], ['sky', 36, 'ff'], ['sky', 43, 'ff'],
+    [...wind('dusk', 2, 'mp'), ...[6, 18, 30, 42].flatMap(swell), ...wind('across', 23.5, 'mf'), ...wind('river', 47.5, 'mp').slice(0, 2), ['magpies', 0, 'f'], ['meeting', 30], ['sky', 6], ['sky', 18, 'mf'], ['sky', 30, 'f'], ['sky', 36, 'ff'], ['sky', 45.5, 'ff'],
       ['parting', 0], ['parting', 30, 'mp'], ...wind('parting', 35.5, 'mp').slice(0, 2), ['next year', 13], ...wind('next year', 19.5, 'mp')]);
 }

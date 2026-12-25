@@ -81,7 +81,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
       { name: 'first light', bpm: 124, mark: 'mf', bar: 6, one: bars('D4 1,D4 .5,n:G#4 .5,G4 1,G#4^1@.75! 3', 'C4 1,C4 .5,n:D#4 .5,D4 1,D#4^1@.75! 3'), two: bars('r 6', 'r 5,G4 .5,C5 .5'), band: ['r 6|r 5,D3 .5,A3 .5', 'D2 5,A2 1|C2 5,G2 1'] },
       // six beats: the echo is whole at last. Then the end of the ladies' tune; for A flat and E flat both players lift a string together; and all arrive at once
       { name: 'whole', bpm: 124, mark: 'mf', bar: 6, one: [bars('D5+n:D4 1,D5 .5,n:A5 .5,G5 1,D5 1,A5 1,G5 1', 'C4 1,C4 .5,n:D#4^1@.2 .5,D4 1,C5 1,C5 1,D5t2 1', 'G5+n:G4 3,D5+n:D4 1,C5t2 2', 'G#4^1@1! 3,C5+n:C4 3', 'D5+n:A5+f:D4 6'), bars('r 2.5,f:G4_ .5,r 3', 'r 2.5,f:G4_ .5,r 3', 'r 1.5,f:C5_ .5,f:G4_ 1,r 3', 'r 6', 'r 6')],
-        two: bars('D4 1,G4_ 1,D4 1,D4! 1,D4 .5,G#4^1@.15 .5,G4 1', 'G4_ 1,G4_ 1,G4_ 1,C4! 1,C4 .5,D#4^1@.15 .5,D4 1', 'C4 .5,G4_ .5,C5_ .5,G4_ .5,C4_ .5,G4_ .5,G3 .5,D4_ .5,C4 .5,G4_ .5,C5_ .5,G4_ .5', 'D#4^1@1! 3,C4 1,G4 1,C5 1', 'D5!+D4! 6'),
+        two: bars('D4 1,G4_ 1,D4 1,D4! 1,D4 .5,G#4^1@.15 .5,G4 1', 'G4_ 1,G4_ 1,G4_ 1,C4! 1,C4 .5,D#4^1@.15 .5,D4 1', 'C4 .5,G4_ .5,C5_ .5,G4_ .5,C4_ .5,G4_ .5,G3 .5,D4_ .5,C4 .5,G4_ .5,C5_ .5,G4_ .5', 'D#4^1@1! 3,C4 1,G4 1,C5 1', 'D5!+D4! 1,D4 1,D5 1,r 3'),
         band: ['D3! 1,D3 .5,A3 .5,G3 1,D3! 1,A3 1,G3 1|G3 1,C4 1,G3 1,E4 1,C4 1,A3 1|C4 1,E4 1,C4 1,G3 1,C4 1,E4 1|r 1,A3 1,E4 1,C4 1,E4 1,G4 1|D3+A3! 6', 'D2! 3,A2! 3|C2! 3,G2! 3|C2! 3,G2 1,C2 2|r 1,A2! 2,C2! 3|D2!+A2! 2,D2 2.5,A2_ 1.5'] },
       { name: 'steps', bpm: 124, mark: 'mp', one: ['r 5', 'r 3,n:D5° 2'], two: 'r 5', band: ['r 5', 'r 1.5,D2_ 3.5'] },
     ],

@@ -38,7 +38,7 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
         two: [bars(RINGS, on('. C4 . . D4 . . . | F4 . C4 . D4 . A3 .', 'p_'), RINGS_C, on('. C4 . . C4 . . . | F4 . A3 . C4 . G3 .', 'p_')), 'D3 2,D4_ 1,A3_ 1|G3 2,C4_ 1,G3_ 1|F3_ 4|A3_ 4|G3 2,C4_ 1,G3_ 1|A3 2,D4_ 1,A3_ 1|F3_ 4|D3_ 4'],
         band: ['-D5_> 3,r 1|r 4|r 4|r 1,C5_ 1,-D5_ 1.5,r .5|r 4|r 4|C6_ 1.5,-F5_ 1.5,-G5_ .5,-A5_ .5|=A5_ 1.5,-G5_ 1,-D5_ 1,r .5'] },
       { name: 'between', bpm: 96, mark: 'mp',
-        one: [bars(on('A4 . n:C4 G4 . f:A3 F4 . | f:D4 A4 . n:C4 G4 . D4 . | A4 . n:D4 G4 . f:A3 F4 . | f:C4 A4 . n:C4 G4 . D4 .', 'p_'), SONG_LOW), bars(rests(4, 4), 'r 1,n:C4_ 1.5,f:A3_ 1.5|r 1.5,n:D4_ 1.5,f:C4_ 1|r 1,n:C4_ 1.5,f:A3_ 1.5|r 1.5,n:A3_ 2.5')],
+        one: [bars(on('A4 . n:C4 G4 . f:A3 F4 . | f:D4 A4 . n:C4 G4 . D4 . | A4 . n:D4 G4 . f:A3 F4 . | f:C4 A4 . n:C4 G4 . D4 .', 'p_').replace(/(^|[|,])([A-G]#?\d)p_/g, '$1$2p') /* the first drop of each three is for Easy, too */, SONG_LOW), bars(rests(4, 4), 'r 1,n:C4_ 1.5,f:A3_ 1.5|r 1.5,n:D4_ 1.5,f:C4_ 1|r 1,n:C4_ 1.5,f:A3_ 1.5|r 1.5,n:A3_ 2.5')],
         two: [on('. C4 . . C4 . . C4 | . . D4 . . F4 . C4 | . F4 . . D4 . . C4 | . . D4 . . F4 . C4 | D5 A4 . C5 G4 . A4 F4 | . D5 G4 . C5 A4 G4 F4 | C5 G4 . A4 F4 . G4 D4 | . C5 F4 . A4 G4 F4 D4', 'p_'), 'F3 2,F3_ 2|G3 2,G3_ 2|D3 2,A3_ 2|A3 2,C4_ 2|G3 2,G3_ 2|F3 2,C4_ 2|A3 2,A3_ 2|D3 4'],
         band: [SONG] },
       { name: 'downpour', bpm: 96, mark: 'mp',

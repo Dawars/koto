@@ -78,6 +78,17 @@ Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is 
 - **Shamisen:** up to an octave above each open string; the hand does not leap more than five half tones in .4 s.
 - **Koto 2** never leaves the player alone for more than six seconds, unless others play.
 
+## Worth knowing
+Found out by the composers while they measured.
+- **A soft note (`_`) of koto 1 is accompaniment:** on Easy the koto always plays it. What an Easy player is to pluck is written without `_`.
+- **Koto 2 stays at least 2 dB below the notes of koto 1 around it**, whatever is written, so that it never drowns the player. It can lead where koto 1 rests.
+- **Marks:** two marks within a tenth of a second become one. A swell towards a new part has to end a little earlier.
+- **A bare finger** changes the colour of a koto, not its loudness. On the bass koto it is 12 dB softer, and the bass koto's B2 and C3 sound far louder than its other strings.
+- **A push** takes a tenth of a second and is heard best half a beat after the pluck. High strings fade quickly, D6 by 30 dB in a second.
+- **A slide of the shakuhachi** lasts .22 s at most; a slow glide is a chain of half steps.
+- **`x` on the bass koto** stops the string at the end of the written length: a dry stroke is `D2x .25,r .75`.
+- **A long note that sways** does so in the game under the finger of whoever holds it. The recordings let it sway as written.
+
 ## What makes them worth hearing
 From the notes on composing (`../composing.md`, `../songs.md`) and from listening to our first four songs.
 1. **One picture, one task.** The task is one sentence, written down first.
