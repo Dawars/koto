@@ -124,10 +124,9 @@ export default {
   // ---- levels ----
   'level.easy.name': 'Könnyű',
   'level.normal.name': 'Normál',
-  'level.full.name': 'Teljes',
+  'level.full.name': 'Nehéz',
   'level.easy.about': 'Csak a dallam, kicsit lassabban. A virágok tovább várnak a karikájukon, és a szomszéd húr is ér.',
   'level.normal.about': 'Egyszerre legfeljebb két virág.',
-  'level.full.about': 'Semmi sem marad ki, és a tempó is gyorsabb. Ha a dalban van suhintás (散らし爪), azt is te játszod.',
   'level.easy.koto': 'Itt a koto játssza helyetted ezeket: {what}. Normál szinttől már te.',
   'word.harmonics': 'üveghangok (magas, csengő hangok)',
   'word.scrapes': 'suhintások (sziszegő pöccintés a húr mentén)',

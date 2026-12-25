@@ -125,10 +125,9 @@ const JA = {
   // ---- levels ----
   'level.easy.name': 'かんたん',
   'level.normal.name': 'ふつう',
-  'level.full.name': '全部の音',
+  'level.full.name': 'むずかしい',
   'level.easy.about': 'メロディーだけを、少しゆっくり。花は輪の上で長めに待ち、となりの弦を弾いても大丈夫です。',
   'level.normal.about': '同時に出る花は、多くて2つ。',
-  'level.full.about': '音はひとつも省かれず、少し速くなります。散らし爪（ちらしづめ）のある曲では、それも自分で弾きます。',
   'level.easy.koto': '{what}は箏が代わりに弾きます。「ふつう」からは自分で弾きます。',
   'word.harmonics': 'ハーモニクス（鈴のような高い音）',
   'word.scrapes': '散らし爪（弦をシュッとこする音）',

@@ -124,10 +124,9 @@ const FR = {
   // ---- levels ----
   'level.easy.name': 'Facile',
   'level.normal.name': 'Normal',
-  'level.full.name': 'Complet',
+  'level.full.name': 'Difficile',
   'level.easy.about': 'Juste la mélodie, un peu plus lente. Les fleurs attendent plus longtemps sur leur anneau, et la corde voisine compte aussi.',
   'level.normal.about': 'Deux fleurs à la fois au maximum.',
-  'level.full.about': 'Rien n’est laissé de côté, et ça va un peu plus vite. Si la chanson a des frottés (散らし爪), c’est toi qui les joues.',
   'level.easy.koto': 'Ici, le koto joue ceci pour toi : {what}. Dès le niveau Normal, c’est à toi.',
   'word.harmonics': 'harmoniques (des notes aiguës comme des clochettes)',
   'word.scrapes': 'frottés (un petit coup sifflant le long de la corde)',

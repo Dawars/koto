@@ -24,7 +24,10 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Try the slower steps of tuning on a phone: is the second string a help while the blossoms are still there, and do two scales with everything feel right? Built: all help for scales 1 and 2, with the octave for 3 and 4, only blossoms for 5, by ear from 6 (plan, section 5)
 - [ ] Listen to some daily phrases ("Keep practicing"): do the calculated variations sound like koto music, and is the tune still easy to recognise? (`vary` in `docs/daily.js`; plan, section 6)
 - [ ] On a phone, the small twig beside the numbers still shows blossoms in the other scenes; it should show lanterns, vine leaves or fireflies
-- [ ] Two together (合) on a real phone lying flat: are the rings far enough apart for thumb and index finger, is 0.15 s the right limit, and does the picture stay upright when the phone lies down? (`docs/warm-up.js`)
+- [x] At most two notes at the same moment for the player, on every level; the koto plays a third one by itself (25 December 2026; plan, section 4)
+- [x] The level "Every note" is called Hard, in six languages, without a line under it (25 December 2026)
+- [ ] The folder `scores/` and one comment at the top of `docs/duets.js` still say "Every note", now Hard; rename it when the pieces there are revised next
+- [ ] Two together (合) on a real phone lying flat, and held in the hands: are the rings far enough apart for thumb and index finger, is 0.15 s the right limit, and does the picture stay upright when the phone lies down? (`docs/warm-up.js`)
 - [ ] Try the longer wait of the blossoms with beginners: 0.4 s on Easy, 0.24 s on Normal (`late` in `docs/game-core.js`)
 - [ ] "Your koto" sells the auto tuner (10 petals), new strings (2) and 14 skins for the koto (2 to 6 petals). Are the prices right, do the skins look good on a real phone, and what comes next: picks, a picture for each scale? (plan, section 6)
 - [ ] The "Red" bridges look pale pink on the koto, because their shine is strong (`BRIDGES` in `docs/skins.js`). Compare with the small picture beside its name
@@ -118,6 +121,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] "Play together", who plays the sound: rebuilt on 25 December 2026, after the old choice seemed broken. Every phone plays its whole part, the big screen accompanies or is silent (README, "Who sounds"). Try it on real devices: do phones and television stay together by ear, is the accompaniment loud enough beside the phones, and is nothing heard twice when a phone is put away and comes back?
 - [ ] "Play together", can a phone be heard: try it on real phones, an iPhone and several Androids. Does a phone hear itself although phones filter out their own loudspeaker, and does an iPhone sound as loud afterwards as before? (`docs/together-mic.js`; tried with a pretend microphone only)
 - [ ] "Play together", the measured delay of the big screen: try it with a real television, a wired and a Bluetooth loudspeaker. Do the phones and the accompaniment sound together afterwards, and does a second measurement give nearly the same number?
+- [ ] "Play together", quiet, normal and loud: set the limits by real phones. Open `together.html?debug=1`, press "I'm ready" on each phone with its volume low, in the middle and full, and note the dB (`LOUD` and `QUIET` in `docs/together-mic.js`)
 - [ ] "Play together", can a phone be heard: let other microphones listen too, the phones beside it or one at the big screen. They hear what the player hears, and no phone filters out another one
 - [ ] Special sounds in certain songs at their points of highest tension, for example a roar (plan, section 6)
 - [ ] A gust along a slide that was played well, and a gust that blows the clouds away after a song with 85% in bloom (plan, section 6)

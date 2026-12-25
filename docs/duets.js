@@ -10,7 +10,7 @@ import { SONGS, TUNE, FLOORS, slideNote, rubNote, chart } from './game-core.js';
 // "B4p 1" plucked with a bare finger of the left hand, "B4P 1" with one of the right hand (指): softer and rounder. The player taps it like any other note, and the string sounds that way by itself.
 // "*B4 4" a tremolo of four beats, "*F#4+B4 4" one on two strings. ">13-1 2" a slide from string 13 to string 1. "~G3 4 4" four scrapes spread over four beats.
 // A note ending in _ is accompaniment inside the part (soft, and never the one a long press holds; where two strings have its pitch it takes the far one, so the tune keeps its own), one ending in ! is stressed.
-// Levels, koto 1 only: a plain word is played on every level. "n:" before it: from Normal on. "f:" only on Every note. Below that the koto plays the note by itself, so the piece always sounds whole (`koto` on the note, read by chart in game-core.js).
+// Levels, koto 1 only (and koto 2 of a piece with both, below): a plain word is played on every level. "n:" before it: from Normal on. "f:" only on Every note. Below that the koto plays the note by itself, so the piece always sounds whole (`koto` on the note, read by chart in game-core.js).
 // A part may be several lines that sound together, each with the same number of beats.
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1), KOTO = ['', 'easy', 'easynormal', 'easynormalfull'];
 const PUSH = (d, up, end) => [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]], ROLL = .06, TOUCH = up => [[0, 0], [.07, 0], [.11, up], [.17, up], [.25, 0]], SWAY = len => Array.from({ length: Math.max(0, Math.floor((len - .45) / .1)) }, (_, i) => [.3 + .1 * i, i % 2 ? .3 : 0]), PULL = (len, down) => [[0, 0], [.25, 0], [.32, -.7 * down], [.37, -down], [.75, -down], [.83, -.3 * down], [.89, 0]].map(([t, v]) => [t * Math.min(1, len), v]);
@@ -38,16 +38,22 @@ export function line(text, { t0, beat, strings, bar, second, quarter, name, even
 // even: all notes of the tune are equally strong, as a player reads a sheet that gives no loudness; a piece without it stresses the first beat of each bar.
 // A piece from its sections: each has a speed and both parts. Returns the song as the game wants it, with koto 2 in `second` (its own tuning, its notes ready to play).
 // mark: how loud a section is, 'p' or 'mf' as in dynamics.js; it holds for the kotos, not for the band.
+// both: true: two people play, and neither only accompanies. Koto 2 is read exactly like koto 1: levels, stressed notes, accompaniment (_). lead, in a section: who has the tune, bar by bar: '1 1 2 2 12 1/2 -' (koto 1, koto 2, both at once, first one and in the second half of the bar the other, nobody). Whoever does not have it plays softer, by ASIDE.
 // players: who else accompanies (band.js), as [{ kind: 'shakuhachi' | 'shamisen' | 'bass' | 'koto', tuning, pan, gain }], and in each section `band` with one part for each of them, written as band-score.js says (a koto: as here). Without `two` there is no second koto.
+const ASIDE = .67;      // about 3.5 dB
+function aside(N, starts, me) {
+  const g = N.map(n => n.g ?? .5).sort((a, b) => a - b), ref = g[Math.floor(g.length * .6)] || .5;      // as in prepare (note-events.js)
+  for (const n of N) { const i = starts.findLastIndex(s => s.t <= n.t + .02), s = starts[i]; if (!s?.lead || n.tech === 'rub') continue; const b = (n.t + .02 - s.t) / s.beat / s.bar, who = s.lead.trim().split(/\s+/)[Math.floor(b)] ?? '', now = who.includes('/') ? who.split('/')[b % 1 < .5 ? 0 : 1] : who; if (now && now !== '-' && !now.includes(me)) n.v = ASIDE * Math.min(1, Math.max(.2, .62 * ((n.g ?? .5) / ref) ** .5)); }
+}
 export function piece({ id, title, strings, second, sections, taste, bar = 4, players = [], ...rest }) {
   const notes = [], other = [], band = players.map(p => ({ ...p, notes: [] })), quarter = 60 / sections[taste[0]].bpm, starts = [], marks = []; let t0 = .3;
   for (const [i, S] of sections.entries()) {
-    const beat = 60 / S.bpm, o = { t0, beat, bar: S.bar ?? bar, quarter, even: rest.even }, all = [].concat(S.one).map(x => line(x, { ...o, strings, name: `${title}, part ${i + 1}, koto 1` })), two = [].concat(S.two ?? []).map(x => line(x, { ...o, strings: second, second: true, name: `${title}, part ${i + 1}, koto 2` })), n = all[0].beats;
+    const beat = 60 / S.bpm, o = { t0, beat, bar: S.bar ?? bar, quarter, even: rest.even }, all = [].concat(S.one).map(x => line(x, { ...o, strings, name: `${title}, part ${i + 1}, koto 1` })), two = [].concat(S.two ?? []).map(x => line(x, { ...o, strings: second, second: !rest.both, name: `${title}, part ${i + 1}, koto 2` })), n = all[0].beats;
     if ([...all, ...two].some(l => l.beats !== n)) throw new Error(`${title}, part ${i + 1}: the lines have ${[...all, ...two].map(l => l.beats)} beats`);
     band.forEach((p, k) => { const o2 = { t0, beat, bar: o.bar, tuning: p.tuning, before: p.notes.at(-1), name: `${title}, part ${i + 1}, ${p.kind} ${k + 1}` }, x = S.band?.[k]; if (x) p.notes.push(...p.kind === 'koto' ? line(x, { ...o, strings: p.tuning, second: true, name: o2.name }).notes : PARTS[p.kind](x, o2)); });
-    notes.push(...all.flatMap(l => l.notes)); other.push(...two.flatMap(l => l.notes)); starts.push({ t: t0, beat, name: S.name, bar: o.bar }); if (S.mark) marks.push([Math.max(0, t0 - .06), S.mark]); t0 += n * beat;
+    notes.push(...all.flatMap(l => l.notes)); other.push(...two.flatMap(l => l.notes)); starts.push({ t: t0, beat, name: S.name, bar: o.bar, ...(S.lead ? { lead: S.lead } : {}) }); if (S.mark) marks.push([Math.max(0, t0 - .06), S.mark]); t0 += n * beat;
   }
-  const [k, from, to] = taste, at = b => starts[k].t + b * starts[k].beat; TUNE[id] = [at(from) - .02, at(to) - .1];
+  if (rest.both) { aside(notes, starts, '1'); aside(other, starts, '2'); } const [k, from, to] = taste, at = b => starts[k].t + b * starts[k].beat; TUNE[id] = [at(from) - .02, at(to) - .1];
   return { ...rest, id, title, quarter, tuning: { strings }, notes, seconds: t0 + 1.2, starts, ...(marks.length ? { dynamics: marks } : {}), ...(second ? { second: prepare({ tuning: { strings: second }, notes: other }) } : {}), ...(band.length ? { band: band.map(p => p.kind === 'koto' ? prepare(p) : p) } : {}) };
 }
 // ---- the pieces ----
@@ -181,7 +187,7 @@ const HIRA = [62, 55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81], TREADLE = [50
 const TURN = { a: 'D3 A3 D4', g: 'G3 A#3 D4', e: 'D#3 G3 A#3', d: 'D3 G3 D4', q: 'D3 G3 A#3', m: 'A#3 D4 G4', p: 'A3 D4 G4', k: 'A3 D4 A4', h: 'G3 D4 G4', u: 'D3 A#3 D#4', n: 'D#3 A#3 D#4', r: 'D3 D4 G4', s: 'G3 D4 A4', A: 'D4 A4 D5', G: 'G4 A#4 D5', E: 'D#4 G4 A#4', D: 'D4 G4 D5' };
 // The low note of a beat is a little stronger than the three after it, and the one that starts a bar is stressed: the foot on the treadle. A turn written with a capital letter lies above the tune (koto 1 is low there), so all of it is soft.
 const B = (c, first = false) => { const [x, y, z] = TURN[c].split(' '); return `${x}${c < 'a' ? '_' : first ? '!' : ''} .25,${y}_ .25,${z}_ .25,${y}_ .25`; }, W = bars => bars.split(' ').map(b => [...b].map((c, i) => B(c, !i)).join(',')).join('|');
-// The levels above Easy, written by rule: from Normal on the first note of every `pair` beats gets its octave (two strings at once, 合せ爪); on Every note each eighth of the bars in `back` is followed by a soft back-stroke on the same string (すくい爪).
+// The levels above Easy, written by rule: from Normal on the first note of every `pair` beats gets its octave (two strings at once, 合せ爪); on Hard each eighth of the bars in `back` is followed by a soft back-stroke on the same string (すくい爪).
 const OCT = { G3: 'G4', A3: 'A4', 'A#3': 'A#4', D4: 'D5', 'D#4': 'D#5', G4: 'G3', A4: 'A3', 'A#4': 'A#3', D5: 'D4', 'D#5': 'D#4', G5: 'G4', A5: 'A4', s1: 'D5' };
 const dress = (bars, { pair = 2, back = [] } = {}) => bars.split('|').map((b, i) => { let t = 0; return b.split(',').map(w => { const [q, d] = w.trim().split(' '), on = t % pair === 0 && OCT[q] ? `+n:${OCT[q]}` : ''; t += +d; return d === '.5' && back.includes(i + 1) ? `${q}${on} .25,f:${q}- .25` : `${q}${on} ${d}`; }).join(','); }).join('|');
 const SPIN = 'A4 .5,A#4 .5,D5 .5,A#4 .5,A4 .5,A#4 .5,D5 1', BACK = 'D5 .5,A#4 .5,A4 .5,A#4 .5,D5 .5,A#4 .5,A4 1', ON = 'A4 .5,A#4 .5,D5 .5,A#4 .5,A4 .5,A#4 .5,D5 .5,D5 .5';

@@ -1,6 +1,6 @@
 # Hanabi 花火, fireworks over the river
 
-For the stage `fireworks`. 2:10, a swung 4/4 at 100 to 112 beats a minute, at the end about 73, for two kotos, shakuhachi 1.8, shamisen (D G D) and bass koto. Written by rule and calculation; nobody has played it yet.
+For the stage `fireworks`. 2:10, a swung 4/4 at 100 to 112 beats a minute, at the end about 73, for two kotos, shakuhachi 1.8, shamisen (D G D) and bass koto. Second version, after the first listening: both kotos shoot, call and sing; the others accompany. Written by rule and calculation; nobody has played it yet.
 
 ## Task
 Every phrase shoots up, waits, and bursts; the crowd answers with two short calls and a long falling one.
@@ -20,27 +20,29 @@ A summer night at the bridge. Half of the people have pink fans, the other half 
 ## The tune
 **The hook** is G C B♭, a wait, B. The shell overshoots, sinks back a step and hangs in the dark. Then it bursts half a tone brighter, just before the beat; the boom comes a beat after the light. The second shell does the same in B♭ (C♯, then D), the third in E♭ (F♯, then G): always minor in the dark, major when it bursts. For the half tone in between the left hand pushes. The last shell bursts an octave above the first.
 
-**Two calls.** Tama-ya is high, high, low, and always the shakuhachi. Kagi-ya is low, high, low, and always the shamisen, mostly in the place where the drum has *doko DON*.
+**Two calls.** Tama-ya is high, high, low; Kagi-ya is low, high, low, mostly in the place where the drum has *doko DON*. The koto that did not shoot calls. The shakuhachi shadows the first, the shamisen the second, both softly.
 
-**The second tune** is a chain of sparks, two strings back and one on: G D F, F C D. After its fifth bar it turns round and climbs the way a shell does, two on and one back, to the high B♭, and comes home from there: in the river through B down to G, in the lanterns up to G. In the willow it only sinks.
+**The second tune** is a chain of sparks, two strings back and one on: G D F, F C D. After its fifth bar it turns round and climbs the way a shell does, two on and one back, to the high B♭, and comes home from there: in the river through B down to G, in the lanterns up to G. In the willow it only sinks, first in koto 1, then in koto 2, and the last four sparks go from one to the other.
 
 ## Tuning
 - **Koto 1:** G3 C4 D4 F4 G4 B♭4 B4 C5 D5 F5 G5 B♭5 B5. The notes of many summer dances, with the dark B♭ and the bright B side by side in both octaves. The last string is plucked once, in the willow.
-- **Koto 2:** F3 G3 B♭3 B3 C4 D4 F4 G4 B♭4 B4 C5 D5 G5, so that it can fire its shells in octaves.
+- **Koto 2:** F3 G3 B♭3 B3 C4 D4 F4 G4 B♭4 B4 C5 D5 G5, so that it can fire the same three shells, and has the second tune an octave lower.
 - **Bass koto:** C2 D2 E♭2 F2 G2 B♭2 B2 C3 D3 E♭3 F3 G3 B♭3 B3 C4 D4 F4.
 
 ## How it is built
 
-| Part | From | Bars | Tune | The others |
+| Part | From | Bars | The two kotos | The others |
 |---|---|---|---|---|
-| dusk | 0:00 | 4 | koto 1 slides up and bursts, then koto 2 | stopped bass koto as a far drum; first calls |
-| shells | 0:09 | 8 | koto 1: G, B♭, E♭, then the sparks | the shakuhachi whistles while the shell hangs; shamisen and bass koto dance on; koto 2 bursts along and glitters |
-| river | 0:28 | 8 | koto 1, second tune | koto 2 waves, two slow slides like fans; the shakuhachi climbs while the tune falls |
-| makers | 0:47 | 8 | koto 2: the shells, in octaves | koto 1 dances with the bare finger and calls; in bar 8 all clap |
-| lanterns | 1:05 | 8 | koto 1 with a second voice, and the shakuhachi | koto 2 echoes each link; the shakuhachi goes up to D6 |
-| series | 1:22 | 8 | koto 1: three quick shells, sparks in threes, three calls | the kotos and calls across each other; scrapes, slides |
-| look | 1:40 | 2 | koto 1 shoots once more, and the shakuhachi holds the B♭ | the drum, softly |
-| willow | 1:45 | 8 | the held tone goes up to B and the largest chord falls in; then the second tune sinks | the shakuhachi falls with it, one long *aah*; the last sparks go from player to player down to G; the last chord is plucked with B♭ and pushed up to B |
+| dusk | 0:00 | 4 | koto 1 slides up and bursts, koto 2 calls; koto 2 shoots, koto 1 calls | stopped bass koto as a far drum |
+| shells | 0:09 | 8 | G in koto 1, B♭ in koto 2, E♭ in koto 1, each with a call from the other; the sparks in both, an octave apart | the shakuhachi whistles while the shell hangs; shamisen and bass koto dance on |
+| river | 0:28 | 8 | second tune: koto 2 low, with koto 1 as its reflection half a bar later; then koto 1 | the shakuhachi holds a tone over the end |
+| makers | 0:47 | 8 | the shells again with the roles changed; the sparks to and fro; both clap | shamisen and bass koto drive |
+| lanterns | 1:05 | 8 | koto 1 with answers of koto 2, then both an octave apart up to B♭5 | |
+| series | 1:22 | 8 | three quick shells by turns, sparks in threes, calls across each other, slides that cross | |
+| look | 1:40 | 2 | koto 1 shoots once more; koto 2 rolls B♭, louder and louder | the shakuhachi holds the B♭, the drum goes on softly |
+| willow | 1:45 | 8 | the largest chord; the second tune sinks, two bars each; the last sparks to and fro; the last chord is plucked with B♭ and pushed up to B; four sparks sink from koto to koto | the shakuhachi falls with it and is silent before the end |
+
+Koto 1 has a tune for 69 % of the time, koto 2 for 60 %. Plucks on Easy: 135 and 162.
 
 ## What was thrown away
 - **D G B♭ … B:** opens like several famous film tunes.

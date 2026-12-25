@@ -1,6 +1,6 @@
 // The songs that only "Play together" has: the fifteen show pieces, one for each stage (../scores/show/ has their scores, their stories and how they are written). Two kotos that people play; shakuhachi, shamisen and bass koto accompany (band.js).
 // And four songs of our own (originals.js). Only a room has them all: together.js and together-phone.js load this file, a player alone never does. The show pieces are provisional since 25 December 2026: they are still being revised.
-import { CREW, FLOORS, TUNE } from './game-core.js'; import { piece } from './duets.js'; import { prepare } from './note-events.js'; import { feel } from './feel.js'; import { midi } from './band-score.js'; import { SONG_SCENE } from './looks.js'; import { EN } from './texts.js'; import { PIECES } from './show-pieces.js'; import { originals } from './originals.js';
+import { CREW, FLOORS, TUNE } from './game-core.js'; import { piece } from './duets.js'; import { prepare } from './note-events.js'; import { feel } from './feel.js'; import { midi } from './band-score.js'; import { SONG_SCENE } from './looks.js'; import { EN } from './texts.js'; import { PIECES } from './show-pieces.js'; import { originals } from './originals.js'; import { levelAt } from './dynamics.js';
 // The speed of a piece as a curve. It is written at its fastest speed, and pace says for a part where in it (in beats) which speed is reached: { lights: [[0, 112], [28, 112], [32, 94]] }. Between two points it changes evenly; a part that is not named goes on as the one before ended.
 // steady: every part at one speed, as the scripts in ../scores need it that count beats. swell: [part, beat] or [part, beat, mark]: from there the loudness of the kotos moves evenly to the next mark.
 export const speeds = steady => function bend(p, pace, swell = []) {
@@ -13,7 +13,8 @@ export const speeds = steady => function bend(p, pace, swell = []) {
   const move = n => { const t0 = n.t, t1 = w(t0); if (n.len) n.len = w(t0 + n.len) - t1; if (n.busy) n.busy = w(t0 + n.busy) - t1; if (n.curve?.length) n.curve = n.curve.map(([d, v]) => [w(t0 + d) - t1, v]); n.t = t1; n.was ??= t0; };      // was, and written below: the time before the speed was bent, as expression.js keeps it; by them the beats are found (easier in together-core.js)
   p.notes.forEach(move); p.second.notes.forEach(move); prepare(p.second); for (const b of p.band ?? []) b.notes.forEach(move);
   for (const q of p.starts) { q.written = q.t; q.t = w(q.t); } TUNE[p.id] = TUNE[p.id].map(w);
-  p.dynamics = p.dynamics.map(([t, ...x]) => [w(t), ...x]); p.seconds = w(p.seconds); return p;
+  p.dynamics = p.dynamics.map(([t, ...x]) => [w(t), ...x]); p.seconds = w(p.seconds);
+  if (p.both) for (const b of p.band ?? []) if (b.kind !== 'shakuhachi') for (const n of b.notes) n.v = Math.min(1.2, n.v * 10 ** (Math.max(0, levelAt(p.dynamics, n.t)) / 20)); return p;      // the marks are for the kotos, but where those are loud, shamisen and bass koto play louder, too, or nobody would hear them any more
 };
 // Who sits beside the kotos: gain is how loud, against the seats in band.js.
 export const flute = (gain, more) => ({ kind: 'shakuhachi', gain, ...more }), sangen = (gain, tuning = [50, 57, 62]) => ({ kind: 'shamisen', tuning, gain });

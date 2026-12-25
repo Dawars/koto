@@ -1,5 +1,5 @@
 // Makes classics.js: two pieces of the piece player as songs of the game, Maritsuki (the first page, as in pieces/maritsuki.json) and the first dan of Rokudan (pieces/rokudan.json up to where its second dan begins).
-// The notes stay as they are; "Every note" is the piece. This tool only says for each note from which level on it is the player's (0 Easy, 1 Normal, 2 Every note), so that Easy and Normal are the piece made simpler, not thinned at random.
+// The notes stay as they are; "Hard" is the piece. This tool only says for each note from which level on it is the player's (0 Easy, 1 Normal, 2 Hard), so that Easy and Normal are the piece made simpler, not thinned at random.
 // Run it after a piece or the rule changed: node tools/make_classics.mjs. test/duets.test.mjs says when classics.js is old.
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = f => JSON.parse(readFileSync(new URL(`../pieces/${f}.json`, import.meta.url)));
@@ -22,4 +22,4 @@ function song(p, { id, title, to = Infinity, quarter, taste, apart }) {
 // Rokudan is slow, about one note a second, so Easy keeps what is nearly a second apart (the beat) and Normal what is nearly half a second apart. Its first dan ends on string 5 at 109.3 s, and after the longest silence of the first minutes the second begins on string 10 at 110.6 s.
 export const make = () => [song(read('maritsuki'), { id: 'maritsuki', title: 'Maritsuki', quarter: .714, taste: [.2, 5.4] }), song(read('rokudan'), { id: 'rokudan', title: 'Rokudan, first dan', to: 110.5, quarter: .8, taste: [.3, 11.6], apart: [.95, .45] })];
 export const text = () => `// Made by tools/make_classics.mjs from pieces/maritsuki.json and pieces/rokudan.json: do not change it here, run the tool again. What the numbers of a note mean is said there; duets.js makes songs of them.\nexport const CLASSICS = [\n${make().map(s => JSON.stringify(s)).join(',\n')},\n];\n`;
-if (import.meta.url === `file://${process.argv[1]}`) { writeFileSync(new URL('../classics.js', import.meta.url), text()); for (const s of make()) { const n = l => s.notes.filter(x => x[3] <= l).length; console.log(`${s.id}: ${s.seconds} s, ${n(0)} notes on Easy, ${n(1)} on Normal, ${n(2)} on Every note`); } }
+if (import.meta.url === `file://${process.argv[1]}`) { writeFileSync(new URL('../classics.js', import.meta.url), text()); for (const s of make()) { const n = l => s.notes.filter(x => x[3] <= l).length; console.log(`${s.id}: ${s.seconds} s, ${n(0)} notes on Easy, ${n(1)} on Normal, ${n(2)} on Hard`); } }

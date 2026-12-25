@@ -124,10 +124,9 @@ export default {
   // ---- levels ----
   'level.easy.name': 'Leicht',
   'level.normal.name': 'Normal',
-  'level.full.name': 'Jeder Ton',
+  'level.full.name': 'Schwer',
   'level.easy.about': 'Nur die Melodie, etwas langsamer. Die Blüten warten länger auf ihren Ringen, und die Saite daneben zählt auch.',
   'level.normal.about': 'Höchstens zwei Blüten auf einmal.',
-  'level.full.about': 'Nichts wird weggelassen, und es geht etwas schneller. Wo ein Lied Wischer (散らし爪) hat, spielst du sie selbst.',
   'level.easy.koto': 'Das spielt hier die Koto für dich: {what}. Ab „Normal“ bist du dran.',
   'word.harmonics': 'Flageoletts (hohe Töne wie Glöckchen)',
   'word.scrapes': 'Wischer (ein zischendes Schnippen an der Saite entlang)',
