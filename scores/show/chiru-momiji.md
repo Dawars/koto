@@ -1,32 +1,47 @@
 # Chiru momiji 散る紅葉, falling maple leaves
 
-For the stage `autumn`. Two kotos and shakuhachi 1.8, 2:21.
+For the stage `autumn`. Two kotos and shakuhachi 1.8, 2:17. Second version, after the first listening: both tunes are on the two kotos, and the shakuhachi has none any more. Written by rule and calculation; nobody has played it on instruments yet.
 
-**Task.** A falling tune that the second koto catches a little later.
+**Task.** One koto lets a leaf go, and the other catches it a little later: a bar, half a bar, a beat, half a beat, and at last both at once.
 
-**The idea.** A leaf that falls turns over and shows now one side, now the other. In koto 1 it lands on A, the bright side; when koto 2 catches it, it has turned over and lands on A flat.
+**The idea.** A leaf that falls turns over and shows now one side, now the other. In koto 1 it lands on A, the bright side; in koto 2 it has turned over and lands on A flat. The bass under both is the same F, so the chord itself turns from bright to dark.
 
-## The story
-| From | Part | Bars | What happens | The listeners |
-|---|---|---|---|---|
-| 0:00 | fans | 2 | Two even knocks, a rest; the second time both kotos | Tap the closed fan into the palm: they are ready |
-| 0:05 | leaf | 7 | One leaf lets go, after the beat. Koto 2 catches it, and in a bar of its own the A flat is pushed up to A and sinks back | Heads go down with it |
-| 0:22 | after leaf | 9 | One falls past its landing, one is carried up again. The shakuhachi is the third leaf, the slowest: D C A G F D | Each of them picks a leaf |
-| 0:43 | light | 8 | The shakuhachi has a tune of its own, on open holes only. Below it koto 1 with two knocks after each line, koto 2 in broken chords from the top. At the end one string struck quicker and quicker, and a slide | Look up and tap along |
-| 1:02 | cloth | 6 | Evening. The first tune an octave lower on its dark side; it lands late. The knocks are now somebody beating cloth, far away | Fall silent |
-| 1:17 | gust | 3 | Only the lift of the tune, higher and higher, koto 2 half a bar behind, then a sweep from each | Hold on to their sleeves |
-| 1:24 | float | 7 | The highest note stands still for nearly two bars, held by the shakuhachi. Then two octaves down, one note from each koto in turn | Hold out the open fans |
-| 1:41 | all the leaves | 8 | Koto 2 leads and koto 1 follows half a beat behind, then the other way round, then both together, with the tune of the light above them | Have leaves in their hair, and hum |
-| 2:00 | water | 6 | One leaf swings from koto to koto, lower and softer. The last chord, and rings on the water: harmonics further and further apart | Watch it |
+## The two tunes
+- **The leaf**, D G E♭ C A: a lift, a fall in thirds, a landing. It begins half a beat after the bar and uses each of the five notes once. Its answers have seven and five notes, so a verse has five, seven, five, like a poem. Koto 1 has it first.
+- **The light**, A C D, C A G, A D C, D: long notes, and each line ends on a sigh of the left hand, D E♭ D, G A♭ G, C D C. Koto 2 has it first.
+
+## The story, and who has the tune
+| From | Part | Bars | Koto 1 | Koto 2 | The listeners |
+|---|---|---|---|---|---|
+| 0:00 | fans | 2 | Two taps, high | Two taps, low, before them | Tap the closed fan into the palm: they are ready |
+| 0:05 | leaf | 7 | Lets the first leaf go. Later it catches, a bar behind | Catches the first and lands on A flat, presses it up to A for a beat, and lets it sink again. Then it lets go of the answers first | Heads go down with it |
+| 0:22 | after leaf | 9 | Catches on the bright side. Carries the fallen leaf up again, C pressed up to D | Lets go first. One leaf falls past its landing, down to the lowest string. The last line only half a bar before koto 1 | Each of them picks a leaf |
+| 0:43 | light | 8 | The second line of the light, high. While it rests: small falls, and two taps after each line of koto 2. The last line is one note, struck by both in turn, quicker and quicker; koto 1 begins, and ends with a slide | The first and the third line, low. While it rests: a small fall and two taps. In the last line every second stroke | Look up and tap along |
+| 1:02 | cloth | 6 | Beats cloth, then has the leaf in its low octave | The leaf on its dark side, then beats cloth | Fall silent |
+| 1:17 | gust | 3 | Catches every lift and throws the next one higher; the second sweep | Throws first; the first sweep | Hold on to their sleeves |
+| 1:24 | float | 7 | Holds the highest note in a tremolo; then every second note of the fall | Keeps the beat and climbs up to it; then the notes between | Hold out the open fans, then tap together |
+| 1:41 | all the leaves | 8 | Four bars the light, high; then four bars the leaf | Four bars the leaf, low; then four bars the light | Have leaves in their hair, and hum |
+| 2:00 | water | 5 | The last leaf, an octave above koto 2; it lands on A, which sinks to A flat for a moment | The same leaf; it lands on A flat, which is pressed up to A. Two notes each, down and down again; the last chord is both | Watch it land |
+
+Koto 1 has a tune for 69 % of the time, koto 2 for 76 %, together or alone; nobody waits longer than 7 seconds.
 
 ## How it is made
-- **Tuning.** Kumoi, G A♭ C D E♭ with G as home. Koto 1 has A♭ only in the lowest octave and A above it. Koto 2 has both side by side, F for the bass, and an A4 where koto 1 has its C5: only so can the two take turns note by note in the big fall.
-- **The hook** is D G E♭ C A: a lift, a fall in thirds, a landing. It begins half a beat after the bar and uses each of the five notes once.
-- **The canon closes up:** a bar behind in the verses, half a bar in the gust, turn by turn in the fall, half a beat and then nothing at all when all the leaves are in the air. At the end the two play one leaf.
-- **The bass** falls G F E♭ D under the bright verse and under the dark one. Only the A has become A♭, and that is enough to darken the chords.
-- **Two tunes at once.** The tune of the light, begun one bar later, fits over the first tune. It is kept for the end.
-- **The small leaves** on Every note are the fall of the hook, E♭ C A or its neighbours, twice as quick, in the holes of the tune.
-- **Speed.** 68 to 77, back to 72 in the evening, 82 in the gust, 73 to 77 again, and over the last nine bars down to 48.
+- **Tuning.** Kumoi, G A♭ C D E♭ with G as home. Koto 1 has the leaf above and most of it again below, for the evening. Koto 2 has its own leaf where the left hand can press, A♭ and A side by side, F and D for the bass, and above that A4, D5 and G5, which lie between the G4, C5, E♭5 and A5 of koto 1: only so can the two take turns note by note in the big fall.
+- **The two sides** meet three times. When koto 2 first lands on A♭ it presses the string up to A for one beat, and koto 1 adds the C: F minor, F major, F minor. Koto 1's last A sinks to A♭ and comes back. Koto 2's last A♭ goes up to A and stays there.
+- **The canon closes up:** a bar in the first verse, half a bar at the end of the second. In the gust one line is thrown to and fro, three notes each, then two, then one. In the big fall one note each. At the end the two play one leaf.
+- **The bass** falls G F E♭ D under the first verse and under the dark one.
+- **Two tunes at once.** The light fits over the leaf from its first note on. Only its G comes half a beat late the first time, because the leaf stands on A there. Koto 1 has the leaf in the second half, not in the first: so the climax climbs.
+- **Small leaves.** Three quick notes from one koto in a hole of the other's tune, mostly the fall of the leaf; on Easy often the middle one alone.
+- **The cloth.** The block is struck on the first beat of every bar. The other strokes change their place and their string, so that they do not pin the tune down.
+- **The shakuhachi** never has a tune. It is a low second voice under the first canon, the slowest leaf (D C A in the second part, G F D in the big fall), the breath that lifts the fallen leaf, and the wind of the gust. Its F over the second tune is the light, for neither tune has an F. In the evening it is silent. It sounds for a bit less than half of the piece, about ten decibels behind the kotos.
+- **The end.** The leaf swings down in twos from koto to koto, G E♭, D C, A A♭: the dark side. The A♭ turns to A, the highest A answers, and it comes down once more, G D, C A: no half step any more. Both land on a low G.
+- **Speed.** 68 to 77, back to 72 in the evening, 82 in the gust, 73 to 77 again, and over the last eight bars down to 50.
+
+## Tried in this version and thrown away
+| What | Why not |
+|---|---|
+| Koto 1 with the leaf in the first half of `all the leaves` | The second half lay lower than the first, and the climax sank |
+| Slides down over all the strings into the evening and into the last chord | A♭ and G, E♭ and D rang on together for two seconds in the quietest places. Now the slide stops on G4, and the last fall is in single notes |
 
 ## Hooks that were thrown away
 In 3/4, beginning after the beat unless it says otherwise. A dash is a held note, a bar line the next beat one.

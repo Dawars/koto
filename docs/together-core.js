@@ -1,7 +1,7 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
 import { SONGS, CREW, LEVELS, FLOORS, chart, opening, freeScales, mostOf } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
-// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), one from before the points for playing at the same moment would show fewer (4), and one from before playing alone would take somebody else's piece for the open room (5), and one from before the sound check went would wait for its result (9), and a big screen from before the plucks said where along the string they were would drop them (10), and a phone from before the show pieces and London would not know them (11), nor one from before the four songs of originals.js (12).
-export const SPEAKS = 13;
+// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), one from before the points for playing at the same moment would show fewer (4), and one from before playing alone would take somebody else's piece for the open room (5), and one from before the sound check went would wait for its result (9), and a big screen from before the plucks said where along the string they were would drop them (10), and a phone from before the show pieces and London would not know them (11), nor one from before the four songs of originals.js (12), and one from before the show pieces were written anew for two equal kotos would play other notes than the big screen (13).
+export const SPEAKS = 14;
 // The koto somebody has made under "Your koto": { wood, art, ji, cord }, names from skins.js. A picture of their own comes apart from it, in pieces of PIECE characters, all together at most PICTURE.
 export const PIECE = 7000, PICTURE = 400000, skinOf = s => { const k = ['wood', 'art', 'ji', 'cord']; return s && typeof s === 'object' && k.every(k => typeof s[k] === 'string' && /^[a-z]{1,16}$/.test(s[k])) ? Object.fromEntries(k.map(k => [k, s[k]])) : null; };
 export const isPicture = s => typeof s === 'string' && s.length <= PICTURE && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
@@ -27,21 +27,14 @@ const ALONE = 6;
 function turns(p, notes) {
   const at = n => n.at ?? n.t; return (p.phrases ?? phrases(p)).flatMap(q => { const cut = (a, b) => { const on = notes.filter(n => at(n) >= a - .02 && at(n) < b - .02), T = on.map(at); if (b - a <= ALONE || on.some(n => n.low)) return [a]; let k = -1; for (let i = 1; i < T.length; i++) if (T[i] - a > .3 * (b - a) && T[i] - a < .7 * (b - a) && (k < 0 || T[i] - T[i - 1] > T[k] - T[k - 1] + .02)) k = i; return k < 0 ? [a] : [...cut(a, T[k]), ...cut(T[k], b)]; }; return cut(q.a, q.b); });
 }
-// Koto 2 of a duet was written as an accompaniment that nobody plays, without levels. On Easy the player has only its notes on the beat, and none closer than EASY seconds to the last one; the koto plays the others.
+// Koto 2 of a piece for two equal kotos (both, in duets.js) has levels of its own. Koto 2 of any other duet was written as an accompaniment that nobody plays, without levels. On Easy the player has only its notes on the beat, and none closer than EASY seconds to the last one; the koto plays the others.
 export const EASY = .8;
 function easier(p) {
-  const starts = p.starts ?? [], notes = p.second.notes.map(n => ({ ...n })); let last = -9, chord = -9;
+  if (p.both) return p.second.notes.map(n => ({ ...n })); const starts = p.starts ?? [], notes = p.second.notes.map(n => ({ ...n })); let last = -9, chord = -9;
   for (const n of [...notes].sort((a, b) => written(a) - written(b))) {
     const t = written(n), S = starts.findLast(s => (s.written ?? s.t) <= t + .07), far = S ? (t - (S.written ?? S.t)) / S.beat : 0, at = S?.bar ? far - S.bar * Math.floor(far / S.bar + 1e-3) : far /* from the start of the bar: seven eighths are no whole number of beats */, on = Math.abs(at - Math.round(at)) < .05;
     if (Math.abs(t - chord) < .03) continue; if (on && t - last >= EASY - .01) { last = chord = t; continue; } if (!n.tech || n.tech === 'plain') n.koto = 'easy';
-  } if (p.show) lively(notes); return notes;
-}
-// A show piece (shows.js) is freer: koto 2 may rest from the beat for long. Where Easy would wait more than WAIT seconds it also gets notes off the beat, SPARE seconds from the next one at least; and of two or three notes closer than TIGHT, a chord that is rolled, the koto keeps all but the last on every level (more of them become a slide).
-const WAIT = 4, SPARE = 1.2, TIGHT = .12;
-function lively(notes) {
-  const N = notes.filter(n => !n.tech || n.tech === 'plain').sort((a, b) => a.t - b.t), end = notes.at(-1)?.t ?? 0, mine = () => N.filter(n => !n.koto).map(n => n.t);
-  const own = [0, ...mine(), end]; for (const n of N) { if (!n.koto) continue; const k = own.findLastIndex(t => t <= n.t), a = own[k], z = own[k + 1] ?? end; if (z - a > WAIT && n.t - a >= SPARE && z - n.t >= SPARE) { n.koto = undefined; own.splice(k + 1, 0, n.t); } }
-  for (let i = 0, k; i < N.length; i = k + 1) { k = i; while (N[k + 1] && N[k + 1].t - N[k].t < TIGHT) k++; if (k - i < 3) for (let m = i; m < k; m++) if (N[k].t - N[m].t > .03) N[m].koto = 'easynormalfull'; }
+  } return notes;
 }
 // part: 0 or 1; null: the whole song for one koto, as in a duel.
 const made = new Map();
