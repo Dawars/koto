@@ -18,6 +18,7 @@ class KotoProcessor extends AudioWorkletProcessor {
       else if (m.type === 'stop') this.queue = []; else if (m.type === 'quit') this.over = true; else if (m.type === 'report') { this.report = m.on; this.busy = this.blocks = 0; }
       else this.run(m);
     };
+    this.port.postMessage({ ready: true });      // the long part is over: sound.js lets the sound stand still until here
   }
   // Play a throwaway koto silently, so the browser has compiled the hot loops before the first real note.
   warmUp() {

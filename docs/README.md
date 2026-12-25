@@ -193,6 +193,15 @@ Run `node docs/serve.mjs` from the project folder, open http://localhost:8123. P
 - A file can stay out of date for a written reason (`known`). Now: the settings were fitted with `body-1`, whose soundholes were in the wrong place. They still fit: fitting those that depend on the body again on `body-4` leaves the held-out recordings where they are (9.71).
 - The versions of the 3D body are in `body_fem/versions.py`. Against the recordings, with the settings of today (fitted ones, held-out ones; lower is better): `body-4` 9.68 and 9.71, `body-2` 9.89 and 10.07, `body-3` 10.09 and 10.24. `body-3` is a test: the shape of `body-2` with the wood of 13 American boards.
 
+## Late sound on Android
+
+Found on a Pixel 8a (Vanadium 159, 25 December 2026), with `AudioContext.playbackStats`, which counts dropouts and tells the true delay. It is what the browser says, not a measurement with a microphone.
+
+- Making a koto takes the audio thread about 0.1 s: nearly all of it is the second of practice notes in `warmUp`, about a tenth of that is compiling. If the sound runs meanwhile, it drops out about 20 times.
+- On Android every dropout leaves about 5 ms of delay behind that never goes away: 147 ms to the loudspeaker after the start and 193 after a change from stored to live sound, instead of 25. `outputLatency` goes on saying 25, so the blossoms were timed by that and the notes came late. On a Mac the dropouts are the same, but nothing stays behind.
+- A sound effect during the start does not help: the same dropouts, tried on the Mac.
+- So the sound stands still while a koto is made (`quietly` in `sound.js`): no dropouts. If it has dropped out since, a stop of about 0.2 s before a song starts or goes on clears the delay (`fresh`). Browsers without `playbackStats`, among them Safari, do as before.
+
 ## Levels of the sound
 The same notes (13 strings, 22 s of Sakura, 22 s of Rokudan) with each level, against the full calculation, equally loud:
 
