@@ -61,5 +61,6 @@ export const SCENES = {
   graves: { words: 'haunt', back: behind('graves'), open: opens('graves'), note: crest, plain: BLUE, flake: ['#d6e4f2', PALE, 5, 5], storm: ['#ffffff', PALE, '#e8f0f8', '#c4d6ea'], air: [.36, .44, .60], lamp: [.86, .94, .84], ink: '#14275e' },
   wiesn: { words: 'heart', back: behind('wiesn'), open: opens('wiesn'), note: crest, plain: BLUE, flake: ['#a9d0ee', PALE, 5, 5], storm: ['#ffffff', PALE, '#dcecf8', '#8fc0e8'], air: [.42, .74, .94], lamp: [1, .96, .82], ink: '#14275e' },
   budapest: { medals: true, onRun: (...a) => far?.toast(...a), words: 'bridge', back: behind('budapest'), open: opens('budapest'), note: crest, plain: RED, flake: ['#ffd98a', PALE, 3.4, 3.4], storm: ['#ffffff', PALE, '#ffefc4', '#ffd98a'], air: [.62, .50, .72], lamp: [1, .82, .54], ink: '#6d1410' },
+  london: { words: 'umbrella', back: behind('london'), open: opens('london'), note: crest, plain: RED, flake: ['#bcd4f0', PALE, 3, 5], storm: ['#ffffff', PALE, '#dce8f8', '#a9c6e8'], air: [.34, .40, .62], lamp: [1, .86, .62], ink: '#6d1410' },
   winter: { back: behind('winter'), open: opens('winter'), note: blossom, flake: ['#ffffff', PALE, 5, 5], storm: ['#ffffff', PALE, '#f3f6ff', '#f2a3ac'], air: [.62, .66, .92], lamp: [1, .82, .60], ink: '#7d1630' },
 };
