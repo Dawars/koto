@@ -1,4 +1,4 @@
-// The live koto in C: one engine for the website (built into WebAssembly by build.mjs) and the iPhone app (built natively).
+// The live koto in C: built into WebAssembly by build.mjs.
 // A line-by-line port of koto-engine.js and the parts of koto-model.js it needs; test/c-engine.test.mjs checks that both give the same sound.
 // No memory of its own and no libc: the host gives one block of koto_size(Kmax) bytes and, in WebAssembly, the maths functions (Math.exp, ...).
 #ifndef KOTO_H

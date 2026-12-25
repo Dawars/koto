@@ -46,7 +46,7 @@ ${rigid ? `// A polished coat mirrors the bridges: the same shape upside down un
 @fragment fn ghost(i: O) -> @location(0) vec4f { let n = normalize(i.n); let l = .45 + .55 * max(dot(n, normalize(vec3f(-.45, .35, -.6))), 0.); return vec4f(pow(i.c * l, vec3f(1. / 2.2)) * .30 * exp(-i.g.x * 26.) * skin[5].w, 0.); }` : ''}
 @vertex fn part(@location(0) x: vec3f, @location(1) m: vec2u) -> O {          // the two end bridges, and what lies on the left end
   var o: O; let s = m.x; let u = f32((m.y >> 3u) & 255u) / 255.; let k = m.y >> 11u; var d: vec3f; if ((m.y & 7u) == 3u) { d = mix(shift(N[s].z), shift(N[min(s + 1u, 12u)].z), u); } else { d = mix(shift(N[s].w), shift(N[min(s + 1u, 12u)].w), u); }
-  o.w = x + d; o.p = t.mvp * vec4f(o.w, 1.); o.c = select(TONES[k], skin[4].xyz * .74, k == 1u); o.g = vec4f(0.); o.r = vec4f(0.); return o; }
+  o.w = x + d; o.p = t.mvp * vec4f(o.w, 1.); o.c = select(TONES[k], skin[4].xyz * .74, k == 1u); o.g = vec4f(0., 0., 0., ${rigid ? 'f32(k == 7u)' : '0.'}); o.r = vec4f(0.); return o; }
 // Paulownia grain. The body is cut from a log whose growth rings are slightly tapering, wavy cylinders round a pith below the koto: the cut itself then draws long arches along the middle and close lines at the sides. Each ring starts with a dark band of wide pores.
 fn rnd(p: vec2f) -> f32 { let q = fract(p * vec2f(.1031, .1130) + .07); let s = q + dot(q, q.yx + 33.33); return fract((s.x + s.y) * s.x); }
 fn soft(p: vec2f) -> f32 { let i = floor(p); let f = p - i; let u = f * f * (3. - 2. * f); return mix(mix(rnd(i), rnd(i + vec2f(1., 0.)), u.x), mix(rnd(i + vec2f(0., 1.)), rnd(i + vec2f(1., 1.)), u.x), u.y); }
@@ -67,7 +67,7 @@ ${rigid ? 'struct Two { @location(0) c: vec4f, @location(1) k: vec2f };      // 
   var raw = mix(select(i.c, skin[8].xyz, round && skin[8].w > 0. && i.r.z > skin[8].w), skin[0].xyz, i.r.w) * figure; if (skin[5].w > 0. && skin[1].w > 0.) { raw = mix(raw, gilt(raw, i.r.xyz, strewn(i.r.xyz), l, skin[6].w), skin[1].w * i.r.w); }
   if (skin[7].w > 0.) { raw = mix(raw, seared(i.r.xyz, skin[0].w, skin[0].xyz, skin[7].xyz, smoothstep(.35, .6, abs(n.z))), i.r.w); figure = mix(figure, .35 + .65 * raw.y / skin[0].y, i.r.w); }      // char throws back less of a glow than the wood around it
   let pic = textureSample(art, smooth_, at) * inside * i.r.w * skin[1].z; let own = raw * (1. - pic.a) + pic.rgb * mix(1., figure, .2);                                  // the colours are light on the wood, so the grain stays visible in them
-  ${rigid ? 'var seen = own * lit + shine; if (skin[5].w > 0.) { seen = own * lit * (1. - bounce(i.r.xyz, n, v, skin[5].w * i.r.w).z) + shine * (1. - i.r.w); } let woven = cloth(i.r.xyz, n, v, sun); let sewn = pic.a * step(i.r.x + 1e-5, skin[2].w); seen = mix(seen, pic.rgb * (woven.x + woven.y) + .04 * woven.y, sewn); return Two(vec4f(pow(seen, vec3f(1. / 2.2)), 1.), vec2f((.16 + .62 * l) * figure / 1.4, 1.) * i.r.w * (1. - .7 * sewn)); }' : 'let a = i.g.w * t.tint.w; let c = own * lit * (1. - .45 * a) + i.g.xyz * a * (.16 + .62 * l) * figure + shine; return vec4f(pow(c, vec3f(1. / 2.2)), 1.); }'}
+  ${rigid ? 'var seen = own * lit + shine; if (skin[5].w > 0.) { seen = own * lit * (1. - bounce(i.r.xyz, n, v, skin[5].w * i.r.w).z) + shine * (1. - i.r.w); } let woven = cloth(i.r.xyz, n, v, sun); let sewn = pic.a * step(i.r.x + 1e-5, skin[2].w); seen = mix(seen, pic.rgb * (woven.x + woven.y) + .04 * woven.y, sewn); return Two(vec4f(pow(seen, vec3f(1. / 2.2)), 1.), vec2f((.16 + .62 * l) * figure / 1.4, 1.) * max(i.r.w * (1. - .7 * sewn), i.g.w)); }' : 'let a = i.g.w * t.tint.w; let c = own * lit * (1. - .45 * a) + i.g.xyz * a * (.16 + .62 * l) * figure + shine; return vec4f(pow(c, vec3f(1. / 2.2)), 1.); }'}
 struct L { @builtin(position) p: vec4f, @location(0) c: vec4f, @location(1) @interpolate(linear) e: f32, @location(2) @interpolate(flat) h: f32 };
 fn place(k: u32, s: u32, side: u32) -> vec4f { let q = S[k]; let end = select(shift(N[s].z), shift(N[s].w), side == 1u); return vec4f(q.xyz + mix(end, perch(s), q.w), 1.); }
 fn ribbon(v: u32, inst: u32, kind: u32, width: f32) -> L {
@@ -159,7 +159,7 @@ function feet(s, x, D, flat = false) {
   const m = (s === 12 && !flat ? e : .113) - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s) * (loose.tame ? .8 : 1))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
 }
 export const stringAcross = s => -stringY(s);
-// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end. cut: the string that is missing (snap.js), with its bridge; both are hidden inside the wood. tame: on phones all bridges stand on the wood, and closer together, so that the strings fan out only a little. That is not how a koto is, but they fill the height of the screen everywhere (README).
+// README, "Notes to the code"
 export const loose = { gone: new Set(), down: new Set(), cut: null, tame: false };
 const seats = [];
 export function seatOf(s, L) {                                                  // asked many times a picture: the last answer for every string is kept
@@ -303,7 +303,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   // The game's picture. Nothing is sent to the graphics chip while nothing changes.
   let glowing = false, embers = 0, moving = false, timing = false; const pace = { took: 0, sharp: 0 };
   function stillFrame(now) {
-    const gap = now - (last || now), dt = Math.min(.05, gap / 1000); last = now; const c = sound.ctx, heard = c ? c.currentTime - (c.outputLatency || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
+    const gap = now - (last || now), dt = Math.min(.05, gap / 1000); last = now; const c = sound.ctx, heard = c ? c.currentTime - (sound.late || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
     const cam = drive.camera(cv.clientWidth, cv.clientHeight); for (let i = 0; i < 16; i++) if (Math.abs(cam.m[i] - seen[i]) > 1e-6) { dirty = true; break; } size(); if (dirty) idle = 0; else if (work && ++idle > 40) { drop(work); work = null; }
     const live = loud.some(v => v > 0) || queue.length || !still || big.some((v, b) => v * gains[b] > 1e-4); let pressed = false; if (drive.bend) for (let s = 0; s < NS; s++) { const b = drive.bend(s, bend[s]); if (Math.abs(b - low[s]) > 1e-3) { low[s] = b; pressed = true; } } const sways = swaying(now, gap); if (!dirty && !live && !moving && !sways && !pressed && !embers) return false; moving = !!live;
     ease(dt); lockPhases(dt); const n = bodyState(dt), was = glowing; embers = n ? 1 / STEADY.fall : Math.max(0, embers - dt); /* the light goes on fading after the last sound */ glowing = embers > 0; strings(dt, [0]); if (dirty) seen.set(cam.m);
@@ -317,7 +317,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   }
   let due = 0, shown = '', textAt = 0; const wake = () => { if (drive) dirty = true; else due ||= requestAnimationFrame(frame); };
   function frame(now) {
-    due = 0; if (broken || !cv.clientWidth) return; if (rigid) return stillFrame(now); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; size(); const c = sound.ctx, heard = c ? c.currentTime - (c.outputLatency || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
+    due = 0; if (broken || !cv.clientWidth) return; if (rigid) return stillFrame(now); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; size(); const c = sound.ctx, heard = c ? c.currentTime - (sound.late || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
     const tiles = st.mode ? [0] : st.solo >= 0 ? [st.solo + 1] : st.lay === 'split' ? [0, 1, 2, 3, 4, 5] : [0], cols = tiles.length > 1 ? (rectW > 900 ? 3 : 2) : 1, rows = Math.ceil(tiles.length / cols), w = Math.floor(cv.width / cols), h = Math.floor(cv.height / rows); ease(dt); lockPhases(dt); bodyState(dt); if (st.mode) oneMode(dt); strings(dt, tiles); const cam = drive ? drive.camera(w, h) : camera(w / h);
     tiles.forEach(t => { const o = t * STEP / 4; uni.set(cam.m, o); uni.set([...cam.e, 1], o + 16); uni.fill(0, o + 20, o + 28); if (t) uni[o + 20 + t - 1] = 1; else uni.fill(1, o + 20, o + 20 + NB); uni[o + 25] = st.mode ? Math.cos(oneTurn) : 0; uni[o + 26] = st.lines ? 1 : 0; uni.set([...(t ? rgb(RANGES[t - 1][2]).map(v => v ** .45) : [1, .96, .82]), glow], o + 28); uni.set([2 / w, 2 / h, t, cv.width / rectW * Math.max(.3, Math.min(1, w / cv.width * rectW / 700))], o + 32); }); dev.queue.writeBuffer(bT, 0, uni);
     const enc = dev.createCommandEncoder(), k = enc.beginComputePass(); k.setPipeline(pMove); k.setBindGroup(0, gMove); k.dispatchWorkgroups(Math.ceil(n / 64)); k.end();

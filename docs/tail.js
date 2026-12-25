@@ -6,6 +6,14 @@ const half = x => TOPY(x) / 8, LEN = GEOM.length, CUT = .030, FROM = LEN - .16, 
 // Where a point of a koto with square ends lies once the left end is cut round.
 export const cutBack = (x, y) => x > FROM ? x - CUT * Math.min(1, y / half(x)) ** 2 * (x - FROM) / (LEN - FROM) : x;
 const endAt = y => LEN - CUT * Math.min(1, Math.abs(y) / half(LEN)) ** 2;
+// A point on the top of the wood, from its real shape: x along the koto, v across, from edge to edge (-1 to 1).
+export const onTop = (x, v) => { const y = v * half(x); return [cutBack(x, y), y, woodTop(x, y)]; };
+// The outline of the top on the screen. From low down the arch rises over the edge behind it, so the outermost points of each cut count, not the edges.
+export function outline(project, n = 24, m = 12) {
+  const S = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => project(onTop(LEN * i / n, 2 * j / m - 1)))), p = S[0][m / 2], q = S[n][m / 2], side = c => (q[0] - p[0]) * (c[1] - p[1]) - (q[1] - p[1]) * (c[0] - p[0]);
+  const out = S.map(r => { let a = 0, b = 0; r.forEach((c, j) => { if (side(c) > side(r[a])) a = j; if (side(c) < side(r[b])) b = j; }); return [a, b]; }), arc = (r, a, b) => a < b ? r.slice(a, b + 1) : r.slice(b, a + 1).reverse();
+  return [...S.map((r, i) => r[out[i][0]]), ...arc(S[n], ...out[n]), ...S.map((r, i) => r[out[i][1]]).reverse(), ...arc(S[0], out[0][1], out[0][0])];
+}
 // The two string ridges: place, half width. They reach just over both edges.
 export const ridges = () => [GEOM.headX, GEOM.headX + GEOM.total].map(x => [x, half(x) + .002]);
 
