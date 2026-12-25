@@ -1,7 +1,7 @@
 // The songs that come after the menu works (play.js), so that the first page stays small: concert pieces for two kotos, our own arrangements of old tunes, and two pieces of the piece player.
 // Koto 1 is the player's part. Koto 2 accompanies on a second instrument with its own tuning (partner, at the end of this file).
 // Every note here was written for this game from the bare tunes; no arrangement, recording or score of anyone else was used.
-import { SONGS, TUNE, FLOORS, slideNote, rubNote, chart } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { feel } from './feel.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js'; import { express } from './expression.js'; import { CLASSICS } from './classics.js'; import { PARTS } from './band-score.js'; import { ensembles } from './ensembles.js';
+import { SONGS, TUNE, FLOORS, slideNote, rubNote, chart } from './game-core.js'; import { prepare, noteEvents } from './note-events.js'; import { feel } from './feel.js'; import { GEOM, DEFAULTS, lengthFor } from './koto-model.js'; import { lengthsOf as lengths } from './strings.js'; import { REGIONS, PATH } from './progress.js'; import { SCALES } from './scales.js'; import { SONG_SCENE } from './looks.js'; import { IDS } from './replay.js'; import { EN } from './texts.js'; import { express } from './expression.js'; import { CLASSICS } from './classics.js'; import { PARTS } from './band-score.js'; import { ensembles } from './ensembles.js';
 // ---- how a part is written ----
 // Bars are separated by |, notes by commas: "F#4 .5" is a note of half a beat, "r 1" a rest, "s1 2" string 1 whatever it is tuned to.
 // "B3+B4 1" two strings at once. "B4° 1" a harmonic. "F4^1 2" a push (押): plucked, then pressed up one half tone half way through ("F4^1@.5 2": after half a beat; "F#4^1@1 1 3": the pushed note is held for three beats, into the next bar). "F#4v1 1" a pull (ヒ): it sinks one half tone and comes back.
@@ -315,7 +315,7 @@ Object.assign(EN, WORDS);
 export const QUIET = .8, PAN = .35;      // the second koto is a little softer than the player's, and sits to the right
 export const secondNotes = (c, from, to = Infinity, heard = -9) => c.second.notes.filter(n => n.t > from + .02 && n.t <= to && n.t >= heard);
 export function partner({ st, sound, loud, touch = false }) {
-  let two = null, soft = null, turn = 0, band = null, call = 0; const lengths = m => m.map(v => Math.min(GEOM.maxL, Math.max(GEOM.minL, lengthFor(440 * 2 ** ((v - 69) / 12))))), post = m => { if (soft) soft.post(m); else two?.later(m); }, later = sound.later;
+  let two = null, soft = null, turn = 0, band = null, call = 0; const post = m => { if (soft) soft.post(m); else two?.later(m); }, later = sound.later;
   async function ready(L) {
     if (soft) return; if (sound.light || touch || !sound.node) {      // phones: stored notes
      if (two) { two.later({ type: 'quit' }); two.node.disconnect(); two = null; } const { loadNotes, lightKoto } = await import('./light-sound.js'), notes = await loadNotes(sound.ctx); if (soft) return; const out = new StereoPannerNode(sound.ctx, { pan: PAN }); out.connect(sound.bus); soft = lightKoto(sound.ctx, notes, out, L, () => {}); soft.post({ type: 'volume', value: loud() * QUIET }); return; }

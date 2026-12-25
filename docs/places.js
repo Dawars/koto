@@ -73,7 +73,7 @@ export function places({ history = globalThis.history, location = globalThis.loc
   }
   function arrive() { clearTimeout(busy); busy = null; stack = kept() ?? [now()]; settle(true); }
   // popstate and hashchange both come for one step of the browser; the second finds nothing left to do.
-  const moved = () => { if (busy) return arrive(); const h = now(), s = kept(); if (s && h === stack.at(-1) && s.length === stack.length) return; if (s) stack = s; else { stack = [...stack, '']; set(false, h); } /* an address typed by hand: the browser made a new entry for it */ want = null; if (open) go(read(h)); };
+  const moved = () => { if (/\/together(\.html)?$/.test(location.pathname)) return; if (busy) return arrive(); const h = now(), s = kept(); if (s && h === stack.at(-1) && s.length === stack.length) return; if (s) stack = s; else { stack = [...stack, '']; set(false, h); } /* an address typed by hand: the browser made a new entry for it */ want = null; if (open) go(read(h)); };
   listen('popstate', moved); listen('hashchange', moved);
   return {
     first,      // where the address pointed when the page loaded; null for an address that is not ours
