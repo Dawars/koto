@@ -34,14 +34,7 @@ function easier(p) {
   for (const n of [...notes].sort((a, b) => written(a) - written(b))) {
     const t = written(n), S = starts.findLast(s => (s.written ?? s.t) <= t + .07), far = S ? (t - (S.written ?? S.t)) / S.beat : 0, at = S?.bar ? far - S.bar * Math.floor(far / S.bar + 1e-3) : far /* from the start of the bar: seven eighths are no whole number of beats */, on = Math.abs(at - Math.round(at)) < .05;
     if (Math.abs(t - chord) < .03) continue; if (on && t - last >= EASY - .01) { last = chord = t; continue; } if (!n.tech || n.tech === 'plain') n.koto = 'easy';
-  } if (p.show) lively(notes); return notes;
-}
-// A show piece (shows.js) is freer: koto 2 may rest from the beat for long. Where Easy would wait more than WAIT seconds it also gets notes off the beat, SPARE seconds from the next one at least; and of two or three notes closer than TIGHT, a chord that is rolled, the koto keeps all but the last on every level (more of them become a slide).
-const WAIT = 4, SPARE = 1.2, TIGHT = .12;
-function lively(notes) {
-  const N = notes.filter(n => !n.tech || n.tech === 'plain').sort((a, b) => a.t - b.t), end = notes.at(-1)?.t ?? 0, mine = () => N.filter(n => !n.koto).map(n => n.t);
-  const own = [0, ...mine(), end]; for (const n of N) { if (!n.koto) continue; const k = own.findLastIndex(t => t <= n.t), a = own[k], z = own[k + 1] ?? end; if (z - a > WAIT && n.t - a >= SPARE && z - n.t >= SPARE) { n.koto = undefined; own.splice(k + 1, 0, n.t); } }
-  for (let i = 0, k; i < N.length; i = k + 1) { k = i; while (N[k + 1] && N[k + 1].t - N[k].t < TIGHT) k++; if (k - i < 3) for (let m = i; m < k; m++) if (N[k].t - N[m].t > .03) N[m].koto = 'easynormalfull'; }
+  } return notes;
 }
 // part: 0 or 1; null: the whole song for one koto, as in a duel.
 const made = new Map();

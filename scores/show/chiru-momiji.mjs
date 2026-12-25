@@ -64,7 +64,7 @@ export default function ({ piece, bend, strings, bars, rests, up, flute }) {
         band: ['F5_ 3|=F5_ 2.5,r .5|G5_ 3|=G5_ 2.5,r .5|A5_ 3|=A5_ 3|=A5_ 2.5,r .5|r 3'] },
       // The leaf once more, both together. Koto 1 lands on A and lets it sink to the dark side for a moment; then it swings down, two notes from koto 2, two from koto 1, and koto 2 lands on A flat and presses it up to A. The highest A answers, and the leaf swings down once more, now without a dark note, and both land on G
       { name: 'water', bpm: 82, mark: 'mf', lead: '12 12 2 12 12',
-        one: [bars(LEAF, 'A4v1+n:D4 2,D4 .5,C4 .5', 'r 2,C5- 1', 'A5 2,C5 .5,A4 .5', 'G3/D4/G4! 3')], two: [bars(low(LEAF, 'G3'), 'n:F3_ 1,G4 .5,D#4 1.5', 'A3 1,G#3^1@1!+n:F3 2 2.9', 'r 1,G5 .5,D5 .5,r 1', 'G3!+n:D3+f:D4 3')], band: ['G4_ 2.5,r .5|F4_ 2.5,r .5|r 3|r 3|G4_> 1.5,r 1.5'] },
+        one: [bars(LEAF, 'A4v1+n:D4 2,D4 .5,C4 .5', 'r 2,C5- 1', 'A5 2,C5 .5,A4 .5', 'G3/D4/G4! 3')], two: [bars(low(LEAF, 'G3'), 'n:F3_ 1,G4 .5,D#4 1.5', 'A3 1,G#3^1@1!+n:F3 2 2.9', 'r 1,G5 .5,D5 .5,r 1', 'G3!+n:D3+f:D4 3')], band: ['G4_ 2.5,r .5|F4_ 2.5,r .5|r 3|r 3|G4w_> 3'] },
     ],
   });
   // Three things the notation has no sign for. Tremolos and scrapes lie under the tune. The A flat on which koto 2 lands is its weakest string, so it is plucked harder. And the shakuhachi does not know the marks of the kotos: it is told how strongly to blow, so that it stays about ten decibels behind them everywhere (its low tones need more breath than the high ones, and where few play it blows less)
