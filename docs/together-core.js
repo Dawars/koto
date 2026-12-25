@@ -138,6 +138,9 @@ export function mark(game, [n, state, off, part, how], find = game.byN ??= new M
 export const KEEP = 40000, SLEW = .02, FAR = 150;
 // The volume from the settings of the game (settings.js), which keep it in percent, as text: 0 to 1; all of it where nobody has chosen. The sound multiplies by it, so a number that is taken as it stands makes everything a hundred times too strong.
 export const volumeOf = v => { const n = parseFloat(v); return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) / 100 : 1; };
+// Pictures a second on the big screen, at most: about 60, or what ?fps= in its address says (30 to 240). Fewer than 30 are not offered: the stage would take that for a slow computer and draw fewer dots (createPace, together-world.js).
+// gapOf: ms that have to be over since the last picture. A screen shows a whole share of its own rate. Without ?fps= the rule is that of the phones (play.js): one with 75 or 90 keeps all of its pictures, one with 120 every other.
+export const fpsOf = v => { const n = parseFloat(v); return Number.isFinite(n) ? Math.min(240, Math.max(30, n)) : null; }, gapOf = v => fpsOf(v) ? 760 / fpsOf(v) : 10;
 // Whether an answer of the big screen is overdue. A phone asks once a second and is answered within a few hundredths; the oldest question without an answer says how long it has been waiting. SLOW: ms from which it shows that (a spinning circle).
 export const SLOW = 800;
 export function createWaiting() { const open = []; return { asked(t) { open.push(t); }, heard(t) { while (open.length && open[0] <= t) open.shift(); }, since: now => open.length ? now - open[0] : 0 }; }
