@@ -1,6 +1,6 @@
 # Amadare 雨だれ, drops from the eaves
 
-Stage `rain` · 2:12 · two kotos and shakuhachi (1.8) · *State: second version, everybody plays; being polished.*
+Stage `rain` · 2:12 · two kotos and shakuhachi (1.8)
 
 **Task.** Drops in threes over a beat in fours, and calm tunes that walk between them.
 
@@ -12,7 +12,7 @@ Stage `rain` · 2:12 · two kotos and shakuhachi (1.8) · *State: second version
 - **0:55** It pours. Umbrellas up, heads down; the count is heard low and muffled. Whoever walked now runs.
 - **1:16** One drop is left. Nobody breathes; only the rings on the pond go on.
 - **1:22** A hole in the clouds: the paper dolls have done it. The first bright string, and the tune is back. The umbrellas are closed.
-- **1:44** The last drops. Everybody counts again, high, then low, then very slowly: *a, ma, da, re.* Somebody sings over it to the end.
+- **1:44** The last drops. Everybody counts again, then one alone, then all very slowly: *a, ma, da, re.* Somebody sings over it to the end.
 - **2:01** One chord. One more drop falls from a leaf.
 
 ## Three ideas
@@ -23,7 +23,7 @@ Stage `rain` · 2:12 · two kotos and shakuhachi (1.8) · *State: second version
 **The second tune**, for the shakuhachi, climbs where the first one falls: two fifths up, `F C G`, `D F C`, then `G D A`, `F G D`, in halves and whole notes. It holds the four while the kotos have the threes.
 
 ## The tuning, and why
-Koto 1: G A C D **E F** G A C D **E** G A. Koto 2: D F G A C D F G A C D **E** G. In the middle both have the same strings, so that they can share the figure of the drops.
+Koto 1: G A C D **E F** G A C D **E** G A. Koto 2: D F G A C D **E F** G A C D **E**. In the middle both have the same strings, so that they can share the figure of the drops.
 - **Rain:** only D F G A C, no half step. For koto 1 the high D is a ceiling; it leaves both its E strings and the two above them alone.
 - **The E is prepared:** at the top of the downpour the D is pushed up a half tone and falls back; when the rain breaks up, a whole tone. Then the string itself.
 - **The single drop is an F, and the E comes out of it**, one string above the ceiling.
@@ -34,12 +34,12 @@ Koto 1: G A C D **E F** G A C D **E** G A. Koto 2: D F G A C D F G A C D **E** G
 | Part | Bars | Speed | What happens |
 |---|---|---|---|
 | eaves | 4 | 80–86 | Three single drops with their rings, then the count alone |
-| drops | 8 | 86–88 | Count, tune, count from another string, answer. From here the rain does not stop |
+| drops | 8 | 86–88 | Count, tune, count from another string, answer (with the shakuhachi an octave above). From here the rain does not stop; under the tune it falls only into its gaps |
 | between | 8 | 88–90 | The shakuhachi has the second tune; the kotos share the drops, first of each three in koto 1. From bar 5 koto 1 sings along, an octave lower |
 | downpour | 8 | 90–96 | A slide up: umbrellas. The count an octave lower with the bare finger, shared; the first tune twice as fast in the rhythm of the count over tremolos; knocking at the D; the count twice as fast; it breaks up |
 | one drop | 2 | 85–76 | The count's last four notes at half speed; the F stays. Rings, and one tone of the shakuhachi across |
 | sun | 8 | 76–88 | The first tune one string higher, from the second line on with the shakuhachi an octave above. A slide down: umbrellas |
-| last drops | 7 | 85–54 | The count high, then low, its last four notes at half speed, over it the second tune; one chord; one drop |
+| last drops | 7 | 85–54 | Both kotos count, then koto 2 alone, low; then the last four notes at half speed. Over it the shakuhachi sings the second tune, and koto 1 with it; one chord; one drop |
 
 ## Hooks that were thrown away
 | Hook | Why |
@@ -56,4 +56,4 @@ Koto 1: G A C D **E F** G A C D **E** G A. Koto 2: D F G A C D F G A C D **E** G
 
 The first tune once had four equal steps, one in each hole of the figure: then everything went in threes and nobody kept the four. The second one first came down from its top note by a step; that is how a famous song from a musical goes, so it falls a fourth instead.
 
-A script compared the piece with 96 others: no more than 5 notes in a row with the same steps and rhythm, and in the count those are its walk down the scale.
+A script compared the piece with 97 others: no more than 5 notes in a row with the same steps and rhythm, and in the count those are its walk down the scale.

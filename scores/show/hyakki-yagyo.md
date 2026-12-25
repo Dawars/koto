@@ -9,7 +9,7 @@ Stage `spirits`: a shrine on a summer night, red gates, two stone foxes, blue fo
 4. **0:43** The ladies without feet glide by, and nobody makes a noise.
 5. **0:54** The kappa drips. The monk with one eye puts his foot down after everybody else. The tanuki drums on its belly: pon poko pon.
 6. **1:04** Under the red gate they all dance. Then a hundred spirits march in four octaves, and only the monk is late.
-7. **1:43** First light. The echo has always fallen. Now it is lifted, and nobody else moves.
+7. **1:43** First light. The echo has always fallen. Now it is lifted, and nobody else moves. Then the bass koto puts down the step that was always missing, on A.
 8. **1:51** Nobody limps any more. One more step, all together, and three steps go home in daylight.
 
 ## The task

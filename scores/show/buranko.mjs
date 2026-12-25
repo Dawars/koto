@@ -13,7 +13,7 @@ export const about = {
     five: ['Five o’clock', 'The loudspeakers of the town play her call, slowly: shakuhachi and harmonics. It comes back from the houses, late. Then she plays with the echo.'],
     windows: ['Everybody has a window', 'What the houses sing, two long lines without a hole. The second goes up to the highest string and comes home. Three times the left hand lets a light flicker, D, D sharp, D: somebody’s window.'],
     train: ['A lit train', 'Koto 2 makes the wheels. She calls over them, in long notes. The only answer is the horn, far away.'],
-    dark: ['Dark', 'She hums it low, under one held tone. Then only soft steps, first here, then there. She calls once more, and there is an answer.'],
+    dark: ['Dark', 'She hums it low, under one held tone. Then only her swing, slower and slower, and soft steps, first here, then there. She calls once more, and there is an answer.'],
     'in step': ['In step', 'The other swing keeps time with hers. Its two notes, A and E, which she does not have, fall into every hole. She hardly believes it.'],
     together: ['Together', 'The same tune in octaves, with everybody. The bass goes down one step in each bar.'],
     home: ['Home', 'Now both kotos call, and the shakuhachi answers. She presses her G up to A, the other one’s note, and by it she finds the way.'],
@@ -21,7 +21,7 @@ export const about = {
   },
 };
 export default function ({ piece, bend, strings, flute }) {
-  // One word for each eighth, six to a bar (bar: 12 for the long bars of "dark"): a note lasts until the next word that is not "."; "-" is a rest; "a&b" two sixteenths. "|" and ":" are only for the eye, ":" after each turn of the empty swing.
+  // One word for each eighth, six to a bar (bar: 18 for the one long bar of "light"): a note lasts until the next word that is not "."; "-" is a rest; "a&b" two sixteenths. "|" and ":" are only for the eye, ":" after each turn of the empty swing.
   const six = (text, bar = 6) => { const w = text.split(/\s+/).filter(x => x && x !== '|' && x !== ':'); if (w.length % bar) throw new Error(`${w.length} eighths do not fill bars of ${bar}: ${text.trim().slice(0, 50)}`);
     return Array.from({ length: w.length / bar }, (_, b) => { const out = []; for (const x of w.slice(bar * b, bar * b + bar)) if (x === '.' && out.length) out.at(-1)[1] += .5; else if (x.includes('&')) out.push(...x.split('&').map(y => [y, .25])); else out.push([x === '.' || x === '-' ? 'r' : x, .5]); return out.map(([x, d]) => `${x} ${d}`).join(','); }).join('|'); };
   const HER = strings('F#3 G3 B3 C#4 D4 F#4 G4 B4 C#5 D5 F#5 G5 B5'), OTHER = strings('D3 E3 F#3 G3 A3 B3 C#4 D4 F#4 E5 F#5 A5 B5');
@@ -49,14 +49,14 @@ export default function ({ piece, bend, strings, flute }) {
       // what the houses sing: two long lines without a hole; the second one goes up to the highest string and comes home, to B
       { name: 'windows', bpm: 99,
         one: [six('D5t1 . n:F#5 D5 . n:C#5 | D5 . n:F#5 G5 . . | F#5 . n:D5 C#5 . n:B4 | C#5^1~ . . . . . | D5t1 . n:F#5 D5 . n:C#5 | D5 . n:F#5 B5 . . | G5 . n:F#5 D5 . . | D5t1 f:D5- n:C#5 B4w . .'), six('f:B3_ . . n:D4_ . . | f:G3_ . . n:D4_ . . | f:F#3_ . . n:C#4_ . . | f:F#3_ . . n:C#4_ . . | f:B3_ . . n:D4_ . . | f:G3_ . . n:D4_ . . | f:F#3_ . . n:D4_ . . | f:F#3_ . . n:B3_ . .')],
-        two: [six('- . . . F#5_ . | - . . . . F#5_ | - . . . . . | F#5_ . . . . . | - F#5_ . . . . | - . F#5_ . . . | - . . F#5_ . . | - . . . F#5_ .'), six('B3 D4 . . F#4 . | G3 D4 . . B3 . | D3 F#3 . . F#3 . | F#3 C#4 F#4 . C#4p!&D4p! F#4p! | B3 D4 . . F#4 . | G3 D4 . . B3 D4 | D3 F#3 . . B3 D4 | F#3 . . B3 F#4 .')],
+        two: [six('- . . . F#5_ . | - . . . . F#5_ | - . . . . . | F#5_ . . . . . | - F#5_ . . . . | - . F#5_ . . . | - . . F#5_ . . | - . . . F#5_ .'), six('B3+F#4 D4 . . F#4 . | G3+D4 D4 . . B3 . | D3+F#3 F#3 . . F#3 . | F#3+C#4 C#4 F#4 . C#4p!&D4p! F#4p! | B3+F#4 D4 . . F#4 . | G3+D4 D4 . . B3 D4 | D3+D4 F#3 . . B3 D4 | F#3+F#4 . . B3+F#4 . .')],
         band: [six('- . . . . . | - . . B4 . . | - . . . . . | - . F#4 . . . | - . . . . . | - . . D5 . . | -B4 . . -D5 . . | -F#5w> . . . . .')] },
       // the wheels come and go; she calls over them, and the horn falls into her hole, from G to F sharp as it passes. Then the empty swing creaks once more and stands still
       { name: 'train', bpm: 99, mark: 'p',
         one: [six('F#4 . . . n:G4 . | D5 . . . . . | - . . . n:C#5 . | F#4w . . . . . | - . . . . .'), six('n:F#3_ . . f:D4_ . . | n:*D5 . . . . - | n:G3_ . . f:C#4_ . . | n:F#3_ . . f:C#4_ . . | n:F#3_ . . f:D4_ . .')],
         two: six('D3_&D3 . . G3_&G3 . . | G3&G3! . G3_ D3&D3! . D3_ | G3&G3! . G3_ F#3&F#3 . F#3_ | F#3_&F#3 . . C#4_&C#4_ . . | F#3_ . . B5 F#5 .'),
         band: [six('- . . . . . | - . . . . . | G5_ . . /F#5_> . . | - . . . . . | - . . . . .')] },
-      // her call, low, under one held tone. Her swing goes on, one low tone at each turn, softer and slower. A lower tone, soft steps, first here, then there; at its end the tone slides up: it was a cat.
+      // her call, low, under one held tone. Her swing goes on, very soft, one low tone at each turn, slower and slower. A lower tone, soft steps, first here, then there; at its end the tone slides up: it was a cat.
       // She calls from there, and there is an answer. Only now her swing stands still
       { name: 'dark', bpm: 99, mark: 'p',
         one: [six('F#3 . n:G3 D4 . . | - . n:C#4 F#3 . . | G3_ . . F#3_ . . | G3_ . . F#3_ . . | F#4 . n:G4 D5w . . | - . . . . .'), six('- . . . . . | n:F#3_ . . . . . | - . . . . . | - . . . . . | n:F#3_ . . n:D4_ . . | - . . . . .')],
@@ -84,5 +84,5 @@ export default function ({ piece, bend, strings, flute }) {
         band: [six('F#5w_ . . . . . /B4> . . . . . . . . . - .', 18)] },
     ],
   }), { push: [[0, 90], [9, 94]], call: [[0, 94], [24, 95]], again: [[0, 95], [15, 96], [24, 95]], five: [[0, 95], [12, 93], [24, 94]], windows: [[0, 94], [15, 98], [24, 96]], train: [[0, 97], [6, 98], [10, 96], [15, 88]], dark: [[0, 86], [6, 81], [12, 76], [18, 76]], 'in step': [[0, 79], [12, 91], [24, 96]], together: [[0, 97], [12, 98], [24, 96]], home: [[0, 95], [6, 89], [9, 83], [12, 76]], light: [[0, 74], [3, 67], [9, 60]] },
-    [['again', 3], ['again', 12, 'mf'], ['again', 18, 'mf'], ['five', 21], ['windows', 0, 'p'], ['windows', 15, 'mf'], ['windows', 20, 'mf'], ['train', 0], ['train', 4, 'mp'], ['train', 8, 'mp'], ['train', 13, 'p'], ['dark', 5], ['dark', 10.5, 'pp'], ['dark', 12, 'p'], ['in step', 0], ['in step', 12, 'mp'], ['in step', 18, 'mf'], ['in step', 22.5, 'f'], ['together', 20], ['home', 3], ['home', 9, 'mp'], ['light', 0], ['light', 9, 'p']]);
+    [['again', 3], ['again', 12, 'mf'], ['again', 18, 'mf'], ['five', 21], ['windows', 0, 'p'], ['windows', 15, 'mf'], ['windows', 20, 'mf'], ['train', 0], ['train', 4, 'mp'], ['train', 8, 'mp'], ['train', 13, 'p'], ['dark', 6, 'mp'], ['dark', 11.9, 'mp'], ['dark', 12, 'p'], ['in step', 0], ['in step', 12, 'mp'], ['in step', 18, 'mf'], ['in step', 22.5, 'f'], ['together', 20], ['home', 3], ['home', 9, 'mp'], ['light', 0], ['light', 9, 'p']]);
 }

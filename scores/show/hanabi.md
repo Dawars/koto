@@ -1,6 +1,6 @@
 # Hanabi 花火, fireworks over the river
 
-For the stage `fireworks`. 2:10, a swung 4/4 at 100 to 112 beats a minute, for two kotos, shakuhachi 1.8, shamisen (D G D) and bass koto. Written by rule and calculation; nobody has played it yet.
+For the stage `fireworks`. 2:10, a swung 4/4 at 100 to 112 beats a minute, at the end about 73, for two kotos, shakuhachi 1.8, shamisen (D G D) and bass koto. Written by rule and calculation; nobody has played it yet.
 
 ## Task
 Every phrase shoots up, waits, and bursts; the crowd answers with two short calls and a long falling one.
@@ -39,7 +39,7 @@ A summer night at the bridge. Half of the people have pink fans, the other half 
 | makers | 0:47 | 8 | koto 2: the shells, in octaves | koto 1 dances with the bare finger and calls; in bar 8 all clap |
 | lanterns | 1:05 | 8 | koto 1 with a second voice, and the shakuhachi | koto 2 echoes each link; the shakuhachi goes up to D6 |
 | series | 1:22 | 8 | koto 1: three quick shells, sparks in threes, three calls | the kotos and calls across each other; scrapes, slides |
-| look | 1:40 | 2 | a held B♭ of the shakuhachi | the drum, softly |
+| look | 1:40 | 2 | koto 1 shoots once more, and the shakuhachi holds the B♭ | the drum, softly |
 | willow | 1:45 | 8 | the held tone goes up to B and the largest chord falls in; then the second tune sinks | the shakuhachi falls with it, one long *aah*; the last sparks go from player to player down to G; the last chord is plucked with B♭ and pushed up to B |
 
 ## What was thrown away

@@ -1,6 +1,6 @@
 # Hitori buranko ひとりぶらんこ, alone on the swing
 
-Stage `playground`: a small park between blocks of flats at five in the evening. A girl sits on one of two swings. About twenty stray cats look on, far apart from each other. Two kotos and shakuhachi, 2:18.
+Stage `playground`: a small park between blocks of flats at five in the evening. A girl sits on one of two swings. About twenty stray cats look on, far apart from each other. Two kotos and shakuhachi, 2:19.
 
 **Task.** Two swings that never quite keep together, until the end, when they do.
 
@@ -10,7 +10,7 @@ Stage `playground`: a small park between blocks of flats at five in the evening.
 3. Five o'clock. The loudspeakers play her call, slowly, and it comes back from the houses, late. She plays with the echo. It only says what she says.
 4. Everybody has a window. What the houses sing has no hole in it, and it comes home. Here and there a light flickers.
 5. A lit train. She calls over the wheels, and the only answer is the horn, far away. Then the empty swing creaks once more and stands still.
-6. Dark. She hums it low. Soft steps, first here, then there. She calls once more, and there is an answer: a cat has jumped on the swing.
+6. Dark. She hums it low. Her swing goes slower and slower. Soft steps, first here, then there. She calls once more, and there is an answer: a cat has jumped on the swing. Only now hers stands still.
 7. The two swings keep time. She goes home, and a window goes on.
 
 ## The hook
@@ -28,7 +28,7 @@ They come one after the other, at the ends of phrases, never into the hole: two 
 - **B is home.** The houses' tune ends there; her own rests on every other note, until she presses her G up to A, the other one's note, and finds the way. At the very end D is pressed up to D♯ over a chord that still rings: minor turns into major.
 
 ## How it is built
-Six eighths to a bar, 69 bars. The dotted quarter at 60 to 65, about 54 in the dark, 40 at the end.
+Six eighths to a bar, 69 bars. The dotted quarter at 60 to 65, from 57 down to 51 in the dark, 40 at the end.
 
 | Part | From | Bars | Koto 1 | Koto 2 | Shakuhachi |
 |---|---|---|---|---|---|
@@ -38,9 +38,9 @@ Six eighths to a bar, 69 bars. The dotted quarter at 60 to 65, about 54 in the d
 | five | 0:36 | 8 | harmonics; then two calls | the echo | the loudspeakers; a voice |
 | windows | 0:51 | 8 | the second tune: two long lines, mostly by step, the second up to B5 | a rocking accompaniment; a cat | a second voice |
 | train | 1:06 | 5 | the call in long notes, D as a tremolo | the wheels; the last creak | the horn, G falling to F♯ |
-| dark | 1:16 | 6 | the call low; the call once more | steps; at 1:27 the answer, A E | two held tones; the second slides up |
-| in step | 1:29 | 8 | the tune, softly | A and E in every hole, the bass | a voice on A, a line upwards |
-| together | 1:45 | 8 | the tune in octaves | answers; the bass one step lower in each bar, D to E | the tune an octave higher |
+| dark | 1:16 | 6 | the call low; two bars of nothing but her swing, one low tone at each turn; the call once more | steps; at 1:27 the answer, A E | two held tones; the second slides up |
+| in step | 1:29 | 8 | the tune, softly; a slide upwards | A and E in every hole, the bass; in the last two bars it climbs | a voice on A, a line upwards |
+| together | 1:46 | 8 | the tune in octaves | answers; the bass one step lower in each bar, D to E | the tune an octave higher |
 | home | 2:00 | 4 | the call; G pressed to A, B D C♯ | the call with her; the bass climbs E F♯ G A | the answer |
 | light | 2:08 | 3 | the chord; D pressed to D♯ | opens the chord, strikes B and F♯ once more, one harmonic | from F♯ down to B |
 

@@ -41,4 +41,4 @@ Koto 2 has only the scale of light, F A B♭ C E, from F3 to C6. The bass koto h
 
 The climax was changed twice. At first it had the same seven steps as a passage of *Sakura*, then five of a lullaby. Now it begins like the jellyfish and leaps from E to the high A.
 
-`alike.mjs`, about 95 pieces: at most 5 notes with the same steps in the same rhythm. Songs that are not on this computer were only compared from memory.
+`alike.mjs`, 97 pieces: at most 4 notes with the same steps in the same rhythm, at most 7 in another rhythm. Songs that are not on this computer were only compared from memory.

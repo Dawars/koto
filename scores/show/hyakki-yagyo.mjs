@@ -32,7 +32,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
   const DANCE = ['D5w+n:D4 3,C5 .5,n:D#5 .5,D5 .5,n:C5° .5', 'C5w+n:C4 3,C5 .5,n:G#4 .5,G4t1 .5,n:C5° .5', 'D#5+n:G4 3,D5 1,C5 .5,n:C5° .5', 'G#4+n:G#3 1,C5t2+n:C4 2,D#5+n:G4 2'];
   const DANCE2 = ['D5w+n:D4+f:G4 3,C5 .5,n:D#5 .5,D5t1 .5,n:C5° .5', 'C5w+n:C4+f:G4 3,C5 .5,n:G#4 .5,G4t1 .5,n:C5° .5', 'G5+n:G4+f:D#5 3,D#5 .5,n:D5 .5,C5t2 .5,n:C5° .5', 'G#4+n:G#3 1,C5t2+n:C4 2,D5w+n:D4 2'], D_LOW = ['r 2,f:G4_ .5,f:G3_ .5,r 2', 'r 2,f:G4_ .5,f:G3_ .5,r 2', 'r 2,f:C4_ .5,f:G3_ .5,r .5,n:D4_ .5,r 1', 'r .5,f:D#4_ .5,r 1.5,f:D#4_ .5,r 1,f:C4_ .5,f:D#4_ .5'], D_END = 'r .5,f:D#4_ .5,r 1.5,f:D#4_ .5,r 1,f:G3_ .5,f:G4_ .5';
   // ---- koto 2 ----
-  const FLOW = ['D3 .5,G3_ .5,D4_ .5,G4_ .5,D4_ .5,G3_ .5,G#3 .5,C4_ .5,D4_ .5,G3_ .5', 'G3 .5,D4_ .5,G4_ .5,D4_ .5,G3_ .5,D4_ .5,C4 .5,G#3_ .5,G3_ .5,D4_ .5', 'C4 .5,D#4_ .5,G4_ .5,D#4_ .5,C4_ .5,D#4_ .5,G3 .5,D4_ .5,G3_ .5,D#4_ .5', 'G#3 .5,D#4_ .5,C4_ .5,D#4_ .5,G#4_ .5,D#4_ .5,C4 .5,D#4_ .5,G4_ .5,D#4_ .5'];
+  const FLOW = ['D3_ .5,G3_ .5,D4_ .5,G4_ .5,D4_ .5,G3_ .5,G#3_ .5,C4_ .5,D4_ .5,G3_ .5', 'G3_ .5,D4_ .5,G4_ .5,D4_ .5,G3_ .5,D4_ .5,C4_ .5,G#3_ .5,G3_ .5,D4_ .5', 'C4_ .5,D#4_ .5,G4_ .5,D#4_ .5,C4_ .5,D#4_ .5,G3_ .5,D4_ .5,G3_ .5,D#4_ .5', 'G#3_ .5,D#4_ .5,C4_ .5,D#4_ .5,G#4_ .5,D#4_ .5,C4_ .5,D#4_ .5,G4_ .5,D#4_ .5'];
   // the march under the ladies' tune, always below it; the scrape after the third beat is the lantern, and at the end of a line it opens its mouth (tremolo)
   const M = ['D3+D4! 1,D4 .5,G#4 .5,G4 .5,~G3 .5 1,r .5,G#4 .5,G4 1', 'G3+C4! 1,C4 .5,D#4 .5,D4 .5,~G3 .5 1,r .5,D#4 .5,D4 1', 'G3+C4! 1,G3 .5,D4 .5,C4 .5,~G3 .5 1,r .5,D4 .5,C4 1', 'G#3+G#4! 1,G4 .5,D#4 .5,C4 1,*C4+G4 2'], M8 = 'G#3+G#4! 1,G4 .5,D#4 .5,C4 1,*D4+G4 2';
   // ---- the groove under the gate ----
@@ -58,7 +58,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
         two: bars('G3 1,G3 .5,D4 .5,C4 1,r .5,D4 .5,C4 1', 'C4 1,C4 .5,D#4 .5,D4 1,r .5,D#4 .5,D4 1', '*D4+G4 2.5,~G3 .5 1,*G#3+C4 2', '*C4+G#4 2.5,~G#3 .5 1,*D4+G4 2'),
         band: ['G3 .5,G3u .5,r 1.5,C4u! .5,D3 1,G3 1|G3 .5,G3u .5,r 1.5,C4u! .5,G#3 1,G3 1|D3 .5,G3u .5,D3 .5,G#3 .5,G3 .5,C4u .5,r .5,G#3 .5,G3 1|C4 .5,C4u .5,G#3 .5,G3 .5,D#3 .5,C4u .5,D3 1,G3 1',
           'C2! 3,G2x .5,r 1.5|G2! 3,G#2x .5,r 1.5|D2! 3,G#2x .5,r 1.5|G#2! 3,D2! 2'] },
-      { name: 'ladies', bpm: 124, one: [bars(LADIES), bars('n:G4_ 2,f:D4_ .5,f:G4_ .5,r 2', 'n:G4_ 2,f:D4_ .5,f:G4_ .5,r 2', 'n:G4_ 2,f:C4_ .5,f:G4_ .5,r .5,n:G4_ .5,r 1', 'r .5,f:D#4_ .5,r .5,n:G#3_ .5,f:C4_ .5,f:D#4_ .5,r .5,f:G3_ .5,n:G4_ 1')], two: bars(FLOW),
+      { name: 'ladies', bpm: 124, mark: 'mf', one: [bars(LADIES), bars('n:G4_ 2,f:D4_ .5,f:G4_ .5,r 2', 'n:G4_ 2,f:D4_ .5,f:G4_ .5,r 2', 'n:G4_ 2,f:C4_ .5,f:G4_ .5,r .5,n:G4_ .5,r 1', 'r .5,f:D#4_ .5,r .5,n:G#3_ .5,f:C4_ .5,f:D#4_ .5,r .5,f:G3_ .5,n:G4_ 1')], two: bars(FLOW),
         band: ['D3 1,G3_ 1,D3_ 1,G#3 1,G3_ 1|G3 1,C4_ 1,G3_ 1,D#3 1,D3_ 1|C4 1,G3_ 1,G3_ 1,G3 1,C4_ 1|G#3 1,C4_ 1,G#3_ 1,C4 1,G3_ 1', 'D2 3,G#2x .5,r 1.5|G2 3,D#2x .5,r 1.5|C2 3,G2x .5,r 1.5|G#2 3,C2x .5,r 1.5'] },
       // the kappa: three drops between the steps and two; the tanuki: the hook on the lowest strings, with the hole drummed in
       { name: 'drips and drums', bpm: 124,
@@ -78,13 +78,13 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
         band: ['D3! 1,D3 .5,G#3 .5,G3! 1,r .5,G#3 .5,G3! 1|G3! 1,G3 .5,D4 .5,C4! 1,r .5,D4 .5,C4! 1|C4! 1,C4 .5,D#4 .5,D4! 1,r .5,D#4 .5,D4! 1|C4! 1,G#3 .5,G3 .5,D#3 1,D3! 2',
           'D2! 1,D2 .5,G#2 .5,G2! 1,r .5,G#2 .5,G2! .5,C2! .5|G2! 1,G2 .5,D3 .5,C3! 1,r .5,D3 .5,C3! .5,C2! .5|C3! 1,C3 .5,D#3 .5,D3! 1,r .5,D#3 .5,D3! .5,C2! .5|C3! 1,G#2 .5,G2 .5,D#2 1,D2! 1,D2 1'] },
       // one string moves, and nothing else. Under it a low D rings, and A flat, the false fifth, becomes the true one; then a low C, and minor becomes major
-      { name: 'first light', bpm: 124, mark: 'mf', bar: 6, one: bars('D4 1,D4 .5,n:G#4 .5,G4 1,G#4^1@.75! 3', 'C4 1,C4 .5,n:D#4 .5,D4 1,D#4^1@.75! 3'), two: bars('r 6', 'r 5,G4_ .5,C5_ .5'), band: ['r 6|r 5,D3_ .5,A3_ .5', 'D2 5,A2 1|C2 5,G2 1'] },
+      { name: 'first light', bpm: 124, mark: 'mf', bar: 6, one: bars('D4 1,D4 .5,n:G#4 .5,G4 1,G#4^1@.75! 3', 'C4 1,C4 .5,n:D#4 .5,D4 1,D#4^1@.75! 3'), two: bars('r 6', 'r 5,G4 .5,C5 .5'), band: ['r 6|r 5,D3 .5,A3 .5', 'D2 5,A2 1|C2 5,G2 1'] },
       // six beats: the echo is whole at last. Then the end of the ladies' tune; for A flat and E flat both players lift a string together; and all arrive at once
       { name: 'whole', bpm: 124, mark: 'mf', bar: 6, one: [bars('D5+n:D4 1,D5 .5,n:A5 .5,G5 1,D5 1,A5 1,G5 1', 'C4 1,C4 .5,n:D#4^1@.2 .5,D4 1,C5 1,C5 1,D5t2 1', 'G5+n:G4 3,D5+n:D4 1,C5t2 2', 'G#4^1@1! 3,C5+n:C4 3', 'D5+n:A5+f:D4 6'), bars('r 2.5,f:G4_ .5,r 3', 'r 2.5,f:G4_ .5,r 3', 'r 1.5,f:C5_ .5,f:G4_ 1,r 3', 'r 6', 'r 6')],
         two: bars('D4 1,G4_ 1,D4 1,D4! 1,D4 .5,G#4^1@.15 .5,G4 1', 'G4_ 1,G4_ 1,G4_ 1,C4! 1,C4 .5,D#4^1@.15 .5,D4 1', 'C4 .5,G4_ .5,C5_ .5,G4_ .5,C4_ .5,G4_ .5,G3 .5,D4_ .5,C4 .5,G4_ .5,C5_ .5,G4_ .5', 'D#4^1@1! 3,C4 1,G4 1,C5 1', 'D5!+D4! 6'),
         band: ['D3! 1,D3 .5,A3 .5,G3 1,D3! 1,A3 1,G3 1|G3 1,C4 1,G3 1,E4 1,C4 1,A3 1|C4 1,E4 1,C4 1,G3 1,C4 1,E4 1|r 1,A3 1,E4 1,C4 1,E4 1,G4 1|D3+A3! 6', 'D2! 3,A2! 3|C2! 3,G2! 3|C2! 3,G2 1,C2 2|r 1,A2! 2,C2! 3|D2!+A2! 2,D2 2.5,A2_ 1.5'] },
-      { name: 'steps', bpm: 124, one: ['r 5', 'r 3,n:D5° 2'], two: 'r 5', band: ['r 5', 'r 1.5,D2_ 3.5'] },
+      { name: 'steps', bpm: 124, mark: 'mp', one: ['r 5', 'r 3,n:D5° 2'], two: 'r 5', band: ['r 5', 'r 1.5,D2_ 3.5'] },
     ],
   }), { far: [[0, 104], [20, 108]], march: [[0, 108], [40, 114]], 'one by one': [[0, 114], [20, 116]], ladies: [[0, 116]], 'drips and drums': [[0, 116], [20, 120]], gate: [[0, 120], [20, 122]], dance: [[0, 122], [40, 124]], all: [[0, 124], [15, 124], [20, 112]], 'first light': [[0, 108], [6, 94], [12, 88]], whole: [[0, 88], [12, 90], [18, 84], [24, 76], [30, 68]], steps: [[0, 66], [5, 60]] },
-  [['far', 0], ['march', 0], ['drips and drums', 0, 'mf'], ['all', 15], ['whole', 0], ['whole', 24, 'f']]);
+  [['far', 0], ['march', 0], ['one by one', 10, 'mp'], ['one by one', 12.5, 'f'], ['one by one', 15, 'mp'], ['one by one', 17.5, 'f'], ['drips and drums', 0, 'mf'], ['all', 15], ['whole', 0], ['whole', 24, 'f']]);
 }
