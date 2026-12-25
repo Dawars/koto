@@ -770,37 +770,40 @@ export const PIECES = {
 },
 'yukimi': function ({ piece, bend, strings, bars, bass, sangen }) {
   const ONE = strings('E3 A3 B3 E4 F4 F#4 A4 B4 C5 E5 F5 A5 B5'), TWO = strings('D3 E3 F3 A3 B3 C4 E4 F4 F#4 A4 B4 C5 E5'), O = 'r 4';
-  const how = (q, x) => q.split('+').map(n => n.replace(/^(\w+)/, `$1p${x}`)).join('+'), dm = (a, b = a, c = b, d = b) => `${how(a, '')} 1,${[b, c, d].map(q => `${how(q, 'x')} .5,r .5`).join(',')}`;
-  const E = 'E2', EE = 'E2+E3_', E8 = 'E2+E3', D = 'D2!+D3_', DD = 'D2!+D3', C = 'C2!', CC = 'C2!+C3_', A = 'A2_', F = 'F2', G = 'G2', far = 'E2px_ .5,r .5', shiver = Array(6).fill('E4x_ .125').join(',');
-  const fall = (a, b, c, low) => `${a}p${low ? `+f:${low}p` : ''} .5,${b}p .5,${c}p .5`, more = (on, ...n) => `r 1,${n.map(q => `${on}:${q}p_ .5`).join(',')},r ${3 - n.length / 2}`;
+  const beat = q => q.split('+').map(n => n.replace(/^(\w+)/, '$1px')).join('+'), dm = (a, b = a, c = b, d = b) => [a, b, c, d].map(q => `${beat(q)} .3,r .7`).join(',');
+  const E = 'E2', EE = 'E2+E3_', D = 'D2!+D3_', A = 'A2_', F = 'F2', C = 'C2!', CE = 'C2!+E3_', E1 = 'E2+E3', D1 = 'D2!+D3', C1 = 'C2!+E3', A1 = 'A2', G1 = 'G2!', E2 = 'E2!+E3!', D2 = 'D2!+D3!', C2 = 'C2!+C3_', F2 = 'F2!+F3!', far = 'E2px_ .3,r .7';
   return bend(piece({
-    id: 'yukimi', title: 'Yukimi', scene: 'winter', even: true, expressed: true, strings: ONE, second: TWO, taste: [5, 0, 8], rough: 3, players: [sangen(.8, strings('E3 B3 E4')), bass(.42)],
+    id: 'yukimi', title: 'Yukimi', scene: 'winter', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [5, 0, 8],
+    rough: 3,      // the load of snow: E and F at once
+    players: [sangen(1.05, strings('E3 B3 E4')), bass(.255)],
     sections: [
-      { name: 'first', bpm: 66, mark: 'p', one: O, two: 'E3_ 1.5,B3_ 1.5,B4° 1', band: [O, dm(E)] },
-      { name: 'snow', bpm: 66, mark: 'p',
-        one: bars('r 1,B4 1,E5w 1.5,C5t2 .5', 'r 1.5,B4 .5,F4w 2', 'r 1,C5 .5,B4 .5,C5 1,E5w 1', 'r 1,F5 .5,E5 .5,C5v1 1,B4+n:B3 1', 'r 1,C5 .5,B4 .5,A4 .5,B4 .5,A4+n:A3 1', 'r 1,F4 .5,A4 .5,B4t1+n:B3 2', 'r 1,B4 1,E5^1~@.5+n:E4 1.5,C5 .5', 'r 1.5,B4 .5,E4+n:E3 2'),
-        two: bars(O, 'r 3,B3 .5,E4 .5', 'r 2.5,A3_ 1,E4_ .5', 'r 2.5,F3_ 1,A4° .5', 'r 1.5,E4_ 2,A4° .5', 'r 2.5,F3 .5,A3 .5,B3 .5', 'r 1.5,B3_ 1,E3_ 1,E4_ .5', 'r 2.5,B4° 1.5'),
-        band: [bars(O, O, O, `r 3.125,${shiver},r .125`, 'r .5,E4h .5,r 2.5,C4h_ .5', 'r .5,A3h .5,r 3', 'r .5,E4h .5,r 2,B3h_ .5,r .5', `r .5,B3h .5,r 2,${shiver},r .25`), bars(dm(EE, E), dm(D), dm(A), dm(F, F, F, D), dm(C), dm(D), dm(EE, E), dm(E))] },
-      { name: 'thicker', bpm: 66, mark: 'p',
-        one: [bars(`r 2.5,${fall('F5', 'E5', 'C5')}`, `r 2.5,${fall('C5', 'B4', 'A4')}`, `r 2.5,${fall('E5', 'C5', 'B4')}`, `r 2.5,${fall('C5', 'B4', 'A4')}`, `r 1,${fall('F5', 'E5', 'C5', 'F4')},${fall('B5', 'A5', 'F5', 'B4')}`, `r 1,A5p+f:A4p .5,F5p .5,r .5,${fall('B5', 'A5', 'F5', 'B4')}`, 'r 1,B5p+f:B4p .5,A5p+f:A4p .5,B5p+f:B4p .5,A5p+f:A4p .5,>13-1 1', 'E3! 1,r 3'),
-          bars(more('f', 'E5', 'C5', 'B4'), more('f', 'F5', 'E5'), more('n', 'F5', 'E5', 'C5'), more('n', 'F5', 'E5', 'C5'), O, O, O, O)],
-        two: bars('r 1,B3! 1,E4w! 1.5,C4! .5', 'r 1.5,B3! .5,F3! 2', 'r 1,C4! .5,B3! .5,C4! 1,E4w! 1', 'r 1,F4! .5,E4! .5,C4v1! 1,B3! 1', 'r 1,C4! .5,B3! .5,A3! .5,B3! .5,A3! 1', 'r 1,F3! .5,A3! .5,B3t1! 2', 'r 1,B3! 1,E4! 1.5,C4! .5', 'E3! 1,r 3'),
-        band: [bars('r .5,E3h_ .5,B3 .5,E3u_ .5,E4 1,E4u_ .5,C4 .5', 'r .5,A3h_ .5,r .5,B3 .5,F3 .5,F3u_ .5,B3h_ .5,A3h_ .5', 'r .5,E3h_ .5,C4 .5,B3 .5,C4 .5,C4u_ .5,E4 .5,E4h_ .5', 'r .5,F3h_ .5,F4 .5,E4 .5,C4 .5,C4u_ .5,B3 .5,A3h_ .5', 'r .5,C4h_ .5,C4! .5,B3! .5,A3! .5,B3! .5,A3! .5,A3u_ .5', 'r .5,A3h_ .5,F3! .5,A3! .5,B3! .5,B3u_ .5,A3h_ .5,A3u_ .5', 'r .5,E3h_ .5,B3! .5,E3u_ .5,E4! .5,E4u .5,E4 .25,E4u .25,C4! .5', 'E3x! 1,r 3'),
-          bars(dm(EE, E), dm(D), dm(A), dm(F, F, F, D), dm(C), dm(D), dm(E8), `E2+F2 1,${far},${far},${far}`)] },
-      { name: 'hush', bpm: 66, mark: 'pp', one: 'r 1,B4 1,E5w 2', two: O, band: ['r 2.5,F3_ .5,/E3 1', `E2p_ 1,${far},${far},${far}`] },
-      { name: 'camellia', bpm: 66, mark: 'mp',
-        one: bars('r 1,B4+n:B3 1,E5w+n:E4 1.5,C5t2 .5', 'r 1.5,B4 .5,F4^1@.5 2 3', 'r 1,F#4 .5,A4+f:A3 .5,C5v1+n:E4 1.5,B4+f:B3 .5', 'r 1.5,A4+f:A3 .5,B4w+n:B3 2', 'r 3,B4p .5,E5p .5', 'r 3,B4p .5,F#4p .5', 'r 1,C5+n:E4 .5,B4+f:B3 .5,A4+n:A3 .5,B4+f:B3 .5,A4+f:A3 1', 'r 1,F#4 .5,A4+f:A3 .5,B4w+n:B3 2'),
-        two: bars('r 1.5,E3_ 1,B3_ 1.5', 'r 3,D3/A3/F#4 1', 'r 2.5,D3_ .5,A3_ .5,F#4_ .5', 'r 2.5,B3 .5,E4^2@.25 1', 'r 1,C4! .5,B3! .5,C4! 1,E4w! 1', 'r 1,F#4! .5,E4! .5,C4v1! 1,B3! 1', 'r 1,E4 .5,r .5,C4 .5,E4 .5,C4 1', 'r 1,D3/A3 .5,r .5,F#4 1,>1-13 1'),
-        band: [bars(O, 'r 3.5,E4 .25,/F#4 .25', 'r .5,A3h_ .5,r 3', 'r 3.5,A3 .25,/B3 .25', 'r .5,G3h_ .5,C4 .5,B3 .5,C4 .5,C4u_ .5,E4 .5,G3h_ .5', 'r .5,A3h_ .5,F#4 .5,E4 .5,C4 .5,C4u_ .5,B3 .5,F#3h_ .5', 'r .5,E3h .5,r .5,E4h_ .5,r 1.5,A3h_ .5', 'r .5,A3h_ .5,r .5,A3 .5,B3 .5,B3u .5,F#4 .5,F#4u .5'),
-          bars(dm(E), dm(D), dm(D, D, A, D), dm(G), dm(C, C, C, G), dm(D, D, A, D), dm(A), dm(D))] },
-      { name: 'lamp', bpm: 66, mark: 'mf',
-        one: bars('r 1,B4+n:B3 1,E5w+n:E4 1.5,C5t2 .5', 'r 1.5,B4+f:B3 .5,F4w+n:A3 2', 'r 1,E5+f:E4 .5,C5+f:A3 .5,E5+n:E4+f:A4 1,F5+n:F4+f:A4 1', 'r 1,A5+n:A4+f:F4 .5,F5+f:F4 .5,E5+n:E4+f:A4 1,C5v1+f:F4 1', 'r 1,B4+n:B3 1,E5^1~@.5+n:E4+f:B4 1.5,C5 .5', 'r 1,B4+n:B3 1,F4v1+n:A3 2', 'E3/B3/E4 4', 'r 1.5,n:F#4° 2.5'),
-        two: bars('r .5,E3 .5,B3 .5,E4 .5,B3 .5,E3 .5,B3 .5,E4 .5', 'r .5,D3 .5,A3 .5,B3 .5,F4 .5,A3 .5,D3 .5,A3 .5', 'r .5,E3 .5,C4 .5,A3 .5,E4 .5,C4 .5,A3 .5,C4 .5', 'r .5,F3 .5,C4 .5,F4 .5,E4 .5,A3 .5,C4 .5,E4 .5', 'r .5,E3 .5,B3 1,E4 .5,B3 .5,E4 1', 'r .5,D3 .5,B3 1,F4 1,>1-13 1', 'E3+B3 1,E4 1,B4 1,E5 1', 'r 1,E3/B3 3'),
-        band: [bars('r .5,E3h_ .5,B3 .5,B3u_ .5,E4 .5,E4u_ .5,E4h_ .5,C4 .5', 'r .5,A3h_ .5,r .5,B3 .5,F4 .5,F4u_ .5,A3h_ .5,A3u_ .5', 'r .5,C4h_ .5,E4 .5,C4 .5,E4 .5,E4u_ .5,F4 .5,F4u_ .5', 'r .5,F3h_ .5,A4 .5,F4 .5,E4 .5,E4u_ .5,C4 .5,C4u_ .5', 'r .5,E3h_ .5,B3 1,E4 1,E4u_ .5,C4 .5', 'r .5,A3h_ .5,B3 1,F4 1,F4u_ .5,F4u_ .5', 'E3+B3x! 1,r 3', O),
-          bars(dm(E8), dm(DD), dm(CC), dm('F2!', 'F2!', 'A2', 'F2!'), dm(E8), dm(DD), `${how(E8, '')} 1,E2px .5,r .5,E2px .5,r .5,${far}`, `${far},${far},${far},${far}`)] },
+      { name: 'first', bpm: 66, mark: 'p', lead: '-', one: 'r 3.5,B5- .5', two: 'r .5,E3- 1.5,B3- 2', band: [O, dm(E)] },
+      { name: 'snow', bpm: 66, mark: 'p', lead: '1 2 2 1 2 1 1 2',
+        one: bars('r 1,B4! 1,E5w! 1.5,C5t2! .5', 'r 3,B3- .5,E4- .5', 'r 1.5,E3- 1,A3- 1,E4- .5', 'r 1,F5!+f:F4 .5,E5! .5,C5v1! 1,B4!+n:B3 1', 'r .5,A3- 1,E4^1~@.5- 1.5 1.3,A3- .5,n:A4° .5', 'r 1,F4! .5,A4! .5,B4t1!+n:B3 2', 'r 1,B4!+f:B3 1,E5^1~@.5!+n:E4 1.5,C5! .5', 'r 2.5,F5p- .5,E5p- .5,C5p- .5'),
+        two: [bars('r 2.5,B3- .5,E4w- 1', 'r 1.5,B4 .5,F4w 2', 'r 1,C5 .5,B4 .5,C5 1,E5 1', 'r 1.5,A3- 1,F3- .5,D3- .5,f:A4° .5', 'r 1,C5 .5,B4 .5,A4 .5,B4 .5,A4t2+n:E4 1', 'r 2.5,F3- .5,A3- .5,B3t1- .5', 'r .5,E3- 1,B3- 1,E4- 1.5', 'r 1.5,B4+f:B3 .5,E4w+n:E3 2'), bars(O, O, O, O, O, 'r .5,n:D3_ 3.5', O, O)],
+        band: [bars(O, O, O, 'r 3.25,E4x_ .125,E4ux_ .125,E4x_ .125,E4ux_ .125,r .25' /* cold teeth */, 'r .5,E4h .5,r 2.5,C4h .5', 'r .5,A3h .5,r 3', 'r .5,E4h .5,r 3', O), bars(dm(EE, E), dm(D), dm(A), dm(F, F, F, D), dm(C), dm(D), dm(EE, E), dm(E))] },
+      { name: 'thicker', bpm: 66, mark: 'p', lead: '2 2 2 12 2 2 12 12',
+        one: bars('r 1,E5p .5,n:C5p .5,B4p .5,F5p .5,E5p .5,C5p .5', 'r 1,F5p .5,E5p .5,r .5,C5p .5,B4p .5,A4p .5', 'r 1,C5p .5,n:B4p .5,A4p .5,E5p .5,C5p .5,B4p .5', 'r 1,F5p .5,E5p .5,C5p .5,C5p .5,B4p .5,A4p .5',
+          'r 1,F5p+n:C5p .5,E5p .5,C5p .5,B5p+n:B4p .25,f:B5p_ .25,A5p .25,f:A5p_ .25,F5p .25,f:F5p_ .25', 'r 1,A5p+n:A4p .5,F5p .5,r .5,B5p+n:B4p .25,f:B5p_ .25,A5p .25,f:A5p_ .25,F5p .25,f:F5p_ .25', 'r 1,B5p+n:B4p .25,f:B5p_ .25,A5p+n:A4p .25,f:A5p_ .25,B5p+n:B4p .25,f:B5p_ .25,A5p+n:A4p .25,f:A5p_ .25,>13-1 1', 'E3! 1,r 3'),
+        two: [bars('r 1,B3! 1,E4w!+n:E3 1.5,C4! .5', 'r 1.5,B3! .5,F3! 2', 'r 1,C4! .5,B3! .5,C4! 1,E4w!+n:A3 1', 'r 1,F4! .5,E4! .5,C4v1! 1,B3!+n:D3 1', 'r 1,C4! .5,B3! .5,A3! .5,B3! .5,A3t2!+n:E3 1', 'r 1,F3! .5,A3! .5,B3t1!+n:D3 2', 'r 1,B3! 1,E4^1~@.5!+n:E3 1.5,C4! .5', 'E3!+n:F3! 1,r 3'),
+          bars('r .5,n:E3_ 2.5,f:E3_ 1', 'r .5,n:D3_ 2,n:A3_ 1,f:D3_ .5', 'r .5,n:A3_ 2,f:E3_ 1,f:E3_ .5', 'r .5,n:F3_ 2,f:F3_ 1,f:D3_ .5', 'r .5,n:E3_ 3,f:F3_ .5', 'r .5,n:D3_ 2.5,f:F3_ .5,f:D3_ .5', 'r .5,n:E3_ 2.5,f:E3_ 1', O)],
+        band: [bars('r .5,E3h .5,r 1,E4_ 1,E4u_ .5,r .5', 'r .5,A3h .5,r 1,F3_ 1,B3h .5,A3h .5', 'r .5,E3h .5,r 1,C4_ .5,C4u_ .5,E4_ .5,E4h .5', 'r .5,F3h .5,r 1,C4_ .5,C4u_ .5,B3_ .5,A3h .5', 'r .5,C4h .5,r 1,A3_ 1,A3_ .5,A3u_ .5', 'r .5,A3h .5,r 1,B3_ .5,B3u_ .5,A3h .5,A3u_ .5', 'r .5,E3h .5,B3_ .5,E3u_ .5,E4 .5,E4u .5,E4x! .5,r .5', O),
+          bars(dm(EE, E, EE, E), dm(D, D, F, D), dm(A), dm(F, F, F, D), dm(CE, C, CE), dm(D1), dm(E1), `E2p!+E3p! 1,${far},${far},${far}`)] },
+      { name: 'hush', bpm: 66, mark: 'pp', lead: '12', one: 'r 1,B4! 1,E5w 2', two: 'r 2.5,E4^1~@.1 1.5 1', band: [O, `${far},${far},r 2`] },
+      { name: 'camellia', bpm: 66, mark: 'mp', lead: '2 12 1 12 2 2 1 1',
+        one: bars('r 1.5,E3- .5,B3- .5,E4w- 1.5', 'r 1.5,B4 .5,F4^1@.5 2 3', 'r 1,F#4 .5,A4+f:A3 .5,C5v1+n:E4 1.5,B4+f:B3 .5', 'r 1.5,A4+f:A3 .5,B4w+n:B3 2', 'r 1.5,B4-+f:E4 1,E5-+n:B4 1,C5- .5', 'r 2.5,B4- 1,F#4-+n:A3 .5', 'r .5,A3- .5,C5+n:E4 .5,B4+f:E4 .5,A4+n:A3 .5,B4+f:E4 .5,A4+n:E4 1', 'r 1,F#4 .5,A4+f:A3 .5,B4w+n:B3+f:F#4 2'),
+        two: [bars('r 1,B4+n:B3 1,E5+n:E4 1.5,C5+f:C4 .5', 'r 2.5,D3- .5,A3- .5,F4^1@.5! .5 3', 'r 2.5,E3- .5,A3- .5,F#4-+f:D3_ .5', 'r .5,D3- 2,B3-+n:D3_ .5,E4^2@.25 1', 'r 1,C4+n:E3_ .5,B3 .5,C4+f:E3_ 1,E4w+n:B3_ 1', 'r 1,F#4+n:D3_ .5,E4+f:A3_ .5,C4v1+f:E3_ 1,B3+n:D3_ 1', 'r 1.5,B3- 1,E4w-+f:B3_ 1,C4- .5', 'r 1,B3- 1,F#4- 1,>1-13 1'), bars(O, O, O, O, O, O, 'r .5,n:E3_ 1.5,f:E3_ 1,f:A3_ 1', 'r .5,n:D3_ 2,f:D3_ 1.5')],
+        band: [bars(O, O, 'r .5,A3h! .5,r 3', 'r 3.5,A3_ .25,/B3_ .25', 'r .5,G3h! .5,r 2.5,G3h! .5', 'r .5,A3h! .5,r 2.5,F#3h! .5', 'r .5,E3h! .5,r .5,E4h! .5,r 1.5,A3h! .5', 'r .5,A3h! .5,r .5,A3_ .5,B3_ .5,B3u_ .5,F#4 .5,F#4u .5'),
+          bars(dm(E1), dm(D1), dm(D1, D1, A1, D1), dm(G1), dm(C1, C1, C1, G1), dm(D1, D1, A1, D1), dm(A1), dm(D1))] },
+      { name: 'lamp', bpm: 66, mark: 'mf', lead: '12 12 12 12 12 12 12 12',
+        one: [bars('r 1,B4!+n:E4 1,E5w!+n:B4 1.5,C5t2! .5', 'r 1.5,B4!+f:B3 .5,F4w!+n:A3 1.5,C5- .5', 'r 1,E5!+f:C5 .5,C5! .5,E5!+n:A4 .5,A3- .5,F5!+n:A4+f:F4 1', 'r 1,A5!+n:C5+f:F4 .5,F5!+f:A4 .5,E5!+n:A4+f:E4 .5,A3- .5,C5v1!+n:F4 1', 'r 1,B4!+n:E4 1,E5^1~@.5!+n:B4 1.5,C5! .5', 'r 1,B4!+n:B3 1,F4v1!+f:A3 2', 'E3/B3/E4 1.5,B4- 2.5', 'r 1.5,n:F#4° 2.5'), bars('r 1.5,f:E3_ 1.5,f:B3_ 1', O, O, O, 'r 1.5,f:E3_ 2.5', O, O, O)],
+        two: [bars('r .5,E3- .5,B3 1,E4 .5,B3- 1,C4t2 .5', 'r .5,D3- 1,B3 .5,F3 1,A3- .5,C4- .5', 'r .5,E3- .5,E4 .5,C4 .5,E4+n:C4 1,F4+n:A3 .5,C4- .5', 'r .5,F3- .5,A4+n:C4 .5,F4+f:A3 .5,E4+n:C4 1,C4+n:F3 .5,A3- .5', 'r .5,E3- .5,B3 1,E4 .5,B3- 1,C4 .5', 'r .5,D3- .5,B3 1,A3w+n:D3 1,>1-13 1', 'E3+n:B3+f:E4 2,E4w-+f:B3_ 2', 'r 1,E3/B3- 3'),
+          bars('r 3,f:E3_ 1', 'r 1,n:A3_ 1.5,f:D3_ 1.5', 'r 2.5,f:E3_ 1.5', 'r 2.5,f:E3_ 1.5', 'r 3,f:E3_ 1', 'r 1.5,f:D3_ 2.5', O, O)],
+        band: [bars('r .5,E3h! .5,B3 .5,B3u .5,E4! .5,E4u .5,E4h .5,C4 .5', 'r .5,A3h! .5,r .5,B3 .5,F4! .5,F4u .5,A3h .5,A3u .5', 'r .5,C4h! .5,E4 .5,C4 .5,E4! .5,E4u .5,F4! .5,F4u .5', 'r .5,F3h! .5,A4! .5,F4 .5,E4! .5,E4u .5,C4! .5,C4u .5', 'r .5,E3h! .5,B3 1,E4! 1,E4u .5,C4 .5', 'r .5,A3h! .5,B3 1,F4! 1,F4u .5,F4u .5', 'E3+B3! 4', O),
+          bars(dm(E2), dm(D2), dm(C2), dm(F2, F2, A1, F2), dm(E2), dm(D2), `E2p!+E3p! 1,${beat(E)} .3,r .7,${beat(E)} .3,r .7,${far}`, 'E2px_ .3,r 1.7,E2px_ .3,r 1.7')] },
     ],
   }), { first: [[0, 61], [4, 63]], snow: [[0, 63], [32, 64]], thicker: [[0, 64], [28, 66], [32, 60]], hush: [[0, 60]], camellia: [[0, 60], [32, 63]], lamp: [[0, 63], [12, 62], [16, 59], [20, 54], [24, 45]] },
-    [['thicker', 16], ['thicker', 27, 'mp'], ['thicker', 28, 'f'], ['thicker', 29, 'pp'], ['lamp', 25], ['lamp', 28, 'pp']]);
+    [['thicker', 16], ['thicker', 27, 'mp'], ['thicker', 28, 'f'], ['thicker', 29, 'pp'], ['lamp', 25], ['lamp', 28, 'p']]);
 },
 'zwiefacher': function ({ piece, bend, strings, flute, sangen, bass, bars, rests, up }) {
   const ONE = strings('D4 E4 F#4 G4 A4 B4 C5 D5 E5 F#5 G5 A5 B5'), TWO = strings('D3 E3 F#3 G3 A3 B3 C4 D4 E4 F#4 G4 A4 B4'), DEEP = strings('C2 D2 E2 F#2 G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4');
