@@ -63,7 +63,7 @@ export async function join({ st, sound, stage, open, play, jam, mode, preview, s
   // after: song time until which the big screen still has the koto's notes, for somebody who comes back.
   let halted = false; const halt = () => { if (!spare || mine.away || S?.voice !== 'both') return; halted = true; later({ type: 'stop' }); };      // this phone is put away or has lost the line: the big screen takes its part over
   function accompany(after = -9) {
-    halted = false; if (!spare || !playing() || !sound.ctx || !st.game) return; const c = st.game.c, late = .1 + (sound.ctx.outputLatency || sound.ctx.baseLatency || 0) + (st.lag || 0), from = time() + late * c.speed; Object.assign(c, spare); st.from = from; later({ type: 'song', at0: sound.ctx.currentTime + .1, notes: c.auto.filter(n => n.t > from && n.t >= after).flatMap(n => noteEvents(n, t => (t - from) / c.speed)) });
+    halted = false; if (!spare || !playing() || !sound.ctx || !st.game) return; const c = st.game.c, late = .1 + sound.late + (st.lag || 0), from = time() + late * c.speed; Object.assign(c, spare); st.from = from; later({ type: 'song', at0: sound.ctx.currentTime + .1, notes: c.auto.filter(n => n.t > from && n.t >= after).flatMap(n => noteEvents(n, t => (t - from) / c.speed)) });
   }
   // Somebody has gone or come back, or the phone that leads is another one now.
   function reshare() { if (!playing() || !whole2 || document.hidden) return; const [k, v] = share(); if (k === shares) { if (halted && link && frozen === null) accompany(me().gone.at(-1)?.[1] ?? -9); return; } shares = k; spare = v; if (v) accompany(me().gone.at(-1)?.[1] ?? -9); else later({ type: 'stop' }); }
