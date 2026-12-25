@@ -55,4 +55,4 @@ Set by measuring, for each piece: shamisen and flute 2 to 8 dB under koto 1, and
 - **A mistake put right:** the mark for a soft part holds until the next mark, so the whole lullaby and nearly all of Tōryanse were played softly.
 
 ## In the game
-On the paths of Edo and Hokkaidō, after the songs that are there, each opened by the one before it. In "Play together" shakuhachi and shamisen sound from the big screen. The iPhone app does not know the band yet: there the pieces are duets.
+On the paths of Edo and Hokkaidō, after the songs that are there, each opened by the one before it. In "Play together" shakuhachi and shamisen sound from the big screen.

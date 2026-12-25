@@ -1,4 +1,4 @@
-// Plays a scene with the native build of koto.c, as the iPhone app does: test/c-engine.test.mjs compares it with the WebAssembly build.
+// Plays a scene with the native build of koto.c: test/c-engine.test.mjs compares it with the WebAssembly build.
 // Reads commands from stdin, one per line, and writes the sound (left, right as 32-bit floats, 128 at a time) to stdout. Arguments: body-mesh.bin order.json
 //   body mesh K | body sketch | place body-stand.bin | run blocks | pluck s vel [pos] | press s semis time | move s L | fall s vel | stand s | hit s speed | land s | lift s | still s | rub s vel time from to speed | set mobility ji path
 #include <stdio.h>

@@ -1,5 +1,5 @@
 // The C engine (engine/koto.c, built into koto-wasm.js) behind the same face as KotoEngine of koto-engine.js, so that pages, the audio thread and the tests can use either.
-// The iPhone app runs the same C natively. test/c-engine.test.mjs plays both engines side by side and checks that they sound the same.
+// test/c-engine.test.mjs plays both engines side by side and checks that they sound the same.
 import { kotoWasm } from './koto-wasm.js';
 import { DEFAULTS, NS, NP, sketchBody, tuningLengths, freqFor } from './koto-model.js';
 
