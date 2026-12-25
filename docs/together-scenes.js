@@ -49,7 +49,6 @@ const LOW = -.34, RISE = .12;
 const lightOf = q => Object.fromEntries(['key', 'sky', 'ground', 'fog', 'thick', 'air', 'top', 'low', 'stars', 'lamps'].filter(k => q[k] !== undefined).map(k => [k, q[k]]));
 export function buildPlace(name, M, KINDS, coats) {
   const q = PLACES[name], [col, kind] = q.land, blossom = q.hang === 'blossom'; M.box(0, -2.2, -.05, 26, 9.6, .05, q.wood, KINDS[q.floor ?? 'WOOD']); M.box(0, 2.62, LOW, 26, q.floor ? .16 : .06, -LOW + (q.floor ? .015 : 0), q.edge, q.floor ? 0 : KINDS.GLOSS); M.box(0, 21, LOW - .06, 90, 37, .06, col, KINDS[kind]); const rows = Array.from({ length: q.rows ?? 6 }, (_, r) => ({ y: 3.7 + r * .92, z: LOW + (q.rise ?? RISE) * r, half: 7 + r * .5, gap: q.gap ?? .64 })); for (const { y, z } of rows.slice(1)) M.box(0, y + .7, LOW, 60, 2.3, z - LOW, col, KINDS[kind]);
-  if (blossom) both(s => { const limb = (a, b, c, r) => M.tube([a, b.map((v, i) => v + (i === 2 ? .1 : 0)), c], r, [.10, .05, .04], KINDS.ROCK, .35); limb([s * 7, 4.4, 1.6], [s * 4, 4.2, 2.5], [s * .4, 4, 2.42], .085); limb([s * 5.4, 4.3, 2.2], [s * 3.6, 4.0, 2.14], [s * 1.7, 3.8, 2.24], .045); });
   return { ...lightOf(q), rows, stand: 0, coats, hang: blossom ? { y: 4.05, z: 2.42, kind: 'blossom' } : { y: 3.4, z: q.high ?? 2.3, kind: 'lantern', paper: q.paper, hangs: q.hangs } };
 }
 export function buildFront(name, M, edge, KINDS, coats) {
