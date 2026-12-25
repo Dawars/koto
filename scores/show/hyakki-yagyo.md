@@ -44,14 +44,14 @@ The two kotos are tuned alike but for the highest string. Koto 2 has an A♭ the
 |---|---|---|---|---|---|---|---|---|---|---|
 | the ladies, koto 2, then koto 1 | D | – | – | – | – | – | C | E♭ | D | |
 | the march, koto 1, then koto 2 | hya | k | ki | ya | gyo | o | | ya | gyo | o |
-| the umbrella, shamisen; on Every note the march hops with it | | hop | | | | hop | | | | |
+| the umbrella, shamisen; on Hard the march hops with it | | hop | | | | hop | | | | |
 | the lantern, a scrape in the march | | | | | | zzt | | | | |
 | the tanuki, first the bass koto, then koto 2 | | | | | pon | | po | ko | pon | |
 | the step, bass koto | don | | | | | | | | | |
 | the kappa, a harmonic after the ladies | | | | | | | | | | drip |
 | the monk with one eye, bass koto | | | | | | | | | | don |
 
-The hop of the koto and the scrape are for Every note, the drip from Normal on; below that the koto plays them by itself. The second half is not the first once more: the kotos have changed places, the hole is drummed in, the shamisen no longer hops but walks on every beat, and the ladies' tune goes up to its highest note and comes home.
+The hop of the koto and the scrape are for Hard, the drip from Normal on; below that the koto plays them by itself. The second half is not the first once more: the kotos have changed places, the hole is drummed in, the shamisen no longer hops but walks on every beat, and the ladies' tune goes up to its highest note and comes home.
 
 ## How it is built
 

@@ -20,7 +20,7 @@ export const about = {
 export default function ({ piece, bend, strings, flute, sangen, bass, bars, rests, up }) {
   // Seven notes, G major: neighbours have to be neighbours, or the same leap would not land a step higher. Koto 2 has the same row an octave lower, so every line lies on the same strings for both, and they can hand it to each other
   const ONE = strings('D4 E4 F#4 G4 A4 B4 C5 D5 E5 F#5 G5 A5 B5'), TWO = strings('D3 E3 F#3 G3 A3 B3 C4 D4 E4 F#4 G4 A4 B4'), DEEP = strings('C2 D2 E2 F#2 G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4');
-  // low: the same for koto 2. half: half beats, one after the other. twice: every step struck twice on Every note, down and up
+  // low: the same for koto 2. half: half beats, one after the other. twice: every step struck twice on Hard, down and up
   const low = text => up(text, -12), half = q => q.split(' ').map(x => `${x} .5`).join(','), twice = text => text.replace(/([A-G]#?\d)(t\d)?(!?)\+n:([A-G]#?\d) 1(?=,|$)/g, '$1$2$3+n:$4 .5,f:$1- .5');
   // Strings 8 and 12 (D and A) are the soft ones of both kotos, so a tune is stressed there (!)
   // boots: for koto 2 when it has no tune in the dance. A stamp on the first beat of every bar, 3 3 2 2, the chord after it, clap, clap; clap. All claps are on one string, D

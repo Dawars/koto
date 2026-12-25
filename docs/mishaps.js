@@ -51,7 +51,7 @@ export function bridges({ stage, sound, say, calm, touch, seen, stood, ring = ()
     },
   }; return me;
 }
-// ---- the pick that flies off ---- The reward for a song on "Every note" with 85% or more in bloom, every time: after the last note the pick flies off (when the song ends with a slide, halfway through it, or it would fly past the strings), tumbles over the strings, lies there for a moment and comes back, and then the result shows. A tap brings it back sooner. It never happens during a song, and no points change.
+// ---- the pick that flies off ---- The reward for a song on "Hard" with 85% or more in bloom, every time: after the last note the pick flies off (when the song ends with a slide, halfway through it, or it would fly past the strings), tumbles over the strings, lies there for a moment and comes back, and then the result shows. A tap brings it back sooner. It never happens during a song, and no points change.
 export const PLAYED_WELL = .85, earnsFlight = (bloom, level, on = true) => on && level === 'full' && bloom >= PLAYED_WELL;
 const inSight = ({ end, path }) => end !== 'off the koto' && path.at(-1)[0] > .17 && path.at(-1)[0] < .4 && Math.abs(path.at(-1)[1]) < .12;
 // Falls until one ends in sight. One in five or so leaves the koto: then another one is taken, so that it ends left of the rings, where no button covers it.

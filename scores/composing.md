@@ -36,7 +36,7 @@ Each stage adds one kind of thing and is checked before the next begins. A later
 
 Loudness is not a stage. Players read these pieces from sheets that give hardly any, so the notes of a tune are equally strong and only back-strokes, tremolos and slides are a little softer.
 
-The levels of the game come out of the stages nearly by themselves: Easy is stage 1 with the slides, Normal adds the octaves, harmonics and tremolos, Every note the back-strokes and runs.
+The levels of the game come out of the stages nearly by themselves: Easy is stage 1 with the slides, Normal adds the octaves, harmonics and tremolos, Hard the back-strokes and runs.
 
 ## 3. Ameagari, stage 1: its tune
 

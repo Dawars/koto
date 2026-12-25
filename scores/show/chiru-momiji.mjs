@@ -48,7 +48,7 @@ export default function ({ piece, bend, strings, bars, rests, up, flute }) {
       { name: 'cloth', bpm: 82, mark: 'p', lead: '2 2 1 1 2 1',
         one: ['C5p- 1.25,f:C5p- .25,C5p- 1.5|C5p- .75,f:D#5p- .25,D#5p- .75,f:C5p- .25,C5p- 1|n:D#3_ .5,C4 .5,D#4+n:G3 1,D4t1 .5,C4 .5|r .5,G#3 1,C4 .5,D4w 1|C5p- 1.25,f:D5p- .25,D5p- 1,n:C5p_ .5|r .5,G4 .5,C5w 2', bars(rests(5, 3), 'r 2,n:D#4_ .5,f:G4_ .5')],
         two: [bars(LOW('G3'), 'n:F3_ .5,G#3w 2.5', 'G4p- 1.25,f:G4p- .25,G4p- 1.5', 'G4p-+n:D3 .75,f:C5p- .25,C5p- 2', 'n:G3_ .5,D4 .5,G4w 2', 'G#3- 3'), bars(rests(5, 3), 'n:*G#3+D#4 3')], band: [rests(6, 3)] },
-      // One rising line, thrown to and fro: three notes each, two, one, and a sweep from each. Whoever does not have it strikes the ground note, and on Every note scrapes the wind on the strings beside it
+      // One rising line, thrown to and fro: three notes each, two, one, and a sweep from each. Whoever does not have it strikes the ground note, and on Hard scrapes the wind on the strings beside it
       { name: 'gust', bpm: 82, mark: 'mf', lead: '2/1 12 2/1',
         one: ['G3- .5,~G#3 1 2,A4 .5,G4 .5,C5 .5|D4- .5,~G#3 .5 1,C5 .5,D#5+n:G4 .5,r .5,G5+n:D5 .5|r 1.5,>4-12 1.5', 'r 1.75,f:D#4_ .25,r .25,f:C5_ .25,r .25,f:G4_ .25|r 1.25,f:D#5_ .25,r .25,f:C5_ .25,r 1|r 3'],
         two: ['D4 .5,G4 .5,D#4+n:G3 .5,D3- .5,~G3 1 2|A4 .5,D5 .5,F3- .5,~G3 .5 1,D5+n:G4 1|>1-13 1.5,r 1.5', 'r .25,f:G4_ .25,r .25,f:D4_ .25,r .25,f:A4_ .25,r 1.5|r .25,f:D5_ .25,r .25,f:A4_ .25,r 2|r 3'], band: ['G4^_< 3|=G4_ 3|r 3'] },

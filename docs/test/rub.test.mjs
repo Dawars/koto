@@ -15,7 +15,7 @@ const flick = (e, opt = {}) => { for (const s of [4, 5]) e.rub(s, 1, { time: .09
 { const { x } = run((e, b) => { if (b % 8 === 0) for (const s of [0, 12]) e.rub(s, 1.2, { time: .14, speed: 3, to: b % 16 ? 0 : 1 }); if (b % 50 === 0) e.press(12, b % 100 ? 2 : 0); }, 1); ok(x.every(v => Number.isFinite(v) && Math.abs(v) < .7), 'fast rubbing on the longest and the shortest string, also while pushing, stays in bounds'); }
 // rules
 const song = SONGS.find(s => s.id === 'toryanse'), full = chart(song, 'full'), easy = chart(song, 'easy'), normal = chart(song, 'normal'), R = full.blossoms.filter(b => b.rub);
-ok(R.length === 4 && normal.blossoms.filter(b => b.rub).length === 4 && !easy.blossoms.some(b => b.rub) && easy.auto.filter(n => n.tech === 'rub').length === 4, 'Tōryanse: the player scrapes four times on Normal and Every note, on Easy the koto does it');
+ok(R.length === 4 && normal.blossoms.filter(b => b.rub).length === 4 && !easy.blossoms.some(b => b.rub) && easy.auto.filter(n => n.tech === 'rub').length === 4, 'Tōryanse: the player scrapes four times on Normal and Hard, on Easy the koto does it');
 ok(R.every(b => !full.blossoms.some(x => x !== b && x.t > b.t - .01 && x.t < b.t + b.rub.end)), 'nothing has to be plucked meanwhile');
 { const g = new Game(full), b = R[0]; ok(g.tap(b.lane + 1, b.t) === b, 'either of the two strings counts'); const was = g.points; g.held(b); g.held(b); ok(g.rubbed === 1 && g.pushed === 0 && g.points === was + 50 && g.toRub === 4, 'one swipe counts once'); }
 { const e = noteEvents(R[0].notes[0], t => (t - R[0].t) / .5, 0); ok(e.length === 2 && e.every(m => m.type === 'rub' && m.t >= 0 && m.opt.time < .12) && rubPair(12).every(s => s < 13), 'two strings, and always short, also in a slow song'); }

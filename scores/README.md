@@ -37,12 +37,12 @@ One for each stage of "Play together" that came with the backdrops of "Your koto
 - **Hear a band:** `node scores/band.mjs all out.wav` plays the trial tune of `docs/band-tries.js` with shakuhachi, shamisen, bass koto and two kotos. Other line-ups: `kinuta`, `suisha`, `seoto`, `otozure`, `kotori`, `yorokobi`, `ochiba`, `fubuki`, `karaginuta`.
 - **Check:** `node scores/check.mjs` reads every piece (or only those whose ids follow) and says whether both kotos can play what is written, whether each level is playable under the game's rules, and whether the two parts fit.
 
-How a part is written is explained at the top of `docs/duets.js`. What the pages say about each piece and its parts is in `about.mjs`. In short: `F#4 .5` is a note of half a beat, `n:` before a note gives it to the player from Normal on, `f:` only on Every note, and what a level leaves out the koto plays by itself.
+How a part is written is explained at the top of `docs/duets.js`. What the pages say about each piece and its parts is in `about.mjs`. In short: `F#4 .5` is a note of half a beat, `n:` before a note gives it to the player from Normal on, `f:` only on Hard, and what a level leaves out the koto plays by itself.
 
 ## The levels
 - **Easy:** the tune and little else, one string at a time, never faster than the game allows on Easy. Long notes, slides and pushes.
 - **Normal:** adds a bass or a note between the notes of the tune, octaves (two strings at once), harmonics, pulls and tremolos.
-- **Every note:** adds the quick notes: fills in sixteenths, runs, chords of three, scrapes and the tremolo on two strings.
+- **Hard:** adds the quick notes: fills in sixteenths, runs, scrapes and the tremolo on two strings.
 
 A level always contains the level below it. The one exception is on purpose: where the player rolls a tremolo from Normal on, the single low note that Easy has at that moment goes to the koto.
 

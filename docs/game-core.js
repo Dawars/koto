@@ -6,10 +6,11 @@ import { prepare, slideStrings, slideNotes } from './note-events.js'; import { f
 export const LEVELS = {
   easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, long: 2, perfect: 0.085, good: 0.2, late: 0.4, reach: 1, strict: false },
   normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, late: 0.24, reach: 0, strict: true, more: true },
-  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, late: 0.13, reach: 0, strict: true, more: true, rub: true, twin: true },
+  full: { name: 'Hard', speed: 1.1, gap: 0.05, most: 2, long: 1.5, perfect: 0.06, good: 0.13, late: 0.13, reach: 0, strict: true, more: true, rub: true, twin: true },
 };
-// Harmonics do not glide, so nothing but the yellow ring tells when to pluck. It starts so many seconds before the note, about as long as it takes to see a colour and tap: whoever reacts to it plucks on the beat. From then on the pluck counts.
-export const REACT = .3;
+// Harmonics do not glide, so nothing but the yellow ring tells when to pluck. It starts REACT seconds before the note, time to see a colour and tap, and stays for WAIT seconds after it. roomOf gives less where the next harmonic comes sooner. README, "Notes to the code"
+export const REACT = .45, WAIT = .4;
+function roomOf(b, all, V) { const gap = x => x ? Math.abs(x.t - b.t) / V.speed : 9; return [Math.max(.3, Math.min(REACT, gap(all.filter(x => x.bell && x.t < b.t).at(-1)))), Math.max(V.late, Math.min(WAIT, gap(all.find(x => x.lane === b.lane && x.t > b.t)) / 2))]; }
 export const FLOORS = Object.values(LEVELS).flatMap(v => [Math.max(v.gap, v.late + 1e-4) * v.speed, .6 * v.speed + .121]);      // for feel.js, in song time: no gap written longer than one of these is played shorter than it. The second is the room a long note needs
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0]] + (q[1] === '#' ? 1 : 0) + 12 * (+q.at(-1) + 1);
 // A scrape (散らし爪, chirashizume): one short flick along two strings. busy: seconds in which the hand has nothing else to do.
@@ -146,7 +147,7 @@ const follows = (b, x, quarter) => { const { to, dir, end } = b.slide, d = (x.t 
 // left: the player's left hand pushes, and from Normal on pulls too (ヒ): the right hand plucks, then the left side of the screen or the space bar bends the note. Without it the koto bends by itself.
 export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more || !!p.levels, bells = !!p.levels || LEVELS[level].more, rolls = !!p.levels || LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
   const V = LEVELS[level], alone = one || !V.twin, q = prepare(played({ ...p, notes: (p.levels?.[level] ?? p.notes).map((n, nth) => ({ ...n, nth })) })), groups = []; if (sliding) q.notes = glissandi(q, V, level, rolls); const auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub' && !auto.includes(n)), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
-  q.notes = q.notes.filter(n => !auto.includes(n)); if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Every note. Below it, and with one hand, the player rolls one string and the koto the other
+  q.notes = q.notes.filter(n => !auto.includes(n)); if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Hard. Below it, and with one hand, the player rolls one string and the koto the other
   if (sliding) mine.push(...slides.map(n => ({ t: n.run ? n.on ?? n.t : n.t, lane: n.s, notes: [n], state: '', push: null, slide: slideOf(n) }))); else auto.push(...slides);
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
   if (rolls) mine.push(...trems.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, roll: rollOf(n) }))); else auto.push(...trems);
@@ -163,6 +164,7 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   // Long notes: one tail at a time, on the tune. It ends before the next note of the tune and before anything else the same hand has to do. With more than two low notes meanwhile it is a tap.
   if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || b.bare === 'left' || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.slide || x.bell || !x.notes[0].low)).map(x => x.t)), V.speed); if (L.room / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.room && at(x.notes[0]) < at(n) + n.beats * (p.quarter ?? 1) - .001).length <= 2) { b.long = L; b.notes[0] = { ...n, curve: [] }; } }      // the player's hand makes a long note sway (left-hand.js), so the vibrato written into it (expression.js) goes
   blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane); blossoms.forEach((b, i) => { if (!b.push?.early) return; b.early = true; b.push.on = !!blossoms[i - 1]?.early && blossoms[i - 1].push.s === b.push.s; });      /* on: the note before was pressed on the same string, so the hand may stay down */ for (const b of blossoms) if (b.slide) { const t = blossoms.find(x => x.t > b.t + .03)?.t; b.slide.then = blossoms.find(x => x.t === t && follows(b, x, p.quarter ?? 1)) ?? null; }
+  for (const b of blossoms) if (b.bell) b.room = roomOf(b, blossoms, V);
   return { ...q, level, speed: V.speed, left: left && !one && blossoms.some(b => b.push || b.pull), blossoms, auto };
 }
 // What plays when a song is chosen: the line everybody knows, not the introduction or a scrape before it. From and to in seconds of the song, as in its notes; the end falls where the sung line takes a breath. Sakura: "sakura, sakura". Kojo no Tsuki: "haru koro no hana no en".
@@ -222,7 +224,8 @@ export class Game {
   get extra() { return Math.max(0, this.strays - this.free); }
   get bloom() { return this.total ? this.caught / (this.total + this.extra) : 0; }
   // Can blossom b be caught at t?
-  due(b, t) { const d = (t - b.t) / this.c.speed; return d >= -(b.bell ? Math.max(REACT, this.V.good) : this.V.good) - 1e-9 && d <= this.V.late + 1e-9; }
+  room(b) { return b.bell ? b.room ?? [REACT, WAIT] : [this.V.good, this.V.late]; }      // seconds before and after its moment
+  due(b, t) { const d = (t - b.t) / this.c.speed, [from, to] = this.room(b); return d >= -from - 1e-9 && d <= to + 1e-9; }
   // t is song time; windows are in real seconds, so a slower song does not change how exact a tap must be. reach: strings a tap may be off (a fingertip is wider than the space between two strings).
   // bells: false leaves out harmonics, which have their own place on the string; a key on the keyboard plays both.
   tap(lane, t, reach = lane === this.c.cut ? 0 : this.V.reach, bells = true, count = true) {      // count: false leaves a wrong tap to the caller (glide.js)
@@ -236,7 +239,7 @@ export class Game {
   // cut: the string of the player that is missing (snap.js). Its blossoms come all the same, and a tap on one is a miss.
   take(best, t) { if (best.lane === this.c.cut) { best.state = 'missed'; this.missed++; this.sum = null; return best; } return this.set(best, Math.max(-MOST, Math.min(MOST, Math.round((t - best.t) / (STEP * this.c.speed))))); }
   set(best, off) {
-    if (best.bell) this.rung++; best.off = off; best.state = Math.abs(off) * STEP <= this.V.perfect + 1e-9 ? 'perfect' : 'good'; this[best.state]++; this.sum = null; return best;
+    if (best.bell) this.rung++; best.off = off; best.state = Math.abs(off) * STEP <= (best.bell ? this.V.good : this.V.perfect) + 1e-9 ? 'perfect' : 'good'; this[best.state]++; this.sum = null; return best;
   }
   // A note that was bent although no tail asked for it is good at best. It counts as caught a little too early or late, so that a link needs no word for it.
   soften(b) { if (b.state !== 'perfect') return; this.perfect--; this.good++; b.state = 'good'; b.off = (b.off < 0 ? -1 : 1) * (Math.floor(this.V.perfect / STEP + 1e-6) + 1); this.sum = null; }
@@ -253,5 +256,8 @@ export class Game {
   get toSlide() { return this.c.blossoms.filter(b => b.slide).length; }
   get toRub() { return this.c.blossoms.filter(b => b.rub).length; }
   get toPush() { return this.c.blossoms.filter(b => b.push || b.pull).length; } get toRing() { return this.c.blossoms.filter(b => b.bell).length; }
-  pass(t) { const lost = []; for (const w = this.V.late * this.c.speed; this.next < this.total && this.c.blossoms[this.next].t < t - w; this.next++) { const b = this.c.blossoms[this.next]; if (!b.state) { b.state = 'missed'; this.missed++; lost.push(b); } } if (lost.length) this.sum = null; return lost; }
+  pass(t) {      // a harmonic may still wait while later blossoms are over
+    const lost = []; for (let i = this.next; i < this.total; i++) { const b = this.c.blossoms[i], d = (t - b.t) / this.c.speed - 1e-9; if (d <= this.V.late) break; if (d <= this.room(b)[1]) continue; if (i === this.next) this.next++; if (!b.state) { b.state = 'missed'; this.missed++; lost.push(b); } }
+    if (lost.length) this.sum = null; return lost;
+  }
 }

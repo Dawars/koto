@@ -3,7 +3,7 @@
 Written on 24 December 2026. The notes are in `docs/ensembles.js`, the pages to read are `edo-ensemble.html`, `toryanse-ensemble.html` and `soran-ensemble.html`. After the first drafts were heard the user asked for them to be refined and put into the game; what changed is at the end.
 
 ## Who plays
-- **Koto 1** is the player, on Easy, Normal and Every note. It has the whole tune, on the tuning of the game's own version (`check.mjs` compares them note for note).
+- **Koto 1** is the player, on Easy, Normal and Hard. It has the whole tune, on the tuning of the game's own version (`check.mjs` compares them note for note).
 - **Koto 2** can be a second player in a room, or the accompaniment.
 - **Shakuhachi and shamisen** are always accompaniment. Together with the koto they are the classical trio, *sankyoku*. Their parts are played by the calculated instruments of `docs/shakuhachi.js` and `docs/shamisen.js`.
 

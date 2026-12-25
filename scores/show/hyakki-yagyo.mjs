@@ -25,7 +25,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
   const NIGHT = 'D3 G3 G#3 C4 D4 D#4 G4 G#4 C5 D5 D#5 G5', DEEP = strings('C2 D2 D#2 G2 G#2 A2 C3 D3 D#3 E3 G3 G#3 A3 C4 D4 D#4 E4');
   // ---- the march is shared ---- call: hya-k-ki-ya-gyo-o, three beats, and two of rest. foot: the other koto. It steps on one, hops, steps on four, into the hole of the call, and answers ya-gyo-o. On Easy one has the beats 1 2 3 and the other 1 4 5
   const call = (a, b, c) => `${a} 1,${a} .5,n:${b} .5,${c} 1,r 2`, foot = (one, hop, four, b, c) => `${one} 2.5,n:${hop}- .5,${four} .5,n:${b} .5,${c} 1`;
-  // what lies under it on Every note: after the call and before the next bar, and on two under the call of the other
+  // what lies under it on Hard: after the call and before the next bar, and on two under the call of the other
   const UNDER = 'r 2.5,f:G3_ .5,r 1.5,f:G3_ .5', LAST = 'r 4.5,f:G3_ .5', TWO = 'r 1,f:G3_ 1,r 3';
   // ---- the ladies' tune. It was made to fit on top of the march. The first half stays open on E flat, the second comes home; on the last eighth the drop of the kappa ----
   const SONG = ['D5w+n:D4 3,C5 .5,n:D#5 .5,D5 .5,n:C5° .5', 'C5w+n:C4 3,C5 .5,n:G#4 .5,G4t1 .5,n:C5° .5', 'D#5+n:G4 3,D5t1 1,C5 .5,n:C5° .5', 'G#4+n:G#3 1,C5t2+n:C4 2,D#5+n:G4 2'], HOME = ['D5w+n:D4 3,C5 .5,n:D#5 .5,D5t1 .5,n:C5° .5', 'C5w+n:C4 3,C5 .5,n:G#4 .5,G4t1 .5,n:C5° .5', 'G5!+n:G4 3,D#5 .5,n:D5 .5,C5t2 .5,n:C5° .5', 'G#4+n:G#3 1,C5t2+n:C4 2,D5w+n:D4 2'];

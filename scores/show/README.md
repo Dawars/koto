@@ -76,7 +76,7 @@ Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is 
 | `F#4 .5` | a note of half a beat; `r 1` a rest |
 | `D5+n:D4 1` | two strings at once, the first is the tune |
 | `G3/D4/A4/D5 2` | a rolled chord; the last note falls on the beat |
-| `n:` `f:` before a note | the player's from Normal on, only on Every note, in both kotos. What a level leaves out the koto plays by itself. In a chord each note may have its own: `D3!+n:A3+f:D4 1` |
+| `n:` `f:` before a note | the player's from Normal on, only on Hard, in both kotos. What a level leaves out the koto plays by itself. In a chord each note may have its own: `D3!+n:A3+f:D4 1` |
 | `_` `!` after it | soft (accompaniment, never the player's on Easy), stressed |
 | `D3- 1` | a little softer, and still the player's on Easy: for the line of whoever accompanies |
 | `A4° 1` | harmonic, sounds an octave higher; only with `n:` or `f:` |
@@ -86,7 +86,7 @@ Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is 
 | `D5w 2` | the left hand sways a long note |
 | `*A4 4` `*D4+A4 4` | tremolo; only with `n:` or `f:` |
 | `>13-1 2` `>1-13 1.5` | slide over the strings, in two beats |
-| `~G3 4 4` | four scrapes in four beats, always Every note |
+| `~G3 4 4` | four scrapes in four beats, always Hard |
 | `A4p 1` `A4- .25` | plucked with the bare finger; back-stroke |
 | `A4o 1` `A4oo 1` `A4' 1` | plucked further along the string, round; twice as far, dark; close to the end bridge, hard. Before other signs: `D5ow! 2`, `E4po_ 1`. For a whole rolled chord it stands on the last note (`G3/D4/A4o 2`), also `*D4+A4o 4`, `>13-1o 2`. Inside single quotes write `\'` |
 
@@ -109,9 +109,9 @@ Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is 
 
 ## What the hands can do
 `node scores/check.mjs <id>` says when one of these is broken.
-- **Levels, the same for both kotos.** Easy: one string at a time, at least .36 s from note to note, and the tune can be recognised from it. Normal: more than .24 s, two strings at once, 1.3 times as many notes as Easy. Every note: more than .143 s, three strings, 1.2 times as many as Normal. So half beats are for Easy up to 84 beats a minute (above that every second one gets `n:`), for Normal up to 124, and quarter beats for Every note up to 104. On Easy each player has something to pluck at least every seven seconds, and on every level koto 2 has 70 to 143 % of the notes of koto 1.
+- **Levels, the same for both kotos.** Easy: one string at a time, at least .36 s from note to note, and the tune can be recognised from it. Normal: more than .24 s, two strings at once, 1.3 times as many notes as Easy. Hard: more than .143 s, 1.2 times as many as Normal. More than two strings at once are never asked for, because phones are the main device and leave two thumbs and two index fingers: where the music has three, the koto plays the middle one by itself. So half beats are for Easy up to 84 beats a minute (above that every second one gets `n:`), for Normal up to 124, and quarter beats for Hard up to 104. On Easy each player has something to pluck at least every seven seconds, and on every level koto 2 has 70 to 143 % of the notes of koto 1.
 - **The left hand** presses, touches, sways and pulls only on strings 4 to 10, in both kotos. A second and a half lie between a push or pull and the next push, pull or harmonic.
-- **Easy has slides and pushes**, Normal harmonics, pulls and tremolos too, Every note also scrapes. Each piece has at least one slide on Easy. No other note of the same koto falls into a slide, a tremolo or a scrape.
+- **Easy has slides and pushes**, Normal harmonics, pulls and tremolos too, Hard also scrapes. Each piece has at least one slide on Easy. No other note of the same koto falls into a slide, a tremolo or a scrape.
 - **No string twice within a tenth of a second.**
 - **Started together, no two players make a second, seventh or tritone.** One after the other everything is allowed. A piece that wants such a clash says how many: `rough: 4`.
 - **Shakuhachi:** a breath lasts less than 9 seconds, with a rest after it now and then; from its lowest note (D4; E4 on the shorter one) two octaves up. Its open notes sound best: D F G A C on the usual one, E G A B D on the shorter.

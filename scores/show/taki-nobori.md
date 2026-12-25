@@ -9,7 +9,7 @@ For the stage `carp`: Children's Day in early May, carp streamers in the wind, f
 | Part | From | Bars | The two kotos | The story |
 |---|---|---|---|---|
 | flags | 0:00 | 4 | Koto 1 calls three times, each time higher. Koto 2 answers at the same height, then an octave lower, then in octaves | Wind fills the streamers. The child calls; mother answers, father, both |
-| nobore | 0:08 | 8 | The tune, in half beats, line by line: koto 1, koto 2 an octave lower, koto 1, both. Whoever does not have it claps with two strings: koto 2 three and three, koto 1 the seven. On Every note koto 2 also stamps on its low strings | The listeners join in |
+| nobore | 0:08 | 8 | The tune, in half beats, line by line: koto 1, koto 2 an octave lower, koto 1, both. Whoever does not have it claps with two strings: koto 2 three and three, koto 1 the seven. On Hard koto 2 also stamps on its low strings | The listeners join in |
 | first | 0:24 | 3 + 1 | Koto 1 climbs, three notes at a time; koto 2 falls at the same time, its mirror image. Then slides down through both | The child against the water; thrown back |
 | again | 0:32 | 4 | Koto 2 has the whole tune, slow and low, mostly with a fourth below; koto 1 tries it at once in the holes, too fast, and they land together | Father shows how it is done |
 | second | 0:40 | 3 + 3 | A race off the beat: koto 2 ahead, koto 1 a beat behind, then half a beat, then level. One bar on the B above the edge, a tremolo over harmonics; the long fall, and a splash | A look over the edge, everybody holds their breath, and down |

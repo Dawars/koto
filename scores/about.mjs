@@ -8,11 +8,11 @@ export default {
    ],
    "tune": [
     "The tune",
-    "Taki's tune as he wrote it, with the E♯ (a push from 八 up to the pitch of 九). Normal adds a bass under it, Every note fills that bass in. Koto 2 accompanies with broken chords and answers in the rests."
+    "Taki's tune as he wrote it, with the E♯ (a push from 八 up to the pitch of 九). Normal adds a bass under it, Hard fills that bass in. Koto 2 accompanies with broken chords and answers in the rests."
    ],
    "again": [
     "The tune again",
-    "First half: the tune an octave lower in koto 1, koto 2 plays above it. Second half: back up, with a ringing string between the notes of the tune (Every note) and octaves (Normal)."
+    "First half: the tune an octave lower in koto 1, koto 2 plays above it. Second half: back up, with a ringing string between the notes of the tune (Hard) and octaves (Normal)."
    ],
    "storm": [
     "Storm",
@@ -67,7 +67,7 @@ export default {
    ],
    "moon": [
     "The moon is the same",
-    "Now the whole tune, once, plain and quiet, in koto 1. Normal adds a slow bass that moves against the tune, Every note fills it in. Koto 2 is the moon again: harmonics on every beat, a low note under each bar."
+    "Now the whole tune, once, plain and quiet, in koto 1. Normal adds a slow bass that moves against the tune, Hard fills it in. Koto 2 is the moon again: harmonics on every beat, a low note under each bar."
    ],
    "end": [
     "The last light",
@@ -86,7 +86,7 @@ export default {
    ],
    "tune": [
     "The tune",
-    "Okano's tune as it is sung. Twice the left hand reaches the next note with a push (F♯ up to G, A up to B), and the last G sinks and comes back with a pull. Normal adds a bass note in each bar, Every note the two notes after it. Koto 2 rolls its chords up and down."
+    "Okano's tune as it is sung. Twice the left hand reaches the next note with a push (F♯ up to G, A up to B), and the last G sinks and comes back with a pull. Normal adds a bass note in each bar, Hard the two notes after it. Koto 2 rolls its chords up and down."
    ],
    "slide": [
     "A breath",
@@ -94,7 +94,7 @@ export default {
    ],
    "again": [
     "The tune again",
-    "Bars 1 to 8: the tune in koto 1 with a note between each of its notes (Normal) and a low note under each bar (Every note), while koto 2 sings a second voice a third or sixth below. Bars 9 to 12: the kotos change places; koto 2 has the tune an octave lower, koto 1 climbs above it to its highest string. Bars 13 to 16: the last line together, koto 1 in octaves."
+    "Bars 1 to 8: the tune in koto 1 with a note between each of its notes (Normal) and a low note under each bar (Hard), while koto 2 sings a second voice a third or sixth below. Bars 9 to 12: the kotos change places; koto 2 has the tune an octave lower, koto 1 climbs above it to its highest string. Bars 13 to 16: the last line together, koto 1 in octaves."
    ],
    "home": [
     "Once more",
@@ -116,7 +116,7 @@ export default {
    ],
    "sky": [
     "The sky opens",
-    "The tune. It falls through the open notes D C A G, sighs on E♭ at the top, and twice the left hand pushes A up to B♭ and lets it go again: the old dark note is only touched. In the fourth bar E♭ is pushed up to F, the brightest moment. Normal adds a bass, Every note the back-strokes. Koto 2 rolls chords in eighths and meets the pushed B♭ with its own."
+    "The tune. It falls through the open notes D C A G, sighs on E♭ at the top, and twice the left hand pushes A up to B♭ and lets it go again: the old dark note is only touched. In the fourth bar E♭ is pushed up to F, the brightest moment. Normal adds a bass, Hard the back-strokes. Koto 2 rolls chords in eighths and meets the pushed B♭ with its own."
    ],
    "puddles": [
     "Puddles",
@@ -139,7 +139,7 @@ export default {
  "wheel": {
   "title": "The wheel",
   "by": "Written for this project, tune and all, for two kotos.",
-  "about": "The practice piece of round 1 for an even flow over all strings, in the Hirajōshi of Sakura. Koto 1 turns in even eighths, nearly always to the next string; koto 2 is the wheel and runs twice as fast. Loudness is even in koto 1; koto 2 stresses the low note that starts each bar, like a foot on the treadle. From Normal on the first note of each half bar gets its octave, on Every note some bars get a back-stroke after each note.",
+  "about": "The practice piece of round 1 for an even flow over all strings, in the Hirajōshi of Sakura. Koto 1 turns in even eighths, nearly always to the next string; koto 2 is the wheel and runs twice as fast. Loudness is even in koto 1; koto 2 stresses the low note that starts each bar, like a foot on the treadle. From Normal on the first note of each half bar gets its octave, on Hard some bars get a back-stroke after each note.",
   "parts": {
    "start": [
     "The wheel starts",
@@ -166,7 +166,7 @@ export default {
  "sakura-duo": {
   "title": "Sakura for two",
   "by": "Tune: traditional. The second voice and everything around the tune written for this project.",
-  "about": "The showcase of round 1. Koto 1 has the tune as the first minute of the game teaches it, on the same strings. Koto 2 is a voice of its own on a lower tuning. Easy: taps, long notes, one push and the slide. Normal adds octaves and harmonics, Every note back-strokes.",
+  "about": "The showcase of round 1. Koto 1 has the tune as the first minute of the game teaches it, on the same strings. Koto 2 is a voice of its own on a lower tuning. Easy: taps, long notes, one push and the slide. Normal adds octaves and harmonics, Hard back-strokes.",
   "parts": {
    "petals": [
     "Petals",
