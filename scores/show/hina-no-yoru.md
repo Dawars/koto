@@ -16,8 +16,8 @@ One move of the hand on five neighbouring strings, two bars long. The third beat
 |---|---|---|---|
 | 1 | C G F♯ · B | G G · F♯ E | koto 1 alone with the clock |
 | 2 | E B G · C | B B · G F♯ | the others do the landing, one after the other |
-| 3 | F♯ C B · E | C C · B G | the flute an octave higher |
-| 4 | G E C · F♯ | E E · C B | the flute in sixths |
+| 3 | F♯ C B · E | C C · B G | the shakuhachi an octave higher |
+| 4 | G E C · F♯ | E E · C B | the shakuhachi in sixths |
 | 5 | B F♯ E · G | F♯ F♯ · E C | frozen before the landing; then again with bare fingers |
 | 6 | C G F♯ · B | G G · F♯ E | step 1 an octave higher, bolder |
 | 7 | E B G · **D** | B B · G F♯ | step 2 an octave higher, with D instead of C |
@@ -35,7 +35,7 @@ The hole is the door: whoever comes in falls into it or lands behind it. In the 
 |---|---|---|---|
 | lamps | 0:00 | 3 | Koto 2 is the clock. Two strikes, one blink, two blinks |
 | first steps | 0:07 | 2 | Step 1. Koto 2 falls into the hole as the shoulder drum, whose tone slides up |
-| company | 0:12 | 8 | Koto 1 runs up three times; small drum (shamisen), big drum (bass koto) and flute land, the flute with a drummer's call. They bow together. Steps 3 and 4 with all five |
+| company | 0:12 | 8 | Koto 1 runs up three times; small drum (shamisen), big drum (bass koto) and shakuhachi land, the shakuhachi with a drummer's call. They bow together. Steps 3 and 4 with all five |
 | fans | 0:32 | 8 | The second tune; the bass walks down. Slides in koto 2 and koto 1: fans open on the right and on the left |
 | corridor | 0:51 | 4 | Step 5 stops in the air. Footsteps in the low strings, nearer, at the door, away. Somebody breathes out |
 | tiptoe | 1:01 | 2 | Step 5 again |

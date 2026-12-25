@@ -28,7 +28,7 @@ export default function ({ piece, bend, strings, bars, bass, sangen }) {
       { name: 'snow', bpm: 66, mark: 'p',
         one: bars('r 1,B4 1,E5w 1.5,C5t2 .5', 'r 1.5,B4 .5,F4w 2', 'r 1,C5 .5,B4 .5,C5 1,E5w 1', 'r 1,F5 .5,E5 .5,C5v1 1,B4+n:B3 1', 'r 1,C5 .5,B4 .5,A4 .5,B4 .5,A4+n:A3 1', 'r 1,F4 .5,A4 .5,B4t1+n:B3 2', 'r 1,B4 1,E5^1~@.5+n:E4 1.5,C5 .5', 'r 1.5,B4 .5,E4+n:E3 2'),
         two: bars(O, 'r 3,B3 .5,E4 .5', 'r 2.5,A3_ 1,E4_ .5', 'r 2.5,F3_ 1,A4° .5', 'r 1.5,E4_ 2,A4° .5', 'r 2.5,F3 .5,A3 .5,B3 .5', 'r 1.5,B3_ 1,E3_ 1,E4_ .5', 'r 2.5,B4° 1.5'),
-        band: [bars(O, O, O, O, 'r .5,E4h .5,r 2.5,C4h_ .5', 'r .5,A3h .5,r 3', 'r .5,E4h .5,r 2,B3h_ .5,r .5', `r .5,B3h .5,r 2,${shiver},r .25`), bars(dm(EE, E), dm(D), dm(A), dm(F, F, F, D), dm(C), dm(D), dm(EE, E), dm(E))] },
+        band: [bars(O, O, O, `r 3.125,${shiver},r .125`, 'r .5,E4h .5,r 2.5,C4h_ .5', 'r .5,A3h .5,r 3', 'r .5,E4h .5,r 2,B3h_ .5,r .5', `r .5,B3h .5,r 2,${shiver},r .25`), bars(dm(EE, E), dm(D), dm(A), dm(F, F, F, D), dm(C), dm(D), dm(EE, E), dm(E))] },
       // the low koto has the whole tune, and the shamisen walks with it; it is cut off in its last breath
       { name: 'thicker', bpm: 66, mark: 'p',
         one: [bars(`r 2.5,${fall('F5', 'E5', 'C5')}`, `r 2.5,${fall('C5', 'B4', 'A4')}`, `r 2.5,${fall('E5', 'C5', 'B4')}`, `r 2.5,${fall('C5', 'B4', 'A4')}`, `r 1,${fall('F5', 'E5', 'C5', 'F4')},${fall('B5', 'A5', 'F5', 'B4')}`, `r 1,A5p+f:A4p .5,F5p .5,r .5,${fall('B5', 'A5', 'F5', 'B4')}`, 'r 1,B5p+f:B4p .5,A5p+f:A4p .5,B5p+f:B4p .5,A5p+f:A4p .5,>13-1 1', 'E3! 1,r 3'),
@@ -47,7 +47,7 @@ export default function ({ piece, bend, strings, bars, bass, sangen }) {
         one: bars('r 1,B4+n:B3 1,E5w+n:E4 1.5,C5t2 .5', 'r 1.5,B4+f:B3 .5,F4w+n:A3 2', 'r 1,E5+f:E4 .5,C5+f:A3 .5,E5+n:E4+f:A4 1,F5+n:F4+f:A4 1', 'r 1,A5+n:A4+f:F4 .5,F5+f:F4 .5,E5+n:E4+f:A4 1,C5v1+f:F4 1', 'r 1,B4+n:B3 1,E5^1~@.5+n:E4+f:B4 1.5,C5 .5', 'r 1,B4+n:B3 1,F4v1+n:A3 2', 'E3/B3/E4 4', 'r 1.5,n:F#4° 2.5'),
         two: bars('r .5,E3 .5,B3 .5,E4 .5,B3 .5,E3 .5,B3 .5,E4 .5', 'r .5,D3 .5,A3 .5,B3 .5,F4 .5,A3 .5,D3 .5,A3 .5', 'r .5,E3 .5,C4 .5,A3 .5,E4 .5,C4 .5,A3 .5,C4 .5', 'r .5,F3 .5,C4 .5,F4 .5,E4 .5,A3 .5,C4 .5,E4 .5', 'r .5,E3 .5,B3 1,E4 .5,B3 .5,E4 1', 'r .5,D3 .5,B3 1,F4 1,>1-13 1', 'E3+B3 1,E4 1,B4 1,E5 1', 'r 1,E3/B3 3'),
         band: [bars('r .5,E3h_ .5,B3 .5,B3u_ .5,E4 .5,E4u_ .5,E4h_ .5,C4 .5', 'r .5,A3h_ .5,r .5,B3 .5,F4 .5,F4u_ .5,A3h_ .5,A3u_ .5', 'r .5,C4h_ .5,E4 .5,C4 .5,E4 .5,E4u_ .5,F4 .5,F4u_ .5', 'r .5,F3h_ .5,A4 .5,F4 .5,E4 .5,E4u_ .5,C4 .5,C4u_ .5', 'r .5,E3h_ .5,B3 1,E4 1,E4u_ .5,C4 .5', 'r .5,A3h_ .5,B3 1,F4 1,F4u_ .5,F4u_ .5', 'E3+B3x! 1,r 3', O),
-          bars(dm(E8), dm(DD), dm(CC), dm('F2!', 'F2!', 'A2', 'F2!'), dm(E8), dm(DD), `${how(E8, '')} 2,E2px .5,r .5,${far}`, `${far},${far},${far},${far}`)] },
+          bars(dm(E8), dm(DD), dm(CC), dm('F2!', 'F2!', 'A2', 'F2!'), dm(E8), dm(DD), `${how(E8, '')} 1,E2px .5,r .5,E2px .5,r .5,${far}`, `${far},${far},${far},${far}`)] },
     ],
   }), { first: [[0, 61], [4, 63]], snow: [[0, 63], [32, 64]], thicker: [[0, 64], [28, 66], [32, 60]], hush: [[0, 60]], camellia: [[0, 60], [32, 63]], lamp: [[0, 63], [12, 62], [16, 59], [20, 54], [24, 45]] },
     [['thicker', 16], ['thicker', 27, 'mp'], ['thicker', 28, 'f'], ['thicker', 29, 'pp'], ['lamp', 25], ['lamp', 28, 'pp']]);

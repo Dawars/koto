@@ -8,13 +8,13 @@ export const about = {
   parts: {
     lamps: ['The lamps are out', 'The clock ticks and strikes two. One of the dolls blinks.'],
     'first steps': ['The first step', 'The singer hops onto it: a landing half a beat late, two steps, a bow. The shoulder drum falls into the gap.'],
-    company: ['Company', 'Step two. The singer runs up three times, and each time somebody else lands: small drum, big drum, flute. They bow together and take steps three and four.'],
+    company: ['Company', 'Step two. The singer runs up three times, and each time somebody else lands: small drum, big drum, shakuhachi. They bow together and take steps three and four.'],
     fans: ['The fans', 'The tune of the two at the top, long, sinking and a little vain: each phrase begins one string lower and drops at its end, only the last one tosses its head. The listeners open their fans, right and left.'],
     corridor: ['Somebody in the corridor', 'Step five stops in the air. Footsteps come nearer and go away. The small drum was late; only the clock goes on.'],
     tiptoe: ['On tiptoe', 'Step five once more, with bare fingers.'],
     up: ['Up', 'Step six, bolder than before.'],
     top: ['The top step', 'Step seven, with all five. Then the tune of the two at the top over the hopping one, and where it always dropped it leaps up.'],
-    'first light': ['First light', 'A rooster (the flute), the clock strikes, and they run down, two steps to a bar.'],
+    'first light': ['First light', 'A rooster (the shakuhachi), the clock strikes, and they run down, two steps to a bar.'],
     places: ['In their places', 'The first step again, all in perfect order: the late landing is exactly on the beat, as if nothing had happened. A long bow, and the clock goes on.'],
   },
 };

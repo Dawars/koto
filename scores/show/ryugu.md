@@ -12,10 +12,10 @@ For two kotos, shakuhachi 1.8 and bass koto. Stage `ryugu`, 6/8, dotted quarter 
 | down | 4 | 0:00 | A slide falls through the light and stops on E, half a step short of home. Koto 1 calls a name, koto 2 answers | Bubbles rise |
 | gate | 8 | 0:09 | The call four times: a question, an answer, a cry, home | The fans open where the wave breaks |
 | lamps | 8 | 0:26 | Jellyfish: up in two quick steps, then a long glide. The second time koto 2 swims after it, a bar later and a fifth lower | Bubbles again |
-| eight arms | 8 | 0:44 | The dance: the name in a skipping step. Then the octopus lifts eight arms through both kotos, one after the other, and lowers them, while the flute has the tune | Clap twice after each line |
+| eight arms | 8 | 0:44 | The dance: the name in a skipping step. Then the octopus lifts eight arms through both kotos, one after the other, and lowers them, while the shakuhachi has the tune | Clap twice after each line |
 | three years | 4 | 1:01 | They went by like an afternoon. Koto 2 calls from the shore, koto 1 answers, and the last answer ends on E: he does not get home | Let the fans sink |
 | box | 2 | 1:11 | The light goes out: E sinks to E flat over one deep D flat. Smoke: the first slide again, and it falls to the bottom | Nobody moves |
-| old | 7 | 1:16 | The same call an octave lower, alone with the flute. Then the left hand presses E flat up to E and holds it: C minor turns into C major | Heads down |
+| old | 7 | 1:16 | The same call an octave lower, alone with the shakuhachi. Then the left hand presses E flat up to E and holds it: C minor turns into C major | Heads down |
 | sea | 8 | 1:35 | It calls three times, each time from higher up. The third call has no hole, it swims through to the highest note | Call with it |
 | sand | 7 | 1:53 | The question, the answer, and C, E … F, all together. The last wave runs up the sand (koto 2) and back (koto 1); the turtle's low F remains | Wave goodbye |
 

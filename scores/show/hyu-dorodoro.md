@@ -28,11 +28,11 @@ Koto 2 also has G. The tune of the moon stands on it and never touches it, until
 | Part | Bars | From | What happens | What is new about the hook |
 |---|---|---|---|---|
 | mist | 12 | 0:00 | Bell every four bars, the drum swells and sinks, three hyū, each larger than the last. Koto 2 plays blue flames in harmonics | Three times as slow |
-| waltz | 16 | 0:16 | Koto 1 has the tune, the flute glides out of the hole into the note after it, the shamisen knocks on two and three | Plain; then from another window, from A and from B♭ |
+| waltz | 16 | 0:16 | Koto 1 has the tune, the shakuhachi glides out of the hole into the note after it, the shamisen knocks on two and three | Plain; then from another window, from A and from B♭ |
 | bones | 8 | 0:36 | The shamisen leads, low, in E flat minor: two knocks and a stamp, then twos against the three | Upside down |
-| partners | 10 | 0:46 | Koto 1 again, koto 2 the skeleton's steps. A F♯, A F♯: the children wave, from koto 2, koto 1 and the flute | Both tunes at once |
-| moon | 16 | 0:58 | A second tune, short and long, sighs by half steps; the flute has a second voice | (rests) |
-| lantern | 8 | 1:19 | The flute holds one tone across. A heartbeat, a pair of knees, a giggle that grows | Twice as slow, then whispered |
+| partners | 10 | 0:46 | Koto 1 again, koto 2 the skeleton's steps. A F♯, A F♯: the children wave, from koto 2, koto 1 and the shakuhachi | Both tunes at once |
+| moon | 16 | 0:58 | A second tune, short and long, sighs by half steps; the shakuhachi has a second voice | (rests) |
+| lantern | 8 | 1:19 | The shakuhachi holds one tone across. A heartbeat, a pair of knees, a giggle that grows | Twice as slow, then whispered |
 | everybody | 20 | 1:30 | Eight bars koto 2 with the tune in octaves and koto 1 round it, then they change | Canon a bar apart; the last hole is a slide up to the highest note, over E flat major for once |
 | bow | 10 | 1:55 | 144 down to about 90. All together, then the chord with the bell | Lower and lower strings |
 

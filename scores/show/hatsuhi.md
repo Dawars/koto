@@ -5,7 +5,7 @@ For the stage `newyear`: the first morning of the year, a red sun beside Mount F
 **Task.** From one low string to the whole sky, and then a ball game: a tune that is thrown back and forth.
 
 ## The story
-1. **0:00** Dark. People sit close together and wait. One low string, its fifth, the next fifth; the flute holds the horizon. Cold hands are clapped together, twice.
+1. **0:00** Dark. People sit close together and wait. One low string, its fifth, the next fifth; the shakuhachi holds the horizon. Cold hands are clapped together, twice.
 2. **0:12** The sky turns grey. From B the tune reaches up three times, each time a little higher.
 3. **0:25** The edge of the sun: the first F♯, with everybody. Then again with a G under it: now the ground can be seen. The crowd claps twice, and the light stays for a while.
 4. **0:38** Roofs, gates, morning. The whole tune for the first time; the shamisen wakes up.
@@ -31,11 +31,11 @@ The second tune (kites) is the opposite. The first leaps up and steps down, shor
 |---|---|---|---|
 | night | 3 | 60 to 64 | The tune at half speed, with its hole; two claps |
 | edge | 4 | 64 to 84 | The tune with the hole; then from B a third, a fourth, the pressed F. Tremolo and roll grow |
-| sun | 5 | 85 to 96 | F♯ over D, F♯ over G; bass koto climbs the stack of fifths, the flute goes up to the high D; tumble, claps and close in long notes |
+| sun | 5 | 85 to 96 | F♯ over D, F♯ over G; bass koto climbs the stack of fifths, the shakuhachi goes up to the high D; tumble, claps and close in long notes |
 | town | 8 | 96 to 108 | The tune. Koto 2 sends each throw back downwards, then goes with it |
 | game | 8 | 108 to 117 | Left koto 1 and bass koto, right koto 2 and shamisen; each side plays only while it has the shuttlecock |
-| kites | 8 | 117, 114, 117 | The second tune; koto 2 throws on softly, the flute joins in the second half |
-| missed | 2 | 117 | A slide down, a low D, laughter of the flute, two claps |
+| kites | 8 | 117, 114, 117 | The second tune; koto 2 throws on softly, the shakuhachi joins in the second half |
+| missed | 2 | 117 | A slide down, a low D, laughter of the shakuhachi, two claps |
 | once more | 6 | 118 to 124 | Everything is thrown back after two beats; six throws, to the highest note of the piece |
 | all | 4 | 124 | Everybody has the tune, koto 1 an octave higher at first |
 | bow | 7 | 121 to 66 | Its second half, broader and broader; two claps, a slide down, the chord D A E B F♯; koto 2 spells the five notes once more |

@@ -7,9 +7,9 @@ export const about = {
   title: 'Hatsuhi 初日, the first sunrise', by: 'Our own piece for two kotos, shakuhachi, shamisen and bass koto, written on 25 December 2026',
   about: 'The first morning of the year. People have come in the dark to see the sun rise beside Mount Fuji; then the children play battledore, and a tune flies from koto to koto. It climbs a chain of fifths, D A E B F sharp, and comes home through it backwards. At the end of each line everybody claps twice.',
   parts: {
-    night: ['Before dawn', 'One low string, its fifth, the next fifth. The flute holds the horizon. The tune has a hole: on one beat nobody plays. Cold hands are clapped together, twice.'],
+    night: ['Before dawn', 'One low string, its fifth, the next fifth. The shakuhachi holds the horizon. The tune has a hole: on one beat nobody plays. Cold hands are clapped together, twice.'],
     edge: ['The edge', 'The tune reaches up from B three times, each time a little higher. The last time a pressed string leans to the dark side.'],
-    sun: ['The sun', 'The F sharp fills the hole. Then once more, with a G under it: now the ground can be seen. The bass koto climbs the fifths, the flute goes up to its high D, and the crowd claps twice.'],
+    sun: ['The sun', 'The F sharp fills the hole. Then once more, with a G under it: now the ground can be seen. The bass koto climbs the fifths, the shakuhachi goes up to its high D, and the crowd claps twice.'],
     town: ['Roofs and gates', 'The whole tune, for the first time. Koto 2 sends each throw back downwards, and the shamisen wakes up.'],
     game: ['Battledore', 'Left koto 1 and the bass koto, right koto 2 and the shamisen. Each side plays only while it has the shuttlecock: two beats, then one, then half a beat. One flies up out of sight.'],
     kites: ['The kites', 'Everybody looks up. The first tune leaps up and steps down, this one leaps down and steps up. Koto 2 throws on softly.'],
