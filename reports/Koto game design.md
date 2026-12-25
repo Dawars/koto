@@ -739,13 +739,24 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | The string's key held, ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
 | 12b. Tremolo with two fingers | Index and middle finger, each on its own string, both zigzag | The keys of both strings by turns, or both held and ← → | Two green blossoms joined by a line, each with a zigzag tail | One finger on each, and zigzag with both. | Bonus for the time in which both move | Built: the end of Sōran Bushi and of "Sakura, long", on Every note only |
 
-**At most two notes at the same moment** (the user, 25 December 2026). The phone is the main device. Whoever holds it has two thumbs and two index fingers free to play. So from the next revision of a piece on, and in every new piece, one koto's part has at most two notes at the same moment.
+**At most two notes at the same moment** (the user, 25 December 2026). The phone is the main device. Whoever holds it has two thumbs and two index fingers free to play. So the player never gets more than two notes at the same moment, on any level. **Where the music has three, the koto plays along by itself, without a touch.** The music stays as it is.
 
-- **What counts** [J]: strings of one koto that are plucked together. A string that is held down for a long note counts as one of the two. Strings one after the other, as in a slide, do not count. The other koto, the teacher and the band have their own parts.
-- **When:** no song is changed only for this. It is done when a piece is revised anyway.
-- **Today** [C]: of the 26 songs in the list, 18 keep the rule on every level, and all 26 on Easy and Normal. Three at once are asked for only on Every note, 37 times in 8 songs: Sōran Bushi for the ensemble 14, Tōryanse for the ensemble 7, Kōjō no Tsuki at night 6 and as a duet 4, Rokudan 2, Furusato as a duet 2, Ameagari 1, "Sakura, long" 1. No song asks for two new notes while a third is held.
-- **Rokudan is an old piece,** so there a note is not taken out of the music: the koto plays the third one.
+- **Which note the koto takes** [J]: the one in the middle. The player keeps the highest and the lowest string. Normal does the same already [C].
+- **What counts** [J]: strings of one koto that are plucked together. A string that is held down for a long note counts as one of the two; no song asks for two new notes while a third is held [C]. Strings one after the other, as in a slide, do not count.
+- **Where it changes something** [C]: only on Every note, 37 notes in 8 of the 26 songs in the list. Sōran Bushi for the ensemble 14, Tōryanse for the ensemble 7, Kōjō no Tsuki at night 6 and as a duet 4, Rokudan 2, Furusato as a duet 2, Ameagari 1, "Sakura, long" 1.
+- **How** [C]: `most` of the level `full` in `docs/game-core.js` goes from 3 to 2. Tried without changing a file: exactly these 37 notes go to the koto, and no song asks for three any more. The highest score of these 8 songs falls a little. A challenge link made before for one of them on this level still shows its points, but no longer every catch.
+- **New pieces and revisions** are written so that two notes at the same moment are enough for the player (the user, the same day). A third one is colour for the koto.
 - **Tablets and larger screens on a table** leave more fingers free, so more may be possible there. Not planned yet.
+
+**"Every note" is then the wrong name** (the user, 25 December 2026). It was not quite right before: in 10 of the 26 songs the koto already plays some notes itself on this level, 105 in all, mostly while the player's hand scrapes or rolls [C]. My proposal is **Hard**. It goes with Easy and Normal, says what the player gets, and stays true whatever the koto plays along.
+
+| | English | German | Spanish | French | Hungarian | Japanese |
+|---|---|---|---|---|---|---|
+| Now | Every note | Jeder Ton | Completo | Complet | Teljes | 全部の音 |
+| Proposal | Hard | Schwer | Difícil | Difficile | Nehéz | むずかしい |
+
+- **The line under it** says "Nothing is left out" today, which is wrong then too. Proposal: "The quick notes too, and a little faster. Where a song has scrapes (散らし爪), you play them."
+- **Inside the code** the level stays `full`, so saved scores and links keep working. This plan says "Every note" until the name is decided.
 
 **Two together in more detail.** Every song on Normal and Every note has pairs, from 4 to 54 of them, and no song on Easy does [C]. So the exercise comes with the first song a player starts on Normal, whichever it is.
 
@@ -1676,9 +1687,12 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | コロリン should not be a slide: that would be boring, and everything would turn into slides |
 | 24 December 2026 | Planned for later: a classical route with Rokudan, a Miyagi route (free or paid is open), and pieces for three and more kotos in "Play together", whose parts can be practised alone (section 3) |
 | 22 December 2026 | "Practice slowly" is in the pause menu too, and starts the song from the beginning. Polished kotos mirror the petals of the wind. Built |
-| 25 December 2026 | The phone is the main device: held in the hands, it leaves two thumbs and two index fingers to play. From the next revision of a piece on, one koto's part has at most two notes at the same moment. Tablets and larger screens may get more later (section 4) |
+| 25 December 2026 | The phone is the main device: held in the hands, it leaves two thumbs and two index fingers to play. The player gets at most two notes at the same moment. Where the music has three, the koto plays along by itself, without a touch. New pieces and revisions are written for two. Tablets and larger screens may get more later (section 4) |
+| 25 December 2026 | "Every note" is a bad name for a level on which the koto plays some notes itself. It gets another one (section 4) |
 
 **Open**
+
+**What is the third level called instead of "Every note"?** My proposal: Hard (section 4, "Every note" is then the wrong name).
 
 **Does the teacher first play the tune along, or first the second koto?** My choice: the tune along first, as in real lessons. Best decided by listening to both in Kagome Kagome (section 3, "Inside one tune").
 
