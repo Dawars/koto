@@ -17,6 +17,9 @@ export const colourOf = i => COLOURS[i % COLOURS.length];
 const KOTOS = {
   hall: [{ wood: 'lacquer', art: 'cranes', ji: 'white', cord: 'cream' }, { wood: 'red', art: 'pine', ji: 'white', cord: 'gold' }, { wood: 'gold', art: 'geese', ji: 'gold', cord: 'gold' }, { wood: 'green', art: 'wisteria', ji: 'white', cord: 'cream' }],
   matsuri: [{ wood: 'red', art: 'fuji', ji: 'white', cord: 'gold' }, { wood: 'indigo', art: 'waves', ji: 'white', cord: 'sky' }, { wood: 'gold', art: 'koi', ji: 'gold', cord: 'gold' }, { wood: 'swirl', art: 'arrows', ji: 'white', cord: 'cream' }],
+  budapest: [{ wood: 'matyo', art: 'kekfesto', ji: 'white', cord: 'apricot' }, { wood: 'indigo', art: 'tulips', ji: 'gold', cord: 'cream' }, { wood: 'matyo', art: 'none', ji: 'eosin', cord: 'cream' }, { wood: 'red', art: 'kekfesto', ji: 'white', cord: 'gold' }],
+  wiesn: [{ wood: 'green', art: 'loden', ji: 'white', cord: 'cream' }, { wood: 'rauten', art: 'loden', ji: 'white', cord: 'cream' }, { wood: 'swirl', art: 'loden', ji: 'white', cord: 'cream' }, { wood: 'rauten', art: 'none', ji: 'bavaria', cord: 'cream' }],
+  london: [{ wood: 'tracery', art: 'pearly', ji: 'silver', cord: 'silver' }, { wood: 'lacquer', art: 'brolly', ji: 'red', cord: 'cream' }, { wood: 'tracery', art: 'none', ji: 'white', cord: 'gold' }, { wood: 'indigo', art: 'pearly', ji: 'silver', cord: 'silver' }],
   garden: [{ wood: 'flat', art: 'maple', ji: 'white', cord: 'cream' }, { wood: 'swirl', art: 'wisteria', ji: 'black', cord: 'cream' }, { wood: 'lacquer', art: 'pine', ji: 'white', cord: 'cream' }, { wood: 'red', art: 'moon', ji: 'black', cord: 'cream' }],
 };
 const LIGHT = { air: [.27, .28, .30], lamp: [.85, .75, .60] };      // the light on the kotos, the same in every setting, so that the place does not change their colours; the place itself is mirrored by together-world.js
@@ -64,7 +67,7 @@ export function dressing(setting, i, place = `${i}`, span = [0, 1]) {
   // The notes on the strings are those of the setting, as on a phone that shows it: apples in the Alps, hearts at the Wiesn. The hall, the festival and the garden have none of their own and keep the blossoms. What flies off a caught one keeps the player's colour.
   const own = SCENES[setting] ?? SCENES.sakura; if (STILL.has(setting)) STILL.add(`${setting}-${place}`);
   const name = `${setting}-${place}`, p = colourOf(i), garden = setting === 'garden' || PLACES[setting]?.hang === 'blossom'; SCENES[name] = { ...LIGHT, back: (c, W, H, rnd, buds) => { if (!span) return; const mine = [], x = span[0] * W; c.save(); c.translate(x, 0); (garden ? branch : { cubes, pretzels, papers, umbrellas: umbrellas(p.main) }[PLACES[setting]?.hangs] ?? rope)(c, (span[1] - span[0]) * W, H, rnd, mine); c.restore(); for (const [a, ...b] of mine) buds.push([a + x, ...b]); }, onRun: PLACES[setting]?.tipsy ? toast : undefined, open: garden ? rose : { cubes: solvedCube, pretzels: baked, papers: hanging(p.mid), umbrellas: (g, k) => opened(g, k, p.main) }[PLACES[setting]?.hangs] ?? OPEN.lit, note: own.note, plain: own.plain, flake: [p.mid, PALE, 8, 5], storm: ['#ffffff', p.light, p.mid, p.main], ink: own.ink };
-  return { scene: name, koto: KOTOS[like(setting)][i % 4], colour: p };
+  return { scene: name, koto: (KOTOS[setting] ?? KOTOS[like(setting)])[i % 4], colour: p };
 }
 
 // ---- the backdrops ---- painted once for a size. Heights are parts of the picture: the audience sits between SEATS[0] and SEATS[1], and there the stage begins.
