@@ -45,6 +45,11 @@ ok(Array.from({ length: 200 }, () => C.room()).every(C.isRoom) && !C.isRoom('AB1
   const S = C.createSame(); ok(S.hit('a', 1, 1000) === null && S.hit('a', 2, 1010) === null, 'one player alone is never "at the same moment"'); const w = S.hit('b', 1, 1040); ok(w?.who.length === 2 && w.who[0][1] === 2, 'two players within 50 ms are, with the nearest note'); ok(S.hit('c', 1, 1055) === w && w.who.length === 3, 'a third one joins in'); ok(S.hit('b', 2, 1300) === null && S.hit('a', 3, 1351) === null && S.hit('a', 4, 1350)?.who.length === 2, '51 ms are too far, 50 are not');
   const A = l => [0, 1].map(k => C.chartOf('furusato-duo', k, { level: l }, .8)), duo = C.worthOf(A('normal'), 'together'), all = [null, null].map(() => C.chartOf('furusato-duo', null, { level: 'normal' }, 1)), duel = C.worthOf(all, 'duel'); ok(duo.most > 10 && duo.worth > 0 && duo.worth <= C.DEAR && duo.most * duo.worth <= C.GIFT * 1.02, `the moments of a song share the extra points (${duo.most} of ${duo.worth})`); ok(duel.most === all[0].blossoms.length && duel.worth === C.FLAT, 'in a duel every blossom can be one'); ok(C.worthOf([A('easy')[0]], 'together').worth === 0, 'alone there are none');
 }
+// ---- waiting for an answer ----
+{
+  const w = C.createWaiting(); ok(w.since(5) === 0, 'nothing asked, nothing to wait for'); let worst = 0; for (let t = 1000; t < 20000; t += 1000) { w.asked(t); worst = Math.max(worst, w.since(t + 60)); w.heard(t); worst = Math.max(worst, w.since(t + 999)); } ok(worst < C.SLOW, 'on a healthy line no circle spins');
+  w.asked(20000); w.asked(21000); w.asked(22000); ok(w.since(22100) === 2100 && w.since(22100) > C.SLOW, 'the oldest question without an answer counts'); w.heard(20000); ok(w.since(22100) === 1100, 'a late answer ends only the wait for its own question'); w.heard(22000); ok(w.since(23000) === 0, 'and the last answer ends all of it');
+}
 // ---- the clock ----
 {
   let t = 0; const c = C.createClock(() => t), ahead = 123456.7; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, ask = (up, down) => { const a = t; t += up; const s = t + ahead; t += down; c.heard(a, s, t); }; let worst = 0;
