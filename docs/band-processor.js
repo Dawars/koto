@@ -17,6 +17,7 @@ if (globalThis.registerProcessor) registerProcessor('band', class extends AudioW
     const q = o.processorOptions; this.files = q.files ?? {}; this.few = q.few; this.seat(q.players); this.port.postMessage({ ready: true });
     this.port.onmessage = ({ data: m }) => {
       if (m.type === 'players') { this.queue = []; Object.assign(this.files, m.files); this.seat(m.players); } else if (m.type === 'song') this.queue = m.notes.map(n => ({ ...n, at: m.at0 + n.t })).sort((a, b) => a.at - b.at);
+      else if (m.type === 'add') this.queue = [...this.queue, ...m.notes.map(n => ({ ...n, at: m.at0 + n.t }))].sort((a, b) => a.at - b.at);      // more of a song that is already playing: the big screen hands it over bit by bit (together.js)
       else if (m.type === 'stop') { this.queue = []; for (const p of this.players) p.e.airTo && p.e.stop(.08); }      // plucked strings ring on, a flute without breath does not
       else if (m.type === 'silence') { this.queue = []; for (const p of this.players) p.e.silence(); } else if (m.type === 'volume') this.volume = m.value; else if (m.type === 'gain') { const p = this.players[m.who]; if (p) p.more = m.value; } else if (m.type === 'quit') this.over = true; else this.run(m);
     };
@@ -24,11 +25,12 @@ if (globalThis.registerProcessor) registerProcessor('band', class extends AudioW
   seat(list) { this.players = list.map((q, i) => { const a = ((q.pan ?? 0) + 1) * Math.PI / 4; return { e: KINDS[q.kind](sampleRate, q, this.files, this.few, i), kind: q.kind, g: q.gain ?? 1, l: (q.gain ?? 1) * Math.cos(a) * Math.SQRT2, r: (q.gain ?? 1) * Math.sin(a) * Math.SQRT2 }; }); }
   run(m) { const p = this.players[m.who]; if (p) DO[m.type]?.(p.e, m); }
   process(_, [[L, R]]) {
-    if (this.over) return false; while (this.queue.length && this.queue[0].at <= currentTime) this.run(this.queue.shift());
+    if (this.over) return false; const hall = globalThis.KOTO_HALL, t0 = hall ? Date.now() : 0; while (this.queue.length && this.queue[0].at <= currentTime) this.run(this.queue.shift());
     const n = L.length, { l, r } = this; for (const p of this.players) {
       if (p.e.asleep) continue; if (p.kind === 'shakuhachi') { p.e.process(l, n); r.set(l); } else p.e.process(l, r, n);
       const v = this.volume * (p.more ?? 1); for (let i = 0; i < n; i++) { const mid = (l[i] + r[i]) / 2, side = (l[i] - r[i]) / 2; L[i] += v * (p.l * mid + p.g * side); R[i] += v * (p.r * mid - p.g * side); }
     }
+    if (hall && this.players.some(p => !p.e.asleep)) hall.extra(Date.now() - t0);      // on the big screen the kotos make room for the band (koto-processor.js)
     return true;
   }
 });

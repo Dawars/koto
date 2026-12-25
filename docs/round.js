@@ -1,6 +1,6 @@
 // The rounds with a teacher (the game plan, section 3): who plays what on the second koto, a song that goes twice, help for a player who got lost, a taste of the showcase of the round, and the question about music after the tutorial. Which songs are in the round and when they open: progress.js.
 // Loaded with the other files a song needs (play.js), before the first one starts.
-import { chart } from './game-core.js'; import { ROUND, WAYS, played, through, stopOf } from './progress.js'; import { t as tr } from './texts.js';
+import { chart, TUNE } from './game-core.js'; import { ROUND, WAYS, played, through, stopOf } from './progress.js'; import { t as tr } from './texts.js';
 // The small tunes with a teacher, on Easy. Sakura is played alone. The pieces for two kotos (duets.js) have a second part of their own; the teacher plays that one.
 // In Round 2 every stop has one, on the level it is played at there.
 export const TAUGHT = ['kagome', 'tetsudo', 'usagi', 'edo', 'wheel', 'sakura-duo'], taught = (song, level) => level === 'easy' && TAUGHT.includes(song) || stopOf(song, level) >= 0;
@@ -40,6 +40,11 @@ export function onto(n, from, to) {
 // ---- a taste of later ----
 // Before a round, once: some seconds of its showcase. For Round 1 that is after the tutorial, for Round 2 before its first stop. from and to: seconds of the song before feel.js spreads its chords (n.at), each time a whole line.
 export const SHOWCASE = { song: 'sakura-duo', level: 'full', from: 66.7, to: 73.5 }, SPARE = { song: 'sakura', level: 'normal', from: 7.4, to: 14 }, NIGHT = { song: 'kojo', level: 'normal', from: 44.9, to: 52.3 };      // SPARE: while the pieces for two kotos could not be loaded. NIGHT: before the first stop of Round 2, its showcase with the teacher
+// The map unlocks many songs. Use the existing duet preview from central Japan.
+export function japanShowcase() {
+  const song = 'furusato-duo', [from, to] = TUNE[song];
+  return { song, level: 'full', from, to };
+}
 export function excerpt(p, level, from, to, lead = 1) {
   const w = n => n.at ?? n.t, some = list => list.filter(n => w(n) >= from && w(n) <= to).map(n => ({ ...n })), notes = some(p.notes), other = p.second ? some(p.second.notes) : [], t0 = Math.min(...[...notes, ...other].map(n => n.t)) - lead;
   for (const n of [...notes, ...other]) { n.t -= t0; if (n.at != null) n.at -= t0; if (n.next != null) n.next -= t0; if (n.on != null) n.on -= t0; }
@@ -82,5 +87,9 @@ export function lessons({ st, sound, stage, el, say, keep, play, songChart, song
   // The first stop of Round 2, before it is played for the first time: some seconds of how the same song will sound at the end of the round.
   const nightfall = () => st.song === NIGHT.song && st.level === 'easy' && !st.slow && !st.reading && !st.rival && !inRoom() && loud() && !keep.get('game-night', '') && !played(passed(), NIGHT.song);
   function showNight() { st.game = null; st.pos = 0; tease(NIGHT, tr('later.round', { r: 2, title: tr(`song.${NIGHT.song}.title`) }), away => { if (away) return menu(); keep.set('game-night', 'seen'); begin(false); }, sung); }      // who leaves the page meanwhile hears it the next time
-  return { teaches, uncounted, says, takeTurns, secondTime, meet, nightfall, showNight };
+  function previewStage(japan, hint, back) {
+    const clip = japan ? japanShowcase() : NIGHT;
+    tease(clip, tr('song.' + clip.song + '.title') + ' · ' + hint, () => { menu(); back(); }, sung);
+  }
+  return { previewStage, teaches, uncounted, says, takeTurns, secondTime, meet, nightfall, showNight };
 }

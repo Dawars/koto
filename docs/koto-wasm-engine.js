@@ -1,5 +1,5 @@
 // The C engine (engine/koto.c, built into koto-wasm.js) behind the same face as KotoEngine of koto-engine.js, so that pages, the audio thread and the tests can use either.
-// The iPhone app runs the same C natively. test/c-engine.test.mjs plays both engines side by side and checks that they sound the same.
+// test/c-engine.test.mjs plays both engines side by side and checks that they sound the same.
 import { kotoWasm } from './koto-wasm.js';
 import { DEFAULTS, NS, NP, sketchBody, tuningLengths, freqFor } from './koto-model.js';
 
@@ -64,7 +64,7 @@ export class WasmKoto {
   silence() { this.x.koto_silence(this.k); }
   process(outL, outR, n = outL.length) {
     if (n > this.outN) { this.outN = n; this.oL = this.take(4 * n); this.oR = this.take(4 * n); }
-    const q = this.burst; if (q) { if (q !== this.burstOn) { this.burstOn = q; if (q.a.length > (this.bASize ?? 0)) { this.bASize = q.a.length; this.bA = this.take(4 * q.a.length); } if (q.at) { if (q.at !== this.atWas) { if (q.at.length > (this.bAtSize ?? 0)) { this.bAtSize = q.at.length; this.bAt = this.take(4 * q.at.length); } this.i32(this.bAt, q.at.length).set(q.at); this.atWas = q.at; } } this.x.koto_burst(this.k, this.bA, q.K, q.at ? this.bAt : 0); this.bFrom = 0; } }
+    const q = this.burst; if (q) { if (q !== this.burstOn) { this.burstOn = q; if (q.a.length > (this.bASize ?? 0)) { this.bASize = q.a.length; this.bA = this.take(4 * q.a.length); } if (q.at) { if (q.at !== this.atWas) { if (q.at.length > (this.bAtSize ?? 0)) { this.bAtSize = q.at.length; this.bAt = this.take(4 * q.at.length); } this.i32(this.bAt, q.at.length).set(q.at); this.atWas = q.at; this.f32(this.bA, q.a.length).fill(0); /* else resonances that are no longer calculated would show their last movement for ever */ } } this.x.koto_burst(this.k, this.bA, q.K, q.at ? this.bAt : 0); this.bFrom = 0; } }
     else if (this.burstOn) { this.burstOn = null; this.x.koto_burst(this.k, 0, 0, 0); }
     this.x.koto_process(this.k, this.oL, this.oR, n); outL.set(this.f32(this.oL, n)); outR.set(this.f32(this.oR, n));
     if (q) { const m = this.x.koto_burst_n(this.k); if (m > q.n) q.a.set(this.f32(this.bA + 4 * q.n, m - q.n), q.n); q.n = m; }

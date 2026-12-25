@@ -17,4 +17,6 @@ export function decide({ ask = null, fell = '', cannot = '', slow = () => false,
 // Over http some browsers have the node but not the thread it runs on, so ask for both.
 export const threads = g => typeof g.AudioWorkletNode === 'function' && 'audioWorklet' in ((g.BaseAudioContext ?? g.AudioContext)?.prototype ?? {});
 const kept = k => { try { return localStorage.getItem(k) || 'auto'; } catch { return 'auto'; } }; let pace = 0;
-export const way = typeof window === 'undefined' ? decide({}) : decide({ ask, fell: alive.why, cannot: !fits() ? 'no WebAssembly' : !threads(globalThis) ? 'no sound thread' : '', slow: () => (pace ||= stepTime()) > SLOW, graphics: kept('game-graphics'), sound: kept('game-sound') });
+// Asked again when the settings change; way is then filled anew.
+export const choose = () => decide({ ask, fell: alive.why, cannot: !fits() ? 'no WebAssembly' : !threads(globalThis) ? 'no sound thread' : '', slow: () => (pace ||= stepTime()) > SLOW, graphics: kept('game-graphics'), sound: kept('game-sound') });
+export const way = typeof window === 'undefined' ? decide({}) : choose();

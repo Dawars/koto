@@ -1,7 +1,7 @@
 // Live 3D view of the vibrating koto. The audio thread sends bursts of its real movement, body-worker.js sorts them by frequency; here every frequency is slowed down
 // to a speed the eye can follow and made larger, each range by its own amount. Shapes come from body_fem/export_motion.py.
 import { binary } from './binary.js';
-import { WAVE, NS, GEOM, SHAPE, inharmonicity, jiStand, stringY } from './koto-model.js'; import { JI } from './ji.js'; import { giveWay, TOWARDS, DOWN } from './strings.js'; import { ART, IVORY } from './skins.js'; import { jiCurve } from './ji-shape.js'; import { COAT, CLOTH, SEAR, sway } from './lacquer.js'; import { cutBack, ridges, tail, TONES } from './tail.js';
+import { WAVE, NS, GEOM, SHAPE, inharmonicity, jiStand, stringY, STEADY } from './koto-model.js'; import { JI } from './ji.js'; import { giveWay, TOWARDS, DOWN } from './strings.js'; import { ART, IVORY } from './skins.js'; import { jiCurve } from './ji-shape.js'; import { COAT, CLOTH, SEAR, sway } from './lacquer.js'; import { cutBack, ridges, tail, TONES } from './tail.js';
 
 export const RANGES = [[75, 200, '#d03b3b'], [200, 450, '#c98500'], [450, 1000, '#0f9a8a'], [1000, 2200, '#3f7fe8'], [2200, 5001, '#d55181']];   // colours checked for colour blindness, neighbour against neighbour
 // A string lies still in the groove and swings from the edge of its bridge on, on both sides: the first piece of each curve goes from the middle of the bridge to its edge.
@@ -13,6 +13,8 @@ const rgb = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
 export const TOPY = x => 8 * SHAPE.half(x), topZ = SHAPE.top;      // the outside of the wood; TOPY: its width in quarters of a metre
 
+// The range that moves a spot most sets its colour. g: how far range b moves it, 0 to 1. Out: colour, and the root of how strongly it shows.
+const GLOWS = g => `var c = vec3f(); var w = 0.; for (var b = 0u; b < M; b++) { let g = ${g}; let h = g * g * g; let q = h * h; c += COL[b] * q; w += q; } return vec4f(1.25 * c / max(w, 1e-7), 1. - exp(-2.6 * pow(w, .1667) * smoothstep(0., .12, pow(w, .1667))));`, COLS = tints => `const COL = array<vec3f, ${NB}>(${tints.map(c => `vec3f(${rgb(c).map(v => v.toFixed(4)).join()})`).join()});\nconst M = ${NB}u;`;
 const shader = (wood, thick, rigid, tints, under) => `
 struct Tile { mvp: mat4x4f, eye: vec4f, on: array<vec4f, 2>, tint: vec4f, px: vec4f };   // on: which ranges count in this picture; tint: string colour; px: 2/width, 2/height, tile, pixel ratio
 @group(0) @binding(0) var<uniform> t: Tile;
@@ -23,13 +25,12 @@ struct Tile { mvp: mat4x4f, eye: vec4f, on: array<vec4f, 2>, tint: vec4f, px: ve
 @group(0) @binding(5) var<uniform> skin: array<vec4f, 9>;                     // wood colour, cut; grain, shine, picture 0/1, gold dust; where the picture lies: x from, x to, half width, how far from the right end it is cloth, or 0; bridge colour, shine; string colour; colour of the sky in the polish, how polished; colour of the sun or the moon in it; shell instead of gold 0/1; colour of the char, seared 0/1; colour of the tips of the bridges, and from which height on, or 0
 @group(0) @binding(6) var art: texture_2d<f32>;
 @group(0) @binding(7) var smooth_: sampler;
-const COL = array<vec3f, ${NB}>(${tints.map(c => `vec3f(${rgb(c).map(v => v.toFixed(4)).join()})`).join()});
+${COLS(tints)}
 const TONES = array<vec3f, ${TONES.length}>(${TONES.map(c => `vec3f(${c.join()})`).join()});
-const M = ${NB}u;
 fn on(b: u32) -> f32 { return t.on[b / 4u][b % 4u]; }
 fn pts() -> u32 { return arrayLength(&D) / M; }
 fn shift(v: u32) -> vec3f { var d = vec3f(); ${rigid ? '' : 'for (var b = 0u; b < M; b++) { d += D[b * pts() + v].xyz * on(b); } '}return d; }
-fn glow(v: u32) -> vec4f { var c = vec3f(); var w = 0.; for (var b = 0u; b < M; b++) { let g = D[b * pts() + v].w * on(b); let h = g * g * g; let q = h * h; c += COL[b] * q; w += q; } return vec4f(1.25 * c / max(w, 1e-7), 1. - exp(-2.6 * pow(w, .1667) * smoothstep(0., .12, pow(w, .1667)))); }   // the range that moves this spot most sets the colour
+fn glow(v: u32) -> vec4f { ${rigid ? 'return D[v];' : GLOWS('D[b * pts() + v].w * on(b)')} }   // colour, and how strongly it shows; in the game (rigid) the light itself and how strongly, held steady by MOVE
 const STAND = array<vec2f, ${NS}>(${Array.from({ length: NS }, (_, s) => `vec2f(${jiStand(s).map(v => v.toFixed(5))})`).join()});
 fn rock(s: u32, u: f32, w: f32) -> vec3f { let a = shift(N[s].x); let b = shift(N[s].y); let D = STAND[s].x; return mix(b, a, u / D + .5) - vec3f(0., w / D * (a.z - b.z), 0.); }   // a stiff bridge on two moving feet: u across, w up
 fn perch(s: u32) -> vec3f { return rock(s, 0., STAND[s].y); }
@@ -45,7 +46,7 @@ ${rigid ? `// A polished coat mirrors the bridges: the same shape upside down un
 @fragment fn ghost(i: O) -> @location(0) vec4f { let n = normalize(i.n); let l = .45 + .55 * max(dot(n, normalize(vec3f(-.45, .35, -.6))), 0.); return vec4f(pow(i.c * l, vec3f(1. / 2.2)) * .30 * exp(-i.g.x * 26.) * skin[5].w, 0.); }` : ''}
 @vertex fn part(@location(0) x: vec3f, @location(1) m: vec2u) -> O {          // the two end bridges, and what lies on the left end
   var o: O; let s = m.x; let u = f32((m.y >> 3u) & 255u) / 255.; let k = m.y >> 11u; var d: vec3f; if ((m.y & 7u) == 3u) { d = mix(shift(N[s].z), shift(N[min(s + 1u, 12u)].z), u); } else { d = mix(shift(N[s].w), shift(N[min(s + 1u, 12u)].w), u); }
-  o.w = x + d; o.p = t.mvp * vec4f(o.w, 1.); o.c = select(TONES[k], skin[4].xyz * .74, k == 1u); o.g = vec4f(0.); o.r = vec4f(0.); return o; }
+  o.w = x + d; o.p = t.mvp * vec4f(o.w, 1.); o.c = select(TONES[k], skin[4].xyz * .74, k == 1u); o.g = vec4f(0., 0., 0., ${rigid ? 'f32(k == 7u)' : '0.'}); o.r = vec4f(0.); return o; }
 // Paulownia grain. The body is cut from a log whose growth rings are slightly tapering, wavy cylinders round a pith below the koto: the cut itself then draws long arches along the middle and close lines at the sides. Each ring starts with a dark band of wide pores.
 fn rnd(p: vec2f) -> f32 { let q = fract(p * vec2f(.1031, .1130) + .07); let s = q + dot(q, q.yx + 33.33); return fract((s.x + s.y) * s.x); }
 fn soft(p: vec2f) -> f32 { let i = floor(p); let f = p - i; let u = f * f * (3. - 2. * f); return mix(mix(rnd(i), rnd(i + vec2f(1., 0.)), u.x), mix(rnd(i + vec2f(0., 1.)), rnd(i + vec2f(1., 1.)), u.x), u.y); }
@@ -66,7 +67,7 @@ ${rigid ? 'struct Two { @location(0) c: vec4f, @location(1) k: vec2f };      // 
   var raw = mix(select(i.c, skin[8].xyz, round && skin[8].w > 0. && i.r.z > skin[8].w), skin[0].xyz, i.r.w) * figure; if (skin[5].w > 0. && skin[1].w > 0.) { raw = mix(raw, gilt(raw, i.r.xyz, strewn(i.r.xyz), l, skin[6].w), skin[1].w * i.r.w); }
   if (skin[7].w > 0.) { raw = mix(raw, seared(i.r.xyz, skin[0].w, skin[0].xyz, skin[7].xyz, smoothstep(.35, .6, abs(n.z))), i.r.w); figure = mix(figure, .35 + .65 * raw.y / skin[0].y, i.r.w); }      // char throws back less of a glow than the wood around it
   let pic = textureSample(art, smooth_, at) * inside * i.r.w * skin[1].z; let own = raw * (1. - pic.a) + pic.rgb * mix(1., figure, .2);                                  // the colours are light on the wood, so the grain stays visible in them
-  ${rigid ? 'var seen = own * lit + shine; if (skin[5].w > 0.) { seen = own * lit * (1. - bounce(i.r.xyz, n, v, skin[5].w * i.r.w).z) + shine * (1. - i.r.w); } let woven = cloth(i.r.xyz, n, v, sun); let sewn = pic.a * step(i.r.x + 1e-5, skin[2].w); seen = mix(seen, pic.rgb * (woven.x + woven.y) + .04 * woven.y, sewn); return Two(vec4f(pow(seen, vec3f(1. / 2.2)), 1.), vec2f((.16 + .62 * l) * figure / 1.4, 1.) * i.r.w * (1. - .7 * sewn)); }' : 'let a = i.g.w * t.tint.w; let c = own * lit * (1. - .45 * a) + i.g.xyz * a * (.16 + .62 * l) * figure + shine; return vec4f(pow(c, vec3f(1. / 2.2)), 1.); }'}
+  ${rigid ? 'var seen = own * lit + shine; if (skin[5].w > 0.) { seen = own * lit * (1. - bounce(i.r.xyz, n, v, skin[5].w * i.r.w).z) + shine * (1. - i.r.w); } let woven = cloth(i.r.xyz, n, v, sun); let sewn = pic.a * step(i.r.x + 1e-5, skin[2].w); seen = mix(seen, pic.rgb * (woven.x + woven.y) + .04 * woven.y, sewn); return Two(vec4f(pow(seen, vec3f(1. / 2.2)), 1.), vec2f((.16 + .62 * l) * figure / 1.4, 1.) * max(i.r.w * (1. - .7 * sewn), i.g.w)); }' : 'let a = i.g.w * t.tint.w; let c = own * lit * (1. - .45 * a) + i.g.xyz * a * (.16 + .62 * l) * figure + shine; return vec4f(pow(c, vec3f(1. / 2.2)), 1.); }'}
 struct L { @builtin(position) p: vec4f, @location(0) c: vec4f, @location(1) @interpolate(linear) e: f32, @location(2) @interpolate(flat) h: f32 };
 fn place(k: u32, s: u32, side: u32) -> vec4f { let q = S[k]; let end = select(shift(N[s].z), shift(N[s].w), side == 1u); return vec4f(q.xyz + mix(end, perch(s), q.w), 1.); }
 fn ribbon(v: u32, inst: u32, kind: u32, width: f32) -> L {
@@ -104,19 +105,24 @@ fn flash(at: vec2i, hit: f32) -> vec3f { let f = textureLoad(leaf, at, 0); if (f
 @fragment fn copy(@builtin(position) p: vec4f) -> @location(0) vec4f { return textureLoad(base, vec2u(p.xy), 0); }
 struct W { @builtin(position) p: vec4f, @location(0) g: vec4f };
 @vertex fn warm(@location(0) x: vec3f, @builtin(vertex_index) v: u32) -> W { return W(t.mvp * vec4f(x, 1.), glow(v)); }
-@fragment fn shine(i: W) -> @location(0) vec4f { let at = vec2u(i.p.xy); let b = textureLoad(base, at, 0); let k = textureLoad(keen, at, 0).xy; let a = i.g.w * i.g.w * t.tint.w; if (a < .002 || b.w < .01) { return b; }
-  let c = pow(b.xyz / b.w, vec3f(2.2)) * (1. - .45 * a * k.y) + i.g.xyz * a * k.x * 1.4; return vec4f(pow(c, vec3f(1. / 2.2)) * b.w, b.w); }
+@fragment fn shine(i: W) -> @location(0) vec4f { let at = vec2u(i.p.xy); let b = textureLoad(base, at, 0); let k = textureLoad(keen, at, 0).xy; let a = i.g.w * t.tint.w; if (a < .002 || b.w < .01) { return b; }
+  let c = pow(b.xyz / b.w, vec3f(2.2)) * (1. - .45 * a * k.y) + i.g.xyz * t.tint.w * k.x * 1.4; return vec4f(pow(c, vec3f(1. / 2.2)) * b.w, b.w); }
 @fragment fn thread(i: L) -> @location(0) vec4f { let a = clamp(i.h + .5 - abs(i.e), 0., min(1., 2. * i.h)) * textureSampleCompareLevel(deep, nearer, i.p.xy * t.px.xy * .5, i.p.z); return vec4f(i.c.xyz * a, a); }` : ''}${under}`;
-const MOVE = `
+// The light never jumps (steady in glow-light.js, README, "Light that does not flash"). In the game (rigid) D holds for each spot the light on the wood; elsewhere, with each range apart, how far a range moves a spot may only shrink so fast (EASE a second).
+const EASE = .4, MOVE = (rigid, tints) => `
+${COLS(tints)}
+fn glows(g: array<f32, ${NB}>) -> vec4f { var a = g; ${GLOWS('a[b]')} }
+fn steady(have: vec4f, want: vec4f) -> vec4f { let eye = vec3f(${STEADY.eye.join()}) * ${STEADY.shown}; let to = dot(eye, want.xyz); let y = dot(eye, have.xyz); return select(max(want, have * max(0., 1. - R[M].y / max(y, 1e-6))), min(want, have + want * R[M].x / max(to, 1e-6)), want > have); }
 struct One { shape: u32, range: u32, re: f32, im: f32 };
 @group(0) @binding(0) var<storage, read> U: array<u32>;                        // shapes: 720 x points, three signed bytes each
 @group(0) @binding(1) var<storage, read> Q: array<One>;
-@group(0) @binding(2) var<storage, read> R: array<vec4f>;                      // per range: first, last + 1, moving 0/1, 1 / reach
+@group(0) @binding(2) var<storage, read> R: array<vec4f>;                      // per range: first, last + 1, moving 0/1, 1 / reach; then once: how much the light may rise and fall in this picture, and a range of its own
 @group(0) @binding(3) var<storage, read_write> D: array<vec4f>;
 @compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id: vec3u) {
   let n = arrayLength(&D) / ${NB}u; let v = id.x; if (v >= n) { return; }
-  for (var b = 0u; b < ${NB}u; b++) { var r = vec3f(); var q = vec3f(); for (var i = u32(R[b].x); i < u32(R[b].y); i++) { let s = unpack4x8snorm(U[Q[i].shape * n + v]).xyz; r += s * Q[i].re; q += s * Q[i].im; }
-    D[b * n + v] = vec4f(r * R[b].z, sqrt(dot(r, r) + dot(q, q)) * R[b].w); } }`;
+  var g: array<f32, ${NB}>; for (var b = 0u; b < ${NB}u; b++) { var r = vec3f(); var q = vec3f(); for (var i = u32(R[b].x); i < u32(R[b].y); i++) { let s = unpack4x8snorm(U[Q[i].shape * n + v]).xyz; r += s * Q[i].re; q += s * Q[i].im; }
+    g[b] = sqrt(dot(r, r) + dot(q, q)) * R[b].w; ${rigid ? '' : 'D[b * n + v] = vec4f(r * R[b].z, max(g[b], D[b * n + v].w - R[M].z));'} }
+  ${rigid ? 'let l = glows(g); let a = l.w * l.w; D[v] = steady(D[v], vec4f(l.xyz * a, a));' : ''} }`;
 
 const shared = {}, load = (name = 'body-motion') => shared[name] ??= binary(name).then(b => {
   const hl = new Uint32Array(b, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hl))); let o = 4 + hl; const take = (T, n) => { const a = new T(b, o, n); o += a.byteLength; return a; };
@@ -153,7 +159,7 @@ function feet(s, x, D, flat = false) {
   const m = (s === 12 && !flat ? e : .113) - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s) * (loose.tame ? .8 : 1))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
 }
 export const stringAcross = s => -stringY(s);
-// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end. cut: the string that is missing (snap.js), with its bridge; both are hidden inside the wood. tame: on phones all bridges stand on the wood, and closer together, so that the strings fan out only a little. That is not how a koto is, but they fill the height of the screen everywhere (README).
+// README, "Notes to the code"
 export const loose = { gone: new Set(), down: new Set(), cut: null, tame: false };
 const seats = [];
 export function seatOf(s, L) {                                                  // asked many times a picture: the last answer for every string is kept
@@ -186,7 +192,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   // ---- graphics memory ----
   const round = (a, step) => { const o = a.slice(); for (let i = 0; i < a.length; i += step) o[i] = cutBack(a[i], a[i + 1]); return o; };      // the solver's koto has a square left end
   const G = GPUBufferUsage, buf = (data, usage) => { const b = dev.createBuffer({ size: Math.max(16, data.byteLength ?? data), usage: usage | G.COPY_DST }); if (data.byteLength) dev.queue.writeBuffer(b, 0, data); return b; };
-  const KB = NB * K, one = new ArrayBuffer(16 * KB), oneU = new Uint32Array(one), oneF = new Float32Array(one), head = new Float32Array(4 * NB);   // a resonance can move in several ranges at once
+  const KB = NB * K, one = new ArrayBuffer(16 * KB), oneU = new Uint32Array(one), oneF = new Float32Array(one), head = new Float32Array(4 * NB + 4);   // a resonance can move in several ranges at once
   const { UNDER = '', under, tuck, above } = drive ? {} : await import('./body-under.js');
   const bU = buf(B.shape, G.STORAGE), bQ = buf(one, G.STORAGE), bR = buf(head, G.STORAGE), bD = buf(16 * NB * n, G.STORAGE), bX = buf(round(tuck ? tuck(X) : X, 3), G.VERTEX), bI = buf(B.idx, G.INDEX), cord = new Float32Array(TILES * 3 * 2 * NS * PTS * 4), bS = buf(cord, G.STORAGE), link = new Uint32Array(4 * NS), bN = buf(link, G.STORAGE), lit = new Float32Array(4 * 2 * NS), bA = buf(lit, G.STORAGE), STEP = 256, uni = new Float32Array(STEP / 4 * TILES), bT = buf(uni, G.UNIFORM);
   const kinds = [...new Set(JI.kindOf)].map(kind => { const { at, tri, dir } = jiShape(kind), of = Array.from({ length: NS }, (_, s) => s).filter(s => JI.kindOf[s] === kind); return { of, count: tri.length, v: buf(Float32Array.from(at.flatMap(([u, w, back], i) => [back, u, w, dir[i][2], dir[i][0], dir[i][1]])), G.VERTEX), i: buf(Uint32Array.from(tri), G.INDEX) }; }), order = kinds.flatMap(k => k.of), stand = new ArrayBuffer(20 * NS), standF = new Float32Array(stand), standU = new Uint32Array(stand), bZ = buf(stand, G.VERTEX);      // bridges: one shape per kind, one small record per string
@@ -211,7 +217,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   const skin = ({ kind = 0, rgb: c = wood.split(',').map(Number), grain = 1, shine = .04, dust = 0, ji = IVORY, cord: string = cordCol.split(',').map(Number), coat = 0, air = [1, .6, .62], lamp = [1, .8, .6], cloth = 0, over = ART.x, sear = null, shell = 0, tip = null }, art = null) => { if (polished !== coat > 0) { polished = coat > 0; drop(kept); kept = null; }      // the look of the wood, the bridges and the strings, and a canvas for the picture at the right end
     dev.queue.writeBuffer(bK, 0, new Float32Array([...c, kind, grain, shine, art ? 1 : 0, dust, ...over, ART.y, cloth, ...ji, ...string, 0, ...air, coat, ...lamp, shell, ...(sear ?? [0, 0, 0]), sear ? 1 : 0, ...(tip ?? [0, 0, 0, 0])])); if (art && (art.width !== tex.width || art.height !== tex.height)) { tex.destroy(); tex = sheet(art.width, art.height); gDraw = bound(); } if (art) for (let l = 0; l < LEVELS; l++) { const w = art.width >> l, h = art.height >> l, s = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = s.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(art, 0, 0, w, h); dev.queue.copyExternalImageToTexture({ source: s }, { texture: tex, mipLevel: l, premultipliedAlpha: true }, [w, h]); } wake();
   };
-  const res = b => ({ buffer: b }), bound = () => dev.createBindGroup({ layout: lay, entries: [{ binding: 0, resource: { buffer: bT, size: 160 } }, ...[bD, bS, bN, bA].map((b, i) => ({ binding: i + 1, resource: res(b) })), { binding: 5, resource: res(bK) }, { binding: 6, resource: tex.createView() }, { binding: 7, resource: dev.createSampler({ magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear', ...(rigid ? { maxAnisotropy: 4 } : {}) }) }] }), pMove = await dev.createComputePipelineAsync({ layout: 'auto', compute: { module: dev.createShaderModule({ code: MOVE }), entryPoint: 'main' } }), gMove = dev.createBindGroup({ layout: pMove.getBindGroupLayout(0), entries: [bU, bQ, bR, bD].map((b, binding) => ({ binding, resource: res(b) })) }); let gDraw = bound();
+  const res = b => ({ buffer: b }), bound = () => dev.createBindGroup({ layout: lay, entries: [{ binding: 0, resource: { buffer: bT, size: 160 } }, ...[bD, bS, bN, bA].map((b, i) => ({ binding: i + 1, resource: res(b) })), { binding: 5, resource: res(bK) }, { binding: 6, resource: tex.createView() }, { binding: 7, resource: dev.createSampler({ magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear', ...(rigid ? { maxAnisotropy: 4 } : {}) }) }] }), pMove = await dev.createComputePipelineAsync({ layout: 'auto', compute: { module: dev.createShaderModule({ code: MOVE(rigid, tints) }), entryPoint: 'main' } }), gMove = dev.createBindGroup({ layout: pMove.getBindGroupLayout(0), entries: [bU, bQ, bR, bD].map((b, binding) => ({ binding, resource: res(b) })) }); let gDraw = bound();
 
   // ---- bridges and string ends ----
   const Ls = new Float32Array(NS), ends = [], tip = []; const nearest = (x, y) => { if (rigid) return 0; const z = topZ(x, y); let m = 1e9, k = 0; for (let i = 0; i < n; i++) { const d = (X[3 * i] - x) ** 2 + (X[3 * i + 1] - y) ** 2 + (X[3 * i + 2] - z) ** 2; if (d < m) { m = d; k = i; } } return k; };
@@ -243,12 +249,12 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
 
   // ---- one picture ----
   const gains = new Float32Array(NB), inB = (l, h) => RANGES.findIndex(r => f0[l] * (h + 1) < r[1] && f0[l] * (h + 1) >= r[0]); let cordGain = 0, cordGains = new Float32Array(NB);
-  let oneTurn = 0; const oneRange = () => RANGES.findIndex(r => f[st.mode - 1] < r[1]);
+  const slowly = dt => head.set([STEADY.rise * dt, STEADY.fall * dt, EASE * dt], 4 * NB); let oneTurn = 0; const oneRange = () => RANGES.findIndex(r => f[st.mode - 1] < r[1]);
   function oneMode(dt) {                                                        // a single resonance instead of the sound
-    const k = st.mode - 1, b = oneRange(), v = REACH[0] * st.amp; oneTurn = st.move ? (oneTurn + st.speed * dt * TAU * .7) % TAU : 0; for (let i = 0; i < NB; i++) head.set([0, i === b ? 1 : 0, 1, .8 / REACH[0]], 4 * i); oneU[0] = k; oneU[1] = b; oneF[2] = v * Math.cos(oneTurn); oneF[3] = v * Math.sin(oneTurn); dev.queue.writeBuffer(bQ, 0, one, 0, 16); dev.queue.writeBuffer(bR, 0, head);
+    const k = st.mode - 1, b = oneRange(), v = REACH[0] * st.amp; oneTurn = st.move ? (oneTurn + st.speed * dt * TAU * .7) % TAU : 0; for (let i = 0; i < NB; i++) head.set([0, i === b ? 1 : 0, 1, .8 / REACH[0]], 4 * i); oneU[0] = k; oneU[1] = b; slowly(dt); oneF[2] = v * Math.cos(oneTurn); oneF[3] = v * Math.sin(oneTurn); dev.queue.writeBuffer(bQ, 0, one, 0, 16); dev.queue.writeBuffer(bR, 0, head);
   }
   function bodyState(dt) {
-    big.fill(0); for (let i = 0; i < KB; i++) big[Math.floor(i / K)] += amp[i] * amp[i] * (1 - .7 * B.air[i % K]); let widest = 0;
+    slowly(dt); big.fill(0); for (let i = 0; i < KB; i++) big[Math.floor(i / K)] += amp[i] * amp[i] * (1 - .7 * B.air[i % K]); let widest = 0;
     for (let b = 0; b < NB; b++) { big[b] = Math.sqrt(big[b] / 6.6) * 3; peak[b] = Math.max(big[b], 1e-11, peak[b] * Math.exp(-dt / 25)); widest = Math.max(widest, peak[b]); } for (let b = 0; b < NB; b++) gains[b] = st.true ? REACH[0] / widest : REACH[b] / peak[b];   // about three times the average swing counts as the biggest
     const sp = st.move ? st.speed * dt * TAU : 0; let c = 0; for (let b = 0; b < NB; b++) { head[4 * b] = c; for (let k = 0; k < K; k++) { const i = b * K + k; if (now_) turn[i] = (turn[i] + sp * slow(now_.freq[i] || 100)) % TAU; const v = amp[i] * gains[b] * st.amp * B.top[k]; if (v < 2e-5) continue; oneU[4 * c] = k; oneU[4 * c + 1] = b; oneF[4 * c + 2] = v * Math.cos(turn[i]); oneF[4 * c + 3] = v * Math.sin(turn[i]); c++; } head[4 * b + 1] = c; head[4 * b + 2] = st.move ? 1 : 0; head[4 * b + 3] = 1 / REACH[b]; }
     dev.queue.writeBuffer(bQ, 0, one, 0, Math.max(16, 16 * c)); dev.queue.writeBuffer(bR, 0, head); return c;
@@ -295,12 +301,12 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
     const p = enc.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store', clearValue: { r: 0, g: 0, b: 0, a: 0 } }] }); p.setBindGroup(0, gDraw, [0]); p.setBindGroup(1, kept.group); p.setPipeline(is(cCopy)); p.draw(3); if (glowing) { p.setPipeline(is(cGlow)); p.setVertexBuffer(0, bX); p.setIndexBuffer(bI, 'uint32'); p.drawIndexed(B.idx.length); } p.setPipeline(is(cThread)); p.draw(6 * SEG, 2 * NS); p.end();
   }
   // The game's picture. Nothing is sent to the graphics chip while nothing changes.
-  let glowing = false, moving = false, timing = false; const pace = { took: 0, sharp: 0 };
+  let glowing = false, embers = 0, moving = false, timing = false; const pace = { took: 0, sharp: 0 };
   function stillFrame(now) {
-    const gap = now - (last || now), dt = Math.min(.05, gap / 1000); last = now; const c = sound.ctx, heard = c ? c.currentTime - (c.outputLatency || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
+    const gap = now - (last || now), dt = Math.min(.05, gap / 1000); last = now; const c = sound.ctx, heard = c ? c.currentTime - (sound.late || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
     const cam = drive.camera(cv.clientWidth, cv.clientHeight); for (let i = 0; i < 16; i++) if (Math.abs(cam.m[i] - seen[i]) > 1e-6) { dirty = true; break; } size(); if (dirty) idle = 0; else if (work && ++idle > 40) { drop(work); work = null; }
-    const live = loud.some(v => v > 0) || queue.length || !still || big.some((v, b) => v * gains[b] > 1e-4); let pressed = false; if (drive.bend) for (let s = 0; s < NS; s++) { const b = drive.bend(s, bend[s]); if (Math.abs(b - low[s]) > 1e-3) { low[s] = b; pressed = true; } } const sways = swaying(now, gap); if (!dirty && !live && !moving && !sways && !pressed) return false; moving = !!live;
-    ease(dt); lockPhases(dt); const n = bodyState(dt), was = glowing; glowing = n > 0; strings(dt, [0]); if (dirty) seen.set(cam.m);
+    const live = loud.some(v => v > 0) || queue.length || !still || big.some((v, b) => v * gains[b] > 1e-4); let pressed = false; if (drive.bend) for (let s = 0; s < NS; s++) { const b = drive.bend(s, bend[s]); if (Math.abs(b - low[s]) > 1e-3) { low[s] = b; pressed = true; } } const sways = swaying(now, gap); if (!dirty && !live && !moving && !sways && !pressed && !embers) return false; moving = !!live;
+    ease(dt); lockPhases(dt); const n = bodyState(dt), was = glowing; embers = n ? 1 / STEADY.fall : Math.max(0, embers - dt); /* the light goes on fading after the last sound */ glowing = embers > 0; strings(dt, [0]); if (dirty) seen.set(cam.m);
     uni.set(cam.m, 0); uni.set([...cam.e, 1], 16); uni.fill(1, 20, 20 + NB); uni.set([1, .96, .82, glow, 2 / cv.width, 2 / cv.height, 0, cv.width / rectW * Math.max(.3, Math.min(1, rectW / 700))], 28); dev.queue.writeBuffer(bT, 0, uni, 0, 36);
     const enc = dev.createCommandEncoder(); if (glowing || was) { const k = enc.beginComputePass(); k.setPipeline(pMove); k.setBindGroup(0, gMove); k.dispatchWorkgroups(Math.ceil(B.n / 64)); k.end(); }
     const fresh = dirty; if (dirty) keepKoto(enc); if (polished && (dirty || sways)) alight(enc, now, sways); dirty = false; compose(enc); dev.queue.submit([enc.finish()]); if (!timing) { timing = true; const t = performance.now(); dev.queue.onSubmittedWorkDone().then(() => { timing = false; pace.took = performance.now() - t; pace.moving = fresh; }, () => { timing = false; }); } return true;
@@ -311,7 +317,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   }
   let due = 0, shown = '', textAt = 0; const wake = () => { if (drive) dirty = true; else due ||= requestAnimationFrame(frame); };
   function frame(now) {
-    due = 0; if (broken || !cv.clientWidth) return; if (rigid) return stillFrame(now); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; size(); const c = sound.ctx, heard = c ? c.currentTime - (c.outputLatency || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
+    due = 0; if (broken || !cv.clientWidth) return; if (rigid) return stillFrame(now); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; size(); const c = sound.ctx, heard = c ? c.currentTime - (sound.late || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
     const tiles = st.mode ? [0] : st.solo >= 0 ? [st.solo + 1] : st.lay === 'split' ? [0, 1, 2, 3, 4, 5] : [0], cols = tiles.length > 1 ? (rectW > 900 ? 3 : 2) : 1, rows = Math.ceil(tiles.length / cols), w = Math.floor(cv.width / cols), h = Math.floor(cv.height / rows); ease(dt); lockPhases(dt); bodyState(dt); if (st.mode) oneMode(dt); strings(dt, tiles); const cam = drive ? drive.camera(w, h) : camera(w / h);
     tiles.forEach(t => { const o = t * STEP / 4; uni.set(cam.m, o); uni.set([...cam.e, 1], o + 16); uni.fill(0, o + 20, o + 28); if (t) uni[o + 20 + t - 1] = 1; else uni.fill(1, o + 20, o + 20 + NB); uni[o + 25] = st.mode ? Math.cos(oneTurn) : 0; uni[o + 26] = st.lines ? 1 : 0; uni.set([...(t ? rgb(RANGES[t - 1][2]).map(v => v ** .45) : [1, .96, .82]), glow], o + 28); uni.set([2 / w, 2 / h, t, cv.width / rectW * Math.max(.3, Math.min(1, w / cv.width * rectW / 700))], o + 32); }); dev.queue.writeBuffer(bT, 0, uni);
     const enc = dev.createCommandEncoder(), k = enc.beginComputePass(); k.setPipeline(pMove); k.setBindGroup(0, gMove); k.dispatchWorkgroups(Math.ceil(n / 64)); k.end();

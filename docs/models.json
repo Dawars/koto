@@ -227,10 +227,10 @@
    "with": {},
    "files": {
     "engine/koto.c": "2ccb082fe2b5",
-    "engine/koto.h": "4491a20790ba",
+    "engine/koto.h": "fc7e5db63673",
     "engine/ji-data.h": "ad81847d07be"
    },
-   "is": "36ea53dce422"
+   "is": "9757c1de2301"
   },
   "order.json": {
    "with": {
@@ -245,7 +245,7 @@
    "with": {},
    "files": {
     "engine/koto.c": "2ccb082fe2b5",
-    "engine/koto.h": "4491a20790ba",
+    "engine/koto.h": "fc7e5db63673",
     "engine/ji-data.h": "ad81847d07be",
     "engine/bass-data.h": "1664f57838c0"
    },

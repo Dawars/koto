@@ -58,13 +58,14 @@ export function lightKoto(c, notes, out, lengths, said) {
     if (m.type === 'pluck') pluck(m.s, m.vel, m.opt, t); else if (m.type === 'press') { bend[m.s] = Math.min(4, Math.max(-2, m.semis)); glide(m.s, t, m.time ?? .025); } else if (m.type === 'move') { L[m.s] = m.L; glide(m.s, t, .02); }
   }
   // notes of a song wait here and are handed over a little before their time
-  const feed = () => { const now = c.currentTime; while (queue.length && queue[0].at < now + AHEAD) { const m = queue.shift(); run(m, Math.max(now, m.at)); said?.({ played: m.s, left: queue.length }); } if (!queue.length) { clearInterval(timer); timer = 0; } else timer ||= setInterval(feed, 40); };
+  const feed = () => { const now = c.currentTime; while (queue.length && queue[0].at < now + AHEAD) { const m = queue.shift(); run(m, Math.max(now, m.at)); said?.({ played: m.s, by: m.type, left: queue.length }); } if (!queue.length) { clearInterval(timer); timer = 0; } else timer ||= setInterval(feed, 40); };
   const later = (list, t0) => { queue = queue.concat(list.map(n => ({ ...n, at: t0 + n.t }))).sort((a, b) => a.at - b.at); feed(); };
   return {
     post(m) {
       const now = c.currentTime; if (m.type === 'song') { queue = []; later(m.notes, m.at0 ?? now + .1); } else if (m.type === 'add') later(m.notes, Math.max(now, m.at0 ?? 0)); else if (m.type === 'stop') { queue = []; clearInterval(timer); timer = 0; }
       else if (m.type === 'silence') { queue = []; for (const v of all) stop(v, now); live.fill(null); rubbed.fill(null); bend.fill(0); } else if (m.type === 'volume') master.gain.setTargetAtTime(m.value, now, .01); else run(m, now);
     },
+    close() { this.post({ type: 'stop' }); this.post({ type: 'silence' }); setTimeout(() => master.disconnect(), 100); },
     get voices() { return all.size; }, L, bend, master,
   };
 }

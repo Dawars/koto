@@ -2,7 +2,7 @@
 import { jiCurve } from './ji-shape.js';
 export const ART = { W: 378, H: 1024, x: [0, .087], y: .1177 };               // picture in pixels, and where it lies: metres from the right end, half its width across. It covers all the wood from under the end bridge to the edges, and runs on over them down the sides
 export const BOARD = { W: 4096, H: 512, x: [0, 1.84] };      // the same for a picture over the whole koto
-// rgb: the colour; of plain wood, that of the bare wood. sear: the colour of the char on it, which the bridges rub off where they stand (lacquer.js). kind: how the board is cut from the log. grain: how strong the figure is. shine: polish. coat: a polished coat that mirrors the sky (lacquer.js). dust: gold flakes strewn into the lacquer; shell: they are mother-of-pearl. board: the picture over the whole koto (the function in makie.js that draws it).
+// rgb, sear, kind, grain, …: README, "Notes to the code"
 export const WOODS = {
   flat: { name: 'Flat cut', kind: 0, rgb: [.36, .178, .060], sear: [.056, .024, .010], grain: 1, shine: .04, swatch: 'repeating-radial-gradient(ellipse 60% 26% at 10% 50%, #a9703f 0 5px, #7e4c28 6px 7px)' },
   straight: { name: 'Straight grain', kind: 1, rgb: [.365, .184, .068], sear: [.088, .040, .017], grain: .9, shine: .04, swatch: 'repeating-linear-gradient(#bf8a55 0 4px, #98673a 5px 6px)' },
@@ -42,7 +42,7 @@ export const SKINS = { wood: WOODS, ji: BRIDGES, cord: CORDS };      // and art:
 // A bridge too much like the wood, such as black on black lacquer, is lightened until it stands out: tuning needs to see it.
 export const light = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2], apart = (a, b) => (Math.max(light(a), light(b)) + .05) / (Math.min(light(a), light(b)) + .05);
 const clear = (ji, wood) => { let out = ji; for (let k = .02; apart(out, wood) < 2 && k < 1; k += .02) out = ji.map((v, i) => i < 3 ? v + (IVORY[i] - v) * k : v); return out; };
-export const lookOf = c => ({ ...WOODS[c.wood] ?? WOODS.flat, ji: clear((BRIDGES[c.ji] ?? BRIDGES.white).rgb, (WOODS[c.wood] ?? WOODS.flat).rgb), tip: BRIDGES[c.ji]?.tip, cord: (CORDS[c.cord] ?? CORDS.cream).rgb, over: WOODS[c.wood]?.board ? BOARD.x : ART.x, cloth: PICTURES[c.art]?.cloth ? WOODS[c.wood]?.board ? ART.x[1] : 1 : 0 });      // over: where the picture lies. cloth: how far from the right end it is cloth, in metres, or 0
+export const lookOf = (c, dye) => ({ ...dye?.look, ...WOODS[c.wood] ?? WOODS.flat, ji: clear((BRIDGES[c.ji] ?? BRIDGES.white).rgb, (WOODS[c.wood] ?? WOODS.flat).rgb), tip: BRIDGES[c.ji]?.tip, cord: (CORDS[c.cord] ?? CORDS.cream).rgb, over: WOODS[c.wood]?.board ? BOARD.x : ART.x, cloth: PICTURES[c.art]?.cloth ? WOODS[c.wood]?.board ? ART.x[1] : 1 : 0 });      // over: where the picture lies. cloth: how far from the right end it is cloth, in metres, or 0
 export const GOLD = ['#f7dc96', '#d9a441', '#a8701f'], TAU = 2 * Math.PI, { W, H } = ART;
 export const rand = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 export const gold = (c, y0 = 0, y1 = H) => { const g = c.createLinearGradient(0, y0, W, y1); g.addColorStop(0, GOLD[0]); g.addColorStop(.5, GOLD[1]); g.addColorStop(1, GOLD[0]); return g; };
@@ -109,8 +109,8 @@ export function drawArt(id, own, came) {
   return s;
 }
 // The picture for the 3D view: the one on the right end, or with a wood that has a board the whole koto, with that one in its place. null: nothing to show. The flowers are fetched when they are first needed: until then the lacquer is plain, and `came` is called when they are there.
-export function coverOf(choice, own, came) {
-  const end = !choice.art || choice.art === 'none' ? null : drawArt(choice.art, own, came); if (!WOODS[choice.wood]?.board) return end;
+export function coverOf(choice, own, came, dye) {
+  const end = dye ? dye.art(choice.art, own, came) : !choice.art || choice.art === 'none' ? null : drawArt(choice.art, own, came); if (!WOODS[choice.wood]?.board) return end;
   const s = Object.assign(document.createElement('canvas'), { width: BOARD.W, height: BOARD.H }), c = s.getContext('2d'), x = BOARD.W * (1 - ART.x[1] / BOARD.x[1]); flowers(came)?.[WOODS[choice.wood].board](c, BOARD.W, BOARD.H); if (end) { c.clearRect(x, 0, BOARD.W, BOARD.H); c.imageSmoothingQuality = 'high'; c.drawImage(end, x, 0, BOARD.W - x, BOARD.H); } return s;
 }
 // The auto tuner: a bridge under its string that slides to and fro. tile: in colour on wood, for the store; otherwise in the colour of the words beside it.

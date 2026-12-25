@@ -22,6 +22,6 @@ export function shade(c) {
   // where a phrase dies away between louder ones, the background stays below the soft petals right there, too
   const near = t => { const d = petals.filter(q => Math.abs(q[0] - t) < wide).map(q => q[1]); return d.length > 1 ? Math.max(...d) + 1 : Infinity; };
   const under = (n, st, by = UNDER) => { if (n.tech === 'rub') return; const over = of(n, st) - (Math.min(music(n.t), near(n.t)) - by); if (over > 0) n.vel *= amp(-over); };
-  rest.forEach(n => under(n)); second.forEach(n => under(n, c.second.tuning.strings, c.part ? TEACHER : UNDER));
+  rest.forEach(n => under(n)); second.forEach(n => under(n, c.second.tuning.strings, c.part || c.equal ? TEACHER : UNDER));      // equal: a piece for two people, whose second koto is more than an accompaniment
   c.tone = (t, s, st = strings) => Math.max(.12, Math.min(1, FULL * amp(music(t) - WRONG - stringLoud(s, st[s])))); return c;
 }
