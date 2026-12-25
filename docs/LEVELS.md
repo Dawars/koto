@@ -64,6 +64,7 @@ Only share music you may share: your own, or tunes that are old enough to be fre
 | `koto` | Levels on which the koto plays this note by itself, such as `"easynormal"` |
 | `tech` | See below. Left out: a plain pluck |
 | `bare` | Only for a plain pluck: `"left"` or `"right"`, the hand that plucks with a bare finger instead of a pick. It sounds softer and rounder. The player taps it like any other note |
+| `along` | How many centimetres further along the string than usual it is plucked, towards the bridge: 10 is round and soft, 20 dark and hollow (short, high strings need half of that); -4 is close to the end bridge, hard and bright. From -5 to 40, not for a scrape. The player taps the ring like for any other note, and the sound comes by itself |
 
 | `tech` | Meaning | Its own fields |
 |---|---|---|

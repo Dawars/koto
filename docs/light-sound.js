@@ -1,7 +1,13 @@
 // The koto for browsers that are too slow to calculate it live: notes worked out beforehand by the same simulation (tools/make_notes.mjs), played by the browser's own sound player. It takes the same messages as the audio thread (koto-processor.js).
 // What is missing compared with the live koto: strings ringing along with each other, and the touch of the pick changing with strength.
-import { NS, GEOM, PICK, TIP, bridgeLoad, freqFor, tuningLengths } from './koto-model.js'; import { rubSound, flickSound } from './rub-sound.js';
+import { NS, GEOM, PICK, TIP, DEFAULTS, bridgeLoad, freqFor, tuningLengths } from './koto-model.js'; import { rubSound, flickSound } from './rub-sound.js';
 const hz = m => 440 * 2 ** ((m - 69) / 12), AHEAD = .16, EVEN = 1.18, THUMB_TONE = [3, -3, .9];      // EVEN: 1.5 dB, measured against the live koto. THUMB_TONE: plucking without the pick, a low-pass filter (times the pitch; dB) and the loudness, set to match the live koto
+// Plucked further along the string (opt.pluckPos, m from its end) partial k changes by sin(k pi p / L) / sin(k pi P / L), P being the usual place, where the stored notes were plucked. A running mean over the time in which the string's wave runs that way and back does the same, p / P times as strong: what is newer than that time (a delay, taken away) is added up. LEAK: the sum forgets, over a tenth of a second.
+const LEAK = 2;
+export function further(c, p, L, f, to) {
+  const late = p / L / f, n = late * c.sampleRate, keep = Math.exp(-2 * Math.PI * LEAK / c.sampleRate), sum = new IIRFilterNode(c, { feedforward: [p / DEFAULTS.pluckPos * (1 - keep) / (1 - keep ** n)], feedback: [1, -keep] }), delay = new DelayNode(c, { maxDelayTime: .03, delayTime: late }), minus = new GainNode(c, { gain: -(keep ** n) });
+  return { from(v) { v.connect(sum); v.connect(delay).connect(minus).connect(sum); sum.connect(to); }, off() { sum.disconnect(); } };
+}
 const ver = globalThis.VERSION ?? '';      // a new address with every publish, see play.html
 // on hosts that only take text files the sounds are stored as text
 const packed = async n => new Blob((await fetch(`${n}.json${ver}`).then(r => r.json())).map(v => Uint8Array.from(atob(v), q => q.charCodeAt(0)))).arrayBuffer();
@@ -26,7 +32,8 @@ export function lightKoto(c, notes, out, lengths, said) {
   const glide = (s, t, time) => { const v = live[s]; if (v) v.src.playbackRate.setTargetAtTime(pitch(s) * v.up / v.base, Math.max(t, v.t), Math.max(.004, time)); };
   function pluck(s, vel, opt, t) {
     const up = opt?.touch ? Math.round(1 / opt.touch) : 1, f = pitch(s) * up, n = notes.notes.reduce((a, b) => Math.abs(Math.log(hz(b[0]) / f)) < Math.abs(Math.log(hz(a[0]) / f)) ? b : a), base = hz(n[0]); t += Math.max(0, (opt?.contact ?? 4) - 4) / 1000; if (live[s]) stop(live[s], t); if (rubbed[s]) stop(rubbed[s], t);      // a stored note starts when the pick lets go
-    const src = new AudioBufferSourceNode(c, { buffer: notes.buffer, playbackRate: f / base }), gain = new GainNode(c, { gain: EVEN * notes.scale * vel / notes.vel * (up > 1 ? .5 : 1) * (opt?.bare ? THUMB_TONE[2] : 1) }), v = { src, gain, base, up, t }; src.connect(gain); if (opt?.bare) gain.connect(new BiquadFilterNode(c, { type: 'lowpass', frequency: THUMB_TONE[0] * f, Q: THUMB_TONE[1] })).connect(master); else gain.connect(master); src.start(t, n[1] + notes.shift, n[2]); src.onended = () => { all.delete(v); gain.disconnect(); if (live[s] === v) live[s] = null; }; live[s] = v; all.add(v);
+    const pos = opt?.bare ? 0 : Math.min(opt?.pluckPos ?? 0, .46 * L[s]), far = pos > 1.2 * DEFAULTS.pluckPos ? further(c, pos, L[s], pitch(s), master) : null;
+    const src = new AudioBufferSourceNode(c, { buffer: notes.buffer, playbackRate: f / base }), gain = new GainNode(c, { gain: EVEN * notes.scale * vel / notes.vel * (up > 1 ? .5 : 1) * (opt?.bare ? THUMB_TONE[2] : 1) * (pos && !far ? pos / DEFAULTS.pluckPos : 1) }), v = { src, gain, base, up, t }; src.connect(gain); if (far) far.from(gain); else if (opt?.bare) gain.connect(new BiquadFilterNode(c, { type: 'lowpass', frequency: THUMB_TONE[0] * f, Q: THUMB_TONE[1] })).connect(master); else gain.connect(master); src.start(t, n[1] + notes.shift, n[2]); src.onended = () => { all.delete(v); gain.disconnect(); far?.off(); if (live[s] === v) live[s] = null; }; live[s] = v; all.add(v);
   }
   // A bridge falls over: one stored sound for every string, the nearest of three.
   function fall(s, vel, t) {

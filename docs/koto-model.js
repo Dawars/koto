@@ -70,6 +70,8 @@ export const freqFor = (L, semis = 0) => waveSpeed(semis) / (2 * L);
 
 // How hard to pluck at a place (m from the end), so that it is about as loud as at the usual place. Made up: README, "Notes to the code"
 export const evenly = (pos, from = DEFAULTS.pluckPos) => pos ? (from / pos) ** .8 : 1;
+// Where the sound plucks a string (m from its end) when the hand is so many metres further along it than usual, towards the bridge; less than 0: nearer to the end bridge. USUAL: where the rings are drawn, m from the end bridge.
+export const USUAL = .055, placeFor = on => on >= 0 ? DEFAULTS.pluckPos + on : .006 + (USUAL + Math.max(-USUAL, on)) * (DEFAULTS.pluckPos - .006) / USUAL;
 
 // [P] intervals in semitones from string 1; string 1 = D4 is a choice that fits the 47.5 cm bridge position of string 7
 export const TUNINGS = {

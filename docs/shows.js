@@ -25,6 +25,7 @@ export const TOOLS = {
   bars: (...list) => list.flat().join('|'), times: (n, text) => Array(n).fill(text).join('|'), rests: (n, beats) => Array(n).fill(`r ${beats}`).join('|'),      // bars joined, one bar n times, n empty bars
   up: (text, half) => text.replace(/([A-G]#?)(\d)/g, (_, a, o) => { const m = midi(a + o) + half; return ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][m % 12] + (Math.floor(m / 12) - 1); }),      // the same, so many half tones higher
   soft: text => text.replace(/((?:s\d+|[A-G]#?\d)[^\s,|+/_!-]*)(?= )/g, '$1_'), plain: text => text.replace(/_(?= [.\d])/g, ''),      // every note soft; no note soft
+  round: text => text.replace(/(?<!~)\b(s\d+|[A-G]#?\d)(°?[pP]?)(?![\do'])/g, '$1$2o'),      // every note plucked further along the string, but those that say where
 };
 export const LANGS = ['en', 'de', 'es', 'fr', 'hu', 'ja'];
 // In the order of the list in the room: through the year, then the old tales, then the journeys
