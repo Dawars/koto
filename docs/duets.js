@@ -318,6 +318,8 @@ export function partner({ st, sound, loud, touch = false }) {
     const mine = ++call, at = t => (t - from) / c.speed; try { if (!band) { const { createBand } = await import('./band.js'); band ??= createBand(sound, { volume: () => loud() * QUIET, few: touch ? 80 : undefined }); } if (!await band.begin(c.band)) return; } catch (e) { console.warn('the band stays away:', e.message); return; } if (mine !== call) return;
     const now = sound.ctx.currentTime, heard = st.heardTo ?? -9; band.play(c.band, at, at0, n => n.t <= from + .02 || n.t > to || n.t < heard || at0 + at(n.t) < now + .01);
   }
+  // The first koto is made in another way (the settings): the second follows when it next plays.
+  sound.onturn = () => { turn++; if (two) { two.later({ type: 'quit' }); two.node?.disconnect(); two = null; } if (soft && !sound.light && (!touch || sound.node?.app)) { soft.close(); soft = null; } };
   const alone = m => { call++; band?.post(m); };
   sound.later = m => {
     later(m); if (!sound.ctx || sound.silent) return;

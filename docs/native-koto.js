@@ -18,7 +18,7 @@ export function appNode(c, o, q) {
   const room = () => { const b = q.roomBuffer?.(c) ?? smallRoom(c); send({ type: 'room', l: b64(b.getChannelData(0)), r: b64(b.getChannelData(b.numberOfChannels > 1 ? 1 : 0)) }); };
   const tone = () => { const on = q.tone && Math.abs(q.tone[0]) + Math.abs(q.tone[1]) > 0.05; send({ type: 'tone', ir: on ? b64(toneFilter(c, q.tone).getChannelData(0)) : null }); };      // as route() in sound.js
   const wet = () => send({ type: 'wet', value: q.room }), trim = () => send({ type: 'trim', value: q.trim ?? 1 });
-  for (const [k, f] of [['setRoom', wet], ['setRoomShape', room], ['setTrim', trim], ['setTone', tone]]) { const was = q[k]; q[k] = v => { was(v); f(); }; }
+  if (!q.told) for (const [k, f] of [['setRoom', wet], ['setRoomShape', room], ['setTrim', trim], ['setTone', tone]]) { const was = q[k]; q[k] = v => { was(v); f(); }; } q.told = true;      /* once: the koto may be made again (use in sound.js) */
   send({ type: 'open', lengths: [...o.lengths], body: o.body }); room(); wet(); trim(); tone();
   // The second koto of a duet (second-koto.js), also from the app: its messages say who:1, and 'quit' takes it away.
   const second = (lengths, body) => { const tell = m => send({ ...m, who: 1 }); tell({ type: 'second', lengths: [...lengths], body });

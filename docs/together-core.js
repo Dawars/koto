@@ -1,7 +1,7 @@
 // "Together": several people play one song, each on a phone, and a big screen shows all of them (together.html). What the big screen (together.js, with the room in together-room.js) and the phones (together-phone.js) have to agree on is here: who plays what, whose note it is, and one song clock. No drawing, no sound, no network, so node can test it.
 import { SONGS, CREW, LEVELS, FLOORS, chart, opening, freeScales, mostOf } from './game-core.js'; import { feel } from './feel.js'; import { phrases } from './expression.js'; import { shade } from './dynamics.js';
-// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), one from before the points for playing at the same moment would show fewer (4), and one from before playing alone would take somebody else's piece for the open room (5), and one from before the sound check went would wait for its result (9), and a big screen from before the plucks said where along the string they were would drop them (10), and a phone from before the show pieces and London would not know them (11).
-export const SPEAKS = 11;
+// SPEAKS: which version of the messages between phone and big screen this is. One more whenever an older page would misunderstand something: a phone page from before free style would play a song in it (2), one from before `evened` would count other points (3), one from before the points for playing at the same moment would show fewer (4), and one from before playing alone would take somebody else's piece for the open room (5), and one from before the sound check went would wait for its result (9), and a big screen from before the plucks said where along the string they were would drop them (10), and a phone from before the show pieces and London would not know them (11), nor one from before the four songs of originals.js (12).
+export const SPEAKS = 12;
 // The koto somebody has made under "Your koto": { wood, art, ji, cord }, names from skins.js. A picture of their own comes apart from it, in pieces of PIECE characters, all together at most PICTURE.
 export const PIECE = 7000, PICTURE = 400000, skinOf = s => { const k = ['wood', 'art', 'ji', 'cord']; return s && typeof s === 'object' && k.every(k => typeof s[k] === 'string' && /^[a-z]{1,16}$/.test(s[k])) ? Object.fromEntries(k.map(k => [k, s[k]])) : null; };
 export const isPicture = s => typeof s === 'string' && s.length <= PICTURE && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
@@ -34,7 +34,7 @@ function easier(p) {
   for (const n of [...notes].sort((a, b) => written(a) - written(b))) {
     const t = written(n), S = starts.findLast(s => (s.written ?? s.t) <= t + .07), far = S ? (t - (S.written ?? S.t)) / S.beat : 0, at = S?.bar ? far - S.bar * Math.floor(far / S.bar + 1e-3) : far /* from the start of the bar: seven eighths are no whole number of beats */, on = Math.abs(at - Math.round(at)) < .05;
     if (Math.abs(t - chord) < .03) continue; if (on && t - last >= EASY - .01) { last = chord = t; continue; } if (!n.tech || n.tech === 'plain') n.koto = 'easy';
-  } if (p.crew) lively(notes); return notes;
+  } if (p.show) lively(notes); return notes;
 }
 // A show piece (shows.js) is freer: koto 2 may rest from the beat for long. Where Easy would wait more than WAIT seconds it also gets notes off the beat, SPARE seconds from the next one at least; and of two or three notes closer than TIGHT, a chord that is rolled, the koto keeps all but the last on every level (more of them become a slide).
 const WAIT = 4, SPARE = 1.2, TIGHT = .12;

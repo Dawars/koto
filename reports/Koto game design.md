@@ -1224,6 +1224,7 @@ What I learned:
 
 - **The notes matter most.** On a phone the koto covers almost all scenery. There the look is the notes, the buttons and the picture on the koto.
 - **A round crest works as a note.** It is a disc with three swirls, like on old drums and family crests. The number is easy to read. A maple leaf does not work: the number covers it.
+- **Since 25 December 2026 each scene has notes of its own.** The user did not like the crest: a shiny ball beside finely drawn blossoms, and the same one everywhere. Now a note is something from its scene (a lantern in Edo, a fish on the northern sea, a rabbit under the moon; the list is in the README under `scenery.js`). The maple leaf works after all when its points and its stem reach well beyond the number. The plain note is red or pink in every scene. Half of the scenes had a blue one, which was easy to mix up with the light blue of a pull.
 - **Technique colours stay the same in every look:** gold, violet, white and green. In C and D the red notes and the green tremolo could be hard to tell apart for colour-blind players. The zigzag tail helps, but this is not tested.
 
 **Decided:** the cherry blossom look of Sakura stays the normal one. Some songs get their own scene, like the moon night with its lanterns, which the user likes.

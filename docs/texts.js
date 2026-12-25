@@ -5,7 +5,7 @@
 //   harmonic: a high note like a bell.   scrape (散らし爪): the side of a pick flicks along the string.   tremolo: many quick strokes on one string.
 //   push (押): the left hand presses the string down, the note rises.   pull (ヒ): it draws the string towards the bridge, the note sinks.
 //   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the stand under each string, white at first (skins from the store change its colour).
-//   scene: what stands behind the koto. Cherry blossoms usually; the moon night has lanterns that light up in place of a branch that blooms, the castle ruin a vine that grows, the river fireflies that wake up, and all three have round crests for notes.
+//   scene: what stands behind the koto. Cherry blossoms usually; the moon night has lanterns that light up in place of a branch that blooms, the castle ruin a vine that grows, the river fireflies that wake up; each has notes of its own (NOTES in scenery.js).
 //   seal: the red stamp of a scale that the player has found.   petal: one of five things to reach in each song.
 //   from the numbers: no blossoms, only the numbers of the strings in a line, as koto notation has them.
 //   run: blossoms caught in a row. From 10, 20 and 30 in a row each blossom counts twice, three and four times (×2, ×3, ×4), and the wind of petals rises with it.
@@ -735,12 +735,12 @@ export const EN = {
   'done.need@castle': 'Your vine is {pct}% grown. A song counts from half of it.',
   // ---- settings ----
   'set.title': 'Settings',
+  'set.any': 'Any time', 'set.between': 'Between songs',
   'set.language': 'Language',
   'set.ahead': 'Harder versions at once',
   'set.aheadText': 'The songs of Round 1 open on Normal too. A version with a new technique opens once you have played the song that practises it.',
   'set.one': 'Play with one hand',
   'set.oneText': 'Never two blossoms at once. A long press pushes the string\u00a0(押), and the note rises. One press plays a harmonic.',
-  'set.oneLater': 'Counts from the next start.',
   'set.tune': 'Tune by hand before a song',
   'set.tuneText': 'The auto tuner from the store can do it for you.',
   'set.eyes': 'Tune with blossoms',
@@ -778,7 +778,6 @@ export const EN = {
   'set.large': 'Larger text',
   'set.details': 'Show graphics and sound details',
   'set.done': 'Done',
-  'set.reload': 'Save and reload',
   'set.usual': 'Usual settings',
   'set.version': 'Version',
   'set.auto': 'Auto',

@@ -1,0 +1,11 @@
+// The colour of a player on their koto, on the big screen of "Play together" (together.js; nothing else loads this): the cloth at the head and the picture on the right end take it, so everybody finds their koto. The hooks for it are in skins.js (lookOf, coverOf).
+import { ART, PICTURES, drawArt, seen } from './skins.js';
+const { W, H } = ART, rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), between = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+// colour: { main, light, deep } as in together-stages.js. look: what changes of lookOf; tail: the colour of the cloth the strings run over at the left end, linear. art: the picture.
+export const dye = colour => ({ look: { tail: between(rgbOf(colour.deep), rgbOf(colour.main), .75).map(v => (v / 255) ** 2.2) }, art: (id, own, came) => inColour(id, own, colour, came) });
+// The picture in the colours of one player: what is dark in it becomes the deep one, what is light the light one, and where the wood would show through lies cloth in the player's colour. So the pattern stays and can be told at a glance from the next koto. A photo of the player's own keeps its colours and gets a frame.
+function inColour(id, own, { main, light, deep }, came) {
+  const s = drawArt(id, own, came), c = s.getContext('2d', { willReadFrequently: true }), M = rgbOf(main), L = rgbOf(light), D = between(rgbOf(deep), M, .3); if (id === 'own' && own) { c.lineWidth = 60; c.strokeStyle = main; c.strokeRect(0, 0, W, H); c.lineWidth = 5; c.strokeStyle = light; c.strokeRect(33, 33, W - 66, H - 66); return s; }
+  const p = c.getImageData(0, 0, W, H), a = p.data, open = seen(a, W, H) !== null, tone = l => open && l < .4 ? .3 * l : l;      /* open: on wood; there a red leaf would be as dark as the cloth and get lost, so it becomes darker */ for (let i = 0; i < a.length; i += 4) { const o = a[i + 3] / 255, y = tone((.2126 * a[i] + .7152 * a[i + 1] + .0722 * a[i + 2]) / 255) * o + .36 * (1 - o), k = y < .45 ? y / .45 : Math.min(1, (y - .45) / .4); for (let j = 0; j < 3; j++) a[i + j] = y < .45 ? D[j] + (M[j] - D[j]) * k : M[j] + (L[j] - M[j]) * k; a[i + 3] = 255; }
+  c.putImageData(p, 0, 0); if (id === 'none' || id === 'own' || !PICTURES[id]) { c.fillStyle = deep; c.fillRect(0, 0, 46, H); c.fillStyle = light; c.fillRect(44, 0, 4, H); } return s;      // without a picture: plain cloth with a sewn edge
+}

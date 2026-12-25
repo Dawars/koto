@@ -69,7 +69,7 @@ class KotoProcessor extends AudioWorkletProcessor {
   process(_, [[L, R]]) {
     if (this.over) return false; const t0 = this.order || this.report ? Date.now() : 0;
     if (this.wider && this.e.asleep) this.fit();
-    while (this.queue.length && this.queue[0].at <= currentTime) { const n = this.queue.shift(); this.run(n); this.port.postMessage({ played: n.s, left: this.queue.length }); }
+    while (this.queue.length && this.queue[0].at <= currentTime) { const n = this.queue.shift(); this.run(n); this.port.postMessage({ played: n.s, by: n.type, left: this.queue.length }); }
     const r = R ?? L, e = this.e, n = L.length;
     if (this.watch && n === 128) {                                              // 23 times a second: a burst of 8 blocks (21 ms) of the body's movement, then the waves on the strings
       const b = this.tick % 16; if (b === 0 && !(e.asleep && this.still)) { const K = this.keep?.length ?? (this.order ? 720 : e.K), size = e.lookSize(K), a = this.spare?.length === size ? this.spare : new Float32Array(size); this.spare = null; if (e.asleep || e.p.path === 'string') a.fill(0); if (this.keep || this.order) a.fill(0); e.burst = { a, n: 0, K, at: this.places() }; }
