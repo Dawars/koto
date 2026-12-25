@@ -1,4 +1,4 @@
-// How the player's koto looks: the wood, a picture on its right end, the bridges and the strings. Some are bought with petals in the store: those with a price in GOODS (progress.js), the others are free. Everything is drawn here; a player's own picture stays in their browser.
+// How the player's koto looks: wood, picture on the right end, bridges, strings. README, "Notes to the code"
 import { jiCurve } from './ji-shape.js';
 export const ART = { W: 378, H: 1024, x: [0, .087], y: .1177 };               // picture in pixels, and where it lies: metres from the right end, half its width across. It covers all the wood from under the end bridge to the edges, and runs on over them down the sides
 export const BOARD = { W: 4096, H: 512, x: [0, 1.84] };      // the same for a picture over the whole koto
@@ -10,23 +10,29 @@ export const WOODS = {
   lacquer: { name: 'Black lacquer', kind: 0, rgb: [.0065, .0048, .0062], grain: .35, shine: .17, coat: 1, swatch: 'linear-gradient(160deg, #57505a 0 8%, #17131a 30% 100%)' },
   red: { name: 'Red lacquer', kind: 0, rgb: [.27, .014, .010], grain: .3, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #e58a78 0 8%, #9c2a20 30% 100%)' },
   indigo: { name: 'Indigo lacquer', kind: 0, rgb: [.014, .034, .115], grain: .35, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #7f93c4 0 8%, #1f3566 30% 100%)' },
-  green: { name: 'Green lacquer', kind: 0, rgb: [.017, .051, .028], grain: .3, shine: .18, coat: 1, swatch: 'linear-gradient(160deg, #8fb39c 0 8%, #23402f 30% 100%)' },      // 青漆: the old lacquer called "blue", made of yellow and indigo
+  green: { name: 'Green lacquer', kind: 0, rgb: [.017, .051, .028], grain: .3, shine: .18, coat: 1, swatch: 'linear-gradient(160deg, #8fb39c 0 8%, #23402f 30% 100%)' },
   gold: { name: 'Gold dust', kind: 0, rgb: [.011, .0058, .0045], grain: .25, shine: .20, coat: 1, dust: 1, swatch: 'radial-gradient(circle at 30% 30%, #f7dc96 0 1px, transparent 1.6px) 0 0/9px 11px, radial-gradient(circle at 70% 60%, #d9a441 0 1.2px, transparent 1.8px) 3px 4px/13px 9px, #1d1412' },
   musashino: { name: 'Musashino flowers', kind: 0, rgb: [.0085, .0052, .0046], grain: .25, shine: .18, coat: 1, dust: .3, board: 'paint', swatch: '#1d1412' },
-  amber: { name: 'Amber lacquer', kind: 0, rgb: [.098, .021, .0085], grain: .95, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #d9a078 0 8%, #6b2f1a 30% 100%)' },      // 溜塗: clear brown lacquer over red, through which the grain is seen
-  shell: { name: 'Mother-of-pearl', kind: 0, rgb: [.0062, .0072, .0098], grain: .25, shine: .20, coat: 1, dust: 1, shell: 1, swatch: 'radial-gradient(circle at 30% 30%, #9fe6d4 0 1.1px, transparent 1.7px) 0 0/9px 11px, radial-gradient(circle at 70% 60%, #e6a8cf 0 1.2px, transparent 1.8px) 3px 4px/13px 9px, radial-gradient(circle at 50% 50%, #9db8f2 0 1px, transparent 1.6px) 5px 2px/11px 13px, #10141c' },      // 微塵貝: crushed shell strewn into black lacquer
+  amber: { name: 'Amber lacquer', kind: 0, rgb: [.098, .021, .0085], grain: .95, shine: .20, coat: 1, swatch: 'linear-gradient(160deg, #d9a078 0 8%, #6b2f1a 30% 100%)' },
+  shell: { name: 'Mother-of-pearl', kind: 0, rgb: [.0062, .0072, .0098], grain: .25, shine: .20, coat: 1, dust: 1, shell: 1, swatch: 'radial-gradient(circle at 30% 30%, #9fe6d4 0 1.1px, transparent 1.7px) 0 0/9px 11px, radial-gradient(circle at 70% 60%, #e6a8cf 0 1.2px, transparent 1.8px) 3px 4px/13px 9px, radial-gradient(circle at 50% 50%, #9db8f2 0 1px, transparent 1.6px) 5px 2px/11px 13px, #10141c' },
   stream: { name: 'Golden stream', kind: 0, rgb: [.0085, .0058, .0048], grain: .25, shine: .18, coat: 1, dust: .12, board: 'stream', swatch: '#1d1412' },
+  matyo: { name: 'Matyó roses', kind: 0, rgb: [.0062, .0046, .0058], grain: .25, shine: .18, coat: 1, board: 'matyo', swatch: '#17131a' },
+  rauten: { name: 'Blue lozenges', kind: 0, rgb: [.0075, .017, .052], grain: .25, shine: .18, coat: 1, board: 'rauten', swatch: '#16264f' },
+  thames: { name: 'London by night', kind: 0, rgb: [.0062, .0080, .0165], grain: .25, shine: .18, coat: 1, board: 'thames', swatch: '#10172a' },
 };
-// The bridges (ji): colour and shine; tip: the colour of the top, and from which height on, in metres. Strings: their colour on the screen, always a light one, because the strings have to stand out on every wood.
+// The bridges (ji): colour and shine; tip: the colour of the top, and from which height on, in metres. Strings are always light
 export const IVORY = [.86, .82, .73, .14];
 export const BRIDGES = {
   white: { name: 'White', rgb: IVORY, swatch: '#f1ebda' },
   black: { name: 'Black', rgb: [.040, .034, .042, .55], swatch: '#3a343c' },
   red: { name: 'Red', rgb: [.46, .040, .026, .40], swatch: '#b5382c' },
   gold: { name: 'Gold', rgb: [.74, .46, .13, .55], swatch: '#dcae58' },
-  wood: { name: 'Rosewood', rgb: [.115, .034, .021, .30], tip: [.86, .82, .73, .0438], swatch: '#5a2f24' },      // as on the kotos of old: dark hardwood, and only the tip under the string is ivory
+  wood: { name: 'Rosewood', rgb: [.115, .034, .021, .30], tip: [.86, .82, .73, .0438], swatch: '#5a2f24' },
   jade: { name: 'Jade', rgb: [.33, .56, .40, .45], swatch: '#9cc4a8' },
   cherry: { name: 'Cherry pink', rgb: [.80, .42, .46, .30], swatch: '#e8b0b6' },
+  eosin: { name: 'Eosin green', rgb: [.20, .42, .12, .60], swatch: '#7caa5e' },
+  bavaria: { name: 'Bavarian blue', rgb: [.12, .36, .74, .40], swatch: '#5f9fdc' },
+  silver: { name: 'Silver', rgb: [.60, .63, .68, .60], swatch: '#ccd0d8' },
 };
 export const CORDS = {
   cream: { name: 'Cream', rgb: [.93, .87, .72] },
@@ -35,6 +41,8 @@ export const CORDS = {
   sky: { name: 'Sky blue', rgb: [.70, .89, 1] },
   wisteria: { name: 'Wisteria', rgb: [.87, .82, 1] },
   leaf: { name: 'Young leaf', rgb: [.82, .95, .70] },
+  apricot: { name: 'Apricot', rgb: [1, .82, .62] },
+  silver: { name: 'Silver', rgb: [.84, .90, .97] },
 };
 export const FREE_SKIN = { wood: 'flat', art: 'blossom', ji: 'white', cord: 'cream' };      // the koto of somebody who has never changed theirs
 export const SKINS = { wood: WOODS, ji: BRIDGES, cord: CORDS };      // and art: PICTURES, below
@@ -51,7 +59,7 @@ function blossom(c, x, y, r, a, petal, heart) {
   c.save(); c.translate(x, y); c.rotate(a); for (let k = 0; k < 5; k++) { c.rotate(TAU / 5); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-r * .78, -r * .42, -r * .5, -r * 1.06, -r * .1, -r); c.lineTo(0, -r * .84); c.lineTo(r * .1, -r); c.bezierCurveTo(r * .5, -r * 1.06, r * .78, -r * .42, 0, 0); c.fillStyle = petal; c.fill(); c.strokeStyle = heart; c.lineWidth = Math.max(1, r * .035); c.stroke(); }
   for (let k = 0; k < 10; k++) { c.rotate(TAU / 10); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -r * .42); c.stroke(); c.beginPath(); c.arc(0, -r * .44, r * .05, 0, TAU); c.fillStyle = heart; c.fill(); } c.restore();
 }
-// The pictures for the right end. Only the blossoms, the usual ones, are drawn in this file; the others are in pictures.js, which is loaded when one of them is first worn or shown. cloth: a woven cover (cloth in lacquer.js draws the threads).
+// The pictures for the right end; pictures.js draws all but the blossoms. cloth: a woven cover (lacquer.js)
 export const PICTURES = {
   none: { name: 'Plain wood' },
   blossom: { name: 'Blossoms', draw(c) {
@@ -79,12 +87,18 @@ export const PICTURES = {
   dolls: { name: 'Paper dolls' },
   carps: { name: 'Carp streamers' },
   hanabi: { name: 'Fireworks' },
+  tulips: { name: 'Tulip chest' },
+  herzl: { name: 'Gingerbread heart' },
+  brolly: { name: 'One red umbrella' },
   hemp: { name: 'Hemp leaf cloth', cloth: true },
   arrows: { name: 'Arrow feather cloth', cloth: true },
   brocade: { name: 'Gold brocade', cloth: true },
   bridges: { name: 'Bridges on a stream', cloth: true },
   stripes: { name: 'Edo stripes', cloth: true },
   scrolls: { name: 'Vine scrolls', cloth: true },
+  kekfesto: { name: 'Blue-dyed cloth', cloth: true },
+  loden: { name: 'Loden and edelweiss', cloth: true },
+  pearly: { name: 'Pearly buttons', cloth: true },
   own: { name: 'Your picture' },
 };
 SKINS.art = PICTURES;
@@ -108,7 +122,7 @@ export function drawArt(id, own, came) {
   }
   return s;
 }
-// The picture for the 3D view: the one on the right end, or with a wood that has a board the whole koto, with that one in its place. null: nothing to show. The flowers are fetched when they are first needed: until then the lacquer is plain, and `came` is called when they are there.
+// The picture for the 3D view: the right end, or with a `board` the whole koto. null: nothing to show
 export function coverOf(choice, own, came, dye) {
   const end = dye ? dye.art(choice.art, own, came) : !choice.art || choice.art === 'none' ? null : drawArt(choice.art, own, came); if (!WOODS[choice.wood]?.board) return end;
   const s = Object.assign(document.createElement('canvas'), { width: BOARD.W, height: BOARD.H }), c = s.getContext('2d'), x = BOARD.W * (1 - ART.x[1] / BOARD.x[1]); flowers(came)?.[WOODS[choice.wood].board](c, BOARD.W, BOARD.H); if (end) { c.clearRect(x, 0, BOARD.W, BOARD.H); c.imageSmoothingQuality = 'high'; c.drawImage(end, x, 0, BOARD.W - x, BOARD.H); } return s;
@@ -119,7 +133,7 @@ export function tunerIcon(tile) {
   const all = line(tile ? 'M-4 4.2H29' : 'M1.5 4.2H22.5', tile ? 1.1 : 1.5, cord) + `<path fill="${ji}" d="M10.7 5h2.6l.5 2.1c.5 2.4 2 5.2 4.5 8.4h-3.8c-.5-2-1.3-3.1-2.5-3.1s-2 1.1-2.5 3.1H5.7c2.5-3.2 4-6 4.5-8.4z"/>` + line('M4.6 20.3H19.4M7.4 17.5 4.6 20.3l2.8 2.8M16.6 17.5 19.4 20.3l-2.8 2.8', 2.1, way);
   return `<svg class="tunes" viewBox="0 0 24 24" aria-hidden="true">${tile ? `<path fill="#85552f" d="M0 0h24v24H0z"/><g transform="translate(2.4 1.3) scale(.8)">${all}</g>` : all}</svg>`;
 }
-// A small picture of a skin for its button: the picture itself, a bridge, three strings on wood, or a piece of the wood.
+// A small picture of a skin for its button
 export function swatch(name, id) {
   if (name === 'art' && apiece(id)) { const s = drawArt(id, null, () => s.getContext('2d').drawImage(drawArt(id), 0, 0)); return s; } if (WOODS[id]?.board && name === 'wood') { const s = Object.assign(document.createElement('canvas'), { width: 124, height: 124 }), c = s.getContext('2d'), fill = () => { c.fillStyle = WOODS[id].swatch; c.fillRect(0, 0, 124, 124); if (got.makie) { const k = 124 / 452; c.setTransform(k, 0, 0, k, -BOARD.W * .565 * k, -60 * k); got.makie[WOODS[id].board](c, BOARD.W, BOARD.H); c.setTransform(1, 0, 0, 1, 0, 0); } }; flowers(fill); fill(); return s; } if (name !== 'ji') { const e = document.createElement('i'); if (name === 'wood') e.style.background = WOODS[id].swatch; else if (name === 'cord') { const col = `rgb(${CORDS[id].rgb.map(v => Math.round(255 * v)).join()})`; e.style.background = `linear-gradient(transparent 14px, ${col} 14px 17px, transparent 17px 29px, ${col} 29px 32px, transparent 32px 44px, ${col} 44px 47px, transparent 47px), #6d4122`; } else if (id === 'own') e.textContent = '+'; return e; }
   const s = Object.assign(document.createElement('canvas'), { width: 124, height: 124 }), c = s.getContext('2d'); c.fillStyle = '#85552f'; c.fillRect(0, 0, 124, 124); c.beginPath(); jiCurve('normal', 5).forEach(([u, w], i) => c[i ? 'lineTo' : 'moveTo'](62 + u * 1750, 112 - w * 1750)); c.closePath(); c.fillStyle = BRIDGES[id].swatch; c.fill(); if (BRIDGES[id].tip) { c.save(); c.clip(); c.fillStyle = BRIDGES.white.swatch; c.fillRect(0, 0, 124, 112 - BRIDGES[id].tip[3] * 1750); c.restore(); } c.strokeStyle = '#00000055'; c.lineWidth = 2; c.stroke(); return s;

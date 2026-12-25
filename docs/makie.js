@@ -2,6 +2,7 @@
 // The idea comes from a koto named Musashino (武蔵野) in the National Museum of Japanese History (H 46 117); every flower here is drawn anew, none is traced.
 // Loaded only when the skin is worn or shown (coverOf and swatch in skins.js).
 // The picture is seen as the player sees the koto: right is the end they sit at, down is the side nearest to them. The metal is kept darker than the strings, and few flowers stand where the notes are caught, left of the end bridge, so that the strings and the coming blossoms stand out.
+export { matyo, rauten, thames } from './cities.js';
 const TAU = 2 * Math.PI, rand = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 const GOLD = '#98692b', PALE = '#b18e50', DEEP = '#66431b', SILVER = '#8b877c', RUST = '#7d3d22', INK = '#140d0b';
 export const END = .087 / 1.84;      // the part beyond the end bridge has a panel of its own
