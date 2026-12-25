@@ -45,11 +45,12 @@ class KotoProcessor extends AudioWorkletProcessor {
       else if (m.type === 'stop') this.queue = []; else if (m.type === 'quit') { this.over = true; this.hall?.leave(this); } else if (m.type === 'report') { this.report = m.on; this.busy = this.blocks = 0; }
       else this.run(m);
     };
+    this.port.postMessage({ ready: true });      // the long part is over: sound.js lets the sound stand still until here
   }
-  // Play a throwaway koto silently, so the browser has compiled the hot loops before the first real note.
+  // Play a throwaway koto silently, so the browser has compiled the hot loops before the first real note. A slow phone stops early: it took 3 s there, and without a compiler (GrapheneOS) it is for nothing.
   warmUp() {
-    const e = new KotoEngine(sampleRate), L = new Float32Array(128), R = new Float32Array(128);
-    for (let i = 0; i < 360; i++) {
+    const e = new KotoEngine(sampleRate), L = new Float32Array(128), R = new Float32Array(128), t0 = Date.now();
+    for (let i = 0; i < 360 && Date.now() - t0 < 150; i++) {
       if (i % 12 === 0) e.pluck(i / 12 % 13, 0.8); if (i === 60) e.fall(3); if (i === 100) e.stand(3);
       if (i % 10 === 0) { e.press(i % 13, i % 3); e.moveBridge(i % 13, 0.4 + (i % 7) * 0.05); }
       if (i % 120 === 0) e.set({ path: ['string', 'one', 'two'][i / 120] });
