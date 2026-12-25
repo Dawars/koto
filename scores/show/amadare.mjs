@@ -28,7 +28,7 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
   const FROM_D = under('D5 n:A4 . C5 n:G4 . A4 n:F4 | . D5 n:G4 . C5 n:A4 G4 n:F4'), FROM_C = under('C5 n:G4 . A4 n:F4 . G4 n:D4 | . C5 n:F4 . A4 n:G4 F4 n:D4'), FROM_A = under('A4 n:F4 . G4 n:D4 . F4 n:C4 | . A4 n:D4 . G4 n:F4 D4 n:C4'), LOW = on('C4p n:G3p . A3p n:F3p . G3p n:D3p | . C4p n:F3p . A3p n:G3p F3p .');
 
   const p = piece({
-    id: 'amadare', title: 'Amadare', scene: 'rain', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 8], players: [flute(1)],
+    id: 'amadare', title: 'Amadare', scene: 'rain', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 8], players: [flute(.62)],
     sections: [
       // Three single drops, left, right, left; the other koto has the ring, the same string a moment later as a harmonic. Then the count, drop by drop from koto to koto
       { name: 'eaves', bpm: 96, mark: 'mp', lead: '1/2 1 12 12', one: bars('D5 3.5,r .5', 'r .5,n:C5°_ 1.5,A4w 2', on(HI)),

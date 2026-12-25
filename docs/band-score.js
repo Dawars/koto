@@ -44,10 +44,10 @@ export const TILL = { breath: .05, early: .045 };      // s: a breath ends this 
 export function events(kind, notes, at, who = 0, soonest = .02) {
   const out = [], N = [...notes].sort((a, b) => a.t - b.t), put = (t, m) => out.push({ who, t: Math.max(soonest, t), ...m });
   if (kind === 'shakuhachi') N.forEach((n, i) => {
-    const next = N[i + 1], tied = ['tap', 'slur', 'slide'].includes(n.start), goes = next && ['tap', 'slur', 'slide'].includes(next.start), a = at(n.t), end = at(n.t + n.len), long = end - a;
-    put(a - (tied ? (n.start === 'slide' ? .06 : .008) : { tongue: .015, burst: .02, soft: .09 }[n.start] ?? TILL.early), { type: 'blow', pitch: n.p, vel: n.v, opt: { start: n.start === 'slide' ? 'slur' : n.start, time: n.start === 'slide' ? Math.min(.22, .35 * long) : .012, ...(n.from ? { from: n.from, scoop: Math.min(.16, .4 * long) } : {}) } });
+    const next = N[i + 1], tied = ['tap', 'slur', 'slide'].includes(n.start), goes = next && ['tap', 'slur', 'slide'].includes(next.start), a = at(n.t), end = at(n.t + n.len), long = end - a, early = q => ({ tongue: .015, burst: .02, soft: .09 })[q.start] ?? TILL.early;
+    put(a - (tied ? (n.start === 'slide' ? .06 : .008) : early(n)), { type: 'blow', pitch: n.p, vel: n.v, opt: { start: n.start === 'slide' ? 'slur' : n.start, time: n.start === 'slide' ? Math.min(.22, .35 * long) : .012, ...(n.from ? { from: n.from, scoop: Math.min(.16, .4 * long) } : {}) } });
     if (n.sway && long > .7) put(a + Math.min(.45, .35 * long), { type: 'shake', opt: { depth: .16, rate: 4.8, grow: Math.min(.6, long * .3) } }); if (n.swell) put(a + .25 * long, { type: 'swell', vel: Math.min(1, n.v * n.swell), time: .7 * long });
-    if (!goes) put(end - Math.min(TILL.breath + .04, .3 * long), { type: 'breathe', time: long > 1.2 ? .16 : .07 });
+    if (!goes) put(Math.min(end - Math.min(TILL.breath + .04, .3 * long), next ? at(next.t) - early(next) - .02 : Infinity), { type: 'breathe', time: long > 1.2 ? .16 : .07 });      // always before the next breath begins, or it would stop that one
   });
   if (kind === 'koto') N.forEach(n => { for (const { t, ...m } of noteEvents(n, at, soonest)) put(t, m); });      // another koto: as the second one of a duet
   if (kind === 'bass') N.forEach(n => {      // the moment the string is let go falls on the beat, not the loudest one, as measured on players

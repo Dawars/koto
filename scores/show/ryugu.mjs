@@ -84,7 +84,7 @@ export default function ({ piece, bend, strings, bars, up, flute, bass }) {
     bass: bars('F2 1.5,C3 1.5', 'F2p 1.5,A2p 1.5', step('A#2', 'F2'), step('C3', 'C2'), 'F2+C3p! 3', 'C2p! 3', 'F2p! 3') };
   const part = (name, mark, p) => ({ name, bpm: 84, ...(mark ? { mark } : {}), lead: p.lead, one: p.one, two: p.two, band: [p.flute, p.bass] });
   return bend(piece({
-    id: 'ryugu', title: 'Ryūgū', scene: 'ryugu', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 3, taste: [1, 0, 11.9], rough: 2, players: [flute(.85), bass(.115, TURTLE)],
+    id: 'ryugu', title: 'Ryūgū', scene: 'ryugu', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 3, taste: [1, 0, 11.9], rough: 2, players: [flute(.57), bass(.1, TURTLE)],
     sections: [part('down', 'mp', down), part('gate', '', gate), part('lamps', 'mf', lamps), part('eight arms', '', arms), part('three years', 'mp', years), part('box', 'mp', box), part('old', 'p', old), part('sea', 'mf', sea), part('sand', 'mf', sand)],
   }), { down: [[0, 78], [12, 82]], lamps: [[0, 82], [12, 84]], 'eight arms': [[0, 84], [18, 84], [24, 81]], 'three years': [[0, 79], [12, 68]], box: [[0, 66], [6, 63]], old: [[0, 64], [12, 66], [21, 74]], sea: [[0, 77], [9, 83], [18, 83], [24, 81]], sand: [[0, 79], [3, 76], [6, 72], [9, 66], [12, 59], [18, 52]] },
   [['eight arms', 18], ['three years', 3], ['three years', 11.5, 'p'], ['old', 18], ['sea', 6], ['sea', 12, 'f'], ['sea', 18], ['sand', 13], ['sand', 18, 'mp']]);

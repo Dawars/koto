@@ -20,7 +20,7 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
   // In "across", "river" and "parting" every eighth is struck, always by one koto only: whoever has no tune plays in the holes of the other. Koto 2 murmurs low under the questions, koto 1 twinkles in harmonics over the answers.
   const CLAP = (a, b, c) => [1, 1, 1.5, 1, 1.5].map(d => `${a}p-+n:${b}p_+f:${c}p_ ${d}`).join(',');      // the crowd claps the rhythm of the hook, with bare fingers
   return bend(piece({
-    id: 'hoshiai', title: 'Hoshiai', scene: 'stars', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 6, taste: [4, 0, 17.9], players: [flute(.8, { lowest: 64 })],
+    id: 'hoshiai', title: 'Hoshiai', scene: 'stars', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 6, taste: [4, 0, 17.9], players: [flute(.58, { lowest: 64 })],
     sections: [
       { name: 'dusk', bpm: 156, mark: 'mp', lead: '1 1',      // four low steps in a bar, and only the end of the hook, the call
         one: 'r .5,D5 1,B4!+n:G3 1.5,r 3|r .5,G5 1,E5+n:A3 1.5,r 3',

@@ -36,7 +36,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
   const GARDON = (a, b, c, d) => `${a} 1.5,${b}x_ .25,r 1.25,${c} 1.5,${d}x_ .25,r 1.25`, DEEP3 = (a, b = a) => `${a} 3,${b}x_ .25,r 2.75`;
 
   const p = piece({
-    id: 'lanchid', title: 'Lánchíd', scene: 'budapest', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [4, 0, 15.9], players: [flute(.72), sangen(1.15), bass(.08, DEEP)],
+    id: 'lanchid', title: 'Lánchíd', scene: 'budapest', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [4, 0, 15.9], players: [flute(.54), sangen(1.15), bass(.08, DEEP)],
     rough: 6,      // where the two songs cross: passing notes, a second or a seventh apart
     sections: [
       // Dusk. The bell of the tram, the river; koto 1 hums Erdő, erdő, half as fast as it will be danced, and from the other bank koto 2 calls its first two notes back, F D
