@@ -36,7 +36,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
   const GARDON = (a, b, c, d) => `${a} 1.5,${b}x_ .25,r 1.25,${c} 1.5,${d}x_ .25,r 1.25`, DEEP3 = (a, b = a) => `${a} 3,${b}x_ .25,r 2.75`;
 
   const p = piece({
-    id: 'lanchid', title: 'Lánchíd', scene: 'budapest', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [4, 0, 15.9], players: [flute(.5), sangen(.95), bass(.08, DEEP)],
+    id: 'lanchid', title: 'Lánchíd', scene: 'budapest', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [4, 0, 15.9], players: [flute(.5), sangen(1.15), bass(.08, DEEP)],
     rough: 6,      // where the two songs cross: passing notes, a second or a seventh apart
     sections: [
       // Dusk. The bell of the tram, the river; koto 1 hums Erdő, erdő, half as fast as it will be danced, and from the other bank koto 2 calls its first two notes back, F D
@@ -68,7 +68,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
           bars(rests(8, 4), 'n:D4_ 1,f:D4_ 1,r 1,f:F4_ 1', 'r 4', 'n:F4_ 1,f:D4_ 1,r 2', 'r 4', 'n:D4_ 1,f:F4_ 1,n:C4_ 1,f:D4_ 1', 'n:C4_ 2,n:G4_ 2', 'n:F4_ 2,n:A4_ 2', 'n:D4_ 2.5,n:D5°! 1.5')],
         two: [bars('D3- 1,A3/D4/F4- 3', 'D3- 1,G3/D4/F4- 2,F4 .5,n:D4 .5', 'F3- 1,A3/C4/F4- 3', 'D3- 1,A3/D4/F4- 1,F4 .5,n:D4 .5,F4 .5,n:G4 .5', `${THERE},A3 .5,n:C4 .5`, Z_LOW, X_LOW, Z_LOW, X_LOW.replace('D3 1,r 1', 'D3 .5,n:A4°! 1.5')), bars(rests(8, 4), 'f:F3_ 1,f:F3_ 1,r 1,f:F3_ 1', 'r 2,f:C4_ 2', 'f:C4_ 1,f:D4_ 1,f:F4_ 1,f:C4_ 1', 'f:A3_ 2,f:A3_ 2', 'f:F3_ 1,f:F3_ 1,f:F3_ 1,f:A3_ 1', 'f:G3_ 2,f:C4_ 2', 'f:C4_ 1,f:C4_ 1,r 2', 'f:D4_ 2,r 2')],
         band: [bars(rests(4, 4), 'D5^_w 4', '=D5> 2,r 2', 'C5^_w 4', 'r 4', 'D5^_w 4', '=D5> 2,r 2', 'C5^_ 2,-A4_ 2', '-D5_> 3,r 1', 'A4^_ 1,-D5_ 1,-F5_ 1,-A5_ 1', '-G5_ .5,-F5_ 2,-D5_ 1.5', '-C5_ 3,-D5_ 1', '=D5 .5,-A4_w> 3,r .5'),
-          bars(light('D4', 'D4'), light('D4', 'D4'), light('A3', 'G3'), light('D4', 'D4'), light('D4', 'D4'), light('D4', 'G3'), light('A3', 'D4'), after('D4_u', 'D4_u', 'A3u', 'G3'),
+          bars(light('D4', 'D4'), light('D4', 'D4'), light('A3', 'G3'), light('D4', 'D4'), after('D4_u', 'D4_u', 'A3_u', 'D4_u'), after('D4_u', 'D4_u', 'G3_u', 'G3_u'), after('A3_u', 'A3_u', 'A3_u', 'D4_u'), after('D4_u', 'D4_u', 'A3u', 'G3'),
             after('A3', 'D4', 'A3', 'D4'), after('D4', 'D4', 'D4', 'G3'), after('D4', 'D4', 'A3', 'G3'), `${after('D4', 'D4', 'A3')},A3x! .5,A3x! .5`, after('A3', 'D4', 'A3', 'D4'), after('A3', 'C4', 'D4', 'G3'), after('D4', 'C4', 'A3', 'D4'), `${after('A3+D4', 'A3+D4')},D3+A3! 1,${claps}`),
           bars('D2_ 2,A2_ 2|A#2_ 2,G2_ 2|F2_ 2,C3_ 2|D2_ 2,A2_ 2|D2_ 2,F2_ 2|A#2_ 2,C3_ 2|F2_ 2,A2_ 2|D2_ 2,D2 1,A2 1', 'D2 1,A2 1,G2 1,D3 1|G2 1,G2 1,C3 1,A2 1|F2 1,A#2 1,F2 1,C3 1|A2 1,D3 1,A2 1,A2 1', 'D3 1,A2 1,F2 1,D2 1|C3 1,F2 1,C3 1,A2 1|F2 1,A2 1,A2 1,D2 1|A#2 1,A2 1,D2 1,D2x! .25,r .25,D2x! .25,r .25')] },
       // Everybody. A toast, both glasses together, and then for four bars the beat changes: long, long, short (3 3 2), and all stamp it. Koto 2 sings, koto 1 answers. Then the first line broad (koto 1) and quick at the same time (koto 2); a heel click that is also the old close A C D; the last chord, and the lamps go on from bank to bank, one above the other, until a low D answers from the river

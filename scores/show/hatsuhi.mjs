@@ -31,7 +31,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
   const walk = (x, y, a = 'D4') => { const up = z => z.replace('!', ''); return `${x} .5,${a}h_ .5,${up(x)}u_ .5,${a}h_ .5,${y} .5,D4h_ .5,${up(y)}u_ .5,D4h_ .5`; };
   return bend(piece({
     id: 'hatsuhi', title: 'Hatsuhi', scene: 'newyear', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [8, 0, 15.9], rough: 1,      // the G under the second F# of the sunrise
-    players: [flute(.24, { lowest: 64 }), { ...sangen(.9), pan: .55 }, { ...bass(.08, GREAT), pan: -.55 }],
+    players: [flute(.24, { lowest: 64 }), { ...sangen(1.15), pan: .55 }, { ...bass(.08, GREAT), pan: -.55 }],
     sections: [
       { name: 'night', bpm: 124, mark: 'mp', lead: '1 1/2 12',      // the tune at half its speed, thrown over once; where its F# belongs nobody plucks: the hole. Two claps of cold hands
         one: ['D3! 2,D3! .5,n:A3 1.5|D3! .5,A3 1.5,r 2|r 1,D5 .5,B4 .5,A4 1,A4 1'],
@@ -46,7 +46,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
         two: `D3/A3/D4/D5! 1,${q('A3', 'D4', 'E4', 'A4', 'D4', 'A4', 'E4', 'A4', 'A3', 'D4', 'E4', 'A4')}|A3/D4/B4! .5,n:D4_ .25,f:A4_ .25,${q('D4', 'A4', 'B4', 'A4', 'E4', 'D4', 'A3', 'D4', 'F#4', 'D4', 'A3', 'D4')}|${q('D4', 'F#4', 'D4', 'A3', 'D4', 'F#4', 'A3', 'D4')},${ROLL_A}|F#5+n:F#4+f:D4 1,B4+n:D4 1,E5t2+n:E4+f:A3 1,A4+n:A3+f:E4 1|${ROLL_D},>13-3 2`,
         band: ['F#5_ 2,-A5_ 2|-B5_ 1,-D6_w 3|=D6 2,r 2|B5_ 2,-A5_ 2|r 4', 'r 4|r 4|r 4|r 4|r 3,A3_ .5,A3u_ .5', `D2! .5,A2! .5,E3! .5,B3! .5,F#4! 2|G2! .5,D3! .5,A3! .5,E4! .5,B4! 2|B2! 2,${STOP_A}|B2 2,E3 1,A2 1|${STOP_D},D2_ 2`] },
       { name: 'town', bpm: 124, mark: 'mf', lead: '1 1 2 2 1 2 12 12', one: [bars(THROW, SUN, BACK, `${HOMEWARD},${D}`, LIFT, BELOW, THROW, HOME)], two: bars(BACK, `${UNDER},${ROLL_A}`, THROW, OVER_HOME, WITH, HALF, 'D3 .5,n:A3 1.5,A3 .5,n:E4 1.5', `D4 .5,n:F#4 .5,A3 .5,n:E4 .5,${ROLL_D}`),
-        band: [`r 4|r 4|r 4|r 4|A5_ 2,-B5_ 2|-D6_ 2,r 2|r 4|r 2,D6_. 1,D6_. 1`, bars('G3_ 1,D4h 1,A3_ 1,D4h 1', `B3_ 1,D4h 1,${DRY_A}`, 'G3 1,D4h_ .5,G3u_ .5,A3 1,D4h_ .5,A3u_ .5', `B3 1,A3 1,${DRY_D}`, walk('D3', 'G3', 'A3'), `A3 .5,D4h_ .5,A3u_ .5,D4h_ .5,${DRY_A}`, 'G3 .5,D4h_ .5,G3u_ .5,D4h_ .5,A3 .5,E4h_ .5,A3u_ .5,E4h_ .5', `B3 .5,D4h_ .5,A3 .5,A3u_ .5,${DRY_D}`),
+        band: [`r 4|r 4|r 4|r 4|A5_ 2,-B5_ 2|-D6_ 2,r 2|r 4|r 2,D6_. 1,D6_. 1`, bars('G3 1,D4h 1,A3 1,D4h 1', `B3 1,D4h 1,${DRY_A}`, 'G3 1,D4h .5,G3u .5,A3 1,D4h .5,A3u .5', `B3 1,A3 1,${DRY_D}`, walk('D3', 'G3', 'A3'), `A3 .5,D4h_ .5,A3u_ .5,D4h_ .5,${DRY_A}`, 'G3 .5,D4h_ .5,G3u_ .5,D4h_ .5,A3 .5,E4h_ .5,A3u_ .5,E4h_ .5', `B3 .5,D4h_ .5,A3 .5,A3u_ .5,${DRY_D}`),
           `G2 2,A2 2|B2 2,${STOP_A}|G2 2,A2 2|B2 1,A2 1,${STOP_D}|D2 2,G2 2|F#2 2,${STOP_A}|G2 2,A2 2|B2 1,E2 .5,A2 .5,${STOP_D}`] },
       { name: 'game', bpm: 124, lead: '1/2 1/2 2/1 2/1 12 12 12 1',      // left and right. Each side throws a stack of fifths: the kotos the tune, bass koto and shamisen a fifth under it. Throws of two beats, of one, of half a beat; and one flies up out of sight
         one: [`D4!+n:D3 .5,n:A4+f:A3 1.5,r 2|${TUMBLE.replace('F#5', 'F#5!+n:B4').replace('D5', 'D5!+n:D4')},${A}|r 2,E4!+n:A3 .5,n:B4+f:B3 1.5|r 2,${D}|F#5!+n:B4 .5,n:E5 .5,r 1,A4!+n:A3 1,r 1|D5!+n:D4 .5,n:B4 .5,r 1,E4!+n:A3 1,r 1|D4!+n:D3 1,E4!+n:A3 1,A4!+n:A3 1,B4!+n:B3 1|n:D5!+f:D4 .5,A5+n:A4 3.5`],

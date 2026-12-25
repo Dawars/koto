@@ -61,7 +61,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
 }
 ```
 - **`bpm` is the same in every part:** the fastest the piece ever goes. How fast it really goes stands in the second argument of `bend`, as points `[beat in the part, speed]`; between two points it changes evenly, and a part that is not named goes on as the one before ended. No point may be faster than `bpm`.
-- **`mark`** (`pp p mp mf f ff`) holds for the kotos from the start of its part on. Always mark the first part. The third argument of `bend` lists swells, `[part, beat]` or `[part, beat, mark]`: from there the loudness moves evenly to the next mark. The band does not know marks, so in a `p` part the shakuhachi is louder than the koto unless it is written `_`, and in an `f` part softer. On the bass koto a bare finger (`p`) is 12 dB softer than a pick.
+- **`mark`** (`pp p mp mf f ff`) holds for the kotos from the start of its part on. Always mark the first part. The third argument of `bend` lists swells, `[part, beat]` or `[part, beat, mark]`: from there the loudness moves evenly to the next mark. In an `f` or `ff` part shamisen and bass koto play louder by themselves, like the kotos. In a soft part the band knows nothing of the marks: there the shakuhachi is louder than the koto unless it is written `_`. On the bass koto a bare finger (`p`) is 12 dB softer than a pick.
 - **`lead`** says for every bar who has the tune: `1` koto 1, `2` koto 2, `12` both at once, `1/2` koto 1 in the first half of the bar and koto 2 in the second (for a pick-up), `-` nobody. Whoever does not have it is played about 3.5 dB softer, by itself.
 - **Several lines in `one` or `two`** sound together. The first is what the player plucks on every level, the second what lies under it.
 - **Helpers:** `bars(a, b, c)` joins bars, `times(4, a)` repeats, `rests(8, 4)` eight empty bars of 4, `up(text, 5)` the same five half tones higher, `soft(text)` and `plain(text)` with and without `_` on every note.
@@ -119,6 +119,7 @@ Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is 
 Found out by the composers while they measured.
 - **A soft note (`_`) is accompaniment:** on Easy the koto always plays it. What an Easy player is to pluck is written without `_`.
 - **A quick note without a string of its own** can be pressed: `A4^1@.1 .5 .4` is a B flat for half a beat, on the string of A.
+- **The shamisen wants to be heard:** 4 to 6 dB below the koto that has the tune. Further back it is as good as gone, and the user missed it at once.
 - **A blown tone lasts and a plucked one dies**, so a shakuhachi that is as loud as the koto on paper covers the tune. Eight to ten decibels below it is still heard well.
 - **Marks:** two marks within a tenth of a second become one. A swell towards a new part has to end a little earlier.
 - **A bare finger** changes the colour of a koto, not its loudness. On the bass koto it is 12 dB softer, and the bass koto's B2 and C3 sound far louder than its other strings.
