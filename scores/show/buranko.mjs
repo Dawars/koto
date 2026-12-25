@@ -13,7 +13,7 @@ export const about = {
     again: ['The other swing', 'Nobody has answered, so she changes the swing. Now koto 2 calls, an octave lower, and koto 1 is the empty one and creaks high up. In the sixth bar the creak falls right into the hole, and for one bar both keep together. It was an accident.'],
     five: ['Five o’clock', 'The loudspeakers of the town hum on one tone and play her call, slowly: koto 1. It comes back from the houses one bar later: koto 2. Now something falls into the hole, but it is only her own last note. Then she plays with the echo, twice as fast, and they change places.'],
     windows: ['Everybody has a window', 'What the houses sing, a tune without a hole. The first window is koto 1, the next koto 2, and the last line belongs to both. The shakuhachi holds B under them, the note on which the tune comes home. Three times the left hand lets a light flicker, D, D sharp, D: somebody’s window.'],
-    train: ['A lit train', 'Koto 2 makes the wheels and koto 1 calls over them. Then koto 2 calls after the train, and its wheels go away in koto 1, lighter with every bar. The only answer is the horn. The empty swing creaks once more and stands still.'],
+    train: ['A lit train', 'Koto 2 makes the wheels and koto 1 calls over them. Then koto 2 calls after the train, and its wheels go away in koto 1, lighter with every bar. The only answer is the horn, which takes her last note and lets it fall. The empty swing creaks once more and stands still.'],
     dark: ['Dark', 'Koto 1 hums the call low, all alone. Soft steps in koto 2: the first notes of her lines, very small. She calls once more, and there is an answer, A and E.'],
     'in step': ['In step', 'The answer is the creak, one step lower, and now it takes six, like her own swing. Koto 1 calls and koto 2 answers, then koto 2 calls and koto 1 answers. A cat sings A, and the tone stays. Then call and creak go on at the same time, and it fits.'],
     together: ['Together', 'Both sing the call, an octave apart, and the answer is part of it. The bass goes down one step in each bar, and the shakuhachi goes with it.'],
@@ -55,11 +55,11 @@ export default function ({ piece, bend, strings, flute }) {
         one: six('D5t1 . n:F#5 D5 . n:C#5 | D5 . n:F#5 G5 . . | D5- . n:B4_ F#5- f:C#5_ . | - . n:C#5_ F#5- . n:D5_ | B4- . n:D5_ F#5- f:D5_ . | D5 . n:F#5 B5 . . | G5+f:B4 . n:F#5 D5+f:F#4 . . | D5t1+f:F#4 f:D5- n:C#5 B4w+f:F#4 . .'),
         two: six('B3- f:F#3_ n:D4_ F#4- f:D4_ . | G3- f:D3_ n:B3_ D4- . n:G4 | F#4 . n:D4 C#4 . n:B3 | C#4^1~ . . . . . | D4t1 . n:F#4 D4 . n:C#4 | G3- f:D3_ n:B3_ D4- f:B3_ . | G4+f:G3 . n:F#4 D4+f:D3 . . | D4t1 f:D4- n:C#4 B3w+f:F#3 . f:B3_&f:F#3_'),
         band: [six('B4_ . . . . . | =B4w> . . . . - | - . . . . . | - . . . . . | - . . B4_ . . | =B4w . . . . - | B4 . . . . . | -F#4> . . - . .')] },
-      // the wheels: low and heavy in koto 2, then high in koto 1 with six strokes in a bar, four, two and one. The creak takes over their last beat. koto 1 rolls its D from Normal on
+      // the wheels: low and heavy in koto 2, then high in koto 1 with six strokes in a bar, four, two and one. The horn takes her last note, G, and the creak the last beat of the wheels. Koto 1 rolls its D from Normal on
       { name: 'train', bpm: 99, lead: '1 1 2 2 - 2',
         one: [six('F#4 . n:G4 D5 . . | - . n:C#5 F#4 . . | D5- . n:F#5-&f:B4_ B4- . n:F#5-&f:D5_ | F#5- . n:D5_ B4- . n:D5_ | D5 . . B4 . . | D5- . . . . .'), six('- . . n:*D5 . . | - . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . . .')],
         two: six('D3!+n:D4 . n:B3&f:G3_ G3!+n:D4 . n:B3&f:F#3_ | F#3!+n:C#4 . n:C#4&f:F#3_ F#3!+n:C#4 . n:C#4&f:B3_ | B3t2! . n:C#4! F#4!+f:F#3 . . | - . n:D4! G4!+f:G3 . . | - . . . . . | - . . n:B4 F#4^1~@.5=2 .'),
-        band: [six('- . . . . . | - . . . . . | - . . . . . | - . . . . . | G5_ . . /F#5_> . - | - . . . . .')] },
+        band: [six('- . . . . . | - . . . . . | - . . . . . | - . . . . . | G4_ . . /F#4_> . - | - . . . . .')] },
       // slow enough for Easy to have every note. Nothing is held under her, she is alone. In the last bar, on the strongest beat, where the hole has always been, is the answer
       { name: 'dark', bpm: 99, mark: 'p', lead: '1 1 2 2 1 2',
         one: six('F#3 . G3 D4v1 . . | - . C#4 F#3 . . | F#3- . . . . . | G3- . . . . . | F#4 . G4 D5w . . | - . . . . .'),
@@ -82,7 +82,7 @@ export default function ({ piece, bend, strings, flute }) {
       { name: 'light', bpm: 99, mark: 'mf', bar: 8, lead: '12',
         one: six('B3/F#4/B4! . . D5^1@.5 . . . . . . . . . . . .', 16),
         two: six('F#3/B3! . . . . B4 F#4t1 . . . . B4 F#4 . . .', 16),
-        band: [six('F#4> . . . . - . . . . . . . . . .', 16)] },
+        band: [six('F#4> . . - . . . . . . . . . . . .', 16)] },
     ],
   }), { push: [[0, 90], [12, 94]], call: [[0, 94], [24, 95]], again: [[0, 95], [15, 96], [24, 95]], five: [[0, 95], [12, 93], [24, 94]], windows: [[0, 94], [15, 98], [24, 96]], train: [[0, 97], [6, 98], [12, 94], [18, 86]], dark: [[0, 84], [6, 80], [12, 76], [18, 76]], 'in step': [[0, 79], [12, 91], [24, 96]], together: [[0, 97], [12, 98], [24, 96]], home: [[0, 95], [6, 89], [9, 83], [12, 76]], light: [[0, 74], [3, 67], [8, 61]] },
     [['again', 3], ['again', 12, 'mf'], ['again', 18, 'mf'], ['five', 21], ['windows', 0, 'mp'], ['windows', 15, 'mf'], ['windows', 20, 'mf'], ['train', 0, 'mf'], ['train', 3, 'f'], ['train', 7, 'f'], ['train', 15, 'p'], ['dark', 14.9, 'mp'], ['in step', 0], ['in step', 12, 'mp'], ['in step', 18, 'mf'], ['in step', 22.5, 'f'], ['together', 20], ['home', 3], ['home', 9, 'mp'], ['light', 1, 'mf'], ['light', 6, 'pp']]);

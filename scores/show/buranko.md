@@ -10,7 +10,7 @@ Stage `playground`: a small park between blocks of flats at five in the evening.
 3. She tries the other swing. Now she calls from there, and her own is the empty one. Once the creak falls right into the hole, and for one bar both swing together. It was an accident.
 4. Five o'clock. The loudspeakers play her call, slowly, and it comes back from the houses, one bar later. Now something falls into the hole, but it is only her own last note. She plays with the echo. It only says what she says.
 5. Everybody has a window. What the houses sing has no hole in it, and it comes home. Here and there a light flickers.
-6. A lit train. She calls over the wheels, and calls after it. The only answer is the horn. Then the empty swing creaks once more and stands still.
+6. A lit train. She calls over the wheels, and calls after it. The only answer is the horn, which takes her last note and lets it fall. Then the empty swing creaks once more and stands still.
 7. Dark. She hums it low, all alone. Soft steps, first here, then there. She calls once more, and there is an answer: a cat has jumped on the swing. The creak is one step lower now, because somebody sits on it.
 8. The two swings keep time. She goes home, and a window goes on. Behind her the other swing creaks once more, and once again, softer.
 
@@ -45,14 +45,14 @@ Six eighths to a bar, 68 bars and a long last one. The dotted quarter at 60 to 6
 | again | 0:23 | 8 | 2, bars 5 and 6 both | the creak high above, in seven | the call, an octave lower; the second line from B | a cat on B; long tones, D and B |
 | five | 0:38 | 8 | both | the loudspeakers, in octaves; then the quick call; then the echo | the echo, a bar later; then half a bar later; then koto 2 goes first | the hum of the loudspeakers, B; a cat on B |
 | windows | 0:53 | 8 | 1 1 2 2 2 1, both | first window; bells over the second; the lift to B5; last line | swings low, answers in the long notes; second window; last line | B, and F♯ before the end |
-| train | 1:08 | 6 | 1 1 2 2, nobody, 2 | the call, D as a tremolo; then the wheels, six strokes in a bar, four, two, one | the wheels, low and heavy; then the call, from B; the last creak | the horn, G falling to F♯ |
+| train | 1:08 | 6 | 1 1 2 2, nobody, 2 | the call, D as a tremolo; then the wheels, six strokes in a bar, four, two, one | the wheels, low and heavy; then the call, from B; the last creak | the horn, from her last G down to F♯ |
 | dark | 1:20 | 6 | 1 1 2 2 1 2 | the call low; one low tone in a bar; the call once more | the steps; the answer, A E | |
 | in step | 1:33 | 8 | 1, both, 2, then both | calls; answers with its own creak, B F♯ D C♯; the second half of the tune; a slide up | answers; calls; the creak on D, A, E and A | a cat on A, held on; then E, growing |
 | together | 1:50 | 8 | both | the call in two voices; the second time it answers too | the call with the answer in it, an octave lower; under it a line that goes down one step in each bar, D to E; a slide down | the same line a third higher, F♯ to G |
 | home | 2:04 | 4 | both | the call; G pressed to A, B D C♯ | the call; the bass climbs E F♯ G A; A E C♯ | B, then silent |
-| light | 2:13 | 1 | both | the last chord; D pressed to D♯ | the last chord; the creak, twice | in the chord, then silent |
+| light | 2:13 | 1 | both | the last chord; D pressed to D♯ | the last chord; the creak, twice | F♯ in the chord, then silent |
 
-Koto 1 has a tune for 70 % of the time, koto 2 for 79 %, and nobody waits for one longer than seven seconds. Heard: koto 1 is the loudest for 44 % of the time, koto 2 for 46 %. The shakuhachi sounds for 37 % of the time, about nine decibels below the louder koto. Plucks on Easy: 112 and 120. In the dark, at the first answer and at the end the music is slow enough for Easy to have every note.
+Koto 1 has a tune for 70 % of the time, koto 2 for 79 %, and nobody waits for one longer than seven seconds. Heard: koto 1 is the loudest for 45 % of the time, koto 2 for 48 %. The shakuhachi sounds for 36 % of the time, about eleven decibels below the louder koto. Plucks on Easy: 112 and 120. In the dark, at the first answer and at the end the music is slow enough for Easy to have every note.
 
 ## What changed from the first version
 The user missed the main tune on the kotos. At the end the shakuhachi was the loudest player (39, 46 and 75 % of the last three parts), and koto 2 was an empty swing with the same two notes again and again. Now the creak is a tune, and the players change places.
