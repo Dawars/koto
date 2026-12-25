@@ -10,7 +10,7 @@ export const about = {
   parts: {
     down: ['Down', 'A slide falls through the light and stops on E, half a step short of home. Somebody calls a name, the other koto answers.'],
     gate: ['The gate', 'The call four times: a question, an answer, a cry, and home. The wave breaks in the hole of every second bar.'],
-    lamps: ['The lamps', 'Jellyfish: up in two quick steps, then a long glide. After four bars koto 2 takes the tune.'],
+    lamps: ['The lamps', 'Jellyfish: up in two quick steps, then a long glide. The second time koto 2 swims after it, a bar later and a fifth lower.'],
     'eight arms': ['Eight arms', 'The dance: the name in a skipping step, and two claps. Then the octopus lifts its arms through both kotos, one after the other, and lowers them again, while the flute dances.'],
     'three years': ['Three years', 'They went by like an afternoon. Koto 2 calls from the shore, koto 1 answers, and the last answer misses home by half a step.'],
     box: ['The box', 'The light goes out: E sinks to E flat over one deep note, and the slide falls to the bottom.'],
@@ -39,28 +39,28 @@ export default function ({ piece, bend, strings, bars, times, flute, bass }) {
     bass: bars(step('F2', 'C3'), step('F2', 'C3'), step('A#2', 'F2'), step('D2', 'A2'), step('F2', 'C3'), step('A#2', 'F2'), step('C3', 'A#2'), step('F2', 'C3')) };
   // ---- the lamps: up in two quick steps, as a jellyfish swims, and then it glides ----
   const GLIDE = 'C5 .5,F5 .5,E5+n:E4 2';
-  const lamps = { one: bars(GLIDE, 'C5 1.5,A4w 1.5', 'A4 .5,E5 .5,C5^2~@.35 2 1.6', 'A#4 1.5,F4w 1.5', 'A4_ 1,C5_ 2', 'A4_ 1.5,A#4_ 1.5', 'E5 1,C5 1,A#4 1', 'C5^2~@.35 3 1.6'),
-    low: bars('r 2,n:C4_ .5,f:E4_ .5', 'n:F3_ .5,r .5,f:C4_ .5,r .5,f:C4_ .5,n:E4_ .5', 'r 1.5,f:F4_ .5,n:C4_ .5,f:E4_ .5', 'n:A#3_ .5,r .5,f:C4_ .5,r 1.5', 'r .5,n:C4_ .5,r .5,n:C4_ .5,f:A4_ .5,f:E4_ .5', 'r .5,n:C4_ .5,f:F4_ .5,r .5,n:F4_ .5,f:C4_ .5', 'n:C4_ .5,f:E4_ .5,r .5,f:E4_ .5,r .5,f:C4_ .5', 'r .75,f:E4_ .75,n:C4_ .75,n:E4_ .75'),
-    two: bars('A3/C4/E4/A4_ 1.5,C5_ .5,A4_ .5,E4_ .5', wave('F3', 'C4', 'F4', 'C5', 'F4', 'C4'), wave('A3', 'C4', 'F4', 'A4', 'F4', 'C4'), `A#3_ .5,F4_ .5,C5_ .5,r .5,${BUBBLES}`, 'C5! .5,F5! .5,E5^1~@.35 2 1.6', 'C5! 1.5,F5! 1.5', wave('C4', 'E4', 'C4', 'E4', 'A#3', 'E4'), 'r .75,C4+E4_ .75,r .75,C4+E4 .75'),
-    flute: bars('-F5 1,/E5w 2', '-C5 2,r 1', 'r 1,C5_ .35,/D5_ .9,/C5_ .75', '-D5 1.5,-C5 1,r .5', 'r 1,E5 .35,/F5 .9,/E5 .75', '-C5 1.5,-F5 1.5', REST, 'C5_ .35,/D5_ .9,/C5< 1.75'),
+  const lamps = { one: bars(GLIDE, 'C5 1.5,A4w 1.5', 'A4 .5,E5 .5,C5^2~@.35 2 1.6', 'A#4 1.5,F4w 1.5', GLIDE, 'C5 1.5,F5+n:F4 1.5', 'E5 1,C5 1,A#4 1', 'C5^2~@.35 3 1.6'),
+    low: bars('r 2,n:C4_ .5,f:E4_ .5', 'n:F3_ .5,r .5,f:C4_ .5,r .5,f:C4_ .5,n:E4_ .5', 'r 1.5,f:F4_ .5,n:C4_ .5,f:E4_ .5', 'n:A#3_ .5,r .5,f:C4_ .5,r 1.5', 'r 1.5,f:A4_ .5,n:C4_ .5,f:E4_ .5', 'n:F3_ .5,r 1.5,f:C4_ .5,n:C4_ .5', 'n:C4_ .5,f:E4_ .5,r .5,f:E4_ .5,r .5,f:C4_ .5', 'r .75,f:E4_ .75,n:C4_ .75,n:E4_ .75'),
+    two: bars('A3/C4/E4/A4_ 1.5,C5_ .5,A4_ .5,E4_ .5', wave('F3', 'C4', 'F4', 'C5', 'F4', 'C4'), wave('A3', 'C4', 'F4', 'A4', 'F4', 'C4'), `A#3_ .5,F4_ .5,C5_ .5,r .5,${BUBBLES}`, 'A3/C4/E4/A4 1.5,C5_ .5,A4_ .5,E4_ .5', 'F4 .5,A#4 .5,A4 .5,A#3_ .5,F4_ .5,A4_ .5', wave('C4', 'E4', 'C4', 'E4', 'A#3', 'E4'), 'r .75,C4+E4_ .75,r .75,C4+E4 .75'),
+    flute: bars('-F5 1,/E5w 2', '-C5 2,r 1', 'r 1,C5_ .35,/D5_ .9,/C5_ .75', '-D5 1.5,-C5 1,r .5', 'r 1,E5w 2', '-C5 1.5,-F5 1.5', REST, 'C5_ .35,/D5_ .9,/C5< 1.75'),
     bass: bars(step('A2', 'E3'), step('F2', 'C3'), step('D2', 'A2'), step('A#2', 'F2'), step('A2', 'C3'), step('F2', 'A#2'), 'C3p! 1,A2p! 1,A#2p! 1', 'C3 1.125,C2x .375,C3 1.125,C2x .375') };
   // ---- the dance: the same pulse, four steps to a bar. The name in a skipping step (long, short, long, short), Ta-ro-ooo, two claps. Then the octopus: eight arms go up through both kotos, one after the other, and down again, and the flute has the tune ----
-  const UP2 = 'F3 .375,A3 .375,C4 .375,E4 .375,r 1.5', DOWN2 = 'r 1.5,F4 .375,C4 .375,A3 .375,F3 .375', DOWN1 = 'F5 .375,n:E5 .375,C5 .375,n:A4 .375,r 1.5', CLAPS = 'F4+C5! .75,F4+C5! .75', WHISTLE = "r 1.5,F5'. .75,F5'. .75", HOP = 'F2 .75,C3x .75,F2x! .75,F2x! .75';
-  const arms = { one: bars('A4t1 1.125,n:E5 .375,C5 1.125,n:A#4 .375', 'C5 .375,n:A4 .375,C5t2 .75,r 1.5', 'r 1.5,F4 .375,n:A#4 .375,C5 .375,n:F5 .375', DOWN1, 'F4t2 1.125,n:C5 .375,A#4 1.125,n:A4 .375', 'C5 .375,n:A4 .375,F4 .75,r 1.5', 'r 1.5,A#4 .375,n:C5 .375,E5 .375,n:F5 .375', DOWN1),
+  const UP2 = 'F3 .375,A3 .375,C4 .375,E4 .375,r 1.5', DOWN2 = 'r 1.5,F4 .375,C4 .375,A3 .375,F3 .375', DOWN1 = 'F5_ .375,n:E5_ .375,C5_ .375,n:A4_ .375,r 1.5', CLAPS = 'F4+C5! .75,F4+C5! .75', WHISTLE = "r 1.5,F5'. .75,F5'. .75", HOP = 'F2 .75,C3x .75,F2x! .75,F2x! .75';
+  const arms = { one: bars('A4t1 1.125,n:E5 .375,C5 1.125,n:A#4 .375', 'C5 .375,n:A4 .375,C5t2 .75,r 1.5', 'r 1.5,F4_ .375,n:A#4_ .375,C5_ .375,n:F5_ .375', DOWN1, 'F4t2 1.125,n:C5 .375,A#4 1.125,n:A4 .375', 'C5 .375,n:A4 .375,F4 .75,r 1.5', 'r 1.5,A#4_ .375,n:C5_ .375,E5_ .375,n:F5_ .375', DOWN1),
     low: bars('n:F4_ 1.5,n:C4_ 1.5', 'f:C4_ .75,n:C4_ 2.25', REST, REST, 'n:F3_ 1.5,n:A#3_ 1.5', 'f:C4_ .75,n:F3_ 2.25', REST, REST),
     two: bars('r .75,C4+F4 .75,r .75,C4+F4 .75', `r .75,C4+F4 .75,${CLAPS}`, UP2, DOWN2, 'r .75,A3+C4 .75,r .75,A#3+F4 .75', `r .75,A3+C4 .75,${CLAPS}`, 'A3 .375,C4 .375,E4 .375,F4 .375,r 1.5', DOWN2),
     flute: bars(REST, WHISTLE, "A4' 1.125,-E5! .375,-C5! 1.125,-A#4! .375", '-C5! .375,-A4! .375,-F5w! 1.5,r .75', REST, WHISTLE, "E5' 1.125,-C5! .375,-A#4! 1.125,-A4! .375", '-C5! .375,-E5! .375,-F5w! 1.75,r .5'),
     bass: bars('F2 1.125,C3x .375,F2 1.125,F3x .375', HOP, 'F2 1.125,C3x .375,A2 1.125,F3x .375', HOP, 'D2 1.125,A2x .375,A#2 1.125,F3x .375', HOP, 'C3 1.125,C2x .375,A#2 1.125,C3x .375', HOP) };
-  // ---- three years: koto 2 calls from the shore and koto 1 has the waves; they get smaller before the box ----
-  const years = { one: bars(REST, ASKS, REST, MISSES), low: bars('F3_ 1,n:C4_ .5,F4_ 1,n:C4_ .5', REST, 'F3_ 1,n:C4_ .5,A#3_ 1,n:F3_ .5', REST),
-    two: bars('A4! 1,E5! .5,C5! .5,A#4^2~@.35! 1 1.35', 'r 1.5,E4_ .5,C4_ .5,A3_ .5', 'F4! 1,C5! .5,A#4! .5,A4^1~@.4! 1 1.45', wave('A3', 'C4', 'A3', 'C4', 'A3', 'C4')), flute: bars(s1, s2, REST, 'r 1.5,E5 1.5'), bass: bars(step('F2', 'C3'), step('F2', 'C3'), step('A#2', 'F2'), step('C3', 'A2')) };
+  // ---- three years: koto 2 calls from the shore, koto 1 answers. Koto 1 is silent meanwhile, for the game always keeps koto 2 below it. The waves get smaller before the box ----
+  const years = { one: bars(REST, ASKS, REST, MISSES), low: bars(REST, 'r 2.5,n:E4_ .5', REST, REST),
+    two: [bars('A4! 1,E5! .5,C5! .5,A#4^2~@.35! 1 1.35', 'r 1.5,E4_ .5,C4_ .5,A3_ .5', 'F4! 1,C5! .5,A#4! .5,A4^1~@.4! 1 1.45', wave('A3', 'C4', 'A3', 'C4', 'A3', 'C4')), bars('F3_ .5,C4_ 1.5,F3_ .5,C4_ .5', REST, 'A#3_ .5,C4_ 1.5,F3_ .5,C4_ .5', REST)], flute: bars(s1, s2, REST, 'r 1.5,E5_ 1.5'), bass: bars(step('F2', 'C3'), step('F2', 'C3'), step('A#2', 'F2'), step('C3', 'A2')) };
   // ---- the box: nothing stops, only the light goes out ----
   const box = { one: 'F3/G#3/C4/D#4 3|>13-1 3', two: bars('r .5,C4_ .5,F4_ .5,C4_ .5,F4_ .5,C4_ .5', wave('F3', 'C4', 'F4', 'C4', 'F4', 'C4')), flute: bars('/D#5> 2.5,r .5', REST), bass: bars('C#2 3', REST) };
   // ---- old: the same call an octave lower, first alone with the flute; at its end E flat is lifted to E, and C minor turns into C major ----
   const old = { one: bars('G#3 1,D#4 .5,C4 .5,A#3 1', 'r .5,C4 .5,G#3 .5,C4 1.5', 'F3 1,C4 .5,A#3 .5,G#3 1', 'r .5,C4 .5,G#3 .5,F3 1.5', 'D#4^2~@.35 1,C4 .5,A#3 .5,G#3 1', 'r .5,C4 .5,D#4^1@.75 2 3.5', 'F4 .75,>6-13 2.25'),
     low: bars(REST, REST, 'r 2,f:F4_ .5,n:C5_ .5', 'n:F4_ .5,r 1.5,f:F4_ .5,n:C5_ .5', 'r 2,f:C5_ .5,f:F4_ .5', 'n:F4_ .5,r 2.5', REST),
     two: bars(REST, REST, 'r 1.5,F4_ .5,C5_ .5,F4_ .5', 'r 1.5,F4_ .5,C5_ .5,F5_ .5', 'r 1,F4_ .5,A#4_ .5,C5_ .5,A#4_ .5', 'C4_ 2,E4_ .5,C5_ .5', surge('F3', 'C4', 'F4', 'A4', 'C5', 'F5')),
-    flute: bars('G#4 1,/D#5 .5,-C5 .5,/A#4 1', 'r .5,C5 .5,-G#4 .5,/C5w 1.5', 'F4 1,/G#4w 2', '-C5 1.5,/A#4 1,r .5', 'D#5 .35,/F5 .4,/D#5 .25,r 2', 'r 1,D#5 .75,/E5 1.25', '/F5w< 3'),
+    flute: bars('G#4_ 1,/D#5_ .5,-C5_ .5,/A#4_ 1', 'r .5,C5_ .5,-G#4_ .5,/C5w_ 1.5', 'F4 1,/G#4w 2', '-C5_ 1.5,/A#4_ 1,r .5', 'D#5_ .35,/F5_ .4,/D#5_ .25,r 2', 'r 1,D#5_ .75,/E5 1.25', '/F5w< 3'),
     bass: bars('C#2_ 1.5,G#2p! 1.5', 'G#2_ 1.5,D#3p! 1.5', 'C#2_ 1.5,F2p! 1.5', 'G#2_ 1.5,F2p! 1.5', 'G#2_ 1.5,C#2_ 1.5', 'C2_ 1.5,C3p! 1.5', 'F2 1.5,C3 1.5') };
   // ---- the sea: it calls three times, each time from higher up. The first two calls end on C and on E; the third has no hole: it begins like the jellyfish, swims through to the highest note and lands on F. The floor climbs under it, E F A B flat C ----
   const sea = { one: bars('C4/F4/A4t1 1,E5+n:E4 .5,C5 .5,A#4^2~@.35 1 1.35', ASKS, HIGHER, HOPES, 'C5 .5,F5+n:F4 .5,E5+n:E4 .5,A4/C5/A5 1.5', 'F5+n:F4 .5,C5 .5,E5+n:E4 .5,F5+n:F4 1.5', DOWN, HOME),
@@ -75,7 +75,7 @@ export default function ({ piece, bend, strings, bars, times, flute, bass }) {
     bass: bars('F2 1.5,C3 1.5', 'F2p 1.5,A2p 1.5', step('A#2', 'F2'), step('C3', 'C2'), 'F2+C3 3', REST, 'F2p 3') };
   const part = (name, mark, p) => ({ name, bpm: 84, ...(mark ? { mark } : {}), one: p.low ? [p.one, p.low] : p.one, two: p.two, band: [p.flute, p.bass] });
   return bend(piece({
-    id: 'ryugu', title: 'Ryūgū', scene: 'ryugu', even: true, expressed: true, strings: ONE, second: TWO, bar: 3, taste: [1, 0, 11.9], rough: 2, players: [flute(.62), bass(.17, TURTLE)],
+    id: 'ryugu', title: 'Ryūgū', scene: 'ryugu', even: true, expressed: true, strings: ONE, second: TWO, bar: 3, taste: [1, 0, 11.9], rough: 2, players: [flute(.52), bass(.145, TURTLE)],
     sections: [part('down', 'mp', down), part('gate', '', gate), part('lamps', 'mf', lamps), part('eight arms', '', arms), part('three years', 'mp', years), part('box', 'mp', box), part('old', 'p', old), part('sea', 'mf', sea), part('sand', 'mf', sand)],
   }), { down: [[0, 78], [12, 82]], lamps: [[0, 82], [12, 84]], 'eight arms': [[0, 84], [18, 84], [24, 81]], 'three years': [[0, 79], [12, 68]], box: [[0, 66], [6, 63]], old: [[0, 64], [12, 66], [21, 74]], sea: [[0, 77], [9, 83], [18, 83], [24, 81]], sand: [[0, 79], [3, 76], [6, 72], [9, 66], [12, 59], [18, 52]] },
   [['three years', 3], ['three years', 11.5, 'p'], ['old', 15], ['sea', 6], ['sea', 12, 'f'], ['sea', 18], ['sand', 6], ['sand', 12, 'mp'], ['sand', 15, 'p']]);
