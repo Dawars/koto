@@ -6,8 +6,8 @@ const soft = x => { const a = Math.abs(x); return a < 0.7 ? x : Math.sign(x) * (
 
 // The big screen of "Play together" has two kotos and the band on this thread (`share`). Each koto alone would see only its own work and find it bearable, so here all of it is judged together.
 // The work of a koto grows as 176 + K resonances (units). From what one unit costs follows what the thread has to do once every koto plays that sounded in the last REST seconds: more than HIGH, and all
-// of them go down to the same number of resonances, so that AIM is left. That is known as soon as the second koto starts to play, before the thread is late. Time to spare: up again, while a koto is silent.
-const HIGH = .8, AIM = .65, LATE = .95, LOST = 1.25, PART = 94, PARTS = 8, REST = 20, LEAST = 60, units = K => 176 + K;      // PART: blocks (a quarter of a second) that are measured together; two of them above LATE, or one above LOST, are enough to act, else PARTS of them (two seconds)
+// of them go down to the same number of resonances, so that AIM is left. That is known as soon as the second koto starts to play, before the thread is late. Time to spare: up again, while a koto is silent, to a little less than AIM, or to all resonances if these take no more than FULL (one koto on a core of a small ARM board).
+const HIGH = .8, AIM = .65, FULL = .77, LATE = .95, LOST = 1.25, PART = 94, PARTS = 8, REST = 20, LEAST = 60, units = K => 176 + K;      // PART: blocks (a quarter of a second) that are measured together; two of them above LATE, or one above LOST, are enough to act, else PARTS of them (two seconds)
 export class Hall {
   constructor() { this.kotos = new Set(); this.parts = []; this.cost = this.band = this.bad = 0; this.ceil = Infinity; this.at = -1; this.clear(); }
   clear() { this.busy = this.done = this.other = this.blocks = 0; }
@@ -26,7 +26,7 @@ export class Hall {
   }
   // Every koto gets the same number. Says whether any had some to give.
   lower() { const who = this.who(), n = Math.max(LEAST, Math.floor((AIM - this.band) / this.cost / who.length - 176)); let any = false; for (const k of who) if (n < k.e.K) { k.most = n; k.fit(); any = true; } else k.most = Math.min(k.most, n); return any; }
-  raise(who) { if (!this.cost || !who.length) return; const n = Math.floor(Math.min((AIM - .05 - this.band) / this.cost, .8 * this.ceil) / who.length - 176); for (const k of who) if (n > k.e.K + 20) { k.most = n; k.fit(); } }      // never again as much as was once too much
+  raise(who) { if (!this.cost || !who.length) return; const all = who.reduce((a, k) => a + units(k.order.length), 0), room = this.band + this.cost * all <= FULL ? all : (AIM - .05 - this.band) / this.cost, n = Math.floor(Math.min(room, .8 * this.ceil) / who.length - 176); for (const k of who) if (n > k.e.K + 20 || n >= k.order.length && k.e.K < n) { k.most = n; k.fit(); } }      // never again as much as was once too much
   leave(k) { if (!this.kotos.delete(k)) return; this.parts = []; this.clear(); this.bad = 0; this.raise([...this.kotos]); }                                                              // the others have its time
 }
 
