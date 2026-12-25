@@ -65,6 +65,7 @@ export function lightKoto(c, notes, out, lengths, said) {
       const now = c.currentTime; if (m.type === 'song') { queue = []; later(m.notes, m.at0 ?? now + .1); } else if (m.type === 'add') later(m.notes, Math.max(now, m.at0 ?? 0)); else if (m.type === 'stop') { queue = []; clearInterval(timer); timer = 0; }
       else if (m.type === 'silence') { queue = []; for (const v of all) stop(v, now); live.fill(null); rubbed.fill(null); bend.fill(0); } else if (m.type === 'volume') master.gain.setTargetAtTime(m.value, now, .01); else run(m, now);
     },
+    close() { this.post({ type: 'stop' }); this.post({ type: 'silence' }); setTimeout(() => master.disconnect(), 100); },
     get voices() { return all.size; }, L, bend, master,
   };
 }

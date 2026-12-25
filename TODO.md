@@ -88,6 +88,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Try the curved border on a phone: enough room to push strings 5 to 8, and no harmonic or mute caught by mistake?
 - [x] Pushes on every string (the user, 24 December 2026): strings 1 to 4 too, the border between the hands ends further right at the top, and on phones the koto is seen straight from above, so string 13 has room below it for a swipe. With a high string 1 (some Hirajōshi have it an octave higher) the border follows its bridge
 - [ ] Try on a real phone: the new view of the koto. Are the gaps between the strings, 23 to 25 points, wide enough for tapping, and do strings 1 and 13 answer at the edge of the screen?
+- [ ] Check the performance on weaker Android phones: the sound tends to come late there (the user, 25 December 2026). First find out which it is: every note late by the same amount (the phone's own sound delay; "Find my delay" measures it), or later and later, or with gaps, when the phone is busy. To compare on the phone itself: Settings, "Show graphics and sound details", then pause a song and change Sound (Live or Stored) and Graphics (High, Light, No 3D), one at a time
 - [ ] Does free play sound better than songs on a phone? The user thought so, then doubted it (21 December 2026). Measured on the computer: same engine, same commands, the same ten notes of Sakura at most 1.6 dB apart. A busy phone calculates fewer resonances until the page is loaded again: under 1 dB in every band even at the fewest (60), the last seconds of the ringing up to 2.5 dB softer. Below that it changes to stored notes, where strings no longer ring along. If it comes up again: settings, "Show graphics and sound details", and compare the sound line in a song and in free play. Also to try: a finger left of the rings mutes the string, and in songs that area is wider
 - [ ] Listen to the vibrato: is it deep enough (60 cents), is five times a second right, and may it start after 0.35 s (0.2 s on pink notes)?
 - [ ] Vibrato: the pink long notes of the right hand are the places for it. New levels put them where a player would let the note sway, not on every note that is long; the songs we have are checked for that too
@@ -146,6 +147,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Simple picture without WebGPU that still looks good
 
 **Other features**
+- [x] Settings: one page for the menu and a pause. Graphics and sound quality change in the middle of a song, without a fresh start, also while a big screen shows it; what makes the notes, the tuning or the points is locked until the song is over (the user, 25 December 2026)
+- [ ] Try on a phone: change graphics and sound quality in the middle of a song. How long does it take, and does the sound come back cleanly?
 - [ ] Settings: a left-handed layout
 - [ ] Into the text list too: the details view (`quality.js`), the test scenes, and the lab, player and room pages
 - [ ] Languages: Hungarian first, then Japanese, checked by a fluent speaker before version 1.0
