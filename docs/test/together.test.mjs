@@ -8,6 +8,16 @@ let bad = 0; const ok = (yes, what) => { if (!yes) { bad++; console.log('FAILED'
 ok(C.nameOf('  A\u202Eb\n\tc\u0000  ') === 'Ab c', 'a name is one line of text, without signs that cannot be seen or that turn the writing direction'); ok([...C.nameOf('花'.repeat(50))].length === C.NAME && C.nameOf(null) === '' && C.nameOf('<b>x</b>') === '<b>x</b>', 'names are cut to their length and are otherwise left as they are');
 ok(Array.from({ length: 200 }, () => C.room()).every(C.isRoom) && !C.isRoom('AB1D') && !C.isRoom('abcd') && !C.isRoom(null), 'a room code has six letters that cannot be mistaken for each other');
 
+// ---- the size of the stage ----
+{
+  // An iPhone in full screen that is turned: with the news it says the new width and still the old height, and when the height follows only the layout shows it.
+  const heard = {}, page = { innerWidth: 393, innerHeight: 852, addEventListener: (k, f) => { heard[k] = f; } }, box = { clientWidth: 393, clientHeight: 852 }, told = [], wait = ms => new Promise(r => setTimeout(r, ms)); let laid;
+  const Z = C.sizeOf({ box, page, wait: 10, changed: () => told.push(`${Z.w}x${Z.h}`), observe: f => { laid = f; f(); } }); await wait(30); ok(Z.w === 393 && Z.h === 852 && !told.length, 'the stage has the size of its box, and nothing is set up again while it stays');
+  page.innerWidth = box.clientWidth = 852; heard.resize(); await wait(30); page.innerHeight = box.clientHeight = 393; laid(); laid(); await wait(30); ok(told.at(-1) === '852x393' && told.length === 2 && Z.w === 852 && Z.h === 393, `a phone that is turned gets a stage of its final size, also when the height follows late and without a word: ${told}`);
+  box.clientHeight = 300; laid(); box.clientHeight = 393; laid(); await wait(30); ok(told.length === 3 && told[2] === '852x393', 'while the size is still changing it is set up once, at the end'); laid(); await wait(30); ok(told.length === 3, 'news without a change set nothing up'); box.clientWidth = 0; Z.read(); ok(Z.w === 852, 'before the page is laid out the window says the size');
+  ok(!/\binner(Width|Height)\b/.test(readFileSync(new URL('../together.js', import.meta.url), 'utf8')), 'the big screen takes all its sizes from there');
+}
+
 // ---- parts ----
 {
   const at = n => n.at ?? n.t, bits = []; for (const p of SONGS) for (const [level, one] of [['easy', true], ['easy', false], ['normal', false], ['full', false]]) {
