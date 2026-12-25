@@ -45,19 +45,40 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
     <button type="button" class="main" id="thatsIt" data-t="tune.thats" hidden>That’s it</button>
     <div class="menu" id="menu">
       <p id="mineText" role="status"></p>
+      <section id="landing" aria-labelledby="gameTitle">
+        <h1 id="gameTitle" data-t="menu.title">Play the koto</h1>
+        <nav id="rounds" aria-label="Your paths" data-t-aria-label="map.title">
+          <button type="button" id="firstRound" aria-haspopup="dialog">Round 1</button>
+          <button type="button" id="secondRound" aria-haspopup="dialog">Round 2</button>
+          <button type="button" id="pathOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span data-t="journey.japan">Japan</span></button>
+        </nav>
+        <p id="routeHint" role="status"></p>
+        <div class="journey">
+          <div class="route">
+            <div class="journeyHead"><button type="button" id="routeOpen" aria-haspopup="dialog"><span class="sr" data-t="map.title">Your paths</span><span id="pathFew"></span></button><span id="upLevel"></span></div>
+            <div id="mini"></div><ol id="homeSteps" aria-labelledby="pathFew"></ol>
+          </div>
+          <h2 id="upSong" data-t="menu.loading">Loading the game…</h2>
+          <button type="button" class="main" id="continuePlay" disabled aria-describedby="upSong upLevel"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z"/></svg><span data-t="first.play">Play</span></button>
+        </div>
+        <nav class="shortcuts">
+          <a class="button" id="withOthers" href="together.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 2q4 1 4 7"/></svg><span data-t="menu.together">Play together</span></a>
+          <button type="button" id="setOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg><span data-t="menu.settings">Settings</span></button>
+        </nav>
+        <button type="button" id="allSongs" hidden class="quiet" data-t="first.all">All songs</button>
+        <label class="tongue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3c-5.5 5-5.5 13 0 18M12 3c5.5 5 5.5 13 0 18M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/></svg><select id="lang" data-t-aria-label="set.language" aria-label="Language"></select></label>
+      </section>
+      <button type="button" id="songsBack" data-t="path.back">Back</button>
       <div class="col" id="front">
-        <h1 data-t="menu.title">Play the koto</h1>
-        <p class="lead" data-t="menu.lead">Tap each blossom as it reaches its ring. Every one you catch helps your branch bloom.</p>
         <div class="now">
-          <div class="name"><h2 id="nowName"></h2><span id="nowMarks"></span><button type="button" class="quiet" id="allSongs" data-t="first.all">All songs</button></div>
+          <div class="name"><h2 id="nowName"></h2><span id="nowMarks"></span></div>
           <fieldset class="levels" id="levels"><legend class="sr" data-t="menu.level">Level</legend></fieldset>
           <div class="go"><button type="button" class="main" id="start" data-t="menu.start">Start</button><button type="button" id="watch" data-t="menu.watch">Listen first</button></div>
           <p class="locks" id="lockText" role="status" hidden></p><p id="levelText"></p>
           <details id="ways"><summary data-t="menu.more">More options</summary><label class="check read"><input type="checkbox" id="slowMode"><span><span data-t="menu.slow">Practice slowly</span><small data-t="menu.slowText">The song plays at 60% of its speed. No petals and no best score, and you cannot fail.</small></span></label><label class="check read"><input type="checkbox" id="readMode"><span><span data-t="menu.read">Play from the numbers</span><small data-t="menu.readText">No blossoms on the strings. The numbers of the strings pass in a line, as in koto notation.</small></span></label></details>
         </div>
         <div id="detailsHere"></div>
-        <nav class="tiles"><button type="button" id="pathOpen"><span data-t="map.title">Your paths</span><small id="pathFew"></small></button><button type="button" id="daily"><span data-t="menu.daily">Keep practicing</span><small id="dailyFew"></small></button><button type="button" id="free"><span data-t="menu.free">Free play</span></button><a class="button" id="withOthers" href="together.html" data-t="menu.together">Play together</a><button type="button" id="learn"><span data-t="menu.learn">Learn how</span></button><button type="button" id="style"><span data-t="menu.style">Your koto</span></button><button type="button" id="storeOpen"><span data-t="menu.store">Store</span><small id="storeFew"></small></button><button type="button" id="setOpen"><span data-t="menu.settings">Settings</span></button></nav>
-        <label class="tongue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3c-5.5 5-5.5 13 0 18M12 3c5.5 5 5.5 13 0 18M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/></svg><select id="lang" data-t-aria-label="set.language" aria-label="Language"></select></label>
+
         <p class="keys" id="keys" data-t="menu.loading">Loading the game…</p>
         <p class="keys" id="home" hidden data-t="menu.home">To play in full screen, turn your phone sideways. Or add the game to your Home Screen: hold your finger on the address, tap Share, then “Add to Home Screen”.</p>
         <p class="keys" id="fell" hidden><span data-t="menu.fell">The browser closed the game by itself last time, so it now runs in a lighter way.</span> <button type="button" id="fullAgain" data-t="menu.fullAgain">Try high quality again</button></p>
@@ -66,7 +87,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
         <p class="keys" id="total" hidden></p><p class="keys" id="menuOthers" hidden></p>
       </div>
       <div class="col" id="songList">
-        <div class="head"><h2 id="songsTitle" data-t="first.all">All songs</h2><p id="songNow"></p><button type="button" class="main" id="songsGo" data-t="menu.start">Start</button><button type="button" id="songsBack" data-t="path.back">Back</button></div>
+        <div class="head"><h2 id="songsTitle" data-t="first.all">All songs</h2></div>
         <fieldset class="songs" id="songs" aria-labelledby="songsTitle"></fieldset>
         <button type="button" class="quiet" id="mineAdd" data-t="mine.add">Add a level</button><input type="file" id="mineFile" multiple hidden>
       </div>
@@ -77,7 +98,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
       <div class="stop"><div><p id="mapName"></p><p id="mapText"></p></div><div class="go"><button type="button" class="main" id="mapGo" data-t="path.go">Continue</button><button type="button" id="mapBack" data-t="path.back">Back</button></div></div>
     </div>
     <div class="menu box path" id="path" role="dialog" aria-labelledby="pathTitle" hidden>
-      <div class="head"><span id="pathSign"></span><h2 id="pathTitle"></h2><p id="pathCount"></p><button type="button" class="quiet" id="roundMap" hidden data-t="path.map">Map</button><button type="button" class="quiet" id="roundToo" hidden data-t="region.round1">Round 1</button><button type="button" class="quiet" id="nightToo" hidden>Round 2</button><button type="button" class="quiet" id="schoolToo" hidden data-t="school.open">Koto school (trial)</button><button type="button" class="quiet" id="kotomenToo" hidden data-t="kotomen.open">Kotomen’s school (trial)</button><p id="pathAbout"></p></div>
+      <div class="head"><span id="pathSign"></span><h2 id="pathTitle"></h2><p id="pathCount"></p><button type="button" class="quiet" id="roundToo" hidden data-t="region.round1">Round 1</button><button type="button" class="quiet" id="nightToo" hidden>Round 2</button><button type="button" class="quiet" id="schoolToo" hidden data-t="school.open">Koto school (trial)</button><button type="button" class="quiet" id="kotomenToo" hidden data-t="kotomen.open">Kotomen’s school (trial)</button><p id="pathAbout"></p></div>
       <ol id="stops"></ol>
       <div class="stop"><div role="status"><p id="stopName"></p><p id="stopText"></p></div><div class="go"><button type="button" class="main" id="pathGo" data-t="path.play">Play</button><button type="button" id="pathBack" data-t="path.map">Map</button></div></div>
     </div>
@@ -116,6 +137,7 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !e.ctrlKey && !e.me
     <div class="menu settings" id="settings" role="dialog" aria-labelledby="setTitle" hidden>
       <h2 id="setTitle" data-t="set.title">Settings</h2>
       <p class="build" id="build" hidden><span data-t="set.version">Version</span> <a target="_blank" rel="noopener"></a></p>
+      <nav class="tiles" data-menu><button type="button" id="daily"><span data-t="menu.daily">Keep practicing</span><small id="dailyFew"></small></button><button type="button" id="free"><span data-t="menu.free">Free play</span></button><button type="button" id="learn"><span data-t="menu.learn">Learn how</span></button><button type="button" id="style"><span data-t="menu.style">Your koto</span></button><button type="button" id="storeOpen"><span data-t="menu.store">Store</span><small id="storeFew"></small></button></nav>
       <div class="col">
         <h3 data-t="set.any">Any time</h3>
         <fieldset class="levels" id="graphics" style="--n: 4"><legend data-t="set.graphics">Graphics</legend></fieldset>

@@ -20,5 +20,5 @@ export function settings({ st, keep, radio, el, system, power, change, shut }) {
     if (from !== 'pause') { Object.assign(st, { ahead: false, one: false, eyes: false, demo: false, mishaps: true }); for (const k of ['ahead', 'one', 'eyes', 'demo']) keep.set(`game-${k}`, 'no'); keep.set('game-mishaps', 'yes'); $('tuneFirst').checked = $('tuneFirst').disabled; keep.set('game-tune', $('tuneFirst').checked ? 'yes' : 'no'); /* by hand, unless the auto tuner is theirs */ }
     words(); put(); for (const k of ['graphics', 'calm', 'save', 'volume', 'lag', ...from === 'pause' ? [] : ['ahead', 'one']]) change(k);
   };
-  words(); put(); return { close: shut, put, lag(ms) { $('lag').value = ms; $('lag').oninput(); }, open(mode) { from = mode; $('settings').classList.toggle('box', mode === 'pause'); $('setGame').disabled = mode === 'pause'; put(); showCommit($('build')); } };
+  words(); put(); return { close: shut, put, lag(ms) { $('lag').value = ms; $('lag').oninput(); }, open(mode) { from = mode; $('settings').classList.toggle('box', mode === 'pause'); $('setGame').disabled = mode === 'pause'; for (const e of $('settings').querySelectorAll('[data-menu]')) e.hidden = mode === 'pause'; /* the places to go: leaving would end the song */ put(); showCommit($('build')); } };
 }
