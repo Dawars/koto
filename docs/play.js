@@ -153,7 +153,7 @@ function pickUp(id, lane, off = 0, mouse = false, x, y) {
 // It becomes the player's from Usagi on, or after three songs passed (half in bloom or more), with a ten-second exercise before; until then the koto bends by itself. Easy asks for pushes only.
 const warmUp = o => import('./warm-up.js').then(m => m.warmUp(o), o.done);      // the exercises: loaded when the first one comes, and kept for offline (LATER)
 const pads = new Map(), leftHand = () => !st.one && (st.level !== 'easy' /* from Normal on, golden and blue blossoms are always the left hand's */ || tricks.has('push') || !!st.rival?.left || !!st.room /* in a concert at once */ || st.song === 'usagi' || songsPassed(petals.passed) >= 3), lefty = () => st.mode === 'play' && !st.auto && (!!st.game?.c.left || touches());
-// Between the border and the rings the left hand touches the strings: a sounding one stops, with the soft tap of a fingertip, and one plucked while the finger lies there gives a harmonic. Never a wrong tap. Before the left hand is the player's, and in lessons, a touch there plucks.
+// README, "Notes to the code"
 // laid: finger or key, and the string it lies on.
 const laid = new Map(), lies = s => [...laid.values()].includes(s), touches = () => st.mode === 'play' && !st.auto && !st.lesson && !st.reading && !st.daily && leftHand();
 // Where a finger comes down: every string has four places. README, "Notes to the code"
@@ -165,7 +165,7 @@ const hands = () => handsFile ??= Promise.all([import('./left-hand.js'), import(
 // ---- harmonics ----
 // With one hand: one press in the middle of the string, where the blossom waits; the koto plucks by itself. Pressed a little beside it still counts, further off the string sounds dull.
 const tricks = new Set(keep.get('game-tricks', '').split(',').filter(Boolean)), NEAR = touch.matches ? 40 : 32;
-// With both hands, as on a real koto: the left one touches the middle of the string, a soft tap, and has to be down when the right one plucks. Lifted, it counts no more: a pluck without it is the open string. Two fingers never land at the same moment, so the left one may be 0.05 s later (JOIN).
+// README, "Notes to the code"
 // rests: the fingers of the left hand. s: the string, or null for a key, which needs no place. A fingertip also covers the strings beside it. "Play with one hand" keeps the single press.
 const JOIN = 50, SEEN = 1.9, rests = new Map(), plucked = new Map(), twoHands = () => !st.one, resting = s => [...rests.values()].some(q => q === null || Math.abs(q - s) <= 1);
 function rest(id, s, b) {      // the left hand comes down. b: the white blossom it is for; none in free play
@@ -381,7 +381,7 @@ function spot() {
   else if (['song', 'slow', 'vs'].includes(p.screen)) p.step = m === 'tune' ? 'tune' : m === 'unlock' && st.card !== 'ready' ? st.card : '';
   p.over = st.ear ? 'delay' : st.set ? 'settings' : $('store').open ? 'store' : st.songs ? 'songs' : st.sending ? 'send' : ''; st.spot = placeHash(p); return nav.at(p);
 }
-// Brings the page to a place: the one in the address after a refresh (first), or the one the browser's back and forward buttons lead to. While it works the address is left alone, and at the end it is set to where the page really is, which may be the menu: a song that no longer exists, a result that is gone.
+// README, "Notes to the code"
 const maySend = () => st.then?.[0] === 'answer' || !$('dareMake').hidden;      // the result has something to send: an answer to a challenge, a challenge, or the day's phrase
 const hot = () => !!sound.ctx && (sound.silent || sound.ctx.state === 'running');      // sound runs already: a screen that needs it can start at once
 function visit(p, first = false) {

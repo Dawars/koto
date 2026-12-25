@@ -1,5 +1,5 @@
 // The scales a player collects. What the card says about each one is in texts.js (scale.hira.about); the names are repeated there. The first song in a new scale starts with a card and a tuning that cannot be skipped.
-// Hirajoshi and Nogijoshi are standard koto tunings; the others were set for these songs. Background: ndl.go.jp/kaleido/entry/24/3.html, japanese-music.com/about-koto, mtosmt.org 30.4 (Koizumi, translated by Hynes-Tawa). The story of the E sharp: Japanese Wikipedia, 荒城の月 (told by Kazuya Mori about Kunihiko Hashimoto).
+// README, "Notes to the code"
 export const SCALES = {
   hira: { name: 'Hirajōshi', kanji: '平調子', seal: '平', songs: ['sakura', 'sakura-long'] },
   miyako: { name: 'Miyako-bushi', kanji: '都節', seal: '都', songs: ['usagi', 'edo'] },

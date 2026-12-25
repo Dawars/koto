@@ -159,7 +159,7 @@ function feet(s, x, D, flat = false) {
   const m = (s === 12 && !flat ? e : .113) - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s) * (loose.tame ? .8 : 1))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
 }
 export const stringAcross = s => -stringY(s);
-// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end. cut: the string that is missing (snap.js), with its bridge; both are hidden inside the wood. tame: on phones all bridges stand on the wood, and closer together, so that the strings fan out only a little. That is not how a koto is, but they fill the height of the screen everywhere (README).
+// README, "Notes to the code"
 export const loose = { gone: new Set(), down: new Set(), cut: null, tame: false };
 const seats = [];
 export function seatOf(s, L) {                                                  // asked many times a picture: the last answer for every string is kept
