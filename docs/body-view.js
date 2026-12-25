@@ -159,7 +159,7 @@ function feet(s, x, D, flat = false) {
   const m = (s === 12 && !flat ? e : .113) - D / 2, y = Math.max(-m, Math.min(m, stringAcross(s) * (loose.tame ? .8 : 1))); return [y - D / 2, topZ(x, y - D / 2), y + D / 2, topZ(x, y + D / 2)];
 }
 export const stringAcross = s => -stringY(s);
-// gone: bridges that loose.js draws just now, because they lean or lie; here they are hidden inside the wood. down: their strings run straight from end to end. cut: the string that is missing (snap.js), with its bridge; both are hidden inside the wood. tame: on phones all bridges stand on the wood, and closer together, so that the strings fan out only a little. That is not how a koto is, but they fill the height of the screen everywhere (README).
+// README, "Notes to the code"
 export const loose = { gone: new Set(), down: new Set(), cut: null, tame: false };
 const seats = [];
 export function seatOf(s, L) {                                                  // asked many times a picture: the last answer for every string is kept
@@ -303,7 +303,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   // The game's picture. Nothing is sent to the graphics chip while nothing changes.
   let glowing = false, embers = 0, moving = false, timing = false; const pace = { took: 0, sharp: 0 };
   function stillFrame(now) {
-    const gap = now - (last || now), dt = Math.min(.05, gap / 1000); last = now; const c = sound.ctx, heard = c ? c.currentTime - (c.outputLatency || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
+    const gap = now - (last || now), dt = Math.min(.05, gap / 1000); last = now; const c = sound.ctx, heard = c ? c.currentTime - (sound.late || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
     const cam = drive.camera(cv.clientWidth, cv.clientHeight); for (let i = 0; i < 16; i++) if (Math.abs(cam.m[i] - seen[i]) > 1e-6) { dirty = true; break; } size(); if (dirty) idle = 0; else if (work && ++idle > 40) { drop(work); work = null; }
     const live = loud.some(v => v > 0) || queue.length || !still || big.some((v, b) => v * gains[b] > 1e-4); let pressed = false; if (drive.bend) for (let s = 0; s < NS; s++) { const b = drive.bend(s, bend[s]); if (Math.abs(b - low[s]) > 1e-3) { low[s] = b; pressed = true; } } const sways = swaying(now, gap); if (!dirty && !live && !moving && !sways && !pressed && !embers) return false; moving = !!live;
     ease(dt); lockPhases(dt); const n = bodyState(dt), was = glowing; embers = n ? 1 / STEADY.fall : Math.max(0, embers - dt); /* the light goes on fading after the last sound */ glowing = embers > 0; strings(dt, [0]); if (dirty) seen.set(cam.m);
@@ -317,7 +317,7 @@ export async function bodyView(root, { sound, calm = matchMedia('(prefers-reduce
   }
   let due = 0, shown = '', textAt = 0; const wake = () => { if (drive) dirty = true; else due ||= requestAnimationFrame(frame); };
   function frame(now) {
-    due = 0; if (broken || !cv.clientWidth) return; if (rigid) return stillFrame(now); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; size(); const c = sound.ctx, heard = c ? c.currentTime - (c.outputLatency || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
+    due = 0; if (broken || !cv.clientWidth) return; if (rigid) return stillFrame(now); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; size(); const c = sound.ctx, heard = c ? c.currentTime - (sound.late || 0) - (sound.lag || 0) : 0; while (queue.length && (queue[0].t <= heard || queue.length > 40)) take(queue.shift());
     const tiles = st.mode ? [0] : st.solo >= 0 ? [st.solo + 1] : st.lay === 'split' ? [0, 1, 2, 3, 4, 5] : [0], cols = tiles.length > 1 ? (rectW > 900 ? 3 : 2) : 1, rows = Math.ceil(tiles.length / cols), w = Math.floor(cv.width / cols), h = Math.floor(cv.height / rows); ease(dt); lockPhases(dt); bodyState(dt); if (st.mode) oneMode(dt); strings(dt, tiles); const cam = drive ? drive.camera(w, h) : camera(w / h);
     tiles.forEach(t => { const o = t * STEP / 4; uni.set(cam.m, o); uni.set([...cam.e, 1], o + 16); uni.fill(0, o + 20, o + 28); if (t) uni[o + 20 + t - 1] = 1; else uni.fill(1, o + 20, o + 20 + NB); uni[o + 25] = st.mode ? Math.cos(oneTurn) : 0; uni[o + 26] = st.lines ? 1 : 0; uni.set([...(t ? rgb(RANGES[t - 1][2]).map(v => v ** .45) : [1, .96, .82]), glow], o + 28); uni.set([2 / w, 2 / h, t, cv.width / rectW * Math.max(.3, Math.min(1, w / cv.width * rectW / 700))], o + 32); }); dev.queue.writeBuffer(bT, 0, uni);
     const enc = dev.createCommandEncoder(), k = enc.beginComputePass(); k.setPipeline(pMove); k.setBindGroup(0, gMove); k.dispatchWorkgroups(Math.ceil(n / 64)); k.end();

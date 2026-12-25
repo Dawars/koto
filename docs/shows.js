@@ -1,6 +1,6 @@
-// The fifteen show pieces, one for each stage of "Play together" (../scores/show/ has their scores, their stories and how they are written). Two kotos that people play; shakuhachi, shamisen and bass koto accompany (band.js).
-// Only a room has them: together.js and together-phone.js load this file, a player alone never does. Provisional since 25 December 2026: they are still being revised.
-import { CREW, FLOORS, TUNE } from './game-core.js'; import { piece } from './duets.js'; import { prepare } from './note-events.js'; import { feel } from './feel.js'; import { midi } from './band-score.js'; import { SONG_SCENE } from './looks.js'; import { EN } from './texts.js'; import { PIECES } from './show-pieces.js';
+// The songs that only "Play together" has: the fifteen show pieces, one for each stage (../scores/show/ has their scores, their stories and how they are written). Two kotos that people play; shakuhachi, shamisen and bass koto accompany (band.js).
+// And four songs of our own (originals.js). Only a room has them all: together.js and together-phone.js load this file, a player alone never does. The show pieces are provisional since 25 December 2026: they are still being revised.
+import { CREW, FLOORS, TUNE } from './game-core.js'; import { piece } from './duets.js'; import { prepare } from './note-events.js'; import { feel } from './feel.js'; import { midi } from './band-score.js'; import { SONG_SCENE } from './looks.js'; import { EN } from './texts.js'; import { PIECES } from './show-pieces.js'; import { originals } from './originals.js';
 // The speed of a piece as a curve. It is written at its fastest speed, and pace says for a part where in it (in beats) which speed is reached: { lights: [[0, 112], [28, 112], [32, 94]] }. Between two points it changes evenly; a part that is not named goes on as the one before ended.
 // steady: every part at one speed, as the scripts in ../scores need it that count beats. swell: [part, beat] or [part, beat, mark]: from there the loudness of the kotos moves evenly to the next mark.
 export const speeds = steady => function bend(p, pace, swell = []) {
@@ -44,8 +44,16 @@ export const WORDS = {
   zwiefacher: ['Zwiefacher (A Bavarian Dance)', 'Zwiefacher (Bayerischer Tanz)', 'Zwiefacher (Un baile bávaro)', 'Zwiefacher (Une danse bavaroise)', 'Zwiefacher (Bajor tánc)', 'ツヴィーファッハー'],
   lanchid: ['Lánchíd (The Chain Bridge at Dusk)', 'Lánchíd (Die Kettenbrücke in der Dämmerung)', 'Lánchíd (El Puente de las Cadenas al anochecer)', 'Lánchíd (Le pont des Chaînes au crépuscule)', 'Lánchíd alkonyatkor', '鎖橋'],
 };
+// The four songs: their names, and the background each of them brings
+export const FOUR = {
+  kitsunebi: ['Kitsunebi (Foxfire)', 'Kitsunebi (Fuchsfeuer)', 'Kitsunebi (Fuegos de zorro)', 'Kitsunebi (Feux de renard)', 'Kitsunebi (Rókatűz)', '狐火'],
+  tako: ['Tako (The Kite)', 'Tako (Der Drachen)', 'Tako (La cometa)', 'Tako (Le cerf-volant)', 'Tako (A papírsárkány)', '凧'],
+  'tobi-ishi': ['Tobi-ishi (Stepping Stones)', 'Tobi-ishi (Trittsteine)', 'Tobi-ishi (Piedras para cruzar)', 'Tobi-ishi (Pierres de gué)', 'Tobi-ishi (Lépőkövek)', '飛び石'],
+  'yuki-no-eki': ['Yuki no eki (Station in the Snow)', 'Yuki no eki (Bahnhof im Schnee)', 'Yuki no eki (Estación en la nieve)', 'Yuki no eki (La gare sous la neige)', 'Yuki no eki (Állomás a hóban)', '雪の駅'],
+}, BACK = { kitsunebi: 'firefly', tako: 'alps', 'tobi-ishi': 'kyoto', 'yuki-no-eki': 'snow' };
 // One finished piece. steady: see above. Its own file says expressed, so expression.js leaves it alone: it would slow down at the end of every phrase, and here the pulse has to go through.
-export const make = (build, steady = false) => build({ ...TOOLS, bend: speeds(steady) });
-for (const id of Object.keys(WORDS)) if (!CREW.some(q => q.id === id)) { const p = Object.assign(make(PIECES[id]), { late: true, crew: true, equal: true }); feel([p.notes, p.second.notes], { id, quarter: p.quarter, pitch: (n, part) => (part ? p.second : p).tuning.strings[n.s], floors: FLOORS }); prepare(p.second); CREW.push(p); SONG_SCENE[id] = p.scene; }      // equal: a piece for two people, whose second koto is more than an accompaniment (dynamics.js)
-const worded = i => Object.fromEntries(Object.entries(WORDS).map(([id, t]) => [`song.${id}.title`, t[i]])); Object.assign(EN, worded(0));
+export const make = (build, steady = false) => build({ ...TOOLS, bend: speeds(steady) }), songs = steady => make(originals, steady);
+const join = (p, scene, more) => { Object.assign(p, { late: true, crew: true, ...more }); feel([p.notes, p.second.notes], { id: p.id, quarter: p.quarter, pitch: (n, part) => (part ? p.second : p).tuning.strings[n.s], floors: FLOORS }); prepare(p.second); CREW.push(p); SONG_SCENE[p.id] = scene; };
+if (!CREW.length) { for (const id of Object.keys(WORDS)) { const p = make(PIECES[id]); join(p, p.scene, { show: true, equal: true }); } for (const p of songs()) join(p, BACK[p.id]); }      // equal: a piece for two people, whose second koto is more than an accompaniment (dynamics.js). show: one of the fifteen
+const worded = i => Object.fromEntries(Object.entries({ ...WORDS, ...FOUR }).map(([id, t]) => [`song.${id}.title`, t[i]])); Object.assign(EN, worded(0));
 export async function wearTitles(lang = document.documentElement.lang) { const i = LANGS.indexOf(lang); if (i > 0) Object.assign((await import(`./texts.${lang}.js`)).default, worded(i)); }

@@ -24,6 +24,9 @@ Three songs of the game for koto 1 (the player), koto 2 (a second player, or the
 
 `node scores/band.mjs edo-ensemble out.wav` plays one into a file, `only=koto1,koto2` leaves players out, and `loud` says how loud each player is in each part.
 
+## Four new songs
+Our own from the first note, made to be remembered: `kitsunebi`, `tako`, `tobi-ishi`, `yuki-no-eki`. In "Play together" only. The notes are in `../docs/originals.js`; `songs.md` has the pictures, the rules and how they were checked for likeness to other pieces. They are played by `band.mjs`, checked by `check.mjs` and printed by `sheet.mjs` like the others. `hooks.mjs` counts how often each hook comes back, `alike.mjs` compares the tunes with the pieces that are here.
+
 ## Fifteen show pieces
 One for each stage of "Play together" that came with the backdrops of "Your koto": the seasons, old tales, a graveyard, the Oktoberfest, Budapest. They are in `show/`, a file and a page for each; `show/README.md` has the table, how they are written and why. They are in the game, in rooms only, and still being revised: after a change run `node scores/bundle.mjs`. `node scores/try.mjs <id> sound` checks one and plays it into a file, `hooks.mjs` counts how often its hook comes back, `alike.mjs` compares its tune with the pieces that are here.
 

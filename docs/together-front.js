@@ -5,7 +5,7 @@ const { sin, cos, PI, floor, min, max, hypot } = Math, INK = '#2b2636', PAPER = 
 
 // ---- people ---- on one sheet as in together-crowd.js: BACKS figures from behind, then one player for each colour, without arms (arms() below)
 export const BACKS = 12, LOW = [.33, .66];      // LOW: where a hand with a fan is. They hold it beside the head, so that it hides nobody's koto
-const BEHIND = ['maiden', 'man', 'wife', 'band', 'child', 'man', 'maiden', 'scarf', 'wife', 'man', 'oldwoman', 'band'], PLAYERS = ['maiden', 'man', 'wife', 'band', 'oldwoman', 'oldman', 'scarf', 'monk'], NAMES = ['stripes', 'hemp', 'waves', 'dots', 'flowers', 'checks', 'plain', 'bars'];
+const BEHIND = ['maiden', 'man', 'wife', 'band', 'child', 'man', 'maiden', 'scarf', 'wife', 'man', 'oldwoman', 'band'], PLAYERS = ['maiden', 'man', 'wife', 'band', 'oldwoman', 'oldman', 'scarf', 'monk', 'wife', 'man'], NAMES = ['stripes', 'hemp', 'waves', 'dots', 'flowers', 'checks', 'plain', 'bars'];
 const smooth = p => curve(p, true, 5), both = (p, k) => p.map(([x, z]) => [k * x, z]);
 // The colour of a player's kimono, a little darker than that of their petals, as dyed cloth is.
 export const gown = i => mixed(mixed(COLOURS[i % COLOURS.length].main, INK, .34), '#8f7f6d', .12);

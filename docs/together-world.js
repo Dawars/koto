@@ -8,17 +8,18 @@ const chance = (s, n) => { const v = sin(s * 127.1 + n * 311.7) * 43758.5453; re
 const raw = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), rgb = h => raw(h).map(v => v ** 2.2), dice = s => () => (s = s * 48271 % 2147483647) / 2147483647;
 
 // ---- where the kotos lie ---- in an arc that is open towards the audience, so that all players look at the middle: end to end, GAP between the right end of one and the left end of the next, and each turned by FAN against its neighbour, as Okimasa Kazushi lays them out (youtube.com/watch?v=Mxg9iqCWOQY, from 3:00). FAN is read off his drawing. The outermost are never turned by more than FAN, so four in a row stand closer to a line.
-// More than three lie in two such rows. His teacher sits opposite, with the back to where the audience would be; at a concert nobody does. One koto alone is a little slanted.
-export const TURN = .15, GAP = .25, FAN = PI / 6, ROWS = 1.5, RAISED = .075, LONG = 1.82;      // TURN, FAN: radians. GAP, ROWS (from row to row), LONG: metres. RAISED: how high the lower edge of a koto lies over the floor
-function arc(m, back) {
-  if (m === 1) return [{ x: .93, y: back, turn: TURN }]; const step = min(FAN, 2 * FAN / (m - 1)), all = []; let x = 0, y = 0;
+// More than three lie in two such rows, a ninth and a tenth before them, inside the half circle, nearest to the audience. His teacher sits opposite, with the back to where the audience would be; at a concert nobody does. One koto alone is a little slanted.
+export const TURN = .15, GAP = .25, FAN = PI / 6, ROWS = 1.5, RAISED = .075, LONG = 1.82, INNER = [1.5, 1.82], BRINK = 2.3;      // TURN, FAN: radians. GAP, ROWS (from row to row), LONG: metres. RAISED: how high the lower edge of a koto lies over the floor. INNER: from the second row to the two inside it, from the players' side and from the audience's, where the players' bodies need room. BRINK: no mat reaches nearer to the audience than this, or it would hang over the edge of the stage
+function arc(m, back, most = 1) {      // most: how much of FAN they may be turned
+  if (!m) return []; if (m === 1) return [{ x: .93, y: back, turn: TURN * most }]; const step = min(FAN, 2 * FAN / (m - 1)) * most, all = []; let x = 0, y = 0;
   for (let i = 0; i < m; i++) { const turn = ((m - 1) / 2 - i) * step; if (i) { x += GAP * cos(turn + step / 2); y -= GAP * sin(turn + step / 2); } x += LONG * cos(turn); y -= LONG * sin(turn); all.push({ x, y, turn }); }
   const low = min(...all.flatMap(p => [p.y, p.y + LONG * sin(p.turn)])); return all.map(p => ({ x: p.x - x / 2, y: p.y - low + back, turn: p.turn }));
 }
 // front: seen from the audience (together-front.js). Then everything is turned by half a circle, and the camera stays as it is; the row behind sits between those before it.
 export function places(n, front = false) {
-  const k = n < 4 ? 0 : floor(n / 2), all = [...arc(n - k, 0)]; if (k) all.unshift(...arc(k, ROWS)); if (!front) return all;
-  return all.map(({ x, y, turn }, i) => { const near = i < k; return { x: -x + (k && n % 2 === 0 ? near ? -.5 : .5 : 0), y: near ? -y - .3 : -y, turn: turn + PI, near, far: k > 0 && !near }; });
+  const m = min(n, 8), k = m < 4 ? 0 : floor(m / 2), all = [...arc(k || 0, ROWS).map(p => ({ ...p, row: 1 })), ...arc(m - k, 0).map(p => ({ ...p, row: 0 })), ...arc(n - m, ROWS + INNER[+front], .35).map(p => ({ ...p, row: 2 }))];
+  if (!front) { const over = max(0, max(...all.flatMap(p => matOf(p, false).map(q => q[1]))) - BRINK); return over ? all.map(p => ({ ...p, y: p.y - over })) : all; }
+  return all.map(({ x, y, turn, row }) => { const near = row > 0; return { x: -x + (row === 2 ? n === 9 ? .05 : .35 : k && m % 2 === 0 ? row ? -.5 : .5 : 0), y: near ? -y - .3 : -y, turn: turn + PI, row, near, far: k > 0 && !near }; });
 }
 export const onKoto = ({ x, y, turn }, [a, b, c]) => { const C = cos(turn), S = sin(turn); return [x - C * a - S * b, y + S * a - C * b, c + RAISED]; };      // from the koto's own metres (a: from its right end to the left, b: towards the player, c: up) into the world
 const EDGE = [[-.06, .13, .08], [1.88, .13, .08], [1.88, -.13, .08], [-.06, -.13, .08], [-.06, .13, 0]];
@@ -97,7 +98,7 @@ const SET = {
     return { rows: Array.from({ length: 5 }, (_, r) => ({ y: 4.62 + r * .95, z: .1 + .13 * r, half: 6.6, gap: .66 })), stand: 0, coats: COATS.garden, hang: { y: 4.05, z: 2.42, kind: 'blossom' }, key: [2.0, 1.72, 1.28], sky: [.30, .38, .50], ground: [.20, .20, .13], fog: [.46, .60, .68], thick: .0042, air: [.80, .82, .72, .06], top: [.10, .30, .56], low: [.66, .72, .70], lamps: [] };
   },
 };
-const STONES = [[-1.95, 2.35, 1.15], [3.1, 2.75, .9], [-4.6, 1.5, 1]], AWAY = STONES.map(() => [99, 99, 1]);
+const STONES = [[-2.6, 2.85, 1.15], [3.1, 2.75, .9], [-4.6, 1.5, 1]], AWAY = STONES.map(() => [99, 99, 1]);
 
 // ---- people ---- drawn in together-crowd.js. claps: how many clap along with a song
 // A person is made of flat sheets, one just before the other: the body (kind 0, in strips, so that it can bend), the head (2) and a fan (1). x from -1 to 1, z from 0 to 1.

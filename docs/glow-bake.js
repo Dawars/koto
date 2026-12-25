@@ -26,6 +26,7 @@ export async function glowLayer(A, top, rim, calm) {
     g.save(); g.setTransform(SOFT, 0, 0, SOFT, 0, 0); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineTo(x2, y2); g.closePath(); g.clip(); const A_ = a * k, B = b * k, C = cc * k, D = d * k;
     g.setTransform(SOFT * A_, SOFT * B, SOFT * C, SOFT * D, SOFT * (x0 - A_ * u0 - C * v0), SOFT * (y0 - B * u0 - D * v0)); g.drawImage(strip, 0, 0); g.restore(); };
   return {
+    get on() { return shown; },
     draw(ms) {
       const all = !A.view && !calm.matches && A.look ? A.shake.map((t, s) => strength(J, s, (ms - t) / 1000)) : [], k = share(all.reduce((a, b) => a + b, 0)), dt = Math.max(0, Math.min(.1, (ms - before) / 1000)); before = ms; const live = calm.matches ? null : A.lights?.(ms) ?? null;      // lights: the glow from the sound of this moment (glow-live.js); false while the wood is still, null when there is none
       // What the music asks for, and what is shown of it: the light never jumps (steady in glow-light.js), also when a string is plucked again and starts from nothing.

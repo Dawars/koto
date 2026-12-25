@@ -2,6 +2,8 @@
 
 As of 2026-12-23. Code read: `docs/` on `main` at 7862253 (`quick.js`, `sound.js`, `koto-processor.js`, `light-sound.js`, `second-koto.js`, `saver.js`, `together*.js`) and `ios/`. The graphics side is in [Koto graphics tiers](Koto%20graphics%20tiers.md).
 
+**Since then:** the iPhone app was given up on 2026-12-25 and its code removed from the repository. iPhones play the website in Safari. What this report says about the app is history.
+
 **In short:** there are four ways the koto is heard.
 1. **The live koto, calculated in full:** 13 strings joined to all 718 body resonances, on the browser's audio thread in WebAssembly.
 2. **The same on phones, but sized to the phone:** it starts at the 289 resonances heard most, and grows or shrinks with the time the phone has.
