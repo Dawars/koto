@@ -1,4 +1,4 @@
-import { FINGER, roll } from './tremolo.js'; import { evenly, placeFor, USUAL } from './koto-model.js';
+import { FINGER, roll } from './tremolo.js'; import { forceAt, placeFor, USUAL } from './koto-model.js';
 // A scrape, on two strings, and a slide: README, "Notes to the code"
 export const rubPair = s => s > 11 ? [11, 12] : [s, s + 1];
 export const slideStrings = n => n.run ? n.run.map(q => q.s) : Array.from({ length: Math.abs(n.to - n.s) + 1 }, (_, i) => n.s + i * Math.sign(n.to - n.s)), slideTime = u => u + .5 * Math.sin(2 * Math.PI * u) / (2 * Math.PI), slideForce = (i, n) => .72 + .28 * Math.max(0, 1 - Math.min(i, n - 1 - i) / 3);
@@ -16,7 +16,7 @@ export function noteEvents(n, at, soonest = 0.03) {
   const { along } = n; if (n.tech === 'tremolo') return roll(n).flatMap(q => noteEvents(along ? { ...q, along } : q, at, soonest));      // drawn anew every time
   if (n.tech === 'slide') return slideNotes(n).flatMap(q => noteEvents(along ? { ...q, along } : q, at, soonest));
   const { dt: late = 0, gain = 1, opt = n.bare && n.tech !== 'harmonic' ? FINGER : undefined, bend = [], held } = n.play ?? {}, on = n.t + late, gap = at(n.next) - at(n.t), contact = opt?.contact ? Math.min(opt.contact, 450 * gap) : 4, pos = placed(n, opt?.pluckPos);
-  const ev = [{ type: 'press', s: n.s, semis: n.start, time: 0.006, t: Math.max(0, at(on) - 0.035) }, { type: 'pluck', s: n.s, vel: n.vel * gain * (pos ? evenly(pos, opt?.pluckPos) : 1), opt: { ...opt, ...(pos ? { pluckPos: pos } : {}), ...(opt?.contact ? { contact } : {}), ...(n.tech === 'harmonic' ? { touch: 0.5 } : {}), ...seen(n) }, t: Math.max(soonest, at(on) - contact / 1000) }], c = n.curve.filter(q => n.t + q[0] < n.next - 0.06);
+  const ev = [{ type: 'press', s: n.s, semis: n.start, time: 0.006, t: Math.max(0, at(on) - 0.035) }, { type: 'pluck', s: n.s, vel: forceAt(n.vel * gain, pos, opt?.pluckPos), opt: { ...opt, ...(pos ? { pluckPos: pos } : {}), ...(opt?.contact ? { contact } : {}), ...(n.tech === 'harmonic' ? { touch: 0.5 } : {}), ...seen(n) }, t: Math.max(soonest, at(on) - contact / 1000) }], c = n.curve.filter(q => n.t + q[0] < n.next - 0.06);
   if (held) ev.shift();
   for (const [dt, d] of bend) ev.push({ type: 'press', s: n.s, semis: n.start + d, time: 0.01, t: Math.max(0, at(n.t + dt)) });
   for (const [dt, d] of c) ev.push({ type: 'press', s: n.s, semis: n.start + d, time: 0.02, t: at(n.t + dt) });

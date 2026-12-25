@@ -69,7 +69,7 @@ export const lengthFor = f => waveSpeed() / (2 * f);
 export const freqFor = (L, semis = 0) => waveSpeed(semis) / (2 * L);
 
 // How hard to pluck at a place (m from the end), so that it is about as loud as at the usual place. Made up: README, "Notes to the code"
-export const evenly = (pos, from = DEFAULTS.pluckPos) => pos ? (from / pos) ** .8 : 1;
+export const evenly = (pos, from = DEFAULTS.pluckPos) => pos ? (from / pos) ** .8 : 1, forceAt = (v, pos, from) => Math.min(v * evenly(pos, from), Math.max(v, 1.3));      // forceAt: the same, but no place asks for more than 1.3
 // USUAL: where the rings are, m from the end bridge. placeFor: the place for the sound, for a hand so far from there
 export const USUAL = .055, placeFor = on => on >= 0 ? DEFAULTS.pluckPos + on : .006 + (USUAL + Math.max(-USUAL, on)) * (DEFAULTS.pluckPos - .006) / USUAL;
 

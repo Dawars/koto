@@ -1,4 +1,4 @@
-import { crossed } from './strings.js'; import { evenly, placeFor } from './koto-model.js'; import { slideNotes } from './note-events.js'; import { loudAt } from './game-core.js';
+import { crossed } from './strings.js'; import { forceAt, placeFor } from './koto-model.js'; import { slideNotes } from './note-events.js'; import { loudAt } from './game-core.js';
 // Glissandi in songs where nobody asked for one: a finger that runs across the strings, or keys pressed one after the other. play.js makes the sound; here is what it costs.
 // A tap that catches nothing is a wrong tap. The first strings of a glissando look just like one, so such a tap waits a moment: when the hand runs on, it was none. A glissando is free. A finger that slides onto a string sounds it, but catches no blossom there: only an orange ribbon asks for sliding, everything else for a touch of its own. Keys are touches, so they do catch: a run of keys over a blossom and further than the string beside it counts as one wrong tap.
 export const SETTLE = 250, KEYS = 160, RUN = 3;      // ms a tap waits; ms from key to key; so many keys in a row are a glissando (a finger shows it by moving)
@@ -46,7 +46,7 @@ export function wiping({ stage, lay, on, gap }) {
 export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, letGo, score, tr, gapAt, rubs, runs, holds, pressed, glide, zig }) {
   const spot = b => ({ b, far: 0, ripe: true }), over = b => now() > b.t + b.slide.end + 1.5 * st.game.c.speed;
   const S = {
-    sound(b, s, force = 1, x) { const { along } = b.notes[0], pos = along ? placeFor(along / 100) : undefined; strike(s, Math.min(.9, slideNotes(b.notes[0])[b.slide.strings.indexOf(s)].vel * force) * evenly(pos), pos ? { pluckPos: pos } : undefined, undefined, x); },
+    sound(b, s, force = 1, x) { const { along } = b.notes[0], pos = along ? placeFor(along / 100) : undefined; strike(s, forceAt(Math.min(.9, slideNotes(b.notes[0])[b.slide.strings.indexOf(s)].vel * force), pos), pos ? { pluckPos: pos } : undefined, undefined, x); },
     hit(r, s, force) {
       const b = r.b; if (!b.slide.strings.includes(s) || r.seen.has(s)) return; r.seen.add(s); S.sound(b, s, force, r.x);
       if (r.seen.size >= b.slide.need && stage.holding.has(b) && st.game.held(b)) { stage.burst(s, b.state, b.slide.run ? undefined : tr('mark.slide')); score(); st.lesson?.slid?.(b.slide.dir); }

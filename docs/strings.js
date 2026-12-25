@@ -1,5 +1,5 @@
 // What happens on a string, the same on every screen. A screen says what is played; how a string sounds and swings is here and nowhere else, and the light along it in left-show.js (strings.test.mjs looks for copies).
-import { GEOM, stringY, evenly, USUAL, placeFor } from './koto-model.js'; import { JI } from './ji.js'; import { noteEvents, slideNotes } from './note-events.js';
+import { GEOM, stringY, forceAt, USUAL, placeFor } from './koto-model.js'; import { JI } from './ji.js'; import { noteEvents, slideNotes } from './note-events.js';
 // ---- the picture ----
 // The part of a string that swings goes from its right end to the right edge of its bridge. freeEnd: that edge, for a string of length L.
 export const freeEnd = L => GEOM.headX + L - JI.depth / 2;
@@ -19,9 +19,9 @@ export function strings({ st, sound, stage, wake, bent = () => 0, lies = () => f
     ring(s) { stage.shake[s] = performance.now(); st.last = s; wake(); },
     press(s, semis, time = .07) { sound.later({ type: 'press', s, semis, time }); },
     // One string is plucked by the player, or for them: bent as far as a hand holds it, a harmonic when a finger lies on it.
-    strike(s, vel = .6, opt = lies(s) ? { touch: .5 } : {}, x, seen) { if (stage.cut === s) return; /* snap.js */ const at = pluckAt(stage, s, x); H.press(s, bent(s), .006); sound.later({ type: 'pluck', s, vel: vel * evenly(at.pluckPos), opt: { ...opt, ...at, ...placed(stage, s, seen) } }); H.ring(s); },      // seen: where the finger is, when the sound does not go by it
+    strike(s, vel = .6, opt = lies(s) ? { touch: .5 } : {}, x, seen) { if (stage.cut === s) return; /* snap.js */ const at = pluckAt(stage, s, x); H.press(s, bent(s), .006); sound.later({ type: 'pluck', s, vel: forceAt(vel, at.pluckPos), opt: { ...opt, ...at, ...placed(stage, s, seen) } }); H.ring(s); },      // seen: where the finger is, when the sound does not go by it
     // Notes with all that belongs to them: bends, slides, tremolos (note-events.js). x: as in strike.
-    sing(notes, speed, x) { if (x !== undefined) notes = notes.map(n => { if (n.bare || /rub|slide|tremolo/.test(n.tech)) return { ...n, ...placed(stage, n.s, x) }; const at = pluckAt(stage, n.s, x, n.along); return { ...n, along: 0, vel: n.vel * evenly(at.pluckPos), play: { ...n.play, opt: { ...n.play?.opt, ...at } } }; }); sound.later({ type: 'add', notes: notes.flatMap(n => noteEvents(n, t => (t - n.t) / speed, 0)) }); notes.forEach(n => n.tech === 'slide' ? slideNotes(n).forEach(q => setTimeout(() => H.ring(q.s), (q.t - n.t) / speed * 1000)) : H.ring(n.s)); },
+    sing(notes, speed, x) { if (x !== undefined) notes = notes.map(n => { if (n.bare || /rub|slide|tremolo/.test(n.tech)) return { ...n, ...placed(stage, n.s, x) }; const at = pluckAt(stage, n.s, x, n.along); return { ...n, along: 0, vel: forceAt(n.vel, at.pluckPos), play: { ...n.play, opt: { ...n.play?.opt, ...at } } }; }); sound.later({ type: 'add', notes: notes.flatMap(n => noteEvents(n, t => (t - n.t) / speed, 0)) }); notes.forEach(n => n.tech === 'slide' ? slideNotes(n).forEach(q => setTimeout(() => H.ring(q.s), (q.t - n.t) / speed * 1000)) : H.ring(n.s)); },
     // A hand pushes (up > 0) or pulls (up < 0) the string, or lets go (0): heard and seen.
     bend(s, up, time) { H.press(s, up, time); stage.push[s] = up ? Math.sign(up) * performance.now() : 0; wake(); },
     // A fingertip lands on it, firmly enough to be heard. mute: it stops the string. The sound lets go of the string soon, so notes of the koto itself are not muted by a hand that stays.
