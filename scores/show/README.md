@@ -1,10 +1,28 @@
 # Show pieces: one for each stage
 
-Fourteen backdrops of "Your koto" are also stages of "Play together", with a place, a season and listeners of their own: cats in a park at dusk, ghosts in a graveyard, fish in kimono. Each gets one piece of about two minutes that shows the place, the listeners, and one thing a koto can do. Every piece is our own from the first note.
+Fifteen backdrops of "Your koto" are also stages of "Play together", with a place, a season and listeners of their own: cats in a park at dusk, ghosts in a graveyard, fish in kimono. Each has one piece of about two minutes that shows the place, the listeners, and one thing a koto can do. Fourteen are our own from the first note. The fifteenth, Lánchíd, sets four old Hungarian folk songs; its page says where the tunes come from.
 
 Two kotos are played by people (with more players both are doubled). Shakuhachi, shamisen and bass koto only accompany, and nobody plays them.
 
-Each piece is one file, `<id>.mjs`, with its story in `<id>.md`. `../show.mjs` loads them. They are not in the game yet.
+Each piece is one file, `<id>.mjs`, with its story in `<id>.md`. `../show.mjs` loads them. They are not in the game yet, and up to 25 December 2026 they were only checked and measured, not heard.
+
+| Piece | Stage | Length | With the two kotos | The idea |
+|---|---|---|---|---|
+| `hatsuhi` Hatsuhi, the first sunrise | `newyear` | 2:15 | shakuhachi, shamisen, bass koto | Two throws of a fifth, a tumble, two claps. The F sharp is the sun and is missing until it rises |
+| `yukimi` Yukimi, looking at the snow | `winter` | 2:16 | shamisen, bass koto | Nobody plays on the first beat, it belongs to the snow, until a load of it falls from a branch |
+| `hina-no-yoru` Hina no yoru, the night of the dolls | `dolls` | 1:59 | shakuhachi, shamisen, bass koto | A small hop climbs the seven steps of the doll stand, one string higher each time |
+| `taki-nobori` Taki-nobori, up the waterfall | `carp` | 2:17 | shamisen, bass koto | Three climbs in the rhythm of the cheering clap, 3 3 7; the third goes over |
+| `amadare` Amadare, drops from the eaves | `rain` | 2:12 | shakuhachi | Drops are counted in threes over a beat in fours; an F becomes an E when the sun comes |
+| `hoshiai` Hoshiai, the meeting of the stars | `stars` | 2:12 | shakuhachi | A poem of 5 7 5 7 7 notes, shared by two kotos that never strike together until they meet |
+| `hanabi` Hanabi, fireworks | `fireworks` | 2:10 | shakuhachi, shamisen, bass koto | A shot, a wait, a burst half a tone brighter; the crowd calls the names of the makers |
+| `chiru-momiji` Chiru momiji, falling maple leaves | `autumn` | 2:21 | shakuhachi | A leaf with a bright and a dark side falls from koto to koto, closer and closer together |
+| `ryugu` Ryūgū, the palace under the sea | `ryugu` | 2:15 | shakuhachi, bass koto | The rhythm of a name, and the same tune suddenly old when the box is opened |
+| `taketori` Taketori, the bamboo cutter | `kaguya` | 2:22 | shakuhachi | A tune that grows note by note like the child, and two tunes at once in the farewell |
+| `hyakki-yagyo` Hyakki yagyō, the night parade of a hundred spirits | `spirits` | 2:20 | shamisen, bass koto | A march in five whose echo is one beat too short; daylight gives the beat back |
+| `hyu-dorodoro` Hyū-dorodoro, what ghosts sound like | `graves` | 2:13 | shakuhachi, shamisen, bass koto | A waltz with nothing on ONE, because ghosts have no feet |
+| `buranko` Hitori buranko, alone on the swing | `playground` | 2:19 | shakuhachi | A swing in six beside an empty one in seven, and a call that is answered at the end |
+| `zwiefacher` Zwiefacher, a Bavarian dance in two and three | `wiesn` | 1:59 | shakuhachi, shamisen, bass koto | A leap that lands one string too low, and is right in the shorter bar |
+| `lanchid` Lánchíd, the Chain Bridge at dusk | `budapest` | 2:29 | shakuhachi, shamisen, bass koto | Four Hungarian folk songs, slow first, then faster, and two of them at the same time |
 
 ## The file
 ```js
