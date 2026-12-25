@@ -103,6 +103,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Vibrato: the pink long notes of the right hand are the places for it. New levels put them where a player would let the note sway, not on every note that is long; the songs we have are checked for that too
 - [ ] Own tunings in free play: a menu to save the way the 13 bridges stand under a name, load it again, rename and delete it (plan, section 4)
 - [ ] Skins that belong to a song: while it plays, its koto replaces the one the player chose. Perhaps this is how custom skins are introduced (plan, section 6)
+- [ ] On the iPhone: does the live 3D koto stay now, also in Hyū-dorodoro with its band, and if it goes, does it come back after the song? "Changes" in the details view says when and why (`balance` in `docs/koto-processor.js`). What took 94% of the sound's time on 25 December 2026 at 17:45 is not known
 - [ ] Try on a phone: harmonics with both hands (left rests on the white blossom, right taps the ring). Do the hands hide too much, and is Mushi no Koe with 36 harmonics still playable? (`rest` and `rightHand` in `docs/play.js`)
 - [ ] Listen to the four new songs, the scrape and the drawn tremolos, and test the swipe and the zigzag on a phone
 - [ ] Sound of a loose pick: a little rattle on every pluck

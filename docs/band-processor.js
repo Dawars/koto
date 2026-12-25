@@ -25,12 +25,12 @@ if (globalThis.registerProcessor) registerProcessor('band', class extends AudioW
   seat(list) { this.players = list.map((q, i) => { const a = ((q.pan ?? 0) + 1) * Math.PI / 4; return { e: KINDS[q.kind](sampleRate, q, this.files, this.few, i), kind: q.kind, g: q.gain ?? 1, l: (q.gain ?? 1) * Math.cos(a) * Math.SQRT2, r: (q.gain ?? 1) * Math.sin(a) * Math.SQRT2 }; }); }
   run(m) { const p = this.players[m.who]; if (p) DO[m.type]?.(p.e, m); }
   process(_, [[L, R]]) {
-    if (this.over) return false; const hall = globalThis.KOTO_HALL, t0 = hall ? Date.now() : 0; while (this.queue.length && this.queue[0].at <= currentTime) this.run(this.queue.shift());
+    if (this.over) return false; const hall = globalThis.KOTO_HALL, t0 = Date.now(); while (this.queue.length && this.queue[0].at <= currentTime) this.run(this.queue.shift());
     const n = L.length, { l, r } = this; for (const p of this.players) {
       if (p.e.asleep) continue; if (p.kind === 'shakuhachi') { p.e.process(l, n); r.set(l); } else p.e.process(l, r, n);
       const v = this.volume * (p.more ?? 1); for (let i = 0; i < n; i++) { const mid = (l[i] + r[i]) / 2, side = (l[i] - r[i]) / 2; L[i] += v * (p.l * mid + p.g * side); R[i] += v * (p.r * mid - p.g * side); }
     }
-    if (hall && this.players.some(p => !p.e.asleep)) hall.extra(Date.now() - t0);      // on the big screen the kotos make room for the band (koto-processor.js)
+    if (this.players.some(p => !p.e.asleep)) { const ms = Date.now() - t0; if (hall) hall.extra(ms); else globalThis.KOTO_BAND = (globalThis.KOTO_BAND ?? 0) + ms; }      // the kotos make room for the band (koto-processor.js)
     return true;
   }
 });

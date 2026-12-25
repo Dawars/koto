@@ -106,6 +106,7 @@ const FR = {
   'store.more': 'Pétales manquants : {n}',
   'store.yours': 'À toi',
   'store.petals': '{n} pétales',
+  'store.petal': '1 pétale',
   'store.art': 'Image',
   'dress.tryingOn': 'Juste un essai.',
   'dress.trying': '{kind} : {name}',

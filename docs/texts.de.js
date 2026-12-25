@@ -106,6 +106,7 @@ export default {
   'store.more': 'Es fehlen Blütenblätter: {n}',
   'store.yours': 'Gehört dir',
   'store.petals': '{n} Blätter',
+  'store.petal': '1 Blatt',
   'store.art': 'Bild',
   'dress.tryingOn': 'Nur anprobiert.',
   'dress.trying': '{kind}: {name}',

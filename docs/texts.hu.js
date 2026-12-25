@@ -106,6 +106,7 @@ export default {
   'store.more': 'Még {n} szirom kell',
   'store.yours': 'A tiéd',
   'store.petals': '{n} szirom',
+  'store.petal': '1 szirom',
   'store.art': 'Kép',
   'dress.tryingOn': 'Ez csak próba.',
   'dress.trying': '{kind}: {name}',

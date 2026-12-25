@@ -106,6 +106,7 @@ export default {
   'store.more': 'Pétalos que faltan: {n}',
   'store.yours': 'Ya es tuyo',
   'store.petals': '{n} pétalos',
+  'store.petal': '1 pétalo',
   'store.art': 'Imagen',
   'dress.tryingOn': 'Es solo una prueba.',
   'dress.trying': '{kind}: {name}',
