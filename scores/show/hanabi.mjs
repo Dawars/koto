@@ -22,7 +22,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
   const ONE = strings('G3 C4 D4 F4 G4 A#4 B4 C5 D5 F5 G5 A#5 B5'), TWO = strings('F3 G3 A#3 B3 C4 D4 F4 G4 A#4 B4 C5 D5 G5');      // both have B flat and B side by side, twice, so both can shoot. Koto 1 is the higher maker; its last string, the high B, is plucked once, for the last and largest shell
   // ---- the dance: bass koto (stopped, as a drum), shamisen ----
   const drum = (a, b) => `${a}x! 1,r 2,${b}x_ 1,${b}x_ .5,${a}x 1.5`, far = (a, b) => `${a}x_ 1.5,${b}x_ 1.5,${b}x_ 1,${b}x_ .5,${a}x_ 1.5`, boom = (a, b, next = a) => `r 1.5,${a}+${b}! 3,${next}x 1.5`;
-  const walk = (a, b) => `${a}! 1.5,${b}h_ 1,${a}u_ .5,${b} 1,${b}u_ .5,${a} 1.5`, trip = (a, b) => `${a} 1,${a}u_ .5,${b}_ 1,${b}u_ .5,${a}_ 1,${a}u_ .5,${b}_ 1,${b}u_ .5`, run = (a, b) => `${a}! 1,${a}u_ .5,${b} 1,${b}u_ .5,${a}! 1,${a}u_ .5,${b} 1,${b}u_ .5`, kagi = (a, b, low, high) => `${a} 1.5,${b}_ 1.5,${low}! 1,${high}! .5,${low}! 1.5`;
+  const walk = (a, b) => `${a}! 1.5,${b}h_ 1,${a}u_ .5,${b} 1,${b}u_ .5,${a} 1.5`, trip = (a, b) => `${a} 1,${a}u_ .5,${b}_ 1,${b}u_ .5,${a}_ 1,${a}u_ .5,${b}_ 1,${b}u_ .5`, run = (a, b) => `${a}! 1,${a}u_ .5,${b} 1,${b}u_ .5,${a}! 1,${a}u_ .5,${b} 1,${b}u_ .5`, kagi = (a, b, low, high) => `${a} 1.5,${b}_ 1.5,${low} 1,${high} .5,${low} 1.5`;
   const tama = (high, low) => `r 1.5,${high} 1,-${high} .5,/${low}w 3`, WHISTLE = ['r 1,G4 .5,/A#4< 3.5,r 1', 'r 1,D5 .5,-C5 1.5,/C#5< 2,r 1', 'r 1,G5_ .5,-F5_ 1.5,/F#5_< 2,r 1'], CRY = ['r 1,G4 .5,/A#4< 4,-B4 .5', 'r 1,D5 .5,-C5 1.5,/C#5< 2.5,-D5 .5', 'r 1,G5_ .5,-F5_ 1.5,/F#5_< 2.5,-G5 .5'];
   // ---- the tunes ---- UP: the three shells as koto 1 shoots them; OVER: the same three in koto 2, an octave lower where its strings end, the first and the last sound doubled
   const UP = ['G4 1,f:C5 .5,A#4w 4,G3/D4/B4!+n:G4 .5', 'F4 1,f:D5 .5,C5^1@1.5 4,D4/F4/D5!+n:A#4 .5', 'C4 1,f:G5 .5,F5^1@1.5 4,G4/D5/G5!+n:A#4 .5'], OVER = ['G4+n:G3 1,f:C5 .5,A#4w+n:A#3 4,G3/D4/B4!+n:G4 .5', 'F4+n:F3 1,f:D5 .5,C4^1@1.5 4,F3/A#3/D5!+n:A#4 .5', 'C4 1,f:G5 .5,F4^1@1.5 4,G3/A#3/G5!+n:G4 .5'];
@@ -38,7 +38,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
         two: ['G3- 3,D4- 3|r 1.5,D5 1,f:D5 .5,B4w 3|>1-9 3,r 2.5,B4!+n:B3 .5|r 1.5,G3- 3,D4- 1.5', 'r 3,n:G4_ 3|n:G3_ 6|r 6|r 1.5,n:*D5+G5 2.7,r 1.8'],
         band: ['r 3,A#4_< 2.5,r .5|r 6|r 3,A#4_< 2.5,r .5|r 6',
           `r 6|r 6|G3_ 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5|G3_ 1.5,B3 1,D4 .5,B3 3`,
-          bars(far('G2', 'D3'), 'G2x_ 1.5,D3x_ 1.5,G2+D3_ 3', far('G2', 'D3'), 'r 1.5,G2+D3 3,G2x_ 1.5')] },
+          bars(far('G2', 'D3'), 'G2x_ 1.5,D3x_ 1.5,G2x_ 3', far('G2', 'D3'), 'r 1.5,G2+D3_ 3,G2x_ 1.5')] },
       { name: 'shells', bpm: 168, mark: 'mf', lead: '1 2 2 1 1 2 12 12',
         one: [bars(UP[0], 'r 3,G4- 3', 'D4- 1.5,F4- 1.5,A#4- 2.5,r .5', KAGI, UP[2], 'r 3,G4- 3', SPARKS, 'A#4t2 1,f:F4 .5,G4w+n:G3 4.5'),
           bars('r 6', 'r 3,n:*D5+G5 2.8,r .2', 'r 3,n:F4_ 1.5,r 1.5', 'r 6', 'r 6', 'r 3,n:*D5+A#5 2.8,r .2', 'r 6', 'r 6')],
@@ -78,13 +78,13 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
       { name: 'look', bpm: 168, mark: 'mp', lead: '1 2',
         one: ['G3/D4/G5!+n:G4 3,G4 1,f:C5 .5,A#4w 1.5|r 6', rests(2, 6)],
         two: ['G3/D4/G4!+n:D5 6|A#3 5.8,r .2', 'r 6|n:*A#4 5.8,r .2'],
-        band: ['r 3,G5_ .5,/A#5_< 2.5|=A#5_ 6', 'D3+G3! 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5|G3_ 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5', bars('G2+D3! 3,G2x_ 1,G2x_ .5,D3x_ 1.5', far('G2', 'D3'))] },
+        band: ['r 3,G5_ .5,/A#5_< 2.5|=A#5_ 6', 'D3+G3! 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5|G3_ 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5', bars('G2+D3 3,G2x_ 1,G2x_ .5,D3x_ 1.5', far('G2', 'D3'))] },
       { name: 'willow', bpm: 168, mark: 'ff', lead: '12 1 1 2 2/1 12 12 12',
         one: ['G3/D4/G4/B4/D5/G5/B5! 6|G5+n:G4 1.5,D5 1.5,F5w+n:A#4 3|F5+n:F4 1.5,C5 1.5,D5w+n:F4 3|D5- 3,G4- 3|A#4- 1.5,D5- 1.5,G4- 1.5,G5 1,f:D5 .5|r 1.5,D5! 1,f:A#4 .5,r 3|D4/G4/A#4^1@1.5 6|G5 1,B4t1 5', 'r 1.5,n:*D5+G5 4.3,r .2|r 4.5,n:G4_ 1,f:D4_ .5|r 4.5,n:F4_ 1,f:C4_ .5|r 1.5,n:F4_ 1.5,r 3|r 6|r 6|r 6|r 6'],
         two: ['G3/D4/G4/B4/D5/G5! 1.5,G5 .5,f:D5 .5,f:B4 .5,G5 .5,f:D5 .5,f:B4 .5,G5 .5,f:D5 .5,f:B4 .5|G3- 1.5,A#3- 1.5,D4- 1.5,G3- 1.5|F3- 1.5,C4- 1.5,D4- 1.5,F3- 1.5|D4t3+n:D5 1.5,A#3 1.5,C4^2~ 1.5,G3 1.5|A#3 1.5,F3 1.5,G3 3|F4! 1,f:C4 .5,r 1.5,C4! 1,f:G3 .5,r 1.5|G3+n:D4 3,B4 1.5,D5 1.5|r .5,D5 1.5,G4 4', 'r 6|r 1,f:G4_ .5,r 1,f:G4_ .5,r 1,f:A#3_ .5,r 1.5|r 1,f:F4_ .5,r 1,f:F4_ .5,r 1,f:C4_ .5,r 1.5|f:G3_ 3,r 3|r 3,n:D4_ 1.5,r 1.5|r 6|r 6|r 6'],
         band: ['-B5_ 4.5,r 1.5|A#5_w 6|/A5_w 4.5,r 1.5|G5_w 6|=G5_ 1.5,/F5_ 1.5,/D5_w 2.5,r .5|r 6|D5_w> 4.5,r 1.5|r 6',
           'D3+G3! 3,G3_ 1,G3u_ .5,D4_ 1.5|D#3_ 1.5,G3h_ 1.5,A#3_ 1,A#3u_ .5,G3_ 1.5|F3_ 1.5,C4h_ 1.5,F3_ 1,F3u_ .5,A#3_ 1.5|G3_ 1.5,D4h_ 1.5,C4_ 1.5,G3_ 1.5|D#3_ 1.5,F3_ 1.5,G3_ 1.5,D4_ 1.5|r 4.5,A#3 1,F3 .5|D3+G3_ 6|r 6',
-          'G2+D3! 6|D#2 3,A#2_ 3|F2 3,D3_ 3|G2 3,C3_ 3|D#2 1.5,F2 1.5,G2 3|r 4.5,A#2 1,F2 .5|G2+D3_ 6|r 6'] },
+          'G2+D3! 6|D#2 3,A#2_ 3|F2 3,D3_ 3|G2 3,C3_ 3|D#2 1.5,F2 1.5,G2 3|r 4.5,A#2_ 1,F2_ .5|G2+D3_ 6|r 6'] },
     ],
   }), { dusk: [[0, 148]], shells: [[0, 156]], river: [[0, 153]], makers: [[0, 157]], lanterns: [[0, 161]], series: [[0, 162], [30, 168], [48, 168]], look: [[0, 160], [12, 146]], willow: [[0, 142], [42, 110]] },
   [['dusk', 12], ['river', 36], ['makers', 12], ['series', 6], ['series', 18, 'ff'], ['series', 47, 'ff'], ['look', 6], ['willow', 6], ['willow', 36, 'mp']]);
