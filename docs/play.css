@@ -172,7 +172,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }      /* iPhones
 #upSong { font-size: 1.55rem; margin-bottom: 14px; }
 #continuePlay { width: 100%; gap: 10px; min-height: 54px; font-size: 1.18rem; border-radius: 40px; }
 #continuePlay svg { width: 16px; fill: currentColor; }
-.shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; }
+.shortcuts { display: grid; grid-template-columns: repeat(3, minmax(min-content, 1fr)); align-items: start; }
 .shortcuts small { color: var(--soft); font-size: .78rem; font-weight: 500; margin-top: -3px; }
 .dress header { display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: space-between; align-items: baseline; }
 .dress .purse { margin: 0; font-size: .92rem; }
@@ -180,7 +180,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }      /* iPhones
 .dress .ware:has(.tunes) { grid-template-columns: 62px minmax(0, 1fr); }
 .dress .ware button { grid-column: 1 / -1; }
 #missing:empty { display: none; }
-.shortcuts > * { flex-direction: column; border: 0; padding: 10px 2px; gap: 6px; font-size: .86rem; line-height: 1.15; border-radius: 12px; overflow-wrap: anywhere; }
+.shortcuts > * { flex-direction: column; border: 0; padding: 10px 2px; gap: 6px; font-size: .86rem; line-height: 1.15; border-radius: 12px; overflow-wrap: break-word; }
 .shortcuts svg { width: 23px; height: 23px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 #menu.first #landing > .tongue { display: inline-flex; margin-left: 10px; }
 #songsBack { grid-column: 1 / -1; justify-self: start; }
@@ -220,3 +220,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }      /* iPhones
   #mini .chart { height:75px; background:#cfe7ea; }
 }
 @media (max-width: 720px) and (orientation: landscape) { .stage .menu.dress:not(.box):not(.peek) { width: min(430px, 60vw); margin: 16px; max-height: calc(100svh - 32px); } }
+/* a button that waits: a blossom turns on it in place of its words */
+button[aria-busy=true]:disabled { position: relative; pointer-events: none; color: transparent; } button.main[aria-busy=true]:disabled { background: var(--red); border-color: var(--red); }
+.busy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; color: var(--ink); font-size: 1rem; line-height: 1.2; } .main .busy { color: #fff; } #continuePlay .busy svg, .busy svg { flex: none; width: 26px; height: 26px; fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) { :root:not(.calm) .busy svg { animation: turns 2s linear infinite; } @keyframes turns { to { transform: rotate(1turn); } } }
