@@ -31,7 +31,7 @@ export const BRIDGES = {
   jade: { name: 'Jade', rgb: [.33, .56, .40, .45], swatch: '#9cc4a8' },
   cherry: { name: 'Cherry pink', rgb: [.80, .42, .46, .30], swatch: '#e8b0b6' },
   eosin: { name: 'Eosin green', rgb: [.20, .42, .12, .60], swatch: '#7caa5e' },
-  bavaria: { name: 'Bavarian blue', rgb: [.12, .36, .74, .40], swatch: '#5f9fdc' },
+  bavaria: { name: 'Bavarian blue', rgb: [.20, .33, .50, .35], swatch: '#7e9cbd' },
   silver: { name: 'Silver', rgb: [.60, .63, .68, .60], swatch: '#ccd0d8' },
 };
 export const CORDS = {
