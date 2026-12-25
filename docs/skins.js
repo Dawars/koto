@@ -1,4 +1,4 @@
-// How the player's koto looks: the wood, a picture on its right end, the bridges and the strings. Some are bought with petals in the store: those with a price in GOODS (progress.js), the others are free. Everything is drawn here; a player's own picture stays in their browser.
+// How the player's koto looks: the wood, a picture on its right end, the bridges and the strings. Some are bought with petals: those with a price in GOODS (progress.js), the others are free. Everything is drawn here; a player's own picture stays in their browser.
 import { jiCurve } from './ji-shape.js';
 export const ART = { W: 378, H: 1024, x: [0, .087], y: .1177 };               // picture in pixels, and where it lies: metres from the right end, half its width across. It covers all the wood from under the end bridge to the edges, and runs on over them down the sides
 export const BOARD = { W: 4096, H: 512, x: [0, 1.84] };      // the same for a picture over the whole koto
@@ -113,7 +113,7 @@ export function coverOf(choice, own, came, dye) {
   const end = dye ? dye.art(choice.art, own, came) : !choice.art || choice.art === 'none' ? null : drawArt(choice.art, own, came); if (!WOODS[choice.wood]?.board) return end;
   const s = Object.assign(document.createElement('canvas'), { width: BOARD.W, height: BOARD.H }), c = s.getContext('2d'), x = BOARD.W * (1 - ART.x[1] / BOARD.x[1]); flowers(came)?.[WOODS[choice.wood].board](c, BOARD.W, BOARD.H); if (end) { c.clearRect(x, 0, BOARD.W, BOARD.H); c.imageSmoothingQuality = 'high'; c.drawImage(end, x, 0, BOARD.W - x, BOARD.H); } return s;
 }
-// The auto tuner: a bridge under its string that slides to and fro. tile: in colour on wood, for the store; otherwise in the colour of the words beside it.
+// The auto tuner: a bridge under its string that slides to and fro. tile: in colour on wood, where it is bought; otherwise in the colour of the words beside it.
 export function tunerIcon(tile) {
   const [cord, ji, way] = tile ? ['#f3e6cf', '#fbf6ea', '#ffd45e'] : Array(3).fill('currentColor'), line = (d, w, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const all = line(tile ? 'M-4 4.2H29' : 'M1.5 4.2H22.5', tile ? 1.1 : 1.5, cord) + `<path fill="${ji}" d="M10.7 5h2.6l.5 2.1c.5 2.4 2 5.2 4.5 8.4h-3.8c-.5-2-1.3-3.1-2.5-3.1s-2 1.1-2.5 3.1H5.7c2.5-3.2 4-6 4.5-8.4z"/>` + line('M4.6 20.3H19.4M7.4 17.5 4.6 20.3l2.8 2.8M16.6 17.5 19.4 20.3l-2.8 2.8', 2.1, way);

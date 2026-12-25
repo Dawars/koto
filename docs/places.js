@@ -7,13 +7,13 @@
 //   #/vs/<performance>               a song against a friend's challenge
 //   #/path[/<region>]   #/daily   #/learn   #/free/<tuning>   #/koto[/<skin>...]   #/scale/<id>   #/tech/<id>   #/scenes   #/result/<n>   #/own/<song>
 //   #c<performance>   #m<song>       the links friends send, as they always were (replay.js, own-song.js)
-//   ...?settings  ?delay  ?store  ?songs  ?send    what lies over the screen
+//   ...?settings  ?delay  ?songs  ?send    what lies over the screen (?store, until December 2026: now #/koto)
 // A place is a plain object: { screen, song, level, slow, step, text, tuning, id, n, skins, over }, with only the fields its screen has.
-export const OVER = ['settings', 'delay', 'store', 'songs', 'send'], STEPS = ['scale', 'tune', 'tech'];
+export const OVER = ['settings', 'delay', 'songs', 'send'], STEPS = ['scale', 'tune', 'tech'];
 const WORD = /^[\w-]+$/, SONG = ['song', 'listen', 'slow'];
 // Reads an address. Returns null for one that is not ours; whether a song or a scale of that name exists is for the page to say.
 export function read(hash) {
-  hash = String(hash ?? ''); if (hash === '' || hash === '#') return { screen: 'menu' };
+  hash = String(hash ?? ''); if (/^#\/menu[\w/-]*\?store$/.test(hash)) return { screen: 'koto' }; if (hash === '' || hash === '#') return { screen: 'menu' };
   if (/^#c[\w-]{20,}$/.test(hash)) return { screen: 'dare', text: hash.slice(2) }; if (/^#m[\w-]{6,}$/.test(hash)) return { screen: 'theirs', text: hash.slice(2) };
   const m = /^#\/([\w/-]+)(?:\?(\w+))?$/.exec(hash); if (!m || m[2] && !OVER.includes(m[2])) return null; const [screen, ...a] = m[1].split('/'), p = { screen, ...(m[2] && { over: m[2] }) }, n = a.length; if (!a.every(x => WORD.test(x))) return null;
   const step = k => n === k || n === k + 1 && STEPS.includes(a[k]) ? { ...(n > k && { step: a[k] }) } : null;

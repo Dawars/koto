@@ -1,6 +1,6 @@
 // Strings that break. In the hundredth song a player starts, one string of their koto breaks, at some moment while they play. From then on it happens now and then, with at least ten songs in between. A new one costs petals.
 // Until then the string is missing: no string and no bridge in the picture, and no sound. In songs its blossoms keep coming, but a tap on one is a miss (take in game-core.js). Only one string is missing at a time, and only such that every song can still be passed, so nobody gets stuck.
-// Nothing is said during the song. A window of its own tells about it when the player comes to the menu next, or presses Start; after that the new string waits in the store.
+// Nothing is said during the song. A window of its own tells about it when the player comes to the menu next, or presses Start; after that the new string waits in "Your koto".
 // Whole kotos: a friend's challenge, the phrase of the day, lessons, the koto school, songs being written, and "Play together". The setting for mishaps turns it off, also for a string that is already missing.
 // Loaded late: when a string is missing, or from the hundredth song on. The words are here too, because most players will not need them for a long time.
 import { GEOM } from './koto-model.js'; import { JI } from './ji.js'; import { createLoose, jiPose, leanAt } from './loose.js'; import { loose as hidden, onString, woodTop } from './body-view.js'; import { RING } from './strings.js'; import { noteEvents } from './note-events.js'; import { bought, purse } from './progress.js'; import { t as tr, num } from './texts.js';
@@ -18,7 +18,7 @@ export function moment(c, rnd = Math.random) {
 }
 // The missing string is silent, whoever plays on it: the player, or the koto in a song.
 const SOUNDS = new Set(['pluck', 'rub', 'hit', 'land']); export const audible = (m, s) => s === null || m.s !== s || !SOUNDS.has(m.type);
-// Pays for a string. Unlike everything else in the store it can be bought again, so its price adds up. The new text to keep, or null when the petals are not enough.
+// Pays for a string. Unlike everything else it can be bought again, so its price adds up. The new text to keep, or null when the petals are not enough.
 export const paid = (kept, earned) => { const own = bought(kept); return purse(earned, own) < PRICE ? null : Object.entries({ ...own, string: (own.string ?? 0) + PRICE }).map(([k, p]) => `${k}:${p}`).join(','); };
 
 export const WORDS = {
@@ -70,10 +70,10 @@ export function snapping({ st, stage, sound, keep, $, calm, earned, songOf, unco
     tell(go = null) {
       const k = kept(), s = now(); if (s === null || !k.untold || document.querySelector('dialog[open]')) return false; keep.set(KEY, `${k.since}:${s}`);
       const d = el('dialog', '', { className: 'toHome', id: 'snapped' }), title = el('h2', word('title', s), { id: 'snappedTitle' }), row = el('div', '', { className: 'go' }), shut = () => d.close(), wait = el('button', word('later'), { type: 'button', onclick: shut }), buy = buyer(shut); d.setAttribute('aria-labelledby', title.id); row.append(buy, wait);
-      const texts = [word('wow', s, songs()), word('until'), tr('store.purse', { n: left() })].map((t, i) => el('p', t, { className: i > 1 ? 'purse' : 'lead' })); texts.forEach(p => { p.style.margin = '10px 0'; }); row.style.marginTop = '16px'; d.append(title, ...texts, row); $('store').after(d); d.addEventListener('close', () => { d.remove(); if (go) go(); else if (st.mode === 'menu') $('start').focus({ preventScroll: true }); }); d.showModal(); (buy.disabled ? wait : buy).focus(); return true;
+      const texts = [word('wow', s, songs()), word('until'), tr('store.purse', { n: left() })].map((t, i) => el('p', t, { className: i > 1 ? 'purse' : 'lead' })); texts.forEach(p => { p.style.margin = '10px 0'; }); row.style.marginTop = '16px'; d.append(title, ...texts, row); $('toHome').after(d); d.addEventListener('close', () => { d.remove(); if (go) go(); else if (st.mode === 'menu') $('start').focus({ preventScroll: true }); }); d.showModal(); (buy.disabled ? wait : buy).focus(); return true;
     },
-    // the store: a new string stands first while one is missing
-    shelf(again) { const { s } = kept(); if (s === null || !st.mishaps) return; const d = el('div', '', { className: 'ware' }), w = el('div'); w.append(el('h3', word('name')), el('p', `${word('gone', s)} ${word('until')}`)); d.append(w, buyer(() => { again(); $('storeDone').focus(); })); $('goods').prepend(d); },
+    // "Your koto": a new string stands first while one is missing
+    shelf(again) { const { s } = kept(); if (s === null || !st.mishaps) return null; const d = el('div', '', { className: 'ware' }), w = el('div'); w.append(el('h3', word('name')), el('p', `${word('gone', s)} ${word('until')}`)); d.append(w, Object.assign(buyer(again), { className: '' })); return d; },
     // A song has begun: does a string break in it, and when? Its flight is worked out ahead, a little at a time, because that is too much for one picture on a slow phone.
     plan(c, rnd = Math.random) {
       plan = null; if (st.game?.c !== c || st.auto || lent() || !st.mishaps || uncounted() || !breaks(keep.get(KEY, ''), songs(), rnd)) return; const { s, t, b } = moment(c, rnd), L = stage.L[s], xb = RING + .02, end = GEOM.headX + GEOM.total, N = 46, r = rope(Array.from({ length: N }, (_, i) => onString(s, L, xb + (end - xb) * i / (N - 1)))), path = [r.at.map(q => [...q])], mine = plan = { c, s, t, b, L, path, gl: null };
