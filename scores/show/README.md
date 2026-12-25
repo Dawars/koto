@@ -38,7 +38,7 @@ After the first listening the user said: "each player koto need to be fun to pla
 5. **Each koto gets something to show off:** a slide, a run, a tremolo, a scrape, pushes on long notes.
 6. **The last line and the last chord belong to both.**
 
-Every part says bar by bar who has the tune (`lead`), and `node scores/lead.mjs <id>` checks the shares. With sound (`try.mjs <id> sound`) it also listens: the two kotos together are the loudest for at least 85 % of the time, and the koto with the tune is at least 4 dB above all others. `lanchid.mjs` is the example.
+Every part says bar by bar who has the tune (`lead`), and `node scores/lead.mjs <id>` checks the shares. With sound (`try.mjs <id> sound`) it also listens: the two kotos together are the loudest for at least 85 % of the time (80 % when all three others play), and the koto with the tune is at least 4 dB above all others. `lanchid.mjs` is the example.
 
 ## The file
 ```js
