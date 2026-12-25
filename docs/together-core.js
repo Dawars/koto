@@ -136,6 +136,9 @@ export function mark(game, [n, state, off, part, how], find = game.byN ??= new M
 // The big screen's clock is the one of the room. A device asks for the time again and again: the answer s was written about half way between asking (c) and hearing (r). The quicker the round trip, the surer that is, so the quickest of the last KEEP ms counts. Its error is at most half that trip.
 // A better answer moves the clock by a few ms a second, never with a jump that eyes or ears could notice, unless it was far off.
 export const KEEP = 40000, SLEW = .02, FAR = 150;
+// Whether an answer of the big screen is overdue. A phone asks once a second and is answered within a few hundredths; the oldest question without an answer says how long it has been waiting. SLOW: ms from which it shows that (a spinning circle).
+export const SLOW = 800;
+export function createWaiting() { const open = []; return { asked(t) { open.push(t); }, heard(t) { while (open.length && open[0] <= t) open.shift(); }, since: now => open.length ? now - open[0] : 0 }; }
 export function createClock(now = () => performance.now()) {
   let all = [], off = null, at = 0; const best = () => all.reduce((a, b) => b.trip < a.trip ? b : a);
   const settle = t => { if (off === null || !all.length) return; const want = best().off, d = want - off, step = SLEW * Math.max(0, t - at); off = Math.abs(d) > FAR ? want : off + Math.max(-step, Math.min(step, d)); at = t; };
