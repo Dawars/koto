@@ -115,7 +115,7 @@ export function seats(players, mode) {
 // Whether a player's own phone plays their part in the room. Whoever is elsewhere hears their phone, but the room does not.
 export const sounds = (S, p) => S.voice !== 'screen' && !p.away;
 // The phone that plays the accompaniment when the big screen is silent: the first that can be heard. there: who is on a part, or on any (koto undefined).
-export const there = (S, koto) => S.players.filter(p => p.seated && p.on && !p.away && (koto === undefined || p.koto === koto)), leadOf = S => S.voice === 'phones' ? (there(S).find(p => p.speaker !== 0) ?? there(S)[0])?.id ?? null : null;
+export const there = (S, koto) => S.players.filter(p => p.seated && p.on && !p.away && (koto === undefined || p.koto === koto)), leadOf = S => S.voice === 'phones' ? (there(S).find(p => p.loud !== 'mute') ?? there(S)[0])?.id ?? null : null;
 // What the big screen has to sound on one part, so that nothing is heard twice. hands: [{ chart, away(t), own }], own: their phone plays the whole part. Where nobody's phone does, it is what kotoPlays says.
 export function screenPlays(id, part, hands) { const own = hands.filter(h => h.own); return kotoPlays(id, part, hands.filter(h => !h.own)).filter(n => !own.some(h => !h.away(n.t))); }
 // ---- whose blossom is it? ----
