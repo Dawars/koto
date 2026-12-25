@@ -47,6 +47,8 @@ function pushes(notes, strings) {
     const end = d + Math.min(e - .12, 1.4); Object.assign(a, { tech: 'push', curve: [[0, 0], [d - .08, 0], [d - .02, up * .75], [d + .03, up], [end, up]] }); notes.splice(notes.indexOf(b), 1); tune.splice(i + 1, 1); last = a.t;
   }
 }
+// Songs that only "Play together" offers (shows.js). They are not in SONGS, so the menu, the map, the petals and the phrase of the day know nothing of them.
+export const CREW = [];
 // Old Japanese melodies after the notations in Japanese Wikipedia (うさぎ, かごめかごめ, 江戸子守唄, 通りゃんせ, ずいずいずっころばし, 故郷), read 2026-12-19. The bass lines are ours.
 const MOON = 'F#4 .5,F#4 .5,B4 .5,C#5 .5,D5 .5,C#5 .5,B4|', NOW = 'G4 .5,E4 .5,F#4 .75,F#4 .25,B3,r', CASTLE = `${MOON}G4 .5,G4 .5,F#4 .5,F4 .5,F#4,r|${MOON}${NOW}|D4 .5,D4 .5,C#4 .5,B3 .5,G4 .75,G4 .25,F#4|E4 .5,F#4 .5,G4 .75,G4 .25,F#4,r|${MOON}${NOW}`, RUN = 'r .25,D4 .5,B3 .5,D4 .5,F#4 .5,F#4 .5,D4 .5,D4 .25,F#4 .25,D4 .25';
 const MUSHI = 'G4 .5,E4 .5,A4 .5,A4 .5,G4 .5,G4 .5,E4|C5 .5,C5 .5,A4 .5,A4 .5,G4,r|', CHIN = 'G4° .5,A4° .5,G4° .5,A4° .5,G4° .5,G4° .5,G4°|';

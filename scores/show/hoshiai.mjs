@@ -1,0 +1,97 @@
+// Hoshiai 星合, the meeting of the stars. Two kotos, one tune: they share it across the river of heaven and never strike together, until they meet in the middle.
+export const hook = ['across', 0, 6];
+export const about = { title: 'Hoshiai 星合, the meeting of the stars', by: 'Our own piece for two kotos and shakuhachi, written on 25 December 2026',
+  about: 'The night of the star festival. Two stars stand on the two banks of the river of heaven, and once a year they may cross it. The two kotos share one tune, a poem of 5, 7, 5, 7 and 7 notes like those on the paper strips: one asks and the other answers, and they never strike together until they meet in the middle.',
+  parts: {
+    dusk: ['Dusk', 'Four low steps in a bar, and two calls from one bank to the other. The paper strips rustle.'],
+    across: ['Across the river', 'Koto 1 asks in five notes, koto 2 answers in seven. Whoever has no tune plays softly in the holes of the other.'],
+    river: ['The river is wide', 'A second tune in long notes over waves. Its F sharp is on no string and has to be pressed for.'],
+    magpies: ['Magpies', 'The question climbs and the answer comes closer: half a bar, three eighths, and then two slides that cross.'],
+    meeting: ['The meeting', 'For the first time all five lines, both kotos together. The last line closes the hole of the first and goes home.'],
+    sky: ['Fireworks', 'The shakuhachi has the river tune, the crowd claps the rhythm of the question, and all three play the last line.'],
+    parting: ['Before morning', "Each now has the other's song. The last line is torn in two, and somebody waves."],
+    'next year': ['Until next year', 'The last line, together. Then one harmonic from each bank.'],
+  } };
+export default function ({ piece, bend, strings, flute, bars, rests }) {
+  const ONE = strings('G3 A3 B3 D4 E4 G4 A4 B4 D5 E5 G5 A5 B5'), TWO = strings('D3 E3 G3 A3 B3 C4 D4 E4 G4 A4 B4 D5 E5');
+  // The tune has the form of a poem on a strip of paper: lines of 5, 7, 5, 7 and 7 notes, one bar each. Koto 1 has the fives and koto 2 the sevens. The last line is the first one with its hole closed, and it goes home to G. It is not heard before the meeting.
+  // The rhythm of the fives, 2 2 3 2 3 eighths, is the tuning G A B D E read as time (2 2 3 2 3 half steps). It can follow itself half a bar or one eighth later and no two strokes fall together: the magpies.
+  const wind = (part, beat, mark) => [[part, beat - .3, mark], [part, beat, 'pp'], [part, beat + .5, mark]];      // the paper strips rustle: a quick slide of koto 2, so soft that one hardly notices it
+  const swell = beat => [['across', beat, 'mf'], ['across', beat + 3, 'f'], ['across', beat + 5.2, 'mf']];      // each answer of koto 2 swells, so that it is heard as well as the question
+  // In "across", "river" and "parting" every eighth is struck, always by one koto only: whoever has no tune plays in the holes of the other. Koto 2 murmurs low under the questions, koto 1 twinkles in harmonics over the answers.
+  return bend(piece({
+    id: 'hoshiai', title: 'Hoshiai', scene: 'stars', even: true, expressed: true, strings: ONE, second: TWO, bar: 6, taste: [4, 0, 17.9], players: [flute(.55, { lowest: 64 })],
+    sections: [
+      { name: 'dusk', bpm: 156, mark: 'mp',      // four low steps in a bar, and only the end of the hook, the call
+        one: 'r .5,D5 1,B4!+n:G3 1.5,r 3|r .5,G5 1,E5+n:A3 1.5,r 3',
+        two: 'D3!+A3 1.5,r .5,>13-9 .5,r .5,D3!+A3 .5,D4! 1,B3!+G3 1.5|E3!+B3 1.5,r 1.5,E3!+B3 .5,G4! 1,E4!+A3 1.5',
+        band: ['r 6|r 3,E4^_ 3'] },
+      { name: 'across', bpm: 156, mark: 'mf',
+        one: [bars(
+          'B4!+n:B3 1,A4 1,E4t2 1.5,D5 1,B4!+n:B3 1.5', 'r 1.5,B3 4.5',
+          'B4!+n:B3 1,A4 1,E4t2 1.5,G5 1,E5 1.5', 'r 1.5,G3 4.5',
+          'B4!+n:B3 1,A4 1,E4t2 1.5,D5t2 1,B4!+n:B3 1.5', 'r 1.5,D4 4.5',
+          'E5+n:A4 1,D5 1,A4t2 1.5,G5 1,E5 1.5', 'r 1.5,A3 4.5'),
+          bars('r 6', 'r .5,f:G5° 2,n:E5° 2.5,n:G4° .5,f:A4° .5', 'r 6', 'r .5,f:E5° 2,n:G5° 2.5,n:G4° 1', 'r 6', 'r .5,f:G5° 2,n:E5° 2.5,n:B4° .5,f:D5° .5', 'r 6', 'r .5,f:E5° 2,n:G4_ 3.5')],
+        two: bars(
+          'r .5,C4_ 1,E3_ 1,A3_ .5,G3!+C4! 1,G3_ 1,B4_ .5,D4_ .5', 'G4!+B3 1,A4!+D4 1,D5!+G4 1,B4!+E3 .5,A4! .5,G4! .5,E4!+B3 1.5',
+          'r .5,C4_ 1,G3_ 1,C4_ .5,E3!+A3! 1,C4_ 1,E4_ .5,D4_ .5', 'G4!+C4 1,A4!+E4 1,D5!+G4 1,E5!+A3 .5,D5! .5,B4! .5,A4!+D3 1,>13-9 .5',
+          'r .5,B3_ 1,G3_ 1,B3_ .5,E3!+B3! 1,G3_ 1,B4_ .5,D4_ .5', 'G4!+C4 1,A4!+E4 1,D5!+G4 1,B4!+G3 .5,A4! .5,G4! .5,E4!+C4 1.5',
+          'r .5,C4_ 1,G3_ 1,C4_ .5,E3!+A3! 1,C4_ 1,E4_ .5,D4_ .5', 'G4!+C4 1,A4!+E4 1,D5!+G4 1,E5!+D3 .5,D5! .5,B4! .5,D5! .5,A3 .5,E4_ .5'),
+        band: [bars('=E4_ 4.5,r 1.5', 'r 3,G4_ 3', '=G4_ 2,r 1,E5^_ 3', '=E5_w 4.5,r 1.5', 'r 6', 'r 2,D5^_ 4', '=D5_ 1.5,r 1.5,A4_ 3', '-G4_ 3,-A4_ 2,r 1')] },
+      { name: 'river', bpm: 156, mark: 'mp',      // the second tune: long notes over waves. Its F sharp is on no string: it has to be pressed for
+        one: bars(
+          'E5^2@3+n:E4 4.5,D5+n:D4 1.5', 'B4w!+n:B3 3,n:G3_ .5,f:B3_ .5,f:E4_ .5,n:G4_ 1.5', 'D5^2@3+n:D4 4.5,B4!+n:B3 1.5', 'A4w 3,n:A3_ .5,f:D4_ .5,f:E4_ .5,n:D4_ 1.5',
+          'E5^2@1.5+n:E4 3,A5! 3', 'G5+n:G4 3,D5w+n:D4 3', 'E5+n:E4 1.5,D5 1.5,B4t2! 1.5,D5 1.5', 'A4w 3,n:A3_ .5,f:D4_ .5,f:E4_ .5,n:D4_ 1.5'),
+        two: bars(
+          'r .5,A4_ .5,E4_ .5,A3 .5,E4_ .5,A4_ .5,D3 .5,A3_ .5,D4_ .5,r .5,E3 .5,B3_ .5', 'r .5,G4_ .5,E4_ .5,E3 .5,B3_ .5,E4_ .5,r 2,C4 .5,E4_ .5',
+          'r .5,G4_ .5,E4_ .5,C4 .5,E4_ .5,G4_ .5,G3 .5,C4_ .5,E4_ .5,r .5,D3 .5,A3_ .5', 'r .5,E4_ .5,D4_ .5,D3 .5,A3_ .5,D4_ .5,r 2,A3 .5,E4_ .5',
+          'r .5,A4_ .5,E4_ .5,D3 .5,A3_ .5,D4_ .5,r .5,D4_ .5,A4_ .5,A3 .5,B3 .5,D4_ .5', 'r .5,G4_ .5,D4_ .5,B3 .5,D4_ .5,G4_ .5,r .5,D4_ .5,G4_ .5,G3 .5,C4 .5,G4_ .5',
+          'r .5,G4_ .5,E4_ .5,r .5,C4 .5,E4_ .5,r .5,G3 .5,C4_ .5,r .5,D3 .5,A3_ .5', 'r .5,E4_ .5,D4_ .5,D3 .5,A3_ .5,D4_ .5,r 2,D3 .5,>13-9 .5'),
+        band: [bars('r 3,A4_ 3', '-E5_w 4.5,r 1.5', 'r 3,G4_ 3', '-D5_w 4.5,r 1.5', 'r 3,A5^_ 2.5,r .5', 'r 3,G5_ 3', '=G5_ 2,-E5_ 1,r 3', 'r 3,E4_ 3')] },
+      { name: 'magpies', bpm: 156, mark: 'p',      // the hook climbs, each time from the last two notes of the time before. Koto 2 is half a bar behind; then they throw each other half a bar, then three eighths; then two slides cross
+        one: bars(
+          'A4 1,G4 1,D4! 1.5,B4! 1,A4 1.5', 'B4! 1,A4 1,E4t2 1.5,D5 1,B4! 1.5', 'D5 1,B4! 1,G4t2 1.5,E5 1,D5 1.5', 'E5 1,D5 1,A4t2 1.5,G5 1,E5 1.5',
+          'G5 1,E5 1,B4! 1,r 1.5,n:G3_ 1.5', 'A5! 1,G5 1,D5 1,r 1.5,n:A3_ 1.5', 'G5 .5,f:E5 .5,f:D5 .5,r 1.5,A5! .5,f:G5 .5,f:E5 .5,r 1.5', 'A5!+n:A4 3,>1-13 3'),
+        two: bars(
+          'r 3,A3! 1,G3! 1,D3! 1', 'r .5,B3! 1,A3! 1.5,B3! 1,A3! 1,E3! 1', 'r .5,D4! 1,B3! 1.5,D4! 1,B3! 1,G3! 1', 'r .5,E4! 1,D4! 1.5,E4! 1,D4! 1,A3! 1',
+          'r .5,G4! 1,E4!+D3 1.5,G4!+G3 1,E4!+E3 1,B3!+E3 1', 'r 1.5,D3! 1.5,A4!+A3 1,G4!+G3 1,D4!+D3 1', 'r 1.5,G4!+G3 .5,E4! .5,D4! .5,r 1.5,A4!+A3 .5,G4! .5,E4! .5', 'r .5,>13-1 5.5'),
+        band: [bars('=E4_ 6', '-G4_ 4.5,r 1.5', 'A4_ 6', '-B4_ 6', '-D5_ 4.5,r 1.5', 'E5 6', '-G5 6', '-A5 3,-B5< 3')] },
+      { name: 'meeting', bpm: 156, mark: 'f',      // all five lines, both kotos in octaves. At the end the pressed F sharp goes to G for the first time: home
+        one: bars(
+          'B4!+n:B3 1,A4+n:A3 1,E4t2 1.5,D5+n:D4 1,B4!+n:B3 1.5', 'G4+n:G3 1,A4+n:A3 1,D5t2+n:D4 1,B4!+n:B3 .5,f:A4 .5,f:G4 .5,E4 1.5',
+          'B4!+n:B3 1,A4+n:A3 1,E4t2 1.5,G5+n:G4 1,E5+n:E4 1.5', 'G4+n:G3 1,A4+n:A3 1,D5t2+n:D4 1,E5+n:E4 .5,f:D5 .5,f:B4 .5,A4+n:A3 1.5',
+          'B4!+n:B3 1,A4+n:A3 1,E4 1,D5+n:D4 1,B4!+n:B3 1,A4+n:A3 1', 'G4+n:G3 3,E5^2@1.5+n:E4 3'),
+        two: bars(
+          'D3/G3/B4!+B3 1,A4!+A3 .5,G3 .5,E4!+E3 1,D3+G3 .5,D5!+D4 1,B4!+B3 1.5', 'G4!+G3 1,A4!+A3 .5,D3 .5,D5!+D4 1,B4!+B3 .5,A4 .5,G4 .5,E4!+E3 1.5',
+          'B4!+B3 1,A4!+A3 .5,G3 .5,E4!+E3 1,G3+C4 .5,G4! 1,E5!+E4 1.5', 'G4!+G3 1,A4!+A3 .5,C4 .5,D5!+D4 1,E5!+E4 .5,D5 .5,B4 .5,A4!+A3 1.5',
+          'B4!+B3 1,A4!+A3 .5,D3 .5,E4!+E3 1,D5!+D4 1,B4!+B3 .5,D3 .5,A4!+A3 1', 'D3+G3 1.5,D4 1.5,C4 1.5,>1-13 1.5'),
+        band: [bars('-D6> 4.5,r 1.5', 'r 6', 'r 3,G5^_ 3', '=G5_w 4.5,r 1.5', 'r 6', 'r 3,A5^< 3')] },
+      { name: 'sky', bpm: 156, mark: 'mp',      // the shakuhachi has the river tune a fourth higher, and there the pressed note is an open one. The crowd claps the rhythm of the hook with bare fingers; then the last line, all three
+        one: bars(
+          'G5+n:G4 1,f:B4_ .5,n:D5_ 1,f:A4_ .5,B4 1,f:A4_ .5,n:D5_ 1,f:B4_ .5', 'G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1.5,G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1.5',
+          'E5+n:B4 1,f:A4_ .5,n:B4_ 1,f:D5_ .5,A4 1,f:G4_ .5,n:B4_ 1,f:G4_ .5', 'A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1.5,A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1.5',
+          'D5+n:A4 1,f:E4_ .5,n:D5_ 1,f:B4_ .5,D5 1,f:B4_ .5,n:A4_ 1,f:E4_ .5', 'B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1.5,B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1.5',
+          'B4!+n:B3 1,A4+n:A3 1,E4t2 1,D5+n:D4 1,G5+n:G4 1,A5+n:A4 1', 'G4/D5/B5!+n:G5 3,>13-1 3'),
+        two: bars(
+          'D3+G3 .5,D4 1.5,G4 1,G3 .5,D4 1.5,G4 1', 'E4p!+C4p 1,E4p!+C4p 1,E4p!+C4p 1,G3!+C4! .5,E4p!+C4p 1,E4p!+C4p 1.5',
+          'E3+B3 .5,E4 1.5,B3 1,E3 .5,E4 1.5,B3 1', 'D4p!+A3p 1,D4p!+A3p 1,D4p!+A3p 1,D3!+A3! .5,D4p!+A3p 1,D4p!+A3p 1.5',
+          'D3+A3 .5,D4 1.5,A3 1,D3 .5,D4 1.5,A3 1', 'D4p!+G3p 1,D4p!+G3p 1,D4p!+G3p 1,D3!+G3! .5,D4p!+G3p 1,D4p!+G3p 1.5',
+          'B4!+B3 1,A4!+A3 .5,D3 .5,E4!+E3 1,D5!+D4 1,B4!+B3 .5,D3 .5,A4!+A3 1', 'D3/G3/G4!+D4 .5,D4 .5,G4 .5,B4 .5,D5 .5,E5 .5,D5 .5,B4 .5,A4 .5,G4 .5,E4 .5,D4 .5'),
+        band: [bars('=A5 3,-B5 1.5,-G5 1.5', '-E5w 4.5,r 1.5', 'G5 3,-A5 1.5,-E5 1.5', '-D5w 4.5,r 1.5', 'A5 1.5,-B5 1.5,-D6w 3', '-B5 3,-G5w 2,r 1', 'B5! 1,-A5! 1,-E5! 1,-D6! 1,-B5! 1,-A5! 1', '-G5w> 5,r 1')] },
+      { name: 'parting', bpm: 156, mark: 'mf',      // each has the other's song now: koto 2 asks and koto 1 answers. Then the last line torn in two: one has its beginning, the other its end, and each time the other waves, low and high
+        one: [bars('r 3,G3 3', 'G4 1,A4 1,D5t2 1,B4! .5,f:A4 .5,f:G4 .5,E4 1.5', 'r 3,A3 3', 'G4 1,A4 1,D5t2 1,E5 .5,f:D5 .5,f:B4 .5,A4 1.5', 'r 3,D4 1.5,A4 1.5', 'D5 1,B4! 1,A4w 4'),
+          bars('r .5,f:E5° 1,n:D4_ 1,f:G5° 1.5,f:E5° 1,n:G4° .5,f:A4° .5', 'r 6', 'r .5,f:G5° 1,n:E4_ 1,f:E5° 1.5,f:G5° 1,n:G4° .5,f:A4° .5', 'r 6', 'r .5,f:G5° 1,n:E5° 1,f:G5° 1,f:G4_ .5,f:E4_ 1,f:G4° .5,f:A4° .5', 'r 6')],
+        two: bars(
+          'B4!+B3 1,A4!+A3 1,E4!+E3 1.5,D5!+D4 1,B4!+B3 1.5', 'r .5,D5° 1,G3 1,B4° 2.5,A3_ .5,D4_ .5', 'B4!+B3 1,A4!+A3 1,E4!+E3 1.5,G4!+G3 1,E4!+E3 1.5', 'r .5,G4° 1,C4 1,E4° 2.5,D3 .5,A3_ .5',
+          'B4!+B3 1,A4!+A3 1,E4!+E3 4', 'r .5,D5° 1,D3 1,B4° .5,D4!+D3 .5,A3_ .5,D4_ .5,A4!+A3 .5,D4_ .5,>13-9 .5'),
+        band: [bars('r 3,B4_ 3', '=B4_w 4.5,r 1.5', 'r 3,E5_ 3', '-D5_w 4.5,r 1.5', 'r 3,D5_ 3', '=D5_ 2,-A4_w 4')] },
+      { name: 'next year', bpm: 156, mark: 'mf',      // and whole, together. F sharp leads home. Then two stars, far apart again
+        one: bars('B4!+n:B3 1,A4+n:A3 1,E4t2 1,D5+n:D4 1,B4!+n:B3 1,A4+n:A3 1', 'G4+n:G3 3,E5^2@1.5 3', 'G4/B4/D5/G5 6', 'n:G4° 6'),
+        two: bars('B4!+B3 1,A4!+A3 .5,D3 .5,E4!+E3 1,D5!+D4 1,B4!+B3 .5,D3 .5,A4!+A3 1', 'D3+G3 1,D4_ .5,G4 1,D4_ .5,C4 1,E4_ .5,D4 1,B3_ .5', 'D3/G3!+D4! 1.5,G4 1.5,B4 1.5,D5 1.5', 'r 1.5,>13-9 .5,r 1,D5° 3'),
+        band: [bars('B4 1,-A4 1,-E4 1,-D5 1,-B4 1,-A4 1', '-G4w 4,r 2', 'D5w 6', '/G4> 5,r 1')] },
+    ],
+  }), { dusk: [[0, 132]], across: [[0, 138], [48, 144]], river: [[0, 144]], magpies: [[0, 140], [48, 156]], meeting: [[0, 156]], sky: [[0, 156], [42, 156]], parting: [[0, 150], [24, 132], [36, 117]], 'next year': [[0, 114], [6, 102], [12, 90], [24, 78]] },
+    [...wind('dusk', 2, 'mp'), ...[6, 18, 30, 42].flatMap(swell), ...wind('across', 23.5, 'mf'), ...wind('river', 47.5, 'mp').slice(0, 2), ['magpies', 0, 'f'], ['meeting', 30], ['sky', 6], ['sky', 18, 'mf'], ['sky', 30, 'f'], ['sky', 36, 'ff'], ['sky', 45.5, 'ff'],
+      ['parting', 0], ['parting', 30, 'mp'], ...wind('parting', 35.5, 'mp').slice(0, 2), ['next year', 13], ...wind('next year', 19.5, 'mp')]);
+}

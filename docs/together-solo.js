@@ -25,7 +25,7 @@ export function createSolo({ st, holding, send, clogged = () => false, own = () 
     if (m.type === 'move') L[m.s] = m.L; if (m.type === 'press') bent[m.s] = m.semis; if (m.type === 'volume') { volume = m.value; if (!muted) return false; later({ ...m, value: 0 }); return true; } if (!on) return false;
     if (m.type === 'pluck' || m.type === 'add' || m.type === 'rub' || m.type === 'song') act = clock(); if (mine() && !fresh) { collect(m); if (buf.length) hurry ||= setTimeout(() => { if (on && mine() && !fresh) flush(); else hurry = 0; }, HURRY); } return false;
   }
-  const mute = yes => { if (yes === muted) return; muted = yes; later({ type: 'volume', value: yes ? 0 : volume ?? (st.mute ? 0 : st.volume) }); };
+  const mute = yes => { if (yes === muted) return; muted = st.silent = yes; /* st.silent: a second koto or a band that is made only now starts without a sound too (partner in play.js) */ later({ type: 'volume', value: yes ? 0 : volume ?? (st.mute ? 0 : st.volume) }); };
   // ---- the song ----
   function music(c) {
     chart = c; told = new Map(); sum = ''; at = null; const s = c ? packChart(c) : '', n = Math.max(1, Math.ceil(s.length / PIECE)); for (let i = 0; i < n; i++) send({ k: 'chart', i, n, s: s.slice(i * PIECE, (i + 1) * PIECE) }); if (L.every(v => v)) L.forEach((v, s) => collect({ type: 'move', s, L: v })); if (lost) { lost = false; bent.forEach((semis, s) => collect({ type: 'press', s, semis })); }

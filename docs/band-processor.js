@@ -17,6 +17,7 @@ if (globalThis.registerProcessor) registerProcessor('band', class extends AudioW
     const q = o.processorOptions; this.files = q.files ?? {}; this.few = q.few; this.seat(q.players); this.port.postMessage({ ready: true });
     this.port.onmessage = ({ data: m }) => {
       if (m.type === 'players') { this.queue = []; Object.assign(this.files, m.files); this.seat(m.players); } else if (m.type === 'song') this.queue = m.notes.map(n => ({ ...n, at: m.at0 + n.t })).sort((a, b) => a.at - b.at);
+      else if (m.type === 'add') this.queue = [...this.queue, ...m.notes.map(n => ({ ...n, at: m.at0 + n.t }))].sort((a, b) => a.at - b.at);      // more of a song that is already playing: the big screen hands it over bit by bit (together.js)
       else if (m.type === 'stop') { this.queue = []; for (const p of this.players) p.e.airTo && p.e.stop(.08); }      // plucked strings ring on, a flute without breath does not
       else if (m.type === 'silence') { this.queue = []; for (const p of this.players) p.e.silence(); } else if (m.type === 'volume') this.volume = m.value; else if (m.type === 'gain') { const p = this.players[m.who]; if (p) p.more = m.value; } else if (m.type === 'quit') this.over = true; else this.run(m);
     };

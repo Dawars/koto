@@ -44,7 +44,7 @@ export function piece({ id, title, strings, second, sections, taste, bar = 4, pl
   for (const [i, S] of sections.entries()) {
     const beat = 60 / S.bpm, o = { t0, beat, bar: S.bar ?? bar, quarter, even: rest.even }, all = [].concat(S.one).map(x => line(x, { ...o, strings, name: `${title}, part ${i + 1}, koto 1` })), two = [].concat(S.two ?? []).map(x => line(x, { ...o, strings: second, second: true, name: `${title}, part ${i + 1}, koto 2` })), n = all[0].beats;
     if ([...all, ...two].some(l => l.beats !== n)) throw new Error(`${title}, part ${i + 1}: the lines have ${[...all, ...two].map(l => l.beats)} beats`);
-    band.forEach((p, k) => { const o2 = { t0, beat, bar: o.bar, tuning: p.tuning, name: `${title}, part ${i + 1}, ${p.kind} ${k + 1}` }, x = S.band?.[k]; if (x) p.notes.push(...p.kind === 'koto' ? line(x, { ...o, strings: p.tuning, second: true, name: o2.name }).notes : PARTS[p.kind](x, o2)); });
+    band.forEach((p, k) => { const o2 = { t0, beat, bar: o.bar, tuning: p.tuning, before: p.notes.at(-1), name: `${title}, part ${i + 1}, ${p.kind} ${k + 1}` }, x = S.band?.[k]; if (x) p.notes.push(...p.kind === 'koto' ? line(x, { ...o, strings: p.tuning, second: true, name: o2.name }).notes : PARTS[p.kind](x, o2)); });
     notes.push(...all.flatMap(l => l.notes)); other.push(...two.flatMap(l => l.notes)); starts.push({ t: t0, beat, name: S.name, bar: o.bar }); if (S.mark) marks.push([Math.max(0, t0 - .06), S.mark]); t0 += n * beat;
   }
   const [k, from, to] = taste, at = b => starts[k].t + b * starts[k].beat; TUNE[id] = [at(from) - .02, at(to) - .1];
