@@ -211,7 +211,7 @@ The rest of this part is my proposal [J].
 | **2** | Autumn night | Kōjō no Tsuki, Normal, with the teacher | Two strings together, harmonic | Edo Lullaby, Usagi and Mushi no Koe on Normal |
 | **3** | After the rain | Ameagari, Normal | Pull, tremolo, and the back-stroke | Sakura and "Sakura, long" on Normal |
 | **4** | The sea | Haru no Umi, once we have it. Until then Sōran Bushi | Scrape | Tetsudō Shōka, Tōryanse and Sōran Bushi on Normal |
-| **5** | Your choice | Kōjō no Tsuki at night, "Sakura, storm" later | Tremolo with two fingers | Everything on Every note |
+| **5** | Your choice | Kōjō no Tsuki at night, "Sakura, storm" later | Tremolo with two fingers | Everything on Hard |
 
 Checked in the game's files: each version needs only techniques from its own round or an earlier one [C].
 
@@ -248,9 +248,9 @@ Checked in the game's files: each version needs only techniques from its own rou
 | Sakura for two | 29% | 90% | 80 taps, 25 long, 1 push, 1 slide |
 
 - **88% of everything the player does in round 1 is a plain tap** (476 of 539).
-- **The levels cut the rhythm out.** Easy gives the player no two notes closer than 0.42 seconds, Normal none closer than 0.24. The koto plays the short ones. So the 46 skips of Tetsudō Shōka (long, short, long, short) reach the player only on Every note. In rounds 1 and 2 the player does not play a single one.
+- **The levels cut the rhythm out.** Easy gives the player no two notes closer than 0.42 seconds, Normal none closer than 0.24. The koto plays the short ones. So the 46 skips of Tetsudō Shōka (long, short, long, short) reach the player only on Hard. In rounds 1 and 2 the player does not play a single one.
 - **Pushes leave no time.** In both rounds 36 of 38 pushes end less than 0.25 seconds before the next note, most of them 0.14. The tail is drawn until just before the next note.
-- **Long presses** leave about a second in round 1. They are tight in Sōran Bushi (2 of 2), Kōjō no Tsuki on Normal (2 of 4) and Tetsudō Shōka on Every note (4 of 5). With one hand, where the long press is the push, nearly all are tight.
+- **Long presses** leave about a second in round 1. They are tight in Sōran Bushi (2 of 2), Kōjō no Tsuki on Normal (2 of 4) and Tetsudō Shōka on Hard (4 of 5). With one hand, where the long press is the push, nearly all are tight.
 
 *Tried, and not taken into the game* (the user, 24 December 2026: it is not adding much and complicates things). Kagome Kagome was built anew as question and answer with the teacher, with コロリン in three rhythms, an exercise of its own before it, pale rings for the teacher's notes and a big slide whose last two strings are plucked.
 
@@ -295,7 +295,7 @@ Built on 24 December 2026 and online since the same day (the user's decision):
 - **The notes** come from the free scores. Each song has two versions, staff notation and string numbers. A script compared every note with both: no difference [C].
 - **Two places where the versions differ:** Blue Rose has the speed 78 with string numbers and 65 in the staff version; we took 78. In the last two bars of Suzuran no Sasayaki the tremolo goes on while the left hand plucks below it; the staff version ends it earlier. We took the version with string numbers.
 - **Sumire no Kaori has no speed on the sheet.** Ours is 80, a guess.
-- **Levels:** all on Normal, only Suzuran on Every note, because of its tremolos on two strings. There too it sounds at the speed on the sheet.
+- **Levels:** all on Normal, only Suzuran on Hard, because of its tremolos on two strings. There too it sounds at the speed on the sheet.
 - **What the koto plays by itself:** the low strings under a tremolo, since one hand cannot do both, and the middle note where three sound together.
 - **To check by ear, against the videos:** the speeds, the sound of the bare fingers in Kalmia, and whether the quick pushes in Lupinus no Shiori can be played on a phone (three of them come 0.4 seconds after the note before).
 
@@ -550,11 +550,11 @@ Each version of a song belongs to the first round that has all its techniques. S
 | **2** | Two strings together | 7 | 4 | On Normal: Edo Lullaby, Kagome, Furusato, Usagi, Zui Zui, Ode to Joy, Hotaru |
 | **3** | Scrape, harmonic | 4 | 4 | On Normal: Tetsudō Shōka, Tōryanse (scrape), Mushi no Koe, Kōjō no Tsuki (harmonic) |
 | **4** | Pull, tremolo | 3 | 4 | On Normal: Sakura (pull), Sōran Bushi (tremolo), "Sakura, long" (both) |
-| **5** | Tremolo with two fingers, and all the notes | 14 | 10 | Every song on "Every note". It unlocks nothing, so nobody has to finish it |
+| **5** | Tremolo with two fingers, and all the notes | 14 | 10 | Every song on Hard. It unlocks nothing, so nobody has to finish it |
 
 Later techniques, such as the push before the pluck and vibrato, become rounds of their own after the fourth.
 
-**Touching the strings opens with its technique** (from the user, 21 December 2026, not built). Until harmonics are unlocked, the player sees nothing of them and can't set one off: no white rings in free play, no circles in songs, and no harmonic from a string that is touched while it is plucked. Today free play shows the white rings from the start, and the touch works by level, not by what was unlocked: always on Normal and Every note, on Easy as soon as the left hand is the player's [C].
+**Touching the strings opens with its technique** (from the user, 21 December 2026, not built). Until harmonics are unlocked, the player sees nothing of them and can't set one off: no white rings in free play, no circles in songs, and no harmonic from a string that is touched while it is plucked. Today free play shows the white rings from the start, and the touch works by level, not by what was unlocked: always on Normal and Hard, on Easy as soon as the left hand is the player's [C].
 
 **Muting as a technique of its own, right after the slide** (idea from the user, 21 December 2026). It is very simple: put a finger on the string, and the sound stops. That would place it in round 1, long before the harmonic in round 3. Then the touch opens in two steps: first it only stops a string, later it also gives harmonics [J]. **Checked on 24 December 2026.** The answer speaks against a technique of its own:
 
@@ -636,13 +636,13 @@ Every new folk song also gets an Easy version for round 1. That makes round 1 lo
 
 | Region | Why these songs | Path, from easy to hard (blossoms) | Still to make |
 |---|---|---|---|
-| **All of Japan** | Songs that belong to no single place | Start: Sakura Easy, Hotaru no Hikari Easy, Usagi Easy. Later: Usagi Normal (3), Sakura Normal (3), Hotaru Normal (3), Sakura, long Normal (4), Sakura, long Every note (6) | Maritsuki; Sakura Variations as the last one |
-| **Tokyo and Kantō** | Edo Lullaby names the old Tokyo. The railway song starts at Shinbashi station. Tōryanse is said to come from [a shrine in Kawagoe](https://www.city.kawagoe.saitama.jp/kanko/k-spots/1011572/1011580.html). Kagome was [written down in Noda](https://eternalcollegest.com/entry/kagome-kagome) [S] | Tetsudō Shōka Easy (1), Edo Lullaby Easy (1), Tōryanse Easy (2), Kagome Easy (2), Edo Normal (2), Tetsudō Normal (2), Kagome Normal (3), Kagome Every note (4), Tōryanse Normal (5), Tetsudō Every note (6) | Seoto, [about the Tone river](https://www.epochtimes.com/gb/4/9/28/n673400.htm) (6) |
+| **All of Japan** | Songs that belong to no single place | Start: Sakura Easy, Hotaru no Hikari Easy, Usagi Easy. Later: Usagi Normal (3), Sakura Normal (3), Hotaru Normal (3), Sakura, long Normal (4), Sakura, long Hard (6) | Maritsuki; Sakura Variations as the last one |
+| **Tokyo and Kantō** | Edo Lullaby names the old Tokyo. The railway song starts at Shinbashi station. Tōryanse is said to come from [a shrine in Kawagoe](https://www.city.kawagoe.saitama.jp/kanko/k-spots/1011572/1011580.html). Kagome was [written down in Noda](https://eternalcollegest.com/entry/kagome-kagome) [S] | Tetsudō Shōka Easy (1), Edo Lullaby Easy (1), Tōryanse Easy (2), Kagome Easy (2), Edo Normal (2), Tetsudō Normal (2), Kagome Normal (3), Kagome Hard (4), Tōryanse Normal (5), Tetsudō Hard (6) | Seoto, [about the Tone river](https://www.epochtimes.com/gb/4/9/28/n673400.htm) (6) |
 | **Kyoto** | The classical koto: [Yatsuhashi Kengyō](https://en.wikipedia.org/wiki/Yatsuhashi_Kengyo) worked here. Zui Zui Zukkorobashi is said to mock [the tea transports from Uji](https://tabi-mag.jp/unknownjp42/) [S] | Zui Zui Easy (2), Zui Zui Normal (3) | **Rokudan, first section** (3), Rokudan with its second part (4), Hachidan (4), Midare (5), Godan Ginuta (6) |
-| **The North: Hokkaidō and Tōhoku** | Sea and snow. Sōran Bushi is a herring fishers' song from Hokkaidō | Sōran Easy (1), Sōran Normal (4), Sōran Every note (5) | Aizu Bandaisan, Fukushima (2); [Saitarō Bushi, Miyagi](https://www.ragnet.co.jp/miyagi-folk-songs) (3) |
+| **The North: Hokkaidō and Tōhoku** | Sea and snow. Sōran Bushi is a herring fishers' song from Hokkaidō | Sōran Easy (1), Sōran Normal (4), Sōran Hard (5) | Aizu Bandaisan, Fukushima (2); [Saitarō Bushi, Miyagi](https://www.ragnet.co.jp/miyagi-folk-songs) (3) |
 | **The Centre: Alps and Nagoya** | The words of Furusato are by a poet [from Nakano in Nagano](https://www.city.nakano.nagano.jp/docs/2014060300077/file_contents/060203.pdf). Chidori no Kyoku is by [Yoshizawa Kengyō](https://ja.wikipedia.org/wiki/%E5%8D%83%E9%B3%A5%E3%81%AE%E6%9B%B2), who was active in Nagoya and Kyoto [S] | Furusato Easy (2), Furusato Normal (3) | [Kokiriko Bushi, Toyama](https://ja.wikipedia.org/wiki/%E3%81%93%E3%81%8D%E3%82%8A%E3%81%93%E7%AF%80) (2); **Chidori no Kyoku**, only its parts without song (4) |
-| **The Inland Sea: Shikoku and Chūgoku** | Beethoven's Ninth was first played in Asia [in Naruto, in 1918](https://www.tfm.co.jp/tokushimadaiku/), by German prisoners of war. Mushi no Koe was written after Japan had heard music from abroad, so the game puts it here [C]. Haru no Umi is said to show [the sea at Tomonoura](https://www.westjr.co.jp/company/info/issue/bsignal/21_vol_192/issue/01.html) [S] | Mushi no Koe Easy (1), Ode to Joy Easy (1), Ode Normal (3), Ode Every note (3), Mushi Normal (4) | [Konpira Fune Fune, Kagawa](https://www.shikoku-np.co.jp/feature/nokoshitai/bu/9/) (2); **Haru no Umi** (6), if the rights allow it |
-| **Kyūshū** | The composer of Kōjō no Tsuki spent part of his childhood near [Oka castle in Taketa](https://kiboriguma.hatenadiary.jp/entry/Ruined_Castle); other castles claim the song too [S] | Kōjō no Tsuki Easy (2), Kōjō Normal (4), Kōjō Every note (6) | [Kuroda Bushi, Fukuoka](https://kotobank.jp/word/%E9%BB%92%E7%94%B0%E7%AF%80-57984) (2); [Itsuki Lullaby, Kumamoto](https://en.wikipedia.org/wiki/Itsuki_Lullaby) (3) |
+| **The Inland Sea: Shikoku and Chūgoku** | Beethoven's Ninth was first played in Asia [in Naruto, in 1918](https://www.tfm.co.jp/tokushimadaiku/), by German prisoners of war. Mushi no Koe was written after Japan had heard music from abroad, so the game puts it here [C]. Haru no Umi is said to show [the sea at Tomonoura](https://www.westjr.co.jp/company/info/issue/bsignal/21_vol_192/issue/01.html) [S] | Mushi no Koe Easy (1), Ode to Joy Easy (1), Ode Normal (3), Ode Hard (3), Mushi Normal (4) | [Konpira Fune Fune, Kagawa](https://www.shikoku-np.co.jp/feature/nokoshitai/bu/9/) (2); **Haru no Umi** (6), if the rights allow it |
+| **Kyūshū** | The composer of Kōjō no Tsuki spent part of his childhood near [Oka castle in Taketa](https://kiboriguma.hatenadiary.jp/entry/Ruined_Castle); other castles claim the song too [S] | Kōjō no Tsuki Easy (2), Kōjō Normal (4), Kōjō Hard (6) | [Kuroda Bushi, Fukuoka](https://kotobank.jp/word/%E9%BB%92%E7%94%B0%E7%AF%80-57984) (2); [Itsuki Lullaby, Kumamoto](https://en.wikipedia.org/wiki/Itsuki_Lullaby) (3) |
 | **Okinawa** | A koto tradition of its own, with its own tunings | Nothing yet: the region is on the map, but closed | [Tinsagu nu Hana](https://www.pref.okinawa.jp/kensei/kengaiyo/1014898.html) (1), Asadoya Yunta (2), [Takiotoshi Sugagachi](https://www.youtube.com/watch?v=DMZjUVGzVKc) (3), the first piece many students there learn |
 
 The table shows the order by difficulty alone; the rounds above decide when a stop opens. About 20 songs are still to be made.
@@ -674,7 +674,7 @@ That makes 8 scales and 9 techniques, and 12 with the three not built yet, so 20
 
 - **One page shows everything:** red square seals for scales, round blue ones for techniques. Missing ones show "?". A tap on a seal you have opens its card, with the sound and the exercise.
 - **Songs open step by step, seals are never lost.** Since 20 December 2026 a stop opens when the one before it was played [C]. The next techniques open when a round is finished (see above). What was played once stays open. A scale or technique is "unlocked" when the player met it and tried it.
-- **Time to find the string.** Somebody who looks for the right string is late, not early. So a blossom waits on its ring after its moment and slowly turns pale: 0.4 seconds on Easy, 0.24 on Normal, 0.13 on Every note [C]. Before, it was 0.2, 0.15 and 0.13. On Easy and Normal the wait ends before the next blossom is due, the shortest steps are 0.42 and 0.27 seconds [C]. "Perfect" is as exact as before, so being on time still pays. Whether it is enough is for players to say.
+- **Time to find the string.** Somebody who looks for the right string is late, not early. So a blossom waits on its ring after its moment and slowly turns pale: 0.4 seconds on Easy, 0.24 on Normal, 0.13 on Hard [C]. Before, it was 0.2, 0.15 and 0.13. On Easy and Normal the wait ends before the next blossom is due, the shortest steps are 0.42 and 0.27 seconds [C]. "Perfect" is as exact as before, so being on time still pays. Whether it is enough is for players to say.
 - **Easy stays easy.** It asks for taps, long notes, slides and pushes. All other techniques start on Normal. On Easy the koto plays them.
 - **Scale and technique in one song:** first the scale with its tuning, then the exercise. The second one is short, so that the music starts soon.
 - **"Let the koto do it"** is a button in every exercise, for hands or devices that cannot do it. The song then plays that technique by itself, and the seal stays open.
@@ -733,32 +733,32 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | 6. Push before, 押し手 | Left thumb swipes down and holds, right thumb taps | Hold ↓, then key | Golden bar that runs ahead of its blossom | Left hand first. Then pluck. | Held at the moment of the pluck, and to the end | Built in the koto school, a trial (section 3). Later Tōryanse |
 | 7. Half or whole tone | Left thumb holds and slides up or down to set the depth | To be decided | Short or tall tail | Push until the blossoms stand still. | In its own exercise only | Edo Lullaby (2 half, 4 whole) |
 | 8. Harmonic | The left hand rests in the middle of the string, the right one taps its ring | Space bar and the string's key | White, waits at the middle of the string while a ring closes on it | Touch the middle of the string. Like a bell. | Time and string of the right hand, place of the left | Mushi no Koe, from Normal on. Then Kōjō no Tsuki and Sakura, long |
-| 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap ↓ again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Every note |
+| 9. Vibrato, 揺り色 | Left thumb holds and moves in a zigzag | Tap ↓ again and again | Zigzag tail | Hold, and let it tremble. | Bonus for any clear wobble. Never needed for the tune | Edo Lullaby, Hard |
 | 10. Low notes against the tune | Both thumbs | Both hands | Darker pink | Low string left, tune right. | As pairs | Furusato, Normal |
-| 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Every note |
+| 11. Scrape, 散爪 / 擦爪 | Right thumb swipes left along the string | Drag left, or ← | Violet, with a short tail to the left | Flick left along the string. | Starts in time, goes left. Length and speed are free | Tetsudō Shōka and Sōran Bushi, from Normal on. Tōryanse and Kōjō no Tsuki on Hard |
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | The string's key held, ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
-| 12b. Tremolo with two fingers | Index and middle finger, each on its own string, both zigzag | The keys of both strings by turns, or both held and ← → | Two green blossoms joined by a line, each with a zigzag tail | One finger on each, and zigzag with both. | Bonus for the time in which both move | Built: the end of Sōran Bushi and of "Sakura, long", on Every note only |
+| 12b. Tremolo with two fingers | Index and middle finger, each on its own string, both zigzag | The keys of both strings by turns, or both held and ← → | Two green blossoms joined by a line, each with a zigzag tail | One finger on each, and zigzag with both. | Bonus for the time in which both move | Built: the end of Sōran Bushi and of "Sakura, long", on Hard only |
 
-**At most two notes at the same moment** (the user, 25 December 2026). The phone is the main device. Whoever holds it has two thumbs and two index fingers free to play. So the player never gets more than two notes at the same moment, on any level. **Where the music has three, the koto plays along by itself, without a touch.** The music stays as it is.
+**At most two notes at the same moment** (the user, 25 December 2026, built). The phone is the main device. Whoever holds it has two thumbs and two index fingers free to play. So the player never gets more than two notes at the same moment, on any level. **Where the music has three, the koto plays along by itself, without a touch.** The music stays as it is.
 
 - **Which note the koto takes** [J]: the one in the middle. The player keeps the highest and the lowest string. Normal does the same already [C].
 - **What counts** [J]: strings of one koto that are plucked together. A string that is held down for a long note counts as one of the two; no song asks for two new notes while a third is held [C]. Strings one after the other, as in a slide, do not count.
-- **Where it changes something** [C]: only on Every note, 37 notes in 8 of the 26 songs in the list. Sōran Bushi for the ensemble 14, Tōryanse for the ensemble 7, Kōjō no Tsuki at night 6 and as a duet 4, Rokudan 2, Furusato as a duet 2, Ameagari 1, "Sakura, long" 1.
-- **How** [C]: `most` of the level `full` in `docs/game-core.js` goes from 3 to 2. Tried without changing a file: exactly these 37 notes go to the koto, and no song asks for three any more. The highest score of these 8 songs falls a little. A challenge link made before for one of them on this level still shows its points, but no longer every catch.
+- **Where it changes something** [C]: only on Hard, 37 notes in 8 of the 26 songs in the list. Sōran Bushi for the ensemble 14, Tōryanse for the ensemble 7, Kōjō no Tsuki at night 6 and as a duet 4, Rokudan 2, Furusato as a duet 2, Ameagari 1, "Sakura, long" 1.
+- **How** [C]: `most` of the level `full` in `docs/game-core.js` is 2, not 3. Exactly these 37 notes went to the koto, and every note still sounds. A test checks all songs on every level. The highest score of these 8 songs falls a little. A challenge link made before for one of them on this level still shows its points, but no longer every catch.
 - **New pieces and revisions** are written so that two notes at the same moment are enough for the player (the user, the same day). A third one is colour for the koto.
 - **Tablets and larger screens on a table** leave more fingers free, so more may be possible there. Not planned yet.
 
-**"Every note" is then the wrong name** (the user, 25 December 2026). It was not quite right before: in 10 of the 26 songs the koto already plays some notes itself on this level, 105 in all, mostly while the player's hand scrapes or rolls [C]. My proposal is **Hard**. It goes with Easy and Normal, says what the player gets, and stays true whatever the koto plays along.
+**The third level is called Hard** (the user, 25 December 2026, built). It was called "Every note" before, which was no longer true, and had not been quite right earlier either: in 10 of the 26 songs the koto already played some notes itself on this level, 105 in all, mostly while the player's hand scrapes or rolls [C].
 
-| | English | German | Spanish | French | Hungarian | Japanese |
-|---|---|---|---|---|---|---|
-| Now | Every note | Jeder Ton | Completo | Complet | Teljes | 全部の音 |
-| Proposal | Hard | Schwer | Difícil | Difficile | Nehéz | むずかしい |
+| English | German | Spanish | French | Hungarian | Japanese |
+|---|---|---|---|---|---|
+| Hard | Schwer | Difícil | Difficile | Nehéz | むずかしい |
 
-- **The line under it** says "Nothing is left out" today, which is wrong then too. Proposal: "The quick notes too, and a little faster. Where a song has scrapes (散らし爪), you play them."
-- **Inside the code** the level stays `full`, so saved scores and links keep working. This plan says "Every note" until the name is decided.
+- **No line under it.** "Nothing is left out" is gone, and nothing takes its place (the user, the same day). Easy and Normal keep theirs.
+- **Inside the code** the level stays `full`, so saved scores and links keep working.
+- **After a song on Normal** the button says "Next level: hard", because "Try hard" would mean something else.
 
-**Two together in more detail.** Every song on Normal and Every note has pairs, from 4 to 54 of them, and no song on Easy does [C]. So the exercise comes with the first song a player starts on Normal, whichever it is.
+**Two together in more detail.** Every song on Normal and Hard has pairs, from 4 to 54 of them, and no song on Easy does [C]. So the exercise comes with the first song a player starts on Normal, whichever it is.
 
 - **The phone lies down.** The card says: lay the phone or tablet down flat. Then thumb and index finger of the right hand take the pair, and the left hand stays free for pushing. It also works while the phone is held, because both thumbs and both index fingers are free (the user, 25 December 2026). The card does not say that yet.
 - **The exercise** has three pairs an octave apart. Circles on the rings show where the fingers go next, with "index finger" and "thumb" beside them. The blossoms wait. Two taps within 0.15 seconds count as together; two such pairs, or three rounds, and the song starts [C].
@@ -773,7 +773,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 - **The whole tail.** Whoever lets go early hears the note sink back while it still sounds. The points follow the share of the tail that was held (see "Long notes" below).
 - **Any string can be bent** (built). As in free play, the left hand pushes or pulls whatever string it lies on, also when nobody asks for it. If a plain blossom is plucked on a string that is bent already, its note starts bent and is Good at best: 50 points instead of 100 [J]. Bent after the pluck, it costs nothing.
 - **Glissando anywhere** (from the user, 21 December 2026, built). In songs a finger may run on across the strings at any time, and so may the keys. Near an orange blossom it is taken to that slide. It costs nothing. Sliding onto the string of any other blossom sounds the string but does not catch the blossom: without an orange ribbon a note needs its own touch (from the user, 22 December 2026). A run of keys does catch, because every key is a touch; running over a blossom and further than the next string is then one wrong tap [J].
-- **Muting and harmonics** (built). The part of the string between the border and the place of the blossoms belongs to the left hand too. A touch there stops a string that sounds, with the soft tap of a fingertip. If the string is plucked while it is touched, it gives a harmonic, whether a white blossom is coming or not. It starts where the left hand is the player's: on Normal and Every note, on Easy from Usagi on or after three songs. Before that a touch still plucks, so nobody's first song goes silent [J]. A blossom touched on its way gets the words "Tap it at its ring". Still to try on a phone: thumbs that pluck far from the rings. Planned: the touch opens with its technique, and muting may come right after the slide (section 3).
+- **Muting and harmonics** (built). The part of the string between the border and the place of the blossoms belongs to the left hand too. A touch there stops a string that sounds, with the soft tap of a fingertip. If the string is plucked while it is touched, it gives a harmonic, whether a white blossom is coming or not. It starts where the left hand is the player's: on Normal and Hard, on Easy from Usagi on or after three songs. Before that a touch still plucks, so nobody's first song goes silent [J]. A blossom touched on its way gets the words "Tap it at its ring". Still to try on a phone: thumbs that pluck far from the rings. Planned: the touch opens with its technique, and muting may come right after the slide (section 3).
 - **The border between the hands** (built) is a smooth curve down to the bridge of string 13. Since 24 December 2026 it starts at 17% of the width of the screen instead of the upper left corner, so that every string can be pushed (the user). On a koto pushing happens left of the bridge and plucking right of it; where the bridges lie outside the picture, the line gives every string a place on both sides. The white marks all lie right of it, and neither they nor the line ever leave the screen. Some Hirajōshi have string 1 an octave higher (the user, 24 December 2026): there the line begins at the bridge of string 1 and swings back to the left before string 2. Free play has the same border.
 - **Own tunings** (planned, the user, 21 December 2026). Free play offers three tunings today. A menu saves the way the 13 bridges stand under a name of the player's own, and loads, renames and deletes it. To decide: whether the player moves the bridges by hand, as when tuning before a song, or starts from one of the scales they have; whether it needs a scale or petals first; and whether a recording of one's own remembers its tuning [J].
 - **Which strings: all of them.** Decided on 24 December 2026 (the user): pushes are possible everywhere, and that is why the border now runs over the whole width of the screen. This replaces the limit below and the proposal "5 to 10". **Built on 24 December 2026:** the limit on strings 1 to 4 is gone, the border starts further right at the top, and on phones the koto is turned about its long axis until it is seen almost straight from above, so that the gaps are more even and string 13 has 20 points below it for the swipe. It is turned about no other axis, and its size follows the tuning so that the strings fill the height (the user), and on phones the bridges stand closer together than on a real koto, all of them on the wood, so that the strings fan out only a little and are 23 to 25 points apart where they are plucked: a cheat for wider gaps, also the user's. A little fan stays, or the koto looks flat. At 760 × 351 points the left hand now has 133 points at string 1, 160 at string 3 and 212 at string 5 [C].
@@ -812,7 +812,7 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
   The marks stay at least about 70 points away from the normal rings. The sound is always the true harmonic, and a press is judged by the place shown.
 - **Only when the song needs it.** No marks on the strings otherwise: not in songs without harmonics, not in the menu, not in free play. In a song with harmonics, each mark appears with its blossom and goes away with it.
-- **An advanced technique.** On Easy the koto plays harmonics by itself. The player gets them on Normal and Every note, after the short exercise.
+- **An advanced technique.** On Easy the koto plays harmonics by itself. The player gets them on Normal and Hard, after the short exercise.
 - **No clash with the push.** The marks of the far strings, at the top of the screen, lie in the left half, where the left hand pushes. So the two get separate places: **marks at the top, push in the lower left corner.** The marks run from the upper left to the lower right. Beside the four nearest strings (10 to 13), the left 40% of the screen stays free of marks in every song [C, without perspective]. The left thumb rests there anyway when you hold a phone sideways [J]. While a song has no white mark on the screen, the whole left half still pushes. As soon as one shows, only the corner does.
 - **Never both at once.** In our songs, a harmonic and a push or pull stay at least 1.5 seconds apart. In both Sakura versions the closest pair is 1.8 seconds apart [C]. A test should check this for every new song.
 - **Beside the mark:** a little off still counts. Further off, the note sounds dull, as on a real string. The engine can touch a string at any place [C].
@@ -842,10 +842,10 @@ In row 10 the low note is tapped at its ring, not in the tinted half.
 
 - The index finger takes the nearer string and the middle finger the farther one. A tremolo on one string is different: there thumb and index finger touch each other.
 - The two strings are 1 to 3 strings apart, never more. The game uses 3, because two fingertips need that much room on a phone [J].
-- It is already extreme there. So only Every note asks for it. On Normal, and with one hand, the player rolls one string and the koto the other.
+- It is already extreme there. So only Hard asks for it. On Normal, and with one hand, the player rolls one string and the koto the other.
 - The arrangement goes further: one finger moves to a new string while the other keeps going, and both climb over the strings while they roll. That is for "Sakura, storm", if at all [J].
 
-**Zigzag with the left hand: vibrato, as decoration.** The same movement on the other side bends the note instead of plucking it, which fits the rule "right hand plucks, left hand bends". Letting go and pushing again quickly after the pluck is [揺り色](https://mm5musics.com/koto/) [S]. It is very advanced, for the ear and for the fingers. So it comes last, on Every note only, gives a bonus and never costs anything. More free decoration could follow in free play.
+**Zigzag with the left hand: vibrato, as decoration.** The same movement on the other side bends the note instead of plucking it, which fits the rule "right hand plucks, left hand bends". Letting go and pushing again quickly after the pluck is [揺り色](https://mm5musics.com/koto/) [S]. It is very advanced, for the ear and for the fingers. So it comes last, on Hard only, gives a bonus and never costs anything. More free decoration could follow in free play.
 
 **Vibrato and the pink long notes** (from the user, 21 December 2026). The pink notes that are held stand for vibrato. So a new level puts one where a player would let the note sway, not simply where a note is long. Today the game makes them from the length alone: 13 in Hotaru no Hikari, 8 in Edo Lullaby, 7 in Ode to Joy, none in Zui Zui Zukkorobashi and Mushi no Koe (Normal) [C]. Decided the same day: the long press is the vibrato, in songs and in free play (built). The finger that plucked stays down, and the string sways about five times a second, up to 60 cents upwards. On a real koto the left hand makes the vibrato, and the card of the long note says so. This takes the place of the zigzag for the left hand and of technique 9 [J].
 
@@ -1006,7 +1006,7 @@ Rules for both [J]:
 
 *Where it fits: as a reward, not as a punishment.* Decided on 20 December 2026. The limits are my proposal [J].
 
-- **After a great performance.** When the last note of a song on "Every note" has sounded and at least 85% is in bloom, the pick flies off the thumb, tumbles over the strings and lies there. "You played so well that your pick flew off!" It comes once for each song, the first time this is reached, so it is a small prize and no chance. Nothing is at stake any more: the song is over and the points are counted.
+- **After a great performance.** When the last note of a song on Hard has sounded and at least 85% is in bloom, the pick flies off the thumb, tumbles over the strings and lies there. "You played so well that your pick flew off!" It comes once for each song, the first time this is reached, so it is a small prize and no chance. Nothing is at stake any more: the song is over and the points are counted.
 - **In free play, only an idea so far.** There are no points there. Very wild slides back and forth could shake the pick off, just for fun. Until it is tapped, the strings sound soft, as with the bare thumb.
 
 - **Never during a song or a lesson.** It would punish fast playing, and it would hide notes.
@@ -1039,7 +1039,7 @@ One page that every screen and every new song follows. Where the game does somet
 
 **What each level asks for**
 
-| | Easy | Normal | Every note |
+| | Easy | Normal | Hard |
 |---|---|---|---|
 | Speed | 85% | 100% | 110% |
 | Notes at the same moment | 1 | 2 | 3 |
@@ -1356,7 +1356,7 @@ Hotaru has blue plain notes, so a pull there would need another look. It has non
 | Nickname, optional, at most 12 letters | 0 to 16 |
 | Earlier rounds | 0 to 6 |
 
-I counted this layout for all songs, without nickname and earlier rounds. Sakura on Easy needs 66 characters, or 78 with one stray tap per ten blossoms. The longest, Sakura long on Every note, needs 173 or 210 [C].
+I counted this layout for all songs, without nickname and earlier rounds. Sakura on Easy needs 66 characters, or 78 with one stray tap per ten blossoms. The longest, Sakura long on Hard, needs 173 or 210 [C].
 
 **Fair**
 
@@ -1364,7 +1364,7 @@ I counted this layout for all songs, without nickname and earlier rounds. Sakura
 - Round each tap to the link's time steps before judging it. Then both phones compute exactly the same score.
 - If we later change a song, the fingerprint no longer fits. The page then compares points only and says so.
 - Tuning does not count. It uses chance today [C]. A "tuning duel" could come later with a shared starting number.
-- Touch forgives a neighbouring string and the keyboard does not, on Normal and Every note [C]. Show "on a phone" or "on a computer" next to the score.
+- Touch forgives a neighbouring string and the keyboard does not, on Normal and Hard [C]. Show "on a phone" or "on a computer" next to the score.
 - Bluetooth headphones lag by [roughly 200 ms](https://engadget.com/2240120/bluetooth-headset-skip-for-better-gaming-experience) [S]. If the browser reports a long delay, say: "Bluetooth lags. Try the speaker."
 
 **The stray-tap rule** [J]: bloom = caught ÷ (blossoms + strays). One stray per ten blossoms is free. Best scores need a new storage name, because old ones used softer rules.
@@ -1389,7 +1389,7 @@ I counted this layout for all songs, without nickname and earlier rounds. Sakura
 
 **Sakura, storm: one song to show off.** A very hard version of Sakura that people want to watch, film and try. Everybody knows the tune, so everybody can see how far it is from the easy version. The notes are our own arrangement.
 
-How fast is hard? I counted the blossoms on "Every note" [C]. The limit for the storm is my guess and needs a test on a phone:
+How fast is hard? I counted the blossoms on Hard [C]. The limit for the storm is my guess and needs a test on a phone:
 
 | Song | On average | Busiest five seconds |
 |---|---|---|
@@ -1458,7 +1458,7 @@ You play one part, and a second koto plays the other in the background. When due
 |---|---|---|
 | Who plays the rest | Your koto, by itself | Another koto, beside you |
 | What it plays | Notes left out of your part | A part of its own, with its own tune |
-| Harder level | It plays less, on Every note nothing | It always plays its whole part |
+| Harder level | It plays less, on Hard only what two fingers can't reach | It always plays its whole part |
 | Same string in both parts | One note cuts off the other | Both ring |
 | What you learn | Your notes | Keeping your part while somebody plays another |
 
@@ -1466,7 +1466,7 @@ One rule keeps this clear: **in a duet, your own koto never plays by itself.** E
 
 **Changed on 24 December 2026:** playing with a second koto starts right after the tutorial, with the teacher (section 3, "Learning with a teacher"). The paragraph below stays for the harder duets.
 
-**When it comes.** Duet is a fourth choice next to Easy, Normal and Every note. It opens for a song once you have 85% in bloom on Normal, so you know your part before somebody joins. The songs themselves stay open for everybody. "Watch" plays any duet from the start, so people can hear what waits for them. A duet link from a friend also opens it. Timing is judged as on Normal.
+**When it comes.** Duet is a fourth choice next to Easy, Normal and Hard. It opens for a song once you have 85% in bloom on Normal, so you know your part before somebody joins. The songs themselves stay open for everybody. "Watch" plays any duet from the start, so people can hear what waits for them. A duet link from a friend also opens it. Timing is judged as on Normal.
 
 **Three kinds, from easy to hard**
 
@@ -1687,12 +1687,10 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | コロリン should not be a slide: that would be boring, and everything would turn into slides |
 | 24 December 2026 | Planned for later: a classical route with Rokudan, a Miyagi route (free or paid is open), and pieces for three and more kotos in "Play together", whose parts can be practised alone (section 3) |
 | 22 December 2026 | "Practice slowly" is in the pause menu too, and starts the song from the beginning. Polished kotos mirror the petals of the wind. Built |
-| 25 December 2026 | The phone is the main device: held in the hands, it leaves two thumbs and two index fingers to play. The player gets at most two notes at the same moment. Where the music has three, the koto plays along by itself, without a touch. New pieces and revisions are written for two. Tablets and larger screens may get more later (section 4) |
-| 25 December 2026 | "Every note" is a bad name for a level on which the koto plays some notes itself. It gets another one (section 4) |
+| 25 December 2026 | The phone is the main device: held in the hands, it leaves two thumbs and two index fingers to play. The player gets at most two notes at the same moment. Where the music has three, the koto plays along by itself, without a touch. Built. New pieces and revisions are written for two. Tablets and larger screens may get more later (section 4) |
+| 25 December 2026 | "Every note" is a bad name for a level on which the koto plays some notes itself. It is now called Hard, and has no line under it. Built (section 4) |
 
 **Open**
-
-**What is the third level called instead of "Every note"?** My proposal: Hard (section 4, "Every note" is then the wrong name).
 
 **Does the teacher first play the tune along, or first the second koto?** My choice: the tune along first, as in real lessons. Best decided by listening to both in Kagome Kagome (section 3, "Inside one tune").
 

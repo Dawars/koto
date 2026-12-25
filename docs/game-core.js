@@ -6,7 +6,7 @@ import { prepare, slideStrings, slideNotes } from './note-events.js'; import { f
 export const LEVELS = {
   easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, long: 2, perfect: 0.085, good: 0.2, late: 0.4, reach: 1, strict: false },
   normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, late: 0.24, reach: 0, strict: true, more: true },
-  full: { name: 'Every note', speed: 1.1, gap: 0.05, most: 3, long: 1.5, perfect: 0.06, good: 0.13, late: 0.13, reach: 0, strict: true, more: true, rub: true, twin: true },
+  full: { name: 'Hard', speed: 1.1, gap: 0.05, most: 2, long: 1.5, perfect: 0.06, good: 0.13, late: 0.13, reach: 0, strict: true, more: true, rub: true, twin: true },
 };
 // Harmonics do not glide, so nothing but the yellow ring tells when to pluck. It starts so many seconds before the note, about as long as it takes to see a colour and tap: whoever reacts to it plucks on the beat. From then on the pluck counts.
 export const REACT = .3;
@@ -146,7 +146,7 @@ const follows = (b, x, quarter) => { const { to, dir, end } = b.slide, d = (x.t 
 // left: the player's left hand pushes, and from Normal on pulls too (ヒ): the right hand plucks, then the left side of the screen or the space bar bends the note. Without it the koto bends by itself.
 export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more || !!p.levels, bells = !!p.levels || LEVELS[level].more, rolls = !!p.levels || LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
   const V = LEVELS[level], alone = one || !V.twin, q = prepare(played({ ...p, notes: (p.levels?.[level] ?? p.notes).map((n, nth) => ({ ...n, nth })) })), groups = []; if (sliding) q.notes = glissandi(q, V, level, rolls); const auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub' && !auto.includes(n)), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
-  q.notes = q.notes.filter(n => !auto.includes(n)); if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Every note. Below it, and with one hand, the player rolls one string and the koto the other
+  q.notes = q.notes.filter(n => !auto.includes(n)); if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Hard. Below it, and with one hand, the player rolls one string and the koto the other
   if (sliding) mine.push(...slides.map(n => ({ t: n.run ? n.on ?? n.t : n.t, lane: n.s, notes: [n], state: '', push: null, slide: slideOf(n) }))); else auto.push(...slides);
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
   if (rolls) mine.push(...trems.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, roll: rollOf(n) }))); else auto.push(...trems);

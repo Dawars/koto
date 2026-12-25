@@ -129,10 +129,9 @@ export default {
   // ---- levels ----
   'level.easy.name': 'Fácil',
   'level.normal.name': 'Normal',
-  'level.full.name': 'Completo',
+  'level.full.name': 'Difícil',
   'level.easy.about': 'Solo la melodía, un poco más lenta. Las flores esperan más en sus aros, y la cuerda de al lado también vale.',
   'level.normal.about': 'Dos flores a la vez como mucho.',
-  'level.full.about': 'No se deja nada fuera, y va un poco más rápido. Si la canción tiene roces (散らし爪), los tocas tú.',
   'level.easy.koto': 'Aquí el koto toca esto por ti: {what}. A partir de Normal, te toca a ti.',
   'word.harmonics': 'armónicos (notas agudas como campanitas)',
   'word.scrapes': 'roces (un toque que sisea a lo largo de la cuerda)',

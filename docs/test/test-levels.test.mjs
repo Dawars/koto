@@ -21,7 +21,7 @@ ok(TUNE['test-solo'][1] === 4 && scaleOf('test-solo') === 'hira' && SONG_SCENE['
 ok(!PATH.includes('test-solo') && ORDER.every(l => isOpen([], 'test-solo', l)), 'it stands on no path, so every level is open from the start');
 ok(PATH.every(id => !isOpen([], id, 'full')) && !isOpen([], 'hotaru', 'easy') && isOpen([], 'sakura', 'easy'), 'the songs on the paths stay locked as before');
 { const C = Object.fromEntries(ORDER.map(l => [l, chart(p, l)])), heard = l => C[l].auto.length + C[l].blossoms.reduce((a, b) => a + b.notes.length, 0);
-  ok(C.full.blossoms.length >= C.normal.blossoms.length && C.normal.blossoms.length > C.easy.blossoms.length && C.full.blossoms.some(b => b.roll) && C.easy.blossoms.some(b => b.slide), `levels: ${ORDER.map(l => C[l].blossoms.length).join(', ')} blossoms; a tremolo to roll on Every note, the slide on every level`);
+  ok(C.full.blossoms.length >= C.normal.blossoms.length && C.normal.blossoms.length > C.easy.blossoms.length && C.full.blossoms.some(b => b.roll) && C.easy.blossoms.some(b => b.slide), `levels: ${ORDER.map(l => C[l].blossoms.length).join(', ')} blossoms; a tremolo to roll on Hard, the slide on every level`);
   ok(ORDER.every(l => heard(l) === heard('full')), 'on every level each note is heard: the player\'s or the koto\'s');
   const g = new Game(C.full); ok(typeof g.tap === 'function', 'a game can start on it'); }
 // ---- a level that writes each difficulty by itself, and one movement for many scrapes ----
