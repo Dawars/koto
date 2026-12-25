@@ -54,6 +54,7 @@ Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is 
 |---|---|
 | `A5 2` `-G5 1` | a tone with its own breath; the breath goes on |
 | `/G5 1` | the pitch slides there |
+| `=G5 2` | nothing new begins, the tone before is held on, also over a bar line and into the next part. (`-G5` after G5 is the same breath with a tap of the finger) |
 | after it | `^` from half a tone below, `w` sway, `_` very soft, `!` blast of air, `'` sharp start, `<` swells, `>` sinks, `.` short |
 
 | Shamisen | |

@@ -1,45 +1,60 @@
-// Amadare, drops from the eaves. Drops fall in threes over a beat in fours, and a calm tune walks between them.
+// Amadare, drops from the eaves. Drops fall in threes over a beat in fours, and calm tunes walk between them.
 export const hook = ['drops', 0, 8];
-export default function ({ piece, bend, strings, flute, bars, rests, up }) {
-  // Both kotos have F and E. As long as it rains koto 1 leaves four strings alone: 5 (E) and 11 to 13 (E G A). Koto 2: the bass on six strings below, the drops on six above.
-  const ONE = strings('G3 A3 C4 D4 E4 F4 G4 A4 C5 D5 E5 G5 A5'), TWO = strings('D3 F3 G3 A3 C4 D4 G4 E5 F5 G5 A5 C6 D6');
-  // The count: two drops and a hole, four times, then four in a row (hi-to-tsu, fu-ta-tsu, mit-tsu, yot-tsu, a-ma-da-re: 3 3 3 3 4). Three pairs step down, the fourth jumps back up and falls a fifth. In the rain it stops on F and hangs there; in the sun it stands a fifth higher and comes home to C.
-  const COUNT = ['D5 .5,n:A4 .5,r .5,C5 .5,n:G4 .5,r .5,A4 .5,n:F4 .5', 'r .5,D5 .5,n:G4 .5,r .5,C5 .5,n:A4 .5,G4 .5,n:F4 .5'];
-  const OCTAVES = ['f:D4_ .5,r 1,f:C4_ .5,r 1,f:A3_ .5,r .5', 'r .5,f:D4_ .5,r 1,f:C4_ .5,r 1.5'];
-  // The tune: that fall of a fifth, slowly, two steps up again, early for the next bar, so that its first beat stays open as in the count, and two notes down. In the sun it lies one string higher.
-  const line = (a, b, c, d, e, f) => `${a} 1.5,${b} 1.5,n:${c} .5,${d} .5|r 1.5,${e} 1,${f} 1.5`, high = (a, b, c, d, e) => `${a} 1.5,${b} 1.5,n:${c} .5,${d} .5|r 1.5,${e} 2.5`, slow = (a, b, c, d) => `${a} 1,${b} 1,${c} 1,${d} 1`;
-  const RAIN = [line('D5', 'G4', 'A4', 'C5', 'A4', 'G4'), line('C5', 'F4', 'G4', 'A4', 'G4', 'F4'), high('D5', 'G4', 'A4', 'C5', 'D5'), slow('C5', 'A4', 'G4', 'F4')];
-  const SUN = [line('E5+n:E4', 'A4', 'C5', 'D5', 'C5', 'A4'), line('D5', 'G4', 'A4', 'C5', 'A4', 'G4'), high('E5', 'A4', 'C5', 'D5', 'G5'), slow('D5', 'C5', 'A4', 'G4')];
-  // what the player adds in the holes from Normal on: in the first and in the second bar of a line
-  const holes = (a, b) => `r 1,n:${a}_ 1.5,f:${b}_ 1.5`, open = (a, b) => `n:${a}_ 1,f:${b}_ 3`;
-  // Koto 2: rings in the holes of the count; under the tune the drops themselves, as pairs and as four in a row
-  const RINGS = ['r 1,D6_ 1.5,C6_ 1.5', 'A5_ 1.5,D6_ 2.5'], put = (s, how = '_') => s.split(' ').map(x => x === '.' ? 'r .5' : `${x}${how} .5`).join(','), low = (a, b, c = 'A3') => `${a} 2,${b}_ 1,${c}_ 1`;
-  const F1 = [put('D6 A5 . C6 G5 . A5 F5', 'p_'), put('. D6 G5 . D6 C6 A5 G5', 'p_')], F2 = [put('C6 A5 . A5 F5 . G5 F5', 'p_'), put('. A5 F5 . D6 C6 A5 G5', 'p_')], F4 = [put('C6 A5 . C6 G5 . A5 F5', 'p_'), put('. A5 F5 . D6 A5 G5 F5', 'p_')];      // falling, for the rain, with the bare finger
-  const S1 = [put('G5 C6 . A5 D6 . G5 D6', 'p_'), put('. A5 D6 . G5 A5 C6 D6')], S2 = [put('A5 D6 . G5 C6 . E5 A5', 'p_'), put('. G5 C6 . E5 G5 A5 C6')], S4 = [put('A5 D6 . G5 C6 . G5 D6', 'p_'), put('. G5 C6 . E5 G5 A5 C6')];      // rising, for the sun; the four in a row with the pick, where the tune holds still
-  const DOUBLE = 'r .5,A5_ .5,F5_ .5,r .5,D6_ .25,A5_ .25,C6_ .25,G5_ .25,A5_ .25,F5_ .25,G5_ .25,F5_ .25';      // it begins to pour: four in a row, each struck twice as often
-  // The downpour: whoever walked now runs. The tune in the rhythm of the count, 3 3 3 3 4 in one bar; between its notes the string it knocks at. Then the knocking alone, then the count itself, twice as fast.
-  const run = (heads, knock, last) => heads.split(' ').map((h, i) => `${h} .25,f:${i ? knock : 'A4'} .25,r .25`).join(',') + ',' + last.split(' ').map((x, i) => `${['', 'f:', 'n:', 'f:'][i]}${x} .25`).join(',');
-  const RUN = [run('D5 G4 A4 C5', 'D5', 'D5 C5 A4 G4'), run('C5 F4 G4 A4', 'C5', 'C5 A4 G4 F4'), run('D5 G4 A4 C5', 'D5', 'D5 C5 A4 C5')], KNOCK = 'D5 .25,f:A4 .25,r .25,D5 .25,f:A4 .25,r .25,D5 .25,f:G4 .25,r .25,D5 .25,f:G4 .25,r .25,D5 .25,f:C5 .25,n:A4 .25,f:C5 .25';
-  const POUR = 'D5 .25,f:A4 .25,r .25,C5 .25,f:G4 .25,r .25,A4 .25,f:F4 .25,r .25,D5 .25,f:G4 .25,r .25,C5 .25,f:A4 .25,n:G4 .25,f:F4 .25';
-  const fill = (a, b, c, d) => `r .5,${a}_ .75,${b}_ .75,${c}_ .75,${d}_ 1.25`;
+export const about = {
+  title: 'Amadare 雨だれ, drops from the eaves', by: 'Our own piece for two kotos and shakuhachi, written on 25 December 2026',
+  about: 'Rain at a pond in June, and a hundred people under the eaves who count the drops: hi-to-tsu, fu-ta-tsu, mit-tsu, yot-tsu, a-ma-da-re. The drops fall in threes over a beat in fours, and calm tunes walk between them. In the rain there is no half step. When the clouds open an F becomes an E, and everything stands higher.',
+  parts: {
+    eaves: ['The eaves', 'Three single drops, each with its ring on the pond, and then the count for the first time.'],
+    drops: ['One, two, three, four', 'The count, a tune, the count from another string, and the other koto answers.'],
+    between: ['Between the drops', 'The shakuhachi sings in long notes. The two kotos share the drops under it; then koto 1 joins the song.'],
+    downpour: ['The downpour', 'Umbrellas up, heads down. The count is heard from under the umbrella, the tune runs, and it knocks at the clouds.'],
+    'one drop': ['One drop', 'Only one is left, on F, and nobody breathes.'],
+    sun: ['The sun', 'The E. The tune one string higher, with the shakuhachi an octave above. The umbrellas are closed.'],
+    'last drops': ['The last drops', 'Everybody counts once more, high, low and very slowly, and somebody sings over it to the end.'],
+  },
+};
+export default function ({ piece, bend, strings, flute, bars, rests }) {
+  // Both kotos have the same notes in the middle, so that they can share a figure, and both have F and E. As long as it rains nobody touches an E; koto 1 also leaves its three highest strings alone, so the high D is a ceiling.
+  const ONE = strings('G3 A3 C4 D4 E4 F4 G4 A4 C5 D5 E5 G5 A5'), TWO = strings('D3 F3 G3 A3 C4 D4 F4 G4 A4 C5 D5 E5 G5');
+  // A row of notes in half beats (or quarters), a dot is a hole; how: a sign for all of them
+  const on = (text, how = '', unit = .5) => text.split('|').map(b => b.trim().split(/\s+/).map(x => x === '.' ? `r ${unit}` : `${x}${how} ${unit}`).join(',')).join('|');
+  // The count: two drops and a hole, four times, then four in a row (hi-to-tsu, fu-ta-tsu, mit-tsu, yot-tsu, a-ma-da-re: 3 3 3 3 4). Three pairs step down, the fourth jumps back up. Each time it comes from another string, another hand or at another speed.
+  const COUNT = on('D5 n:A4 . C5 n:G4 . A4 n:F4 | . D5 n:G4 . C5 n:A4 G4 n:F4'), AGAIN = on('D5t3 n:A4 . C5t2 n:G4 . A4t3 n:F4 | . D5t3 n:G4 . C5t2 n:A4 G4 n:F4'), FROM_C = on('C5t2 n:G4 . A4t3 n:F4 . G4t2 n:D4 | . C5t2 n:F4 . A4t3 n:G4 F4 n:D4');
+  // Its rings: the same string a moment later as a harmonic, an octave higher
+  const RINGS = 'r 1,D5°_ 1.5,C5°_ 1.5|A4°_ 1.5,D5°_ 2.5', RINGS_C = 'r 1,C5°_ 1.5,A4°_ 1.5|G4°_ 1.5,C5°_ 2.5', RINGS_SUN = 'r 1,A4°_ 1.5,G4°_ 1.5|r 1.5,A4°_ 2.5|r 1,A4°_ 1.5,G4°_ 1.5|E5p_ 1.5,A4°_ 2.5';
+  // The first tune takes the fall of a fifth out of the count, goes two steps up again, early for the next bar, and two notes down
+  const TUNE = 'D5 1.5,G4t2 1.5,n:A4 .5,C5 .5|r 1.5,A4 1,G4w 1.5', ANSWER = 'C5! 1.5,F4! 1.5,G4! .5,A4! .5|r 1.5,G4! 1,D4! 1.5';
+  const SUN = 'E5+n:E4 1.5,A4t3 1.5,n:C5 .5,D5 .5|r 1.5,C5t2 1,A4w 1.5|D5t2 1.5,G4t2 1.5,n:A4 .5,C5 .5|r 1.5,A4t3 1,G4w 1.5|E5 1.5,A4t3 1.5,n:C5 .5,D5 .5|r 1.5,G5 2.5|D5t2 1,n:C5v1 1,A4 1,G4t2 1|C5w 3,>13-7 1';
+  // The second tune climbs where the first falls: two fifths up, then down in steps and fourths. At the end it comes back a fifth higher.
+  const SONG = 'F4^ 2,-C5 2|-G5w 3.5,r .5|D5 2,-F5 2|-C5w 3.5,r .5|G4^ 2,-D5 2|-A5w 3.5,r .5|F5 3,-G5 1|-D5w 3,r 1', SONG_LOW = 'G3 2,D4 2|A4w 4|F4t2 3,G4t2 1|D4 3,>6-10 1';
   return bend(piece({
     id: 'amadare', title: 'Amadare', scene: 'rain', even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 8], players: [flute(.33)],
     sections: [
-      { name: 'eaves', bpm: 96, mark: 'mp', one: bars('D5 3.5,C5 .5', 'r 2,A4 2', COUNT),
-        two: [bars('r 1,D6_ 3', 'r .5,C6_ 2.5,A5_ 1', RINGS), bars(rests(2, 4), 'D3_ 4', 'G3_ 4')], band: [rests(4, 4)] },
-      { name: 'drops', bpm: 96, mark: 'mf', one: [bars(COUNT, RAIN[0], COUNT, line('C5', 'F4', 'G4', 'A4', 'G4', 'D4')), bars(OCTAVES, holes('C4', 'A3'), open('C4', 'D4'), OCTAVES, holes('C4', 'A3'), open('D4', 'A3'))],
-        two: [bars(RINGS, F1, RINGS, F2[0], put('. A5 F5 . C6 A5 G5 F5', 'p_')), bars(low('D3', 'D4'), low('G3', 'C4', 'G3'), low('F3', 'C4'), low('A3', 'D4'), low('D3', 'D4'), low('G3', 'C4', 'G3'), low('F3', 'C4', 'G3'), low('D3', 'A3', 'D3'))], band: [rests(8, 4)] },
-      { name: 'between', bpm: 96, one: [bars(RAIN, 'r 1.5,A4 1.5,>10-6 1'), bars(holes('D4', 'G3'), open('C4', 'D4'), holes('C4', 'A3'), open('D4', 'A3'), holes('D4', 'G3'), open('D4', 'G3'), rests(2, 4))],
-        two: [bars(F1, F2, F1, F4[0], DOUBLE), bars(low('G3', 'D4', 'D4'), low('A3', 'C4'), low('F3', 'C4', 'C4'), low('D3', 'A3', 'D4'), low('G3', 'D4', 'D4'), low('D3', 'A3', 'D4'), low('F3', 'C4'), low('A3', 'C4'))], band: [rests(8, 4)] },
-      { name: 'downpour', bpm: 96, mark: 'mf', one: [bars(COUNT, RUN, KNOCK, POUR, COUNT[0]), bars(OCTAVES, rests(6, 4))],
-        two: [bars('r 1,D6_ .25,A5_ .25,r 1,C6_ .25,G5_ .25,r 1', 'A5_ .25,F5_ .25,r 1,D6_ .25,G5_ .25,r 2', fill('D6', 'G5', 'A5', 'C6'), fill('C6', 'F5', 'G5', 'A5'), fill('D6', 'G5', 'A5', 'C6'), fill('D6', 'D6', 'D6', 'D6'), fill('D6', 'C6', 'A5', 'D6'), RINGS[0]),
-          bars('D3 1,A3_ 1,D4_ 1,A3_ 1', 'G3 1,D4_ 1,C4_ 1,G3_ 1', 'F3 1,D4_ 1,F3 1,A3_ 1', 'A3 1,C4_ 1,A3 1,C4_ 1', 'G3 1,D4_ 1,G3 1,D4_ 1', 'A3 1,C4 1,D4 1,G4 1', 'D3! 1,D4 1,A3 1,C4 1', 'G3 2,D4_ 1,A3_ 1')], band: [rests(8, 4)] },
-      { name: 'one drop', bpm: 96, mark: 'mp', one: bars(RAIN[3], 'r 1,F4 3', 'F4 4'), two: bars('F3_ 2,C4_ 2', 'D3_ 2,A3_ 2', 'C4_ 2,G3_ 2'), band: [rests(3, 4)] },
-      { name: 'sun', bpm: 96, mark: 'mp', one: [bars(SUN, 'C5 3,>7-13 1'), bars(holes('C4', 'G3'), open('C4', 'A3'), holes('D4', 'G3'), open('G3', 'C4'), holes('C4', 'A3'), open('D4', 'G3'), 'n:D4_ 1,f:C4_ 1,n:A3_ 1,f:G3_ 1', 'n:C4_ 4')],
-        two: [bars(S1, S2, S1, S4), bars(low('G3/C4', 'G4', 'C4'), low('F3', 'C4'), low('G3', 'D4', 'D4'), low('C4', 'G4', 'C4'), low('A3', 'C4', 'A3'), low('G3', 'D4', 'G3'), 'F3 2,A3_ 1,G3 1', low('C4', 'G3', 'C4'))], band: [rests(8, 4)] },
-      { name: 'last drops', bpm: 96, mark: 'mf', one: [bars(up(bars(COUNT), 7), up(bars(COUNT), -5), 'G4 1,E4 1,D4 2', 'G3/C4/E4/G4/C5 4', 'r 2,E5p 2'), bars(up(bars(OCTAVES), 7), rests(5, 4))],
-        two: [bars('r 1,A5_ 1.5,G5_ 1.5', 'E5_ 1.5,A5_ 2.5', 'r 1,A5_ 1.5,G5_ 1.5', 'E5_ 1.5,A5_ 2.5', 'r .5,G5_ 1,E5_ 1.5,D6_ 1', 'r 1,G4_ 1,E5_ 1,G5_ 1', 'C6_ 4'), bars(low('F3', 'A3', 'C4'), low('C4', 'G3', 'G3'), low('F3', 'A3', 'C4'), low('C4', 'C4', 'A3'), 'D3 2,G3 2', 'G3+C4! 4', 'r 4')], band: [rests(7, 4)] },
+      { name: 'eaves', bpm: 96, mark: 'mp', one: bars('D5 3.5,C5 .5', 'r 2,A4w 2', COUNT),
+        two: [bars('r 1,D5°_ 3', 'r .5,C5°_ 2.5,A4°_ 1', RINGS), 'r 4|r 4|D3_ 4|G3_ 4'], band: ['r 4|r 4|A4_^ 4|-C5_ 4'] },
+      { name: 'drops', bpm: 96, mark: 'mf',
+        one: [bars(AGAIN, TUNE, FROM_C, on('C4 n:A3 . C4 n:A3 . D4 n:C4 | . D4 n:A3 . C4 n:A3 G3 n:A3', 'p_')),
+          bars(on('f:D4 . . f:C4 . . f:A3 . | . f:D4 . . f:C4 . . .', '_'), 'r 1,n:C4_ 1.5,f:A3_ 1.5|n:C4_ 1,f:A3_ 3', on('f:C4 . . f:A3 . . f:G3 . | . f:C4 . . f:A3 . . .', '_'), 'r 4|r 4')],
+        two: [bars(RINGS, on('F4 C4 . D4 A3 . C4 G3 | . F4 A3 . D4 C4 A3 G3', 'p_'), RINGS_C, ANSWER), 'D3 2,D4_ 1,A3_ 1|G3 2,C4_ 1,G3_ 1|F3 2,F3_ 2|A3 2,A3_ 2|G3 2,C4_ 1,G3_ 1|A3 2,D4_ 1,A3_ 1|F3 2,F3_ 2|D3 4'],
+        band: ['-D5_> 3,r 1|r 4|r 4|r 1,C5_ 1,-D5_ 1.5,r .5|r 4|r 4|r 4|r 1.5,G5_ 1,-D5_ 1,r .5'] },
+      { name: 'between', bpm: 96, mark: 'mp',
+        one: [bars(on('A4 . n:C4 G4 . f:A3 F4 . | f:D4 A4 . n:C4 G4 . D4 . | A4 . n:D4 G4 . f:A3 F4 . | f:C4 A4 . n:C4 G4 . D4 .', 'p_'), SONG_LOW), bars(rests(4, 4), 'r 1,n:C4_ 1.5,f:A3_ 1.5|r 1.5,n:D4_ 1.5,f:C4_ 1|r 1,n:C4_ 1.5,f:A3_ 1.5|r 1.5,n:A3_ 2.5')],
+        two: [on('. F4 . . C4 . . C4 | . . D4 . . F4 . C4 | . F4 . . D4 . . C4 | . . D4 . . F4 . C4 | D5 A4 . C5 G4 . A4 F4 | . D5 G4 . C5 A4 G4 F4 | C5 G4 . A4 F4 . G4 D4 | . C5 F4 . A4 G4 F4 D4', 'p_'), 'F3 2,F3_ 2|G3 2,G3_ 2|D3 2,A3_ 2|A3 2,C4_ 2|G3 2,G3_ 2|F3 2,C4_ 2|A3 2,A3_ 2|D3 4'],
+        band: [SONG] },
+      { name: 'downpour', bpm: 96, mark: 'mp',
+        one: [bars(on('D4 . . C4 . . A3 . | . D4 . . C4 . G3 .', 'p'), on('D5 f:A4 . G4 f:D5 . A4 f:D5 . C5 f:D5 . D5 f:C5 n:A4 f:G4 | C5 f:A4 . F4 f:C5 . G4 f:C5 . A4 f:C5 . C5 f:A4 n:G4 f:F4 | D5 f:A4 . G4 f:D5 . A4 f:D5 . C5 f:D5 . D5 f:C5 n:A4 f:C5', '', .25), on('D5 f:A4 . D5 f:A4 . D5 f:G4 . D5 f:G4 .', '', .25) + ',D5^1~ 1', on('D5 f:A4 . C5 f:G4 . A4 f:F4 . D5 f:G4 . C5 f:A4 n:G4 f:F4', '', .25), 'D5^2~ 1.5,C5 1.5,A4 1'),
+          bars('r 1,n:D5_ .25,f:A4_ .25,r 1,n:C5_ .25,f:G4_ .25,r 1|n:D5_ .25,f:G4_ .25,r 1,n:D5_ .25,f:A4_ .25,r 2', rests(3, 4), 'r 3.25,f:C5_ .25,n:A4_ .25,f:C5_ .25', rests(1, 4), 'r .5,n:A4 1.5,n:G4 1.5,n:F4 .5')],
+        two: [bars(on('. A3 . . G3 . . F3 | . . G3 . . A3 . F3', 'p'), '*C4+F4 2,*C4+F4 2|*C4+G4 2,*C4+G4 2|*D4+G4 2,*D4+G4 2|*D4+A4 2,*D4+A4 2|*D4+A4 2,*D4+A4 2', 'r 1,D5°_ 1.5,C5°_ 1.5'), 'D3 4|G3 4|F3! 2,F3 2|A3! 2,A3 2|G3! 2,G3 2|A3! 2,A3 2|D3! 2,A3 2|G3 4'],
+        band: ['r 4|r 4|F5< 4|-A5< 3.5,r .5|r 2,C6< 2|-D6w 3.5,r .5|D6! 2,-C6 1,-A5 1|-G5> 3,r 1'] },
+      { name: 'one drop', bpm: 96, mark: 'p', one: 'C5 1,A4t3 1,G4 1,F4 1|r 1,F4w 3', two: ['r .5,C5°_ 1,A4°_ 1,G4°_ 1,F4°_ .5|r 2,F4°_ 2', 'F3_ 4|G3_ 4'], band: ['C5_ 4|-C5_ 4'] },
+      { name: 'sun', bpm: 96, mark: 'mp', one: [SUN, 'r 4|n:C4_ 4|r 4|n:G3_ 4|r 4|n:D4_ 4|n:D4_ 1,f:C4_ 1,n:A3_ 1,f:G3_ 1|n:C4_ 4'],
+        two: ['G3/C4/G4 4|r 3,C5°_ .5,A4°_ .5|r 4|r 3,A4°_ .5,G4°_ .5|r 4|r 2,G4°_ 2|r 4|r 1.5,C5°_ 2.5', 'r 4|F3 2,C4_ 2|G3 2,D4_ 2|C4 2,G4_ 2|A3 2,C4_ 2|G3 2,D4_ 2|F3 2,A3_ 1,G3 1|C4 2,G4_ 2'],
+        band: ['-C5_> 2,r 2|r 4|D6 1.5,-G5 1.5,-A5 .5,-C6 .5|-C6 1.5,-A5 1,-G5 1,r .5|E6 1.5,-A5 1.5,-C6 .5,-D6 .5|-D6w 3.5,r .5|D6 1,-C6 1,-A5 1,-G5 1|-C6w 3,r 1'] },
+      { name: 'last drops', bpm: 96, mark: 'mf',
+        one: [bars(on('A5 n:E5 . G5 n:D5 . E5 n:C5 | . A5 n:D5 . G5 n:E5 D5 n:C5 | A4t3 n:E4 . G4t2 n:D4 . E4t3 n:C4 | . A4t3 n:D4 . G4t2 n:E4 D4 n:C4'), 'G4t2 1,E4 1,D4 2', 'G3/C4/E4/G4/C5 4', 'r 2,E5p 2'), bars(on('f:A4 . . f:G4 . . f:E4 . | . f:A4 . . f:G4 . . .', '_'), rests(5, 4))],
+        two: [bars(RINGS_SUN, 'r .5,G4°_ 1,E5p_ 1.5,D5p_ 1', 'G3+C4! 1,G4_ 1,C5_ 1,E5_ 1', 'G5_ 2.5,E5°_ 1.5'), 'F3 4|G3 2,G3_ 2|A3 4|C4 2,C4_ 1,A3_ 1|D3 2,G3 2|r 4|r 4'],
+        band: ['C5 2,-G5 2|-D6w 3.5,r .5|A5 3,-C6 1|-G5w 3.5,r .5|r 1,E5 1,-D5 1.5,r .5|G5w 4|-C5w> 3,r 1'] },
     ],
-  }), { eaves: [[0, 80], [16, 86]], drops: [[0, 86], [32, 88]], between: [[0, 88], [32, 92]], downpour: [[0, 92], [16, 96], [24, 95], [32, 86]], 'one drop': [[0, 86], [12, 74]], sun: [[0, 74], [16, 86], [28, 88], [32, 86]], 'last drops': [[0, 86], [8, 78], [16, 66], [20, 58], [28, 54]] },
-    [['downpour', 12], ['downpour', 20, 'f'], ['downpour', 25], ['sun', 0], ['sun', 16, 'f'], ['sun', 28], ['last drops', 8], ['last drops', 17, 'mp'], ['last drops', 20, 'f']]);
+  }), { eaves: [[0, 80], [16, 86]], drops: [[0, 86], [32, 88]], between: [[0, 88], [24, 90], [32, 90]], downpour: [[0, 90], [16, 96], [26, 96], [32, 86]], 'one drop': [[0, 85], [8, 76]], sun: [[0, 76], [12, 84], [24, 88], [32, 85]], 'last drops': [[0, 85], [8, 78], [16, 66], [20, 58], [28, 54]] },
+    [['drops', 16], ['between', 8], ['between', 20, 'mf'], ['between', 26], ['downpour', 6], ['downpour', 20, 'f'], ['downpour', 26], ['one drop', 4], ['sun', 4], ['sun', 18, 'mf'], ['last drops', 8], ['last drops', 17, 'mp'], ['last drops', 20, 'mf']]);
 }
