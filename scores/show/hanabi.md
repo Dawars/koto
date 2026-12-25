@@ -1,6 +1,6 @@
 # Hanabi 花火, fireworks over the river
 
-For the stage `fireworks`. 2:10, a swung 4/4 at 100 to 112 beats a minute. Stage 1: the tune and a plain second koto; the band, the ornaments and the listeners' own part come next. Written by rule and calculation; nobody has played or heard it yet.
+For the stage `fireworks`. 2:10, a swung 4/4 at 100 to 112 beats a minute, for two kotos, shakuhachi 1.8, shamisen (D G D) and bass koto. Written by rule and calculation; nobody has played it yet.
 
 ## Task
 Every phrase shoots up, waits, and bursts; the crowd answers with two short calls and a long falling one.
@@ -8,36 +8,39 @@ Every phrase shoots up, waits, and bursts; the crowd answers with two short call
 ## The story
 A summer night at the bridge. Half of the people have pink fans, the other half blue ones, and each half has its own firework maker.
 
-1. **Dusk.** Somebody lights the first one, far away. It climbs, nothing, a small light, and only then the boom. The drum of the dance takes it up.
-2. **Shells.** Three of them, each from lower down. After each burst people call: Ta-ma-ya! Ka-gi-ya!
-3. **The river.** Boats, and everything once more in the water, slowly.
-4. **The two makers.** While the first shell still hangs in the sky, the other maker's shell is already climbing. Both burst together.
-5. **The quick series.** A shell in every bar, then two, then no waiting. Then only the shouting, one half across the other, and at last all together.
-6. **Lanterns.** Everybody sings and dances to the tune of the river.
-7. **The last one.** It climbs slowly. Nobody breathes; only the drum goes on.
+1. **Dusk.** Far away the drum of the dance. Somebody lights the first one: it climbs, nothing, a small light, and long after it the boom.
+2. **Shells.** Three of them, each higher and lighter. People call: Ta-ma-ya! Ka-gi-ya!
+3. **The river.** Boats, slow fans, a tune.
+4. **The makers.** Now the other maker shoots, and the first half of the crowd dances and claps.
+5. **Lanterns.** Everybody sings the tune of the river.
+6. **The quick series.** A shell in every bar, the sparks, then only the shouting, one half across the other, and at last all together.
+7. **Look up.** One held tone. The drum goes on, softly.
 8. **The golden willow.** It fills the sky and sinks for a long time.
 
 ## The tune
-**The hook** is G C B♭, a wait, B. The shell overshoots, sinks back a step and hangs in the dark on B♭. Then it bursts at the same height, only one half tone brighter. The light comes just before the beat, the boom on the beat.
+**The hook** is G C B♭, a wait, B. The shell overshoots, sinks back a step and hangs in the dark. Then it bursts half a tone brighter, just before the beat; the boom comes a beat after the light. The second shell does the same in B♭ (C♯, then D), the third in E♭ (F♯, then G): always minor in the dark, major when it bursts. For the half tone in between the left hand pushes. The last shell bursts an octave above the first.
 
-The way up is two strings on and one back. The sparks come down the other way round: two back, one on (G D, F C, D B♭, C G). The second tune is the same chain, slower: G D F, F C D, D B♭ C G. The first time it comes to rest on B♭, the second time on B.
+**Two calls.** Tama-ya is high, high, low, and always the shakuhachi. Kagi-ya is low, high, low, and always the shamisen, in the place where the drum has *doko DON*.
+
+**The second tune** is a chain of sparks, two strings back and one on: G D F, F C D. After its fifth bar it turns round and climbs the way a shell does, two on and one back, to the high B♭, and comes home from there: in the river through B down to G, in the lanterns up to G. In the willow it only sinks.
 
 ## Tuning
-- **Koto 1:** D3 G3 C4 D4 F4 G4 B♭4 B4 C5 D5 F5 G5 B5. The five notes of many summer dances, G B♭ C D F, and beside the B♭ a B for the light. The highest string is plucked once, in the willow.
-- **Koto 2:** D3 E♭3 F3 G3 B♭3 B3 C4 D4 F4 G4 B4 D5 G5. Its low strings make a bass that goes up under the tune, G, B♭, B, C, D, E♭, F, and home, with one drop of an octave on the way.
+- **Koto 1:** G3 C4 D4 F4 G4 B♭4 B4 C5 D5 F5 G5 B♭5 B5. The notes of many summer dances, with the dark B♭ and the bright B side by side in both octaves. The last string is plucked once, in the willow.
+- **Koto 2:** F3 G3 B♭3 B3 C4 D4 F4 G4 B♭4 B4 C5 D5 G5, so that it can fire its shells in octaves.
+- **Bass koto:** C2 D2 E♭2 F2 G2 B♭2 B2 C3 D3 E♭3 F3 G3 B♭3 B3 C4 D4 F4.
 
 ## How it is built
 
-| Part | From | Bars | What happens |
-|---|---|---|---|
-| dusk | 0:00 | 4 | Two slides up, two small bursts. The first boom starts the drum |
-| shells | 0:09 | 8 | The tune: three shells, three calls (from D, F and G), the sparks |
-| river | 0:28 | 8 | The second tune, twice: dark end, bright end |
-| makers | 0:46 | 7 | The tune again; koto 2 shoots in every wait. The home note is already the next shell |
-| series | 1:02 | 8 | Four bars of shells with shorter and shorter waits, four bars of calls |
-| lanterns | 1:20 | 8 | The second tune, loud |
-| last | 1:37 | 2 | The hook at half speed, and the longest wait |
-| willow | 1:43 | 7 | The highest note and the widest chord. The second tune sinks on the beat, slower and slower, through G, C, E♭ and F home to G. The last chord is plucked with B♭ and pushed up to B while it rings |
+| Part | From | Bars | Tune | The others |
+|---|---|---|---|---|
+| dusk | 0:00 | 4 | koto 1 slides up and bursts, then koto 2 | stopped bass koto as a far drum; first calls |
+| shells | 0:09 | 8 | koto 1: G, B♭, E♭, then the sparks | the shakuhachi whistles while the shell hangs; shamisen and bass koto dance on; koto 2 bursts along and glitters |
+| river | 0:28 | 8 | koto 1, second tune | koto 2 waves, two slow slides like fans; the shakuhachi climbs while the tune falls |
+| makers | 0:47 | 8 | koto 2: the shells, in octaves | koto 1 dances with the bare finger and calls; in bar 8 all clap |
+| lanterns | 1:05 | 8 | koto 1 with a second voice, and the shakuhachi | koto 2 echoes each link; the shakuhachi goes up to D6 |
+| series | 1:22 | 8 | koto 1: three quick shells, sparks in threes, three calls | the kotos and calls across each other; scrapes, slides |
+| look | 1:40 | 2 | a held B♭ of the shakuhachi | the drum, softly |
+| willow | 1:45 | 8 | the held tone goes up to B and the largest chord falls in; then the second tune sinks | the shakuhachi falls with it, one long *aah*; the last sparks go from player to player down to G; the last chord is plucked with B♭ and pushed up to B |
 
 ## What was thrown away
 - **D G B♭ … B:** opens like several famous film tunes.
@@ -47,6 +50,6 @@ The way up is two strings on and one back. The sparks come down the other way ro
 - **G B♭ D … B,** a leap of a sixth to the burst: the light was somewhere else than the shell.
 - **One repeated note** as a fuse, and **the burst before the shell:** good rhythms, nothing to sing.
 - **D D F, C C D,** only the calls: any crowd at any match.
-- The sparks in even notes across the beat: they ran against the drum, and a dance must not stumble.
+- Three shells that all burst on the same B, and a second tune that only went down.
 - The second tune as long, short, long: the rhythm of a well-known lullaby.
-- A quick series that ran up in pairs of strings: it met Hoshiai, which was being written at the same time.
+- Runs of neighbouring strings in the series: they met Tobi-ishi; now they are links of the second tune.

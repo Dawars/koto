@@ -26,18 +26,18 @@ Lines of 5, 7, 5, 7 and 7 notes, a bar each, so it can be sung:
 Koto 1 has G A B D E from G3 to B5, all open notes of the shakuhachi 1.6. Koto 2 has the same from D3 to E5 and one foreign note, C, so that the question floats. F sharp is on no string: in the river tune the long E is pressed up to it and falls back, and in the last bars it leads home.
 
 ## The story, and how it is built
-The big beat grows from 88 to 104 at the meeting and slows to about 55 at the end.
+The big beat grows from 88 to 104 at the meeting and slows to about 55 at the end. From "across" on every eighth is struck, before the meeting always by one koto only: whoever has no tune plays in the holes of the other. Koto 2 murmurs low under the questions like water, koto 1 twinkles in harmonics over the answers.
 
 | Part, bars, start | At the river | In the music |
 |---|---|---|
-| **dusk**, 2, 0:00 | One star calls, another answers, lower and far away. People under the lanterns look up | Only the calls, D B and G E, half a bar apart |
-| **across**, 8, 0:05 | The near star asks, the far one answers. Down here they write their wishes, a line at a time | Lines 1 to 4 twice, a bar apart; koto 2 first from the low bank, then from the same height |
-| **river**, 8, 0:26 | It is wide, and waves roll in. The fans stand still | A second tune in long notes, each the crest of a wave of koto 2 |
-| **magpies**, 8, 0:46 | Wings, closer and closer to each other. Everybody holds their breath | The hook climbs, each time from its own last two notes. Koto 2 follows half a bar behind, then one eighth |
-| **meeting**, 6, 1:05 | The crowd, red fans on one side and blue on the other, claps as one | For the first time all five lines, both kotos in octaves |
-| **sky**, 8, 1:19 | Fireworks, gold dust, dancing in the street | The river tune above, the hook below, up to the highest string |
-| **parting**, 6, 1:38 | Before morning they go back, but each now has the other's song. Fans wave goodbye | Koto 2 asks and koto 1 answers. Then the last line torn in two, a bar apart |
-| **next year**, 4, 1:54 | They promise it together | The last line whole, F sharp to G, one chord |
+| **dusk**, 2, 0:00 | One star calls, another answers. People under the lanterns look up | Four low steps in a bar, and the calls D B and G E |
+| **across**, 8, 0:05 | The near star asks, the far one answers. Down here they write their wishes, a line at a time | Lines 1 to 4 twice, a bar apart. The shakuhachi holds one tone from bank to bank |
+| **river**, 8, 0:26 | It is wide, and waves roll in. The fans stand still | A second tune in long notes over waves. When it falls the shakuhachi rises |
+| **magpies**, 8, 0:46 | Wings, closer and closer. Everybody holds their breath | The hook climbs. Koto 2 follows half a bar behind, then the two throw each other half a bar, then three eighths. The shakuhachi climbs ten steps. Two slides cross |
+| **meeting**, 6, 1:05 | For the first time the tune is whole | All five lines in octaves. F sharp goes to G: home |
+| **sky**, 8, 1:19 | Fireworks and dancing. The crowd claps | The shakuhachi has the river tune a fourth higher, where the pressed note is an open one. Both kotos clap the rhythm of the hook with bare fingers. Then the last line, all three |
+| **parting**, 6, 1:38 | Before morning they go back, but each now has the other's song. Fans wave goodbye | Koto 2 asks and koto 1 answers, the shakuhachi between them. Then the last line torn in two |
+| **next year**, 4, 1:54 | They promise it together. Then two stars, far apart again | The last line whole, F sharp to G, one chord, one harmonic from each bank |
 
 ## Hooks that were thrown away
 | Notes, lengths in eighths | Why |
@@ -51,5 +51,3 @@ The big beat grows from 88 to 104 at the meeting and slows to about 55 at the en
 | D B, 2 9 | Only a shout. It became the end of the hook, and the opening |
 | B A B D B A G, 2 1 2 1 2 1 3 | Skips like a jig |
 | A A D D B, 3 3 2 2 2 | The rhythm belongs to a song from a musical |
-
-Still missing: the shakuhachi, ornaments, the clapping, loudness.

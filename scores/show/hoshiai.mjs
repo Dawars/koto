@@ -55,8 +55,8 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
         band: [bars('-D6> 4.5,r 1.5', 'r 6', 'r 3,G5^_ 3', '-G5_w 4.5,r 1.5', 'r 6', 'r 3,A5^< 3')] },
       { name: 'sky', bpm: 156, mark: 'mf',      // the shakuhachi has the river tune a fourth higher, and there the pressed note is an open one. The crowd claps the rhythm of the hook with bare fingers; then the last line, all three
         one: bars(
-          'G5+n:G4 1,f:B4_ .5,D5_ 1,f:A4_ .5,B4_ 1,f:A4_ .5,D5_ 1,f:B4_ .5', 'G4p+n:E4p 1,G4p+n:E4p 1,G4p+n:E4p 1.5,G4p+n:E4p 1,G4p+n:E4p 1.5',
-          'E5+n:B4 1,f:A4_ .5,B4_ 1,f:D5_ .5,A4_ 1,f:G4_ .5,B4_ 1,f:G4_ .5', 'A4p+n:D4p 1,A4p+n:D4p 1,A4p+n:D4p 1.5,A4p+n:D4p 1,A4p+n:D4p 1.5',
+          'G5+n:G4 1,f:B4_ .5,D5_ 1,f:A4_ .5,B4_ 1,f:A4_ .5,D5_ 1,f:B4_ .5', 'G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1.5,G4p+n:E4p+f:G3p 1,G4p+n:E4p+f:G3p 1.5',
+          'E5+n:B4 1,f:A4_ .5,B4_ 1,f:D5_ .5,A4_ 1,f:G4_ .5,B4_ 1,f:G4_ .5', 'A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1.5,A4p+n:D4p+f:A3p 1,A4p+n:D4p+f:A3p 1.5',
           'D5+n:A4 1,f:E4_ .5,D5_ 1,f:B4_ .5,D5_ 1,f:B4_ .5,A4_ 1,f:E4_ .5', 'B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1.5,B4p+n:G4p+f:D4p 1,B4p+n:G4p+f:D4p 1.5',
           'B4+n:B3 1,A4+n:A3 1,E4t2 1,D5+n:D4 1,G5+n:G4 1,A5+n:A4 1', 'B5+n:B4 3,>13-1 3'),
         two: bars(

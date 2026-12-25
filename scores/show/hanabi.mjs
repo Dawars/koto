@@ -4,6 +4,20 @@
 // Two calls: Tama-ya (high high low) is always the shakuhachi, Kagi-ya (low high low) always the shamisen, where the drum has doko DON.
 // Swung 4/4: a bar is 6, a beat 1.5, a pair of quavers 1 and .5. The drum of the summer dance goes through under everything: DON, doko DON.
 export const hook = ['shells', 0, 6];
+export const about = {
+  title: 'Hanabi 花火, fireworks', by: 'Our own piece for two kotos, shakuhachi, shamisen and bass koto, written on 25 December 2026',
+  about: 'A summer night at the river. Every phrase shoots up, waits, and bursts half a tone brighter than the dark note where it hung; the crowd calls the names of the two old firework makers, Tama-ya and Kagi-ya. Under everything the drum of the summer dance goes on.',
+  parts: {
+    dusk: ['It gets dark', 'The drum of the dance, far away. A slide up, a wait, a small light, and long after it the boom; then the other koto answers with its own.'],
+    shells: ['Three shells', 'The tune. Each shell starts lower and bursts higher, on B, D and G; while it hangs, the left hand pushes the string half a tone up. High, high, low is Tama-ya, low, high, low is Kagi-ya.'],
+    river: ['On the river', 'The second tune: sparks that sink two strings and come back one. In the second half it turns round, climbs to the high B flat and comes home through B. Koto 2 makes the waves.'],
+    makers: ['The other maker', 'Koto 2 shoots, in octaves. Koto 1 is the crowd: it dances with the bare finger, calls after every burst, and claps with everybody in the last bar.'],
+    lanterns: ['Lanterns', 'The tune of the river, sung by everybody, with a second voice under it. Koto 2 echoes each link; at the end it stays up.'],
+    series: ['The quick series', 'A shell in every bar, sparks in threes, scrapes; then only the calls, one koto across the other, until everybody shouts together.'],
+    look: ['Look up', 'One held tone of the shakuhachi. Nobody breathes, only the drum goes on.'],
+    willow: ['The golden willow', 'The held tone goes up half a tone, and the largest chord falls in; the highest string sounds here for the only time. The second tune sinks, the last sparks pass from player to player down to G, and the last chord lights up once more under the left hand.'],
+  },
+};
 export default function ({ piece, bend, strings, flute, sangen, bass, bars, rests }) {
   const ONE = strings('G3 C4 D4 F4 G4 A#4 B4 C5 D5 F5 G5 A#5 B5'), TWO = strings('F3 G3 A#3 B3 C4 D4 F4 G4 A#4 B4 C5 D5 G5');      // koto 1: B flat and B side by side, twice; its last string, the high B, is plucked once, for the last and largest shell. Koto 2 has both octaves of the first shell
   // ---- the dance: bass koto (stopped, as a drum), shamisen ----
@@ -55,7 +69,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
         one: ['G4! .5,f:A#4 .5,f:C5 .5,A#4 2.5,G3/D4/B4!+n:G4 2|F4! .5,f:A#4 .5,f:D5 .5,C5^1@1 2.5,D4/F4/D5!+n:A#4 2|C4! .5,f:A#4 .5,f:G5 .5,F5^1@1 2.5,G4/D5/G5!+n:A#4 2|G5!+n:G4 .5,f:D5 .5,f:F5 .5,F5+n:F4 .5,f:C5 .5,f:D5 .5,D5+n:D4 .5,f:A#4 .5,f:C5 .5,C5+n:C4 .5,f:G4 .5,f:A#4 .5|G3/D4/D5!+n:G4 1,f:D5! .5,G3/D4/B4!+n:G4 1.5,~G3 1 1,~G3 .5 1,~G3 1.5 1|D4/F4/F5!+n:A#4 1,f:F5! .5,D4/F4/D5!+n:A#4 1.5,~G3 1 1,~G3 .5 1,~G3 1.5 1|D4/G4/A#5!+n:A#4 1,f:A#5! .5,D4/A#4/G5!+n:G4 1.5,D4/G4/A#5!+n:A#4 1,f:A#5! .5,D4/A#4/G5!+n:G4 1.5|D4/F4/A#4/A#5!+n:F5 1.5,D4/F4/A#4/A#5!+n:F5 1.5,>1-12 3', rests(8, 6)],
         two: 'G3!+G4! 1.5,D4 2.5,G3/D4/G4!+B4! 2|A#3!+F4! 1.5,F4 2.5,F3/A#3/D4!+D5! 2|G3!+G4! 1.5,A#3 2.5,A#3/D4/G4!+G5! 2|G4! .5,D4 .5,F4 .5,F4! .5,C4 .5,D4 .5,D4! .5,A#3 .5,C4 .5,C4! .5,G3 .5,A#3 .5|G3!+D4! 1.5,G4 1.5,B3!+B4! 1,D4!+D5! .5,B3!+B4! 1.5|A#3!+F4! 1.5,F4 1.5,D4!+D5! 1,F4! .5,D4!+D5! 1.5|G3!+A#3! 1.5,D4 1.5,G4! 1,A#4! .5,G4!+G5! 1.5|F4/A#4/D5! 1.5,F4/A#4/D5! 1.5,>13-1 3',
         band: ['r 1,G4 .5,/A#4< 2.5,-B4! 1.5,r .5|r 1,D5 .5,-C5 1,/C#5< 1.5,-D5! 1.5,r .5|r 1,G5 .5,-F5 1,/F#5< 1.5,-G5! 1.5,r .5|r 1.5,D5 1.5,-F5 2.5,r .5|D5! 1,-D5! .5,/B4w 1.5,r 3|F5! 1,-F5! .5,/D5w 1.5,r 3|A#5! 1,-A#5! .5,/G5 1.5,A#5! 1,-A#5! .5,/G5 1.5|A#5! 1.5,A#5! 1.5,r 3',
-          bars(run('G3', 'D4'), run('A#3', 'F4'), run('D#3', 'A#3'), 'D#3! 1,G3_ .5,A#3 1,G3_ .5,F3! 1,F3u_ .5,C4 1,C4u_ .5', kagi('G3!', 'D4', 'B3', 'D4'), kagi('A#3!', 'F4', 'D4', 'F4'), kagi('D#3!', 'A#3', 'G4', 'A#4'), 'D4+F4! 1.5,D4+F4! 1.5,D3! 1,D3u! .5,D3! 1,D3u! .5'),
+          bars(run('G3', 'D4'), run('A#3', 'F4'), run('D#3', 'A#3'), 'D#3! 1,A#3_ .5,A#3 1,G3_ .5,F3! 1,F3u_ .5,C4 1,F3_ .5', kagi('G3!', 'D4', 'B3', 'D4'), kagi('A#3!', 'F4', 'D4', 'F4'), kagi('D#3!', 'A#3', 'G4', 'A#4'), 'D4+F4! 1.5,D4+F4! 1.5,D3! 1,D3u! .5,D3! 1,D3u! .5'),
           'G2! 3,D3x_ 1,D3x_ .5,G2x 1.5|A#2+F3! 3,F3x_ 1,F3x_ .5,A#2x 1.5|D#2+D#3! 3,A#2x_ 1,A#2x_ .5,D#2x 1.5|D#2+A#2! 3,F2! 1.5,C3x 1.5|G2+D3! 3,D3x_ 1,D3x_ .5,G2x 1.5|A#2+F3! 3,F3x_ 1,F3x_ .5,A#2x 1.5|D#2+A#2! 3,A#2x! 1,A#2x! .5,D#2x! 1.5|D2+D3! 1.5,D2+D3! 1.5,D2! 1,D3! .5,D2! 1,D3! .5'] },
       { name: 'look', bpm: 168, mark: 'mp',
         one: ['G3/D4/G5!+n:G4 3,G4 1,f:C5 .5,A#4w 1.5|r 6', rests(2, 6)],

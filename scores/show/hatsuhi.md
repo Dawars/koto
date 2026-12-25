@@ -1,41 +1,44 @@
 # Hatsuhi 初日, the first sunrise
 
-For the stage `newyear`: the first morning of the year, a red sun beside Mount Fuji, kites, a crowd that came early. So far the tune with a plain second koto; shakuhachi, shamisen and bass koto come next.
+For the stage `newyear`: the first morning of the year, a red sun beside Mount Fuji, kites, a crowd that came early. Two kotos, shakuhachi in E, shamisen, bass koto.
 
 **Task.** From one low string to the whole sky, and then a ball game: a tune that is thrown back and forth.
 
 ## The story
-1. **0:00** Dark. People sit close together and wait. One low string, its fifth, the next fifth. Two soft strokes: two bows.
-2. **0:16** The sky turns grey. From B the tune reaches up three times, each time a little higher.
-3. **0:32** The edge of the sun: the first F♯, with everybody. Then again with a G under it: now the ground can be seen. The crowd claps twice.
-4. **0:45** Roofs, gates, morning. The whole tune for the first time.
-5. **1:04** Two children play battledore. The throws get shorter: two beats, one beat, half a beat. One flies up out of sight.
-6. **1:21** Everybody looks up, and there are the kites. Nobody thinks of the shuttlecock until it falls. Laughter from left and right.
-7. **1:37** Once more, with two shuttlecocks, and this time one throw more.
-8. **1:49** The whole town in the light. Two claps, one bow, and the chord of the sunrise.
+1. **0:00** Dark. People sit close together and wait. One low string, its fifth, the next fifth; the flute holds the horizon. Cold hands are clapped together, twice.
+2. **0:12** The sky turns grey. From B the tune reaches up three times, each time a little higher.
+3. **0:25** The edge of the sun: the first F♯, with everybody. Then again with a G under it: now the ground can be seen. The crowd claps twice, and the light stays for a while.
+4. **0:38** Roofs, gates, morning. The whole tune for the first time; the shamisen wakes up.
+5. **0:57** Two children play battledore. The throws get shorter: two beats, one beat, half a beat. One flies up out of sight.
+6. **1:14** Everybody looks up, and there are the kites. Then the shuttlecock comes down behind their backs, and the children laugh.
+7. **1:35** Once more: now each throw is thrown back as it came, and there is one throw more.
+8. **1:47** The whole town in the light. Two claps, one bow, and the chord of the sunrise.
 
-Two bows, two claps, one bow: so one greets at a shrine, and many greet the first sun that way. The listeners do it in this piece: the bows in the dark, the claps at the sunrise, and at the end the claps again and the last bow.
+The two claps are the crowd's: koto 2 rolls a chord, the bass koto is stopped at once, the shamisen strikes dry, and nobody plays between them. They are heard in the dark already, so that everybody knows them when the light comes.
 
 ## The tuning
-Fifths on top of each other, D A E B F♯, which makes the scale D E F♯ A B with D as home. In the dark there are only D E A B, and nobody can say whether that is major or minor. Just before the sun a pressed string leans to minor (E up to F), then the F♯ comes. Koto 2 also has a G, the next fifth below. It enters with the sun and lets the bass walk G A B A, G A D under the tune, which keeps the bright scale a little wistful.
+Fifths on top of each other, D A E B F♯: the scale D E F♯ A B with D as home. In the dark there are only D E A B, and nobody can say whether that is major or minor. Just before the sun a pressed string leans to minor (E up to F), then the F♯ comes. Only the bass koto and the shamisen have a G, the next fifth below. It enters with the sun and lets the bass walk G A B A, G A D.
+
+Which string has which note was chosen by measuring: every string of the calculated koto sounds a little more to one side. With these tunings the throws of koto 1 come from the left and those of koto 2 from the right.
 
 ## The tune
-**D A, E B, | F♯ E D B A A**, in beats ½ 1½ ½ 1½ | ½ ½ ½ ½ 1 1. Two throws, each a fifth; a tumble; two claps. It can be spoken: *kon-kaan, kon-kaan, hira hira, pan pan*, the racket, the feathers, the hands. The step nobody expects: after up, down, up the tune does not fall again but leaps one more fifth, to the F♯. In the dark that place is empty: on the first beat of the second bar nobody plays.
+**D A, E B, | F♯ E D B A A**, in beats ½ 1½ ½ 1½ | ½ ½ ½ ½ 1 1. Two throws, each a fifth; a tumble; two claps. It can be spoken: *kon-kaan, kon-kaan, hira hira, pan pan*, the racket, the feathers, the hands. In the dark the beat of the F♯ is empty. The answer comes home through the same chain backwards: **D A, E B, | F♯ B E A D D**.
 
-Eight bars: open on A, closed on D, a fifth higher and open on E, closed on D. The second tune (kites) is the opposite. The first leaps up and steps down, short and long; the second leaps down and steps up, long, long, short.
+The second tune (kites) is the opposite. The first leaps up and steps down, short and long; the second leaps down and steps up, long, long, short.
 
 ## How it is built
 | Part | Bars | Speed | What happens |
 |---|---|---|---|
-| night | 4 | 60 to 64 | Koto 1 alone: D; D A; D A E B; the end of the tune with its hole. Koto 2 repeats it lower |
-| edge | 5 | 64 to 84 | The tune with the hole; then from B a third, a fourth, the pressed F |
-| sun | 5 | 85 to 96 | F♯ over D, F♯ over G, the tumble in long notes, two claps |
-| town | 8 | 96 to 108 | The tune |
-| game | 8 | 108 to 117 | The tune in halves, left and right; its second half beat by beat; the fifths note by note, five throws |
-| kites | 8 | 117 to 118 | The second tune; a slide down, a low D, laughter |
-| once more | 6 | 118 to 124 | Koto 2 throws while koto 1 catches; six throws, to the highest note of the piece |
-| all | 4 | 124 | The tune, koto 1 an octave higher at first |
-| bow | 7 | 121 to 66 | Its second half, broader and broader; two claps, a slide down, the chord D A E B F♯; koto 2 climbs the same five notes once more |
+| night | 3 | 60 to 64 | The tune at half speed, with its hole; two claps |
+| edge | 4 | 64 to 84 | The tune with the hole; then from B a third, a fourth, the pressed F. Tremolo and roll grow |
+| sun | 5 | 85 to 96 | F♯ over D, F♯ over G; bass koto climbs the stack of fifths, the flute goes up to the high D; tumble, claps and close in long notes |
+| town | 8 | 96 to 108 | The tune. Koto 2 sends each throw back downwards, then goes with it |
+| game | 8 | 108 to 117 | Left koto 1 and bass koto, right koto 2 and shamisen; each side plays only while it has the shuttlecock |
+| kites | 8 | 117, 114, 117 | The second tune; koto 2 throws on softly, the flute joins in the second half |
+| missed | 2 | 117 | A slide down, a low D, laughter of the flute, two claps |
+| once more | 6 | 118 to 124 | Everything is thrown back after two beats; six throws, to the highest note of the piece |
+| all | 4 | 124 | Everybody has the tune, koto 1 an octave higher at first |
+| bow | 7 | 121 to 66 | Its second half, broader and broader; two claps, a slide down, the chord D A E B F♯; koto 2 spells the five notes once more |
 
 ## Hooks that were thrown away
 | Hook | Why not |
@@ -50,4 +53,4 @@ Eight bars: open on A, closed on D, a fifth higher and open on E, closed on D. T
 | A B A F♯ E D | Every counting-out rhyme goes like that |
 | D, E, F♯, A, one note for each hit | The beginning of too many songs. The idea stayed: one more each time |
 
-Every note was written here from nothing. Compared by script with 95 pieces on this computer: the hook shares at most four notes in the same rhythm with any of them, the whole piece at most five.
+The first close, E D B A D D, was dropped because many tunes end that way. Every note was written here from nothing.
