@@ -24,7 +24,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
   const NIGHT = 'D3 G3 G#3 C4 D4 D#4 G4 G#4 C5 D5 D#5 G5', DEEP = strings('C2 D2 D#2 G2 G#2 A2 C3 D3 D#3 E3 G3 G#3 A3 C4 D4 D#4 E4');
   // ---- koto 1, the march: a call of three beats, its echo in two. The first half tumbles and bounces up again (open, on G), the second comes home ----
   const A1 = ['D4 1,D4 .5,n:G#4 .5,G4t1 1,r .5,n:G#4 .5,G4 1', 'C4 1,C4 .5,n:D#4 .5,D4t1 1,r .5,n:D#4 .5,D4 1', 'G4 1,G4 .5,n:D5 .5,C5t2 1,r .5,n:D5 .5,C5 1', 'G#4 1,G4 .5,n:D#4 .5,C4 1,G4w 2'];
-  const A2 = ['D4 1,D4 .5,n:G#4 .5,G4t1 1,r .5,n:G#3 .5,G3 1', 'C4 1,C4 .5,n:D#4 .5,D4t1 1,r .5,n:D#5 .5,D5 1', 'C5t2 1,C5 .5,n:D#5 .5,D5 1,r .5,n:D#5 .5,D5t1 1', 'C5 1,G#4 .5,n:G4 .5,D#4 1,D4w 2'];      // a giant answers, then somebody tiny
+  const A2 = ['D4+n:D3+f:G3 1,D4 .5,n:G#4 .5,G4t1 1,r .5,n:G#3 .5,G3 1', 'C4+n:G3 1,C4 .5,n:D#4 .5,D4t1 1,r .5,n:D#5 .5,D5 1', 'C5t2+n:C4+f:G4 1,C5 .5,n:D#5 .5,D5 1,r .5,n:D#5 .5,D5t1 1', 'C5+n:C4+f:G#4 1,G#4 .5,n:G4 .5,D#4 1,D4w+n:D3 2'];      // a giant answers, then somebody tiny
   const fill = (a, b) => `r 2.5,f:${a}_ .5,r 1.5,f:${b}_ .5`;
   // ---- koto 1, the ladies' tune. It was made to fit on top of the march. The first half stays open on E flat, the second comes home ----
   const LADIES = ['D5^1~@1 3,C5 .5,n:D#5 .5,D5t1 1', 'C5w 3,C5 .5,n:G#4 .5,G4t1 1', 'D#5 3,D5 1,C5 1', 'G#4 1,C5^2~@.5 2,D#5 2'];
@@ -37,29 +37,29 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
   const M = ['D3+D4! 1,D4 .5,G#4 .5,G4 .5,~G3 .5 1,r .5,G#4 .5,G4 1', 'G3+C4! 1,C4 .5,D#4 .5,D4 .5,~G3 .5 1,r .5,D#4 .5,D4 1', 'G3+C4! 1,G3 .5,D4 .5,C4 .5,~G3 .5 1,r .5,D4 .5,C4 1', 'G#3+G#4! 1,G4 .5,D#4 .5,C4 1,*C4+G4 2'], M8 = 'G#3+G#4! 1,G4 .5,D#4 .5,C4 1,*D4+G4 2';
   // ---- the groove under the gate ----
   // shamisen: it walks, and it is the umbrella: two hops on one string (u), the second one higher
-  const S = ['D3! .5,G3u .5,r 1,D3 .5,C4u .5,G#3! 1,G3 1', 'G3! .5,G3u .5,r 1,D3 .5,C4u .5,D#3! 1,D3 1', 'C4! .5,G3u .5,r 1,G3 .5,C4u .5,G3! 1,C4 1', 'G#3! .5,G#3u .5,r 1,G#3 .5,C4u .5,C4! 1,G3 1'], S8 = 'G#3! .5,G#3u .5,r 1,G#3 .5,C4u .5,D3! 1,G3 1';
+  const S = ['D3+G3! .5,G3u .5,r 1,D3 .5,C4u .5,G#3+D#4! 1,G3 1', 'D#3+G3! .5,G3u .5,r 1,D3 .5,C4u .5,D#3+G#3! 1,D3 1', 'C4+G4! .5,G3u .5,r 1,G3 .5,C4u .5,G3+D4! 1,C4 1', 'G#3+D#4! .5,G#3u .5,r 1,G#3 .5,C4u .5,C4+G4! 1,G3 1'], S7 = 'C4+G4! .5,G3u .5,r 1,G3 .5,C4u .5,D#3+G3! 1,C4 1', S8 = 'G#3+D#4! .5,G#3u .5,r 1,G#3 .5,C4u .5,D3+G3! 1,G3 1';
   // bass koto: the heavy step on 1; the tanuki's belly, pon poko pon, whose poko is the short leg (x); and on the last eighth the monk with one eye, always on the lowest string, always after everybody else
   const G = ['D2! 2,D2x .5,r .5,G#2x .25,r .25,G#2x .25,r .25,G2x .5,C2! .5', 'G2! 2,G2x .5,r .5,D#2x .25,r .25,D#2x .25,r .25,D2x .5,C2! .5', 'C2! 2,C3x .5,r .5,G2x .25,r .25,G2x .25,r .25,C3x .5,C2! .5', 'G#2! 2,G#2x .5,r .5,C3x .25,r .25,C3x .25,r .25,G2x .5,C2! .5'], G8 = 'G#2! 2,G#2x .5,r .5,D2! .5,D3x .25,r .25,D3x .5,C2! .5';
   return bend(piece({
-    id: 'hyakki-yagyo', title: 'Hyakki yagyō', scene: 'spirits', even: true, expressed: true, strings: strings(`${NIGHT} A5`), second: strings(`${NIGHT} G#5`), bar: 5, taste: [1, 0, 14.9], players: [sangen(.7, strings('D3 G3 D4')), bass(.1, DEEP)],
+    id: 'hyakki-yagyo', title: 'Hyakki yagyō', scene: 'spirits', even: true, expressed: true, strings: strings(`${NIGHT} A5`), second: strings(`${NIGHT} G#5`), bar: 5, taste: [1, 0, 14.9], players: [sangen(.9, strings('D3 G3 D4')), bass(.13, DEEP)],
     sections: [
       { name: 'far', bpm: 124, mark: 'p',
         one: bars('r 5', 'D4p 1,D4p .5,n:G#4p .5,G4p 1,r .5,n:G#4p .5,G4p 1', 'C4p 1,C4p .5,n:D#4p .5,D4p 1,r .5,n:D#4p .5,D4p 1', 'G3 1,G3 .5,n:D4 .5,C4 1,r .5,n:D4 .5,C4 1'),
         two: bars('r 3.5,G#4 .5,G4 1', 'r 3.5,D#4_ .5,D4_ 1', 'r 3.5,G#3_ .5,G3_ 1', 'r 2.5,D#4_ .5,G3_ .5,G4_ .5,G#4_ .5,C4_ .5'),
         band: [rests(4, 5), 'D2 5|D2 5|G2 5|C2 5'] },
-      { name: 'march', bpm: 124, mark: 'mp', one: [bars(A1, A2), bars(fill('G3', 'G3'), fill('G3', 'D4'), fill('G3', 'C4'), 'r 2.5,f:G#3_ .5,r .5,f:G3_ .5,r .5,f:G3_ .5', fill('G3', 'D4'), fill('G3', 'G4'), fill('G4', 'G4'), 'r 2.5,f:G#3_ .5,r .5,f:G3_ .5,r .5,f:G3_ .5')],
+      { name: 'march', bpm: 124, mark: 'mp', one: [bars(A1, A2), bars(fill('G3', 'G3'), fill('G3', 'D4'), fill('G3', 'C4'), 'r 2.5,f:G#3_ .5,r .5,f:G3_ .5,r .5,f:G3_ .5', rests(4, 5))],
         two: bars('r 2,G3_ .5,D4_ .5,G#3! .5,D#4 .5,D4 .5,G3_ .5', 'r 2,G3_ .5,D4_ .5,C4! .5,G#3 .5,G3 .5,D4_ .5', 'r 2,G4_ .5,D#4_ .5,G3! .5,G4 .5,G#4 .5,C4_ .5', 'r 2,G#3_ .5,D#4_ .5,C4! .5,G3_ .5,D#4_ .5,G3_ .5',
-          'r 2,G3_ .5,D4_ .5,r .5,D#4 .5,D4 .5,G3_ .5', 'r 2,G3_ .5,D4_ .5,r .5,G#5 .5,G5 1', 'r 2,G3_ .5,G4_ .5,r .5,G#4 .5,G4 .5,D4_ .5', 'r 2,G3_ .5,C4_ .5,r .5,G3_ .5,D4_ .5,G3_ .5'),
-        band: [bars(rests(3, 5), 'r 4.5,D3u_ .5', 'D3! 1,G3 1,D3 .5,D4h .5,G#3! 1,G3 .5,G3u .5', 'G3! 1,C4 1,D3 .5,D4h .5,D#3! 1,D3 .5,D3u .5', 'C4! 1,G3 1,G3 .5,D4h .5,G#3! 1,G3 .5,G3u .5', 'G#3! 1,C4 1,G3 1,D3! .5,D3u .5,D4h .5,D3u .5'),
+          'r 2,G3_ .5,D4_ .5,r .5,D#4 .5,D4 1', 'r 2,G3_ .5,D4_ .5,r .5,G#5 .5,G5 1', 'r 2,G3_ .5,G4_ .5,r .5,G#4 .5,G4 1', 'r 2,G3_ .5,C4_ .5,r .5,G3_ .5,D4_ .5,G4_ .5'),
+        band: [bars(rests(3, 5), 'r 4.5,D3u_ .5', 'D3 1,G3 1,D3 1,G#3 1,G3 .5,G3u .5', 'G3 1,C4 1,D3 1,D#3 1,D3 .5,D3u .5', 'C4 1,G3 1,G3 1,G#3 1,G3 .5,G3u .5', 'G#3 1,C4 1,G3 1,D3! .5,D3u .5,D4h .5,D3u .5'),
           'D2 5|G2 5|C2 5|G#2 5|D2! 3,G#2x .5,r 1.5|G2! 3,D#2x .5,r 1.5|C2! 3,G#2x .5,r 1.5|G#2! 3,D2! 2'] },
       // the umbrella says its name, kara-kasa-pyon, kasa-pyon, on one leg (the G); the lantern opens its mouth over a fifth, and the second time a half step wider. The march goes on low in the others
       { name: 'one by one', bpm: 124, mark: 'mf',
         one: [bars('C5 .5,n:G4 .5,D5 .5,n:G4 .5,C5t2 1,D5 .5,n:G4 .5,C5t2 1', 'C5 .5,n:G4 .5,D#5 .5,n:G4 .5,D5t1 1,D#5 .5,n:G4 .5,D5t1 1', '>7-10 1,D5w 2,C5^2~@.5 2', '>8-11 1,D#5 2,D5w 2'), bars('r 2.5,f:C4_ .5,r 1.5,f:C4_ .5', 'r 2.5,f:C4_ .5,r 2', 'r 1,n:G4_ 1,f:D4_ .5,f:G4_ .5,r .5,f:G#4_ .5,r 1', 'r 1,n:G#4_ 1,f:G4_ .5,f:D#4_ .5,r .5,f:G4_ .5,r 1')],
         two: bars('G3 1,G3 .5,D4 .5,C4 1,r .5,D4 .5,C4 1', 'C4 1,C4 .5,D#4 .5,D4 1,r .5,D#4 .5,D4 1', '*D4+G4 2.5,~G3 .5 1,*G#3+C4 2', '*C4+G#4 2.5,~G#3 .5 1,*D4+G4 2'),
-        band: ['G3! .5,G3u .5,r 1.5,C4u .5,D3! 1,G3 1|G3! .5,G3u .5,r 1.5,C4u .5,G#3! 1,G3 1|D3! .5,G3u .5,D3 .5,G#3 .5,G3 .5,C4u .5,r .5,G#3 .5,G3 1|C4! .5,C4u .5,G#3 .5,G3 .5,D#3 .5,C4u .5,D3! 1,G3 1',
+        band: ['G3 .5,G3u .5,r 1.5,C4u! .5,D3 1,G3 1|G3 .5,G3u .5,r 1.5,C4u! .5,G#3 1,G3 1|D3 .5,G3u .5,D3 .5,G#3 .5,G3 .5,C4u .5,r .5,G#3 .5,G3 1|C4 .5,C4u .5,G#3 .5,G3 .5,D#3 .5,C4u .5,D3 1,G3 1',
           'C2! 3,G2x .5,r 1.5|G2! 3,G#2x .5,r 1.5|D2! 3,G#2x .5,r 1.5|G#2! 3,D2! 2'] },
       { name: 'ladies', bpm: 124, one: [bars(LADIES), bars('n:G4_ 2,f:D4_ .5,f:G4_ .5,r 2', 'n:G4_ 2,f:D4_ .5,f:G4_ .5,r 2', 'n:G4_ 2,f:C4_ .5,f:G4_ .5,r .5,n:G4_ .5,r 1', 'r .5,f:D#4_ .5,r .5,n:G#3_ .5,f:C4_ .5,f:D#4_ .5,r .5,f:G3_ .5,n:G4_ 1')], two: bars(FLOW),
-        band: ['D3_ 1,G3_ 1,D3_ 1,G#3_ 1,G3_ 1|G3_ 1,C4_ 1,G3_ 1,D#3_ 1,D3_ 1|C4_ 1,G3_ 1,G3_ 1,G3_ 1,C4_ 1|G#3_ 1,C4_ 1,G#3_ 1,C4_ 1,G3_ 1', 'D2 3,G#2x .5,r 1.5|G2 3,D#2x .5,r 1.5|C2 3,G2x .5,r 1.5|G#2 3,C2x .5,r 1.5'] },
+        band: ['D3 1,G3_ 1,D3_ 1,G#3 1,G3_ 1|G3 1,C4_ 1,G3_ 1,D#3 1,D3_ 1|C4 1,G3_ 1,G3_ 1,G3 1,C4_ 1|G#3 1,C4_ 1,G#3_ 1,C4 1,G3_ 1', 'D2 3,G#2x .5,r 1.5|G2 3,D#2x .5,r 1.5|C2 3,G2x .5,r 1.5|G#2 3,C2x .5,r 1.5'] },
       // the kappa: three drops between the steps and two; the tanuki: the hook on the lowest strings, with the hole drummed in
       { name: 'drips and drums', bpm: 124,
         one: [bars('C5 .5,n:G#4° 1,n:D#4° 1,n:C4° .5,C5 .5,n:G#4° 1,n:C5° .5', 'C5 .5,n:G4° 1,n:D#4° 1,n:C4° .5,D5 .5,n:G4° 1,n:C5° .5', 'D3 1,D3 .5,n:G#3 .5,G3 1,G#3 .5,n:G#3 .5,G3 .5,n:C5° .5', 'C4 1,C4 .5,n:D#4 .5,D4 1,>1-12 2'), bars('r 5', 'r 5', 'r .5,f:D4_ .5,r 1.5,f:C4_ .5,r 2', 'r .5,f:G3_ .5,r 1.5,f:G3_ .5,r 2')],
@@ -69,22 +69,22 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
       // koto 2 sings a second voice
       { name: 'gate', bpm: 124, mark: 'f',
         one: [bars('D4+n:D3 1,D4 .5,n:G#4 .5,G4t1+n:G3 1,r .5,n:G#4 .5,G4+n:G3 .5,n:C5° .5', 'C4+n:G3 1,C4 .5,n:D#4 .5,D4t1+n:G3 1,r .5,n:D#4 .5,D4+n:G3 .5,n:C5° .5', 'G4+n:C4 1,G4 .5,n:D5 .5,C5t2+n:C4 1,r .5,n:D5 .5,C5+n:C4 .5,n:C5° .5', 'G#4+n:G#3 1,G4 .5,n:D#4 .5,C4 1,G4w+n:C4 2'), bars('r 2.5,f:G3_ .5,r 2', 'r 2.5,f:G3_ .5,r 2', 'r 2.5,f:G3_ .5,r 2', 'r 2.5,f:G#3_ .5,r .5,f:G3_ .5,r .5,f:G3_ .5')],
-        two: bars('G4! 1,G4 .5,D#5 .5,D5 .5,~G3 .5 1,r .5,D#5 .5,D5 1', 'G4! 1,G4 .5,G#4 .5,G4 .5,~G3 .5 1,r .5,G#4 .5,G4 1', 'C5! 1,C5 .5,G5 .5,G5 .5,~G3 .5 1,r .5,G5 .5,G5 1', 'C5! 1,C5 .5,G#4 .5,D#4 1,*C4+G4 2'), band: [bars(S), bars(G)] },
-      { name: 'dance', bpm: 124, one: [bars(DANCE, DANCE2), bars(D_LOW, D_LOW.slice(0, 3), D_END)], two: bars(M, M.slice(0, 3), M8), band: [bars(S, S.slice(0, 3), S8), bars(G, G.slice(0, 3), G8)] },
+        two: bars('G3! 1,G3! .5,D#4! .5,D4! .5,~G3 .5 1,r .5,D#5! .5,D5! 1', 'G3! 1,G3! .5,G#3! .5,G3! .5,~G3 .5 1,r .5,G#4! .5,G4! 1', 'C4! 1,C4! .5,G4! .5,G4! .5,~G3 .5 1,r .5,G5! .5,G5! 1', 'C4! 1,C4! .5,G#3! .5,G#3! 1,*C4+G4 2'), band: [bars(S), bars(G)] },
+      { name: 'dance', bpm: 124, one: [bars(DANCE, DANCE2), bars(D_LOW, D_LOW.slice(0, 3), D_END)], two: bars(M, M.slice(0, 3), M8), band: [bars(S, S.slice(0, 2), S7, S8), bars(G, G.slice(0, 3), G8)] },
       // everybody has the march, in calls that climb in fourths: D, G, C, and home. The hole is empty, and the monk is late
       { name: 'all', bpm: 124, mark: 'ff',
         one: bars('D4+n:D3 1,D4 .5,n:G#4 .5,G4t1+n:G3 1,r .5,n:G#4 .5,G4+n:G3 1', 'G4+n:G3 1,G4 .5,n:D5 .5,C5t2+n:C4 1,r .5,n:D5 .5,C5+n:C4 1', 'C5+n:C4 1,C5 .5,n:D#5 .5,D5t1+n:D4 1,r .5,n:D#5 .5,D5+n:D4 1', 'C5+n:C4 1,G#4 .5,n:G4 .5,D#4 1,D4w+n:D3 2'),
-        two: bars('D5!+D4! 1,D5 .5,G#5 .5,G5!+G4 1,r .5,G#5 .5,G5!+G4 1', 'G5!+G4! 1,G5 .5,D5 .5,C5!+C4 1,r .5,D5 .5,C5!+C4 1', 'C5!+C4! 1,C5 .5,G#5+D#5 .5,G5!+D5 1,r .5,G#5+D#5 .5,G5!+D5 1', 'C5!+C4! 1,G#5 .5,G5 .5,D#5 1,D5!+D4! 2'),
+        two: bars('D5!+D4! 1,D5! .5,G#5! .5,G5!+G4! 1,r .5,G#5! .5,G5!+G4! 1', 'G5!+G4! 1,G5! .5,D5! .5,C5!+C4! 1,r .5,D5! .5,C5!+C4! 1', 'C5!+C4! 1,C5! .5,G#5!+D#5 .5,G5!+D5 1,r .5,G#5!+D#5 .5,G5!+D5 1', 'C5!+C4! 1,G#5! .5,G5! .5,D#5! 1,D5!+D4! 2'),
         band: ['D3! 1,D3 .5,G#3 .5,G3! 1,r .5,G#3 .5,G3! 1|G3! 1,G3 .5,D4 .5,C4! 1,r .5,D4 .5,C4! 1|C4! 1,C4 .5,D#4 .5,D4! 1,r .5,D#4 .5,D4! 1|C4! 1,G#3 .5,G3 .5,D#3 1,D3! 2',
           'D2! 1,D2 .5,G#2 .5,G2! 1,r .5,G#2 .5,G2! .5,C2! .5|G2! 1,G2 .5,D3 .5,C3! 1,r .5,D3 .5,C3! .5,C2! .5|C3! 1,C3 .5,D#3 .5,D3! 1,r .5,D#3 .5,D3! .5,C2! .5|C3! 1,G#2 .5,G2 .5,D#2 1,D2! 1,D2 1'] },
       // one string moves, and nothing else. Under it a low D rings, and A flat, the false fifth, becomes the true one; then a low C, and minor becomes major
-      { name: 'first light', bpm: 124, mark: 'p', bar: 6, one: bars('D4 1,D4 .5,n:G#4 .5,G4 1,G#4^1@1! 3', 'C4 1,C4 .5,n:D#4 .5,D4 1,D#4^1@1! 3'), two: rests(2, 6), band: [rests(2, 6), 'D2_ 6|C2_ 6'] },
+      { name: 'first light', bpm: 124, mark: 'mf', bar: 6, one: bars('D4 1,D4 .5,n:G#4 .5,G4 1,G#4^1@.75! 3', 'C4 1,C4 .5,n:D#4 .5,D4 1,D#4^1@.75! 3'), two: bars('r 6', 'r 5,G4_ .5,C5_ .5'), band: ['r 6|r 5,D3_ .5,A3_ .5', 'D2 5,A2 1|C2 5,G2 1'] },
       // six beats: the echo is whole at last. Then the end of the ladies' tune; for A flat and E flat both players lift a string together; and all arrive at once
-      { name: 'whole', bpm: 124, mark: 'mp', bar: 6, one: [bars('D5+n:D4 1,D5 .5,n:A5 .5,G5 1,D5 1,A5 1,G5 1', 'C4 1,C4 .5,n:D#4^1@.2 .5,D4 1,C5 1,C5 1,D5t2 1', 'G5+n:G4 3,D5+n:D4 1,C5t2 2', 'G#4^1@1! 3,C5+n:C4 3', 'D5+n:A5+f:D4 6'), bars('r 2.5,f:G4_ .5,r 3', 'r 2.5,f:G4_ .5,r 3', 'r 1.5,f:C5_ .5,f:G4_ 1,r 3', 'r 6', 'r 6')],
+      { name: 'whole', bpm: 124, mark: 'mf', bar: 6, one: [bars('D5+n:D4 1,D5 .5,n:A5 .5,G5 1,D5 1,A5 1,G5 1', 'C4 1,C4 .5,n:D#4^1@.2 .5,D4 1,C5 1,C5 1,D5t2 1', 'G5+n:G4 3,D5+n:D4 1,C5t2 2', 'G#4^1@1! 3,C5+n:C4 3', 'D5+n:A5+f:D4 6'), bars('r 2.5,f:G4_ .5,r 3', 'r 2.5,f:G4_ .5,r 3', 'r 1.5,f:C5_ .5,f:G4_ 1,r 3', 'r 6', 'r 6')],
         two: bars('D4 1,G4_ 1,D4 1,D4! 1,D4 .5,G#4^1@.15 .5,G4 1', 'G4_ 1,G4_ 1,G4_ 1,C4! 1,C4 .5,D#4^1@.15 .5,D4 1', 'C4 .5,G4_ .5,C5_ .5,G4_ .5,C4_ .5,G4_ .5,G3 .5,D4_ .5,C4 .5,G4_ .5,C5_ .5,G4_ .5', 'D#4^1@1! 3,C4 1,G4 1,C5 1', 'D5!+D4! 6'),
-        band: ['D3! 1,D3 .5,A3 .5,G3 1,D3! 1,A3 1,G3 1|G3 1,C4 1,G3 1,E4 1,C4 1,A3 1|C4 1,E4 1,C4 1,G3 1,C4 1,E4 1|r 1,A3 1,E4 1,C4 1,E4 1,G4 1|D3+A3! 6', 'D2! 3,A2! 3|C2! 3,G2! 3|C2! 3,G2 1,C2 2|r 1,A2! 2,C2! 3|D2!+A2! 2,D2p 2.5,A2p 1.5'] },
-      { name: 'steps', bpm: 124, one: ['r 5', 'r 3,n:D5° 2'], two: 'r 5', band: ['r 5', 'r 1.5,D2p 3.5'] },
+        band: ['D3! 1,D3 .5,A3 .5,G3 1,D3! 1,A3 1,G3 1|G3 1,C4 1,G3 1,E4 1,C4 1,A3 1|C4 1,E4 1,C4 1,G3 1,C4 1,E4 1|r 1,A3 1,E4 1,C4 1,E4 1,G4 1|D3+A3! 6', 'D2! 3,A2! 3|C2! 3,G2! 3|C2! 3,G2 1,C2 2|r 1,A2! 2,C2! 3|D2!+A2! 2,D2 2.5,A2_ 1.5'] },
+      { name: 'steps', bpm: 124, one: ['r 5', 'r 3,n:D5° 2'], two: 'r 5', band: ['r 5', 'r 1.5,D2_ 3.5'] },
     ],
   }), { far: [[0, 104], [20, 108]], march: [[0, 108], [40, 114]], 'one by one': [[0, 114], [20, 116]], ladies: [[0, 116]], 'drips and drums': [[0, 116], [20, 120]], gate: [[0, 120], [20, 122]], dance: [[0, 122], [40, 124]], all: [[0, 124], [15, 124], [20, 112]], 'first light': [[0, 108], [6, 94], [12, 88]], whole: [[0, 88], [12, 90], [18, 84], [24, 76], [30, 68]], steps: [[0, 66], [5, 60]] },
-  [['far', 0], ['march', 0], ['drips and drums', 0, 'mf'], ['whole', 0], ['whole', 24, 'f']]);
+  [['far', 0], ['march', 0], ['drips and drums', 0, 'mf'], ['all', 15], ['whole', 0], ['whole', 24, 'f']]);
 }

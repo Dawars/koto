@@ -26,8 +26,8 @@ export default function ({ piece, bend, strings, flute }) {
     return Array.from({ length: w.length / bar }, (_, b) => { const out = []; for (const x of w.slice(bar * b, bar * b + bar)) if (x === '.' && out.length) out.at(-1)[1] += .5; else if (x.includes('&')) out.push(...x.split('&').map(y => [y, .25])); else out.push([x === '.' || x === '-' ? 'r' : x, .5]); return out.map(([x, d]) => `${x} ${d}`).join(','); }).join('|'); };
   const HER = strings('F#3 G3 B3 C#4 D4 F#4 G4 B4 C#5 D5 F#5 G5 B5'), OTHER = strings('D3 E3 F#3 G3 A3 B3 C#4 D4 F#4 E5 F#5 A5 B5');
   // ---- the empty swing: every seven eighths, from the push until the train. Once, in the sixth bar of the second verse, it falls into the hole, by accident ----
-  const creak = six(`- . . . B5 F#5 . : - . . . B5 F#5 . : - . . . B5_ F#5_ . : - . . . B5_ F#5_ . : - . . . B5_ F#5_ . : - . . . F#5_ B5_ . : - . . . B5_ F#5_ .
-    : - . . . F#5_ B5_ . : - . . . F#5_ B5_ . : - . . . F#5_ B5_ . : - . . . F#5_ B5_ . : - . . . B5_ F#5_ . : - . . . B5_ F#5_ . : - . . . B5 F#5 . : - . . . B5_ F#5_ . : - . . . B5_ F#5_ . : - .`).split('|'), turns = (a, z) => creak.slice(a, z).join('|');
+  const creak = six(`- . . . B5 F#5 . : - . . . B5 F#5 . : - . . . B5 F#5 . : - . . . B5 F#5 . : - . . . B5 F#5 . : - . . . F#5 B5 . : - . . . B5 F#5 .
+    : - . . . F#5 B5 . : - . . . F#5 B5 . : - . . . F#5 B5 . : - . . . F#5 B5 . : - . . . B5 F#5 . : - . . . B5 F#5 . : - . . . B5! F#5! . : - . . . B5 F#5 . : - . . . B5 F#5 . : - .`).split('|'), turns = (a, z) => creak.slice(a, z).join('|');
   return bend(piece({
     id: 'buranko', title: 'Hitori buranko', scene: 'playground', even: true, expressed: true, bar: 3, strings: HER, second: OTHER,
     taste: [1, 0, 11.9], players: [flute(.42)],
@@ -37,10 +37,10 @@ export default function ({ piece, bend, strings, flute }) {
       // the first line of the second voice is always her own swing: low on the first beat, higher on the second
       { name: 'call', bpm: 99,
         one: [six('F#4 . n:G4 D5w . . | - . n:C#5 F#4 . . | F#4 . n:G4 D5w . . | - . n:B4 C#5^1~ . . | D5 . n:F#5 G5 . . | - . n:F#5 D5 . . | G4t1 . B4 . D5 . | C#5 . . F#4w . .'), six('n:F#3_ . . f:D4_ . . | n:F#3_ . . f:C#4_ . . | n:F#3_ . . f:D4_ . . | n:F#3_ . . f:C#4_ . . | n:G3_ . . f:D4_ . . | n:F#3_ . . f:D4_ . . | n:G3_ . . f:D4_ . . | n:F#3_ . . f:C#4_ . .')],
-        two: [turns(3, 11), six('- . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . F#3p&G3p D4p')] },
+        two: [turns(3, 11), six('- . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . . . | - . . . F#3p!&G3p! D4p!')] },
       { name: 'again', bpm: 99,
         one: [six('F#4 . n:G4 D5w . . | - . n:C#5 F#4t1 . . | B4t2 . n:C#5 F#5 . . | - . n:D5 G4w . . | D5 . n:F#5 G5 . . | - . n:F#5 D5 . . | G4 . B4t2 . D5 . | F#5 . . . . .'), six('f:F#3_ . . n:D4_ . . | f:F#3_ . . n:D4_ . . | f:G3_ . . n:D4_ . . | f:G3_ . . n:D4_ . . | f:G3_ . . n:D4_ . . | f:F#3_ . . n:D4_ . . | f:G3_ . . n:D4_ . . | f:F#3_ . . n:D4_ . .')],
-        two: [turns(11, 19), six('D3 . . . . . | F#3 . . . B3p&C#4p F#4p | G3 . . . . . | G3 . . D3_ . . | D3 . . G3_ . . | F#3 . . . . . | G3 . . . . . | D3 . . . D3p&F#3p G3p')] },
+        two: [turns(11, 19), six('D3 . . . . . | F#3 . . . B3p!&C#4p! F#4p! | G3 . . . . . | G3 . . D3_ . . | D3 . . G3_ . . | F#3 . . . . . | G3 . . . . . | D3 . . . D3p!&F#3p! G3p!')] },
       // the loudspeakers play her call, slowly; it comes back from the houses, late, like everything around her: after seven. Then she plays with the echo
       { name: 'five', bpm: 99,
         one: [six('F#3 . . D4 . . | G3 . . D4 . . | F#3 . . C#4 . . | F#3 . . C#4 . . | F#4 . n:G4 D5 . . | - . . . . . | B4t2 . n:C#5 F#5 . . | - . . . . .'), six('n:F#4° . . . n:G4° . | n:D5° . . . . . | - . . . n:C#5° . | n:F#4° . . . . . | n:F#3_ . . f:D4_ . . | n:F#3_ . . f:D4_ . . | n:G3_ . . f:D4_ . . | n:F#3_ . . f:C#4_ . .')],
@@ -49,25 +49,26 @@ export default function ({ piece, bend, strings, flute }) {
       // what the houses sing: two long lines without a hole; the second one goes up to the highest string and comes home, to B
       { name: 'windows', bpm: 99,
         one: [six('D5t1 . n:F#5 D5 . n:C#5 | D5 . n:F#5 G5 . . | F#5 . n:D5 C#5 . n:B4 | C#5^1~ . . . . . | D5t1 . n:F#5 D5 . n:C#5 | D5 . n:F#5 B5 . . | G5 . n:F#5 D5 . . | D5t1 f:D5- n:C#5 B4w . .'), six('f:B3_ . . n:D4_ . . | f:G3_ . . n:D4_ . . | f:F#3_ . . n:C#4_ . . | f:F#3_ . . n:C#4_ . . | f:B3_ . . n:D4_ . . | f:G3_ . . n:D4_ . . | f:F#3_ . . n:D4_ . . | f:F#3_ . . n:B3_ . .')],
-        two: [six('- . . . F#5_ . | - . . . . F#5_ | - . . . . . | F#5_ . . . . . | - F#5_ . . . . | - . F#5_ . . . | - . . F#5_ . . | - . . . F#5_ .'), six('B3 D4_ . . F#4_ . | G3 D4_ . . B3_ . | D3 F#3_ . . F#3_ . | F#3 C#4_ F#4_ . C#4p&D4p F#4p | B3 D4_ . . F#4_ . | G3 D4_ . . B3_ D4_ | D3 F#3_ . . B3_ D4_ | F#3 . . B3 F#4_ .')],
+        two: [six('- . . . F#5_ . | - . . . . F#5_ | - . . . . . | F#5_ . . . . . | - F#5_ . . . . | - . F#5_ . . . | - . . F#5_ . . | - . . . F#5_ .'), six('B3 D4 . . F#4 . | G3 D4 . . B3 . | D3 F#3 . . F#3 . | F#3 C#4 F#4 . C#4p!&D4p! F#4p! | B3 D4 . . F#4 . | G3 D4 . . B3 D4 | D3 F#3 . . B3 D4 | F#3 . . B3 F#4 .')],
         band: [six('- . . . . . | - . . B4 . . | - . . . . . | - . F#4 . . . | - . . . . . | - . . D5 . . | -B4 . . -D5 . . | -F#5w> . . . . .')] },
       // the wheels come and go; she calls over them, and the horn falls into her hole, from G to F sharp as it passes. Then the empty swing creaks once more and stands still
       { name: 'train', bpm: 99, mark: 'p',
         one: [six('F#4 . . . n:G4 . | D5 . . . . . | - . . . n:C#5 . | F#4w . . . . . | - . . . . .'), six('n:F#3_ . . f:D4_ . . | n:*D5 . . . . - | n:G3_ . . f:C#4_ . . | n:F#3_ . . f:C#4_ . . | n:F#3_ . . f:D4_ . .')],
         two: six('D3_&D3 . . G3_&G3 . . | G3&G3! . G3_ D3&D3! . D3_ | G3&G3! . G3_ F#3&F#3 . F#3_ | F#3_&F#3 . . C#4_&C#4_ . . | F#3_ . . B5 F#5 .'),
         band: [six('- . . . . . | - . . . . . | G5_ . . /F#5_> . . | - . . . . . | - . . . . .')] },
-      // one held tone and her call, low. A lower tone under soft steps, first here, then there; at its end it slides up: it was a cat. She calls from there, and there is an answer
-      { name: 'dark', bpm: 99, mark: 'p', bar: 6,
-        one: six('F#3 . n:G3 D4 . . - . n:C#4 F#3 . . | - . . . . . - . . . . . | F#4 . n:G4 D5w . . - . . . . .', 12),
-        two: six('- . . . . . - . . . . . | - F#3p&G3p . . . . - . B3p&C#4p D4p . . | - . . . . A5 E5+E3 . . A3! D4 E5!', 12),
-        band: [six('F#4_ . . . . . . . . . . - | D4> . . . . . . . . . /F#4_ . | - . . . . . - . . . . .', 12)] },
+      // her call, low, under one held tone. Her swing goes on, one low tone at each turn, softer and slower. A lower tone, soft steps, first here, then there; at its end the tone slides up: it was a cat.
+      // She calls from there, and there is an answer. Only now her swing stands still
+      { name: 'dark', bpm: 99, mark: 'p',
+        one: [six('F#3 . n:G3 D4 . . | - . n:C#4 F#3 . . | G3_ . . F#3_ . . | G3_ . . F#3_ . . | F#4 . n:G4 D5w . . | - . . . . .'), six('- . . . . . | n:F#3_ . . . . . | - . . . . . | - . . . . . | n:F#3_ . . n:D4_ . . | - . . . . .')],
+        two: six('- . . . . . | - . . . . . | - . . . D4p!&F#4p! . | - . B3p!&C#4p! D4p! . . | - . . . . A5 | E5+E3 . . A3! D4 E5!'),
+        band: [six('F#4_ . . . . . | =F#4 . . . . - | D4> . . . . . | =D4 . . . /F#4_ . | - . . . . . | - . . . . .')] },
       // both swings have six now, and what was the creak falls into every hole
       { name: 'in step', bpm: 99, mark: 'p',
         one: [six('F#4 . n:G4 D5w . . | - . n:C#5 F#4 . . | F#4 . n:G4 D5 . . | - . n:B4 C#5^1~ . . | D5 . n:F#5 G5 . . | - . n:F#5 D5w . . | G4t2 . B4 . D5 . | C#5 . . >1-13 . .'), six('n:F#3_ . . f:D4_ . . | - . . f:C#4_ . . | n:F#3_ . . f:D4_ . . | - . . f:C#4_ . . | n:F#3_ . . f:B3_ . . | - . . f:D4_ . . | n:G3_ . . f:B3_ . . | n:C#4_ . . - . .')],
-        two: [six('A5 . . - . A5 | E5 . . - . E5 | A5 . . - . A5 | E5 . . - . A5 | F#5 . . - . B5 | A5 . . - . F#5 | B5 . . - . A5 | E5 . . - . E5'), six('D3 . . G3 . . | A3 . . F#3 . . | B3 . . G3 . . | A3 . . F#3 . . | B3 . . E3 . . | A3 . . D3 . . | E3 . G3 . B3 . | A3 . . . . .')],
-        band: [six('- . . . . . | - . . . . . | - . . . . . | - . . . A4^ . | - . . . . . | - . . . . . | B4_ . . . . . | -C#5 . . -E5< . .')] },
+        two: [six('A5 . . - . A5 | E5 . . - . E5 | A5 . . - . A5 | E5 . . - . A5 | F#5 . . - . B5 | A5 . . - . F#5 | B5 . . - . A5 | E5 . . - . E5'), six('D3 . . G3 . . | A3 . . F#3 . . | B3 . . G3 . . | A3 . . F#3 . . | B3 . . E3 . . | A3 . . D3 . . | E3 B3_ G3 . B3 . | A3! C#4 F#4 A3 C#4 F#4')],
+        band: [six('- . . . . . | - . . . . . | - . . . . . | - . . . A4^ . | - . . . . . | - . . . . . | B4 . . . . . | -C#5< . . -E5< . .')] },
       // the same in octaves, with the shakuhachi above; the bass goes down one step in each bar
-      { name: 'together', bpm: 99, mark: 'mf',
+      { name: 'together', bpm: 99, mark: 'f',
         one: [six('F#4 f:F#4- n:G4 D5w+n:D4 . . | - . n:C#5 F#4+n:C#4 . . | F#4 f:F#4- n:G4 D5+n:D4 . . | - . n:B4 C#5t1+n:C#4 . . | D5+n:D4 f:D5- n:F#5 G5+n:G4 . . | - . n:F#5 D5+n:D4 . . | G4t2+n:G3 . B4+n:B3 . D5+n:D4 . | C#5w+n:C#4 . . . . .'), six('n:D4_ . . . . . | f:C#4_ . . . . . | n:D4_ . . . . . | f:C#4_ . . . . . | f:G3_ . . . . . | f:F#3_ . . . . . | - . . . . . | - . . . f:C#4_ .')],
         two: [six('A5 . . - . A5! | E5! . . - . E5 | A5 . . - . A5! | E5! . . - . A5 | B5 . . - . B5! | A5! . . - . F#5 | B5 . . - . A5! | E5! . . - . E5'), six('D3_+D4! . . F#4_ D4_ . | C#4! . . F#4_ C#4_ . | B3! D4_ . F#4_ D4_ . | A3! C#4_ . F#4_ C#4_ . | G3! B3_ . D4_ B3_ . | F#3! A3_ . D4_ A3_ . | E3! . G3 . B3 . | A3! C#4_ . F#4_ C#4_ .')],
         band: [six('F#5 . -G5 -D6w . . | - . C#6 -F#5 . . | F#5 . -G5 -D6w . . | - . B5 -C#6 . . | D6 . . -B5 . . | -A5 . . -D6 . . | G5 . -B5 . -D6 . | -C#6w . . . . -')] },
@@ -82,6 +83,6 @@ export default function ({ piece, bend, strings, flute }) {
         two: six('B3+F#4! . F#5_ . B5_ . B3+F#4 . . . . . F#4° . . . . .', 18),
         band: [six('F#5w_ . . . . . /B4> . . . . . . . . . - .', 18)] },
     ],
-  }), { push: [[0, 90], [9, 94]], call: [[0, 94], [24, 95]], again: [[0, 95], [15, 96], [24, 95]], five: [[0, 95], [12, 93], [24, 94]], windows: [[0, 94], [15, 98], [24, 96]], train: [[0, 97], [6, 98], [10, 96], [15, 88]], dark: [[0, 86], [6, 81], [12, 79], [18, 83]], 'in step': [[0, 85], [12, 92], [24, 96]], together: [[0, 97], [12, 98], [24, 96]], home: [[0, 95], [6, 89], [9, 83], [12, 76]], light: [[0, 74], [3, 67], [9, 60]] },
-    [['again', 3], ['again', 12, 'mf'], ['again', 18, 'mf'], ['five', 21], ['windows', 0, 'p'], ['windows', 15, 'mf'], ['windows', 20, 'mf'], ['train', 0], ['train', 4, 'mp'], ['train', 8, 'mp'], ['train', 13, 'p'], ['in step', 0], ['in step', 12, 'mp'], ['in step', 21, 'mf'], ['together', 0], ['together', 9, 'f'], ['together', 19, 'f'], ['home', 3], ['home', 9, 'mp'], ['light', 0], ['light', 9, 'p']]);
+  }), { push: [[0, 90], [9, 94]], call: [[0, 94], [24, 95]], again: [[0, 95], [15, 96], [24, 95]], five: [[0, 95], [12, 93], [24, 94]], windows: [[0, 94], [15, 98], [24, 96]], train: [[0, 97], [6, 98], [10, 96], [15, 88]], dark: [[0, 86], [6, 81], [12, 76], [18, 76]], 'in step': [[0, 79], [12, 91], [24, 96]], together: [[0, 97], [12, 98], [24, 96]], home: [[0, 95], [6, 89], [9, 83], [12, 76]], light: [[0, 74], [3, 67], [9, 60]] },
+    [['again', 3], ['again', 12, 'mf'], ['again', 18, 'mf'], ['five', 21], ['windows', 0, 'p'], ['windows', 15, 'mf'], ['windows', 20, 'mf'], ['train', 0], ['train', 4, 'mp'], ['train', 8, 'mp'], ['train', 13, 'p'], ['dark', 5], ['dark', 10.5, 'pp'], ['dark', 12, 'p'], ['in step', 0], ['in step', 12, 'mp'], ['in step', 18, 'mf'], ['in step', 22.5, 'f'], ['together', 20], ['home', 3], ['home', 9, 'mp'], ['light', 0], ['light', 9, 'p']]);
 }

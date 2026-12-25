@@ -1,5 +1,21 @@
 // Taki-nobori, up the waterfall. Three runs up the same waterfall: each gets higher, and the third goes over.
 export const hook = ['nobore', -.5, 4.1];
+export const about = {
+  title: 'Taki-nobori 滝登り, up the waterfall', by: 'Our own piece for two kotos, shamisen and bass koto, written on 25 December 2026',
+  about: 'Children\'s Day: the carp streamers fly, and the families below cheer the smallest one on. An old tale says that a carp which climbs the waterfall becomes a dragon. Three runs up the same waterfall: each gets higher, and the third goes over. The tune has the rhythm in which people in Japan clap to spur somebody on, three, three, seven.',
+  parts: {
+    flags: ['Wind', 'The child (koto 1) calls three times, each time higher. The mother (koto 2) answers, then the father (bass koto), then both.'],
+    nobore: ['Climb, climb', 'Three leaps from the same stone. Shamisen and bass koto clap three, three, seven under it; in the second half koto 2 claps along.'],
+    first: ['First try', 'The child alone. The water runs down through koto 2 and throws it back.'],
+    again: ['This is how it is done', 'The father has the whole tune, slow and low. The child tries it at once, too fast, and they land together.'],
+    second: ['Second try', 'Mother and father help, off the beat. For one bar it looks over the edge. Then all the way down.'],
+    pool: ['The pool', 'What is left of the tune: its reflection, and two calls as bells under the water.'],
+    third: ['Third try', 'From the lowest string and very soft. Three notes at a time, then two, then one, and one more player on each ledge. At the edge everybody claps.'],
+    over: ['Over the edge', 'Wind and sky: the tune a fifth higher, broad and off the beat.'],
+    wind: ['The streamers dance', 'One koto rises with the tune, the other sinks with its mirror image. They meet on one string and change places.'],
+    fly: ['The feast is clapped to its end', 'Mother and father sing the tune, the child flies round it. The high D waits; then three, three, three, one.'],
+  },
+};
 export default function ({ piece, bend, strings, sangen, bass, bars, times, rests, up }) {
   // Below the edge A C D E G, with A as home. B and F sharp are the air above it. The shamisen has home on its middle string, the bass koto F below and F sharp above, like koto 2.
   const ONE = strings('A3 D4 E4 G4 A4 B4 C5 D5 E5 G5 A5 B5 D6'), TWO = strings('D3 E3 F3 G3 A3 B3 C4 D4 E4 F#4 G4 A4 B4'), THREE = strings('E3 A3 E4'), DEEP = strings('C2 D2 E2 F2 G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4');
@@ -9,7 +25,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, times, rest
   const beat = (hit, back) => `${hit} .5,${back} .5`, clap = (low, n = 3) => Array(n).fill(`${low} 1`).join(',') + (n < 4 ? ',r 1' : '');
   const water = 'E4 .25,D4_ .25,C4_ .25,A3_ .25,G3_ .25,F3_ .25,E3_ .25,D3_ .25', lower = 'E4 .25,D4_ .25,C4_ .25,A3_ .25,G3_ .25,E3_ .25,D3_ .25,E3_ .25', higher = 'A4 .25,G4_ .25,E4_ .25,D4_ .25,C4_ .25,A3_ .25,G3_ .25,E3_ .25';
   return bend(piece({
-    id: 'taki-nobori', title: 'Taki-nobori', scene: 'carp', even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 15.9], players: [sangen(.7, THREE), bass(.12, DEEP)],
+    id: 'taki-nobori', title: 'Taki-nobori', scene: 'carp', even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 15.9], players: [sangen(.95, THREE), bass(.12, DEEP)],
     sections: [
       // Wind fills the streamers. The child calls three times, each time higher; mother answers, father, both
       { name: 'flags', bpm: 124, mark: 'mp', one: bars('~D4 3 3,r .5,n:E4 .5', 'A4 .5,n:G4 .5,r 2.5,n:E4 .5', 'C5t2 .5,n:A4 .5,r 2.5,n:E4 .5', 'D5t2 .5,n:C5 .5,r 2.5,n:E4 .5'),
@@ -30,19 +46,19 @@ export default function ({ piece, bend, strings, sangen, bass, bars, times, rest
         two: bars('E4_ 1,D4_ 1,E4_ 1,G3_ 1', 'G4_ 1,E4_ 1,A3_ 1,G3_ 1', 'A3_ 1,E4_ 1,E4_ 1,A3_ 1', 'E4_ 1,G3_ 2,D4+G4! .5,D4+G4! .5'),
         band: [bars(times(1, Array(4).fill('r .5,E4u_ .5').join(',')), Array(4).fill('r .5,E4u_ .5').join(','), 'r .5,E4u_ .5,r .5,A3u_ .5,r .5,E4u_ .5,r .5,A3u_ .5', 'r .5,E4u_ .5,r .5,E4u_ .5,r .5,E4u_ .5,D4+G4! .5,D4+G4u! .5'), bars('A2! 1,G2! 2,E2! 1', 'C3! 1,A2! 2,E2! 1', 'D3! 1,C3! 1,A2! 1,D3! 1', 'C3! 1,E3! 2,G2 .5,G2 .5')] },
       // Second try: mother swims beside it, father pushes, off the beat; a look over the edge, where B and F sharp are; and all the way down
-      { name: 'second', bpm: 124, mark: 'f', one: bars('n:G4 .5,C5! .5,n:A4 .5,n:G4 .5,E5t3! .5,n:C5 .5,n:G4 .5,D5! .5', 'n:A4 .5,D5! .5,n:C5 .5,n:A4 .5,G5t2! .5,n:D5 .5,n:A4 .5,E5! .5', 'n:C5 .5,E5! .5,n:D5 .5,n:C5 .5,A5! .5,n:E5 .5,n:C5 .5,G5t2! .5', 'r 1,B5! 1,n:*B5 2', '>13-1 2,r 2', 'r 1,E4 1,D4 1,A3 1'),
+      { name: 'second', bpm: 124, mark: 'mf', one: bars('n:G4 .5,C5! .5,n:A4 .5,n:G4 .5,E5t3! .5,n:C5 .5,n:G4 .5,D5! .5', 'n:A4 .5,D5! .5,n:C5 .5,n:A4 .5,G5t2! .5,n:D5 .5,n:A4 .5,E5! .5', 'n:C5 .5,E5! .5,n:D5 .5,n:C5 .5,A5! .5,n:E5 .5,n:C5 .5,G5t2! .5', 'r 1,B5! 1,n:*B5 2', '>13-1 2,r 2', 'r 1,E4 1,D4 1,A3 1'),
         two: bars('G3 .5,C4! .5,A3 .5,G3 .5,E4! .5,C4 .5,G3 .5,D4! .5', 'A3 .5,D4! .5,C4 .5,A3 .5,G4! .5,D4 .5,A3 .5,E4! .5', 'C4 .5,E4! .5,D4 .5,C4 .5,A4! .5,E4 .5,C4 .5,G4! .5', 'r 1,F#4° .5,A4° .5,D4° .5,F#4° .5,A4° .5,B4° .5', 'r 1,>13-1 2,r 1', 'r 1,A3_ 1,A3_ 1,E3_ 1'),
         band: [bars('G3_ .5,G3+E4! .5,E4u_ .5,G3u_ .5,G3+E4! .5,E4u_ .5,G3_ .5,G3+D4! .5', 'A3_ .5,D4+A4! .5,E4u_ .5,A3u_ .5,C4+G4! .5,A3u_ .5,A3_ .5,A3+E4! .5', 'C4_ .5,C4+G4! .5,A3u_ .5,E4u_ .5,C4+E4! .5,E4u_ .5,C4_ .5,C4+G4! .5', Array(4).fill('D4_ .5,D4u_ .5').join(','), Array(4).fill('E3_ .5,E4u_ .5').join(','), 'A3_ .5,E4u_ .5,A3_ .5,E4u_ .5,A3_ .5,E4u_ .5,E3_ .5,E4u_ .5'),
-          bars('r .5,G2! 1.5,G2! 1.5,G2! .5', 'r .5,A2! 1.5,C3! 1.5,A2! .5', 'r .5,C3! 1.5,C3! 1.5,C3! .5', 'D3 4', 'r 2.5,>15-3 1,r .5', 'E2+A2! 4')] },
+          bars('r .5,G2 1.5,G2 1.5,G2 .5', 'r .5,A2 1.5,C3! 1.5,A2 .5', 'r .5,C3! 1.5,C3! 1.5,C3! .5', 'D3 4', 'r 2.5,>15-3 1,r .5', 'E2+A2! 4')] },
       // The pool. What is left of the tune: koto 1 has it upside down, as a reflection; koto 2 the first two calls, as bells under the water. In the sixth bar they meet on one E. The third call stays open
-      { name: 'pool', bpm: 124, mark: 'p', one: [bars('E5 1,C5^2@1 3', 'r 4', 'E5 1,A4t3 1,C5w 2', 'r 4', 'E5 1,G4 1,A4t3 1,C5t2 1', 'G4 1,A4 1,E4 2', 'r 1,E4 1,D5w 2', 'r 3.5,n:A3 .5'), bars('r 4', 'r 2,n:G4° 2', 'r 4', 'r 2,n:A4° 2', 'r 4', 'r 4', 'r 4', 'r 4')],
-        two: bars('A3_ 1,E4_ 1,F3_ 1,C4_ 1', 'r .5,E3° .5,A3° .5,G3° 2.5', 'A3_ 1,C4_ 1,F3_ 1,C4_ 1', 'r .5,E3° .5,C4° .5,A3° 2.5', 'C4_ 1,G3_ 1,A3_ 1,C4_ 1', 'D4_ 1,C4_ 1,E4_ 2', 'E3_ 2,G3_ 2', 'E3_ 4'),
+      { name: 'pool', bpm: 124, mark: 'mp', one: [bars('E5 1,C5^2@1 3', 'r 4', 'E5 1,A4t3 1,C5w 2', 'r 4', 'E5 1,G4 1,A4t3 1,C5t2 1', 'G4 1,A4 1,E4 2', 'r 1,E4 1,D5w 2', 'r 3.5,n:A3 .5'), bars('r 4', 'r 2,n:G4° 2', 'r 4', 'r 2,n:A4° 2', 'r 4', 'r 4', 'r 4', 'r 4')],
+        two: bars('A3_ .5,C4_ .5,E4_ .5,C4_ .5,F3_ .5,A3_ .5,C4_ .5,A3_ .5', 'r .5,E3° .5,A3° .5,G3° 2.5', 'A3_ .5,E4_ .5,C4_ .5,E4_ .5,F3_ .5,A3_ .5,C4_ .5,A3_ .5', 'r .5,E3° .5,C4° .5,A3° 2.5', 'C4_ .5,G3_ .5,E4_ .5,G3_ .5,F3_ .5,A3_ .5,C4_ .5,A3_ .5', 'D4_ 1,C4_ 1,E4 2', 'E3_ .5,G3_ .5,A3_ .5,D4_ .5,G3_ .5,D4_ .5,A3_ .5,D4_ .5', 'E3_ .5,A3_ .5,E4_ .5,A3_ .5,E3_ .5,A3_ .5,E4_ .5,A3_ .5'),
         band: [bars(times(6, 'r 1,E4h_ 1,r 1,E4h_ 1'), 'r 1,E4h_ 1,r 1,A3h_ 1', 'r 1,E4h_ 1,r 1,E4h_ 1'), bars('A2_ 2,F2_ 2', 'C3_ 2,G2_ 2', 'A2_ 2,F2_ 2', 'C3_ 2,A2_ 2', 'C3_ 2,F2_ 2', 'G2_ 2,A2_ 2', 'E2_ 4', 'E2_ 4')] },
       // Third try, from the lowest string: three notes at a time, then two, then one, and one more on each ledge: the bass koto climbs under it by step, E F G A B C D. The single strokes are the clapping; all clap. Then one bar more than anybody expects
       { name: 'third', bpm: 124, mark: 'pp', one: bars('E4 .5,n:D4 .5,n:A3 .5,G4 .5,n:E4 .5,n:A3 .5,A4 .5,n:D4 .5', 'G4 .5,n:E4 .5,n:D4 .5,A4 .5,n:G4 .5,n:D4 .5,C5t2 .5,n:E4 .5', 'A4+f:A3 .5,n:G4 .5,n:E4 .5,C5 .5,n:A4 .5,n:E4 .5,D5t2+f:D4 .5,n:G4 .5', 'C5 .5,n:G4 .5,D5+f:D4 .5,n:G4 .5,E5t3+f:E4 .5,n:G4 .5,D5+f:D4 .5,n:G4 .5', 'D5+f:D4 .5,n:A4 .5,E5+f:E4 .5,n:A4 .5,G5t2+f:G4 .5,n:A4 .5,E5+f:E4 .5,n:A4 .5',
         'E5t3!+n:E4 .5,f:C5_ .5,G5!+n:G4 .5,f:C5_ .5,A5!+n:A4 .5,f:E5_ .5,r 1', 'G5t2!+n:G4 .5,f:D5_ .5,A5!+n:A4 .5,f:D5_ .5,B5!+n:B4 .5,f:G5_ .5,r 1', 'G5t2!+n:G4 .5,f:D5_ .5,A5!+n:A4 .5,f:D5_ .5,B5!+n:B4 .5,f:G5_ .5,A5!+n:A4 .5,f:D5_ .5', 'B5!+n:B4 .5,f:G5_ .5,A5!+n:A4 .5,f:G5_ .5,B5!+n:B4 .5,f:G5_ .5,r 1', 'r 1,>1-13 1.5,r .5,B4 1'),
         two: bars('r 4', 'r 4', 'A3_ .5,G3_ .5,E3_ .5,C4_ .5,A3_ .5,E3_ .5,D4_ .5,G3_ .5', 'C4 .5,G3_ .5,D4 .5,G3_ .5,E4 .5,G3_ .5,D4 .5,G3_ .5', 'D4 .5,A3_ .5,E4 .5,A3_ .5,G4 .5,A3_ .5,E4 .5,A3_ .5',
-          'C4+G4! 1,C4+G4! 1,C4+E4! 1,G3 .25,A3 .25,C4 .25,D4 .25', 'D4+B4! 1,D4+F#4! 1,D4+B4! 1,D3 .25,A3 .25,D4 .25,F#4 .25', 'D4+B4! 1,D4+F#4! 1,D4+B4! 1,D4+F#4! 1', 'D4+B4! 1,D4+F#4! 1,D4+B4! 1,A3 .25,D4 .25,F#4 .25,A4 .25', '>1-13 1.5,r .5,F#4! .5,A4 .5,D4 1'),
+          'C4+G4! .5,E3 .25,G3 .25,C4+G4! .5,E3 .25,G3 .25,C4+E4! .5,E3 .25,G3 .25,G3 .25,A3 .25,C4 .25,D4 .25', 'D4+B4! .5,D3 .25,G3 .25,D4+F#4! .5,D3 .25,A3 .25,D4+B4! .5,D3 .25,G3 .25,D3 .25,A3 .25,D4 .25,F#4 .25', 'D4+B4! .5,D3 .25,G3 .25,D4+F#4! .5,D3 .25,A3 .25,D4+B4! .5,D3 .25,G3 .25,D4+F#4! .5,D3 .25,A3 .25', 'D4+B4! .5,D3 .25,G3 .25,D4+F#4! .5,D3 .25,A3 .25,D4+B4! .5,D3 .25,G3 .25,A3 .25,D4 .25,F#4 .25,A4 .25', '>1-13 1.5,r .5,F#4! .5,A4 .5,D4 1'),
         band: [bars('r 1,E4h_ 1,r 1,A3h_ 1', 'r .5,E4u_ .5,r .5,E4u_ .5,r .5,A3u_ .5,r .5,E4u_ .5', 'A3_ .5,E4u_ .5,A3_ .5,E4u_ .5,A3_ .5,E4u_ .5,D4_ .5,E4u_ .5', 'G3+E4x .5,E4u_ .5,D4+G4x .5,E4u_ .5,A3+E4x .5,E4u_ .5,D4+G4x .5,E4u_ .5', 'D4+A4x .5,A3u .5,A3+E4x .5,A3u .5,D4+G4x .5,A3u .5,A3+E4x .5,A3u .5',
           'C4+E4x! .5,E4u .5,C4+E4x! .5,E4u .5,C4+E4x! .5,E4u .5,r 1', 'D4+G4x! .5,D4u .5,D4+A4x! .5,D4u .5,D4+G4x! .5,D4u .5,r .5,D4h .5', 'D4+G4x! .5,D4u .5,D4+A4x! .5,D4u .5,D4+G4x! .5,D4u .5,D4+A4x! .5,D4u .5', 'D4+G4x! .5,D4u .5,D4+A4x! .5,D4u .5,D4+G4x! .5,D4u .5,r 1', `${Array(6).fill('D4 .25,D4u .25').join(',')},D4! .5,A3! .5`),
           bars('E2_ 4', 'E2_ 4', 'F2_ 4', 'G2 4', '*A2 2,*B2 2', clap('C3x!'), clap('D3x!'), clap('D3x!', 4), clap('D3x!'), '*D2 3,F#3! 1')] },
@@ -55,7 +71,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, times, rest
       // The streamers in the wind: koto 2 has the quick tune and rises, koto 1 has it upside down and sinks, until both are on the same B; then the other way round
       { name: 'wind', bpm: 124, mark: 'f', one: bars('G5t2 .5,n:A5 .5,r .5,n:B5 .5,E5t3 .5,n:G5 .5,r .5,n:B5 .5', 'D5 .5,n:E5 .5,n:G5 .5,D5t2 .5,n:E5 .5,B4t3 1,n:B4 .5', up('A4 .5,n:G4 .5,r .5,n:E4 .5,C5 .5,n:A4 .5,r .5,n:E4 .5', 7), 'A5 .5,n:G5 .5,n:D5 .5,E5t3 .5,n:D5 .5,G5t2 1.5'),
         two: bars('E4! .5,D4 .5,r .5,B3 .5,G4! .5,E4 .5,r .5,B3 .5', 'A4! .5,G4 .5,E4 .5,A4! .5,G4 .5,B4! 1,B4 .5', 'G4 .5,A4 .5,r .5,B4 .5,E4 .5,G4 .5,r .5,B4 .5', 'D4 .5,E4 .5,A4 .5,G4 .5,A4 .5,E4 .5,B3! 1'),
-        band: [bars('G3 .5,D4u_ .5,D4+G4! .5,G3u_ .5,E4 .5,E4u_ .5,D4+G4! .5,G3u_ .5', 'D4! .5,E4u_ .5,E4 .5,D4! .5,E4u_ .5,D4+G4! .5,G3 .5,G3u_ .5', 'G3 .5,D4u_ .5,D4+G4! .5,G3u_ .5,E4 .5,E4u_ .5,D4+G4! .5,G3u_ .5', 'D4! .5,E4u_ .5,D4 .5,E4! .5,D4u_ .5,G3! .5,G3 .5,D4u .5'), bars('G2! 2,E2! 2', 'D3! 1.5,D3 1,G2! 1.5', 'G2! 2,E2! 2', 'D3! 1.5,C3 1,G2! .5,B2! 1')] },
+        band: [bars('E4! .5,D4 .5,G3u_ .5,B3 .5,G4! .5,E4 .5,G3u_ .5,B3 .5', 'A4! .5,G4 .5,E4 .5,A4! .5,G4 .5,B4! 1,B3u_ .5', 'G3 .5,D4u_ .5,D4+G4! .5,G3u_ .5,E4 .5,E4u_ .5,D4+G4! .5,G3u_ .5', 'D4! .5,E4u_ .5,D4 .5,E4! .5,D4u_ .5,G3! .5,G3 .5,D4u .5'), bars('G2! 2,E2! 2', 'D3! 1.5,D3 1,G2! 1.5', 'G2! 2,E2! 2', 'D3! 1.5,C3 1,G2! .5,B2! 1')] },
       // Mother and father sing the tune in the middle, the child flies round it and takes the last line; the run, the high D that waits; and the feast is clapped to its end: three, three, three, one. The three are the three calls of the beginning
       { name: 'fly', bpm: 124, one: bars('B5_ .5,n:A5_ .5,G5_ .5,n:E5_ .5,D5_ .5,n:E5_ .5,G5_ .5,n:A5_ .5', 'B5_ .5,n:A5_ .5,G5_ .5,n:E5_ .5,D5_ .5,n:E5_ .5,G5_ .5,n:A5_ .5', 'A5+n:A4 1,G5t2+n:G4 1,D5t2+n:D4 1,E5 .5,n:D5 .5', 'G5w+n:G4 1,G4 .5,n:A4 .5,B4 .5,n:D5 .5,G5 .5,n:B5 .5', 'A4/D5/D6! 1,n:*D6 3', 'B4 .5,n:E5 .5,D5! .5,r .5,B4 .5,n:G5 .5,E5! .5,r .5', 'B4 .5,n:A5 .5,G5! .5,r .5,D4/G4/B4/G5! 2', 'r 4'),
         two: bars('E4! 1,D4! 2,B3! 1', 'G4! 1,E4! 2,B3! 1', 'C4! .5,E4 .5,C4 .5,E4 .5,D3! .5,A3 .5,A3 .5,F#4 .5', 'G3! .5,D4 .5,E3 .5,E4 .5,G3 .5,D4 .5,C4 .5,E4 .5', 'D3! .5,A3 .5,F#4 .5,A4 .5,F#4_ .5,A3_ .5,D4_ 1', 'G3+B3! .5,G3+E4! .5,G3+D4! .5,r .5,G3+B3! .5,B3+G4! .5,G3+E4! .5,r .5', 'G3+B3! .5,D4+A4! .5,D4+G4! .5,r .5,D3+G3! .5,D4 .5,G4 .5,B4 .5', 'G4° 4'),
@@ -63,5 +79,5 @@ export default function ({ piece, bend, strings, sangen, bass, bars, times, rest
           bars('E3! 1,D3! 2,B2! 1', 'G3! 1,E3! 2,B2! 1', 'C3! 2,D3! 1,A2 .5,D3 .5', 'G2! 1,E2 2,C3 1', 'D2! 4', 'G2x! .5,G2x! .5,G2x! .5,r .5,G2x! .5,G2x! .5,G2x! .5,r .5', 'G2x! .5,D3x! .5,G2x! .5,r .5,G2+D3! 2', 'r 4')] },
     ],
   }), { flags: [[0, 112], [16, 119]], nobore: [[0, 120]], first: [[0, 120], [12, 122], [16, 119]], again: [[0, 118]], second: [[0, 119], [12, 124], [16, 121], [24, 108]], pool: [[0, 105], [16, 103], [32, 104]], third: [[0, 105], [24, 122], [32, 124], [40, 121]], over: [[0, 120]], wind: [[0, 121]], fly: [[0, 120], [8, 114], [12, 108], [16, 100], [20, 92], [28, 82], [32, 74]] },
-    [['flags', 0], ['second', 16], ['third', 0], ['third', 20, 'mf'], ['fly', 16, 'mf'], ['fly', 20, 'f']]);
+    [['flags', 0], ['second', 0], ['second', 12, 'f'], ['second', 16, 'mf'], ['third', 0], ['third', 20, 'mf'], ['fly', 16, 'mf'], ['fly', 20, 'f']]);
 }

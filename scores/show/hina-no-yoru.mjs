@@ -23,6 +23,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
   const hop = (s, on = '') => `s${s} 1,s${s + 3} .5,n:s${s + 2} .5,r .5,s${s + 4}${on} .5,r 1`, bow = (s, on = '') => `s${s + 3} 1,s${s + 3}${on} 1,r .5,n:s${s + 2} .5,s${s + 1} 1`;      // on: what the left hand does on the landing, and on the second step
   // the same with small quick steps before the hop, and one step struck again, upwards
   const HOP = (s, on = '') => `s${s} .5,f:s${s + 1}_ .25,f:s${s + 2}_ .25,s${s + 3} .5,n:s${s + 2} .5,r .5,s${s + 4}${on} .5,r 1`, BOW = (s, on = '') => `s${s + 3} 1,s${s + 3}${on} .5,f:s${s + 3}- .5,r .5,n:s${s + 2} .5,s${s + 1} 1`, RUN = 'E4 .5,f:F#4_ .25,f:G4_ .25,B4 .5,n:G4 .5,r 2';
+  const DOWN = (...steps) => steps.map(s => `s${s} .25,f:s${s + 1}_ .25,f:s${s + 2}_ .5,s${s + 3} .5,n:s${s + 2} .5`).join(',');      // the hop without its landing: no time for that, and the feet trip
   const CLOCK = 'E5 1,B4p 1,E5 1,B4p 1', PON = 'B3^2~@.2';      // koto 2 is the clock, and the shoulder drum, whose tone slides up after the stroke
   return bend(piece({
     id: 'hina-no-yoru', title: 'Hina no yoru', scene: 'dolls', even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 7.9],
@@ -38,7 +39,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
           bars('r 2.5,C5x! .5,r 1', 'r 3,E4x .5,E4xu .5', 'r 3,E4x .5,E4xu .5', 'B4x 1,B4x 1,B4x! 1,r 1', 'r 1,A4x_ 1,r 1,A4x .5,A4xu .5', 'r 1,G4x_ 1,B4x! 1,r 1', 'r 1,G4x_ 1,r 1,E4x .5,E4xu .5', 'r 1,A4x_ 1,B4x! 1,r 1'),
           bars('r 4', 'r 2.5,C2x! .5,r 1', 'r 3,E2x 1', 'E2x 1,r 1,E2x! 1,r 1', 'D2x 1,r 3', 'G2x 1,r 3', 'C2x 1,r 1,C2x! 1,r 1', 'A2x 1,r 1,B2x_ 1,r 1')] },
       { name: 'fans', bpm: 104, mark: 'mp',
-        one: [bars('C4/E4/G4/G5 2,F#5 .5,n:G5 .5,C5t2 1', 'B4w 4', 'F#5w 2,E5 .5,n:F#5 .5,B4t1 1', 'G4w 2,>1-12 1.5,r .5', 'E5w 2,C5 .5,n:E5 .5,G4t2 1', 'F#4w 4', 'C5w 2,B4 .5,n:C5 .5,F#5t1 1', 'E5w 4'),
+        one: [bars('C4/E4/G4/G5 2,F#5 .5,n:G5 .5,C5t2 1', 'B4w 4', 'F#5w 2,E5 .5,n:F#5 .5,B4t1 1', 'G4w 2,>1-12 1.5,r .5', 'C4/G4/E5w 2,C5 .5,n:E5 .5,G4t2 1', 'F#4w 4', 'C4/E4/C5w 2,B4 .5,n:C5 .5,F#5t1 1', 'E5w 4'),
           'r 1,n:E4_ .5,f:G4_ .5,r 2|r 1,n:G4_ .5,f:E4_ .5,r .5,f:G4_ .5,r 1|r 1,n:B4_ .5,f:F#4_ .5,r 2|r 4|r 1,n:G4_ .5,f:C4_ .5,r 2|r 2.5,n:B3_ .5,f:E4_ .5,f:B3_ .5|r 1,n:E4_ .5,f:C4_ .5,r 2|r 1,n:B4_ .5,f:G4_ .5,r 2'],
         two: bars('C4! 1,E4_ .5,G4_ .5,r 1,E4_ 1', 'B3! 1,D4_ 1,>1-13 1.5,r .5', 'A3! 1,D4_ .5,F#4_ .5,r 1,D4_ 1', 'G3! 1,D4 .5,B3 .5,r .5,G4 .5,r 1', 'E3! 1,C4_ .5,E4_ .5,r 1,E4_ 1', 'D3! 1,D4_ 1,>1-13 1.5,r .5', 'A3! 1,E4_ .5,C4_ .5,B3! 1,D4_ 1', 'E3! 1,B3_ 1,E4_ 1,B3_ 1'),
         band: [bars('r 4', 'r 2,D5^_ 2', '/A5_> 3,r 1', 'r 1,B5^w_ 3', '/C6_> 3,r 1', 'r 1,A5^_ 3', '-A5_> 2,/B5_ 2', '-B5w_> 4'),
@@ -56,13 +57,13 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
         two: bars('E4! 1,B4 .5,G4 .5,r .5,D5 .5,r 1', 'B4! 1,B4 1,r .5,G4 .5,F#4 1', 'C4! 1,G4 .5,E4 .5,r 1,G4 1', 'D4! 1,B4! .5,G4 .5,r .5,D5! .5,r 1', 'A3! 1,F#4 .5,D4 .5,r 1,D4 1', 'B4! 1,B4! 1,r .5,G4! .5,D4 1', 'E3! 1,G4 .5,E4 .5,r 1,E4 1', 'D4! 1,F#4! .5,A3 .5,r .5,D5! .5,r 1', 'A3! 1,E4 .5,C4 .5,B3! 1,D4 1', 'G4! 1,G4! 1,r .5,F#4! .5,E4 1'),
         band: [bars('E5! 1,-B5 .5,-G5 .5,r .5,D6 .5,r 1', 'B5 1,-B5 1,r .5,G5 .5,-F#5 1', 'G5 2,-F#5 .5,-G5 .5,/D6 1', '-B5w 3,r 1', 'F#5 2,-E5 .5,-F#5 .5,-B5 1', '-G5w 3,r 1', 'E5 2,-C5 .5,-E5 .5,-G5 1', '-F#5w 3,r 1', 'A5 2,-B5 2', '-B5w 2.5,r 1.5'),
           bars('E4x! 1,r 1,E4x! 1,E4x! .5,E4xu! .5', 'r 1,D4x! 1,D4x! 1,D4x! .5,D4xu! .5', 'E4x! 1,E4x! .5,E4xu! .5,r 1,G4x! 1', 'D4x! 1,r 1,D4x! 1,D4x! .5,D4xu! .5', 'D4x! 1,D4x! .5,D4xu! .5,r 1,D4x! 1', 'D4x! 1,r 1,D4x! 1,D4x! .5,D4xu! .5', 'E4x! 1,E4x! .5,E4xu! .5,r 1,E4x! 1', 'D4x! 1,r 1,D4x! 1,D4x! .5,D4xu! .5', 'E4x! 1,E4x! .5,E4xu! .5,r 1,D4x! 1', 'E4x! 1,r 1,E4x! 1,E4x! .5,E4xu! .5'),
-          bars('E2!+E3 2,E2x! 2', 'D2x! 2,D2x! 2', 'C2! 4', 'B2x_ 2,B2x_ 2', 'A2! 4', 'G2x! 2,G2x 2', 'E2! 4', 'D2x! 2,D2x 2', 'A2 2,B2_ 2', 'E2x! 2,E2! 2')] },
-      { name: 'first light', bpm: 104, mark: 'mf', one: bars('E5 1,B5 .5,n:G5 .5,C5 1,G5 .5,n:F#5 .5', 'B4 1,F#5 .5,n:E5 .5,G4 1,E5 .5,n:C5 .5', 'F#4 1,C5 .5,n:B4 .5,E4 1,B4 .5,n:G4 .5'),
-        two: 'E3! .5,B3_ .5,E4_ .5,B3_ .5,C4! .5,G4_ .5,E4_ .5,B3_ .5|B3! .5,F#4_ .5,D4_ .5,B3_ .5,G3! .5,G4_ .5,E4_ .5,G4_ .5|D3! .5,A3_ .5,C4_ .5,D4_ .5,E3! .5,G3_ .5,B3_ .5,E4_ .5',
-        band: [bars("B5_. .25,B5_. .25,E6' .5,/B5> 1,r 2", 'r 4', "r 2,B5_. .25,B5_. .25,E6_ .5,/B5_> 1"), bars('E4x .5,E4xu_ .5,E4x_ .5,E4xu_ .5,E4x .5,E4xu_ .5,E4x_ .5,B3x_ .5', 'B3x .5,B3xu_ .5,B3x_ .5,B3xu_ .5,E4x .5,E4xu_ .5,E4x_ .5,E4xu_ .5', 'D4x .5,A3x_ .5,E4x_ .5,D4x_ .5,E4x .5,E4xu_ .5,E4x_ .5,E4xu_ .5'), bars('E2x 2,C3x 2', 'B2x_ 2,G2x 2', 'F#2x 2,E2x 2')] },
+          bars('E2!+E3 2,E2x! 2', 'D2x! 2,D2x! 2', 'C2! 4', 'B2x_ 2,B2x_ 2', 'A2! 4', 'G2x! 2,G2x 2', 'E2! 4', 'D2! 2,D2x! 2', 'A2! 2,B2_ 2', 'E2x! 2,E2! 2')] },
+      { name: 'first light', bpm: 104, mark: 'mf', one: bars(DOWN(9, 8), DOWN(7, 6), DOWN(5, 4)),
+        two: 'E3! .5,B3_ .5,E4_ .5,B3_ .5,C4! .5,B3_ .5,E4_ .5,B3_ .5|B3! .5,G4_ .5,D4_ .5,B3_ .5,G3! .5,G4_ .5,E4_ .5,G4_ .5|D3! .5,D4_ .5,C4_ .5,D4_ .5,E3! .5,G3_ .5,B3_ .5,E4_ .5',
+        band: [bars('B5_. .25,B5_. .25,E6_ .5,/B5_ 1,r 2', 'r 4', "r 2,B5_. .25,B5_. .25,E6_ .5,/B5_> 1"), bars('E4x .5,E4xu_ .5,E4x_ .5,E4xu_ .5,E4x .5,B3x_ .5,E4x_ .5,B3x_ .5', 'B3x .5,B3xu_ .5,B3x_ .5,B3xu_ .5,E4x .5,E4xu_ .5,E4x_ .5,E4xu_ .5', 'D4x .5,D4xu_ .5,E4x_ .5,D4x_ .5,E4x .5,E4xu_ .5,E4x_ .5,E4xu_ .5'), bars('E2x 2,C3x 2', 'B2x_ 2,G2x 2', 'F#2x 2,E2x 2')] },
       { name: 'places', bpm: 104, mark: 'mf', one: ['C4 1,G4 .5,n:F#4 .5,B4 2|G4 1,G4 1,F#4 1,E4 1|G4v1 2,F#4w 2|E3/B3/E4 4|r 4', 'r 4|r 4|r 4|r 4|n:E4° 4'],
         two: bars('C4 1,G4 .5,F#4 .5,B4 2', 'G4 1,G4 1,F#4 1,E4 1', 'E3+B3 1,E4_ 1,B3! 1,D4_ 1', 'E3+B3! 1,E5 1,B4p 1,E5 1', 'r 4'),
-        band: [bars('C5_ 1,G5_ .5,-F#5_ .5,B5_ 2', 'G5_ 1,G5_ 1,F#5_ 1,E5_ 1', 'G5_ 2,-F#5_ 2', 'B5w> 2,-E5_> 2', 'r 4'), bars('C4 1,G4 .5,F#4 .5,B4 2', 'G4 1,G4 1,F#4 1,E4 1', 'E4 2,B3 2', 'E3+B3 4', 'r 4'), bars('C2+C3 1,G3 .5,F#3 .5,B3 2', 'G3 1,G3 1,F#3 1,E3 1', 'E2 2,B2_ 2', 'E2+B2_ 4', 'r 4')] },
+        band: [bars('C5_ 1,G5_ .5,-F#5_ .5,B5_ 2', 'G5_ 1,G5_ 1,F#5_ 1,E5_ 1', 'G5_ 2,-F#5_ 2', 'B5w 2,-E5> 2', 'r 4'), bars('C4 1,G4 .5,F#4 .5,B4 2', 'G4 1,G4 1,F#4 1,E4 1', 'E4 2,B3 2', 'E3+B3 4', 'r 4'), bars('C2+C3 1,G3 .5,F#3 .5,B3 2', 'G3 1,G3 1,F#3 1,E3 1', 'E2 2,B2_ 2', 'E2+B2_ 4', 'r 4')] },
     ],
   }), { lamps: [[0, 96]], 'first steps': [[0, 96], [8, 97]], company: [[0, 97], [32, 101]], fans: [[0, 101], [8, 98], [32, 97]], corridor: [[0, 97], [4, 96], [16, 96]], tiptoe: [[0, 96]], up: [[0, 97], [8, 103]], top: [[0, 103], [8, 104], [36, 104], [40, 103]], 'first light': [[0, 104], [8, 104], [12, 100]], places: [[0, 98], [4, 93], [8, 84], [12, 70], [16, 64], [20, 64]] },
   [['company', 0], ['company', 16, 'mf'], ['company', 31, 'mf'], ['fans', 28], ['corridor', 0, 'p'], ['corridor', 15, 'p'], ['up', 0], ['top', 0], ['top', 16, 'f'], ['top', 38, 'f'], ['first light', 4]]);

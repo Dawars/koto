@@ -24,11 +24,11 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
       { name: 'edge', bpm: 124, mark: 'mp',      // from B up: a third, a fourth, a step more (pressed), and with the next bar line the fifth
         one: ['D4 .5,n:A4w 1.5,E4 .5,n:B4w 1.5|r 1,D5t2 .5,n:B4 .5,A4+n:E4 1,A4+n:E4 1|n:E4 .5,B4w 1.5,n:B4 .5,D5w 1.5|n:B4 .5,E5w 1.5,n:B4 .5,E5^1@.5 1.5'],
         two: ['D3_ 1,A3_ 1,A3_ 1,E4_ 1|r 2,A3/E4 1,A3/E4 1|*D4+A4 4|*A4+D5 4', 'r 4|r 4|E4_ 1,D3_ 1,D3_ 1,A3_ 1|E4 .5,A3_ .5,D3 .5,A3_ .5,D3 .5,A3 .5,A3 .5,r .5'],
-        band: ['r 4|r 2,A4_ 2|-B4_< 2,-D5_< 2|-E5< 3,/F5< 1', rests(4, 4), 'D2 2,A2_ 2|D2_ 2,A2x .5,r .5,A2x .5,r .5|*D2 4|*A2 4'] },
-      { name: 'sun', bpm: 124, mark: 'f',      // the F# at last, then once more with the G under it: now the ground can be seen. Tumble, claps and close in long notes; the light runs up over the strings
-        one: [`D3/A3/E4/B4/F#5! 1,n:*F#5 3|D4/A4/F#5w! 2,E5t2 1,D5 1|B4w 2,${A}|F#5+n:B4+f:D4 1,B4+n:B3+f:D4 1,E5t2+n:E4+f:A3 1,A4+n:A3+f:E4 1|${D},>1-10 2`],
+        band: ['r 4|r 2,A4_ 2|-B4_< 2,-D5_< 2|-E5_< 3,/F5_< 1', rests(4, 4), 'D2 2,A2_ 2|D2_ 2,A2x .5,r .5,A2x .5,r .5|*D2 4|*A2 4'] },
+      { name: 'sun', bpm: 124, mark: 'ff',      // the F# at last, then once more with the G under it: now the ground can be seen. Tumble, claps and close in long notes; the light runs up over the strings
+        one: [`D3/A3/E4/B4/F#5w! 2,n:*F#5 2|D4/A4/F#5w! 2,E5t2 1,D5 1|B4w 2,${A}|F#5+n:B4+f:D4 1,B4+n:B3+f:D4 1,E5t2+n:E4+f:A3 1,A4+n:A3+f:E4 1|${D},>1-10 2`],
         two: `D3/A3/D4/D5! 1,${q('A3', 'D4', 'E4', 'A4', 'D4', 'A4', 'E4', 'A4', 'A3', 'D4', 'E4', 'A4')}|A3/D4/B4! .5,${q('D4', 'A4', 'D4', 'A4', 'B4', 'A4', 'E4', 'D4', 'A3', 'D4', 'F#4', 'D4', 'A3', 'D4')}|${q('D4', 'F#4', 'D4', 'A3', 'D4', 'F#4', 'A3', 'D4')},${ROLL_A}|${q('D4', 'F#4', 'D4', 'A3', 'D4', 'F#4', 'D4', 'A3', 'A3', 'D4', 'E4', 'D4', 'A3', 'D4', 'E4', 'D4')}|${ROLL_D},r 2`,
-        band: ['F#5! 2,-A5 2|-B5 1,-D6w 3|-D6 2,r 2|B5 2,-A5 2|r 4', 'r 4|r 4|r 4|r 4|r 3,A3_ .5,A3u_ .5', `D2! .5,A2! .5,E3 .5,B3 .5,F#4 2|G2! .5,D3! .5,A3 .5,E4 .5,B4 2|B2 2,${STOP_A}|B2 2,E3 1,A2 1|${STOP_D},D2_ 2`] },
+        band: ['F#5! 2,-A5! 2|-B5! 1,-D6w! 3|-D6 2,r 2|B5 2,-A5 2|r 4', 'r 4|r 4|r 4|r 4|r 3,A3_ .5,A3u_ .5', `D2! .5,A2! .5,E3! .5,B3! .5,F#4! 2|G2! .5,D3! .5,A3! .5,E4! .5,B4! 2|B2! 2,${STOP_A}|B2 2,E3 1,A2 1|${STOP_D},D2_ 2`] },
       { name: 'town', bpm: 124, mark: 'mf', one: [bars(THROW, SUN, THROW, HOME, LIFT, HALF, THROW, HOME)], two: bars(BACK, UNDER, BACK, HOMEWARD, WITH, WITH2, BACK2, HOMEWARD),
         band: [`r 4|r 4|D6_ 2,-A5_ 2|-B5_ 2,r 2|A5 2,-B5 2|-D6 2,r 2|r 4|r 2,D6'. 1,D6'. 1`, bars('G3_ 1,D4h 1,A3_ 1,D4h 1', `B3_ 1,D4h 1,${DRY_A}`, 'G3 1,D4h_ .5,G3u_ .5,A3 1,D4h_ .5,A3u_ .5', `B3 1,A3 1,${DRY_D}`, walk('D3', 'G3', 'A3'), `A3 .5,D4h_ .5,A3u_ .5,D4h_ .5,${DRY_A}`, walk('G3', 'A3'), `B3 .5,D4h_ .5,A3 .5,A3u_ .5,${DRY_D}`),
           `G2 2,A2 2|B2 2,${STOP_A}|G2 2,A2 2|B2 1,A2 1,${STOP_D}|D2 2,G2 2|F#2 2,${STOP_A}|G2 2,A2 2|B2 1,E2 .5,A2 .5,${STOP_D}`] },
@@ -60,5 +60,5 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
         band: ['A5 2,-B5 2|-D6 2,r 2|D5 2,-E5 2|-F#5 1,-B5 1,-A5 2|r 2,A5_ 2|A5! 4|-D5w> 3.5,r .5', bars(walk('D3!', 'G3!', 'A3'), `A3! .5,D4h .5,A3u .5,D4h .5,${DRY_A}`, 'G3! .5,D4h .5,D4h .5,G3u .5,A3! .5,E4h .5,E4h .5,A3u .5', 'B3! 1,B3u 1,A3! 1,A3u 1', `${DRY_D},D3 1,A3 1`, 'D3+A3! 4', _), `D2! 2,G2! 2|F#2! 2,${STOP_A}|G2! 2,A2! 2|B2! 2,E2! 1,A2! 1|${STOP_D},*A2 2|D2!+A2! 4|r 4`] },
     ],
   }), { night: [[0, 60], [12, 64]], edge: [[0, 64], [16, 84]], sun: [[0, 85], [20, 96]], town: [[0, 96], [32, 108]], game: [[0, 108], [32, 117]], kites: [[0, 117], [12, 114], [32, 117]], missed: [[0, 117], [8, 118]], 'once more': [[0, 118], [24, 124]], all: [[0, 124], [16, 122]], bow: [[0, 121], [4, 117], [8, 109], [12, 99], [16, 88], [20, 77], [24, 69], [28, 66]] },
-  [['edge', 0], ['edge', 14, 'mf'], ['sun', 12], ['game', 28], ['once more', 8]]);
+  [['edge', 0], ['edge', 15.2, 'mf'], ['sun', 12], ['game', 28], ['once more', 8]]);
 }

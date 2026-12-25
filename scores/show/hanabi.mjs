@@ -1,7 +1,7 @@
 // Hanabi, fireworks over the river. Task: every phrase shoots up, waits, and bursts; the crowd answers with two short calls and a long falling one.
 // The shell overshoots a little, sinks back and hangs there in the dark (G C B flat). A moment of nothing. Then it bursts half a tone brighter, on B, just before the beat; the boom comes a beat after the light: that is the hook. The second shell does the same a third higher (C sharp, D), the third higher still (F sharp, G): each time minor in the dark and major when it bursts. The last one of all bursts an octave above the first.
 // Its way up is two strings on and one back. The sparks come down the other way round, two back and one on, and the second tune is made of the same chain, only slower.
-// Two calls: Tama-ya (high high low) is always the shakuhachi, Kagi-ya (low high low) always the shamisen, where the drum has doko DON.
+// Two calls: Tama-ya (high high low) is always the shakuhachi, Kagi-ya (low high low) always the shamisen, mostly where the drum has doko DON.
 // Swung 4/4: a bar is 6, a beat 1.5, a pair of quavers 1 and .5. The drum of the summer dance goes through under everything: DON, doko DON.
 export const hook = ['shells', 0, 6];
 export const about = {
@@ -33,7 +33,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
     sections: [
       { name: 'dusk', bpm: 168, mark: 'p',
         one: ['>1-6 3,r 2.5,B4 .5|r 1.5,D5_ 1,f:D5_ .5,B4_ 3|r 6|r 1.5,B4+n:G4 1,f:D5 .5,B4w+n:G4 3', 'r 6|r 6|r 4.5,n:D4_ 1.5|r 6'],
-        two: 'G3_ 3,D4_ 3|G3_ 3,D4_ 3|>1-9 3,r 2.5,B3!+B4! .5|*D5+G5 4.5,r 1.5',
+        two: 'G3_ 3,D4_ 3|G3_ 3,D4_ 1.5,D4_ 1.5|>1-9 3,r 2.5,B3!+B4! .5|*D5+G5 4.5,r 1.5',
         band: ['r 3,A#4_< 2.5,r .5|r 1.5,D5_ 1,-D5_ .5,/B4_w 3|r 3,A#4_< 2.5,r .5|r 6',
           `r 6|r 6|G3_ 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5|G3_ 1.5,B3 1,D4 .5,B3 3`,
           bars(far('G2', 'D3'), 'G2x_ 1.5,D3x_ 1.5,G2+D3_ 3', far('G2', 'D3'), 'r 1.5,G2+D3 3,G2x_ 1.5')] },
@@ -48,7 +48,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
         one: ['G5+n:G4 1.5,D5 1,F5w+n:A#4 3.5|F5+n:F4 1.5,C5 1,D5w+n:F4 2,C5 1,f:D5 .5|D5t3 1,f:A#4 .5,C5 1,f:G4 .5,A#4t2 1.5,F4 1.5|G4w+n:G3 4.5,D5 1,f:F5 .5|G5+n:G4 1.5,D5 1,F5w+n:A#4 3.5|C5 1,f:F5 .5,D5 1,f:G5 .5,F5 1,A#5+n:A#4 2|r 1.5,G5+n:G4 1,f:F5 .5,D5w 1.5,C5t2 1,f:D5 .5|B4 1.5,G4w+n:G3 4.5',
           'r 4.5,n:G4_ 1,f:D4_ .5|r 6|r 6|r 1.5,n:D4_ 1.5,r 3|r 4.5,n:G4_ 1,f:D4_ .5|r 6|r 6|r 3,n:D4_ 1,f:G4_ .5,n:B4_ 1.5'],
         two: 'G3 1.5,A#3 1,D4_ .5,G4 1.5,D4_ 1,A#3_ .5|F3 1.5,C4 1,F4_ .5,C4 1.5,F4_ 1,D4_ .5|G3 1.5,G4 1,D4_ .5,G3 1.5,D4_ 1,C4_ .5|G3 1.5,D4 1.5,>2-9 3|G3 1.5,A#3 1,D4_ .5,G4 1.5,D4_ 1,A#3_ .5|F3 1.5,F4 1,D4_ .5,C4 1.5,A#3_ 1.5|G3 1.5,A#3 1,D4_ .5,D4 1.5,G4_ 1,D4_ .5|G3 1.5,D4 1.5,>10-2 3',
-        band: ['G4^w 5.5,r .5|A4w 5.5,r .5|A#4w 6|-D5w 4.5,r 1.5|r 6|r 4,A#5< 2|-A#5> 1.5,-G5 1,-F5 .5,-D5w 3|/B4w 4.5,r 1.5',
+        band: ['G4^w 5.5,r .5|A4w 5.5,r .5|A#4w 6|-D5w 4.5,r 1.5|r 6|r 4,A#5_< 2|-A#5_ 1.5,-G5_ 1,-F5_ .5,-D5_w 3|/B4w 4.5,r 1.5',
           'D#3 1.5,A#3h_ 1.5,G3 1,G3u_ .5,A#3_ 1.5|F3 1.5,C4h_ 1.5,F3 1,F3u_ .5,C4_ 1.5|G3 1.5,C4_ 1.5,A#3 1.5,F3_ 1.5|G3 1.5,D4h_ 1.5,G3 1,G3u_ .5,D4_ 1.5|D#3 1.5,A#3h_ 1.5,G3 1,G3u_ .5,A#3_ 1.5|F3 1.5,A#3 1.5,C4 1.5,D4 1.5|D#3 1.5,A#3_ 1.5,D3 1,D3u_ .5,G3_ 1.5|G3 1.5,D4h_ 1.5,B3 1,B3u_ .5,G3_ 1.5',
           'D#2_ 3,A#2p! 3|F2_ 3,C3p! 3|G2_ 3,A#2p! 1.5,F2p! 1.5|G2_ 3,D3p! 3|D#2_ 3,A#2p! 3|F2_ 1.5,A#2_ 1.5,C3_ 1.5,D3_ 1.5|D#2_ 3,D2_ 3|G2_ 3,D3p! 3'] },
       { name: 'makers', bpm: 168, mark: 'mf',
@@ -63,7 +63,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
           'r 3.5,f:*D5+G5 2.5|r 3.5,f:*F5+A#5 2.5|r 6|r 1.5,n:D4_ 1.5,r 3|r 3.5,f:*D5+G5 2.5|r 6|r 6|r 6'],
         two: 'G3! 1.5,A#3 1.5,G4! 1,D4! .5,F4! 1.5|F3! 1.5,C4 1.5,F4! 1,C4! .5,D4! 1.5|D4! 1,A#3 .5,C4! 1,G3 .5,A#3! 1.5,F3 1.5|G3! 1.5,D4 1.5,B3! 1,D4! .5,B3! 1.5|G3! 1.5,A#3 1.5,G4! 1,D4! .5,F4! 1.5|F3! 1,C4 .5,A#3 1,D4 .5,C4 1,F4 .5,D4 1.5|G3! 1.5,G4 1.5,F3 1,C4 .5,F4 1.5|G3/D4/G4/B4! 1.5,G4 1.5,D4 1.5,G3 1.5',
         band: ['G5 1.5,-D5 1,-F5w 3,r .5|F5 1.5,-C5 1,-D5w 3,r .5|r 6|r 1.5,D5 1,-D5 .5,/B4w 2.5,r .5|G5 1.5,-D5 1,-F5w 3,r .5|r 4,A#5< 2|-A#5 3,-C6 3|-D6w 4.5,r 1.5',
-          bars('D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,G3! 1,G3u_ .5,A#3 1,A#3u_ .5', 'F3! 1,F3u_ .5,C4 1,F3u_ .5,F3! 1,F3u_ .5,A#3 1,A#3u_ .5', 'G3! 1,G3u_ .5,C4 1,C4u_ .5,A#3! 1,A#3u_ .5,F3 1,F3u_ .5', run('G3', 'D4'), 'D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,G3! 1,G3u_ .5,A#3 1,A#3u_ .5', 'F3! 1,F3u_ .5,A#3 1,A#3u_ .5,C4! 1,D4_ .5,D4 1,D4u_ .5', 'D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,F3! 1,F3u_ .5,C4 1,C4u_ .5', 'G3+D4! 1.5,G3u_ 1.5,D4 1,D4u_ .5,G3 1.5'),
+          bars('D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,G3! 1,G3u_ .5,A#3 1,A#3u_ .5', 'F3! 1,F3u_ .5,C4 1,F3u_ .5,F3! 1,F3u_ .5,A#3 1,A#3u_ .5', 'G3! 1,G3u_ .5,C4 1,C4u_ .5,A#3! 1,A#3u_ .5,F3 1,F3u_ .5', kagi('G3!', 'D4', 'B3', 'D4'), 'D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,G3! 1,G3u_ .5,A#3 1,A#3u_ .5', 'F3! 1,F3u_ .5,A#3 1,A#3u_ .5,C4! 1,D4_ .5,D4 1,D4u_ .5', 'D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,F3! 1,F3u_ .5,C4 1,C4u_ .5', 'G3+D4! 1.5,G3u_ 1.5,D4 1,D4u_ .5,G3 1.5'),
           'D#2! 3,A#2x_ 1,A#2x_ .5,A#2x 1.5|F2! 3,C3x_ 1,C3x_ .5,F2x 1.5|G2! 1.5,C3 1.5,A#2 1.5,F2 1.5|G2! 3,D3x_ 1,D3x_ .5,G2x 1.5|D#2! 3,A#2x_ 1,A#2x_ .5,A#2x 1.5|F2! 1.5,A#2 1.5,C3 1.5,D3 1.5|D#2! 3,F2! 3|G2+D3! 3,D3x_ 1,D3x_ .5,G2x 1.5'] },
       { name: 'series', bpm: 168, mark: 'f',
         one: ['G4! .5,f:A#4 .5,f:C5 .5,A#4 2.5,G3/D4/B4!+n:G4 2|F4! .5,f:A#4 .5,f:D5 .5,C5^1@1 2.5,D4/F4/D5!+n:A#4 2|C4! .5,f:A#4 .5,f:G5 .5,F5^1@1 2.5,G4/D5/G5!+n:A#4 2|G5!+n:G4 .5,f:D5 .5,f:F5 .5,F5+n:F4 .5,f:C5 .5,f:D5 .5,D5+n:D4 .5,f:A#4 .5,f:C5 .5,C5+n:C4 .5,f:G4 .5,f:A#4 .5|G3/D4/D5!+n:G4 1,f:D5! .5,G3/D4/B4!+n:G4 1.5,~G3 1 1,~G3 .5 1,~G3 1.5 1|D4/F4/F5!+n:A#4 1,f:F5! .5,D4/F4/D5!+n:A#4 1.5,~G3 1 1,~G3 .5 1,~G3 1.5 1|D4/G4/A#5!+n:A#4 1,f:A#5! .5,D4/A#4/G5!+n:G4 1.5,D4/G4/A#5!+n:A#4 1,f:A#5! .5,D4/A#4/G5!+n:G4 1.5|D4/F4/A#4/A#5!+n:F5 1.5,D4/F4/A#4/A#5!+n:F5 1.5,>1-12 3', rests(8, 6)],
@@ -79,8 +79,8 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
         one: ['G3/D4/G4/B4/D5/G5/B5! 6|G5+n:G4 1.5,D5 1.5,F5w+n:A#4 3|F5+n:F4 1.5,C5 1.5,D5w+n:F4 3|D5t3+n:D4 1.5,A#4 1.5,C5^2~ 1.5,G4 1.5|A#4t2 1.5,F4 1.5,G4w+n:G3 1.5,G5 1,f:D5 .5|r 6|D4/G4/A#4^1@1.5 6|r 6', 'r 1.5,n:*D5+G5 4.5|r 4.5,n:G4_ 1,f:D4_ .5|r 4.5,n:F4_ 1,f:C4_ .5|r 6|r 6|r 6|r 6|n:D5° 6'],
         two: 'G3/D4/G4/B4/D5/G5! 1.5,G5 .5,D5 .5,B4 .5,G5 .5,D5 .5,B4 .5,G5 .5,D5 .5,B4 .5|G3 1.5,A#3_ 1,G4_ .5,D4_ 1.5,A#3_ 1,G3_ .5|F3 1.5,C4_ 1,F4_ .5,D4_ 1.5,F4_ 1,C4_ .5|G3 1.5,D4_ 1,G4_ .5,C4 1.5,G4_ 1.5|G3 1.5,F3 1.5,G3 1.5,D4_ 1.5|r 3,C5!+C4! 1,G4!+G3! .5,r 1.5|G3+D4 3,G4 1.5,B4 1.5|D5 1.5,G5 4.5',
         band: ['-B5! 4.5,r 1.5|A#5w 6|/A5w 4.5,r 1.5|G5w 6|-G5 1.5,/F5 1.5,/D5w 2.5,r .5|F5! 1,-C5w 3.5,r 1.5|D5w 6|/G4w> 5,r 1',
-          'D3+G3! 3,G3_ 1,G3u_ .5,D4_ 1.5|D#3_ 1.5,G3h_ 1.5,A#3_ 1,A#3u_ .5,G3_ 1.5|F3_ 1.5,C4h_ 1.5,F3_ 1,F3u_ .5,A#3_ 1.5|G3_ 1.5,D4h_ 1.5,C4_ 1.5,G3_ 1.5|D#3_ 1.5,F3_ 1.5,G3_ 1.5,D4_ 1.5|r 1.5,D4! 1,A#3! .5,r 3|D3+G3 6|r 6',
-          'G2+D3! 6|D#2 3,A#2_ 3|F2 3,D3_ 3|G2 3,C3_ 3|D#2 1.5,F2 1.5,G2 3|r 4.5,A#2 1,F2 .5|G2+D3 6|r 6'] },
+          'D3+G3! 3,G3_ 1,G3u_ .5,D4_ 1.5|D#3_ 1.5,G3h_ 1.5,A#3_ 1,A#3u_ .5,G3_ 1.5|F3_ 1.5,C4h_ 1.5,F3_ 1,F3u_ .5,A#3_ 1.5|G3_ 1.5,D4h_ 1.5,C4_ 1.5,G3_ 1.5|D#3_ 1.5,F3_ 1.5,G3_ 1.5,D4_ 1.5|r 1.5,D4! 1,A#3! .5,r 3|D3+G3_ 6|r 6',
+          'G2+D3! 6|D#2 3,A#2_ 3|F2 3,D3_ 3|G2 3,C3_ 3|D#2 1.5,F2 1.5,G2 3|r 4.5,A#2! 1,F2! .5|G2+D3_ 6|r 6'] },
     ],
   }), { dusk: [[0, 148]], shells: [[0, 156]], river: [[0, 153]], makers: [[0, 157]], lanterns: [[0, 161]], series: [[0, 162], [30, 168], [48, 168]], look: [[0, 160], [12, 146]], willow: [[0, 142], [42, 110]] },
   [['dusk', 12], ['river', 36], ['makers', 12], ['series', 6], ['series', 18, 'ff'], ['series', 47, 'ff'], ['willow', 6], ['willow', 36, 'mp']]);

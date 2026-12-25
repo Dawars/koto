@@ -2,6 +2,20 @@
 // The hook: three steps down over neighbouring strings (kōrorin), a hole where the foot should land, for ghosts have no feet, and then somebody floats up, each time somewhere else.
 // The tuning is its own mirror image around F sharp, the one friendly note. The opening does without it until the slide into the waltz.
 export const hook = ['waltz', 0, 6];
+export const about = {
+  title: 'Hyū-dorodoro ひゅーどろどろ, what ghosts sound like', by: 'Our own piece for two kotos, shakuhachi, shamisen and bass koto, written on 25 December 2026',
+  about: 'Two in the morning in the old graveyard behind the temple. A bell, a drum, something that glides, something that knocks. For fifteen seconds it is frightening, and then the ghosts turn out to be dancers.',
+  parts: {
+    mist: ['Two in the morning', 'The temple bell, a soft drum and a long hyū. Somebody takes three slow steps down, and behind a stone it knocks, first too late, then too early.'],
+    waltz: ['The first dance', 'The knocks fall into time, and it is a waltz. Where the foot should land the tune has a hole, for ghosts have no feet, and then somebody floats up, each time somewhere else.'],
+    bones: ['Bones', 'The skeletons do have feet, and they stamp: the same steps upside down. The shamisen leads, and the ladies giggle.'],
+    partners: ['Partners', 'Each skeleton takes a lady and throws her up when its foot comes down. The ghost children wave.'],
+    moon: ['The clouds open', 'The ladies sigh and remember the ground. The tune stands on G and never touches it, until its last note glides there. One after the other the bones fall silent.'],
+    lantern: ['A lantern on the path', 'Somebody alive is coming. All hide and play ghosts, very softly and at half speed, until a child has to laugh.'],
+    everybody: ['Everybody', 'The second koto has the tune and the first dances round it; then they change. Up she goes, higher, and the third time she takes a run-up.'],
+    bow: ['One last turn', 'Lower and slower, as if they sank into the ground. The last step comes down together with the bell and all lie down. One bone knocks too late, as at the beginning, and a child waves once more.'],
+  },
+};
 export default function ({ piece, bend, strings, flute, sangen, bass, bars, times, rests, up }) {
   const ONE = strings('D3 A3 A#3 D4 D#4 F#4 A4 A#4 D5 D#5 F#5 A5 A#5'), TWO = strings('D3 G3 A3 A#3 D4 D#4 F#4 A4 A#4 D5 D#5 F#5 A5');
   const DEEP = strings('D2 D2 D#2 F#2 G2 A2 A#2 D3 D#3 F#3 G3 A3 A#3 D4 D#4 F#4 A4');      // two strings on D2: the first is the temple bell and may ring, the second is the drum
@@ -74,8 +88,8 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
         one: bars(BROAD, HIGH, 'A#4+n:A#3 1.5,f:A4 .5,F#4 1', GLIDE, 'A4 1.5,f:F#4 .5,D#4 1', 'r 1,A4^1 2', 'D4 1,A#3 1,A3 1', 'D3/A3/D4/F#4 3', 'r 3', 'r 1,n:A4° 1,n:F#4° 1'),
         two: bars('D4 1.5,A#3 .5,A3 1', run('A3', 'D4', 'F#4', 'A4'), 'A#3 1.5,A3 .5,D4 1', run('A#3', 'F#4', 'A#4', 'F#4'), 'A3 2,A#3 1', 'r 1,F#4_ 2', 'r 1,D4_+F#4_ 1,D4_ 1', 'D3+A3! 1,D4 1,F#4 1', 'A4 1,D5 1,F#5 1', 'r 2,D3_+A3_ 1'),
         band: [bars('D5 1.5,-A#4 .5,-A4 1', float('D5', 'F#5'), 'r 3', hyu('A4', 'D5', 'D#5'), 'r 3', 'r .5,F#4_ .5,/A4_ 1,/A#4_ 1', 'r 3', `A5w 2.125,${swoop('A5', -7, '', .125, .25)}`, '/D5w_ 2,/D#5_ 1', '/D5_> 1.75,r 1.25'),
-          bars(bones('D4'), bones('A3'), bones('D4'), bones('A#3', 'A#3', '_'), 'r 1,D4x_ 1,r 1', 'r 2,A#3x_ 1', 'r 3', 'D3+A3! 3', 'r 3', 'r 3'), bars(low('D2 F#2 D2 D#2 D2 D#2 A2'), 'D2!+D3! 3', 'r 3', 'r 3')] },
+          bars(bones('D4'), bones('A3'), bones('D4'), bones('A#3', 'A#3', '_'), 'r 1,D4x_ 1,r 1', 'r 2,A#3x_ 1', 'r 3', 'D3+A3! 3', 'r 1.25,D4x 1.75', 'r 3'), bars(low('D2 F#2 D2 D#2 D2 D#2 A2'), 'D2!+D3! 3', 'r 3', 'r 3')] },
     ],
   }), { mist: [[0, 134], [36, 141]], waltz: [[0, 142], [24, 144], [48, 145]], partners: [[0, 145], [24, 145], [30, 141]], moon: [[0, 140], [6, 137], [36, 139], [48, 130]], lantern: [[0, 129], [15, 129], [24, 143]], everybody: [[0, 144], [24, 146], [42, 148], [48, 147], [60, 145]], bow: [[0, 144], [6, 137], [12, 125], [18, 110], [21, 100], [24, 90], [30, 84]] },
-    [['mist', 30, 'p'], ['partners', 24], ['moon', 38], ['lantern', 15], ['everybody', 27, 'mf'], ['everybody', 42, 'f'], ['bow', 9, 'mf'], ['bow', 24, 'mp'], ['bow', 29, 'p']]);
+    [['mist', 30, 'p'], ['partners', 24], ['moon', 38], ['lantern', 18, 'pp'], ['everybody', 27, 'mf'], ['everybody', 42, 'f'], ['bow', 9, 'mf'], ['bow', 24, 'mp'], ['bow', 29, 'p']]);
 }

@@ -1,41 +1,45 @@
 # Amadare 雨だれ, drops from the eaves
 
-Stage `rain` · 2:15 · two kotos, later with shakuhachi (1.8) · *State: first version, the whole tune with a plain second koto.*
+Stage `rain` · 2:12 · two kotos and shakuhachi (1.8) · *State: second version, everybody plays; being polished.*
 
-**Task.** Drops in threes over a beat in fours, and a calm tune that walks between them.
+**Task.** Drops in threes over a beat in fours, and calm tunes that walk between them.
 
 ## The story
 - **0:00** June, a pavilion at a pond, a hundred people close together under a grey sky. One drop falls from the eaves, another, a third.
 - **0:06** The drops find a rhythm, and the listeners count them: *hitotsu, futatsu, mittsu, yottsu, amadare*, one, two, three, four, drops from the eaves.
 - **0:17** Somebody without an umbrella crosses the garden, always between the drops, and stays dry.
-- **0:55** It pours. Whoever walked now runs. All fans go up over the heads.
-- **1:15** One drop is left, always the same, slower and slower. Nobody breathes.
-- **1:24** A hole in the clouds: the paper dolls have done it. The first bright note, and the tune is back.
-- **1:47** The last drops glitter. Everybody counts again, high, then low, then very slowly: *a, ma, da, re.*
-- **2:04** One chord, the umbrellas are closed. One more drop falls from a leaf.
+- **0:34** The rain goes on by itself, and a shakuhachi sings over it. The koto joins in.
+- **0:55** It pours. Umbrellas up, heads down; the count is heard low and muffled. Whoever walked now runs.
+- **1:16** One drop is left. Nobody breathes; only the rings on the pond go on.
+- **1:22** A hole in the clouds: the paper dolls have done it. The first bright string, and the tune is back. The umbrellas are closed.
+- **1:44** The last drops. Everybody counts again, high, then low, then very slowly: *a, ma, da, re.* Somebody sings over it to the end.
+- **2:01** One chord. One more drop falls from a leaf.
 
-## Two ideas
-**The count** (the hook): two drops and a hole, four times, then four in a row: `D A · C G · A F · D G · C A G F`, 3 3 3 3 4. Three pairs step down like a stair. The fourth ought to be the next step, but jumps back to the top and falls a fifth, right after the empty first beat of the second bar. The counting words fit: three syllables each, and four in *amadare*.
+## Three ideas
+**The count** (the hook): two drops and a hole, four times, then four in a row: `D A · C G · A F · D G · C A G F`, 3 3 3 3 4. Three pairs step down like a stair. The fourth ought to be the next step, but jumps back to the top and falls a fifth, right after the empty first beat of the second bar. The counting words fit: three syllables each, and four in *amadare*. Every stressed drop is answered by its ring: the same string a moment later as a harmonic, an octave higher.
 
-**The tune** takes that fifth and walks with it: `D G A C, A G`, the same one string lower, then up to the D and slowly down. Words of our own, to learn it by: *ame no naka wo / nurezu ni yuku / sora miage / amadare mo* (through the rain, without getting wet, looking up at the sky, and the drops too). In the sun: *ame no ato no / hi no hikari ga / sora ni niji / amadare mo* (after the rain the light of the sun, a rainbow in the sky, and in the drops too). Nobody who speaks Japanese has checked them.
+**The first tune** takes that fifth and walks with it: `D G A C, A G`, then the same one string lower. Words of our own, to learn it by: *ame no naka wo / kasa mo nashi ni* (through the rain, without an umbrella); in the sun *ame no ato no / hi no hikari ga / sora ni niji / amadare mo* (after the rain the light of the sun, a rainbow in the sky, and in the drops too). Nobody who speaks Japanese has checked them.
+
+**The second tune**, for the shakuhachi, climbs where the first one falls: two fifths up, `F C G`, `D F C`, then `G D A`, `F G D`, in halves and whole notes. It holds the four while the kotos have the threes.
 
 ## The tuning, and why
-Koto 1: G A C D **E F** G A C D **E** G A. Koto 2: D F G A C D G below, **E F** G A C D above.
-- **Rain:** only D F G A C, no half step anywhere. For koto 1 the high D is a ceiling; it leaves both its E strings and the two above them alone.
-- **The single drop is an F, the first note of the sun an E:** the first half step of the piece, and one string above the ceiling.
-- **The tune then lies one string higher**, with the same fingers; only the leap to the high G is new. In the rain it ended on A, open, and no line landed on a first beat; one string higher the A is C, home, and it lands.
-- **The count moves up a fifth**, onto the silent strings. In the rain its last four notes stopped on F and hung there; now they arrive on C.
+Koto 1: G A C D **E F** G A C D **E** G A. Koto 2: D F G A C D F G A C D **E** G. In the middle both have the same strings, so that they can share the figure of the drops.
+- **Rain:** only D F G A C, no half step. For koto 1 the high D is a ceiling; it leaves both its E strings and the two above them alone.
+- **The E is prepared:** at the top of the downpour the D is pushed up a half tone and falls back; when the rain breaks up, a whole tone. Then the string itself.
+- **The single drop is an F, and the E comes out of it**, one string above the ceiling.
+- **The first tune then lies one string higher**, with the same fingers; only the leap to the high G is new. No line of it landed on a first beat in the rain; the last one in the sun does, on C, home.
+- **The count and the second tune come back a fifth higher.** The last four notes of the count stopped on F in the rain; now they arrive on C.
 
 ## How it is built
 | Part | Bars | Speed | What happens |
 |---|---|---|---|
-| eaves | 4 | 80–86 | Three single drops, then the count alone |
-| drops | 8 | 86–88 | Count, tune, count, tune. While koto 1 has the tune, koto 2 has the drops, with the bare finger |
-| between | 8 | 88–92 | The whole tune, drops above it, a bass below |
-| downpour | 8 | 92–96 | The count; the tune twice as fast, in the rhythm of the count; knocking at the D; the count twice as fast; it thins out |
-| one drop | 3 | 86–74 | The count's last four notes at half speed. The F stays: again after two beats, after three, and after four comes the E |
-| sun | 8 | 74–88 | The tune one string higher; its highest note, G, once |
-| last drops | 7 | 86–54 | The count high, then low, its last four notes at half speed, home on one chord. The piece began with a drop on D and ends with one on E |
+| eaves | 4 | 80–86 | Three single drops with their rings, then the count alone |
+| drops | 8 | 86–88 | Count, tune, count from another string, answer. From here the rain does not stop |
+| between | 8 | 88–90 | The shakuhachi has the second tune; the kotos share the drops, first of each three in koto 1. From bar 5 koto 1 sings along, an octave lower |
+| downpour | 8 | 90–96 | A slide up: umbrellas. The count an octave lower with the bare finger, shared; the first tune twice as fast in the rhythm of the count over tremolos; knocking at the D; the count twice as fast; it breaks up |
+| one drop | 2 | 85–76 | The count's last four notes at half speed; the F stays. Rings, and one tone of the shakuhachi across |
+| sun | 8 | 76–88 | The first tune one string higher, from the second line on with the shakuhachi an octave above. A slide down: umbrellas |
+| last drops | 7 | 85–54 | The count high, then low, its last four notes at half speed, over it the second tune; one chord; one drop |
 
 ## Hooks that were thrown away
 | Hook | Why |
@@ -45,11 +49,11 @@ Koto 1: G A C D **E F** G A C D **E** G A. Koto 2: D F G A C D G below, **E F** 
 | A broken chord upwards in threes | A well-known game has a rain tune that begins so |
 | Three neighbouring strings down, over and over | No hole, only equal notes: an exercise |
 | All pairs one string lower each time | After two pairs the ear knows the end. The count begins like this, and then jumps |
-| Pairs that rise, A D · G C · | The strong note always comes late. Koto 2 has them in the sun |
+| Pairs that rise, A D · G C · | The strong note always comes late |
 | Sighs, A G · D C · C A · | Only small steps, nothing unexpected |
 | One drop, then two, then three | A story, not a tune. The first two bars are left of it |
 | One note each in 3 3 2 | Belongs to a thousand songs |
 
-The tune first had four equal steps, one in each hole of the figure. Then everything went in threes and nobody kept the four.
+The first tune once had four equal steps, one in each hole of the figure: then everything went in threes and nobody kept the four. The second one first came down from its top note by a step; that is how a famous song from a musical goes, so it falls a fourth instead.
 
 A script compared the piece with 96 others: no more than 5 notes in a row with the same steps and rhythm, and in the count those are its walk down the scale.

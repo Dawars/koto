@@ -20,7 +20,7 @@ A summer night at the bridge. Half of the people have pink fans, the other half 
 ## The tune
 **The hook** is G C B♭, a wait, B. The shell overshoots, sinks back a step and hangs in the dark. Then it bursts half a tone brighter, just before the beat; the boom comes a beat after the light. The second shell does the same in B♭ (C♯, then D), the third in E♭ (F♯, then G): always minor in the dark, major when it bursts. For the half tone in between the left hand pushes. The last shell bursts an octave above the first.
 
-**Two calls.** Tama-ya is high, high, low, and always the shakuhachi. Kagi-ya is low, high, low, and always the shamisen, in the place where the drum has *doko DON*.
+**Two calls.** Tama-ya is high, high, low, and always the shakuhachi. Kagi-ya is low, high, low, and always the shamisen, mostly in the place where the drum has *doko DON*.
 
 **The second tune** is a chain of sparks, two strings back and one on: G D F, F C D. After its fifth bar it turns round and climbs the way a shell does, two on and one back, to the high B♭, and comes home from there: in the river through B down to G, in the lanterns up to G. In the willow it only sinks.
 
