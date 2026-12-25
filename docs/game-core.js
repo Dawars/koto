@@ -2,7 +2,7 @@
 import { prepare, slideStrings, slideNotes } from './note-events.js'; import { feel } from './feel.js'; import { TUNINGS } from './koto-model.js';
 // Names of levels and songs are repeated in texts.js, where the words about them are too (level.easy.about, song.usagi.by, song.usagi.about).
 // Every level uses all 13 strings: string 1 is farthest away, string 13 nearest to the player. reach: how many strings a tap may be off. long: from how many beats on a note is held (a quarter note is one beat, and always a single tap).
-// perfect, good: how many seconds a tap may be off. late: how long a blossom waits on its ring after its moment, so that there is time to find the string; whoever searches is late, not early. On Easy and Normal it stays below the shortest time to the next blossom (0.42 and 0.27 s).
+// README, "Notes to the code"
 export const LEVELS = {
   easy: { name: 'Easy', speed: 0.85, gap: 0.42, most: 1, long: 2, perfect: 0.085, good: 0.2, late: 0.4, reach: 1, strict: false },
   normal: { name: 'Normal', speed: 1, gap: 0.24, most: 2, long: 1.5, perfect: 0.065, good: 0.15, late: 0.24, reach: 0, strict: true, more: true },
@@ -17,7 +17,7 @@ const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, midi = q => NOTE[q[0
 export const rubNote = (t, s, busy = .3) => ({ t, s, g: .4, low: true, tech: 'rub', busy });
 // A slide (流し爪): one pick runs over all strings from s to `to`. Our own addition to the songs.
 export const slideNote = (t, s, to, len = 1) => ({ t, s, to, len, g: .42, tech: 'slide' });
-// A song from words like "B4 1" (note, beats; r is a rest; ~G3 4 2 scrapes that string and the next one twice, evenly spread over four beats) a bass line with one or two notes a bar, and `more`, a third voice written like the tune. low marks the bass, which Easy leaves to the koto.
+// README, "Notes to the code"
 // "B4° 1" is a harmonic: a touch in the middle of the string, and it sounds an octave higher. "*A4 4" is a tremolo of four beats, "*D4+A4 4" one on two strings at once, with a finger on each. ">13-1 2" is a slide from string 13 to string 1 in two beats.
 function song({ tune, bass, more, bar = 4, pickup = 0, bpm, strings, times = 1, ...rest }) {
   const words = t => t.split(/[,|]/).map(x => x.trim()).filter(Boolean); tune = Array(times).fill(tune).join(','); bass = Array(times).fill(bass).join('|');
@@ -112,7 +112,7 @@ export const rollOf = n => n.tech === 'tremolo' ? { s: n.s, strings: n.strings ?
 export const slideOf = n => n.tech === 'slide' ? { s: n.s, to: n.to, dir: Math.sign(n.to - n.s), strings: slideStrings(n), at: slideNotes(n).map(q => q.t - n.t), run: !!n.run, end: n.len, need: n.run ? Math.max(2, n.run.length - 1) : Math.ceil(.7 * (Math.abs(n.to - n.s) + 1)) } : null;      // need: how many of its strings have to sound. How fast is up to the player
 // BRIEF: a bend shorter than this, in seconds of song time, is over before a hand can follow it, like the quick poke (突き色) of Maritsuki, and its tail would hide under its blossom. The koto makes it, and the blossom is a plain one.
 // A push is a half tone, a whole one or one and a half (1 to 3 half tones), also where the song was read from a recording that is a little off.
-// press: the player presses first and then plucks (押し手), so the note is high from its first moment (early). press says until when, in seconds after the pluck. Only pieces written for it have it (school.js); in all others such a note is the koto's, and their points stay what they were.
+// README, "Notes to the code"
 export const BRIEF = .3, pushOf = n => { if (n.press && n.start > 0) return { s: n.s, up: Math.min(3, Math.round(n.start)), rise: 0, end: Math.min(n.press, n.next - n.t - .1), early: true }; if (n.tech !== 'push' || n.start) return null; const up = Math.max(...n.curve.map(q => q[1])); if (!(up > 0)) return null; const rise = n.curve.filter(q => q[1] === 0 && q[0] < n.curve.find(q => q[1] >= up * .9)[0]).at(-1)?.[0] ?? 0, end = Math.min(n.curve.filter(q => q[1] > 0).at(-1)[0], n.next - n.t - .1); return end - rise < BRIEF ? null : { s: n.s, up: Math.max(1, Math.min(3, Math.round(up))), rise, end }; };
 // How far a push goes where the song asks for none: as far as the song itself pushes that string, at the place nearest to t, otherwise up to the next string, if that is no more than one and a half tones away, or else a whole tone. So the note always lands on one that fits.
 export const stepUp = (strings, s, c = null, t = 0) => { const own = (c?.blossoms ?? []).filter(b => b.push?.s === s).sort((a, b) => Math.abs(a.t - t) - Math.abs(b.t - t))[0]; if (own) return own.push.up; const gap = Math.min(...(strings ?? []).filter(v => v > strings[s] + .5)) - strings?.[s]; return gap < 3.5 ? Math.round(gap) : 2; };

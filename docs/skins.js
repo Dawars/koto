@@ -121,7 +121,7 @@ export function drawArt(id, own, came) {
   }
   return s;
 }
-// The picture for the 3D view: the right end, or with a `board` the whole koto. null: nothing to show
+// README, "Notes to the code"
 export function coverOf(choice, own, came, dye) {
   const end = dye ? dye.art(choice.art, own, came) : !choice.art || choice.art === 'none' ? null : drawArt(choice.art, own, came); if (!WOODS[choice.wood]?.board) return end;
   const s = Object.assign(document.createElement('canvas'), { width: BOARD.W, height: BOARD.H }), c = s.getContext('2d'), x = BOARD.W * (1 - ART.x[1] / BOARD.x[1]); flowers(came)?.[WOODS[choice.wood].board](c, BOARD.W, BOARD.H); if (end) { c.clearRect(x, 0, BOARD.W, BOARD.H); c.imageSmoothingQuality = 'high'; c.drawImage(end, x, 0, BOARD.W - x, BOARD.H); } return s;
