@@ -111,6 +111,8 @@ export const sounds = (S, p) => S.voice !== 'screen' && !p.away;
 export const there = (S, koto) => S.players.filter(p => p.seated && p.on && !p.away && (koto === undefined || p.koto === koto)), leadOf = S => S.voice === 'phones' ? (there(S).find(p => p.loud !== 'mute') ?? there(S)[0])?.id ?? null : null;
 // What the big screen has to sound on one part, so that nothing is heard twice. hands: [{ chart, away(t), own }], own: their phone plays the whole part. Where nobody's phone does, it is what kotoPlays says.
 export function screenPlays(id, part, hands) { const own = hands.filter(h => h.own); return kotoPlays(id, part, hands.filter(h => !h.own)).filter(n => !own.some(h => !h.away(n.t))); }
+// Whether the big screen plays the koto's own notes along with the phones, softly: when they share the sound and it would have nothing else to play. heard: for each part what screenPlays has given.
+export const playsAlong = (S, song, heard) => S.voice === 'both' && !song.band?.length && heard.every(h => !h.length);
 // ---- whose blossom is it? ----
 // gone: spans of song time in which a player was away, [from, to]; to is null while they are. The koto has the blossoms in them.
 export const awayAt = (gone, t) => gone.some(([a, z]) => t >= a && (z === null || t < z));
