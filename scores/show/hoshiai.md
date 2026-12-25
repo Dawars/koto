@@ -1,6 +1,6 @@
 # Hoshiai 星合, the meeting of the stars
 
-For the stage `stars`, the night of the star festival in July. Two kotos and a shakuhachi, 2:12.
+For the stage `stars`, the night of the star festival in July. Two kotos and a shakuhachi, 2:12. Second version, after the first listening: the shakuhachi has no tune any more.
 
 **Task.** Two kotos, one tune: they share it across the river of heaven and never strike together, until they meet in the middle.
 
@@ -32,12 +32,12 @@ The big beat grows from 88 to 104 at the meeting and slows to about 55 at the en
 |---|---|---|
 | **dusk**, 2, 0:00 | One star calls, another answers. People under the lanterns look up, paper strips rustle | Four low steps in a bar, and the calls D B and G E. The rustling is a quick, very soft slide of koto 2; it comes back four times |
 | **across**, 8, 0:05 | The near star asks, the far one answers. Down here they write their wishes, a line at a time | Lines 1 to 4 twice, a bar apart. The shakuhachi holds one tone from bank to bank |
-| **river**, 8, 0:26 | It is wide, and waves roll in. The fans stand still | A second tune in long notes over waves. When it falls the shakuhachi rises |
+| **river**, 8, 0:26 | It is wide, and waves roll in. The fans stand still | A second tune in long notes over waves: four bars koto 1, four bars koto 2 an octave lower, and the waves cross over. When it falls the shakuhachi rises |
 | **magpies**, 8, 0:46 | Wings, closer and closer. Everybody holds their breath | The hook climbs. Koto 2 follows half a bar behind, then the two throw each other half a bar, then three eighths. The shakuhachi climbs over ten tones. Two slides cross |
 | **meeting**, 6, 1:05 | For the first time the tune is whole | All five lines in octaves. F sharp goes to G: home |
-| **sky**, 8, 1:19 | Fireworks and dancing. The crowd claps | The shakuhachi has the river tune a fourth higher, where the pressed note is an open one. Both kotos clap the rhythm of the hook with bare fingers. Then the last line, all three |
+| **sky**, 8, 1:19 | Fireworks and dancing. The crowd claps | The river tune a fourth higher, where the pressed note is an open one: two bars koto 2, two bars koto 1, while the other claps the rhythm of the hook with bare fingers; two bars both in octaves. Then the last line |
 | **parting**, 6, 1:38 | Before morning they go back, but each now has the other's song. Fans wave goodbye | Koto 2 asks and koto 1 answers, the shakuhachi between them. Then the last line torn in two, and each time the other koto waves, low and high |
-| **next year**, 4, 1:54 | They promise it together. Then two stars, far apart again | The last line whole, F sharp to G, one chord that koto 2 opens upwards, one harmonic from each bank, and the shakuhachi sinks to G |
+| **next year**, 4, 1:54 | They promise it together. Then two stars, far apart again | The last line whole, the kotos alone, F sharp to G, one chord, and then two stars: a harmonic from each bank, high and low |
 
 ## Hooks that were thrown away
 | Notes, lengths in eighths | Why |

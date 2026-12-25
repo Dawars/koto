@@ -27,10 +27,10 @@ const ALONE = 6;
 function turns(p, notes) {
   const at = n => n.at ?? n.t; return (p.phrases ?? phrases(p)).flatMap(q => { const cut = (a, b) => { const on = notes.filter(n => at(n) >= a - .02 && at(n) < b - .02), T = on.map(at); if (b - a <= ALONE || on.some(n => n.low)) return [a]; let k = -1; for (let i = 1; i < T.length; i++) if (T[i] - a > .3 * (b - a) && T[i] - a < .7 * (b - a) && (k < 0 || T[i] - T[i - 1] > T[k] - T[k - 1] + .02)) k = i; return k < 0 ? [a] : [...cut(a, T[k]), ...cut(T[k], b)]; }; return cut(q.a, q.b); });
 }
-// Koto 2 of a duet was written as an accompaniment that nobody plays, without levels. On Easy the player has only its notes on the beat, and none closer than EASY seconds to the last one; the koto plays the others.
+// Koto 2 of a piece for two equal kotos (both, in duets.js) has levels of its own. Koto 2 of any other duet was written as an accompaniment that nobody plays, without levels. On Easy the player has only its notes on the beat, and none closer than EASY seconds to the last one; the koto plays the others.
 export const EASY = .8;
 function easier(p) {
-  const starts = p.starts ?? [], notes = p.second.notes.map(n => ({ ...n })); let last = -9, chord = -9;
+  if (p.both) return p.second.notes.map(n => ({ ...n })); const starts = p.starts ?? [], notes = p.second.notes.map(n => ({ ...n })); let last = -9, chord = -9;
   for (const n of [...notes].sort((a, b) => written(a) - written(b))) {
     const t = written(n), S = starts.findLast(s => (s.written ?? s.t) <= t + .07), far = S ? (t - (S.written ?? S.t)) / S.beat : 0, at = S?.bar ? far - S.bar * Math.floor(far / S.bar + 1e-3) : far /* from the start of the bar: seven eighths are no whole number of beats */, on = Math.abs(at - Math.round(at)) < .05;
     if (Math.abs(t - chord) < .03) continue; if (on && t - last >= EASY - .01) { last = chord = t; continue; } if (!n.tech || n.tech === 'plain') n.koto = 'easy';

@@ -1,12 +1,12 @@
 # Hatsuhi 初日, the first sunrise
 
-For the stage `newyear`: the first morning of the year, a red sun beside Mount Fuji, kites, a crowd that came early. Two kotos, shakuhachi in E, shamisen, bass koto.
+For the stage `newyear`: the first morning of the year, a red sun beside Mount Fuji, kites, a crowd that came early. Two kotos, shakuhachi in E, shamisen, bass koto. 2:15. Second version, after the first listening: both kotos have every tune, and the others only accompany.
 
 **Task.** From one low string to the whole sky, and then a ball game: a tune that is thrown back and forth.
 
 ## The story
-1. **0:00** Dark. People sit close together and wait. One low string, its fifth, the next fifth; the shakuhachi holds the horizon. Cold hands are clapped together, twice.
-2. **0:12** The sky turns grey. From B the tune reaches up three times, each time a little higher.
+1. **0:00** Dark. People sit close together and wait. One low string and its fifth in koto 1, the next fifth in koto 2; the shakuhachi holds the horizon. Cold hands are clapped together, twice.
+2. **0:12** The sky turns grey. From B the tune reaches up three times, each time a little higher and from the other side.
 3. **0:25** The edge of the sun: the first F♯, with everybody. Then again with a G under it: now the ground can be seen. The crowd claps twice, and the light stays for a while.
 4. **0:38** Roofs, gates, morning. The whole tune for the first time; the shamisen wakes up.
 5. **0:57** Two children play battledore. The throws get shorter: two beats, one beat, half a beat. One flies up out of sight.
@@ -30,15 +30,15 @@ The second tune (kites) is the opposite. The first leaps up and steps down, shor
 | Part | Bars | Speed | What happens |
 |---|---|---|---|
 | night | 3 | 60 to 64 | The tune at half speed, with its hole; two claps |
-| edge | 4 | 64 to 84 | The tune with the hole; then from B a third, a fourth, the pressed F. Tremolo and roll grow |
-| sun | 5 | 85 to 96 | F♯ over D, F♯ over G; bass koto climbs the stack of fifths, the shakuhachi goes up to the high D; tumble, claps and close in long notes |
-| town | 8 | 96 to 108 | The tune. Koto 2 sends each throw back downwards, then goes with it |
+| edge | 4 | 64 to 84 | The tune with the hole, one throw each; then from B a third, a fourth, the pressed F, by turns |
+| sun | 5 | 85 to 96 | F♯ over D, F♯ over G; the bass koto climbs the stack of fifths; koto 1 has the tune under the running light of koto 2, and for the close in long notes they change |
+| town | 8 | 96 to 108 | The tune: two bars koto 1, two bars koto 2; up in koto 1, down in koto 2; the last two bars both. Whoever rests sends each throw back downwards |
 | game | 8 | 108 to 117 | Left koto 1 and bass koto, right koto 2 and shamisen; each side plays only while it has the shuttlecock |
-| kites | 8 | 117, 114, 117 | The second tune; koto 2 throws on softly, the shakuhachi joins in the second half |
+| kites | 8 | 117, 114, 117 | The second tune, four bars koto 1, four bars koto 2; the other throws on softly |
 | missed | 2 | 117 | A slide down, a low D, laughter of the shakuhachi, two claps |
 | once more | 6 | 118 to 124 | Everything is thrown back after two beats; six throws, to the highest note of the piece |
 | all | 4 | 124 | Everybody has the tune, koto 1 an octave higher at first |
-| bow | 7 | 121 to 66 | Its second half, broader and broader; two claps, a slide down, the chord D A E B F♯; koto 2 spells the five notes once more |
+| bow | 7 | 121 to 66 | Its second half, broader and broader; two claps, a slide down, the chord D A E B F♯; koto 2 spells it and ends on the F♯, and koto 1 has the last note, a high D |
 
 ## Hooks that were thrown away
 | Hook | Why not |

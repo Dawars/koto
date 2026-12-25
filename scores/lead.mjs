@@ -1,0 +1,39 @@
+// Who has the tune? In a piece for two equal kotos (both: true) every part says it bar by bar: lead: '1 1 2 2 12 1/2 12 -'
+//   1 koto 1 has it, 2 koto 2, 12 both at once (in octaves, in two voices, a beat apart, note by note in turn, or two tunes that fit), 1/2 koto 1 in the first half of the bar and koto 2 in the second, - neither: the story wants the others or silence
+// Whoever does not have it is played softer (ASIDE in ../docs/duets.js).
+// node scores/lead.mjs <id> [folder] [part ...]     The shares, from the score alone. With a folder that has the sound of every player (<id>-koto1.wav ..., as try.mjs writes them) it also listens: is the koto that leads really in front? With the names of parts it says how loud everybody is in every bar of them.
+import './written.mjs'; import { readFileSync, existsSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
+export const RULES = { each: .5 /* of the time each koto has the tune, alone or with the other */, apart: .2 /* by how much of the piece one may lead alone longer than the other */, wait: 16 /* seconds without it at most */, nobody: .05 /* of the time neither has it */, band: 4 /* dB: so far the loudest of the others stays below the koto that leads */ };
+const heard = (who, k) => who.includes(k);
+// every bar of a piece (or its two halves): { part, bar, a, z, who }, in the time in which p.starts stands
+export function leads(p) {
+  return p.starts.flatMap((s, i) => { const end = p.starts[i + 1]?.t ?? p.seconds - 1.2, n = Math.round((end - s.t) / s.beat / s.bar), L = (s.lead ?? '').trim().split(/\s+/).filter(Boolean); if (L.length !== n || L.some(x => !/^(1|2|12|1\/2|2\/1|-)$/.test(x))) throw new Error(`${p.id}, ${s.name}: lead has to say for each of the ${n} bars who has the tune (1, 2, 12, 1/2, 2/1 or -), and says "${s.lead ?? ''}"`); return L.flatMap((who, b) => { const a = s.t + b * s.bar * s.beat, d = s.bar * s.beat, two = who.split('/'); return two.map((w, k) => ({ part: s.name, bar: b + 1, a: a + k * d / two.length, z: a + (k + 1) * d / two.length, who: w })); }); });
+}
+// what the rules say about it: { each: [share of koto 1, of koto 2], alone: [...], nobody, wait: [seconds, where, which koto], bad: [...] }
+export function shares(p) {
+  const B = leads(p), all = B.reduce((s, b) => s + b.z - b.a, 0), sum = f => B.filter(f).reduce((s, b) => s + b.z - b.a, 0) / all, each = ['1', '2'].map(k => sum(b => heard(b.who, k))), alone = ['1', '2'].map(k => sum(b => b.who === k)), nobody = sum(b => b.who === '-'); let wait = [0, '', 0];
+  for (const k of ['1', '2']) { let from = B[0].a; for (const b of B) if (heard(b.who, k)) { if (b.a - from > wait[0]) wait = [b.a - from, `before ${b.part} ${b.bar}`, k]; from = b.z; } if (B.at(-1).z - from > wait[0]) wait = [B.at(-1).z - from, 'at the end', k]; }
+  const bad = [...each.map((v, i) => v < RULES.each - .005 && `koto ${i + 1} has the tune only ${Math.round(100 * v)}% of the time`), Math.abs(alone[0] - alone[1]) > RULES.apart && `one koto leads alone much more than the other (${alone.map(v => Math.round(100 * v)).join('% and ')}%)`, wait[0] > RULES.wait && `koto ${wait[2]} waits ${wait[0].toFixed(0)} s for the tune, ${wait[1]}`, nobody > RULES.nobody && `for ${Math.round(100 * nobody)}% of the time neither koto has the tune`].filter(Boolean); return { each, alone, nobody, wait, bad };
+}
+// ---- listening ---- how loud a file is as an ear hears it (A-weighted, IEC 61672), eight times a second
+const section = (b, a) => { let x1 = 0, x2 = 0, y1 = 0, y2 = 0; return x => { const y = b[0] * x + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; }; }, W = f => Math.tan(Math.PI * f / 24000);
+const high = (f, g) => { const p = W(f), q = W(g), n = 1 / ((1 + p) * (1 + q)); return section([n, -2 * n, n], [((p - 1) * (1 + q) + (q - 1) * (1 + p)) * n, (p - 1) * (q - 1) * n]); }, low = f => { const p = W(f), n = 1 / (1 + p) ** 2; return section([p * p * n, 2 * p * p * n, p * p * n], [2 * (p - 1) * (1 + p) * n, (p - 1) ** 2 * n]); }, STEP = 3000;
+export function loudness(file) {
+  const b = readFileSync(file), N = Math.floor((b.length - 44) / 8), F = [high(20.6, 20.6), high(107.7, 737.9), low(11900)], out = []; let e = 0;
+  for (let i = 0; i < N; i++) { const o = 44 + i * 8; let x = (b.readInt16LE(o) + b.readInt16LE(o + 2) + b.readInt16LE(o + 4) + b.readInt16LE(o + 6)) / 4 / 32768; for (const f of F) x = f(x); e += x * x * 1.585; if (i % STEP === STEP - 1) { out.push(10 * Math.log10(e / STEP + 1e-12)); e = 0; } } return out;
+}
+const loud = v => { const s = v.filter(x => x > -75).sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(.8 * s.length))] : -90; };
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [id, dir, ...only] = process.argv.slice(2), { show } = await import('./show.mjs'), [p] = await show([id]); if (!p?.both) { console.log(`${id}: not a piece for two equal kotos (both: true)`); process.exit(0); } const pct = v => `${Math.round(100 * v)}%`;
+  // the bars as they are played: written time to played time by the notes, which know both
+  const [q] = await show([id], { steady: true }), B = leads(q), { each, alone, nobody, wait, bad } = shares(q), P = [...p.notes, ...p.second.notes, ...(p.band ?? []).flatMap(b => b.notes)].map(n => [n.was ?? n.t, n.t]).sort((a, b) => a[0] - b[0]), at = t => { const i = Math.min(P.length - 1, Math.max(1, P.findIndex(o => o[0] >= t - 1e-6))), [t0, u0] = P[i - 1], [t1, u1] = P[i]; return t1 - t0 < 1e-6 ? u1 : u0 + (u1 - u0) * (t - t0) / (t1 - t0); };
+  console.log(`${p.title}: koto 1 has the tune ${pct(each[0])} of the time (${pct(alone[0])} alone), koto 2 ${pct(each[1])} (${pct(alone[1])} alone), neither ${pct(nobody)}; the longest wait for it ${wait[0].toFixed(0)} s (koto ${wait[2]}, ${wait[1]})${bad.length ? `\n   NOT YET: ${bad.join('; ')}` : ''}`);
+  if (dir) {
+    const who = ['koto1', 'koto2', ...(p.band ?? []).map(b => b.kind)].filter(w => existsSync(`${dir}/${id}-${w}.wav`)), L = who.map(w => loudness(`${dir}/${id}-${w}.wav`)), n = Math.min(...L.map(x => x.length)), front = who.map(() => 0), weak = [], under = []; let alive = 0;
+    for (let i = 0; i < n; i++) { const v = L.map(x => x[i]), m = Math.max(...v); if (m > -58) { alive++; front[v.indexOf(m)]++; } }
+    const rows = new Map(); for (const b of B) { const a = Math.floor(at(b.a) * 8), z = Math.max(a + 2, Math.floor(at(b.z) * 8)), v = L.map(x => loud(x.slice(a, z))), k1 = v[0], k2 = v[1], band = Math.max(-90, ...v.slice(2)), top = Math.max(...v.slice(2)), mine = b.who === '1' ? k1 : b.who === '2' ? k2 : Math.max(k1, k2), r = rows.get(b.part) ?? { who: [], gap: [] }; rows.set(b.part, r); if (only.includes(b.part)) console.log(`   ${b.part} ${String(b.bar).padStart(2)}  tune: ${b.who.padEnd(3)} ${who.map((w, i) => `${w} ${v[i] < -70 ? '  -' : v[i].toFixed(0)}`).join('  ')}`); r.who.push(b.who); r.gap.push(mine - band);
+      if (b.who !== '-' && mine - band < RULES.band) weak.push(`${b.part} ${b.bar} ${who[v.indexOf(top)]} ${(band - mine > 0 ? '+' : '') + (band - mine).toFixed(0)}`); if ((b.who === '1' && k2 > k1 + 1) || (b.who === '2' && k1 > k2 + 1)) under.push(`${b.part} ${b.bar}: koto ${b.who} leads, the other is ${Math.abs(k1 - k2).toFixed(0)} dB louder`); }
+    console.log(`   loudest at each moment: ${who.map((w, i) => `${w} ${pct(front[i] / alive)}`).join(', ')}${(front[0] + front[1]) / alive < .85 ? '   (NOT YET: the two kotos together should be 85% and more)' : ''}`);
+    console.log(`   the koto with the tune above the loudest of the others, dB (at least ${RULES.band}): ${[...rows].map(([part, r]) => `${part} ${Math.min(...r.gap).toFixed(0)} to ${Math.max(...r.gap).toFixed(0)}`).join(' · ')}`); console.log(`   too loud beside it: ${weak.join(', ') || 'nobody'}\n   the other koto louder than the one that leads: ${under.join('; ') || 'nowhere'}`);
+  }
+}
