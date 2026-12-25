@@ -4,7 +4,7 @@ For two kotos, shakuhachi 1.8 and bass koto. Stage `ryugu`, 6/8, dotted quarter 
 
 **Task:** everything floats. Long notes that the left hand bends like seaweed, over waves that never stop.
 
-**Who does what:** the two kotos call each other. Whoever has called lets the wave break in the hole that follows, and leads with it into the next call of the other. The bass koto is the turtle, one slow step after the other. The shakuhachi is the light from above: now and then one long, soft tone, mostly D or G, for which no koto has a string. Harmonics are bubbles.
+**Who does what:** the two kotos call each other. Whoever has called lets the wave break in the hole that follows, and leads with it into the next call of the other. The bass koto is the turtle, one slow step after the other. The shakuhachi is the light from above: long, soft, single tones, nearly all D or G, for which no koto has a string. Harmonics are bubbles.
 
 ## The story, part by part
 | Part | Bars | From | What happens | Koto 1 | Koto 2 | The listeners |

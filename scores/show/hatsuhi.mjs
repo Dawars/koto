@@ -31,7 +31,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
   const walk = (x, y, a = 'D4') => { const up = z => z.replace('!', ''); return `${x} .5,${a}h_ .5,${up(x)}u_ .5,${a}h_ .5,${y} .5,D4h_ .5,${up(y)}u_ .5,D4h_ .5`; };
   return bend(piece({
     id: 'hatsuhi', title: 'Hatsuhi', scene: 'newyear', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [8, 0, 15.9], rough: 1,      // the G under the second F# of the sunrise
-    players: [flute(.24, { lowest: 64 }), { ...sangen(1.15), pan: .55 }, { ...bass(.08, GREAT), pan: -.55 }],
+    players: [flute(.55, { lowest: 64 }), { ...sangen(1.45), pan: .55 }, { ...bass(.11, GREAT), pan: -.55 }],
     sections: [
       { name: 'night', bpm: 124, mark: 'mp', lead: '1 1/2 12',      // the tune at half its speed, thrown over once; where its F# belongs nobody plucks: the hole. Two claps of cold hands
         one: ['D3! 2,D3! .5,n:A3 1.5|D3! .5,A3 1.5,r 2|r 1,D5 .5,B4 .5,A4 1,A4 1'],

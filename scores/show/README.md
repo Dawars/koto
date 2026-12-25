@@ -52,7 +52,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
     both: true,                                   // two people play, and neither only accompanies
     bar: 4,                                       // beats in a bar; a part may have its own (bar: 3.5). For 6/8 write bar: 3 with notes of .5, for a swung 4/4 bar: 6 with pairs of 1 and .5
     taste: [1, 0, 15.9],                          // the line the menu plays: number of the part (from 0), from beat, to beat. 3 to 9 seconds with 8 notes or more
-    players: [flute(.5), sangen(.95), bass(.08)], // how loud; these are good values to begin with, with the shakuhachi written soft (`_`). flute(.5, { lowest: 64 }) is the shakuhachi in E, sangen(.95, strings('D3 G3 D4')) another tuning, bass(.08, strings('… 17 names')). Leave out who does not play
+    players: [flute(.8), sangen(1.15), bass(.1)], // how loud; these are good values to begin with, with the shakuhachi written soft (`_`). flute(.5, { lowest: 64 }) is the shakuhachi in E, sangen(.95, strings('D3 G3 D4')) another tuning, bass(.08, strings('… 17 names')). Leave out who does not play
     sections: [
       { name: 'eaves', bpm: 96, mark: 'mp', lead: '1 1 1/2 2', one: [bars(HOOK, 'r 4'), rests(2, 4)], two: bars('D3 1,A3_ 1,D4_ 1,A3_ 1', 'G3 1,D4_ 1,G4_ 1,D4_ 1'), band: [rests(2, 4), rests(2, 4), rests(2, 4)] },
       { name: 'drops', bpm: 96, lead: '…', one: ['…', '…'], two: ['…', '…'], band: ['…', '…', '…'] },
@@ -119,8 +119,8 @@ Bars are separated by `|`, notes by `,`. Only sharps: B flat is `A#`, E flat is 
 Found out by the composers while they measured.
 - **A soft note (`_`) is accompaniment:** on Easy the koto always plays it. What an Easy player is to pluck is written without `_`.
 - **A quick note without a string of its own** can be pressed: `A4^1@.1 .5 .4` is a B flat for half a beat, on the string of A.
-- **The shamisen wants to be heard:** 4 to 6 dB below the koto that has the tune. Further back it is as good as gone, and the user missed it at once.
-- **A blown tone lasts and a plucked one dies**, so a shakuhachi that is as loud as the koto on paper covers the tune. Eight to ten decibels below it is still heard well.
+- **To accompany is not to disappear.** When the tunes had moved to the kotos the shamisen lay ten decibels behind them, and the user asked at once whether it had been removed. Aim for 4 to 8 dB below the louder koto for the shamisen, 6 to 10 for the shakuhachi, 5 to 10 for the bass koto (`lead.mjs` says how far it is), and let the shakuhachi sound for more than a third of the piece: long tones, a second voice in slow notes, a short answer in a hole.
+- **A blown tone lasts and a plucked one dies**, so a shakuhachi that is as loud as the koto on paper covers the tune.
 - **Marks:** two marks within a tenth of a second become one. A swell towards a new part has to end a little earlier.
 - **A bare finger** changes the colour of a koto, not its loudness. On the bass koto it is 12 dB softer, and the bass koto's B2 and C3 sound far louder than its other strings.
 - **A push** takes a tenth of a second and is heard best half a beat after the pluck. High strings fade quickly, D6 by 30 dB in a second.
