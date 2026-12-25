@@ -53,8 +53,8 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
       { name: 'last drops', bpm: 96, mark: 'mp',
         one: [bars(on('A5 n:E5 . G5! n:D5 . E5 n:C5 | . A5 n:D5 . G5! n:E5 D5 n:C5'), 'A4w 3,C5t2 1|G4w 4', 'G4t2 1,E4 1,D4 2', 'G3/C4/E4/G4/C5 4', 'r 2,E5p 2')],
         two: [bars(LOW_COUNT('p_'), LOW_COUNT(''), 'r .5,G4°_ 1,E5p_ 1.5,D5p_ 1', 'G3+C4! 1,G4_ 1,C5_ 1,E5_ 1', 'G4°_ 2.5,E5°_ 1.5'), 'F3 4|G3 2,G3_ 2|A3 4|C4 2,C4_ 1,A3_ 1|D3 2,G3 2|r 4|r 4'],
-        band: ['C5_ 2,-G5_ 2|-D6_> 3.5,r .5|A5_ 3,-C6_ 1|-G5_w 3.5,r .5|r 1,E5_ 1,-D5_ 1.5,r .5|G5w> 4|-C5_w 3.5,r .5'] },
+        band: ['C5_ 2,-G5_ 2|-D6_> 2,r 2|A5_ 3,-C6_ 1|-G5_w 3.5,r .5|r 1,E5_ 1,-D5_ 1.5,r .5|G5w> 4|-C5_w 3.5,r .5'] },
     ],
   }), { eaves: [[0, 80], [16, 86]], drops: [[0, 86], [32, 88]], between: [[0, 88], [24, 90], [32, 90]], downpour: [[0, 90], [16, 96], [26, 96], [32, 86]], 'one drop': [[0, 85], [8, 76]], sun: [[0, 76], [12, 84], [24, 88], [32, 85]], 'last drops': [[0, 85], [8, 78], [16, 66], [20, 58], [28, 54]] },
-    [['eaves', 8], ['drops', 4], ['drops', 12, 'f'], ['drops', 16], ['drops', 25, 'mp'], ['between', 0, 'p'], ['between', 18, 'mf'], ['between', 25], ['between', 30, 'p'], ['downpour', 6], ['downpour', 20, 'mf'], ['downpour', 22], ['one drop', 4], ['sun', 0, 'mp'], ['sun', 4, 'f'], ['sun', 8, 'mf'], ['sun', 18, 'f'], ['sun', 27], ['last drops', 8], ['last drops', 18, 'p'], ['last drops', 20, 'mf'], ['last drops', 22], ['last drops', 26, 'mp']]);
+    [['eaves', 8], ['drops', 4], ['drops', 12, 'f'], ['drops', 16], ['drops', 25, 'mp'], ['between', 0, 'p'], ['between', 18, 'mf'], ['between', 25], ['between', 30, 'p'], ['downpour', 6], ['downpour', 20, 'mf'], ['downpour', 22], ['one drop', 4], ['sun', 0, 'mp'], ['sun', 4, 'f'], ['sun', 8, 'mf'], ['sun', 18, 'f'], ['sun', 27], ['last drops', 18], ['last drops', 20, 'mf'], ['last drops', 22], ['last drops', 26, 'mp']]);
 }

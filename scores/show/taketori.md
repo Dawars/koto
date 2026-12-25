@@ -11,7 +11,7 @@ The listeners are the animals of the old tales: rabbits, foxes, frogs, tanuki, m
 |---|---|---|---|---|
 | 0:00 | stalk | Two strokes of an axe and their echo. A stalk shines: three notes, then four, then five | Koto 1 has the tune; the low string of koto 2 that answers goes up with it, D, E♭, F | They stop whispering |
 | 0:14 | child | She is grown: the whole tune, eight bars | Koto 2 grows with her: two notes in a bar, three, four, eight. The shakuhachi comes with the first bright E, up from the E♭ | They sway |
-| 0:40 | moon | Autumn. She walks towards the moon, each time one string further. He calls her name from below | Koto 1 the second tune, koto 2 the calls; the shakuhachi is the moon and takes over what is high | The rabbits tap with their feet, like the one that pounds rice up there (koto 2, bare finger) |
+| 0:40 | moon | Autumn. She walks towards the moon, each time one string further. He calls her name from below | Koto 1 the second tune, koto 2 the calls; the shakuhachi is the moon and takes over what is high. The first time her D is pressed towards his E♭ and sinks back, the second time it rises to E | The rabbits tap with their feet, like the one that pounds rice up there (koto 2, bare finger) |
 | 1:00 | cloud | They come down for her, and nothing has weight any more. Her figure is upside down | No low string; a trembling A in koto 2, harmonics, one long tone | The tapping stops. Nobody can lift an arm |
 | 1:14 | farewell | He sings her tune on the lowest strings, she already sings the moon's. Then both have the same notes, except for the last one | Koto 2 the first tune, koto 1 the second, then both the first. The shakuhachi takes the last string over and holds it into the silence | They are quite still |
 | 1:40 | lights | The axe, and only its echo. Her three notes, low and alone. Then everybody | Koto 1 the first tune in octaves, the shakuhachi the moon's above it, koto 2 the ground | They lift their fans; and at the very end the rabbit is heard once more, far away |
@@ -22,7 +22,7 @@ The listeners are the animals of the old tales: rabbits, foxes, frogs, tanuki, m
 - **B♭ A, up to E.** The same a fifth higher. After the E♭ nobody expects the bright E.
 - **F E, back down to A.** Again a fifth higher, but it falls back: she stays.
 
-She is called three times, then twice, and then the line walks by step, up to the high A and home to D. Its last step but one is odd: from A down to E♭.
+She is called three times, then twice, and then the line walks by step, up to the high A and home to D. On the way home the left hand sings the three sighs of her name once more, F E, E♭ D, B♭ A. The last step but one is odd: from A down to E♭.
 
 **The second**, the moon's, goes the same way from A, but on foot: A B♭ D · A B♭ D E · A B♭ D E F A. It fits over the first one, bar by bar.
 
