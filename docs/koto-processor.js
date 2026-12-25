@@ -2,6 +2,7 @@
 import { WasmKoto as KotoEngine } from './koto-wasm-engine.js';      // the engine in C (engine/koto.c); koto-engine.js is the same in JavaScript
 import { meshBody, placeBody, sketchBody } from './koto-model.js';
 
+const EASE = 180, CALM = 15;      // balance, below
 const soft = x => { const a = Math.abs(x); return a < 0.7 ? x : Math.sign(x) * (0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); };
 
 // The big screen of "Play together" has two kotos and the band on this thread (`share`). Each koto alone would see only its own work and find it bearable, so here all of it is judged together.
@@ -38,7 +39,7 @@ class KotoProcessor extends AudioWorkletProcessor {
     if (q.order && q.few && this.bodies.mesh) { const m = this.bodies.mesh; this.order = q.order; this.most = q.few; this.bodies.mesh = { ...m, modes: this.order.map(k => m.modes[k]) }; }      // phones: the resonances heard most, the loudest first; at the start `few` of them, more when the phone keeps up
     this.e = new KotoEngine(sampleRate, { lengths: q.lengths, body: this.sized(this.bodies[q.body]) });
     if (q.share && this.order) { this.hall = globalThis.KOTO_HALL ??= new Hall(); this.hall.kotos.add(this); this.heard = -Infinity; }
-    this.busy = this.blocks = this.bad = 0; this.queue = []; this.hits = []; this.tick = 0; this.volume = 1;
+    this.busy = this.blocks = this.bad = this.late = this.calm = this.dips = 0; this.first = q.few || Infinity; this.queue = []; this.hits = []; this.tick = 0; this.volume = 1;
     this.port.onmessage = ({ data: m }) => {
       if (m.type === 'song') this.queue = m.notes.map(n => ({ ...n, at: (m.at0 ?? currentTime + 0.1) + n.t })).sort((a, b) => a.at - b.at);
       else if (m.type === 'add') { const t0 = Math.max(currentTime, m.at0 ?? 0); this.queue = this.queue.concat(m.notes.map(n => ({ ...n, at: t0 + n.t }))).sort((a, b) => a.at - b.at); }      // more notes while others are waiting
@@ -83,14 +84,18 @@ class KotoProcessor extends AudioWorkletProcessor {
   aim() { return Math.min(this.order.length, this.want || 1e9, this.most || 1e9); }
   sized(b) { return this.order && b.kind === 'mesh' ? { ...b, modes: b.modes.slice(0, this.aim()) } : b; }
   fit() { if (!this.order || this.e.body.kind !== 'mesh') return; const K = this.aim(), e = this.e, was = e.K; this.wider = K > e.K; if (K === e.K || this.wider && !e.asleep) return; e.burst = null; if (this.wider) e.useBody({ ...this.bodies.mesh, modes: this.bodies.mesh.modes.slice(0, K) }); else e.shrink(K); this.map = null; this.wider = false; this.port.postMessage({ uses: e.K, why: this.want && K === this.want ? 'battery' : was < e.K ? 'spare' : 'late' }); }
-  // Phones: measures how long the work takes (the clock here counts whole milliseconds, so over two seconds). Too much: first the page draws less
-  // (once), then the quietest resonances go, and when even 60 are too many it says so (stored notes then). Time to spare: resonances come back,
-  // up to all 720, but never again as many as were once too many. The work grows as 176 + K resonances (timed in Safari's and Chrome's engines).
+  // Phones: measures how long the work takes, with that of the band (the clock here counts whole milliseconds, so over two seconds). A slow moment does not make a slow phone: a browser that compiles something,
+  // or a slow core of the processor, can take three times as long for a while. So what comes back by itself goes first: resonances, down to EASE, which is hardly heard. Only when it is still too much does the page
+  // draw less; after CALM times two seconds with time to spare it may draw everything again. Then the last resonances go, and when even 60 are too many it says so (stored notes then).
+  // Time to spare: resonances come back, up to all 720, but not again as many as were too many (more than at the start: once, else twice). The work grows as 176 + K resonances (timed in Safari's and Chrome's engines).
   balance() {
-    const load = this.busy / (this.blocks * 128 / sampleRate * 1000); this.busy = this.blocks = 0; if (this.report) this.port.postMessage({ work: load, K: this.e.K }); if (!this.order) return; const K = this.e.K;
-    if (load < .6) { this.bad = 0; const n = Math.min(this.order.length, Math.floor(.45 / Math.max(load, .05) * (176 + K) - 176), this.ceil ? Math.floor(.8 * this.ceil) : 1e9); if (n > K + 20 && K >= this.aim()) { this.most = n; this.fit(); } return; }
-    if (this.ease) { this.ease = false; this.port.postMessage({ heavy: load }); return; }
-    if (K > 60) { const n = Math.max(60, Math.round(K * Math.min(.7, .5 / load))); this.ceil = Math.min(this.ceil || 1e9, K); this.most = n; this.fit(); } else if (load > .85 && ++this.bad > 1) { this.bad = -1e9; this.port.postMessage({ slow: load }); }
+    const t = this.blocks * 128 / sampleRate * 1000, band = (globalThis.KOTO_BAND ?? 0) / t, own = this.busy / t, load = own + band; this.busy = this.blocks = globalThis.KOTO_BAND = 0; if (this.report) this.port.postMessage({ work: load, K: this.e.K }); if (!this.order) return; const K = this.e.K;
+    if (load < .6) {
+      this.bad = this.late = 0; if (this.gave && load < .4) { if (++this.calm >= CALM) { this.gave = false; this.port.postMessage({ calm: load }); } } else this.calm = 0;
+      const n = Math.min(this.order.length, Math.floor(Math.max(0, .45 - band) / Math.max(own, .05) * (176 + K) - 176), this.ceil ? Math.floor(.8 * this.ceil) : 1e9); if (n > K + 20 && K >= this.aim()) { this.most = n; this.fit(); } return;
+    }
+    this.late++; this.calm = 0; if (this.ease && this.late > 1 && K <= EASE) { this.ease = false; this.gave = true; this.port.postMessage({ heavy: load }); return; }
+    if (K > 60) { const n = Math.max(K > EASE ? EASE : 60, Math.round(K * Math.min(.7, .5 / load))); if (this.late === 1 && (K > this.first || !this.ease || this.dips++)) this.ceil = Math.min(this.ceil || 1e9, K); this.most = n; this.fit(); } else if (load > .85 && ++this.bad > 1) { this.bad = -1e9; this.port.postMessage({ slow: load }); }
   }
   // Where each calculated resonance goes in the list that the picture wants: all of them in their usual order, or only those in `keep`.
   places() { if (!this.order && !this.keep) return null; return this.map ??= Int32Array.from({ length: this.e.K }, (_, j) => { const k = this.order ? this.order[j] : j; return this.keep ? this.keep.indexOf(k) : k; }); }

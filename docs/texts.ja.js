@@ -107,6 +107,7 @@ const JA = {
   'store.more': '花びらがあと{n}枚',
   'store.yours': '購入ずみ',
   'store.petals': '花びら{n}枚',
+  'store.petal': '花びら1枚',
   'store.art': '絵',
   'dress.tryingOn': '試着中です。',
   'dress.trying': '{kind}：{name}',

@@ -114,6 +114,7 @@ export const EN = {
   'store.more': 'Petals missing: {n}',
   'store.yours': 'Yours',
   'store.petals': '{n} petals',
+  'store.petal': '1 petal',
   'store.art': 'Picture',
   'dress.tryingOn': 'Only tried on.',
   'dress.trying': '{kind}: {name}',      // such as "Bridges: Gold", followed by the button store.buy or store.more
