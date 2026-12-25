@@ -32,7 +32,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
   const p = piece({
     id: 'hina-no-yoru', title: 'Hina no yoru', scene: 'dolls', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 7.9],
     rough: 1,      // on the top step: the high D of the hop over a passing C of the other tune
-    players: [flute(.7, { lowest: 64 }), sangen(1.25, strings('E3 B3 E4')), bass(.1, strings('C2 D2 E2 F#2 G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4'))],
+    players: [flute(.85, { lowest: 64 }), sangen(1.4, strings('E3 B3 E4')), bass(.1, strings('C2 D2 E2 F#2 G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4'))],
     sections: [
       // The clock: its high tick is koto 2, its low one koto 1 with the bare finger. It strikes two. Then one doll blinks on the left, another on the right
       { name: 'lamps', bpm: 104, mark: 'mf', lead: '12 12 1/2', one: 'r 1,B4p 1,r 1,B4p 1|E3+f:B3 1,B4p 1,E3+f:B3 1,B4p 1|r .5,C5pt2 .5,n:B4p 1,r 1,E4p 1', two: 'E5\' 1,r 1,E5\' 1,r 1|E5\' 1,r 1,E5\' 1,r 1|E5\' 1,r 1,n:E5 .5,C5pt2 .5,r 1', band: [rests(3, 4), rests(3, 4), rests(3, 4)] },

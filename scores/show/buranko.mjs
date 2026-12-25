@@ -34,7 +34,7 @@ export default function ({ piece, bend, strings, flute }) {
   const high = six('- : n:B5- G5- . n:D5- C#5- . . : n:F#5- C#5- . n:D5- B4- . . : n:B5- F#5- . . . . . : n:B5- F#5- . n:D5- C#5^1~ . . : n:B5! F#5! . n:F#5 D5 . . : n:B5- G5- . n:D5- B4- . . : n:B5- F#5- . n:D5- n:C#5-');
   return bend(piece({
     id: 'buranko', title: 'Hitori buranko', scene: 'playground', both: true, even: true, expressed: true, bar: 3, strings: HER, second: OTHER,
-    taste: [1, 0, 11.9], players: [flute(.66)],
+    taste: [1, 0, 11.9], players: [flute(.72)],
     sections: [
       // she pushes the empty swing, then sits down on her own; for one bar they start together
       { name: 'push', bpm: 99, mark: 'mp', lead: '2 2 2 2', place: [null, '-1'], one: six('- . . . . . | - . . . . . | - . . . . . | F#3! . . C#4! . .'), two: low.slice(0, 4).join('|') },

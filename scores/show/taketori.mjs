@@ -20,7 +20,7 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
   // Under both there are bare fifths, nearly no thirds: it is not a sweet story. The shakuhachi is the moon: long tones and nothing else, and it stops when she arrives at its A.
   const AXE = 'D3! 2,D3! 2', ECHO = 'r .5,A3- 1.5,r .5,A3- 1.5';
   const p = piece({
-    id: 'taketori', title: 'Taketori', scene: 'kaguya', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [1, 0, 7.9], players: [flute(.27)],
+    id: 'taketori', title: 'Taketori', scene: 'kaguya', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [1, 0, 7.9], players: [flute(.33)],
     sections: [
       // the axe (koto 2) and its echo (koto 1); then a stalk shines. A game: three notes, and each koto adds one to what the other has just played; the sixth, the bright E, she adds before he has finished. The string that answers goes up with them, D, E♭, F, G
       { name: 'stalk', bpm: 76, mark: 'mp', lead: '12 1 2 1 12', place: ['1 0', '-1 0'],

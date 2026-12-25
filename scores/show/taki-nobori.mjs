@@ -25,7 +25,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, times, up }
   // The people clap the same three, three, seven, half as fast: stopped strokes of the shamisen (with soft up-strokes between them) and of the bass koto, and two strings of the koto that has no tune
   const beat = (hit, back) => `${hit} .5,${back} .5`, clap = (low, n = 3) => Array(n).fill(`${low} 1`).join(',') + (n < 4 ? ',r 1' : ''), rush = (...list) => list.map(x => `${x} .25,${x}u_ .25`).join(','), daka = (...list) => list.map(([x, y]) => `${x}x .5,${y}_ .25,${y}u_ .25`).join(',');
   return bend(piece({
-    id: 'taki-nobori', title: 'Taki-nobori', scene: 'carp', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 15.9], players: [sangen(1.15, THREE), bass(.1, DEEP)],
+    id: 'taki-nobori', title: 'Taki-nobori', scene: 'carp', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 15.9], players: [sangen(1.3, THREE), bass(.1, DEEP)],
     sections: [
       // Wind fills the streamers. The child calls three times, each time higher. Koto 2 answers: first the mother, at the same height, then the father, an octave lower, then both
       { name: 'flags', bpm: 124, mark: 'mp', lead: '12 1/2 1/2 1/2', place: [null, '.4 .4 1 .6'], one: bars('~D4 3 3,r .5,n:E4 .5', 'A4 .5,n:G4 .5,r 2.5,n:E4 .5', 'C5t2 .5,n:A4 .5,r 2.5,n:E4 .5', 'D5t2! .5,n:C5 .5,r 2.5,n:E4 .5'),

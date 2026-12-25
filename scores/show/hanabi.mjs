@@ -31,7 +31,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
   const SPARKS = 'G5+n:G4 1,f:D5 .5,F5+n:F4 1,f:C5 .5,D5+n:D4 1,f:A#4 .5,C5+n:C4 1,f:G4 .5', SPARKS2 = 'G4t2 1,f:D4 .5,F4 1,f:C4 .5,D4 1,f:A#3 .5,C4 1,f:G3 .5';
   return bend(piece({
     id: 'hanabi', title: 'Hanabi', scene: 'fireworks', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 6, taste: [1, 24, 47.9],
-    players: [flute(.38), sangen(1.2, strings('D3 G3 D4')), bass(.075, strings('C2 D2 D#2 F2 G2 A#2 B2 C3 D3 D#3 F3 G3 A#3 B3 C4 D4 F4'))],
+    players: [flute(.46), sangen(1.35, strings('D3 G3 D4')), bass(.075, strings('C2 D2 D#2 F2 G2 A#2 B2 C3 D3 D#3 F3 G3 A#3 B3 C4 D4 F4'))],
     sections: [
       { name: 'dusk', bpm: 168, mark: 'p', lead: '1 2 2 1',
         one: ['>1-6 3,r 2.5,B4 .5|r 1.5,G3- 1.5,D4- 3|G3- 3,D4- 1.5,D4- 1.5|r 1.5,B4+n:G4 1,f:D5 .5,B4w+n:G4 3', 'r 6|r 3,n:G4_ 3|r 3,n:G4_ 1.5,n:G4_ 1.5|r 6'],

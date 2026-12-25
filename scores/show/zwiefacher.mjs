@@ -27,7 +27,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
   const boots = (first, after, end) => `${first}! 1,E4_+C4_ 1,${after} 1,A3! 1,D4+n:F#4+f:A4 1,D4+n:F#4 .5,f:A3_ .5,D3! 1,C4_+A3_ .5,f:F#3_ .5,G3! 1,${end}`;
   return bend(piece({
     id: 'zwiefacher', title: 'Zwiefacher', scene: 'wiesn', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 10, taste: [1, 0, 19.4],
-    players: [flute(.65, { lowest: 64 }), sangen(1.3, strings('D3 G3 D4')), bass(.15, DEEP)],
+    players: [flute(.78, { lowest: 64 }), sangen(1.45, strings('D3 G3 D4')), bass(.15, DEEP)],
     sections: [
       // Four blows of the hammer, koto 2, and koto 1 counts: one, two, three, four. Foam, up to the last string but one; the band strikes up, and koto 1 claps
       { name: 'barrel', bpm: 166, mark: 'f', lead: '12 12', place: ['-1', '-1'],

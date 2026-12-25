@@ -15,12 +15,12 @@ export function shares(p) {
   for (const k of ['1', '2']) { let from = B[0].a; for (const b of B) if (heard(b.who, k)) { if (b.a - from > wait[0]) wait = [b.a - from, `before ${b.part} ${b.bar}`, k]; from = b.z; } if (B.at(-1).z - from > wait[0]) wait = [B.at(-1).z - from, 'at the end', k]; }
   const bad = [...each.map((v, i) => v < RULES.each - .005 && `koto ${i + 1} has the tune only ${Math.round(100 * v)}% of the time`), Math.abs(alone[0] - alone[1]) > RULES.apart && `one koto leads alone much more than the other (${alone.map(v => Math.round(100 * v)).join('% and ')}%)`, wait[0] > RULES.wait && `koto ${wait[2]} waits ${wait[0].toFixed(0)} s for the tune, ${wait[1]}`, nobody > RULES.nobody && `for ${Math.round(100 * nobody)}% of the time neither koto has the tune`].filter(Boolean); return { each, alone, nobody, wait, bad };
 }
-// ---- listening ---- how loud a file is as an ear hears it (A-weighted, IEC 61672), eight times a second
+// ---- listening ---- how loud a file is as an ear hears it (A-weighted, IEC 61672), eight times a second. Left and right are measured apart and their power is added: some strings of the koto come from left and right in opposite phase, and would nearly vanish if the two were added first
 const section = (b, a) => { let x1 = 0, x2 = 0, y1 = 0, y2 = 0; return x => { const y = b[0] * x + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; }; }, W = f => Math.tan(Math.PI * f / 24000);
 const high = (f, g) => { const p = W(f), q = W(g), n = 1 / ((1 + p) * (1 + q)); return section([n, -2 * n, n], [((p - 1) * (1 + q) + (q - 1) * (1 + p)) * n, (p - 1) * (q - 1) * n]); }, low = f => { const p = W(f), n = 1 / (1 + p) ** 2; return section([p * p * n, 2 * p * p * n, p * p * n], [2 * (p - 1) * (1 + p) * n, (p - 1) ** 2 * n]); }, STEP = 3000;
 export function loudness(file) {
-  const b = readFileSync(file), N = Math.floor((b.length - 44) / 8), F = [high(20.6, 20.6), high(107.7, 737.9), low(11900)], out = []; let e = 0;
-  for (let i = 0; i < N; i++) { const o = 44 + i * 8; let x = (b.readInt16LE(o) + b.readInt16LE(o + 2) + b.readInt16LE(o + 4) + b.readInt16LE(o + 6)) / 4 / 32768; for (const f of F) x = f(x); e += x * x * 1.585; if (i % STEP === STEP - 1) { out.push(10 * Math.log10(e / STEP + 1e-12)); e = 0; } } return out;
+  const b = readFileSync(file), N = Math.floor((b.length - 44) / 8), ear = () => [high(20.6, 20.6), high(107.7, 737.9), low(11900)], F = ear(), G = ear(), out = []; let e = 0;
+  for (let i = 0; i < N; i++) { const o = 44 + i * 8; let l = (b.readInt16LE(o) + b.readInt16LE(o + 4)) / 65536, r = (b.readInt16LE(o + 2) + b.readInt16LE(o + 6)) / 65536; for (const f of F) l = f(l); for (const f of G) r = f(r); e += (l * l + r * r) / 2 * 1.585; if (i % STEP === STEP - 1) { out.push(10 * Math.log10(e / STEP + 1e-12)); e = 0; } } return out;
 }
 const loud = v => { const s = v.filter(x => x > -75).sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(.8 * s.length))] : -90; };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -39,7 +39,7 @@ export default function ({ piece, bend, strings, sangen, bass, bars, rests }) {
   // bass koto. B: the heavy step on one, the tanuki's belly in the hole (stopped strokes, x), and on the last eighth the monk with one eye, always on the lowest string. STEPS: when koto 2 drums, only the steps
   const B = ['D2! 2,D2x .5,r .5,G#2x .25,r .25,G#2x .25,r .25,G2x .5,C2 .5', 'G2! 2,G2x .5,r .5,D#2x .25,r .25,D#2x .25,r .25,D2x .5,C2 .5', 'C2! 2,C2x .5,r .5,G2x .25,r .25,G2x .25,r .25,C2x .5,C2 .5', 'G#2! 2,G#2x .5,r .5,G2x .25,r .25,G2x .25,r .25,G2x .5,C2 .5'], STEPS = ['D2! 3,G#2! 1,G2! 1', 'G2! 3,D#2! 1,D2! 1', 'C2! 3,G2! 1,C2! 1', 'G#2! 3,D2! 2'];
   const p = piece({
-    id: 'hyakki-yagyo', title: 'Hyakki yagyō', scene: 'spirits', both: true, even: true, expressed: true, strings: strings(`${NIGHT} A5`), second: strings(`${NIGHT} G#5`), bar: 5, taste: [1, 0, 14.9], players: [sangen(1.12, strings('D3 G3 D4')), bass(.092, DEEP)],
+    id: 'hyakki-yagyo', title: 'Hyakki yagyō', scene: 'spirits', both: true, even: true, expressed: true, strings: strings(`${NIGHT} A5`), second: strings(`${NIGHT} G#5`), bar: 5, taste: [1, 0, 14.9], players: [sangen(1.25, strings('D3 G3 D4')), bass(.092, DEEP)],
     sections: [
       { name: 'far', bpm: 124, mark: 'p', lead: '2 1/2 1/2 2/1', place: ['1 .8/1.2 .8/1.2 1/1.3', '1 1/1.3 1/1.3 .8/1.2'],
         one: [bars('D3- 3,G3- 2', call('D4p', 'G#4p', 'G4p'), call('C4p', 'D#4p', 'D4p'), foot('G3-', 'C4', 'G3-', 'D5p', 'C5p')), bars('r 5', UNDER, LAST, 'r 1,f:C4_ 1,r 3')],

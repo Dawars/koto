@@ -41,7 +41,7 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
           bars('r .5,f:C4_ 1,n:E3_ 1,f:A3_ .5,n:C4_ 1,n:G3_ 1,f:B4_ .5,f:D4_ .5', 'r 6', 'r .5,f:C4_ 1,n:G3_ 1,f:C4_ .5,n:A3_ 1,n:C4_ 1,f:E4_ .5,f:D4_ .5', 'r 6',
             'r .5,f:B3_ 1,n:G3_ 1,f:B3_ .5,n:B3_ 1,n:G3_ 1,f:B4_ .5,f:D4_ .5', 'r 6', 'r .5,f:C4_ 1,n:G3_ 1,f:C4_ .5,n:A3_ 1,n:C4_ 1,f:E4_ .5,f:D4_ .5', 'r 6')],
         band: [bars('=E4_ 4.5,r 1.5', 'r 3,G4_ 3', '=G4_ 2,r 1,E5^_ 3', '=E5_w 4.5,r 1.5', 'r 6', 'r 2,D5^_ 4', '=D5_ 1.5,r 1.5,A4_ 3', '-G4_ 3,-A4_ 2,r 1')] },
-      { name: 'river', bpm: 156, mark: 'mp', lead: '1 1 1 1 2 2 2 2', place: ['0 0 0 0 .8', '.8 .8 .8 .8 .5'],      // the second tune: long notes over waves. Its F sharp is on no string: it has to be pressed for. Koto 1 has the first half, koto 2 the second, an octave lower, and the waves change places with it
+      { name: 'river', bpm: 156, mark: 'mp', lead: '1 1 1 1 2 2 2 2', place: ['0 0 0 0 .8', '.8 .8 .8 .8 0'],      // the second tune: long notes over waves. Its F sharp is on no string: it has to be pressed for. Koto 1 has the first half, koto 2 the second, an octave lower, and the waves change places with it
         one: [bars(
           'E5^2@3!+n:E4 4.5,D5!+n:D4 1.5', 'B4w!+n:B3 3,n:G3_ .5,f:B3_ .5,f:E4_ .5,n:G4_ 1.5', 'D5^2@3!+n:D4 4.5,B4!+n:B3 1.5', 'A4w! 3,n:A3_ .5,f:D4_ .5,f:E4_ .5,n:D4_ 1.5',
           'r 1.5,D4- 3,A4- 1.5', 'r 1.5,B4- 3,G4- 1.5', 'r 2,B4- 1.5,G4- 1.5,D4- 1', 'r 1.5,D4- 4.5'),
@@ -86,7 +86,7 @@ export default function ({ piece, bend, strings, flute, bars, rests }) {
           'B4!+n:B3 1,A4+n:A3 1,E4t2+n:E3 1,D5+n:D4 1,B4!+n:B3 1,A4+n:A3 1', 'D3/G3/G4!+n:D4 1.5,B4 1.5,E5 1.5,B4 1.5'),
           bars('r 1,f:D4_ .5,n:G3_ 1,f:D4_ .5,r 1,f:G3_ .5,r 1.5', 'r 1,f:C4_ .5,n:G4_ 1,f:C4_ .5,n:G4_ 1,f:D4_ .5,r 1.5', 'r .5,f:E4_ .5,f:G4_ 1.5,r 1,f:B4_ .5,f:G4_ 2', 'r 6', 'r 1,f:D4_ .5,r 1,f:D4_ .5,r 1,f:G4_ .5,f:A4_ 1.5', 'r 1,f:D4_ .5,f:G4_ 1.5,r 1,f:D4_ .5,f:B3_ 1.5', 'r 1.5,f:D3_ .5,r 2.5,f:D3_ .5,r 1', 'r .5,f:D4_ .5,f:G4_ .5,r .5,f:D5_ .5,f:E5_ .5,r .5,f:D5_ .5,f:B4_ .5,r .5,f:G4_ .5,f:D4_ .5')],
         band: [bars('=A5_ 2,r 4', 'r 3,G4^_ 3', '-B4_ 4.5,r 1.5', 'r 3,A4^_ 3', '-D5_ 6', 'r 3,E5^_ 3', '=E5_ 1.5,-D5_ 3,r 1.5', 'G5_w> 5,r 1')] },
-      { name: 'parting', bpm: 156, mark: 'mf', lead: '2 1 2 1 2 1', place: ['.2 .4 .6 .8 1', '.2 .4 .6 .8 1'],      // each has the other's song now: koto 2 asks and koto 1 answers. Then the last line torn in two: one has its beginning, the other its end, and each time the other waves, low and high
+      { name: 'parting', bpm: 156, mark: 'mf', lead: '2 1 2 1 2 1', place: ['.2 .3 .5 .6 .8', '.2 .3 .5 .6 .8'],      // each has the other's song now: koto 2 asks and koto 1 answers. Then the last line torn in two: one has its beginning, the other its end, and each time the other waves, low and high
         one: [bars('r 3,G3- 3', 'G4 1,A4 1,D5t2 1,B4! .5,f:A4 .5,f:G4 .5,E4 1.5', 'r 3,A3- 3', 'G4 1,A4 1,D5t2 1,E5 .5,f:D5 .5,f:B4 .5,A4 1.5', 'r 3,D4- 1.5,A4- 1.5', 'D5 1,B4! 1,A4w 4'),
           bars('r .5,f:E5° 1,n:D4_ 1,f:G5° 1.5,f:E5° 1,n:G4° .5,f:A4° .5', 'r 6', 'r .5,f:G5° 1,n:E4_ 1,f:E5° 1.5,f:G5° 1,n:G4° .5,f:A4° .5', 'r 6', 'r .5,f:G5° 1,n:E5° 1,f:G5° 1,f:G4_ .5,f:E4_ 1,f:G4° .5,f:A4° .5', 'r 6')],
         two: [bars(

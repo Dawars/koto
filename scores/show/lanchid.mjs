@@ -36,11 +36,11 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, rest
   const GARDON = (a, b, c, d) => `${a} 1.5,${b}x_ .25,r 1.25,${c} 1.5,${d}x_ .25,r 1.25`, DEEP3 = (a, b = a) => `${a} 3,${b}x_ .25,r 2.75`;
 
   const p = piece({
-    id: 'lanchid', title: 'Lánchíd', scene: 'budapest', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [4, 0, 15.9], players: [flute(.54), sangen(1.15), bass(.08, DEEP)],
+    id: 'lanchid', title: 'Lánchíd', scene: 'budapest', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [4, 0, 15.9], players: [flute(.6), sangen(1.3), bass(.08, DEEP)],
     rough: 6,      // where the two songs cross: passing notes, a second or a seventh apart
     sections: [
       // Dusk. The bell of the tram, the river; koto 1 hums Erdő, erdő, half as fast as it will be danced, and from the other bank koto 2 calls its first two notes back, F D
-      { name: 'far', bpm: 124, bar: 14, mark: 'p', lead: '1/2', place: [null, '1.5'], one: [wide(2, 'A5 .25,n:A5 .25,r .5,F4 .5,D4 .5,F4 .5,G4 .5,A4 .5,C5 .5,A4 .5,G4 .5,F4 .5,D4w 1.5'), wide(2, 'r 2,n:A3_ 1,r 1.5,f:C4_ 1,n:A3_ 1.5')],
+      { name: 'far', bpm: 124, bar: 14, mark: 'p', lead: '1/2', place: [null, '1'], one: [wide(2, 'A5 .25,n:A5 .25,r .5,F4 .5,D4 .5,F4 .5,G4 .5,A4 .5,C5 .5,A4 .5,G4 .5,F4 .5,D4w 1.5'), wide(2, 'r 2,n:A3_ 1,r 1.5,f:C4_ 1,n:A3_ 1.5')],
         two: wide(2, 'D3- 1,n:A3_ 1,n:D4_ 1,F3- 1,n:C4_ 1,n:A3_ 1,F5 .5,D5 .5'), band: [wide(2, 'r .5,D5^_w> 5,r 1.5'), rests(1, 14), wide(2, 'D2_ 3.5,F2_ 2,D2_ 1.5')] },
       // A Vidrócki híres nyája: two herdsmen sing it to each other, line by line, and the last line together. Whoever listens has the tremolo of a cimbalom, and in the pauses the bells of the herd, on the beat. The last bar already walks in the four steps of the next song: a bar of three slow beats is as long as one of four quicker ones
       { name: 'herd', bpm: 124, bar: 6, mark: 'mp', lead: '1 1 2 2 1 1 12 12', one: [wide(2, bars(VID[0], 'D3- 3', 'D3- .5,D5 .5,C5 .5,A4 .5,G4 1', VID[2], 'F5 .5,E5 .5,D5 .5,C5 .5,F5 .75,n:G5 .25', 'F5/D5 .75,A4- .75,F5 .75,D5 .75')), wide(2, bars('n:A3_ 1,f:D4_ 1,r 1', 'n:C4_ 1,r 2', 'n:*D4+G4 3', 'r 3', 'n:C4_ 1,f:A3_ 1,r 1', 'n:C4_ 1,f:C4_ 1,f:A3_ 1', 'n:A3_ 3', 'n:D4_ 3'))],

@@ -33,7 +33,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
   const ROLL = [null, ['p_', 'p_'], ['p', 'p_'], ['p!', 'p'], ['_', 'p!'], ['', '_'], ['!', '']], beat = (k, one) => k ? [0, 1, 1, 1].map(i => `s${k < 0 ? 3 : 2}${ROLL[Math.min(6, Math.abs(k) + (one && !i ? 1 : 0))][i]} .25`).join(',') : 'r 1', roll = (...n) => n.map((k, i) => beat(k, !i)).join(','), bell = (...n) => `D2_ 1,${n.map(k => beat(k)).join(',')}`;
   const heart = (x = 'D2') => `${x}p! .5,${x}p .5,r 2`;
   const p = piece({
-    id: 'hyu-dorodoro', title: 'Hyū-dorodoro', scene: 'graves', both: true, even: true, expressed: true, strings: BOTH, second: BOTH, bar: 3, taste: [1, 0, 17.9], players: [flute(.7), sangen(1.25), bass(.145, DEEP)],
+    id: 'hyu-dorodoro', title: 'Hyū-dorodoro', scene: 'graves', both: true, even: true, expressed: true, strings: BOTH, second: BOTH, bar: 3, taste: [1, 0, 17.9], players: [flute(.85), sangen(1.55), bass(.145, DEEP)],
     sections: [
       // The hook three times as slow: three steps, a hole, a wail. First koto 1 steps and koto 2 wails, then the other way round. Whoever does not step rolls the drum and knocks, on two, on three, on both: that will be the waltz. Then "do" on the beat (koto 1) and "ro" after it (koto 2), and behind them the hyū of the shakuhachi
       { name: 'mist', bpm: 148, mark: 'mp', lead: '1 1 1 2 2 2 2 1 12 12 12 2', place: ['1 1 1 1 1 1 1 1 1 1 1 .3', '1 1 1 1 1 1 1 1 1 1 1 .3'],
@@ -45,7 +45,7 @@ export default function ({ piece, bend, strings, flute, sangen, bass, bars, time
           bars(rests(4, 3), 'r 2,D4x_ 1', rests(5, 3), bones('D4', 'D4', '_'), bones('D4')),
           bars(bell(0, 1), roll(2, 3, 3), roll(3, 3, 3), roll(3, 2, 1), bell(1, 2), roll(2, 3, 3), roll(3, 3, 3), roll(3, 2, -2), bell(1, 2), roll(2, 3, 3), roll(4, 4, 4), roll(4, 4, 5))] },
       // Steps in one koto, floating up in the other, and whoever has no tune knocks on two and three. After eight bars they change places. In the holes only the bass koto sounds, where the foot of the living would be; at the end of every eight bars the foot does land
-      { name: 'waltz', bpm: 148, mark: 'mf', lead: '1 2 1 2 1 1 2 2 2 1 2 1 2 2 1 1', place: ['-1 -1 -1 -1 -1 -1 -1 -1 .8', '.8 .8 .8 .8 .8 .8 .8 .8 -1'],
+      { name: 'waltz', bpm: 148, mark: 'mf', lead: '1 2 1 2 1 1 2 2 2 1 2 1 2 2 1 1', place: ['-1 0 -1 0 -1 -1 0 0 0 .5 0 .5 0 0 .5 .5', '0 .5 0 .5 0 0 .5 .5 -1 0 -1 0 -1 -1 0 0'],
         one: [bars(OPEN, knock('F#4', 'D#4', 'A#3'), FALL, knock('F#4', 'D4', 'A3'), 'D#5 1,D5 1,A#4 1', 'D5 1,A4^1~@.5! 2', knock('D5', 'D5', 'D4', 'A4'), 'r 1,F#5-+n:A4_ 1,D5-+n:F#4_ 1',
           knock('D5', 'F#5', 'D4', 'A#4'), GLIDE_A, knock('D5', 'F#5', 'D4', 'A4'), HIGHER, 'A#3- 1,D#4- 1,F#4- 1', knock('F#4', 'D4', 'D4', 'D3'), HOME, 'D5w!+n:D4 3'),
           bars('r 1,n:A3_ 1,r 1', 'r 2.5,f:A#3p_ .5', 'r 1,n:A3_ 1,r 1', 'r 2.5,f:A#3p_ .5', 'r 2.5,f:F#4_ .5', 'r 2,n:D4_ .5,f:F#4_ .5', 'r 2.5,f:A4p_ .5', 'r 2.5,f:F#4_ .5',

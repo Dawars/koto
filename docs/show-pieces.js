@@ -9,7 +9,7 @@ export const PIECES = {
   const FROM_D = under('D5 n:A4 . C5 n:G4 . A4 n:F4 | . D5 n:G4 . C5 n:A4 G4 n:F4'), FROM_C = under('C5 n:G4 . A4 n:F4 . G4 n:D4 | . C5 n:F4 . A4 n:G4 F4 n:D4'), FROM_A = under('A4 n:F4 . G4 n:D4 . F4 n:C4 | . A4 n:D4 . G4 n:F4 D4 n:C4'), LOW = on('C4p n:G3p . A3p n:F3p . G3p n:D3p | . C4p n:F3p . A3p n:G3p F3p .');
 
   const p = piece({
-    id: 'amadare', title: 'Amadare', scene: 'rain', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 8], players: [flute(.62)],
+    id: 'amadare', title: 'Amadare', scene: 'rain', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 8], players: [flute(.68)],
     sections: [
       { name: 'eaves', bpm: 96, mark: 'mp', lead: '1/2 1 12 12', place: ['0', '1'], one: bars('D5 3.5,r .5', 'r .5,n:C5°_ 1.5,A4w 2', on(HI)),
         two: [bars('r 1,n:D5°_ 2.5,C5 .5', 'r 3,n:A4°_ 1', on(TO)), 'r 4|r 4|n:D3_ 4|n:G3_ 4'], band: ['r 4|r 4|A4_^< 4|=A4_> 3,r 1'] },
@@ -52,7 +52,7 @@ export const PIECES = {
   const high = six('- : n:B5- G5- . n:D5- C#5- . . : n:F#5- C#5- . n:D5- B4- . . : n:B5- F#5- . . . . . : n:B5- F#5- . n:D5- C#5^1~ . . : n:B5! F#5! . n:F#5 D5 . . : n:B5- G5- . n:D5- B4- . . : n:B5- F#5- . n:D5- n:C#5-');
   return bend(piece({
     id: 'buranko', title: 'Hitori buranko', scene: 'playground', both: true, even: true, expressed: true, bar: 3, strings: HER, second: OTHER,
-    taste: [1, 0, 11.9], players: [flute(.66)],
+    taste: [1, 0, 11.9], players: [flute(.72)],
     sections: [
       { name: 'push', bpm: 99, mark: 'mp', lead: '2 2 2 2', place: [null, '-1'], one: six('- . . . . . | - . . . . . | - . . . . . | F#3! . . C#4! . .'), two: low.slice(0, 4).join('|') },
       { name: 'call', bpm: 99, lead: '1 1 1 1 12 12 12 12', place: [null, '-1 -1 -1 -1 -1 -1 0'],
@@ -103,7 +103,7 @@ export const PIECES = {
   const stir = line => line.replace(/(([A-G]#?\d)\S*) 1,/, '$1 .75,f:$2_ .25,');
 
   const p = piece({
-    id: 'chiru-momiji', title: 'Chiru momiji', scene: 'autumn', both: true, even: true, expressed: true, bar: 3, strings: ONE, second: TWO, taste: [7, 12, 23.9], players: [flute(.64)], sections: [
+    id: 'chiru-momiji', title: 'Chiru momiji', scene: 'autumn', both: true, even: true, expressed: true, bar: 3, strings: ONE, second: TWO, taste: [7, 12, 23.9], players: [flute(.7)], sections: [
       { name: 'fans', bpm: 82, mark: 'p', lead: '2 1', one: ['r 3|D5+n:G4 1,D5 1,r 1', 'r 2,n:D4° 1|r 3'], two: ['G4+n:G3 1,G4 1,r 1|r 3', 'r 3|r 2,n:G4° 1'], band: ['r 3|r 3'] },
       { name: 'leaf', bpm: 82, mark: 'mp', lead: '1 2 2 2 12 12 1', place: [null, '1'],
         one: [bars(LEAF, 'A4w+n:C4 3', 'r 1,C5- 1,n:D#5_ .5,f:C5_ .5', 'G4-+n:D#3 3', TURNS, 'A4+n:D4 .5,C5 1,D5w 1.5', FALLS), bars(rests(3, 3), small('D#5', 'C5', 'G4'), rests(3, 3))],
@@ -151,7 +151,7 @@ export const PIECES = {
   const SPARKS = 'G5+n:G4 1,f:D5 .5,F5+n:F4 1,f:C5 .5,D5+n:D4 1,f:A#4 .5,C5+n:C4 1,f:G4 .5', SPARKS2 = 'G4t2 1,f:D4 .5,F4 1,f:C4 .5,D4 1,f:A#3 .5,C4 1,f:G3 .5';
   return bend(piece({
     id: 'hanabi', title: 'Hanabi', scene: 'fireworks', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 6, taste: [1, 24, 47.9],
-    players: [flute(.38), sangen(1.2, strings('D3 G3 D4')), bass(.075, strings('C2 D2 D#2 F2 G2 A#2 B2 C3 D3 D#3 F3 G3 A#3 B3 C4 D4 F4'))],
+    players: [flute(.46), sangen(1.35, strings('D3 G3 D4')), bass(.075, strings('C2 D2 D#2 F2 G2 A#2 B2 C3 D3 D#3 F3 G3 A#3 B3 C4 D4 F4'))],
     sections: [
       { name: 'dusk', bpm: 168, mark: 'p', lead: '1 2 2 1',
         one: ['>1-6 3,r 2.5,B4 .5|r 1.5,G3- 1.5,D4- 3|G3- 3,D4- 1.5,D4- 1.5|r 1.5,B4+n:G4 1,f:D5 .5,B4w+n:G4 3', 'r 6|r 3,n:G4_ 3|r 3,n:G4_ 1.5,n:G4_ 1.5|r 6'],
@@ -218,7 +218,7 @@ export const PIECES = {
   const walk = (x, y, a = 'D4') => { const up = z => z.replace('!', ''); return `${x} .5,${a}h_ .5,${up(x)}u_ .5,${a}h_ .5,${y} .5,D4h_ .5,${up(y)}u_ .5,D4h_ .5`; };
   return bend(piece({
     id: 'hatsuhi', title: 'Hatsuhi', scene: 'newyear', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [8, 0, 15.9], rough: 1,      // the G under the second F# of the sunrise
-    players: [flute(.45, { lowest: 64 }), { ...sangen(1.45), pan: .55 }, { ...bass(.09, GREAT), pan: -.55 }],
+    players: [flute(.55, { lowest: 64 }), { ...sangen(1.6), pan: .55 }, { ...bass(.09, GREAT), pan: -.55 }],
     sections: [
       { name: 'night', bpm: 124, mark: 'mp', lead: '1 1/2 12', place: ['1', '1'],      // the tune at half its speed, thrown over once; where its F# belongs nobody plucks: the hole. Two claps of cold hands
         one: ['D3! 2,D3! .5,n:A3 1.5|D3! .5,A3 1.5,r 2|r 1,D5 .5,B4 .5,A4 1,A4 1'],
@@ -276,7 +276,7 @@ export const PIECES = {
   const p = piece({
     id: 'hina-no-yoru', title: 'Hina no yoru', scene: 'dolls', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 7.9],
     rough: 1,      // on the top step: the high D of the hop over a passing C of the other tune
-    players: [flute(.7, { lowest: 64 }), sangen(1.25, strings('E3 B3 E4')), bass(.1, strings('C2 D2 E2 F#2 G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4'))],
+    players: [flute(.85, { lowest: 64 }), sangen(1.4, strings('E3 B3 E4')), bass(.1, strings('C2 D2 E2 F#2 G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4'))],
     sections: [
       { name: 'lamps', bpm: 104, mark: 'mf', lead: '12 12 1/2', one: 'r 1,B4p 1,r 1,B4p 1|E3+f:B3 1,B4p 1,E3+f:B3 1,B4p 1|r .5,C5pt2 .5,n:B4p 1,r 1,E4p 1', two: 'E5\' 1,r 1,E5\' 1,r 1|E5\' 1,r 1,E5\' 1,r 1|E5\' 1,r 1,n:E5 .5,C5pt2 .5,r 1', band: [rests(3, 4), rests(3, 4), rests(3, 4)] },
       { name: 'first steps', bpm: 104, mark: 'mp', lead: '1 1', one: bars(hop(one(1), 't1'), bow(one(1), 't2')), two: `E5\' 1,B4p 1,E5\' 1,B4p 1|E5\' 1,C5p 1,${PON} 1,B3 .5,n:C4 .5`, band: [rests(2, 4), rests(2, 4), rests(2, 4)] },
@@ -338,7 +338,7 @@ export const PIECES = {
           bars('r .5,f:C4_ 1,n:E3_ 1,f:A3_ .5,n:C4_ 1,n:G3_ 1,f:B4_ .5,f:D4_ .5', 'r 6', 'r .5,f:C4_ 1,n:G3_ 1,f:C4_ .5,n:A3_ 1,n:C4_ 1,f:E4_ .5,f:D4_ .5', 'r 6',
             'r .5,f:B3_ 1,n:G3_ 1,f:B3_ .5,n:B3_ 1,n:G3_ 1,f:B4_ .5,f:D4_ .5', 'r 6', 'r .5,f:C4_ 1,n:G3_ 1,f:C4_ .5,n:A3_ 1,n:C4_ 1,f:E4_ .5,f:D4_ .5', 'r 6')],
         band: [bars('=E4_ 4.5,r 1.5', 'r 3,G4_ 3', '=G4_ 2,r 1,E5^_ 3', '=E5_w 4.5,r 1.5', 'r 6', 'r 2,D5^_ 4', '=D5_ 1.5,r 1.5,A4_ 3', '-G4_ 3,-A4_ 2,r 1')] },
-      { name: 'river', bpm: 156, mark: 'mp', lead: '1 1 1 1 2 2 2 2', place: ['0 0 0 0 .8', '.8 .8 .8 .8 .5'],      // the second tune: long notes over waves. Its F sharp is on no string: it has to be pressed for. Koto 1 has the first half, koto 2 the second, an octave lower, and the waves change places with it
+      { name: 'river', bpm: 156, mark: 'mp', lead: '1 1 1 1 2 2 2 2', place: ['0 0 0 0 .8', '.8 .8 .8 .8 0'],      // the second tune: long notes over waves. Its F sharp is on no string: it has to be pressed for. Koto 1 has the first half, koto 2 the second, an octave lower, and the waves change places with it
         one: [bars(
           'E5^2@3!+n:E4 4.5,D5!+n:D4 1.5', 'B4w!+n:B3 3,n:G3_ .5,f:B3_ .5,f:E4_ .5,n:G4_ 1.5', 'D5^2@3!+n:D4 4.5,B4!+n:B3 1.5', 'A4w! 3,n:A3_ .5,f:D4_ .5,f:E4_ .5,n:D4_ 1.5',
           'r 1.5,D4- 3,A4- 1.5', 'r 1.5,B4- 3,G4- 1.5', 'r 2,B4- 1.5,G4- 1.5,D4- 1', 'r 1.5,D4- 4.5'),
@@ -383,7 +383,7 @@ export const PIECES = {
           'B4!+n:B3 1,A4+n:A3 1,E4t2+n:E3 1,D5+n:D4 1,B4!+n:B3 1,A4+n:A3 1', 'D3/G3/G4!+n:D4 1.5,B4 1.5,E5 1.5,B4 1.5'),
           bars('r 1,f:D4_ .5,n:G3_ 1,f:D4_ .5,r 1,f:G3_ .5,r 1.5', 'r 1,f:C4_ .5,n:G4_ 1,f:C4_ .5,n:G4_ 1,f:D4_ .5,r 1.5', 'r .5,f:E4_ .5,f:G4_ 1.5,r 1,f:B4_ .5,f:G4_ 2', 'r 6', 'r 1,f:D4_ .5,r 1,f:D4_ .5,r 1,f:G4_ .5,f:A4_ 1.5', 'r 1,f:D4_ .5,f:G4_ 1.5,r 1,f:D4_ .5,f:B3_ 1.5', 'r 1.5,f:D3_ .5,r 2.5,f:D3_ .5,r 1', 'r .5,f:D4_ .5,f:G4_ .5,r .5,f:D5_ .5,f:E5_ .5,r .5,f:D5_ .5,f:B4_ .5,r .5,f:G4_ .5,f:D4_ .5')],
         band: [bars('=A5_ 2,r 4', 'r 3,G4^_ 3', '-B4_ 4.5,r 1.5', 'r 3,A4^_ 3', '-D5_ 6', 'r 3,E5^_ 3', '=E5_ 1.5,-D5_ 3,r 1.5', 'G5_w> 5,r 1')] },
-      { name: 'parting', bpm: 156, mark: 'mf', lead: '2 1 2 1 2 1', place: ['.2 .4 .6 .8 1', '.2 .4 .6 .8 1'],      // each has the other's song now: koto 2 asks and koto 1 answers. Then the last line torn in two: one has its beginning, the other its end, and each time the other waves, low and high
+      { name: 'parting', bpm: 156, mark: 'mf', lead: '2 1 2 1 2 1', place: ['.2 .3 .5 .6 .8', '.2 .3 .5 .6 .8'],      // each has the other's song now: koto 2 asks and koto 1 answers. Then the last line torn in two: one has its beginning, the other its end, and each time the other waves, low and high
         one: [bars('r 3,G3- 3', 'G4 1,A4 1,D5t2 1,B4! .5,f:A4 .5,f:G4 .5,E4 1.5', 'r 3,A3- 3', 'G4 1,A4 1,D5t2 1,E5 .5,f:D5 .5,f:B4 .5,A4 1.5', 'r 3,D4- 1.5,A4- 1.5', 'D5 1,B4! 1,A4w 4'),
           bars('r .5,f:E5° 1,n:D4_ 1,f:G5° 1.5,f:E5° 1,n:G4° .5,f:A4° .5', 'r 6', 'r .5,f:G5° 1,n:E4_ 1,f:E5° 1.5,f:G5° 1,n:G4° .5,f:A4° .5', 'r 6', 'r .5,f:G5° 1,n:E5° 1,f:G5° 1,f:G4_ .5,f:E4_ 1,f:G4° .5,f:A4° .5', 'r 6')],
         two: [bars(
@@ -411,7 +411,7 @@ export const PIECES = {
   const S = ['D3+G3! .5,G3u .5,r 1,D3 .5,C4u .5,G#3+D#4! 1,G3 1', 'D#3+G3! .5,G3u .5,r 1,D3 .5,C4u .5,D#3+G#3! 1,D3 1', 'C4+G4! .5,G3u .5,r 1,G3 .5,C4u .5,G3+D4! 1,C4 1', 'G#3+D#4! .5,G#3u .5,r 1,G#3 .5,C4u .5,C4+G4 1,G3 1'], WALK = ['D3+G3! 1,G3u 1,D3 1,G#3! 1,G3u 1', 'D#3+G3! 1,G3u 1,D3 1,G#3! 1,D3u 1', 'C4+G4! 1,G3u 1,G3 1,G3! 1,C4u 1', 'G#3+D#4! 1,C4u 1,G#3 1,D3+G3! 2'];
   const B = ['D2! 2,D2x .5,r .5,G#2x .25,r .25,G#2x .25,r .25,G2x .5,C2 .5', 'G2! 2,G2x .5,r .5,D#2x .25,r .25,D#2x .25,r .25,D2x .5,C2 .5', 'C2! 2,C2x .5,r .5,G2x .25,r .25,G2x .25,r .25,C2x .5,C2 .5', 'G#2! 2,G#2x .5,r .5,G2x .25,r .25,G2x .25,r .25,G2x .5,C2 .5'], STEPS = ['D2! 3,G#2! 1,G2! 1', 'G2! 3,D#2! 1,D2! 1', 'C2! 3,G2! 1,C2! 1', 'G#2! 3,D2! 2'];
   const p = piece({
-    id: 'hyakki-yagyo', title: 'Hyakki yagyō', scene: 'spirits', both: true, even: true, expressed: true, strings: strings(`${NIGHT} A5`), second: strings(`${NIGHT} G#5`), bar: 5, taste: [1, 0, 14.9], players: [sangen(1.12, strings('D3 G3 D4')), bass(.092, DEEP)],
+    id: 'hyakki-yagyo', title: 'Hyakki yagyō', scene: 'spirits', both: true, even: true, expressed: true, strings: strings(`${NIGHT} A5`), second: strings(`${NIGHT} G#5`), bar: 5, taste: [1, 0, 14.9], players: [sangen(1.25, strings('D3 G3 D4')), bass(.092, DEEP)],
     sections: [
       { name: 'far', bpm: 124, mark: 'p', lead: '2 1/2 1/2 2/1', place: ['1 .8/1.2 .8/1.2 1/1.3', '1 1/1.3 1/1.3 .8/1.2'],
         one: [bars('D3- 3,G3- 2', call('D4p', 'G#4p', 'G4p'), call('C4p', 'D#4p', 'D4p'), foot('G3-', 'C4', 'G3-', 'D5p', 'C5p')), bars('r 5', UNDER, LAST, 'r 1,f:C4_ 1,r 3')],
@@ -473,7 +473,7 @@ export const PIECES = {
   const ROLL = [null, ['p_', 'p_'], ['p', 'p_'], ['p!', 'p'], ['_', 'p!'], ['', '_'], ['!', '']], beat = (k, one) => k ? [0, 1, 1, 1].map(i => `s${k < 0 ? 3 : 2}${ROLL[Math.min(6, Math.abs(k) + (one && !i ? 1 : 0))][i]} .25`).join(',') : 'r 1', roll = (...n) => n.map((k, i) => beat(k, !i)).join(','), bell = (...n) => `D2_ 1,${n.map(k => beat(k)).join(',')}`;
   const heart = (x = 'D2') => `${x}p! .5,${x}p .5,r 2`;
   const p = piece({
-    id: 'hyu-dorodoro', title: 'Hyū-dorodoro', scene: 'graves', both: true, even: true, expressed: true, strings: BOTH, second: BOTH, bar: 3, taste: [1, 0, 17.9], players: [flute(.7), sangen(1.25), bass(.145, DEEP)],
+    id: 'hyu-dorodoro', title: 'Hyū-dorodoro', scene: 'graves', both: true, even: true, expressed: true, strings: BOTH, second: BOTH, bar: 3, taste: [1, 0, 17.9], players: [flute(.85), sangen(1.55), bass(.145, DEEP)],
     sections: [
       { name: 'mist', bpm: 148, mark: 'mp', lead: '1 1 1 2 2 2 2 1 12 12 12 2', place: ['1 1 1 1 1 1 1 1 1 1 1 .3', '1 1 1 1 1 1 1 1 1 1 1 .3'],
         one: [bars('D5w!+n:D4 3', 'r 2,A#4!+n:A#3 1', 'A4w!+n:A3 3', 'r 2,A#3p! 1', 'D3- 3', 'n:A4° 1,D4p! 1,r 1', 'r 1,D4p! 1,D4p! 1', 'r 1,D5^1!+n:D4 2', 'D3 1,D3 1,D3 1', 'D3! 1,D3! 1,D3! 1', 'r 1,D4p! 1,D4p! 1', 'r 1,D4p! 1,D4p! 1'),
@@ -483,7 +483,7 @@ export const PIECES = {
         band: [bars('r 3', 'r 1,D4^_ 2', '=D4_> 2.5,r .5', 'r 3', 'r 1,D5^_ 2', '=D5w_ 3', `=D5_ .875,${swoop('D5', -5, .25)},/A4_> .625,r .5`, 'r 3', 'r 3', `D5^_ .875,${swoop('D5', 7, .25)},/A5w_ .625`, '=A5_ 3', '-A5_< 2.5,r .5'),
           bars(rests(4, 3), 'r 2,D4x_ 1', rests(5, 3), bones('D4', 'D4', '_'), bones('D4')),
           bars(bell(0, 1), roll(2, 3, 3), roll(3, 3, 3), roll(3, 2, 1), bell(1, 2), roll(2, 3, 3), roll(3, 3, 3), roll(3, 2, -2), bell(1, 2), roll(2, 3, 3), roll(4, 4, 4), roll(4, 4, 5))] },
-      { name: 'waltz', bpm: 148, mark: 'mf', lead: '1 2 1 2 1 1 2 2 2 1 2 1 2 2 1 1', place: ['-1 -1 -1 -1 -1 -1 -1 -1 .8', '.8 .8 .8 .8 .8 .8 .8 .8 -1'],
+      { name: 'waltz', bpm: 148, mark: 'mf', lead: '1 2 1 2 1 1 2 2 2 1 2 1 2 2 1 1', place: ['-1 0 -1 0 -1 -1 0 0 0 .5 0 .5 0 0 .5 .5', '0 .5 0 .5 0 0 .5 .5 -1 0 -1 0 -1 -1 0 0'],
         one: [bars(OPEN, knock('F#4', 'D#4', 'A#3'), FALL, knock('F#4', 'D4', 'A3'), 'D#5 1,D5 1,A#4 1', 'D5 1,A4^1~@.5! 2', knock('D5', 'D5', 'D4', 'A4'), 'r 1,F#5-+n:A4_ 1,D5-+n:F#4_ 1',
           knock('D5', 'F#5', 'D4', 'A#4'), GLIDE_A, knock('D5', 'F#5', 'D4', 'A4'), HIGHER, 'A#3- 1,D#4- 1,F#4- 1', knock('F#4', 'D4', 'D4', 'D3'), HOME, 'D5w!+n:D4 3'),
           bars('r 1,n:A3_ 1,r 1', 'r 2.5,f:A#3p_ .5', 'r 1,n:A3_ 1,r 1', 'r 2.5,f:A#3p_ .5', 'r 2.5,f:F#4_ .5', 'r 2,n:D4_ .5,f:F#4_ .5', 'r 2.5,f:A4p_ .5', 'r 2.5,f:F#4_ .5',
@@ -569,10 +569,10 @@ export const PIECES = {
   const GARDON = (a, b, c, d) => `${a} 1.5,${b}x_ .25,r 1.25,${c} 1.5,${d}x_ .25,r 1.25`, DEEP3 = (a, b = a) => `${a} 3,${b}x_ .25,r 2.75`;
 
   const p = piece({
-    id: 'lanchid', title: 'Lánchíd', scene: 'budapest', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [4, 0, 15.9], players: [flute(.54), sangen(1.15), bass(.08, DEEP)],
+    id: 'lanchid', title: 'Lánchíd', scene: 'budapest', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [4, 0, 15.9], players: [flute(.6), sangen(1.3), bass(.08, DEEP)],
     rough: 6,      // where the two songs cross: passing notes, a second or a seventh apart
     sections: [
-      { name: 'far', bpm: 124, bar: 14, mark: 'p', lead: '1/2', place: [null, '1.5'], one: [wide(2, 'A5 .25,n:A5 .25,r .5,F4 .5,D4 .5,F4 .5,G4 .5,A4 .5,C5 .5,A4 .5,G4 .5,F4 .5,D4w 1.5'), wide(2, 'r 2,n:A3_ 1,r 1.5,f:C4_ 1,n:A3_ 1.5')],
+      { name: 'far', bpm: 124, bar: 14, mark: 'p', lead: '1/2', place: [null, '1'], one: [wide(2, 'A5 .25,n:A5 .25,r .5,F4 .5,D4 .5,F4 .5,G4 .5,A4 .5,C5 .5,A4 .5,G4 .5,F4 .5,D4w 1.5'), wide(2, 'r 2,n:A3_ 1,r 1.5,f:C4_ 1,n:A3_ 1.5')],
         two: wide(2, 'D3- 1,n:A3_ 1,n:D4_ 1,F3- 1,n:C4_ 1,n:A3_ 1,F5 .5,D5 .5'), band: [wide(2, 'r .5,D5^_w> 5,r 1.5'), rests(1, 14), wide(2, 'D2_ 3.5,F2_ 2,D2_ 1.5')] },
       { name: 'herd', bpm: 124, bar: 6, mark: 'mp', lead: '1 1 2 2 1 1 12 12', one: [wide(2, bars(VID[0], 'D3- 3', 'D3- .5,D5 .5,C5 .5,A4 .5,G4 1', VID[2], 'F5 .5,E5 .5,D5 .5,C5 .5,F5 .75,n:G5 .25', 'F5/D5 .75,A4- .75,F5 .75,D5 .75')), wide(2, bars('n:A3_ 1,f:D4_ 1,r 1', 'n:C4_ 1,r 2', 'n:*D4+G4 3', 'r 3', 'n:C4_ 1,f:A3_ 1,r 1', 'n:C4_ 1,f:C4_ 1,f:A3_ 1', 'n:A3_ 3', 'n:D4_ 3'))],
         two: [wide(2, bars('D3- 3', 'G3- 2,D5 .5,A4 .5', VID[1], 'F3- 3', 'G3- 2,F3- 1', VID[3])), wide(2, bars('n:*A3+D4 3', 'n:*C4+G4 2,r 1', 'n:G3_ 1,f:D4_ 1,f:G4_ 1', 'n:G3_ 3', 'n:*A3+C4 3', 'n:*C4+G4 2,n:*A3+C4 1', 'n:D3_ 1,f:A3_ 1,n:A3_ 1', 'n:D3_ 3'))],
@@ -663,7 +663,7 @@ export const PIECES = {
     bass: bars('F2 1.5,C3 1.5', 'F2p 1.5,A2p 1.5', step('A#2', 'F2'), step('C3', 'C2'), 'F2+C3p! 3', 'C2p! 3', 'F2p! 3') };
   const part = (name, mark, p) => ({ name, bpm: 84, ...(mark ? { mark } : {}), lead: p.lead, one: p.one, two: p.two, band: [p.flute, p.bass] });
   return bend(piece({
-    id: 'ryugu', title: 'Ryūgū', scene: 'ryugu', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 3, taste: [1, 0, 11.9], rough: 2, players: [flute(.64), bass(.1, TURTLE)],
+    id: 'ryugu', title: 'Ryūgū', scene: 'ryugu', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 3, taste: [1, 0, 11.9], rough: 2, players: [flute(.8), bass(.1, TURTLE)],
     sections: [part('down', 'mp', down), part('gate', '', gate), part('lamps', 'mf', lamps), part('eight arms', '', arms), part('three years', 'mp', years), part('box', 'mp', box), part('old', 'p', old), part('sea', 'mf', sea), part('sand', 'mf', sand)],
   }), { down: [[0, 78], [12, 82]], lamps: [[0, 82], [12, 84]], 'eight arms': [[0, 84], [18, 84], [24, 81]], 'three years': [[0, 79], [12, 68]], box: [[0, 66], [6, 63]], old: [[0, 64], [12, 66], [21, 74]], sea: [[0, 77], [9, 83], [18, 83], [24, 81]], sand: [[0, 79], [3, 76], [6, 72], [9, 66], [12, 59], [18, 52]] },
   [['eight arms', 18], ['three years', 3], ['three years', 11.5, 'p'], ['old', 18], ['sea', 6], ['sea', 12, 'f'], ['sea', 18], ['sand', 13], ['sand', 18, 'mp']]);
@@ -672,7 +672,7 @@ export const PIECES = {
   const ONE = strings('D3 D#3 A3 D4 D#4 G4 A4 A#4 D5 E5 F5 A5 D6'), TWO = strings('D3 D#3 F3 G3 A3 A#3 D4 E4 F4 A4 A#4 D5 E5');
   const AXE = 'D3! 2,D3! 2', ECHO = 'r .5,A3- 1.5,r .5,A3- 1.5';
   const p = piece({
-    id: 'taketori', title: 'Taketori', scene: 'kaguya', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [1, 0, 7.9], players: [flute(.27)],
+    id: 'taketori', title: 'Taketori', scene: 'kaguya', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 4, taste: [1, 0, 7.9], players: [flute(.33)],
     sections: [
       { name: 'stalk', bpm: 76, mark: 'mp', lead: '12 1 2 1 12', place: ['1 0', '-1 0'],
         one: [bars(ECHO, 'D#4 .5,D4 .5,A4w 3', 'r 2,D#4-+n:D#3 2', 'D#4t1 .5,D4 .5,A4w 1.25,f:A4_ .25,A#4 .5,A4 1', 'r 2,G4-+n:D5 1.5,E5! .5'), bars('r 4', 'r 3,n:D4° 1', rests(3, 4))],
@@ -714,7 +714,7 @@ export const PIECES = {
   const CALL = (peak, higher, slip = 'G4', stone = 'E4', back = 'A4') => `${peak} .5,n:${slip} .5,r .5,n:${stone} .5,${higher} .5,n:${back} .5,r .5,n:${stone} .5`, LOW = (peak, higher) => CALL(peak, higher, 'G3', 'E3', 'A3');      // LOW: the same in koto 2, an octave lower
   const beat = (hit, back) => `${hit} .5,${back} .5`, clap = (low, n = 3) => Array(n).fill(`${low} 1`).join(',') + (n < 4 ? ',r 1' : ''), rush = (...list) => list.map(x => `${x} .25,${x}u_ .25`).join(','), daka = (...list) => list.map(([x, y]) => `${x}x .5,${y}_ .25,${y}u_ .25`).join(',');
   return bend(piece({
-    id: 'taki-nobori', title: 'Taki-nobori', scene: 'carp', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 15.9], players: [sangen(1.15, THREE), bass(.1, DEEP)],
+    id: 'taki-nobori', title: 'Taki-nobori', scene: 'carp', both: true, even: true, expressed: true, strings: ONE, second: TWO, taste: [1, 0, 15.9], players: [sangen(1.3, THREE), bass(.1, DEEP)],
     sections: [
       { name: 'flags', bpm: 124, mark: 'mp', lead: '12 1/2 1/2 1/2', place: [null, '.4 .4 1 .6'], one: bars('~D4 3 3,r .5,n:E4 .5', 'A4 .5,n:G4 .5,r 2.5,n:E4 .5', 'C5t2 .5,n:A4 .5,r 2.5,n:E4 .5', 'D5t2! .5,n:C5 .5,r 2.5,n:E4 .5'),
         two: bars('>1-13 2,A3- .5,n:E4_ .5,f:A4_ .5,f:E4_ .5', 'A3- .5,f:E4_ .5,f:C4_ .5,n:E4 .5,A4! .5,n:G4 .5,n:E4_ .5,f:C4_ .5', 'A3- .5,f:C4_ .5,f:F3_ .5,n:E3 .5,C4t2! .5,n:A3 .5,n:E4_ .5,f:A4_ .5', 'D4- .5,f:G4_ .5,f:G3_ .5,n:E3 .5,D4t2!+n:D3 .5,n:C4 .5,n:E4_ .5,f:E3_ .5'),
@@ -811,7 +811,7 @@ export const PIECES = {
   const boots = (first, after, end) => `${first}! 1,E4_+C4_ 1,${after} 1,A3! 1,D4+n:F#4+f:A4 1,D4+n:F#4 .5,f:A3_ .5,D3! 1,C4_+A3_ .5,f:F#3_ .5,G3! 1,${end}`;
   return bend(piece({
     id: 'zwiefacher', title: 'Zwiefacher', scene: 'wiesn', both: true, even: true, expressed: true, strings: ONE, second: TWO, bar: 10, taste: [1, 0, 19.4],
-    players: [flute(.65, { lowest: 64 }), sangen(1.3, strings('D3 G3 D4')), bass(.15, DEEP)],
+    players: [flute(.78, { lowest: 64 }), sangen(1.45, strings('D3 G3 D4')), bass(.15, DEEP)],
     sections: [
       { name: 'barrel', bpm: 166, mark: 'f', lead: '12 12', place: ['-1', '-1'],
         one: bars('r 1,D5+n:D4 2,r 1,E5+n:E4 2,r 1,F#5+n:F#4 1,r 1,G5+n:G4 1', '>1-12 3,r 1,E5+n:C5 1,E5+n:C5 1,r 3,D5+n:A4 .5,f:D5- .5'),

@@ -26,7 +26,7 @@ export default function ({ piece, bend, strings, bars, rests, up, flute }) {
   const stir = line => line.replace(/(([A-G]#?\d)\S*) 1,/, '$1 .75,f:$2_ .25,');
 
   const p = piece({
-    id: 'chiru-momiji', title: 'Chiru momiji', scene: 'autumn', both: true, even: true, expressed: true, bar: 3, strings: ONE, second: TWO, taste: [7, 12, 23.9], players: [flute(.64)], sections: [
+    id: 'chiru-momiji', title: 'Chiru momiji', scene: 'autumn', both: true, even: true, expressed: true, bar: 3, strings: ONE, second: TWO, taste: [7, 12, 23.9], players: [flute(.7)], sections: [
       // Two taps of a fan from koto 2, two from koto 1; after each pair the other one's leaf trembles
       { name: 'fans', bpm: 82, mark: 'p', lead: '2 1', one: ['r 3|D5+n:G4 1,D5 1,r 1', 'r 2,n:D4° 1|r 3'], two: ['G4+n:G3 1,G4 1,r 1|r 3', 'r 3|r 2,n:G4° 1'], band: ['r 3|r 3'] },
       // Koto 1 lets go, koto 2 catches a bar later and lands on A flat; for one beat it presses it up to A, and koto 1 adds the C: the bright side. Then koto 2 goes first, and koto 1 is a bar behind
