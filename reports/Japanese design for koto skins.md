@@ -585,6 +585,14 @@ Seven are authentic (close to a documented koto or a historical style) and eight
 
 Ours, from the motif tables above unless a source stands there: *Snow on bamboo grass* 雪持ち笹, *Floating fans* 扇流し, *Hares on the waves* 波に兎 and the cloth *Vine scrolls* 唐草; *Amber lacquer* 溜塗 and *Mother-of-pearl* 微塵貝 (shell dust in black lacquer); bridges of rosewood with an ivory tip (see finding 8), jade and cherry pink; strings in wisteria and young leaf. For the festivals of the year: *Pine, bamboo, plum* 松竹梅 (New Year), *Paper dolls* 立雛 (3 March), *Carp streamers* 鯉のぼり (5 May) and *Fireworks* 花火 (summer). The first belongs to the tables above; the other three are drawn from general knowledge, without a source looked up. Still open from the list: *Flight of bridges*, *Kasugano* and *Court koto*.
 
+### Three places outside Japan
+
+Built in December 2026 to go with the stages Budapest, Oktoberfest and London. These are not Japanese designs, and nothing here claims to be one. All motifs are drawn anew.
+
+- **Hungary.** *Matyó roses* over the whole koto: the embroidery of Mezőkövesd is often worked in bright silk on black, so black lacquer suits it ([UNESCO](https://ich.unesco.org/en/RL/folk-art-of-the-matyo-embroidery-of-a-traditional-community-00633)). *Blue-dyed cloth*, kékfestő: a paste is printed on white cloth, the cloth is dyed in indigo, and what lay under the paste stays white. The craft is shared by Austria, Czechia, Germany, Hungary and Slovakia ([UNESCO](https://ich.unesco.org/en/RL/blueprint-resist-block-printing-and-indigo-dyeing-in-europe-01365)). *Tulip chest*: painted furniture with tulips. We found no source for the exact tulips on cloth and chest; they are our own.
+- **Munich.** *Blue lozenges* with hops over the whole koto, darker than on the flag because of the strings. *Loden and edelweiss*: oak leaves and edelweiss are among the plants embroidered on the jackets of Miesbach ([IHK München](https://www.ihk-muenchen.de/magazin/unternehmen/unternehmen-in-oberbayern/170-schritte-vom-schaf-bis-zur-joppe.html)).
+- **London.** *Gothic roses* over the whole koto: a lattice of pointed arches with Tudor roses and four-leaf windows, our own drawing in the taste of the time when Parliament was built. A first try with the city by night was taken out: the wood of a koto should carry a pattern or motifs, not a picture with houses. *Pearly buttons*: from the black suits of the Pearly Kings and Queens, who collect for charity ([London Museum](https://www.londonmuseum.org.uk/collections/london-stories/who-are-pearly-kings-queens/)). On the suits they form signs such as hearts and wheels; ours run as a river instead. *One red umbrella*: our own idea.
+
 ### Ideas we left out
 
 - **Red ji on wood:** almost invisible (contrast 1.1 to 2.3).

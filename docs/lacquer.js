@@ -1,6 +1,6 @@
 // The look of the seared wood and of the cloth covers (both below), and the fancy look of the lacquered kotos: a clear, polished coat that mirrors the sky of the scene, and gold dust under it that glitters.
 // The glitter: every flake lies at its own angle and flashes only while it throws the light straight into the eye. README, "Notes to the code"
-// Written once, in the shader language of WebGPU with a type on every `let`; `glsl` turns it into the one of WebGL for the still koto (still-view.js), where the light stands still. Both call it only for the skins that need it: a coat costs plain wood nothing, and the char costs a lacquered koto nothing.
+// README, "Notes to the code"
 // soft() is the smooth noise of the wood in body-view.js and still-view.js.
 export const COAT = `
 // Strewn gold (蒔絵, maki-e) lies in clouds, so there are dense and empty places.

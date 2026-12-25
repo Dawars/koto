@@ -1,6 +1,6 @@
 // The pictures and cloths for the right end of the player's koto, all but the blossoms (skins.js): drawn on 378 by 1024 dots, the top is the far side. Loaded when one of them is first worn or shown.
 // The koto is seen from the player's side, so everything looks about a seventh flatter than it is drawn here: a round moon is drawn as a tall one. Every picture is drawn anew, none is traced; where the ideas come from is told in "Japanese design for koto skins" in reports/.
-import { ART, GOLD, rand, gold, dust } from './skins.js'; import { carpOf, FISH } from './koinobori.js';
+import { ART, GOLD, rand, gold, dust } from './skins.js'; import { carpOf, FISH } from './koinobori.js'; import { CITY } from './cities.js';
 const { W, H } = ART, TAU = 2 * Math.PI;
 function maple(c, x, y, r, a, fill) {
   c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = fill; c.beginPath(); const tips = [[-2.35, .5], [-1.55, .78], [-.78, .95], [0, 1.08], [.78, .95], [1.55, .78], [2.35, .5]];
@@ -152,4 +152,5 @@ export const DRAW = {
   scrolls(c) {      // 唐草: endless scrolls of a vine. Not in white on green: that cloth belongs to the burglar of the comics
     c.fillStyle = '#c2903f'; c.fillRect(0, 0, W, H); c.strokeStyle = c.fillStyle = '#4a2418'; c.lineCap = 'round'; const curl = (x, y, r, a, s) => { c.lineWidth = 13; c.beginPath(); for (let i = 0; i <= 44; i++) { const t = i / 44, q = r * (1 - .80 * t), b = a + s * t * 8.6; c[i ? 'lineTo' : 'moveTo'](x + q * Math.cos(b), y + q * Math.sin(b) * 1.1); } c.stroke(); const e = a + s * 8.6; c.beginPath(); c.arc(x + r * .2 * Math.cos(e), y + r * .22 * Math.sin(e), 13, 0, TAU); c.fill(); };
     for (let j = 0; j < 6; j++) for (let i = 0; i < 3; i++) { const x = 104 + i * 150 - (j & 1 ? 74 : 0), y = 74 + j * 178, s = (i + j) & 1 ? 1 : -1; curl(x, y, 70, s > 0 ? 2.4 : .74, s); curl(x + 74, y + 92, 44, s > 0 ? -.6 : 3.7, -s); } hem(c, '#4a2418', '#e8c878'); },
+  ...CITY,
 };

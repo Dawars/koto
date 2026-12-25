@@ -6,7 +6,7 @@
 import { createStage } from '../game-stage.js'; import { handsView } from '../hands-view.js'; import { tuningLengths, GEOM } from '../koto-model.js'; import { SCENES } from '../looks.js'; import { RING } from '../game-stage.js'; import { onString, seatOf, woodTop } from '../body-view.js'; import { slid } from '../hands.js';
 history.replaceState(null, '', location.href); const ask = new URLSearchParams(location.search), $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const base = document.createElement('base'); base.href = new URL('../', import.meta.url).href; document.head.append(base);
-const A = await createStage({ sky: $('sky'), koto: $('koto'), top: $('top'), sound: { silent: true }, calm, light: true }), view = {}, choose = async who => view[who] ??= await handsView({ calm: () => calm.matches, style: ask.get('hands') === 'round' ? 'round' : 'square', who });
+const A = await createStage({ sky: $('sky'), koto: $('koto'), top: $('top'), sound: { silent: true }, calm, light: true }), view = {}, choose = async who => view[who] ??= await handsView({ calm: () => calm.matches, style: ask.get('hands') === 'round' ? 'round' : 'square', who, helper: false });
 let who = ask.get('hand') === 'large' ? 'large' : 'first', H = await choose(who);
 let near = +(ask.get('near') ?? 0), slow = +(ask.get('slow') ?? 1);
 const OUT = [[-.03, .125], [1.84, .125], [1.84, -.125], [-.03, -.125]], VIEWS = [[OUT, .86], [[[.02, .12], [.34, .12], [.34, -.12], [.02, -.12]], .62], [[[.35, .12], [.95, .12], [.95, -.12], [.35, -.12]], .62], [[[.04, .12], [.52, .12], [.52, -.12], [.04, -.12]], .66]];
