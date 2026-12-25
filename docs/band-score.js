@@ -2,7 +2,7 @@
 import { noteEvents } from './note-events.js';
 // ---- how a part is written ----
 // As in duets.js: bars are separated by |, notes by commas, "A4 .5" is a tone of half a beat, "r 1" a rest.
-// Shakuhachi: "A4 1" starts with its own breath. "-B4 1" the breath goes on and only the fingers move; the same tone again in one breath is marked by a tap of a finger. "/B4 1" the pitch slides up or down to it (suri).
+// Shakuhachi: "A4 1" starts with its own breath. "-B4 1" the breath goes on and only the fingers move; the same tone again in one breath is marked by a tap of a finger. "/B4 1" the pitch slides up or down to it (suri). "=A4 1" nothing new begins, the tone before is held on, also over a bar line and into the next part.
 //   After the tone: ^ it comes up from half a tone below (the head was lowered), w the head sways on a long tone (yuri), ' a sharp start, ! a blast of air (muraiki), _ very soft, < or > the breath swells or sinks, . short. "=60 1"-like numbers are not used.
 // Shamisen: "C4 .5" a stroke down with the plectrum, on the string where the hand stays lowest; "2:C4 .5" on string 2. "C3+C4 1" two strings. After the tone: u a stroke up (sukui), h plucked by the left hand (hajiki), t hammered by a finger (uchi), x stopped at once (keshi), ! strong, _ soft. "/D4 1" slides there from the tone before (suri), without a new stroke.
 // Bass koto: as the second koto in duets.js, on 17 strings: "s1 2", "C2+C3 1", "G2^2 2" (push), "C3° 1" (harmonic), "*C2 4" (tremolo). New: C2p (plucked with the bare finger).
@@ -10,9 +10,9 @@ const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }; export const midi = 
 function* words(text, bar, name) {      // [beat, word, length], and checks that every bar is full
   let t = 0, bars = 0; for (const b of text.split('|')) { const from = t; for (const w of b.split(',').map(x => x.trim()).filter(Boolean)) { const [q, d = 1] = w.split(/\s+/); if (!(+d > 0)) throw new Error(`${name}: no length in "${w}"`); yield [t, q, +d, (t - from) < 1e-9]; t += +d; } bars++; if (bar && Math.abs(t - from - bar) > 1e-6) throw new Error(`${name}: bar ${bars} has ${+(t - from).toFixed(3)} beats, not ${bar}: ${b.trim().slice(0, 40)}`); } return t;
 }
-export function flutePart(text, { t0 = 0, beat = .5, bar = 0, name = 'shakuhachi', range = [61, 93] } = {}) {
+export function flutePart(text, { t0 = 0, beat = .5, bar = 0, name = 'shakuhachi', range = [61, 93], before } = {}) {      // before: the last tone of the part before this one
   const out = []; for (const [t, q, d] of words(text, bar, name)) {
-    if (q === 'r') continue; const m = /^([-/]?)([A-G][#b]?\d)([\^w'!_<>.]*)$/.exec(q); if (!m) throw new Error(`${name}: cannot read "${q}"`); const p = midi(m[2]), has = c => m[3].includes(c), last = out.at(-1), tied = m[1] && last && Math.abs(last.t + last.len - (t0 + t * beat)) < 1e-6;
+    if (q === 'r') continue; const m = /^([-/=]?)([A-G][#b]?\d)([\^w'!_<>.]*)$/.exec(q); if (!m) throw new Error(`${name}: cannot read "${q}"`); if (m[1] === '=') { const on = out.at(-1) ?? before; if (!on || on.p !== midi(m[2]) || Math.abs(on.t + on.len - (t0 + t * beat)) > 1e-6) throw new Error(`${name}: nothing to hold on at "${q}"`); on.len += d * beat; if (m[3].includes('w')) on.sway = true; if (m[3].includes('>')) on.swell = .4; continue; } const p = midi(m[2]), has = c => m[3].includes(c), last = out.at(-1), tied = m[1] && last && Math.abs(last.t + last.len - (t0 + t * beat)) < 1e-6;
     if (p < range[0] || p > range[1]) throw new Error(`${name}: "${q}" is outside the flute`);
     out.push({ t: t0 + t * beat, len: d * beat * (has('.') ? .45 : 1), p, v: has('_') ? .3 : has('!') ? .95 : .58, start: tied ? (last.p === p ? 'tap' : m[1] === '/' ? 'slide' : 'slur') : has('!') ? 'burst' : has("'") ? 'tongue' : has('_') ? 'soft' : 'plain', ...(has('^') ? { from: -1 } : {}), ...(has('w') ? { sway: true } : {}), ...(has('<') ? { swell: 1.6 } : has('>') ? { swell: .4 } : {}) });
   }
