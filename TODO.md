@@ -24,7 +24,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] Try the slower steps of tuning on a phone: is the second string a help while the blossoms are still there, and do two scales with everything feel right? Built: all help for scales 1 and 2, with the octave for 3 and 4, only blossoms for 5, by ear from 6 (plan, section 5)
 - [ ] Listen to some daily phrases ("Keep practicing"): do the calculated variations sound like koto music, and is the tune still easy to recognise? (`vary` in `docs/daily.js`; plan, section 6)
 - [ ] On a phone, the small twig beside the numbers still shows blossoms in the other scenes; it should show lanterns, vine leaves or fireflies
-- [ ] Two together (合) on a real phone lying flat: are the rings far enough apart for thumb and index finger, is 0.15 s the right limit, and does the picture stay upright when the phone lies down? (`docs/warm-up.js`)
+- [ ] At most two notes at the same moment in one koto's part (the user, 25 December 2026), from the next revision of each piece on. Today three at once come only on Every note, 37 times in 8 songs (list in the plan, section 4). When the last one is done, a test should keep it so
+- [ ] Two together (合) on a real phone lying flat, and held in the hands: are the rings far enough apart for thumb and index finger, is 0.15 s the right limit, and does the picture stay upright when the phone lies down? (`docs/warm-up.js`)
 - [ ] Try the longer wait of the blossoms with beginners: 0.4 s on Easy, 0.24 s on Normal (`late` in `docs/game-core.js`)
 - [ ] The store sells the auto tuner (10 petals) and 13 skins for the koto (2 to 6 petals). Are the prices right, do the skins look good on a real phone, and what comes next: picks, a picture for each scale? (plan, section 6)
 - [ ] The "Red" bridges look pale pink on the koto, because their shine is strong (`BRIDGES` in `docs/skins.js`). Compare with the small picture in the store

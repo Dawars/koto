@@ -739,9 +739,17 @@ The open map gives a choice, and the path in a region shows progress. A sense of
 | 12. Tremolo, トレモロ | Right thumb zigzags on the string, along it or across it | The string's key held, ← and → by turns | Green, with a zigzag tail | Zigzag, and keep it going. | Bonus for at least 60% of its length | Sōran Bushi, from Normal on (3 places) |
 | 12b. Tremolo with two fingers | Index and middle finger, each on its own string, both zigzag | The keys of both strings by turns, or both held and ← → | Two green blossoms joined by a line, each with a zigzag tail | One finger on each, and zigzag with both. | Bonus for the time in which both move | Built: the end of Sōran Bushi and of "Sakura, long", on Every note only |
 
+**At most two notes at the same moment** (the user, 25 December 2026). The phone is the main device. Whoever holds it has two thumbs and two index fingers free to play. So from the next revision of a piece on, and in every new piece, one koto's part has at most two notes at the same moment.
+
+- **What counts** [J]: strings of one koto that are plucked together. A string that is held down for a long note counts as one of the two. Strings one after the other, as in a slide, do not count. The other koto, the teacher and the band have their own parts.
+- **When:** no song is changed only for this. It is done when a piece is revised anyway.
+- **Today** [C]: of the 26 songs in the list, 18 keep the rule on every level, and all 26 on Easy and Normal. Three at once are asked for only on Every note, 37 times in 8 songs: Sōran Bushi for the ensemble 14, Tōryanse for the ensemble 7, Kōjō no Tsuki at night 6 and as a duet 4, Rokudan 2, Furusato as a duet 2, Ameagari 1, "Sakura, long" 1. No song asks for two new notes while a third is held.
+- **Rokudan is an old piece,** so there a note is not taken out of the music: the koto plays the third one.
+- **Tablets and larger screens on a table** leave more fingers free, so more may be possible there. Not planned yet.
+
 **Two together in more detail.** Every song on Normal and Every note has pairs, from 4 to 54 of them, and no song on Easy does [C]. So the exercise comes with the first song a player starts on Normal, whichever it is.
 
-- **The phone lies down.** Holding a phone with both hands leaves only the thumbs, and the left one is needed for pushing. So the card says: lay the phone or tablet down flat. Then thumb and index finger of the right hand take the pair, and the left hand stays free.
+- **The phone lies down.** The card says: lay the phone or tablet down flat. Then thumb and index finger of the right hand take the pair, and the left hand stays free for pushing. It also works while the phone is held, because both thumbs and both index fingers are free (the user, 25 December 2026). The card does not say that yet.
 - **The exercise** has three pairs an octave apart. Circles on the rings show where the fingers go next, with "index finger" and "thumb" beside them. The blossoms wait. Two taps within 0.15 seconds count as together; two such pairs, or three rounds, and the song starts [C].
 - **On a real koto** thumb and middle finger do it, and the two strings should sound as one. The card says so. This comes from the summary of a search; I could not open the teaching page itself, so a koto teacher should confirm it.
 - **With a mouse** it cannot be done in time, so the card points to the keyboard. "Play with one hand" has no pairs and never shows the exercise.
@@ -1668,6 +1676,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | コロリン should not be a slide: that would be boring, and everything would turn into slides |
 | 24 December 2026 | Planned for later: a classical route with Rokudan, a Miyagi route (free or paid is open), and pieces for three and more kotos in "Play together", whose parts can be practised alone (section 3) |
 | 22 December 2026 | "Practice slowly" is in the pause menu too, and starts the song from the beginning. Polished kotos mirror the petals of the wind. Built |
+| 25 December 2026 | The phone is the main device: held in the hands, it leaves two thumbs and two index fingers to play. From the next revision of a piece on, one koto's part has at most two notes at the same moment. Tablets and larger screens may get more later (section 4) |
 
 **Open**
 
