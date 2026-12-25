@@ -10,6 +10,7 @@ const like = setting => PLACES[setting]?.like ?? setting;      // the simpler pi
 export const COLOURS = [
   { main: '#ff5f86', mid: '#ff9db4', light: '#ffdbe4', deep: '#9c2340' }, { main: '#27bfd0', mid: '#86e0e8', light: '#dcf8fa', deep: '#125a72' }, { main: '#ffa02e', mid: '#ffc987', light: '#ffeed6', deep: '#96510f' }, { main: '#a57bf0', mid: '#c9b0f8', light: '#eee6ff', deep: '#4c2f86' },
   { main: '#86cf4e', mid: '#b9e595', light: '#ecf9e0', deep: '#3a6b1e' }, { main: '#5b93ff', mid: '#a3c2ff', light: '#e2ecff', deep: '#24417f' }, { main: '#f5d03c', mid: '#fae48c', light: '#fdf6d6', deep: '#7a6210' }, { main: '#e868c8', mid: '#f3aadf', light: '#fde5f6', deep: '#7c2868' },
+  { main: '#e8452c', mid: '#f39a88', light: '#fde1da', deep: '#7d1c0e' }, { main: '#cdd8e4', mid: '#e2e9f0', light: '#f7fafc', deep: '#4e5b6c' },
 ];
 export const colourOf = i => COLOURS[i % COLOURS.length];
 // The kotos of a setting, from left to right.
