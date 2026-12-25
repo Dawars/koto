@@ -18,6 +18,7 @@ export const WOODS = {
   stream: { name: 'Golden stream', kind: 0, rgb: [.0085, .0058, .0048], grain: .25, shine: .18, coat: 1, dust: .12, board: 'stream', swatch: '#1d1412' },
   matyo: { name: 'Matyó roses', kind: 0, rgb: [.0062, .0046, .0058], grain: .25, shine: .18, coat: 1, board: 'matyo', swatch: '#17131a' },
   rauten: { name: 'Blue lozenges', kind: 0, rgb: [.0075, .017, .052], grain: .25, shine: .18, coat: 1, board: 'rauten', swatch: '#16264f' },
+  alpine: { name: 'Edelweiss', kind: 0, rgb: [.0115, .0285, .0175], grain: .25, shine: .18, coat: .2, board: 'alpine', swatch: '#1c2f24' },
   tracery: { name: 'Gothic roses', kind: 0, rgb: [.0062, .0080, .0165], grain: .25, shine: .18, coat: 1, board: 'tracery', swatch: '#10172a' },
 };
 // The bridges (ji): colour and shine; tip: the colour of the top, and from which height on, in metres. Strings are always light
