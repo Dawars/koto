@@ -190,6 +190,18 @@ A finger also no longer stretches for the next note early if there are more than
 
 **The idle left hand** lies in the lap in these lessons, or moves while its player speaks. Resting it on the strings is a wish, not a measurement.
 
+**The pick in the tremolo (25 December 2026).** Until now the pose kept the pick parallel to the string, as for a pluck (1 to 14°), which looked wrong. A second teacher's lesson with three cameras shows the hand held still, so it could be measured without blur (middle of three moments; the plate from its corners in one calibrated camera, so good to about 10°):
+
+| | Teacher | Ours before | Ours now |
+|---|---|---|---|
+| Index finger's plate against the string (90° is square) | 45 to 55° | 1 to 14° | 40 to 51° |
+| Its back looks | to the left and away from the player | away | to the left and away |
+| The hand points | about 40° further to the left than for a pluck | as for a pluck | as the teacher's |
+| Thumb | presses against the index finger's pick, its own plate along the string | beside it | the same, 4 to 17° off |
+| Little finger | stands on a string about two further away | in the air | on that string, from the 5th string on; where it does not reach, the hand is free |
+
+Both teachers say "almost square, with a corner". On the farther strings the hand follows the arch and turns back to the arm a little; that was not measured. Size and speed of the swing are as before; its direction is now a little along the string too, as in the lesson.
+
 **Tremolo.** From 22 s of the second lesson: about 5 swings, so 10 strokes a second. The wrist moves only about 2 mm to each side, the knuckles 5 to 7, the tip of the index finger 7 to 9 (up to 15 when loud). So the hand rocks about a nearly still wrist. Thumb and index finger hold the pick between them. The pose is the middle of about 570 pictures; the ring and little finger differ most between them. Both hands use it.
 
 **Speed.** Measured on one player with macOS's hand detector: lessons filmed from straight above (20 pieces of 12 s) and a full performance of Rokudan (23 pieces of 11 s), all at 60 pictures a second, about 29,000 pictures. The scale comes from the distance between the strings, and in the performance from the player's own hand.
@@ -272,7 +284,7 @@ Two and four players at once were tried with simulated phones, all inside one pa
 - With WebGL 1 there are no hands.
 - **Fingering** is calculated, not learned from players; a teacher would choose differently here and there.
 - The two hands do not know of each other: with harmonics on the shortest strings they could come very close.
-- Fingers do not touch each other correctly: in the tremolo thumb and index finger only nearly meet. How the pick stands in the tremolo was not measured; it follows the same rule.
+- Fingers do not touch each other correctly: in the tremolo the picks of thumb and index finger meet at their edges, not flat.
 - The first hand's picks follow the taught 45°; they were not measured on its own player.
 - No koto player has looked at this yet.
 
