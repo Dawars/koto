@@ -46,6 +46,7 @@ export const EN = {
   'menu.store': 'Store',
   // ---- store: petals buy things, money does not ----
   'map.title': 'Your paths',
+  'journey.round': 'Round {r}',
   'region.round1': 'Round 1',
   'region.round1.about': 'With a teacher on a second koto. Each song brings something new.',
   'round.open': 'Round {r}: {n} of {all}',
@@ -59,6 +60,7 @@ export const EN = {
   'map.opens': 'The whole map opens after Round 2.',
   'map.openNews': 'The map is open!',
   'map.openText': 'Every region has a path of its own. Take any of them, or all side by side.',
+  'journey.japan': 'Japan',
   'path.map': 'Map',
   'path.again': 'The same song, now with more to do: {what}.',
   'path.notes': 'The same song, with more notes or a faster beat.',

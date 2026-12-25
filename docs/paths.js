@@ -7,23 +7,27 @@ const lockPic = () => { const NS = 'http://www.w3.org/2000/svg', v = document.cr
 export const place = (i, cols) => { const row = Math.floor(i / cols), k = i % cols, back = row % 2; return { row: row + 1, col: back ? cols - k : k + 1, from: !i ? '' : cols === 1 ? 'above' : k ? back ? 'right' : 'left' : back ? 'bend-right' : 'bend-left' }; };
 // o: what the page has already (play.js). play(song, level) starts a song at full speed: practice earns nothing, so a song of the path is never played slowly.
 export function pathsPage({ $, el, st, keep, petals, tricks, known, techsOf, stopName, needText, isOpen, regionOpen, waitsFor, allOpen, songOf, best13, scaleOf, petalsOf, mineOf, allPetals, flowerOf, sealOf, mode, hush, preview, taste, regionNamed, toSchool, menu, play }) {
+  const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = 'paths.css' + (globalThis.VERSION ?? '');
+  const stylePath = () => { if (!sheet.isConnected) document.head.append(sheet); };
   let stopAt = ['sakura', 'easy']; const isRound = id => id === ROUND.id || id === ROUND2.id;
   const didStop = (id, level) => petals.passed.includes(`${id} ${level}`), adds = (id, level) => { const below = ORDER[ORDER.indexOf(level) - 1]; return techsOf(id, level).filter(k => !below || !techsOf(id, below).includes(k)); };      // adds: the techniques a harder version brings
   // The version of a song to play next: the first one that is open and not played yet, or else the hardest one that was played.
-  const versionOf = id => ORDER.find(l => !didStop(id, l) && isOpen(petals.passed, id, l)) ?? ORDER.findLast(l => didStop(id, l)) ?? 'easy';
+  const versionOf = id => ORDER.slice(0, 2).find(l => !didStop(id, l) && isOpen(petals.passed, id, l)) ?? ORDER.slice(0, 2).findLast(l => didStop(id, l)) ?? 'easy';
   const formOf = id => regionNamed(st.map)?.at?.[id] ?? (st.map !== ROUND.id ? versionOf(id) : st.ahead ? ORDER.slice(0, 2).find(l => !didStop(id, l) && isOpen(petals.passed, id, l)) ?? 'normal' : 'easy');      // the round: Easy, or up to Normal. at: the koto school, where each piece has one level
   function mapUp() {
-    if (st.map !== 'map') return; const box = $('chart'), { svg, seats, sides } = draw(box.clientWidth, box.clientHeight), up = nextStop(petals.passed, st.song), all = PATH.length, n = PATH.filter(id => played(petals.passed, id)).length, held = document.activeElement?.dataset?.region;
+    if (st.map !== 'map') return; const box = $('chart'), { svg, seats, sides } = draw(box.clientWidth, box.clientHeight), up = nextStop(petals.passed), all = PATH.length, n = PATH.filter(id => played(petals.passed, id)).length, held = document.activeElement?.dataset?.region;
     $('mapCount').textContent = [n === all ? tr('path.all', { all }) : tr('path.count', { n, all, left: all - n }), tr('path.petals', { n: allPetals(), all: 5 * SONGS.length })].join(' · ');
     box.replaceChildren(svg, ...REGIONS.map(q => { const b = el('button'), disc = el('span'), all = q.songs.length, n = playedIn(petals.passed, q), here = up && regionOf(up.song) === q; b.type = 'button'; b.dataset.region = q.id; b.className = ['land', sides[q.id], all ? '' : 'soon', here ? 'next' : '', all && !regionOpen(petals.passed, q) ? 'shut' : '', all && n === all ? 'done' : ''].filter(Boolean).join(' '); b.style.left = `${seats[q.id][0]}px`; b.style.top = `${seats[q.id][1]}px`; disc.className = 'disc'; disc.style.setProperty('--part', all ? n / all : 0); disc.append(emblem(q.id)); b.append(disc, el('b', tr(`region.${q.id}`)), el('small', !all ? tr('map.soon') : regionOpen(petals.passed, q) ? tr('map.few', { n, all }) : tr('lock.word'))); b.setAttribute('aria-label', `${tr(`region.${q.id}`)}: ${!all ? tr('map.soon') : regionOpen(petals.passed, q) ? tr('path.count', { n, all, left: all - n }) : tr('lock.word')}`); b.onclick = () => goRegion(q.id); return b; }));
     $('mapName').textContent = up ? tr('map.next', { name: stopName([up.song, up.level]) }) : tr('part.last'); $('mapText').textContent = !up ? '' : mapOpen(petals.passed) ? tr(`region.${regionOf(up.song).id}`) : tr('map.opens'); $('roundOpen').textContent = tr('round.open', { r: 1, n: roundPlayed(petals.passed), all: ROUND.songs.length }); $('nightOpen').textContent = tr('round.open', { r: 2, n: stopsDone(petals.passed), all: ROUND2.stops.length }); $('nightOpen').hidden = !night(); $('mapGo').hidden = !up; $('mapGo').onclick = () => play(up.song, up.level); if (held) box.querySelector(`[data-region=${held}]`)?.focus({ preventScroll: true });
   }
   // Round 2 shows once it has begun: after Round 1, or for everybody whose map is open.
   const night = () => roundDone(petals.passed) || mapOpen(petals.passed) || allOpen();
-  function goRegion(id) { st.map = id; st.place = { screen: 'path', id }; mode('menu'); pathUp(); $('path').scrollTop = 0; seen(); $('stage').scrollIntoView({ block: 'start' }); $(regionNamed(id).songs.length ? 'pathGo' : 'pathBack').focus({ preventScroll: true }); }
+  function goRegion(id) { stylePath(); st.map = id; st.place = { screen: 'path', id }; mode('menu'); pathUp(); $('path').scrollTop = 0; seen(); $('stage').scrollIntoView({ block: 'start' }); $(regionNamed(id).songs.length ? 'pathGo' : 'pathBack').focus({ preventScroll: true }); }
   function pathUp() {
     const R = regionNamed(st.map), school = !!R.at, round = R === ROUND, line = R.stops, items = line ? line.filter(s => songOf(s[0])) : R.songs.filter(songOf).map(id => [id]), songs = items.map(s => s[0]), all = songs.length, passed = ([id, l]) => l ? didStop(id, l) : played(petals.passed, id), n = line ? items.filter(passed).length : playedIn(petals.passed, R), up = school ? (id => id && { song: id, level: R.at[id] })(songs.find(id => !played(petals.passed, id))) : round ? roundNext(petals.passed) : line ? nightNext(petals.passed) : nextStop(petals.passed, R.songs[0]), next = up && R.songs.includes(up.song) ? up : null, isNext = ([id, l]) => next?.song === id && (!l || next.level === l), forms = school || line ? [] : round ? st.ahead ? ORDER.slice(0, 2) : [] : ORDER, shut = !mapOpen(petals.passed);      // the round is a line on Easy: its harder versions show only to those who asked for them
-    $('pathSign').replaceChildren(emblem(R.sign ?? R.id)); $('roundMap').hidden = !(round || line) || !shut; $('nightToo').hidden = !round || !night(); $('nightToo').textContent = tr('round.open', { r: 2, n: stopsDone(petals.passed), all: ROUND2.stops.length }); $('roundToo').hidden = !line; $('schoolToo').hidden = !round; $('kotomenToo').hidden = !round || !SCORES.length; $('pathBack').textContent = tr((round || line || school) && shut ? 'path.back' : 'path.map'); $('pathTitle').textContent = tr(`region.${R.id}`); $('pathAbout').textContent = tr(`region.${R.id}.about`); $('pathCount').textContent = all ? [n === all ? tr('path.all', { all }) : tr('path.count', { n, all, left: all - n }), !school && tr('path.petals', { n: [...new Set(songs)].reduce((a, id) => a + petalsOf(id), 0), all: 5 * new Set(songs).size })].filter(Boolean).join(' · ') : '';
+    $('pathSign').replaceChildren(emblem(R.sign ?? R.id)); $('nightToo').hidden = !round || !night(); $('nightToo').textContent = tr('round.open', { r: 2, n: stopsDone(petals.passed), all: ROUND2.stops.length }); $('roundToo').hidden = !line; $('schoolToo').hidden = !round; $('kotomenToo').hidden = !round || !SCORES.length; $('pathBack').textContent = tr((round || line || school) && shut ? 'path.back' : 'path.map'); $('pathTitle').textContent = tr(`region.${R.id}`); $('pathAbout').textContent = tr(`region.${R.id}.about`); $('pathCount').textContent = all ? [n === all ? tr('path.all', { all }) : tr('path.count', { n, all, left: all - n }), !school && tr('path.petals', { n: [...new Set(songs)].reduce((a, id) => a + petalsOf(id), 0), all: 5 * new Set(songs).size })].filter(Boolean).join(' · ') : '';
     $('stops').classList.toggle('few', all < 3); $('stops').dataset.forms = forms.length; $('stops').dataset.line = line ? 'yes' : ''; $('pathGo').hidden = !all;
     $('stops').replaceChildren(...items.map(([id, at], i) => {
       const li = el('li'), b = el('button'), disc = el('span'), steps = el('div'), open = isOpen(petals.passed, id, at ?? 'easy'), done = passed([id, at]), here = isNext([id, at]), mine = petalsOf(id), forms_ = at ? [at] : forms; li.className = done ? 'done' : here ? 'next' : open ? 'later' : 'locked'; if (i && passed(items[i - 1]) && open) li.classList.add('gone'); li.dataset.stop = id; if (at) li.dataset.at = at;
@@ -49,8 +53,58 @@ export function pathsPage({ $, el, st, keep, petals, tricks, known, techsOf, sto
     if (link) { const a = el('a', link[1]); a.href = link[0]; a.target = '_blank'; a.rel = 'noopener'; $('stopText').append(' ', a); }
     $('pathGo').disabled = !!wait; $('pathGo').textContent = tr(wait ? 'lock.button' : done ? 'done.retry' : 'path.play');
   }
-  $('pathGo').onclick = () => play(...stopAt); $('roundOpen').onclick = () => goRegion(ROUND.id); for (const b of ['nightOpen', 'nightToo']) $(b).onclick = () => goRegion(ROUND2.id); $('roundToo').onclick = () => goRegion(ROUND.id); for (const id of ['school', 'kotomen']) $(`${id}Open`).onclick = $(`${id}Too`).onclick = () => toSchool().then(() => goRegion(id), () => {}); $('kotomenOpen').hidden = !SCORES.length; $('roundMap').onclick = () => toMap(); function toMap() { hush(); st.map = 'map'; st.place = { screen: 'path' }; mode('menu'); $('stage').scrollIntoView({ block: 'start' }); mapUp(); $('mapGo').focus({ preventScroll: true }); } new ResizeObserver(() => { if (st.map === 'map') mapUp(); }).observe($('chart'));
-  $('pathBack').onclick = () => { const id = st.map, trial = id === 'school' || id === 'kotomen'; if ((isRound(id) || trial) && !mapOpen(petals.passed)) { hush(); $('mapBack').onclick(); return; } toMap(); (id === ROUND.id ? $('roundOpen') : id === ROUND2.id ? $('nightOpen') : trial ? $(`${id}Open`) : document.querySelector(`[data-region=${id}]`))?.focus({ preventScroll: true }); }; $('mapBack').onclick = () => { st.map = false; st.place = menu; mode('menu'); preview(); $('pathOpen').focus({ preventScroll: true }); };
+  $('pathGo').onclick = () => play(...stopAt); $('roundOpen').onclick = () => goRegion(ROUND.id); for (const b of ['nightOpen', 'nightToo']) $(b).onclick = () => goRegion(ROUND2.id); $('roundToo').onclick = () => goRegion(ROUND.id); for (const id of ['school', 'kotomen']) $(`${id}Open`).onclick = $(`${id}Too`).onclick = () => toSchool().then(() => goRegion(id), () => {}); $('kotomenOpen').hidden = !SCORES.length; function toMap() { stylePath(); hush(); st.map = 'map'; st.place = { screen: 'path' }; mode('menu'); $('stage').scrollIntoView({ block: 'start' }); mapUp(); $('mapGo').focus({ preventScroll: true }); } new ResizeObserver(() => { if (st.map === 'map') mapUp(); }).observe($('chart'));
+  $('pathBack').onclick = () => { const id = st.map, trial = id === 'school' || id === 'kotomen'; if ((isRound(id) || trial) && !mapOpen(petals.passed)) { hush(); $('mapBack').onclick(); return; } toMap(); (id === ROUND.id ? $('roundOpen') : id === ROUND2.id ? $('nightOpen') : trial ? $(`${id}Open`) : document.querySelector(`[data-region=${id}]`))?.focus({ preventScroll: true }); }; $('mapBack').onclick = () => { st.map = false; st.place = menu; mode('menu'); preview(); document.querySelector('#rounds [aria-current]')?.focus({ preventScroll: true }); };
   // open: what "Your paths" shows first: the round the player is in, until the map is open.
-  return { emblem, map: toMap, region: goRegion, open() { if (mapOpen(petals.passed) || allOpen()) toMap(); else goRegion(roundDone(petals.passed) ? ROUND2.id : ROUND.id); } };
+  function journey({ steps, path }, openPath, previewStage) {
+    const japan = mapOpen(petals.passed), current = japan ? 2 : roundDone(petals.passed) ? 1 : 0;
+    const hint = $('routeHint');
+    hint.textContent = '';
+    [ROUND, ROUND2, null].forEach((r, i) => {
+      const button = $(['firstRound', 'secondRound', 'pathOpen'][i]);
+      const name = r ? tr('journey.round', { r: i + 1 }) : tr('journey.japan');
+      const badge = el('span'), locked = i > current;
+      badge.append(r ? emblem(r.sign) : button.querySelector('svg'));
+      button.classList.toggle('upcoming', locked);
+      if (locked) badge.append(lockPic());
+      else if (i < current) badge.append(el('b', '✓'));
+      button.replaceChildren(badge, el('span', name));
+      button.setAttribute('aria-label', name + (locked ? ' · ' + tr('lock.word') + ' · ' + tr('own.listen') : i < current ? ' ✓' : ''));
+      if (locked) button.removeAttribute('aria-haspopup');
+      else button.setAttribute('aria-haspopup', 'dialog');
+      if (i === current) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+      button.onclick = () => {
+        if (!locked) return openPath(r?.id);
+        hint.textContent = i === 2 ? tr('map.opens') : tr('lock.after', { what: tr('region.round1') });
+        previewStage(i === 2, hint.textContent, button);
+      };
+    });
+    const count = tr('map.few', { n: steps.filter(s => s.done).length, all: steps.length });
+    $('pathFew').textContent = japan ? tr('region.' + path) + ' · ' + count : count;
+    $('homeSteps').hidden = japan;
+    $('mini').replaceChildren();
+    if (japan) {
+      const { svg, seats } = draw(600, 185, 'mini-');
+      const [x, y] = seats[path];
+      // The nationwide and sea routes have no single location on land.
+      const symbolic = path === 'japan' || path === 'sea';
+      const marker = symbolic ? emblem(path) : document.createElementNS(svg.namespaceURI, 'circle');
+      const attrs = symbolic ? { x: x - 28, y: y - 28, width: 56, height: 56 }
+        : { cx: x, cy: y, r: 14, fill: '#c52d36', stroke: 'white', 'stroke-width': 5 };
+      for (const [k,v] of Object.entries(attrs)) marker.setAttribute(k, v);
+      svg.append(marker);
+      $('mini').append(svg);
+      return;
+    }
+    $('homeSteps').replaceChildren(...steps.map(({ id, difficulty, done, current }, i) => {
+      const node = el('li', done && !current ? '✓' : num(i + 1));
+      node.title = !songOf(id) ? tr('menu.loading') : difficulty ? stopName([id, difficulty]) : tr(`song.${id}.title`);
+      node.setAttribute('aria-label', node.title + (done ? ' ✓' : ''));
+      node.classList.toggle('passed', done);
+      if (current) node.setAttribute('aria-current', 'step');
+      return node;
+    }));
+  }
+  return { journey, emblem, map: toMap, region: goRegion, open() { if (mapOpen(petals.passed) || allOpen()) toMap(); else goRegion(roundDone(petals.passed) ? ROUND2.id : ROUND.id); } };
 }
