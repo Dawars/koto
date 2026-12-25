@@ -26,8 +26,8 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] On a phone, the small twig beside the numbers still shows blossoms in the other scenes; it should show lanterns, vine leaves or fireflies
 - [ ] Two together (合) on a real phone lying flat: are the rings far enough apart for thumb and index finger, is 0.15 s the right limit, and does the picture stay upright when the phone lies down? (`docs/warm-up.js`)
 - [ ] Try the longer wait of the blossoms with beginners: 0.4 s on Easy, 0.24 s on Normal (`late` in `docs/game-core.js`)
-- [ ] The store sells the auto tuner (10 petals) and 13 skins for the koto (2 to 6 petals). Are the prices right, do the skins look good on a real phone, and what comes next: picks, a picture for each scale? (plan, section 6)
-- [ ] The "Red" bridges look pale pink on the koto, because their shine is strong (`BRIDGES` in `docs/skins.js`). Compare with the small picture in the store
+- [ ] "Your koto" sells the auto tuner (10 petals), new strings (2) and 14 skins for the koto (2 to 6 petals). Are the prices right, do the skins look good on a real phone, and what comes next: picks, a picture for each scale? (plan, section 6)
+- [ ] The "Red" bridges look pale pink on the koto, because their shine is strong (`BRIDGES` in `docs/skins.js`). Compare with the small picture beside its name
 - [ ] Skins on the result page: is the first time (4 petals) right, and is every 6 petals too often? (`SHOW` in `docs/progress.js`)
 - [ ] Listen to the tuning by ear: is the wobble of two strings clear enough on a phone speaker, and are 20, 15 and 10 cents the right limits? To be settled in the test with friends
 - [ ] Try the left hand on a real phone: is the left half of the screen the right place for the thumb, is the lower corner large enough while a harmonic waits, and is 0.15 seconds after the rise of the tail fair for all the points? A later press gets a share Is the swipe down for a push quick enough, and is it told apart from the swipe right? Built for fingers, mouse and keys (↓ pushes, ↑ pulls)
@@ -38,7 +38,7 @@ The order follows `reports/Koto game design.md`, which has the reasons and detai
 - [ ] **The start is still monotone, the main problem** (measured in the plan, section 3). The trial of 24 December 2026 did not come into the game: it added little and complicated things. The next idea should make what is there better, not add more
 - [ ] Decide: do the short slides over three strings in the other songs become taps again? 24 on Easy, 32 on Normal, most in Tōryanse and Kōjō no Tsuki for two (`glissandi` in `docs/game-core.js`)
 - [ ] Pushes leave no time: 36 of the 38 in rounds 1 and 2 end less than 0.25 seconds before the next note. End a push as soon as the note is up, so that the hand is free (`pushOf` in `docs/game-core.js`; old challenge links must stay right)
-- [x] Strings break: the first in the hundredth song, at a random moment while it is played, then now and then with at least ten safe songs in between. A new one costs 2 petals, in a window at the next menu or start, or in the store (`docs/snap.js`)
+- [x] Strings break: the first in the hundredth song, at a random moment while it is played, then now and then with at least ten safe songs in between. A new one costs 2 petals, in a window at the next menu or start, or in "Your koto" (`docs/snap.js`)
 - [ ] Strings that break, on a real phone: listen to the snap, and is the chance for each song (5%, so about 30 songs between two breaks) right?
 - [ ] Round 1: listen to the wheel and Sakura for two inside the game. The wheel takes about two minutes on Easy: right for a beginner's sixth song?
 - [ ] New tunes to play with the teacher, own arrangements: Haru no Ogawa, Momiji, the counting song, Hana, Hotaru koi. All free; find an old print of each first (table in the plan, section 3)

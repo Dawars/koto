@@ -1292,6 +1292,7 @@ Hotaru has blue plain notes, so a pull there would need another look. It has non
 
 **The store.** Petals can be spent there. The first thing to buy is an auto tuner, so that players who want to play more and tune less can skip the tuning. Decided on 20 December 2026 and built [C]. The rules are my proposal [J]:
 
+- **One page for all of it** (from the user, 25 December 2026, built [C]): the store is no longer a window of its own. "Your koto" stands on the main screen, out of the settings, and everything petals can buy is there: skins, a new string, the auto tuner.
 - **Price: 10 petals, once.** That is about five songs. There are 70 petals in all.
 - **Songs keep their petals.** Spending only lowers the number "to spend".
 - **What it does:** the koto tunes itself before a song. A new scale is still tuned by hand once, as decided before this plan.
@@ -1300,7 +1301,7 @@ Hotaru has blue plain notes, so a pull there would need another look. It has non
 - **Never real money.** Petals come only from playing.
 - **Skins for the koto** since 20 December 2026, built [C]: three woods, four pictures, three bridge and three string colours, 2 to 6 petals each. They can be tried on before buying. Prices and designs are a proposal [J]. All free woods and pictures stay free, and everything in the store together costs 57 of the 70 petals.
 - **A skin that belongs to a song** (from the user, 21 December 2026, not built). While the song plays, its koto replaces the one the player chose; afterwards the player's own koto is back. Songs already bring their own scene in this way (`SONG_SCENE` in `looks.js`). Perhaps this is how custom skins are introduced: first seen in a song, then for the player's own koto. Open: can the player keep it, for petals or for playing the song well, and does Settings get a switch "Always my own koto"?
-- **The game shows the skins by itself** since 20 December 2026, built [C]. Without this, only players who open the store would find them. The numbers are a proposal [J]:
+- **The game shows the skins by itself** since 20 December 2026, built [C]. Without this, only players who open "Your koto" would find them. The numbers are a proposal [J]:
   - The first time is the result page where the player has 4 petals to spend. That is after about two songs. Then again after every 6 more petals earned.
   - It shows up to three skins of different kinds. All can be paid at once, and none is owned already.
   - A tap puts the skin on the koto. Buying is a second step. "Done" leads back to the result, so "Next" is still there.
@@ -1665,6 +1666,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 24 December 2026 | The trial of a livelier start (Kagome Kagome as question and answer) does not come into the game: it adds little and complicates things. The names of figures in Sakura are hidden, at the top and beside the strings (section 3) |
 | 24 December 2026 | コロリン should not be a slide: that would be boring, and everything would turn into slides |
 | 24 December 2026 | Planned for later: a classical route with Rokudan, a Miyagi route (free or paid is open), and pieces for three and more kotos in "Play together", whose parts can be practised alone (section 3) |
+| 25 December 2026 | "Your koto" stands on the main screen, out of the settings, and is the store too: skins, new strings and the auto tuner are bought there |
 | 22 December 2026 | "Practice slowly" is in the pause menu too, and starts the song from the beginning. Polished kotos mirror the petals of the wind. Built |
 
 **Open**

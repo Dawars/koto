@@ -4,7 +4,7 @@
 //   in a row: caught one after another.  Perfect: right on time.  Good: a little early or late.        wrong tap: a tap that catches nothing.
 //   harmonic: a high note like a bell.   scrape (散らし爪): the side of a pick flicks along the string.   tremolo: many quick strokes on one string.
 //   push (押): the left hand presses the string down, the note rises.   pull (ヒ): it draws the string towards the bridge, the note sinks.
-//   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the stand under each string, white at first (skins from the store change its colour).
+//   scale: the notes the 13 strings are set to.   tuning: setting them, by sliding the bridges.         bridge (柱, ji): the stand under each string, white at first (bought skins change its colour).
 //   scene: what stands behind the koto. Cherry blossoms usually; the moon night has lanterns that light up in place of a branch that blooms, the castle ruin a vine that grows, the river fireflies that wake up; each has notes of its own (NOTES in scenery.js).
 //   seal: the red stamp of a scale that the player has found.   petal: one of five things to reach in each song.
 //   from the numbers: no blossoms, only the numbers of the strings in a line, as koto notation has them.
@@ -43,8 +43,7 @@ export const EN = {
   'menu.next': 'next',
   'menu.petals': 'Petals: {n} of {all}. Every song has five: play it through, bring it to 85% in bloom, do its technique yourself, tune its scale by ear, and play it from the numbers.',
   'menu.petalsOf': '{n} of 5 petals',
-  'menu.store': 'Store',
-  // ---- store: petals buy things, money does not ----
+  // ---- petals buy things on the page "Your koto", money does not: store.* further down ----
   'map.title': 'Your paths',
   'journey.round': 'Round {r}',
   'region.round1': 'Round 1',
@@ -107,7 +106,6 @@ export const EN = {
   'lock.word': 'locked',
   'lock.after': 'Locked until you have played {what}.',
   'lock.map': 'This path opens after Round 2. Next: {what}.',
-  'store.title': 'Store',
   'store.purse': 'Petals to spend: {n}',
   'store.lead': 'You earn petals by playing. Your songs keep theirs when you spend them here.',
   'store.tuner.name': 'Auto tuner',
@@ -115,13 +113,10 @@ export const EN = {
   'store.buy': 'Buy for {n} petals',
   'store.more': 'Petals missing: {n}',
   'store.yours': 'Yours',
-  'store.skins': 'Skins for your koto',
-  'store.skinsText': 'Choose one to try it on. You pay only if you keep it.',
   'store.petals': '{n} petals',
   'store.art': 'Picture',
-  'dress.tryingOn': 'Only tried on. Petals to spend: {n}',
+  'dress.tryingOn': 'Only tried on.',
   'dress.trying': '{kind}: {name}',      // such as "Bridges: Gold", followed by the button store.buy or store.more
-  'store.done': 'Done',
   'menu.slow': 'Practice slowly',
   'menu.slowText': 'The song plays at 60% of its speed. No petals and no best score, and you cannot fail.',
   'menu.read': 'Play from the numbers',
@@ -742,7 +737,7 @@ export const EN = {
   'set.one': 'Play with one hand',
   'set.oneText': 'Never two blossoms at once. A long press pushes the string\u00a0(押), and the note rises. One press plays a harmonic.',
   'set.tune': 'Tune by hand before a song',
-  'set.tuneText': 'The auto tuner from the store can do it for you.',
+  'set.tuneText': 'The auto tuner can do it for you. You find it in “Your koto”.',
   'set.eyes': 'Tune with blossoms',
   'set.eyesText': 'The tuner always shows its blossoms and arrow. For playing without sound, or when hearing is hard.',
   'set.mishaps': 'Mishaps',
