@@ -13,9 +13,9 @@ export default function ({ piece, bend, strings, flute, bars, rests, up }) {
   // what the player adds in the holes from Normal on: in the first and in the second bar of a line
   const holes = (a, b) => `r 1,n:${a}_ 1.5,f:${b}_ 1.5`, open = (a, b) => `n:${a}_ 1,f:${b}_ 3`;
   // Koto 2: rings in the holes of the count; under the tune the drops themselves, as pairs and as four in a row
-  const RINGS = ['r 1,D6_ 1.5,C6_ 1.5', 'A5_ 1.5,D6_ 2.5'], put = s => s.split(' ').map(x => x === '.' ? 'r .5' : `${x}_ .5`).join(','), low = (a, b, c = 'A3') => `${a} 2,${b}_ 1,${c}_ 1`;
-  const F1 = [put('D6 A5 . C6 G5 . A5 F5'), put('. D6 G5 . D6 C6 A5 G5')], F2 = [put('C6 A5 . A5 F5 . G5 F5'), put('. A5 F5 . D6 C6 A5 G5')], F4 = [put('C6 A5 . C6 G5 . A5 F5'), put('. A5 F5 . D6 A5 G5 F5')];      // falling, for the rain
-  const S1 = [put('G5 C6 . A5 D6 . G5 D6'), put('. A5 D6 . G5 A5 C6 D6')], S2 = [put('A5 D6 . G5 C6 . E5 A5'), put('. G5 C6 . E5 G5 A5 C6')], S4 = [put('A5 D6 . G5 C6 . G5 D6'), put('. G5 C6 . E5 G5 A5 C6')];      // rising, for the sun
+  const RINGS = ['r 1,D6_ 1.5,C6_ 1.5', 'A5_ 1.5,D6_ 2.5'], put = (s, how = '_') => s.split(' ').map(x => x === '.' ? 'r .5' : `${x}${how} .5`).join(','), low = (a, b, c = 'A3') => `${a} 2,${b}_ 1,${c}_ 1`;
+  const F1 = [put('D6 A5 . C6 G5 . A5 F5', 'p_'), put('. D6 G5 . D6 C6 A5 G5', 'p_')], F2 = [put('C6 A5 . A5 F5 . G5 F5', 'p_'), put('. A5 F5 . D6 C6 A5 G5', 'p_')], F4 = [put('C6 A5 . C6 G5 . A5 F5', 'p_'), put('. A5 F5 . D6 A5 G5 F5', 'p_')];      // falling, for the rain, with the bare finger
+  const S1 = [put('G5 C6 . A5 D6 . G5 D6', 'p_'), put('. A5 D6 . G5 A5 C6 D6')], S2 = [put('A5 D6 . G5 C6 . E5 A5', 'p_'), put('. G5 C6 . E5 G5 A5 C6')], S4 = [put('A5 D6 . G5 C6 . G5 D6', 'p_'), put('. G5 C6 . E5 G5 A5 C6')];      // rising, for the sun; the four in a row with the pick, where the tune holds still
   const DOUBLE = 'r .5,A5_ .5,F5_ .5,r .5,D6_ .25,A5_ .25,C6_ .25,G5_ .25,A5_ .25,F5_ .25,G5_ .25,F5_ .25';      // it begins to pour: four in a row, each struck twice as often
   // The downpour: whoever walked now runs. The tune in the rhythm of the count, 3 3 3 3 4 in one bar; between its notes the string it knocks at. Then the knocking alone, then the count itself, twice as fast.
   const run = (heads, knock, last) => heads.split(' ').map((h, i) => `${h} .25,f:${i ? knock : 'A4'} .25,r .25`).join(',') + ',' + last.split(' ').map((x, i) => `${['', 'f:', 'n:', 'f:'][i]}${x} .25`).join(',');
@@ -28,7 +28,7 @@ export default function ({ piece, bend, strings, flute, bars, rests, up }) {
       { name: 'eaves', bpm: 96, mark: 'mp', one: bars('D5 3.5,C5 .5', 'r 2,A4 2', COUNT),
         two: [bars('r 1,D6_ 3', 'r .5,C6_ 2.5,A5_ 1', RINGS), bars(rests(2, 4), 'D3_ 4', 'G3_ 4')], band: [rests(4, 4)] },
       { name: 'drops', bpm: 96, mark: 'mf', one: [bars(COUNT, RAIN[0], COUNT, line('C5', 'F4', 'G4', 'A4', 'G4', 'D4')), bars(OCTAVES, holes('C4', 'A3'), open('C4', 'D4'), OCTAVES, holes('C4', 'A3'), open('D4', 'A3'))],
-        two: [bars(RINGS, F1, RINGS, F2[0], put('. A5 F5 . C6 A5 G5 F5')), bars(low('D3', 'D4'), low('G3', 'C4', 'G3'), low('F3', 'C4'), low('A3', 'D4'), low('D3', 'D4'), low('G3', 'C4', 'G3'), low('F3', 'C4', 'G3'), low('D3', 'A3', 'D3'))], band: [rests(8, 4)] },
+        two: [bars(RINGS, F1, RINGS, F2[0], put('. A5 F5 . C6 A5 G5 F5', 'p_')), bars(low('D3', 'D4'), low('G3', 'C4', 'G3'), low('F3', 'C4'), low('A3', 'D4'), low('D3', 'D4'), low('G3', 'C4', 'G3'), low('F3', 'C4', 'G3'), low('D3', 'A3', 'D3'))], band: [rests(8, 4)] },
       { name: 'between', bpm: 96, one: [bars(RAIN, 'r 1.5,A4 1.5,>10-6 1'), bars(holes('D4', 'G3'), open('C4', 'D4'), holes('C4', 'A3'), open('D4', 'A3'), holes('D4', 'G3'), open('D4', 'G3'), rests(2, 4))],
         two: [bars(F1, F2, F1, F4[0], DOUBLE), bars(low('G3', 'D4', 'D4'), low('A3', 'C4'), low('F3', 'C4', 'C4'), low('D3', 'A3', 'D4'), low('G3', 'D4', 'D4'), low('D3', 'A3', 'D4'), low('F3', 'C4'), low('A3', 'C4'))], band: [rests(8, 4)] },
       { name: 'downpour', bpm: 96, mark: 'mf', one: [bars(COUNT, RUN, KNOCK, POUR, COUNT[0]), bars(OCTAVES, rests(6, 4))],

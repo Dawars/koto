@@ -63,5 +63,5 @@ export default function ({ piece, bend, strings, bars }) {
         two: bars('B3 1,A3 1,E3 1,D4 1,B3 1,A3 1', 'D3+G3 1.5,D4 1.5,C4 1.5,D4 1.5', 'D3/G3/D4/G4 6', 'D5° 6') },
     ],
   }), { dusk: [[0, 132]], across: [[0, 138], [48, 144]], river: [[0, 144]], magpies: [[0, 140], [48, 156]], meeting: [[0, 156]], sky: [[0, 156], [42, 156]], parting: [[0, 150], [24, 132], [36, 117]], 'next year': [[0, 114], [6, 102], [12, 90], [24, 78]] },
-    [['magpies', 0, 'f'], ['parting', 0], ['parting', 30, 'p']]);
+    [['magpies', 0, 'f'], ['parting', 0], ['parting', 30, 'mp']]);
 }

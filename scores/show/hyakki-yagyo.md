@@ -42,7 +42,7 @@ At first light the left hand pushes A♭ up to A and E♭ up to E. The same tune
 | **dance** | 8 | **The ladies' tune on top of the march, for which it was made. Here it finds its end: A♭ C D** |
 | all | 4 | The second half of the march |
 | first light | 2 | The echo goes up |
-| whole, day | 5 and 1 | Six beats to a bar. The hook in daylight, call and echo complete. The end of the ladies' tune, with an A: three broad steps A, C, D |
+| whole, day | 5 and 1 | Six beats to a bar, and a short last one to ring. The hook in daylight, call and echo complete. The end of the ladies' tune, with an A: three broad steps A, C, D |
 
 **What the listeners do:** they are the echo. In the next stage their noises become the rhythm of the dance.
 

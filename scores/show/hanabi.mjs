@@ -1,35 +1,73 @@
 // Hanabi, fireworks over the river. Task: every phrase shoots up, waits, and bursts; the crowd answers with two short calls and a long falling one.
-// The shell overshoots a little, sinks back to B flat and hangs there in the dark (G C B flat). A moment of nothing. Then it bursts at the same height, one half tone brighter, on B, just before the beat, and the boom follows on the beat: that is the hook.
-// Its way up is two strings on and one back. The sparks come down the same way, two strings back and one on, and the second tune is made of the same chain, only slower.
+// The shell overshoots a little, sinks back and hangs there in the dark (G C B flat). A moment of nothing. Then it bursts half a tone brighter, on B, just before the beat; the boom comes a beat after the light: that is the hook. The second shell does the same a third higher (C sharp, D), the third higher still (F sharp, G): each time minor in the dark and major when it bursts. The last one of all bursts an octave above the first.
+// Its way up is two strings on and one back. The sparks come down the other way round, two back and one on, and the second tune is made of the same chain, only slower.
+// Two calls: Tama-ya (high high low) is always the shakuhachi, Kagi-ya (low high low) always the shamisen, where the drum has doko DON.
 // Swung 4/4: a bar is 6, a beat 1.5, a pair of quavers 1 and .5. The drum of the summer dance goes through under everything: DON, doko DON.
 export const hook = ['shells', 0, 6];
-export default function ({ piece, bend, strings, bars, rests }) {
-  const ONE = strings('D3 G3 C4 D4 F4 G4 A#4 B4 C5 D5 F5 G5 B5'), TWO = strings('D3 D#3 F3 G3 A#3 B3 C4 D4 F4 G4 B4 D5 G5');      // the dark B flat and the bright B lie side by side; the last string of koto 1, the high B, is kept for the last and largest shell
-  const don = (low, high, on = high, end = low) => `${low}! 1.5,${high}_ 1.5,${on} 1,${on}_ .5,${end} 1.5`;      // the drum on the bass of the bar: low long, soft, high high low
-  // The tune: three shells, each from a lower string, so that the leap grows (a fourth, a fifth, an octave), and three calls, each from a higher one (D, F, G). After the third the sparks come down over a whole octave.
-  const BURST = 'G3/D4/B4!+n:G4 .5', shell = from => `${from} 1,f:C5 .5,A#4 1.5,r 2.5,${BURST}`, call = (high, low, h2, l2) => `r 1.5,${high}+n:${h2} 1,f:${high} .5,${low}+n:${l2} 3`;
-  const SPARKS = 'G5+n:G4 1,f:D5 .5,F5+n:F4 1,f:C5 .5,D5+n:D4 1,f:A#4 .5,C5+n:C4 1,f:G4 .5', THREE = bars(shell('G4'), call('D5', 'B4', 'D4', 'G4'), shell('F4'), call('F5', 'D5', 'F4', 'D4'), shell('C4'), call('G5', 'F5', 'G4', 'F4'), SPARKS), THREE_LOW = bars('r 6', 'f:G3_ 3,r 3', 'r 6', 'f:G3_ 3,r 3', 'r 6', 'f:G3_ 3,r 3', 'r 6');
-  const RISE = ['D3! 1.5,B3_ 1.5,D4 1,D4_ .5,D3 1.5', 'D#3! 1.5,A#3_ 1.5,F3 1,F4_ .5,F3 1.5'];      // the bass climbs under the tune: G G B flat B C D, E flat F, and home
-  // The second tune: the chain of sparks slowly, link by link, the long note always just before the drum. Twice the same; the first time it comes to rest on B flat, the second time on B, and there the crowd calls.
-  const LINKS = ['G5+n:G4 1.5,D5 1,F5+n:F4 3.5', 'F5+n:F4 1.5,C5 1,D5+n:D4 3.5'], LAST = to => `D5+n:D4 1.5,A#4 1,C5+n:C4 2,G4 1,${to} .5`, CHAIN = bars(LINKS, LAST('A#4'), call('D5', 'A#4', 'D4', 'G4'), LINKS, LAST('G3/D4/B4+n:G4'), call('D5', 'B4', 'D4', 'G4'));
-  const CHAIN_LOW = bars('r 4.5,n:A#4_ 1.5', 'r 4.5,n:F4_ 1.5', 'r 6', 'f:G3_ 6', 'r 4.5,n:A#4_ 1.5', 'r 4.5,n:F4_ 1.5', 'r 6', 'f:G3_ 6');
-  const CHAIN_TWO = bars('D#3! 1.5,A#3_ 1.5,D4 1,A#3_ .5,G3 1.5', 'F3! 1.5,C4_ 1.5,F4 1,C4_ .5,A#3 1.5', 'D3! 1.5,A#3_ 1.5,F3 1,C4_ .5,G3 1.5', don('G3', 'D4'), 'D#3! 1.5,A#3_ 1.5,D4 1,A#3_ .5,G3 1.5', 'F3! 1.5,C4_ 1.5,F4 1,C4_ .5,A#3 1.5', 'A#3! 1.5,F4_ 1.5,C4 1,G4_ .5,G3 1.5', don('G3', 'D4', 'B3'));
-  // The quick series: a shell to a bar, two shells, two in one bar, and a burst with its sparks; koto 2 calls after every burst while the next shell is already on its way. Then the crowd alone: the three calls of the tune without a pause, one koto across the other, higher and higher, and the last one all together, turned upwards.
-  const VOLLEY = 'G4 1,f:C5 .5,A#4 2.5,B4!+n:G4 2|F4 1,f:D5 .5,C5 2.5,D5!+n:D4 2|C5 1,f:D5 .5,F5+n:F4 1.5,D5 1,f:F5 .5,G5+n:G4 1.5', VOLLEY_TWO = 'G3! 1.5,D4_ 1.5,G3 1.5,F4 1,F4 .5|A#3+D4! 1.5,F4_ 1.5,A#3 1.5,G4 1,G4 .5|C4+F4! 1.5,F4_ 1.5,A#3! 1.5,D4_ 1.5';
+export default function ({ piece, bend, strings, flute, sangen, bass, bars, rests }) {
+  const ONE = strings('G3 C4 D4 F4 G4 A#4 B4 C5 D5 F5 G5 A#5 B5'), TWO = strings('D3 D#3 F3 G3 A#3 B3 C4 D4 F4 G4 B4 D5 G5');      // koto 1: B flat and B side by side, twice; its last string, the high B, is plucked once, for the last and largest shell
+  // ---- the dance: bass koto (stopped, as a drum), shamisen ----
+  const drum = (a, b) => `${a}x! 1,r 2,${b}x_ 1,${b}x_ .5,${a}x 1.5`, far = (a, b) => `${a}x_ 1.5,${b}x_ 1.5,${b}x_ 1,${b}x_ .5,${a}x_ 1.5`, boom = (a, b, next = a) => `r 1.5,${a}+${b}! 3,${next}x 1.5`;
+  const walk = (a, b) => `${a}! 1.5,${b}h_ 1,${a}u_ .5,${b} 1,${b}u_ .5,${a} 1.5`, run = (a, b) => `${a}! 1,${a}u_ .5,${b} 1,${b}u_ .5,${a}! 1,${a}u_ .5,${b} 1,${b}u_ .5`, kagi = (a, b, low, high) => `${a} 1.5,${b}_ 1.5,${low}! 1,${high}! .5,${low}! 1.5`;
+  const tama = (high, low) => `r 1.5,${high} 1,-${high} .5,/${low}w 3`, WHISTLE = ['r 1,G4_ .5,/A#4_< 4,r .5', 'r 1,D5_ .5,-C5_ 1.5,/C#5_< 2.5,r .5', 'r 1,G5_ .5,-F5_ 1.5,/F#5_< 2.5,r .5'];
+  // ---- the tune ----
+  const BURST = ['G3/D4/B4!+n:G4 .5', 'D4/F4/D5!+n:A#4 .5', 'G4/D5/G5!+n:A#4 .5'], SHOT = ['G4 1,f:C5 .5,A#4w 4', 'F4 1,f:D5 .5,C5^1@1.5 4', 'C4 1,f:G5 .5,F5^1@1.5 4'], shell = i => `${SHOT[i]},${BURST[i]}`;
+  const SPARKS = 'G5+n:G4 1,f:D5 .5,F5+n:F4 1,f:C5 .5,D5+n:D4 1,f:A#4 .5,C5+n:C4 1,f:G4 .5';
   return bend(piece({
     id: 'hanabi', title: 'Hanabi', scene: 'fireworks', even: true, expressed: true, strings: ONE, second: TWO, bar: 6, taste: [1, 24, 47.9],
+    players: [flute(.33), sangen(.7, strings('D3 G3 D4')), bass(.12, strings('C2 D2 D#2 F2 G2 A#2 B2 C3 D3 D#3 F3 G3 A#3 B3 C4 D4 F4'))],
     sections: [
-      { name: 'dusk', bpm: 168, mark: 'mp', one: ['>1-7 3,r 2.5,B4 .5|r 6|>1-7 3,r 2.5,G3/D4/B4 .5|r 1.5,D5 1,f:D5 .5,B4 3', 'r 6|r 4.5,n:D4_ 1.5|r 6|f:G3_ 6'], two: bars('G3_ 6', don('G3', 'D4'), don('G3', 'D4'), don('G3', 'D4', 'B3')) },
-      { name: 'shells', bpm: 168, mark: 'mf', one: [`${THREE}|A#4 1,f:F4 .5,G4+n:G3 3,D5+n:D4 1,f:F5 .5`, `${THREE_LOW}|r 6`], two: bars(don('G3', 'D4'), don('G3', 'D4', 'B3'), don('A#3', 'F4', 'F4', 'D4'), don('B3', 'D4'), don('C4', 'G4', 'G4', 'G3'), RISE, don('G3', 'D4', 'B3')) },
-      { name: 'river', bpm: 168, mark: 'mp', one: [CHAIN, CHAIN_LOW], two: CHAIN_TWO },
-      { name: 'makers', bpm: 168, mark: 'mf', one: [THREE, THREE_LOW], two: bars('G3! 1.5,D4_ 1.5,G3 1,C4 .5,A#3^1@1 1.5', don('G3', 'D4', 'B3'), 'A#3! 1.5,F4_ 1.5,F3 1,C4 .5,A#3^1@1 1.5', don('B3', 'D4'), 'C4! 1.5,G4_ 1.5,G3 1,C4 .5,A#3^1@1 1.5', RISE) },
-      { name: 'series', bpm: 168, mark: 'mf', one: [`${VOLLEY}|G3/D4/G5!+n:G4 1.5,F5+n:F4 1,f:C5 .5,D5+n:D4 1,f:A#4 .5,C5+n:C4 1,f:G4 .5|D5+n:D4 1,f:D5 .5,B4+n:G4 4.5|F5+n:F4 1,f:F5 .5,D5+n:D4 4.5|G5+n:G4 1,f:G5 .5,F5+n:F4 1.5,F5+n:F4 1,f:F5 .5,G5+n:G4 1.5|G3/D4/G5!+n:G4 1.5,G5!+n:G4 1.5,>1-12 3`, rests(8, 6)],
-        two: bars(VOLLEY_TWO, 'D3+B3! 1.5,D4_ 1.5,A#3 1,F4_ .5,F3 1.5', 'G3! 1.5,G4_ 1.5,F4! 1,F4 .5,D4 1.5', 'A#3! 1.5,F4_ 1.5,G4! 1,G4 .5,F4 1.5', 'C4! 1.5,F4_ 1.5,F4! 1,F4 .5,G4 1.5', 'D3+B3! 1.5,D3+B3! 1.5,D3! 1,D4 .5,D3! 1,D4 .5') },
-      { name: 'lanterns', bpm: 168, mark: 'f', one: [CHAIN, CHAIN_LOW], two: CHAIN_TWO },
-      { name: 'last', bpm: 168, mark: 'mp', one: ['G4 2,C5 1,A#4 3|r 6', rests(2, 6)], two: bars(don('G3', 'D4'), don('G3', 'D4')) },      // the hook once more, at half speed, and the longest wait of all
-      { name: 'willow', bpm: 168, mark: 'ff', one: ['G3/D4/G4/B4/D5/G5/B5! 6|G5 1.5,D5 1.5,F5 3|F5 1.5,C5 1.5,D5 3|D5 1.5,A#4 1.5,C5 1.5,G4 1.5|A#4 1.5,F4 1.5,G4 3|G3/D4/G4/A#4^1@1.5 6|r 6', rests(7, 6)],
-        two: bars('G3+D4! 1.5,G4 1,B4 .5,D5 1,G5 .5,D5 1,B4 .5', 'D#3! 1.5,A#3 1.5,D4 1,A#3 .5,G3 1.5', 'F3! 1.5,C4 1.5,F4 1,C4 .5,A#3 1.5', 'G3! 1.5,D4 1.5,C4 1.5,G3 1.5', 'D#3! 1.5,F3 1.5,G3 1.5,D4 1.5', 'G3+D4! 1.5,G4 1.5,B4 1.5,D5 1.5', 'G4° 6') },
+      { name: 'dusk', bpm: 168, mark: 'p',
+        one: ['>1-6 3,r 2.5,B4 .5|r 1.5,D5_ 1,f:D5_ .5,B4_ 3|r 6|r 1.5,B4+n:G4 1,f:D5 .5,B4w+n:G4 3', 'r 6|r 6|r 4.5,n:D4_ 1.5|r 6'],
+        two: 'G3_ 3,D4_ 3|G3_ 3,D4_ 3|>1-5 3,r 2.5,B3!+B4! .5|*D5+G5 4.5,r 1.5',
+        band: ['r 3,A#4_< 2.5,r .5|r 1.5,D5_ 1,-D5_ .5,/B4_w 3|r 3,A#4_< 2.5,r .5|r 6',
+          `r 6|r 6|G3_ 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5|G3_ 1.5,B3 1,D4 .5,B3 3`,
+          bars(far('G2', 'D3'), 'G2x_ 1.5,D3x_ 1.5,G2+D3_ 3', far('G2', 'D3'), 'r 1.5,G2+D3 3,G2x_ 1.5')] },
+      { name: 'shells', bpm: 168, mark: 'mf',
+        one: [bars(shell(0), 'r 1.5,D5+n:D4 1,f:D5 .5,B4w+n:G4 3', shell(1), 'r 1.5,D5+n:F4 1,f:F5 .5,D5w+n:A#4 3', shell(2), 'r 1.5,A#5+n:A#4 1,f:A#5 .5,G5+n:G4 3', SPARKS, 'A#4t2 1,f:F4 .5,G4w+n:G3 3,D5 1,f:F5 .5'),
+          bars('r 6', 'r 3.5,f:*D5+G5 2.5', 'r 6', 'r 3.5,f:*F5+A#5 2.5', 'r 6', 'r 3.5,f:*D5+A#5 2.5', 'r 6', 'r 6')],
+        two: bars('G3 1.5,D4_ 1.5,D4_ 1.5,G3_ 1.5', 'G3/D4/G4 1.5,*D5+G5 4.5', 'A#3 1.5,F4_ 1.5,F4_ 1.5,A#3_ 1.5', 'A#3/D4/F4 1.5,*D5+G5 4.5', 'D#3 1.5,A#3_ 1.5,A#3_ 1.5,D#3_ 1.5', 'D#3/A#3/G4 1.5,*D5+G5 4.5', 'D#3 1.5,A#3_ 1.5,F3 1.5,C4_ 1.5', 'G3 1.5,D4_ 1.5,B3 1,D4_ .5,G3 1.5'),
+        band: [bars(WHISTLE[0], tama('D5', 'B4'), WHISTLE[1], 'r 3,F5 1,-F5 .5,/D5 1.5', WHISTLE[2], tama('A#5', 'G5'), 'r 1.5,D5 1.5,-F5 3', '-G5w 4.5,r 1.5'),
+          bars(walk('G3', 'D4'), kagi('G3', 'D4', 'B3', 'D4'), walk('A#3', 'F4'), 'A#3 1.5,D4! 1,F4! .5,D4! 3', walk('D#3', 'A#3'), kagi('D#3', 'A#3', 'G4', 'A#4'), 'D#3! 1,G3_ .5,A#3 1,G3_ .5,F3! 1,F3u_ .5,C4 1,C4u_ .5', walk('G3', 'D4')),
+          bars(drum('G2', 'D3'), boom('G2', 'D3'), drum('A#2', 'F3'), boom('A#2', 'F3', 'D3'), drum('D#2', 'A#2'), boom('D#2', 'A#2'), 'D#2x! 1.5,A#2x_ 1.5,F2x! 1.5,F3x_ 1.5', 'G2! 3,D3x_ 1,D3x_ .5,G2x 1.5')] },
+      { name: 'river', bpm: 168, mark: 'mp',
+        one: ['G5+n:G4 1.5,D5 1,F5w+n:A#4 3.5|F5+n:F4 1.5,C5 1,D5w+n:F4 2,C5 1,f:D5 .5|D5t3 1,f:A#4 .5,C5 1,f:G4 .5,A#4t2 1.5,F4 1.5|G4w+n:G3 4.5,D5 1,f:F5 .5|G5+n:G4 1.5,D5 1,F5w+n:A#4 3.5|C5 1,f:F5 .5,D5 1,f:G5 .5,F5 1,A#5+n:A#4 2|r 1.5,G5+n:G4 1,f:F5 .5,D5w 1.5,C5t2 1,f:D5 .5|B4 1.5,G4w+n:G3 4.5',
+          'r 4.5,n:G4_ 1,f:D4_ .5|r 6|r 6|r 1.5,n:D4_ 1.5,r 3|r 4.5,n:G4_ 1,f:D4_ .5|r 6|r 6|r 3,n:D4_ 1,f:G4_ .5,n:B4_ 1.5'],
+        two: 'D#3 1.5,A#3_ 1,D4_ .5,G4_ 1.5,D4_ 1,A#3_ .5|F3 1.5,C4_ 1,F4_ .5,C4_ 1.5,F4_ 1,D4_ .5|G3 1.5,G4_ 1,D4_ .5,G3_ 1.5,D4_ 1,C4_ .5|G3 1.5,D4_ 1,G4_ .5,D4_ 1.5,G3_ 1.5|D#3 1.5,A#3_ 1,D4_ .5,G4_ 1.5,D4_ 1,A#3_ .5|F3 1.5,F4_ 1,D4_ .5,C4_ 1.5,A#3_ 1.5|D#3 1.5,A#3_ 1,D4_ .5,D3 1.5,G4_ 1,D4_ .5|G3 1.5,D4_ 1,G4_ .5,B3_ 1.5,G3_ 1.5',
+        band: ['G4_^w 5.5,r .5|A4_w 5.5,r .5|A#4_w 6|-D5_w 4.5,r 1.5|r 6|r 4,A#5_< 2|-A#5_> 1.5,-G5_ 1,-F5_ .5,-D5_w 3|/B4_w 4.5,r 1.5',
+          'D#3_ 1.5,A#3h_ 1.5,G3_ 1,G3u_ .5,A#3_ 1.5|F3_ 1.5,C4h_ 1.5,F3_ 1,F3u_ .5,C4_ 1.5|G3_ 1.5,C4_ 1.5,A#3_ 1.5,F3_ 1.5|G3_ 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5|D#3_ 1.5,A#3h_ 1.5,G3_ 1,G3u_ .5,A#3_ 1.5|F3_ 1.5,A#3_ 1.5,C4_ 1.5,D4_ 1.5|D#3_ 1.5,A#3_ 1.5,D3_ 1,D3u_ .5,G3_ 1.5|G3_ 1.5,D4h_ 1.5,B3_ 1,B3u_ .5,G3_ 1.5',
+          'D#2p 3,A#2p_ 3|F2p 3,C3p_ 3|G2p 3,A#2p_ 1.5,F2p_ 1.5|G2p 3,D3p_ 3|D#2p 3,A#2p_ 3|F2p 1.5,A#2p 1.5,C3p 1.5,D3p 1.5|D#2p 3,D2p 3|G2p 3,D3p_ 3'] },
+      { name: 'makers', bpm: 168, mark: 'mf',
+        one: ['D5_ 1.5,G5_ 1.5,D5_ 1,f:D5_ .5,D5_ 1.5|r 1.5,D5+n:G4 1,f:D5 .5,B4w+n:G4 3|F5_ 3,F5_ 1,f:F5_ .5,F5_ 1.5|r 1.5,F5+n:A#4 1,f:F5 .5,D5w+n:A#4 3|A#5_ 1.5,D5_ 1.5,A#5_ 1,f:A#5_ .5,A#5_ 1.5|r 1.5,A#5+n:A#4 1,f:A#5 .5,G5+n:G4 3|' + SPARKS + '|A#4t2 1,f:F4 .5,G4+n:G3 1.5,D5!+n:G4 1,f:D5! .5,D5!+n:G4 1.5',
+          'r 6|r 3.5,f:*D5+G5 2.5|r 6|r 3.5,f:*F5+A#5 2.5|r 6|r 3.5,f:*D5+A#5 2.5|r 6|r 6'],
+        two: 'G3! 1,C4! .5,A#3! 4,G3/D4/B3!+B4! .5|D5_ .5,B4_ .5,G4_ .5,D4_ 1.5,G3_ 1.5,r 1.5|F3! 1,D4! .5,C4^1@1.5! 4,F3/A#3/D4!+D5! .5|G5_ .5,D5_ .5,F4_ .5,D4_ 1.5,A#3_ 1.5,r 1.5|D#3! 1,G4! .5,F4^1@1.5! 4,D#3/A#3/G4!+G5! .5|G5_ .5,D5_ .5,G4_ .5,A#3_ 1.5,D#3_ 1.5,r 1.5|G4! 1,D4 .5,F4! 1,C4 .5,D4! 1,A#3 .5,C4! 1,G3 .5|A#3! 1,F3 .5,G3! 1.5,G4! 1,G4! .5,G4! 1.5',
+        band: [bars(WHISTLE[0], tama('D5', 'B4'), WHISTLE[1], tama('F5', 'D5'), WHISTLE[2], tama('A#5', 'G5'), 'r 1.5,D5 1.5,-F5 3', '-G5 3,r 3'),
+          bars(run('G3', 'D4'), kagi('G3', 'D4', 'B3', 'D4'), run('A#3', 'F4'), kagi('A#3', 'F4', 'D4', 'F4'), run('D#3', 'A#3'), kagi('D#3', 'A#3', 'G4', 'A#4'), 'D#3! 1,G3_ .5,A#3 1,G3_ .5,F3! 1,F3u_ .5,C4 1,C4u_ .5', 'G3! 1.5,D4 1.5,D4x! 1,D4x! .5,D4x! 1.5'),
+          bars(drum('G2', 'D3'), boom('G2', 'D3'), drum('A#2', 'F3'), boom('A#2', 'F3', 'D3'), drum('D#2', 'A#2'), boom('D#2', 'A#2'), 'D#2x! 1.5,A#2x_ 1.5,F2x! 1.5,F3x_ 1.5', 'G2! 3,G2x! 1,G2x! .5,G2x! 1.5')] },
+      { name: 'lanterns', bpm: 168, mark: 'f',
+        one: ['A#4/D5/G5!+n:A#4 1.5,D5+n:F4 1,F5w+n:A#4 3.5|F5+n:C5 1.5,C5+n:F4 1,D5w+n:A#4 3.5|D5+n:D4 1,f:A#4 .5,C5+n:C4 1,f:G4 .5,A#4t2+n:D4 1.5,F4 1.5|G4w+n:G3 4.5,D5 1,f:F5 .5|G5!+n:A#4 1.5,D5+n:F4 1,F5w+n:A#4 3.5|C5+n:F4 1,f:F5 .5,D5+n:A#4 1,f:G5 .5,F5+n:C5 1,A#5!+n:D5 2|r 1.5,G5+n:A#4 1,f:D5 .5,F5w+n:C5 3|D5/G5!+n:G4 3,>12-1 3',
+          'r 3.5,f:*D5+G5 2.5|r 3.5,f:*F5+A#5 2.5|r 6|r 1.5,n:D4_ 1.5,r 3|r 3.5,f:*D5+G5 2.5|r 6|r 6|r 6'],
+        two: 'D#3! 1.5,A#3 1.5,G4! 1,D4! .5,F4! 1.5|F3! 1.5,C4 1.5,F4! 1,C4! .5,D4! 1.5|D4! 1,A#3 .5,C4! 1,G3 .5,A#3! 1.5,F3 1.5|G3! 1.5,D4 1.5,B3! 1,D4! .5,B3! 1.5|D#3! 1.5,A#3 1.5,G4! 1,D4! .5,F4! 1.5|F3! 1,C4 .5,A#3 1,D4 .5,C4 1,F4 .5,D4 1.5|D#3! 1.5,G4 1.5,F3 1,C4 .5,F4 1.5|G3/D4/G4/B4! 1.5,G4 1.5,D4 1.5,G3 1.5',
+        band: ['G5 1.5,-D5 1,-F5w 3,r .5|F5 1.5,-C5 1,-D5w 3,r .5|r 6|r 1.5,D5 1,-D5 .5,/B4w 2.5,r .5|G5 1.5,-D5 1,-F5w 3,r .5|r 4,A#5< 2|-A#5 3,-C6 3|-D6w 4.5,r 1.5',
+          bars('D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,G3! 1,G3u_ .5,A#3 1,A#3u_ .5', 'F3! 1,F3u_ .5,C4 1,F3u_ .5,F3! 1,F3u_ .5,A#3 1,A#3u_ .5', 'G3! 1,G3u_ .5,C4 1,C4u_ .5,A#3! 1,A#3u_ .5,F3 1,F3u_ .5', run('G3', 'D4'), 'D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,G3! 1,G3u_ .5,A#3 1,A#3u_ .5', 'F3! 1,F3u_ .5,A#3 1,A#3u_ .5,C4! 1,D4_ .5,D4 1,D4u_ .5', 'D#3! 1,D#3u_ .5,A#3 1,A#3u_ .5,F3! 1,F3u_ .5,C4 1,C4u_ .5', 'G3+D4! 1.5,G3u_ 1.5,D4 1,D4u_ .5,G3 1.5'),
+          'D#2! 3,A#2x_ 1,A#2x_ .5,A#2x 1.5|F2! 3,C3x_ 1,C3x_ .5,F2x 1.5|G2! 1.5,C3 1.5,A#2 1.5,F2 1.5|G2! 3,D3x_ 1,D3x_ .5,G2x 1.5|D#2! 3,A#2x_ 1,A#2x_ .5,A#2x 1.5|F2! 1.5,A#2 1.5,C3 1.5,D3 1.5|D#2! 3,F2! 3|G2+D3! 3,D3x_ 1,D3x_ .5,G2x 1.5'] },
+      { name: 'series', bpm: 168, mark: 'f',
+        one: ['G4! 1,f:C5 .5,A#4 2.5,G3/D4/B4!+n:G4 2|F4! 1,f:D5 .5,C5^1@1 2.5,D4/F4/D5!+n:A#4 2|C4! 1,f:G5 .5,F5^1@1 2.5,G4/D5/G5!+n:A#4 2|' + SPARKS + '|D5!+n:G4 1,f:D5! .5,B4!+n:G4 1.5,~G3 1 1,~G3 .5 1,~G3 1.5 1|F5!+n:A#4 1,f:F5! .5,D5!+n:A#4 1.5,~G3 1 1,~G3 .5 1,~G3 1.5 1|A#5!+n:A#4 1,f:A#5! .5,G5!+n:G4 1.5,A#5!+n:A#4 1,f:A#5! .5,G5!+n:G4 1.5|A#5!+n:F5 1.5,A#5!+n:F5 1.5,>1-12 3', rests(8, 6)],
+        two: 'G3! 1.5,D4 2.5,G3/D4/G4!+B4! 2|A#3! 1.5,F4 2.5,F3/A#3/D4!+D5! 2|D#3! 1.5,A#3 2.5,D#3/A#3/G4!+G5! 2|G4! 1,D4 .5,F4! 1,C4 .5,D4! 1,A#3 .5,C4! 1,G3 .5|G3! 1.5,D4 1.5,B4! 1,D5! .5,B4! 1.5|A#3! 1.5,F4 1.5,D4! 1,F4! .5,D4!+D5! 1.5|D#3! 1.5,A#3 1.5,G4! 1,G4! .5,G4!+G5! 1.5|D4+F4! 1.5,D4+F4! 1.5,>13-1 3',
+        band: ['r 1,G4 .5,/A#4< 2.5,-B4! 1.5,r .5|r 1,D5 .5,-C5 1,/C#5< 1.5,-D5! 1.5,r .5|r 1,G5 .5,-F5 1,/F#5< 1.5,-G5! 1.5,r .5|r 1.5,D5 1.5,-F5 2.5,r .5|D5! 1,-D5! .5,/B4w 1.5,r 3|F5! 1,-F5! .5,/D5w 1.5,r 3|A#5! 1,-A#5! .5,/G5 1.5,A#5! 1,-A#5! .5,/G5 1.5|A#5! 1.5,A#5! 1.5,r 3',
+          bars(run('G3', 'D4'), run('A#3', 'F4'), run('D#3', 'A#3'), 'D#3! 1,G3_ .5,A#3 1,G3_ .5,F3! 1,F3u_ .5,C4 1,C4u_ .5', kagi('G3!', 'D4', 'B3', 'D4'), kagi('A#3!', 'F4', 'D4', 'F4'), kagi('D#3!', 'A#3', 'G4', 'A#4'), 'D4+F4! 1.5,D4+F4! 1.5,D3! 1,D3u! .5,D3! 1,D3u! .5'),
+          'G2! 3,D3x_ 1,D3x_ .5,G2x 1.5|A#2+F3! 3,F3x_ 1,F3x_ .5,A#2x 1.5|D#2+D#3! 3,A#2x_ 1,A#2x_ .5,D#2x 1.5|D#2+A#2! 3,F2! 1.5,C3x 1.5|G2+D3! 3,D3x_ 1,D3x_ .5,G2x 1.5|A#2+F3! 3,F3x_ 1,F3x_ .5,A#2x 1.5|D#2+A#2! 3,A#2x! 1,A#2x! .5,D#2x! 1.5|*D2 6'] },
+      { name: 'look', bpm: 168, mark: 'mp',
+        one: ['G3/D4/G5!+n:G4 3,G4 1,f:C5 .5,A#4w 1.5|r 6', rests(2, 6)],
+        two: 'G3/D4/G4!+D5! 6|r 6',
+        band: ['r 1.5,F5_ 1.5,/A#5_< 3|-A#5 6', 'D3+G3! 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5|G3_ 1.5,D4h_ 1.5,G3_ 1,G3u_ .5,D4_ 1.5', bars('G2+D3! 3,G2x_ 1,G2x_ .5,D3x_ 1.5', far('G2', 'D3'))] },
+      { name: 'willow', bpm: 168, mark: 'ff',
+        one: ['G3/D4/G4/B4/D5/G5/B5! 6|G5+n:G4 1.5,D5 1.5,F5w+n:A#4 3|F5+n:F4 1.5,C5 1.5,D5w+n:F4 3|D5t3+n:D4 1.5,A#4 1.5,C5^2~ 1.5,G4 1.5|A#4t2 1.5,F4 1.5,G4w+n:G3 1.5,G5 1,f:D5 .5|r 6|D4/G4/A#4^1@1.5 6|r 6', 'r 1.5,n:*D5+G5 4.5|r 4.5,n:G4_ 1,f:D4_ .5|r 4.5,n:F4_ 1,f:C4_ .5|r 6|r 6|r 6|r 6|n:D5° 6'],
+        two: 'D3/G3/D4/G4/B4/D5/G5! 1.5,G5 .5,D5 .5,B4 .5,G5 .5,D5 .5,B4 .5,G5 .5,D5 .5,B4 .5|D#3 1.5,A#3_ 1,G4_ .5,D4_ 1.5,A#3_ 1,G3_ .5|F3 1.5,C4_ 1,F4_ .5,D4_ 1.5,F4_ 1,C4_ .5|G3 1.5,D4_ 1,G4_ .5,C4 1.5,G4_ 1.5|D#3 1.5,F3 1.5,G3 1.5,D4_ 1.5|r 3,C4 1,G3 .5,r 1.5|G3+D4 3,G4 1.5,B4 1.5|D5 1.5,G5 4.5',
+        band: ['-B5! 4.5,r 1.5|A#5w 4.5,r 1.5|A5w 4.5,r 1.5|G5w 3,-F5 1.5,r 1.5|r 1.5,D5w 3,r 1.5|F5 1,-C5 .5,r 4.5|D5w 6|/G4_w> 5,r 1',
+          'D3+G3! 3,G3_ 1,G3u_ .5,D4_ 1.5|D#3_ 1.5,G3h_ 1.5,A#3_ 1,A#3u_ .5,G3_ 1.5|F3_ 1.5,C4h_ 1.5,F3_ 1,F3u_ .5,A#3_ 1.5|G3_ 1.5,D4h_ 1.5,C4_ 1.5,G3_ 1.5|D#3_ 1.5,F3_ 1.5,G3_ 1.5,D4_ 1.5|r 1.5,D4 1,A#3 .5,r 3|D3+G3! 6|r 6',
+          'G2+D3! 6|D#2 3,A#2_ 3|F2 3,D3_ 3|G2 3,C3_ 3|D#2 1.5,F2 1.5,G2 3|r 4.5,A#2 1,F2 .5|G2+D3! 6|r 6'] },
     ],
-  }), { dusk: [[0, 150]], shells: [[0, 156]], river: [[0, 153]], makers: [[0, 159]], series: [[0, 159], [42, 168]], lanterns: [[0, 165], [36, 165], [48, 150]], last: [[0, 146], [12, 132]], willow: [[0, 130], [36, 84]] },
-  [['dusk', 12], ['river', 36], ['series', 24], ['lanterns', 36], ['willow', 6], ['willow', 36, 'mf']]);
+  }), { dusk: [[0, 148]], shells: [[0, 156]], river: [[0, 153]], makers: [[0, 157]], lanterns: [[0, 161]], series: [[0, 162], [30, 168], [48, 168]], look: [[0, 160], [12, 146]], willow: [[0, 142], [42, 110]] },
+  [['dusk', 12], ['river', 36], ['makers', 36], ['series', 24, 'f'], ['willow', 6], ['willow', 36, 'mp']]);
 }
