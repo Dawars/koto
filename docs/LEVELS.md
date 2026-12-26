@@ -77,3 +77,20 @@ Only share music you may share: your own, or tunes that are old enough to be fre
 | `rub` | A short scrape on this string and the next | |
 
 If something is wrong, the game names the note and the field.
+
+## Hand movements on the big screen
+
+`gesture` is an optional direction for the animated player. Keep all the usual notes, times, strings, bends and rolls. The direction adds no sound or extra tap. The file uses string numbers 0 through 12.
+
+| On the note | What to write |
+|---|---|
+| A single stroke | `thumb`, `index`, `middle` or `plain`. The last keeps the ordinary planner and breaks an inferred group. |
+| Three neighbouring strings, near to far | Put `kororin` on the first to include a deliberate, evenly spaced practice figure. Quick, bouncing and linked triples are recognized by their timing and neighbours. |
+| A return on the same string | Put `sukui` on the second note. A preceding thumb stroke or the thumb of a pinch must fit. |
+| Two notes sounded together | `pinch` requests thumb and index on close pairs. `kakizume` requests one middle pick across neighbours. `namigaeshi` brushes them with an opening hand. |
+| Alternating or broken chords | `split` starts a separated pinch. `three` starts a three-finger arpeggio. `toteIndex` requests the index variant on alternating octave figures. |
+| Directed sweeps | Start with `hikiren` or `nagashizume` when a written sweep skips strings. `uchizume` taps and rebounds. |
+| A note with `tech` set to `rub` | `chirashizume` shows one pick. `waren` uses the pair. `surizume` travels out and returns within the written `busy` time, with a minimum of half a second at normal speed. |
+| Left hand | `keshizume` touches the string beside the bridge. `damp` stops it at the midpoint. Use `snap` with `bare` set to `left` for a stronger release. |
+
+For a court phrase set `court` on each participating note to `shizugaki`, `hayagaki` or `musubute`. This frames the phrase with *keisoku*. Write its actual rhythm and strokes. Use `kozume`, `kaeshizume`, `sawaru`, `ren` or `nijuren` on the relevant strokes. Mark both runs of a double ren. For Okinawan techniques and the exact shape and timing rules see [Checking the hand gestures](../reports/Checking%20the%20hand%20gestures.md).

@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Hands, a trial</title>
 <!-- One koto and the hands of its player, for looking at the movements: node docs/serve.mjs, then /test/hands.html. ?do=pluck,roll …  ?slow=4  ?near=1 (right hand), 2 (left hand), 3 (both, for harmonics)  ?hands=round  ?hand=large (the hand of a larger player)  ?body=1 (the player behind the hands, as lines). Mouse: drag to look from elsewhere, right button or Shift to push the picture, wheel to come nearer, double click to go back  -->
-<style>body{margin:0;background:#2b2230;color:#f3e9dc;font:15px system-ui;overflow:hidden}#box,#box>*{position:absolute;inset:0;width:100%;height:100%}#box canvas{width:100%;height:100%}nav{position:absolute;left:12px;top:10px;z-index:9;display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;padding:5px 11px;border:1px solid #c9b79c;background:#3b3040;color:inherit;border-radius:6px}button[aria-pressed=true]{background:#c9b79c;color:#2b2230}#say{position:absolute;right:12px;top:14px;z-index:9}</style></head>
+<style>body{margin:0;background:#2b2230;color:#f3e9dc;font:15px system-ui;overflow:hidden}#box,#box>*{position:absolute;inset:0;width:100%;height:100%}#box canvas{width:100%;height:100%}nav{position:absolute;left:12px;top:10px;z-index:9;display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;padding:5px 11px;border:1px solid #c9b79c;background:#3b3040;color:inherit;border-radius:6px}button[aria-pressed=true]{background:#c9b79c;color:#2b2230}#say{position:absolute;left:12px;bottom:14px;padding:8px 12px;border-radius:6px;background:#302538ee;pointer-events:none}#say:empty{display:none}</style></head>
 <body><div id="box"><canvas id="sky"></canvas><div id="koto"></div><canvas id="top"></canvas></div><nav id="nav"></nav><div id="say"></div>
 <script type="module">
-import { createStage } from '../game-stage.js'; import { handsView } from '../hands-view.js'; import { tuningLengths, GEOM } from '../koto-model.js'; import { SCENES } from '../looks.js'; import { RING } from '../game-stage.js'; import { onString, seatOf, woodTop } from '../body-view.js'; import { slid } from '../hands.js';
+import { createStage } from '../game-stage.js'; import { handsView } from '../hands-view.js'; import { tuningLengths, GEOM } from '../koto-model.js'; import { SCENES } from '../looks.js'; import { RING } from '../game-stage.js'; import { onString, seatOf, woodTop } from '../body-view.js'; import { slid, rightPlan } from '../hands.js';
 history.replaceState(null, '', location.href); const ask = new URLSearchParams(location.search), $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const base = document.createElement('base'); base.href = new URL('../', import.meta.url).href; document.head.append(base);
 const A = await createStage({ sky: $('sky'), koto: $('koto'), top: $('top'), sound: { silent: true }, calm, light: true }), view = {}, choose = async who => view[who] ??= await handsView({ calm: () => calm.matches, style: ask.get('hands') === 'round' ? 'round' : 'square', who, helper: false });
@@ -21,10 +21,47 @@ box.addEventListener('pointermove', e => { const l = held.get(e.pointerId); if (
 box.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), e); }, { passive: false }); box.addEventListener('contextmenu', e => e.preventDefault()); box.addEventListener('dblclick', () => { cam = null; look(); });
 // scripts: [seconds, touch]; blossoms with them, so that the hands know what comes
 const p = (t, s, x = 0) => [t, ['p', s, .6, x, 0]], blossom = (t, s, more = {}) => ({ t, lane: s, notes: [{ s, t }], state: '', ...more });
+// Silent drills. Use the same events as the stage, including separate
+// touches at one time for both strings of a double stroke.
+const drill = (len, rows) => {
+  const b=[], e=[];
+  for (const [t,strings,gesture] of rows) for (const s of [strings].flat()) {
+    b.push(blossom(t,s,{gesture}));
+    e.push(p(t,s));
+  }
+  return {len,b,e,study:true};
+};
 const DO = {
+  kororin: drill(8.7,[
+    [.8,8],[.91,7],[1.04,6],
+    [2.4,8],[3.5,7],[3.64,6],
+    ...[0,1,2,3].flatMap(k=>[0,1,2].map(j=>[5.2+k*.54+j*.11,10-k-j]))
+  ]),
+  figures: drill(10.3,[
+    [.8,[2,3]],[1.02,[2,3]],[1.24,7],
+    [2.5,5],[2.67,6],[2.84,4],[2.97,5],[3.1,6],[3.25,9],
+    [4.5,6],[4.8,6,'sukui'],
+    [5.9,3],[6.1,8],[6.3,3],[6.5,8],
+    [7.6,4],[7.72,6],[7.84,7],[7.96,9],
+    [9,[3,4]],[9.25,8]
+  ]),
   rest: { len: 4, b: [], e: [] },
   pluck: { len: 5, b: [6, 7, 9, 8, 5].map((s, i) => blossom(.8 + .8 * i, s)), e: [6, 7, 9, 8, 5].map((s, i) => p(.8 + .8 * i, s)) },
   steady: { len: 6.2, b: [8, 9, 8, 7, 8, 9, 10, 9, 8].map((s, i) => blossom(1 + .5 * i, s)), e: [8, 9, 8, 7, 8, 9, 10, 9, 8].map((s, i) => p(1 + .5 * i, s)) },      // near strings: the little finger stays on the end bridge
+  // The same thumb at three tempos, then a grip change and a leap.
+  transitions: (() => {
+    const notes = [[.8, 8], [1.8, 8], [2.4, 8], [2.65, 8], [2.9, 8], [3.15, 5], [3.7, 5], [5.4, 5], [6.1, 0], [6.9, 11]];
+    const b = notes.map(([t, s]) => blossom(t, s, t === 3.7 ? { roll: { s, strings: [s], end: 1.4 } } : {}));
+    const e = notes.flatMap(([t, s]) => t === 3.7 ? Array.from({ length: 17 }, (_, i) => p(t + .084 * i, s)) : [p(t, s)]);
+    return { len: 7.8, b, e };
+  })(),
+  spans: (() => {
+    const gaps = [1, 2, 4, 6, 9, 10, 12], b = [], e = [];
+    gaps.forEach((gap, i) => {
+      for (const s of [12, 12 - gap]) { b.push(blossom(1 + i, s)); e.push(p(1 + i, s)); }
+    });
+    return { len: 8, b, e };
+  })(),
   pairs: { len: 5, b: [[10, 5], [9, 7], [12, 7]].flatMap(([a, b], i) => [blossom(1 + 1.2 * i, a), blossom(1 + 1.2 * i, b)]), e: [[10, 5], [9, 7], [12, 7]].flatMap(([a, b], i) => [p(1 + 1.2 * i, a), p(1.01 + 1.2 * i, b)]) },
   roll: { len: 4, b: [blossom(1, 8, { roll: { s: 8, strings: [8], end: 2 } })], e: Array.from({ length: 21 }, (_, i) => p(1 + .1 * i, 8)) },
   wrong: { len: 6.2, b: [[1, 5], [1.8, 6], [2.6, 5], [3.4, 4], [4.2, 5], [5, 6]].map(([t, s]) => blossom(t, s)), e: [p(1, 5), p(1.8, 6), p(2.3, 9), ...Array.from({ length: 20 }, (_, i) => p(2.6 + .085 * i, 9)), p(5, 6)] },      // a tremolo on a string where the song has none
@@ -65,9 +102,38 @@ function player(o, A, t) {
     o.font = '13px system-ui'; o.fillStyle = '#fff7ee'; o.fillText(name === 'above' ? 'from above' : 'from the front', 10, 18); if (name !== 'above') { o.textAlign = 'right'; o.font = '11px system-ui'; } if (name !== 'above') arms.forEach((a, i) => o.fillText(`${i ? 'left' : 'right'} wrist: bent ${deg(a.bent)}°  leans ${deg(a.leans)}°  turned ${deg(a.turned)}°`, w - 10, 18 + 16 * i)); o.restore(); };
 const top = A.H - 252; panel(12, top, 240, 'front', ([x, y, q]) => [.26 * w + z * x, 226 - z * (q * c - y * s * .5)]); panel(24 + w, top, 240, 'above', ([x, y]) => [.72 * w - z * x, 80 + z * y]);
 }
+// Explain the planned choice in the motion studies. Show the next
+// grip halfway through a transfer, without changing the state of a note.
+function caption(d) {
+  if (body || !d.study && d !== DO.spans && d !== DO.transitions) return '';
+  const { right, split } = d.plan ??= rightPlan(d.b);
+  const b = d.b.findLast(b => b.t <= t + (d.study ? .012 : .45)) ?? d.b[0], move = right.get(b);
+  if (d.study) {
+    const q = move.steps?.[0];
+    if (!q) return '';
+    const label = {flick:'Flick',fast:'Fast',bounce:'Long first note',chain:'Linked groups',shashaten:'Shashaten',shatten:'Shatten',
+      full:'Full',alternate:'Alternating',right:'Right hand',return:'Return stroke'};
+    const title = q.name[0].toUpperCase()+q.name.slice(1);
+    const fingers = ['Thumb','Index','Middle'];
+    const action = q.exit==='reset' ? ' · Lift and reset' : '';
+    return title+' · '+(label[q.variant] ?? q.variant)+' · '+fingers[q.f]+' · '+
+      (q.strings.length===1?'String ':'Strings ')+q.strings.map(s=>s+1).join(' and ')+
+      ' · '+(q.index+1)+' of '+q.length+action;
+  }
+  if (d === DO.spans) {
+    const far = d.b.findLast(q => q.t === b.t).lane, gap = 12 - far;
+    const how = split.has(b) ? 'Both hands' : move.kind === 'double' ? 'One stroke' : 'Thumb and middle finger';
+    return 'Strings ' + (far + 1) + ' and 13 · ' + gap + (gap === 1 ? ' gap' : ' gaps') + ' · ' + how;
+  }
+  const action = b.roll ? 'Tremolo' : ['Thumb', 'Index finger', 'Middle finger'][move.items.find(q => q.s === b.lane).f];
+  const next = { quick: 'Short stroke', leap: 'Lift for a leap', turn: 'Change grip', lift: 'Lift for the next finger', rest: 'Rest stroke' };
+  return 'String ' + (1 + b.lane) + ' · ' + action + ' · ' + next[move.change.kind];
+}
 function step(dt) {      // dt: seconds
-  const d = DO[list[at]]; t += dt; clock += 1000 * dt; { const L = places(d, t); if (L.some((v, s) => v !== A.L[s])) { L.forEach((v, s) => { if (v !== A.L[s] && t > dt) H.touch(key, A, ['m', s, v], clock); }); A.lengths(L); } } while (next < d.e.length && d.e[next][0] <= t) { const e = d.e[next++][1]; H.touch(key, A, e, clock); if (e[0] === 'p') { A.down[e[1]] = A.shake[e[1]] = performance.now(); const b = d.b.find(b => !b.state && (b.lane === e[1] || b.roll)); if (b) b.state = 'good'; } }
-  const now = performance.now(); A.draw(now, { speed: 1, late: .13, blossoms: bare ? [] : d.b, t, bloom: 0, rings: false, labels: null, wind: false, friends: false, beat: 1, over: (o, A) => { H.draw(key, o, A, clock, song(), true, now); if (body) player(o, A, t); }, extra: (o, A) => { o.lineWidth = 1.8; o.strokeStyle = '#fff7ee'; for (let s = 0; s < 13; s++) { const [x, y] = A.at(s, RING), [u, v] = A.at(s ? s - 1 : 1, RING); o.beginPath(); o.arc(x, y, .47 * Math.hypot(u - x, v - y), 0, 7); o.stroke(); } } }); if (t > d.len) begin(at + 1);
+  const d = DO[list[at]]; t += dt; clock += 1000 * dt; { const L = places(d, t); if (L.some((v, s) => v !== A.L[s])) { L.forEach((v, s) => { if (v !== A.L[s] && t > dt) H.touch(key, A, ['m', s, v], clock); }); A.lengths(L); } } while (next < d.e.length && d.e[next][0] <= t) { const [when, e] = d.e[next++]; H.touch(key, A, e, clock); if (e[0] === 'p') { A.down[e[1]] = A.shake[e[1]] = performance.now(); const b = d.b.find(b => !b.state && Math.abs(when - b.t) < .06 && (b.lane === e[1] || b.roll?.strings.includes(e[1]))); if (b) b.state = 'good'; } }
+  const label = caption(d);
+  if ($('say').textContent !== label) $('say').textContent = label;
+  const now = performance.now(); A.draw(now, { speed: 1, late: .13, blossoms: bare || d.study ? [] : d.b, t, bloom: 0, rings: false, labels: null, wind: false, friends: false, beat: 1, over: (o, A) => { H.draw(key, o, A, clock, song(), true, now); if (body) player(o, A, t); }, extra: (o, A) => { o.lineWidth = 1.8; o.strokeStyle = '#fff7ee'; for (let s = 0; s < 13; s++) { const [x, y] = A.at(s, RING), [u, v] = A.at(s ? s - 1 : 1, RING); o.beginPath(); o.arc(x, y, .47 * Math.hypot(u - x, v - y), 0, 7); o.stroke(); } } }); if (t > d.len) begin(at + 1);
 }
 A.mark = s => GEOM.headX + A.L[s] / 2;      // as on the big screen
 SCENES[Object.keys(SCENES)[0]].bare = true; A.setScene(Object.keys(SCENES)[0]); A.dress({}); A.lengths(tuningLengths('hirajoshi')); A.size(); await A.start3d(); A.show('tune', true); new ResizeObserver(() => A.size()).observe($('box')); begin(0);

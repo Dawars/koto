@@ -30,6 +30,9 @@ export function line(text, { t0, beat, strings, bar, second, quarter, name, even
         rolled.at(-1).split('+').forEach((member, i) => {
         const [own, x] = level(member), m = /^(s\d+|[A-G]#?\d)(°?)([pP]?)(oo?|')?(?:\^(\d)(~?)(?:@([\d.]+))?)?(?:v(\d))?(?:t(\d))?(w?)([_!-]?)$/.exec(x); if (!m) throw new Error(`${name}: cannot read "${word}"`);
         const [, p, bell, finger, far, up, back, rise, down, touch, sway, mark] = m, soft = mark === '_', low = !second && (soft || i > 0), n = { t: when(), s: at(p, soft), beats: len / quarter, g: second ? (soft ? .26 : mark === '!' ? .5 : .36) : soft ? .32 : mark === '-' ? .38 : mark ? .72 : low ? .4 : !even && (t - from) % bar === 0 ? .62 : .5, ...(low ? { low } : {}) };
+        // Keep the written backstroke for the hands. A matching preceding
+        // thumb on this string is still required by the gesture planner.
+        if (mark === '-') n.gesture = 'sukui';
         if (far) n.along = inward(SPOT[far], strings[n.s]); if (bell) n.tech = 'harmonic'; else if (finger && !up && !down) n.bare = finger === 'p' ? 'left' : 'right'; if (up) { const hold = (w.split(/\s+/)[2] ?? d) * beat - .12; n.tech = 'push'; n.curve = PUSH((rise ? +rise : +d / 2) * beat, +up, back ? hold - .2 : hold); if (back) n.curve.push([hold - .1, 0]); } if (down) { n.tech = 'pull'; n.curve = PULL(len, +down); }
         if (touch) { n.curve = TOUCH(+touch); n.orn = 'touch'; } if (sway) { n.curve = SWAY(len); n.orn = 'sway'; } put(n, own || lv);
       }); }
