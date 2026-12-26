@@ -109,7 +109,7 @@ export function addSakura(p) {
 // A note the player pushes: the string, how many half tones, when the push starts and how long to hold, in seconds of song time after the pluck.
 export const rubOf = n => n.tech === 'rub' ? { s: n.s, end: .3 } : null;      // end: how long its blossom is. The scrape itself is over in a tenth of a second
 export const rollOf = n => n.tech === 'tremolo' ? { s: n.s, strings: n.strings ?? [n.s], end: n.len, need: Math.min(.6 * n.len, 1.6) } : null;      // how long it lasts, and how long the player has to keep the zigzag going
-export const slideOf = n => n.tech === 'slide' ? { s: n.s, to: n.to, dir: Math.sign(n.to - n.s), strings: slideStrings(n), at: slideNotes(n).map(q => q.t - n.t), run: !!n.run, end: n.len, need: n.run ? Math.max(2, n.run.length - 1) : Math.ceil(.7 * (Math.abs(n.to - n.s) + 1)) } : null;      // need: how many of its strings have to sound. How fast is up to the player
+export const slideOf = n => n.tech === 'slide' ? { s: n.s, to: n.to, dir: Math.sign(n.to - n.s), strings: slideStrings(n), at: slideNotes(n).map(q => q.t - n.t), end: n.len, need: Math.ceil(.7 * (Math.abs(n.to - n.s) + 1)) } : null;      // need: how many of its strings have to sound. How fast is up to the player
 // BRIEF: a bend shorter than this, in seconds of song time, is over before a hand can follow it, like the quick poke (突き色) of Maritsuki, and its tail would hide under its blossom. The koto makes it, and the blossom is a plain one.
 // A push is a half tone, a whole one or one and a half (1 to 3 half tones), also where the song was read from a recording that is a little off.
 // README, "Notes to the code"
@@ -124,40 +124,25 @@ export const STAY = { share: .55, least: .45, most: 1.5 };
 const longOf = (n, quarter, until, speed) => { const room = Math.min(n.t + n.beats * quarter, n.next ?? 1e9, until) - n.t; return { s: n.s, room: room - .12, end: Math.min(room - .12, Math.max(STAY.least * speed, Math.min(STAY.most * speed, STAY.share * room))) }; };
 // The song as a koto player times it (feel.js), the same on every level. A duet comes timed already, both kotos by one map (duets.js), and so does a piece read from a person's playing (p.played).
 const played = p => p.played || p.notes.some(n => n.at != null) ? p : (feel([p.notes], { id: p.id ?? p.title ?? '', quarter: p.quarter ?? .9, pitch: n => p.tuning.strings[n.s], floors: FLOORS }), p);
-// Quick notes in one direction become a short slide: README, "Notes to the code". QUICK: the most seconds from note to note, neighbours, with skipped strings, grace notes.
-// (What it ends on and what stays out: README, "Notes to the code".) In written time, before the music breathes (n.was, expression.js).
-export const QUICK = { near: .32, skip: .25, grace: .15 };
-export function glissandi({ notes, quarter = 0 }, V, level, rolls) {
-  const at = n => n.was ?? n.at ?? n.t, easy = V.most === 1, koto = n => n.koto?.includes(level), times = [], out = new Set(notes); for (const n of notes) { const g = times.at(-1); if (g && at(n) - at(g[0]) < .03) g.push(n); else times.push([n]); }
-  for (let i = 0; i < times.length; i++) for (const a of times[i]) for (const dir of [-1, 1]) {
-    if (easy && a.low || a.tech !== 'plain' || a.bare || koto(a) || !out.has(a)) continue; const run = [a]; let last = null, far = 1, slow = 0;
-    for (const g of times.slice(i + 1)) {
-      const p = run.at(-1), d = at(g[0]) - at(p), way = n => (n.s - p.s) * dir, n = g.filter(n => !(easy && n.low) && out.has(n) && way(n) > 0).sort((x, y) => way(x) - way(y))[0]; if (!n || d > (way(n) > 1 ? Math.min(.3 * quarter, QUICK.skip) : Math.min(.55 * quarter, QUICK.near)) || easy && g.some(x => !x.low && x.s > n.s)) break; slow = Math.max(slow, d);
-      if (n.bare) break; if (n.tech !== 'plain' || n.beats >= V.long || g.filter(x => !koto(x)).length > 1) { if (!koto(n) && (n.tech !== 'tremolo' || rolls) && !['slide', 'rub', 'harmonic'].includes(n.tech)) { last = n; far = Math.max(far, way(n)); } break; } far = Math.max(far, way(n)); if (way(n) > 1 && !n.low && !koto(n) && run.every(x => x.low)) { last = n; break; } run.push(n);
-    }
-    if (!last) while (koto(run.at(-1))) run.pop(); if (run.length < 2 || run.length + !!last < (far > 1 && (easy || slow > QUICK.grace) ? 4 : 3) || run.filter(koto).length > run.length / 2) continue; const vel = Math.max(...run.map(n => n.vel)); run.forEach(n => { n.k = n.vel / vel; out.delete(n); }); out.add({ ...a, vel, tech: 'slide', to: run.at(-1).s, len: run.at(-1).t - a.t, run, last, koto: undefined });
-  }
-  return [...out].sort((a, b) => a.t - b.t);
-}
-// What a slide runs into without the finger lifting: the blossom of its last note, a tremolo that waits there or on the next string, or a slide that goes on the same way. Never back: where the direction changes, the hand lifts and touches again.
-const follows = (b, x, quarter) => { const { to, dir, end } = b.slide, d = (x.t - b.t - end) / quarter, on = x.roll?.strings ?? [x.lane]; return b.notes[0].last && x.notes.some(n => n.nth === b.notes[0].last.nth) || !!x.roll && d <= 1.3 && (on.includes(to) || on.includes(to + dir)) || x.slide?.dir === dir && (x.lane - to) * dir > 0 && Math.abs(x.lane - to) <= (d <= .3 ? 4 : d <= .55 ? 1 : -1); };
+// What a slide runs into without the finger lifting: a tremolo that waits there or on the next string, or a slide that goes on the same way. Never back: where the direction changes, the hand lifts and touches again.
+const follows = (b, x, quarter) => { const { to, dir, end } = b.slide, d = (x.t - b.t - end) / quarter, on = x.roll?.strings ?? [x.lane]; return !!x.roll && d <= 1.3 && (on.includes(to) || on.includes(to + dir)) || x.slide?.dir === dir && (x.lane - to) * dir > 0 && Math.abs(x.lane - to) <= (d <= .3 ? 4 : d <= .55 ? 1 : -1); };
 // Splits a song into blossoms the player catches and notes the koto plays by itself.
 // koto: levels on which the koto plays this note by itself, like 'easynormal' (the pieces of duets.js say for each note from which level on it is the player's).
 // one: for playing with one hand. Never two blossoms at once, and nothing else to catch while a string is held; the koto plays the rest. Only here a long press pushes the string (押). Otherwise a long press is a long note.
 // p.alone: the piece as one player has it on this level; p.sung: the last word on the finished blossoms (both singing.js).
 // left: the player's left hand pushes, and from Normal on pulls too (ヒ): the right hand plucks, then the left side of the screen or the space bar bends the note. Without it the koto bends by itself.
 export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.rub && LEVELS[level].more || !!p.levels, bells = !!p.levels || LEVELS[level].more, rolls = !!p.levels || LEVELS[level].more, left = false, sliding = rolls !== false) {      // sliding: the player slides across the strings, on every level. rubbing, bells: the player rubs the strings (from Normal on in songs made for it) and plays the harmonics and tremolos (from Normal on), otherwise the koto does
-  if (p.alone) p = p.alone(level); const V = LEVELS[level], alone = one || !V.twin, q = prepare(played({ ...p, notes: (p.levels?.[level] ?? p.notes).map((n, nth) => ({ ...n, nth })) })), groups = []; if (sliding) q.notes = glissandi(q, V, level, rolls); const auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub' && !auto.includes(n)), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
+  if (p.alone) p = p.alone(level); const V = LEVELS[level], alone = one || !V.twin, q = prepare(played({ ...p, notes: (p.levels?.[level] ?? p.notes).map((n, nth) => ({ ...n, nth })) })), groups = []; const auto = q.notes.filter(n => n.koto?.includes(level)), mine = [], rubs = q.notes.filter(n => n.tech === 'rub' && !auto.includes(n)), trems = q.notes.filter(n => n.tech === 'tremolo').map(n => alone && rolls && n.strings ? { ...n, strings: undefined } : n), slides = q.notes.filter(n => n.tech === 'slide'); let last = -9;
   q.notes = q.notes.filter(n => !auto.includes(n)); if (alone && rolls) auto.push(...q.notes.filter(n => n.tech === 'tremolo' && n.strings).flatMap(n => n.strings.filter(s => s !== n.s).map(s => ({ ...n, s, strings: undefined, split: true }))));      // two fingers are for Hard. Below it, and with one hand, the player rolls one string and the koto the other
-  if (sliding) mine.push(...slides.map(n => ({ t: n.run ? n.on ?? n.t : n.t, lane: n.s, notes: [n], state: '', push: null, slide: slideOf(n) }))); else auto.push(...slides);
+  if (sliding) mine.push(...slides.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, slide: slideOf(n) }))); else auto.push(...slides);
   if (rubbing) mine.push(...rubs.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, rub: rubOf(n) }))); else auto.push(...rubs);
   if (rolls) mine.push(...trems.map(n => ({ t: n.t, lane: n.s, notes: [n], state: '', push: null, roll: rollOf(n) }))); else auto.push(...trems);
-  const at = n => n.at ?? n.t, full = [...(rubbing ? rubs.map(n => [at(n), Math.max(.3, n.busy)]) : []), ...(rolls ? trems.map(n => [at(n), n.len]) : []), ...(sliding ? slides.map(n => [at(n), n.len, n.last]) : [])],      // who plays what is decided in written time (n.at), so the timing of feel.js never moves a note from the player to the koto
-     busy = (t, notes) => full.some(([a, d, last]) => !(V.most > 1 && notes.includes(last)) && t > a - V.gap * V.speed && t < a + d + .05);      // one hand cannot pluck while it scrapes or rolls
+  const at = n => n.at ?? n.t, full = [...(rubbing ? rubs.map(n => [at(n), Math.max(.3, n.busy)]) : []), ...(rolls ? trems.map(n => [at(n), n.len]) : []), ...(sliding ? slides.map(n => [at(n), n.len]) : [])],      // who plays what is decided in written time (n.at), so the timing of feel.js never moves a note from the player to the koto
+     busy = t => full.some(([a, d]) => t > a - V.gap * V.speed && t < a + d + .05);      // one hand cannot pluck while it scrapes or rolls
   for (const n of q.notes) { if (n.tech === 'rub' || n.tech === 'tremolo' || n.tech === 'slide') continue; if (n.tech === 'harmonic' && !bells) { auto.push(n); continue; } const g = groups.at(-1); const on = n.on ?? n.t; if (g && on - g.t < 0.03) g.notes.push(n); else groups.push({ t: on, at: at(n), notes: [n] }); }
   const key = n => q.tuning.strings[n.s];
-  for (const g of groups) {
-    for (const n of slides) if (n.run && at(n) < g.at && !g.notes.includes(n.last)) last = Math.max(last, at(n) + n.len); g.notes.sort((a, b) => key(b) - key(a) || a.nth - b.nth); const tune = g.notes.filter(n => !n.low); if (V.most > 1 && !one && sliding && slides.some(n => n.run && Math.abs(at(n) - g.at) < .03)) { mine.push(...g.notes.slice(0, V.most - 1).map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: null }))); auto.push(...g.notes.slice(V.most - 1)); continue; }      /* another string together with the first one of a run */ if (busy(g.at, g.notes) || g.at - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
+  for (const [i, g] of groups.entries()) {
+    g.notes.sort((a, b) => key(b) - key(a) || a.nth - b.nth); const tune = g.notes.filter(n => !n.low); const soon = !tune.length && groups.slice(i + 1, i + 5).some(x => x.at - g.at < V.gap * V.speed - .001 && x.notes.some(n => !n.low)); /* grace notes that would take the note of the tune away from the player */ if (busy(g.at) || soon || g.at - last < V.gap * V.speed || (V.most === 1 && !tune.length)) { auto.push(...g.notes); continue; }
     last = g.at; const take = one && g.notes.length ? [tune[0] ?? g.notes[0]] : V.most === 1 ? [tune[0]] : V.most === 2 && g.notes.length > 2 ? [g.notes[0], g.notes.at(-1)] : g.notes.slice(0, V.most); auto.push(...g.notes.filter(n => !take.includes(n))); mine.push(...take.map(n => ({ t: g.t, lane: n.s, notes: [n], state: '', push: left && !one || one && !n.press ? pushOf(n) : null, pull: left && !one && V.more ? pullOf(n) : null, bell: n.tech === 'harmonic', ...(n.bare ? { bare: n.bare } : {}) })));
   }
   const blossoms = []; for (const m of mine) { const b = blossoms.find(x => x.t === m.t && x.lane === m.lane); if (b) { b.notes.push(...m.notes); b.push ??= m.push; b.pull ??= m.pull; b.bell ||= m.bell; } else blossoms.push(m); }
@@ -170,7 +155,7 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   // even at practice speed. Don't label every slow descending scale.
   if (q.id === 'sakura' || q.id === 'sakura-long') {
     for (const f of sung({ blossoms, quarter: q.quarter })) {
-      if (f.w === 'kororin' && !f.of[0].slide) f.of[0].gesture ??= 'kororin';
+      if (f.w === 'kororin') f.of[0].gesture ??= 'kororin';
     }
   }
   const c = { ...q, level, speed: V.speed, left: left && !one && blossoms.some(b => b.push || b.pull), blossoms, auto }; return p.sung ? p.sung(c) : c;
@@ -189,7 +174,7 @@ export function sung(c) {
   const figures = [], times = [...new Set(c.blossoms.map(b => b.t))].sort((a, b) => a - b), at = i => c.blossoms.filter(b => b.t === times[i]), near = .75 * (c.quarter ?? .5);
   for (let i = 0; i < times.length; i++) {
     const g = at(i); if (g.length > 1) { figures.push({ w: 'shan', of: g }); continue; }
-    const S = g[0].slide; if (S) { const last = S.then?.lane === S.to - 1; if (S.dir < 0 && S.strings.length + last === 3) figures.push({ w: 'kororin', of: last ? [g[0], S.then] : g }); continue; }      /* played as one movement */
+    if (g[0].slide) continue;
     const [b2, b3] = [at(i + 1), at(i + 2)]; if (b2.length === 1 && b3.length === 1 && b2[0].lane === g[0].lane - 1 && b3[0].lane === g[0].lane - 2 && times[i + 1] - times[i] <= near && times[i + 2] - times[i + 1] <= near) { figures.push({ w: 'kororin', of: [g[0], b2[0], b3[0]] }); i += 2; }
   }
   return figures;

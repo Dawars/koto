@@ -17,7 +17,7 @@ export const GESTURES = new Set([
 export const COURT = new Set(['shizugaki','hayagaki','musubute']);
 export const handMark = b => b.gesture ?? b.notes?.find(n => n.gesture)?.gesture;
 
-// Flatten a written run for matching, preserving the original blossom
+// Flatten a slide for matching, preserving the original blossom
 // and its individual onset times. Unrelated techniques break a pattern.
 export function strokes(events, speed) {
   const out = [];
@@ -26,9 +26,8 @@ export function strokes(events, speed) {
     const mark = e.b.map(handMark).find(Boolean);
     if (slide?.strings?.length && slide.at?.length === slide.strings.length) {
       slide.strings.forEach((s, i) => {
-        const note = b.notes[0]?.run?.[i];
-        out.push({ e, t: e.t + slide.at[i] / speed, strings: note?.orn || note?.start ? [] : [s],
-          slide, mark: note?.gesture ?? (i ? undefined : mark) });
+        out.push({ e, t: e.t + slide.at[i] / speed, strings: [s],
+          slide, mark: i ? undefined : mark });
       });
       continue;
     }
@@ -170,7 +169,7 @@ export function matchFigures(notes) {
       if (!fits(j, 3, 2.2) || one(j) == null || one(j+1) !== one(j)-1 || one(j+2) !== one(j)-2) return null;
       const a = gap(j), b = gap(j+1);
       if (a >= .31 && b <= .25 && a >= 2.1*b) return 'bounce';
-      if (a <= .3 && b <= .3 && Math.max(a,b) <= 2.2*Math.min(a,b)) return 'fast';
+      if (a <= .32 && b <= .32 && Math.max(a,b) <= 2.2*Math.min(a,b)) return 'fast';
       if (a <= (notes[j].mark === 'kororin' ? 1.2 : .62) && b <= (notes[j].mark === 'kororin' ? 1.2 : .62) && Math.max(a,b) <= 1.45*Math.min(a,b)) return 'even';
       return null;
     };

@@ -44,3 +44,5 @@ Where a line is sung, `lyrics.js` shows it, and each syllable turns red with its
 
 ## Checked
 `../docs/test/hungary.test.mjs`: that every syllable stands on its note, that each hand needs at most two fingers, three to eight strings apart, on every level, and that the solo version of *Csillagok* is what the user tried.
+
+**Bent notes and koto 2 (26 December 2026).** Played alone, koto 2 never holds the string of a note that the left hand is bending: beside the bent note its old pitch is a half or a whole tone away. A note plucked together with it is left out where another one keeps the beat, and a note plucked during the bend moves to the string of the tone the tune has reached (`clear` in `docs/singing.js`). Before that, the push 14 seconds before the end of *Csillagok* on Hard (D to E) sounded against a D of koto 2.

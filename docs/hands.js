@@ -253,9 +253,11 @@ export function rightPlan(of, speed = 1, moves = []) {
     e.items = choices[i].items;
     e.kind = technique(e.b[0], e.items);
   });
-  const rests = resting(events.map(e => ({ t: e.t, items: e.free && e.items.length < 3 && !(e.b[0].place >= .075) ? e.items : null })));
+  // In a quick run across the strings the hand travels, tapped or slid: the little finger has no place to rest.
+  const still = e => e.free && !e.steps?.some(q => q.length > 3 && (q.name === 'hikiren' || q.name === 'nagashizume'));
+  const rests = resting(events.map(e => ({ t: e.t, items: still(e) && e.items.length < 3 && !(e.b[0].place >= .075) ? e.items : null })));
   const ups = flights(events.map((e, i) => ({ t: e.t, k: rests[i],
-    y: e.free ? e.items.reduce((n, { s, f }) => n + s + (f ? 5.5 : 0), 0) / e.items.length : null })));
+    y: still(e) ? e.items.reduce((n, { s, f }) => n + s + (f ? 5.5 : 0), 0) / e.items.length : null })));
   events.forEach((e, i) => {
     const next = events[i + 1], dt = next ? next.t - e.t : Infinity;
     const exit = e.b[0].slide?.to ?? e.items[0].s;
@@ -725,7 +727,7 @@ export function createHands(rig, { lengths, mark = s => GEOM.headX + lengths()[s
           : pre>0 && wait<.12 ? pressing(s,deepAt(s,pre))
           : b.push || pre>0 || b.notes[0]?.orn==='touch' ? pressing(s,0) : pulling(s,0,.006);
         const d = L.now ? over(L.now, v) : 0;
-        g.home = s; g.soon = group ? { group, wait, snap:handMark(b)==='snap' } : b.bell ? { s, v } : accent(b) ? {s, accent:handMark(b),wait} : null;
+        if (!group) g.home = s; /* after a pluck between the right hand and the bridges it goes back to where it lay, or it would stay far out at that string and draw the body along */ g.soon = group ? { group, wait, snap:handMark(b)==='snap' } : b.bell ? { s, v } : accent(b) ? {s, accent:handMark(b),wait} : null;
         return [lifted(v, wait > .05 && d > .015 ? Math.min(transfer(b).clearance, .4 * d) : 0), clamp(7 / (wait + .04), 10, 60)];
       }
     }

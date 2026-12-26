@@ -1,9 +1,8 @@
 import { FINGER, roll } from './tremolo.js'; import { forceAt, placeFor, USUAL } from './koto-model.js';
 // A scrape, on two strings, and a slide: README, "Notes to the code"
 export const rubPair = s => s > 11 ? [11, 12] : [s, s + 1];
-export const slideStrings = n => n.run ? n.run.map(q => q.s) : Array.from({ length: Math.abs(n.to - n.s) + 1 }, (_, i) => n.s + i * Math.sign(n.to - n.s)), slideTime = u => u + .5 * Math.sin(2 * Math.PI * u) / (2 * Math.PI), slideForce = (i, n) => .72 + .28 * Math.max(0, 1 - Math.min(i, n - 1 - i) / 3);
-// A run of quick notes that became a slide (glissandi in game-core.js) keeps their times. k: how strong each is against the strongest.
-export const slideNotes = n => n.run ? n.run.map(q => ({ ...q, vel: n.vel * q.k })) : slideStrings(n).map((s, i, all) => ({ s, t: n.t + n.len * slideTime(i / (all.length - 1)), vel: n.vel * slideForce(i, all.length), tech: 'plain', curve: [], start: 0, next: Infinity }));
+export const slideStrings = n => Array.from({ length: Math.abs(n.to - n.s) + 1 }, (_, i) => n.s + i * Math.sign(n.to - n.s)), slideTime = u => u + .5 * Math.sin(2 * Math.PI * u) / (2 * Math.PI), slideForce = (i, n) => .72 + .28 * Math.max(0, 1 - Math.min(i, n - 1 - i) / 3);
+export const slideNotes = n => slideStrings(n).map((s, i, all) => ({ s, t: n.t + n.len * slideTime(i / (all.length - 1)), vel: n.vel * slideForce(i, all.length), tech: 'plain', curve: [], start: 0, next: Infinity }));
 const seen = n => n.place !== undefined ? { place: n.place } : n.along ? { place: Math.max(.01, USUAL + n.along / 100) } : {};      // where the hand is, for the picture
 // n.along: README, "Where along the string"
 const placed = (n, from) => { if (!n.along) return null; const on = (n.tech === 'harmonic' ? Math.min(7, n.along) : n.along) / 100; return from ? Math.max(.025, from + on) : placeFor(on); };
