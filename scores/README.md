@@ -24,6 +24,9 @@ Three songs of the game for koto 1 (the player), koto 2 (a second player, or the
 
 `node scores/band.mjs edo-ensemble out.wav` plays one into a file, `only=koto1,koto2` leaves players out, and `loud` says how loud each player is in each part.
 
+## The Hungarian Route
+Four old folk songs for two kotos, written by Codex, and *Lánchíd*: `hungarian.md`. The notes are in `../docs/hungarian.js`.
+
 ## Four new songs
 Our own from the first note, made to be remembered: `kitsunebi`, `tako`, `tobi-ishi`, `yuki-no-eki`. In "Play together" only. The notes are in `../docs/originals.js`; `songs.md` has the pictures, the rules and how they were checked for likeness to other pieces. They are played by `band.mjs`, checked by `check.mjs` and printed by `sheet.mjs` like the others. `hooks.mjs` counts how often each hook comes back, `alike.mjs` compares the tunes with the pieces that are here.
 

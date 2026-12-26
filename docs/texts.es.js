@@ -70,6 +70,8 @@ export default {
   'region.okinawa.about': 'Islas con escalas propias, donde el koto acompaña al sanshin, un laúd de tres cuerdas.',
   'region.sea': 'Al otro lado del mar',
   'region.sea.about': 'Melodías de Europa, y canciones que Japón escribió tras oírlas.',
+  'region.hungary': 'Ruta húngara',
+  'region.hungary.about': 'Cuatro canciones populares que se encuentran en Budapest, con cinco notas que también Japón conoce.',
   'part.done': '¡Has tocado todas las canciones de este camino!',
   'part.next': 'Ahora sus canciones vuelven con más técnicas, y el mapa tiene otros caminos.',
   'part.last': 'Has recorrido todos los caminos del mapa.',

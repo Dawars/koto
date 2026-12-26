@@ -2,7 +2,7 @@
 // The start is Round 1, a straight line of songs on Easy (ROUND), then Round 2 (ROUND2). After it the whole map is open: a path for each region, and they can be walked side by side, so whoever is stuck goes on somewhere else.
 // A song stands on its path once. Its levels belong to it: the same song with more techniques and more notes, never another stop. So nobody meets Sakura in three places and wonders why.
 // Where a song belongs: where it comes from or where its story plays (the game plan, section 3, names the sources). Music from abroad, and what Japan wrote after hearing it, lies across the sea. A region without songs is on the map already and waits for them.
-// On a path the easier songs come first. scene: what stands behind the path (looks.js).
+// On a path the easier songs come first. scene: what stands behind the path (looks.js). free: open from the start, and beside the others: "Next" leads along it, but never to it.
 export const ORDER = ['easy', 'normal', 'full'];
 export const REGIONS = [
   { id: 'japan', scene: 'sakura', songs: ['sakura', 'hotaru', 'usagi', 'sakura-long'] },
@@ -13,6 +13,7 @@ export const REGIONS = [
   { id: 'kyushu', scene: 'castle', songs: ['kojo'] },      // its composer lived near the castle of Taketa as a child
   { id: 'sea', scene: 'ship', songs: ['ode', 'mushi'] },
   { id: 'okinawa', scene: 'coral', songs: [] },
+  { id: 'hungary', scene: 'budapest', free: true, songs: ['csillagok', 'vidrocki', 'csitari', 'erdo', 'lanchid'] },      // hungary.js
 ];
 export const PATH = REGIONS.flatMap(r => r.songs);
 // Round 1: each song brings something new, and a teacher plays along on a second koto (round.js). It stands on the page "Your paths" like a region; its songs also have their place on the map.
@@ -35,7 +36,7 @@ export const played = (passed, song) => passed.some(x => x.split(' ')[0] === son
 export const regionDone = (passed, region) => region.songs.length > 0 && playedIn(passed, region) === region.songs.length;
 // The map opens after Round 2. Before there were rounds it took three different songs (OPENS), and a path on which something was played was open anyway. The songs of the round open no path of their own.
 export const OPENS = 3, roundPlayed = passed => ROUND.songs.filter(s => played(passed, s)).length, roundDone = passed => roundPlayed(passed) === ROUND.songs.length, mapOpen = passed => WAYS.open || roundDone(passed) && nightDone(passed) || WAYS.before && songsPassed(passed) >= OPENS;
-export const regionOpen = (passed, region) => mapOpen(passed) || WAYS.before && (region === REGIONS[0] || playedIn(passed, region) > 0) || region.songs.some(s => !inRound(s) && played(passed, s));
+export const regionOpen = (passed, region) => region.free || mapOpen(passed) || WAYS.before && (region === REGIONS[0] || playedIn(passed, region) > 0) || region.songs.some(s => !inRound(s) && played(passed, s));
 export const inRound = song => ROUND.songs.includes(song) || ROUND2.songs.includes(song), lineNow = passed => roundDone(passed) ? { r: 2, n: stopsDone(passed), all: S2.length } : { r: 1, n: roundPlayed(passed), all: ROUND.songs.length };
 // What is open: README, "Notes to the code". A song on no path (a test level) is open, and what was passed once stays open.
 export function isOpen(passed, song, level) {
@@ -78,9 +79,7 @@ const LETTER = { end: 'e', bloom: 'b', skill: 's', ear: 'a', read: 'r' };
 export const has = (kept, song, petal) => (kept[song] ?? '').includes(LETTER[petal]);
 export const add = (kept, song, petals) => { const now = PETALS.filter(p => has(kept, song, p) || petals.includes(p)).map(p => LETTER[p]).join(''); return { kept: { ...kept, [song]: now }, fresh: PETALS.filter(p => petals.includes(p) && !has(kept, song, p)) }; };
 export const count = (kept, song) => PETALS.filter(p => has(kept, song, p)).length, total = (kept, songs) => songs.reduce((a, id) => a + count(kept, id), 0);
-// The store: petals that were earned can be spent, and only those; nothing costs money. What a player buys stays theirs, and no song loses its petals: they are only counted as spent.
-// kept: a text like 'tuner:10', each thing with the price that was paid, so that a new price never changes an old purse.
-// tuner: the koto tunes itself before a song. A new scale is still tuned by hand once. The others are skins for "Your koto" (skins.js): kind and name. Everything together costs less than all songs can give, so nobody has to master every song to own it all.
+// The store: README, "Notes to the code"
 export const GOODS = { tuner: { price: 10 }, ...Object.fromEntries(Object.entries({ 'wood-red': 4, 'wood-indigo': 4, 'wood-gold': 6, 'wood-musashino': 6, 'art-fuji': 4, 'art-wisteria': 4, 'art-cranes': 4, 'art-koi': 4, 'ji-black': 3, 'ji-red': 3, 'ji-gold': 4, 'cord-gold': 3, 'cord-rose': 2, 'cord-sky': 2 }).map(([id, price]) => [id, { price, skin: id.split('-') }])) };
 // May this skin be worn? The ones without a price are free.
 export const mayWear = (own, kind, name) => !GOODS[`${kind}-${name}`] || `${kind}-${name}` in own;
@@ -105,9 +104,9 @@ export function roundNext(passed, song = '', level = '') {
 export function nightNext(passed, song = '', level = '') { const free = S2.filter(s => !was(passed, s) && isOpen(passed, ...s) && !(s[0] === song && s[1] === level)), n = WAYS.ahead && free.find(s => s[1] !== 'easy') || free[0]; return n ? { song: n[0], level: n[1] } : null; }
 // The next stop that is still open, other than the song just played: along the rounds, then on the map. With the map open, whoever walks Round 2 from its start stays in it. Full is always optional. Stop after Normal.
 export const nextStop = (passed, song = '', level = '') => {
-  const at = stopOf(song, level), n = !mapOpen(passed) ? roundNext(passed, song, level) ?? (roundDone(passed) ? nightNext(passed, song, level) : null) : at >= 0 && S2.slice(0, at + 1).every(s => was(passed, s)) ? nightNext(passed, song, level) : null; if (n) return n;
-  const home = regionOf(song), start = REGIONS[0], out = home === start && mapOpen(passed) && !REGIONS.some(r => r !== start && playedIn(passed, r)), others = REGIONS.filter(r => r !== home), rows = out ? [...others, home] : [home, ...others], free = (r, l) => r.songs.find(id => !passed.includes(`${id} ${l}`) && isOpen(passed, id, l) && !(id === song && l === level));      /* out: the map has just opened, so "Next" leads out into it */
-  for (const [r, l] of rows.flatMap(r => [[r, 'easy'], [r, 'normal']])) { const id = free(r, l); if (id) return { song: id, level: l }; } return null;
+  const home = regionOf(song), start = REGIONS[0], out = home === start && mapOpen(passed) && !REGIONS.some(r => r !== start && !r.free && playedIn(passed, r)), others = REGIONS.filter(r => r !== home && !r.free), rows = out ? [...others, home] : [home, ...others], free = (r, l) => r.songs.find(id => !passed.includes(`${id} ${l}`) && isOpen(passed, id, l) && !(id === song && l === level));      /* out: the map has just opened, so "Next" leads out into it */
+  const find = rows => { for (const [r, l] of rows.flatMap(r => [[r, 'easy'], [r, 'normal']])) { const id = free(r, l); if (id) return { song: id, level: l }; } return null; }, on = home.free && find([home]); if (on) return on;
+  const at = stopOf(song, level), n = !mapOpen(passed) ? roundNext(passed, song, level) ?? (roundDone(passed) ? nightNext(passed, song, level) : null) : at >= 0 && S2.slice(0, at + 1).every(s => was(passed, s)) ? nightNext(passed, song, level) : null; return n ?? find(rows);
 };
 
 // A retry is still the next step. Do not exclude the song selected in the library.

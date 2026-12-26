@@ -6,7 +6,7 @@ export const WORDS = {
     'invite': 'Invite somebody', 'invite.text': 'Play the koto with us!', 'invite.copied': 'Link copied', 'away': 'I’m somewhere else', 'away.about': 'The music comes from your phone.', 'awayIs': 'from elsewhere', 'anywhere': 'Phones can join on this Wi-Fi or with mobile data.',
     'scan.open': 'Scan the code', 'scan.point': 'Point the camera at the code on the big screen.', 'scan.other': 'That code does not belong to a room. Look for the one on the big screen.', 'scan.type': 'Type the code', 'scan.room': 'Room {code}', 'no.camera': 'The camera cannot be used here. Type the six letters from the big screen.',
     'side': 'View during a song', 'side.stage': 'From the players', 'side.front': 'From the audience',
-    'mode.solo': 'Solo', 'about.solo': 'You play the whole song by yourself. As soon as somebody joins, you can play together or as a duel.', 'solo.more': 'The whole game with all its pages',
+    'hungary': 'Hungarian folk songs', 'mode.solo': 'Solo', 'about.solo': 'You play the whole song by yourself. As soon as somebody joins, you can play together or as a duel.', 'solo.more': 'The whole game with all its pages',
     'home.in': 'There, choose “{a}”, then “{b}”, and point the camera at the big screen or type {code}.', 'home.have': 'Already saved? Then open Koto from your Home Screen right away. A scanned code always opens in the browser.', 'home.show': 'Play in full screen from the Home Screen',
     
     'title': 'Play together', 'lead': 'This screen is the stage. Everybody plays on their own phone, and here you see all kotos at once.', 'open': 'Open a room', 'small': 'A room needs a big screen: open this page on a computer or a TV. If somebody has a room already, join it here.', 'joinRoom': 'Join a room', 'back': 'Back to the game',
@@ -27,7 +27,7 @@ export const WORDS = {
     'invite': 'Jemanden einladen', 'invite.text': 'Spiel mit uns Koto!', 'invite.copied': 'Link kopiert', 'away': 'Ich bin woanders', 'away.about': 'Die Musik kommt aus deinem Handy.', 'awayIs': 'von woanders', 'anywhere': 'Handys können über dieses WLAN oder mit mobilen Daten dazukommen.',
     'scan.open': 'Code scannen', 'scan.point': 'Richte die Kamera auf den Code auf dem großen Bildschirm.', 'scan.other': 'Dieser Code gehört zu keinem Raum. Such den auf dem großen Bildschirm.', 'scan.type': 'Code eintippen', 'scan.room': 'Raum {code}', 'no.camera': 'Die Kamera lässt sich hier nicht benutzen. Tippe die sechs Buchstaben vom großen Bildschirm ein.',
     'side': 'Blick während eines Liedes', 'side.stage': 'Von den Spielenden aus', 'side.front': 'Vom Publikum aus',
-    'mode.solo': 'Allein', 'about.solo': 'Du spielst das ganze Lied allein. Sobald jemand dazukommt, könnt ihr zusammen oder als Duell spielen.', 'solo.more': 'Das ganze Spiel mit allen Seiten',
+    'hungary': 'Ungarische Volkslieder', 'mode.solo': 'Allein', 'about.solo': 'Du spielst das ganze Lied allein. Sobald jemand dazukommt, könnt ihr zusammen oder als Duell spielen.', 'solo.more': 'Das ganze Spiel mit allen Seiten',
     'home.in': 'Wähle dort „{a}“, dann „{b}“, und richte die Kamera auf den großen Bildschirm oder tippe {code} ein.', 'home.have': 'Schon gespeichert? Dann öffne Koto gleich vom Home-Bildschirm aus. Ein gescannter Code öffnet sich immer im Browser.', 'home.show': 'Im ganzen Bild spielen, vom Home-Bildschirm aus',
     
     'title': 'Zusammen spielen', 'lead': 'Dieser Bildschirm ist die Bühne. Alle spielen auf dem eigenen Handy, und hier seht ihr alle Kotos zugleich.', 'open': 'Raum öffnen', 'small': 'Ein Raum braucht einen großen Bildschirm: Öffne diese Seite auf einem Computer oder Fernseher. Gibt es schon einen Raum, komm hier dazu.', 'joinRoom': 'Einem Raum beitreten', 'back': 'Zurück zum Spiel',
@@ -48,7 +48,7 @@ export const WORDS = {
     'invite': 'Invitar a alguien', 'invite.text': '¡Toca el koto con nosotros!', 'invite.copied': 'Enlace copiado', 'away': 'Estoy en otro sitio', 'away.about': 'La música sale de tu móvil.', 'awayIs': 'desde otro sitio', 'anywhere': 'Los móviles pueden entrar por esta wifi o con datos móviles.',
     'scan.open': 'Escanear el código', 'scan.point': 'Apunta con la cámara al código de la pantalla grande.', 'scan.other': 'Ese código no es de una sala. Busca el de la pantalla grande.', 'scan.type': 'Escribir el código', 'scan.room': 'Sala {code}', 'no.camera': 'Aquí no se puede usar la cámara. Escribe las seis letras de la pantalla grande.',
     'side': 'Vista durante la canción', 'side.stage': 'Desde los músicos', 'side.front': 'Desde el público',
-    'mode.solo': 'En solitario', 'about.solo': 'Tocas la canción entera por tu cuenta. En cuanto entre alguien, podréis tocar juntos o en duelo.', 'solo.more': 'El juego entero, con todas sus páginas',
+    'hungary': 'Canciones populares húngaras', 'mode.solo': 'En solitario', 'about.solo': 'Tocas la canción entera por tu cuenta. En cuanto entre alguien, podréis tocar juntos o en duelo.', 'solo.more': 'El juego entero, con todas sus páginas',
     'home.in': 'Allí, elige «{a}», luego «{b}», y apunta con la cámara a la pantalla grande o escribe {code}.', 'home.have': '¿Ya lo tienes guardado? Abre Koto directamente desde la pantalla de inicio. Un código escaneado siempre se abre en el navegador.', 'home.show': 'Jugar a pantalla completa desde la pantalla de inicio',
     
     'title': 'Tocar juntos', 'lead': 'Esta pantalla es el escenario. Cada uno toca en su móvil, y aquí se ven todos los kotos a la vez.', 'open': 'Abrir una sala', 'small': 'Una sala necesita una pantalla grande: abre esta página en un ordenador o un televisor. Si alguien ya tiene una sala, entra aquí.', 'joinRoom': 'Entrar en una sala', 'back': 'Volver al juego',
@@ -69,7 +69,7 @@ export const WORDS = {
     'invite': 'Inviter quelqu’un', 'invite.text': 'Viens jouer du koto avec nous !', 'invite.copied': 'Lien copié', 'away': 'Je suis ailleurs', 'away.about': 'La musique vient de ton téléphone.', 'awayIs': 'à distance', 'anywhere': 'On peut entrer par ce Wi-Fi ou avec les données mobiles.',
     'scan.open': 'Scanner le code', 'scan.point': 'Pointe la caméra vers le code affiché sur le grand écran.', 'scan.other': 'Ce code n’est pas celui d’une salle. Cherche celui du grand écran.', 'scan.type': 'Taper le code', 'scan.room': 'Salle {code}', 'no.camera': 'La caméra n’est pas utilisable ici. Tape les six lettres du grand écran.',
     'side': 'Vue pendant le morceau', 'side.stage': 'Côté musiciens', 'side.front': 'Côté public',
-    'mode.solo': 'En solo', 'about.solo': 'Tu joues toute la chanson en solo. Dès que quelqu’un arrive, vous pouvez jouer ensemble ou en duel.', 'solo.more': 'Le jeu entier, avec toutes ses pages',
+    'hungary': 'Chansons populaires hongroises', 'mode.solo': 'En solo', 'about.solo': 'Tu joues toute la chanson en solo. Dès que quelqu’un arrive, vous pouvez jouer ensemble ou en duel.', 'solo.more': 'Le jeu entier, avec toutes ses pages',
     'home.in': 'Là, choisis « {a} », puis « {b} », et pointe la caméra vers le grand écran ou tape {code}.', 'home.have': 'Déjà enregistré ? Ouvre alors Koto directement depuis l’écran d’accueil. Un code scanné s’ouvre toujours dans le navigateur.', 'home.show': 'Jouer en plein écran depuis l’écran d’accueil',
     
     'title': 'Jouer ensemble', 'lead': 'Cet écran est la scène. Chacun joue sur son téléphone, et on voit ici tous les kotos à la fois.', 'open': 'Ouvrir une salle', 'small': 'Une salle demande un grand écran : ouvre cette page sur un ordinateur ou une télé. Si quelqu’un a déjà une salle, rejoins-la ici.', 'joinRoom': 'Rejoindre une salle', 'back': 'Retour au jeu',
@@ -90,7 +90,7 @@ export const WORDS = {
     'invite': 'Meghívás', 'invite.text': 'Kotózz velünk!', 'invite.copied': 'Link másolva', 'away': 'Máshol vagyok', 'away.about': 'A zene a telefonodból szól.', 'awayIs': 'távolról', 'anywhere': 'A telefonok ezen a Wi-Fi-n vagy mobilneten is csatlakozhatnak.',
     'scan.open': 'Kód beolvasása', 'scan.point': 'Irányítsd a kamerát a nagy képernyőn látható kódra.', 'scan.other': 'Ez a kód nem egy szobáé. Keresd a nagy képernyőn lévőt.', 'scan.type': 'Kód beírása', 'scan.room': '{code} szoba', 'no.camera': 'A kamera itt nem használható. Írd be a nagy képernyőn látható hat betűt.',
     'side': 'Nézet a dal közben', 'side.stage': 'A játékosok felől', 'side.front': 'A közönség felől',
-    'mode.solo': 'Egyedül', 'about.solo': 'Az egész dalt egyedül játszod. Amint valaki csatlakozik, játszhattok együtt vagy párbajban.', 'solo.more': 'A teljes játék, minden oldalával',
+    'hungary': 'Magyar népdalok', 'mode.solo': 'Egyedül', 'about.solo': 'Az egész dalt egyedül játszod. Amint valaki csatlakozik, játszhattok együtt vagy párbajban.', 'solo.more': 'A teljes játék, minden oldalával',
     'home.in': 'Ott válaszd a „{a}”, majd a „{b}” gombot, és irányítsd a kamerát a nagy képernyőre, vagy írd be: {code}.', 'home.have': 'Már elmentetted? Akkor nyisd meg a Kotót egyenesen a főképernyőről. A beolvasott kód mindig a böngészőben nyílik meg.', 'home.show': 'Teljes képernyős játék a főképernyőről',
     
     'title': 'Játék együtt', 'lead': 'Ez a képernyő a színpad. Mindenki a saját telefonján játszik, itt pedig egyszerre látszik az összes koto.', 'open': 'Szoba nyitása', 'small': 'A szobához nagy képernyő kell: nyisd meg ezt az oldalt számítógépen vagy tévén. Ha valakinek már van szobája, itt csatlakozhatsz.', 'joinRoom': 'Csatlakozás egy szobához', 'back': 'Vissza a játékhoz',
@@ -111,7 +111,7 @@ export const WORDS = {
     'invite': '招待する', 'invite.text': 'いっしょに箏を弾こう！', 'invite.copied': 'リンクをコピーしました', 'away': '別の場所にいる', 'away.about': '音楽はこのスマホから流れます。', 'awayIs': '別の場所から', 'anywhere': '同じWi-Fiでも、モバイル通信でも参加できます。',
     'scan.open': 'コードを読み取る', 'scan.point': '大きな画面のコードにカメラを向けてください。', 'scan.other': 'これは部屋のコードではありません。大きな画面のコードを探してください。', 'scan.type': 'コードを入力する', 'scan.room': '部屋 {code}', 'no.camera': 'ここではカメラを使えません。大きな画面の6文字を入力してください。',
     'side': '演奏中の見え方', 'side.stage': '弾く人の側から', 'side.front': '客席から',
-    'mode.solo': 'ひとり', 'about.solo': '曲を全部ひとりで弾きます。だれかが参加したら、合奏や対戦ができます。', 'solo.more': 'ゲームのすべてのページ',
+    'hungary': 'ハンガリー民謡', 'mode.solo': 'ひとり', 'about.solo': '曲を全部ひとりで弾きます。だれかが参加したら、合奏や対戦ができます。', 'solo.more': 'ゲームのすべてのページ',
     'home.in': 'そこで「{a}」、次に「{b}」を選び、カメラを大きな画面に向けるか、{code}と入力します。', 'home.have': 'もう保存してありますか？それならホーム画面からKotoを開いてください。読み取ったコードはいつもブラウザーで開きます。', 'home.show': 'ホーム画面から全画面で遊ぶ',
     
     'title': 'いっしょに弾く', 'lead': 'この画面がステージです。みんなは自分のスマホで弾き、ここには全員の箏が映ります。', 'open': '部屋をひらく', 'small': '部屋をひらくには大きな画面が必要です。パソコンかテレビでこのページを開いてください。もう部屋があるなら、ここから入れます。', 'joinRoom': '部屋に入る', 'back': 'ゲームにもどる',

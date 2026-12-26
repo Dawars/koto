@@ -9,7 +9,7 @@ export const linkTo = (id, page, { side, lang, fps } = {}) => { const u = new UR
 // What the address of this page says about both; without a word it is the language the page is in, and the players' side.
 export const saidBy = (search, lang) => { const q = new URLSearchParams(search), side = q.get('side'), fps = q.get('fps'); return { side: SIDES.includes(side) ? side : SIDES[0], lang, fps: fpsOf(fps) }; };
 // All songs that have a link, in groups: the pieces for the stages, those for two kotos, those for one.
-export const listed = () => { const all = [...CREW, ...SONGS].filter(p => !p.draft && !p.own); return [['shows', all.filter(p => p.show)], ['duets', all.filter(p => !p.show && p.second)], ['demo.solos', all.filter(p => !p.show && !p.second)]].filter(([, l]) => l.length); };
+export const listed = () => { const all = [...new Set([...CREW, ...SONGS])].filter(p => !p.draft && !p.own); return [['shows', all.filter(p => p.show)], ['hungary', all.filter(p => p.road && !p.show)], ['duets', all.filter(p => !p.show && !p.road && p.second)], ['demo.solos', all.filter(p => !p.show && !p.second)]].filter(([, l]) => l.length); };
 // The room as this screen would have it from a real one, with nobody in it. A song for one koto is played by one, whole; one for two by both. Every note a player can have, at the speed the piece was written for.
 export const LEVEL = 'full';
 export function stateOf(id, search, last = {}) {

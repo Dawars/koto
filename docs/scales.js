@@ -8,7 +8,7 @@ export const SCALES = {
   shade: { name: 'Light and shade', kanji: '明暗', seal: '明', songs: ['zuizui'] },
   castle: { name: 'Castle minor', kanji: '荒城', seal: '月', songs: ['kojo'] },
   clear: { name: 'Clearing sky', kanji: '晴れ間', seal: '晴', songs: ['ameagari'] },      // Hirajōshi with one note raised; the piece loads after the menu (duets.js)
-  skip: { name: 'Skip four and seven', kanji: '四七抜き', seal: '四', songs: ['mushi', 'soran'] },
+  skip: { name: 'Skip four and seven', kanji: '四七抜き', seal: '四', songs: ['mushi', 'soran', 'csillagok', 'vidrocki', 'csitari', 'erdo', 'lanchid'] },      // the old Hungarian songs stand on the same five notes, and one string more
   major: { name: 'Do re mi', kanji: '長音階', seal: '洋', songs: ['furusato', 'ode'] },
 };
 export const scaleOf = song => Object.keys(SCALES).find(k => SCALES[k].songs.includes(song));

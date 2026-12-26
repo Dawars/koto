@@ -70,6 +70,8 @@ export default {
   'region.okinawa.about': 'Inseln mit eigenen Tonleitern, wo die Koto mit der Sanshin spielt, einer Laute mit drei Saiten.',
   'region.sea': 'Übers Meer',
   'region.sea.about': 'Melodien aus Europa, und Lieder, die Japan danach schrieb.',
+  'region.hungary': 'Ungarischer Weg',
+  'region.hungary.about': 'Vier Volkslieder, die sich auf der Kettenbrücke in Budapest treffen, auf fünf Tönen, die auch Japan kennt.',
   'part.done': 'Alle Lieder dieses Weges gespielt!',
   'part.next': 'Jetzt kommen die Lieder mit mehr Techniken wieder, und die Karte hat weitere Wege.',
   'part.last': 'Du bist alle Wege der Karte gegangen.',

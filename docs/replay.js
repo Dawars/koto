@@ -1,8 +1,5 @@
 // A whole performance in a link: "Can you beat me?" The friend's game reads it, plays against it, and can send an answer back. No server, no account: everything stands after the # of the address, the part a browser never sends anywhere.
-// What a link holds, in letters of ABC (64 different ones, so each letter carries 6 bits):
-//   format 1 (1: every long press was done or not, 2: some were held for a part) | song 1 | level and flags 1 (played with fingers, with one hand, with the left hand pushing) | fingerprint of the blossoms 3 | points 4 | in bloom 2 | tries 1 | rounds 2
-//   blossoms 2 + one letter each (missed, or how early or late in steps of 8 ms) | long presses: format 1, done or not, 6 blossoms a letter; format 2, held for 0 to 5 fifths, 2 blossoms a letter | wrong taps 2 + 3 each (before which blossom, which string) | name 1 + its bytes, three in four letters
-// Sakura on Easy needs 75 letters, the longest song about 290; a name adds up to 49.
+// What each letter of a link says: README, "Notes to the code"
 import { Game, tally, MOST, PARTS, canHold } from './game-core.js';
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', WHOLE = 1, SHARED = 2, WRONG = 60, NAME = 12;      // WRONG: so many wrong taps are written down one by one; more are only counted
 // The songs, in an order that never changes: a new song goes to the end.

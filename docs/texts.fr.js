@@ -70,6 +70,8 @@ const FR = {
   'region.okinawa.about': 'Des îles aux gammes bien à elles, où le koto joue avec le sanshin, un luth à trois cordes.',
   'region.sea': 'Par-delà la mer',
   'region.sea.about': 'Des airs d’Europe, et des chansons que le Japon écrivit après les avoir entendus.',
+  'region.hungary': 'Route hongroise',
+  'region.hungary.about': 'Quatre chansons populaires qui se retrouvent à Budapest, sur cinq notes que le Japon connaît aussi.',
   'part.done': 'Toutes les chansons de ce chemin sont jouées !',
   'part.next': 'Ses chansons reviennent avec plus de techniques, et la carte a d’autres chemins.',
   'part.last': 'Tu as parcouru tous les chemins de la carte.',

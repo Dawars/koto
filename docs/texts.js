@@ -79,6 +79,8 @@ export const EN = {
   'region.okinawa.about': 'Islands with scales of their own, where the koto plays along with the sanshin, a lute with three strings.',
   'region.sea': 'Across the sea',
   'region.sea.about': 'Tunes from Europe, and songs Japan wrote after hearing them.',
+  'region.hungary': 'Hungarian Route',
+  'region.hungary.about': 'Four folk songs that meet on the Chain Bridge in Budapest, on five notes that Japan knows, too.',
   'part.done': 'Every song of this path played!',
   'part.next': 'Now its songs come back with more techniques, and the map has other paths.',
   'part.last': 'You have walked every path of the map.',

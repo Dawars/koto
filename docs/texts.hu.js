@@ -70,6 +70,8 @@ export default {
   'region.okinawa.about': 'Szigetek saját hangsorokkal, ahol a koto a szansinnal, egy háromhúros lanttal szól együtt.',
   'region.sea': 'A tengeren túl',
   'region.sea.about': 'Dallamok Európából, és dalok, amelyeket Japán ezek hatására írt.',
+  'region.hungary': 'Magyar út',
+  'region.hungary.about': 'Négy népdal, amely a budapesti Lánchídon találkozik. Öt hangjukat Japánban is jól ismerik.',
   'part.done': 'Ennek az útnak minden dalát eljátszottad!',
   'part.next': 'A dalok most több technikával térnek vissza, és a térképen más utak is várnak.',
   'part.last': 'A térkép minden útját bejártad.',
