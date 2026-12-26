@@ -410,8 +410,8 @@ function visit(p, first = false) {
       case 'menu': if (p.song && song()) slowly(!!p.slow); pick(); preview(); if (p.over === 'settings' || p.over === 'delay') setUp(); else if (p.over === 'songs') songs(true); break;
       case 'song': case 'listen': case 'slow': if (!song()) break; if (p.screen !== 'listen') slowly(p.screen === 'slow'); pick(); if (p.screen !== 'listen' && !isOpen(petals.passed, st.song, st.level)) break;      /* still locked: the menu says what opens it */ enter(() => begin(p.screen === 'listen'), { screen: p.screen, song: st.song, level: st.level }); break;
       case 'vs': { const R = rival(p.text, chartFor); if (!R) { say(tr('dare.bad'), 6000); break; } R.text = p.text; st.rival = R; st.oneWas = st.one; st.one = R.one; st.song = R.song; st.level = R.level; keep.set('game-first', keep.get('game-first', '') || 'menu'); pick(); enter(() => begin(false)); break; }
-      case 'path': if (!newcomer()) { const id = regionNamed(p.id)?.id;
-        if (!mapOpen(petals.passed) && id !== ROUND.id && !(id === ROUND2.id && roundDone(petals.passed)) && !regionNamed(id)?.free && !school?.PATHS[id]) break;
+      case 'path': { const { id, free } = regionNamed(p.id) ?? {}; if (newcomer() && !free) break; meet();      /* on their first visit people see the start page, unless the link is to the Hungarian Route */
+        if (!mapOpen(petals.passed) && id !== ROUND.id && !(id === ROUND2.id && roundDone(petals.passed)) && !free && !school?.PATHS[id]) break;
         const at = st.place = { screen: 'path', ...(id && { id }) }; paths().then(q => { if (st.place === at) id ? q.region(id) : q.map(); }, () => {}); } break;      /* the place is set at once, or spot() below would lead back to the menu while the page still loads */
       case 'daily': enter(daily); break; case 'learn': enter($('learn').onclick); break; case 'scenes': if (!$('scenesOpen').hidden) enter($('scenesOpen').onclick); break;
       case 'free': if (FREE[p.tuning]) { st.tuning = p.tuning; $('tuning').value = p.tuning; } enter(free, { screen: 'free' }); break;
@@ -467,7 +467,7 @@ const asked = {}, techsOf = (id, level) => asked[`${id} ${level} ${st.one}`] ??=
 // The pages themselves are in paths.js, loaded a moment after the menu works or when they are asked for.
 let pathsFile = null; const paths = () => pathsFile ??= import('./paths.js').then(m => m.pathsPage({ $, el, st, keep, petals, tricks, known, techsOf, stopName, needText, isOpen, regionOpen, waitsFor, allOpen, songOf, best13, scaleOf, petalsOf, mineOf, allPetals, withPetals, flowerOf, sealOf, mode, hush, preview, taste, regionNamed, toSchool, toRoad, menu: MENU, play(song, level) { st.song = song; st.level = level; slowly(false); pick(); begin(false); } })).catch(e => { pathsFile = null; throw e; });
 function openPath(region) {
-  if (newcomer()) { keep.set('game-first', 'menu'); pick(); }
+  meet();
   paths().then(p => {
     if (st.mode === 'menu' && !st.set && !st.songs) region ? p.region(region) : p.map();
   }, () => {});
@@ -498,7 +498,7 @@ function pay(id) { const k = buy(keep.get('game-bought', ''), id, allPetals()); 
 function slowly(on) { st.slow = $('slowMode').checked = on; spot(); } st.slow = false; $('slowMode').onchange = () => slowly($('slowMode').checked); $('practice').onclick = $('slower').onclick = () => { slowly(true); begin(false); };
 st.read = keep.get('game-read', 'no') === 'yes'; $('readMode').onchange = () => { st.read = $('readMode').checked; keep.set('game-read', st.read ? 'yes' : 'no'); pick(); };
 // Show the language selector before the first lesson or visit to the library.
-const newcomer = () => !known.size && !+keep.get('game-played', 0) && keep.get('game-first', '') === '';
+const newcomer = () => !known.size && !+keep.get('game-played', 0) && keep.get('game-first', '') === '', meet = () => { if (newcomer()) { keep.set('game-first', 'menu'); pick(); } };      // meet: from now on the start page does not choose for them
 // Progress and the song browser have separate selections. Browsing never skips a stop.
 async function previewStage(japan, hint, button) {
   const ready = open(), turn = taster.turn;
@@ -524,7 +524,7 @@ $('continuePlay').onclick = () => {
 };
 function songs(on) {
   if (on && !debugSongs) return;
-  if (on && newcomer()) { keep.set('game-first', 'menu'); pick(); }
+  if (on) meet();
   st.songs = on; $('menu').classList.toggle('picking', on); spot();
   $('stage').scrollIntoView({ block: 'start' });
   (on ? $('songsBack') : $('allSongs')).focus({ preventScroll: true });
