@@ -2,7 +2,7 @@
 
 26 December 2026 · [Movement fit and reach](Hands%20on%20the%20big%20screen.md) · [Score directions](../docs/LEVELS.md#hand-movements-on-the-big-screen)
 
-The three kororin demonstrations pass a check against the local recording. The time limits were taken from these same demonstrations, so another lesson would be the real test. The game recognizes the five deliberately labelled figures in Sakura at each difficulty. On concert footage the evidence is weaker. We could compare an individual projected string with a tuning estimate on 97 of the 938 recordings in performance sections. A nearby string is often plausible too. Keep explicit directions where the notes alone leave a choice.
+The three kororin demonstrations pass a check against the local recording. The time limits were taken from these same demonstrations. In five other videos, 12 of 15 bouncing kororin fall inside them. The game recognizes the five deliberately labelled figures in Sakura at each difficulty. On concert footage the evidence is weaker. We could compare an individual projected string with a tuning estimate on 97 of the 938 recordings in performance sections. A nearby string is often plausible too. Keep explicit directions where the notes alone leave a choice.
 
 Run `node docs/serve.mjs` and open [the silent studies](http://127.0.0.1:8123/test/hands.html?do=kororin,figures&near=1&slow=4). The caption names the active pick and string. Click **kororin** or **figures** to loop just one study.
 
