@@ -30,7 +30,7 @@ export const collect = (songs, tunes) => songs.map(p => fromSong(p, { title: EN[
 export const empty = (id, title, strings) => ({ format: FORMAT, id, title, by: '', about: '', scale: 'hira', scene: 'sakura', quarter: 2 / 3, bar: 4, pickup: 0, seconds: LEAD + 32 * 2 / 3 + 1, rub: false, asIs: false, strings: [...strings], notes: [], second: null, starts: null, parts: null, dynamics: null, moves: null, tune: [LEAD, LEAD + 16 / 3] });
 // ---- files ----
 const noKeys = doc => ({ ...doc, notes: doc.notes.map(({ k, ...n }) => n), second: doc.second && { ...doc.second, notes: doc.second.notes.map(({ k, ...n }) => n) } });
-export const pack = doc => { const { notes, second, ...head } = noKeys(doc), lines = l => `[\n${l.map(n => JSON.stringify(n)).join(',\n')}\n]`; return `${JSON.stringify(head, null, 1).slice(0, -2)},\n "notes": ${lines(notes)},\n "second": ${second ? `{ "strings": ${JSON.stringify(second.strings)}, "notes": ${lines(second.notes)} }` : 'null'}\n}\n`; };      // one note a line, so that two versions can be compared; times in full, because what is a short slide or a phrase hangs on them
+export const pack = doc => { const { notes, second, ...head } = noKeys(doc), lines = l => `[\n${l.map(n => JSON.stringify(n)).join(',\n')}\n]`; return `${JSON.stringify(head, null, 1).slice(0, -2)},\n "notes": ${lines(notes)},\n "second": ${second ? `{ "strings": ${JSON.stringify(second.strings)}, "notes": ${lines(second.notes)} }` : 'null'}\n}\n`; };      // one note a line, so that two versions can be compared; times in full, because what is a phrase hangs on them
 const num = (v, lo, hi, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }, text = (v, most) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').slice(0, most), LONGEST = 1800;
 export const ALONG = [-5, 40];      // cm: how far from the usual place along the string a note can be plucked
 const tuningIn = v => { if (!Array.isArray(v) || v.length !== 13 || v.some(m => !Number.isFinite(m) || m < 30 || m > 100)) throw new Error('a tuning needs 13 notes'); return v.map(Number); };
@@ -104,7 +104,7 @@ export class History {
 // Who plays each note on a level: key -> { who: 'player' or 'koto', b: its blossom }. Times stay as written, so the blossoms can be drawn over the notes.
 export function levelView(doc, level) {
   const c = chart(toSong(doc, { still: true }), level, false, undefined, undefined, undefined, true), who = new Map(doc.notes.map(n => [n.k, { who: 'koto', b: null }])), take = (n, b) => { const k = doc.notes[n.nth]?.k; if (k !== undefined) who.set(k, { who: 'player', b }); };
-  for (const b of c.blossoms) for (const n of b.notes) if (n.run) n.run.forEach(q => take(q, b)); else take(n, b); return { who, blossoms: c.blossoms, speed: c.speed, seconds: c.seconds / c.speed };
+  for (const b of c.blossoms) for (const n of b.notes) take(n, b); return { who, blossoms: c.blossoms, speed: c.speed, seconds: c.seconds / c.speed };
 }
 // Everything to hear. asGame: with breathing, spread chords and the balance of loudness, at the speed of the level; otherwise as written. toPlayed and back: the breathing moves the notes, the picture shows them where they are written.
 export function perform(doc, level, asGame) {

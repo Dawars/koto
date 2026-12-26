@@ -31,7 +31,15 @@ export function songLine(source, level) {
     }
     prepare(part);
   }
-  p.sung = held; return p;
+  if (!easy) clear(p); p.sung = held; return p;
+}
+// While the left hand bends a note of the tune, the second koto must not hold the same string where it was: a whole or a half tone beside the bent note it sounds wrong. Plucked together with it, that note goes, if another one keeps the beat; plucked during the bend, it moves to the string of the tone the tune has bent to.
+function clear(p) {
+  const T = p.tuning.strings, two = p.second.notes; for (const n of p.notes) {
+    if (n.tech !== 'push' && n.tech !== 'pull' || !n.curve?.length) continue; const to = n.curve.reduce((a, [, v]) => Math.abs(v) > Math.abs(a) ? v : a, 0), end = n.t + n.curve.at(-1)[0], goal = T.findIndex(m => m === T[n.s] + Math.round(to));
+    for (const q of two.filter(q => q.s === n.s && q.t > n.t - .03 && q.t < end)) { if (q.t < n.t + .03) { if (two.some(x => x !== q && Math.abs(x.t - q.t) < .03)) two.splice(two.indexOf(q), 1); } else if (goal >= 0) q.s = goal; }
+  }
+  prepare(p.second);
 }
 // What is held, and for how long (called by chart in game-core.js with the finished blossoms). SEC: the lengths were tried on Csillagok, where a quarter note lasts .75 seconds; at another speed they are as much longer or shorter.
 const SEC = .75;

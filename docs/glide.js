@@ -39,7 +39,6 @@ export function wiping({ stage, lay, on, gap }) {
 }
 // ---- the slide (流し爪): across the strings ----
 // On an orange blossom: touch its first string in time, then run over the strings along the ribbon. Every string sounds when the finger crosses it, so the hand sets the pace. Most of the strings give the extra points, and none of them is ever a wrong tap. On a keyboard: the keys of the strings one after the other.
-// A short slide (a run of quick notes, glissandi in game-core.js) may also be tapped string by string, as it is written.
 // Where the ribbon runs into the next blossom (slide.then), the finger stays down: it catches that one when it reaches its string, and goes on with whatever it asks for, a zigzag, a long press or a slide further on. A finger that is there too early waits, and the note sounds in its time.
 // A slide goes one way only, away from the player or towards them. A finger that turns back has left it (turned) and needs a new touch for the next blossom: until it lifts, the strings under it sound, but it catches nothing (back in run).
 // Any finger that plucks may also run on across the strings on its own, and what that costs stands at the top. Within one string of an orange blossom, in its time and direction, it is on that slide. Any other blossom it only passes: the string sounds, the blossom still waits for its touch.
@@ -49,7 +48,7 @@ export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, let
     sound(b, s, force = 1, x) { const { along } = b.notes[0], pos = along ? placeFor(along / 100) : undefined; strike(s, forceAt(Math.min(.9, slideNotes(b.notes[0])[b.slide.strings.indexOf(s)].vel * force), pos), pos ? { pluckPos: pos } : undefined, undefined, x); },
     hit(r, s, force) {
       const b = r.b; if (!b.slide.strings.includes(s) || r.seen.has(s)) return; r.seen.add(s); S.sound(b, s, force, r.x);
-      if (r.seen.size >= b.slide.need && stage.holding.has(b) && st.game.held(b)) { stage.burst(s, b.state, b.slide.run ? undefined : tr('mark.slide')); score(); st.lesson?.slid?.(b.slide.dir); }
+      if (r.seen.size >= b.slide.need && stage.holding.has(b) && st.game.held(b)) { stage.burst(s, b.state, tr('mark.slide')); score(); st.lesson?.slid?.(b.slide.dir); }
     },
     to(id, r, x, y, ms) {
       const v = Math.abs(y - r.y) / Math.max(1, ms - r.t), hit = crossed(stage, x, r.y, y), was = { y: r.y, t: r.t }; if (hit.some(s => S.turned(r, s))) { letGo(id); rubs.delete(id); if (!st.lesson) { runs.set(id, { ...was, y0: r.y, first: -1, on: true, back: true }); S.run(id, x, y, ms); } return; } r.y = y; r.t = ms; r.x = x;
@@ -69,11 +68,6 @@ export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, let
       };
       if (now() >= n.t || over && g.due(n, now()) && !on.includes(b.slide.to)) go(); else r.wait ||= setTimeout(go, (n.t - now()) / g.c.speed * 1000 + 4); return true;
     },
-    // A finger that comes down on a string of a short slide that has begun goes on with it.
-    join(id, s, x, y) {
-      const b = [...stage.holding].find(b => b.slide?.run && b.state && !over(b) && b.slide.strings.includes(s) && !b.slide.seen?.has(s)); if (!b || st.game.c.blossoms.some(q => q.lane === s && !q.state && st.game.due(q, now()))) return false;
-      takeUp(id, b, x, y); const r = rubs.get(id); S.hit(r, s, 1); return true;
-    },
     run(id, x, y, ms) {
       const q = runs.get(id), g = st.game; if (zig?.song(id, q, x, y, ms)) return; if (!q.on) { const h = holds.get(id); if (Math.abs(y - q.y0) < Math.max(14, .8 * gapAt(x)) || h?.b && stage.holding.has(h.b)) return; }      // a finger that only rolls a little, or holds a long note, stays where it is
       const v = Math.abs(y - q.y) / Math.max(1, ms - q.t), dir = Math.sign(y - q.y), hit = crossed(stage, x, q.y, y).filter(s => s !== q.first && !(s === q.hit && ms - q.hitAt < 150));
@@ -86,7 +80,7 @@ export function sliding({ st, now, stage, strike, tap, takeUp, pickUp, hold, let
       }
     },
     key(l, code) {
-      const r = rubs.get('keys'), b = r?.b; if (!b?.slide || over(b)) return false; const g = st.game, B = b.slide; if (B.run && !B.strings.includes(l) && (l - B.s) * (l - B.to) < 0 && !g.c.blossoms.some(q => q.lane === l && !q.state && g.due(q, now()))) return true;      /* between its strings: silent */
+      const r = rubs.get('keys'), b = r?.b; if (!b?.slide || over(b)) return false; const g = st.game;
       if (!r.seen.has(l) && b.slide.strings.includes(l) && !g.c.blossoms.some(q => q.lane === l && !q.state && g.due(q, now()))) { S.hit(r, l); S.land('keys', r, l, code); return true; }
       return S.land('keys', r, l, code);
     },

@@ -255,7 +255,7 @@ Checked in the game's files: each version needs only techniques from its own rou
 *Tried, and not taken into the game* (the user, 24 December 2026: it is not adding much and complicates things). Kagome Kagome was built anew as question and answer with the teacher, with コロリン in three rhythms, an exercise of its own before it, pale rings for the teacher's notes and a big slide whose last two strings are plucked.
 
 - **Liked:** the words ko, ro, rin beside the strings, right of the rings, that light up as each string sounds. Tried in Sakura on the same day, in place of its line at the top, they did not look that good (the user). Now they are hidden, the line and the words, and so is their setting.
-- **Said about slides:** コロリン as one slide would be boring, and there is the risk that everything turns into slides. Since 22 December 2026 three quick notes on neighbouring strings become a short slide in all songs: on Easy 24 of all 47 slides, ten of them in Tōryanse and seven in the duet of Kōjō no Tsuki; on Normal 32 of 66 [C]. Whether these become taps again is open.
+- **Said about slides:** コロリン as one slide would be boring, and there is the risk that everything turns into slides. Since 22 December 2026 three quick notes on neighbouring strings become a short slide in all songs: on Easy 24 of all 47 slides, ten of them in Tōryanse and seven in the duet of Kōjō no Tsuki; on Normal 32 of 66 [C]. On 26 December 2026 the user had this rule taken out: quick notes are taps again, and only a slide written in the song is one.
 - **What I take from it** [J]: the notes had become clearly less even (71% equally far apart, then 43%), and that alone did not make the song worth it. So these numbers show the problem but are not the goal. The next idea should make what is there better or take something away, not add a way of playing, an exercise and new marks at once.
 - **Where it is,** if a part is ever wanted: the branch `experiment/kagome-question-and-answer`, with the words in Sakura.
 - **Still open, with or without all that:** the pushes that leave no time.
@@ -1666,6 +1666,7 @@ Ask at the end: "What does the white thing under the string do?" and "What was t
 | 21 December 2026 | Songs can bring their own skin, which replaces the player's while they play. Planned, see section 6 |
 | 21 December 2026 | Songs with parts that differ show I, II, III on the time bar, so that a slow start promises more. Built |
 | 22 December 2026 | Quick notes on neighbouring strings are played as a short slide, also four quick notes that skip strings. The finger stays down into the tremolo or long note that follows. Built for all songs |
+| 26 December 2026 | That rule is gone again: quick notes (kororin, rolled chords) are taps, one blossom each |
 | 22 December 2026 | A tremolo sounds on any string in a song, also where none is asked for, and costs nothing. A green blossom that was missed can still be taken up while its band runs, for a share of the points. Built |
 | 22 December 2026 | A glissando is only for notes too quick to tap: at most 0.32 s apart. Slower ones, far apart in the picture, are single taps. Quick grace notes of the accompaniment are glissandi too. Built |
 | 22 December 2026 | A slide goes one way only, away from the player or towards them. When the direction changes, the finger lifts and touches again. Built |
