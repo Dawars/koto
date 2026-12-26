@@ -1,3 +1,4 @@
+import { COURT, GESTURES } from './hand-figures.js';
 // Levels made by players: a file dropped on the page, or chosen with "Add a level" (the way in on phones), becomes a song of the game with all its levels. docs/LEVELS.md says how such a file is written.
 // It reads songs from the editor (.koto.json, song-file.js), levels written by hand (.json), MIDI (.mid) and MusicXML (.musicxml, .xml, and packed as .mxl). The kind is told from the content, because phones often lose the ending of a name.
 // All of them end up as a song of the editor and go into the game the way its own songs do, so a level sounds here as it does with "Try it in the game" there.
@@ -21,6 +22,8 @@ function part(p, quarter) {
     const need = (ok, what) => { if (!ok) throw new Bad('mine.badNote', { n: i + 1, what }); }, may = (k, ok) => { if (n[k] === undefined || n[k] === null) return false; need(ok(n[k]), k); return true; };
     need(n && typeof n === 'object', '{}'); if (typeof n.t === 'number' && n.t > LONGEST) throw new Bad('mine.badLong', { n: MOST, min: LONGEST / 60 }); need(num(n.t, 0, LONGEST), 't'); need(whole(n.s, 0, 12), 's'); const tech = n.tech ?? 'plain', gap = after.get(n.t) - n.t; need(TECH.includes(tech), 'tech');
     const o = { t: ms(n.t), s: n.s, g: may('g', v => num(v, 0, 1)) ? ms(n.g) : .5, beats: may('beats', v => num(v, 0, 64)) ? ms(n.beats) : Math.min(4, Math.round(gap / quarter * 4) / 4) };
+    if (may('court', v => COURT.has(v))) o.court = n.court;
+    if (may('gesture', v => GESTURES.has(v))) o.gesture = n.gesture;
     if (tech !== 'plain') o.tech = tech; else if (may('bare', v => v === 'left' || v === 'right')) o.bare = n.bare; if (tech !== 'rub' && may('along', v => num(v, -5, 40)) && n.along) o.along = ms(n.along); if (n.low) o.low = true; if (may('koto', v => /^(easy|normal|full)*$/.test(v))) o.koto = n.koto;
     if (may('start', v => num(v, -3, 3)) && n.start) o.start = ms(n.start); else if (tech === 'pushed') o.start = 2;
     if (tech === 'push' || tech === 'pull') { const own = may('curve', c => Array.isArray(c) && c.length <= 200 && c.every((q, k) => Array.isArray(q) && num(q[0], 0, 30) && num(q[1], -3, 3) && (!k || q[0] >= c[k - 1][0]))) && n.curve.length; o.curve = (own ? n.curve : bend(tech, may('depth', v => num(Math.abs(v), .1, 3)) ? Math.abs(n.depth) : tech === 'push' ? 2 : 1, Math.max(.4, o.beats * quarter))).map(q => [ms(q[0]), ms(q[1])]); }

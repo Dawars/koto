@@ -136,7 +136,7 @@ export async function handsView({ calm = () => false, style = 'square', who = 'f
   const threads = (A, m, now) => {
     const { W, H } = A, out = [], ahead = P => A.ahead(P).map(p => p && on(p)), thin = Math.max(.5, Math.min(1.7, .13 * (A.look.big ?? 99))), own = A.skin?.[0].cord ?? [.93, .87, .72], on = p => { const c = r => m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r], w = c(3); return w > .02 ? [(c(0) / w + 1) * W / 2, (1 - c(1) / w) * H / 2, 2 * c(2) / w - 1] : null; };
     const line = (P, wide, col) => { for (let i = 0; i + 1 < P.length; i++) { const a = P[i], b = P[i + 1]; if (!a || !b) continue; const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / l * wide / 2, y = (b[0] - a[0]) / l * wide / 2, put = (p, k) => out.push((p[0] + k * x) * 2 / W - 1, 1 - (p[1] + k * y) * 2 / H, p[2], ...col, 1); put(a, 1); put(a, -1); put(b, 1); put(b, 1); put(a, -1); put(b, -1); } };
-    for (let s = 0; s < NS; s++) { const at = x => onString(s, A.L[s], x), t = (now - A.shake[s]) / 1000, e = t < 3 && !calm() ? Math.exp(-t * 2.5) : 0, sway = 5 * e * Math.sin(t * 60), r = on(at(A.free(s))), a = on(at(GEOM.headX)); line(ahead([at(A.free(s)), at(GEOM.headX + A.L[s]), ...(A.dent?.s === s ? A.dent.at : []), at(GEOM.headX + GEOM.total)]), thin, own); if (a && r) line(Array.from({ length: 13 }, (_, i) => { const u = i / 12; return a.map((v, k) => v + u * (r[k] - v) + (k === 1 ? 2 * u * (1 - u) * sway : 0)); }), thin + 1.3 * e, own.map((v, i) => v + ([1, .992, .949][i] - v) * e)); }
+    for (let s = 0; s < NS; s++) { const at = x => onString(s, A.L[s], x), t = (now - A.shake[s]) / 1000, e = t < 3 && !calm() ? Math.exp(-t * 2.5) : 0, sway = 5 * e * Math.sin(t * 60), r = on(at(A.free(s))), a = on(at(GEOM.headX)); line(ahead([at(A.free(s)), at(GEOM.headX + A.L[s]), ...(A.dent?.s === s ? A.dent.at : A.dent?.second?.s === s ? A.dent.second.at : []), at(GEOM.headX + GEOM.total)]), thin, own); if (a && r) line(Array.from({ length: 13 }, (_, i) => { const u = i / 12; return a.map((v, k) => v + u * (r[k] - v) + (k === 1 ? 2 * u * (1 - u) * sway : 0)); }), thin + 1.3 * e, own.map((v, i) => v + ([1, .992, .949][i] - v) * e)); }
     gl.useProgram(P2); gl.uniform1f(V.how, 2); gl.disable(gl.CULL_FACE); gl.bindVertexArray(lines); gl.bindBuffer(gl.ARRAY_BUFFER, inLines); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW); gl.blendFuncSeparate(gl.DST_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.drawArrays(gl.TRIANGLES, 0, out.length / 7); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(null); gl.useProgram(P);
   };
   const seats = new Map(), stats = [];
@@ -155,7 +155,37 @@ export async function handsView({ calm = () => false, style = 'square', who = 'f
   const handsAt = (q, ms, song) => { if (q.far) { const { got } = q.far; q.far.next(ms, song); return got && Math.abs(ms - got.ms) < 300 ? got : null; } const two = q.hands.at(ms, song), f = new Float32Array(2 * HAND); two.forEach((h, i) => pack(h, f, i * HAND)); return { f, dent: q.hands.dent(two[1]) }; };
   return { stats, canvas: cv, of: (key, A) => of(key, A).hands, touch: (key, A, e, ms) => { const q = of(key, A); (q.far ?? q.hands).touch(e, ms); }, get crew() { return crew; },
     // a blossom that nobody plays, in the open room, as if somebody had
-    show(key, A, b, ms, speed) { const go = (e, wait = 0) => wait > 0 ? setTimeout(() => this.touch(key, A, e, performance.now()), 1000 * wait / speed) : this.touch(key, A, e, ms), b2 = b.push ?? b.pull; if (b.roll) for (let t = 0, i = 0; t < b.roll.end; t += .078 * speed, i++) go(['p', b.roll.strings[i % b.roll.strings.length], .5, 0, 0], t); else if (b.slide) b.slide.strings.forEach((s, i) => go(['p', s, .5, 0, 0], b.slide.at[i])); else if (b.rub) go(['r', b.rub.s, .5, 0]); else for (const n of b.notes) go(['p', n.s, .5, b.bell ? .5 : 0, 0]); if (b2) { go(['b', b2.s, b2.up ?? b2.down, .12, 0], b2.rise + .001); go(['b', b2.s, 0, .1, 0], b2.end); } },
+    show(key, A, b, ms, speed) {
+      const go = (e,wait=0) => wait>0
+        ? setTimeout(()=>this.touch(key,A,e,performance.now()),1000*wait/speed)
+        : this.touch(key,A,e,ms);
+      if (b.roll) {
+        for (let t=0,i=0; t<b.roll.end; t+=.078*speed,i++)
+          go(['p',b.roll.strings[i%b.roll.strings.length],.5,0,0],t);
+      } else if (b.slide) b.slide.strings.forEach((s,i)=>go(['p',s,.5,0,0],b.slide.at[i]));
+      else if (b.rub) go(['r',b.rub.s,.5,0]);
+      else for (const n of b.notes) {
+        const bend = b.push ?? b.pull;
+        const start = n.start ?? 0;
+        const press = (v,at) => go(['b',n.s,v,.065,0],at);
+        if (start) press(start,0);
+        go(['p',n.s,.5,b.bell ? .5 : 0,0,n.place]);
+        // Keep the score's poke, repeated release and vibrato contours.
+        // Never let an old release cancel the next note on this string.
+        const limit = (n.next ?? Infinity)-n.t-.04;
+        const curve = n.curve?.filter(([t])=>t<limit) ?? [];
+        if (curve.length || start) {
+          for (const [t,d] of curve) press(start+d,t);
+          if (start+(curve.at(-1)?.[1] ?? 0)) {
+            const end = bend?.end ?? n.press ?? Math.max(.5,(curve.at(-1)?.[0] ?? 0)+.1);
+            press(0,Math.max(0,Math.min(end,limit)));
+          }
+        } else if (bend?.s === n.s) {
+          press(bend.up ?? bend.down,bend.rise+.001);
+          press(0,bend.end);
+        }
+      }
+    },
     // on: is somebody there? The hands come and go within half a second. now: the time of the picture, where it is not that of the hands.
     draw(key, o, A, ms, song, on = true, now = ms) { const q = of(key, A), t0 = performance.now(); q.a = Math.max(0, Math.min(1, q.a + (on ? 1 : -1) * Math.min(100, ms - q.t) / 450)); q.t = ms; A.dent = null; A.ahead ??= cut(A); if (!q.a || !A.look.s) return; const h = handsAt(q, ms, song); if (!h) return; A.dent = h.dent; draw(o, A, h.f, q.a, now, ringOf(key.colour?.main)); stats.push(performance.now() - t0); if (stats.length > 2000) stats.shift(); } };
 }

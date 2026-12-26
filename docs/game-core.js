@@ -165,6 +165,13 @@ export function chart(p, level, one = false, rubbing = LEVELS[level].rub || p.ru
   if (!one) for (const b of blossoms) { const n = b.notes[0]; if (b.rub || b.roll || b.bell || b.bare === 'left' || n.low || n.tech !== 'plain' || !(n.beats >= V.long) || blossoms.some(x => x.long && x.t === b.t)) continue; const L = longOf(n, p.quarter ?? 1, Math.min(...blossoms.filter(x => x.t > b.t + .03 && (x.rub || x.roll || x.slide || x.bell || !x.notes[0].low)).map(x => x.t)), V.speed); if (L.room / V.speed >= .6 && blossoms.filter(x => x.t > b.t + .03 && x.t < b.t + L.room && at(x.notes[0]) < at(n) + n.beats * (p.quarter ?? 1) - .001).length <= 2) { b.long = L; b.notes[0] = { ...n, curve: [] }; } }      // the player's hand makes a long note sway (left-hand.js), so the vibrato written into it (expression.js) goes
   blossoms.sort((a, b) => a.t - b.t || a.lane - b.lane); blossoms.forEach((b, i) => { if (!b.push?.early) return; b.early = true; b.push.on = !!blossoms[i - 1]?.early && blossoms[i - 1].push.s === b.push.s; });      /* on: the note before was pressed on the same string, so the hand may stay down */ for (const b of blossoms) if (b.slide) { const t = blossoms.find(x => x.t > b.t + .03)?.t; b.slide.then = blossoms.find(x => x.t === t && follows(b, x, p.quarter ?? 1)) ?? null; }
   for (const b of blossoms) if (b.bell) b.room = roomOf(b, blossoms, V);
+  // The five sung figures in the teaching arrangement are deliberate,
+  // even at practice speed. Don't label every slow descending scale.
+  if (q.id === 'sakura' || q.id === 'sakura-long') {
+    for (const f of sung({ blossoms, quarter: q.quarter })) {
+      if (f.w === 'kororin' && !f.of[0].slide) f.of[0].gesture ??= 'kororin';
+    }
+  }
   return { ...q, level, speed: V.speed, left: left && !one && blossoms.some(b => b.push || b.pull), blossoms, auto };
 }
 // What plays when a song is chosen: the line everybody knows, not the introduction or a scrape before it. From and to in seconds of the song, as in its notes; the end falls where the sung line takes a breath. Sakura: "sakura, sakura". Kojo no Tsuki: "haru koro no hana no en".

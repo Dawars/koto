@@ -10,6 +10,43 @@ Written 23 December 2026. A rough proof of concept: the big screen of "Play toge
 
 The hands are there by default since 23 December 2026. With `?hands=0` nothing of them is loaded.
 
+## Choosing a movement (26 December 2026)
+
+For the three kororin rhythms, grouped plucks and the comparison with the downloaded videos, see [Checking the hand gestures](Checking%20the%20hand%20gestures.md). The silent studies are at `/test/hands.html?do=kororin,figures&near=1&slow=4`.
+
+Open `/test/hands.html?do=spans,transitions&near=1&slow=4` on the local server. **Spans** shows the grip for each distance, including the handoff to the left hand. **Transitions** shows the same thumb at different speeds, a change of finger, a tremolo and a leap. Add `&hand=large` for the other player.
+
+Strings run from **1** on the far side to **13** nearest the player. Count gaps, so strings 3 and 8 are five apart. In the code the same two strings are 2 and 7. The following limits are choices for these two rigs. The recordings cover only some of the combinations.
+
+| Gesture | Where it fits | How the hands move |
+|---|---|---|
+| Single pluck | Any of the 13 strings | Prefer the thumb. Switch to a finger if moving the whole hand would take too long. Lift on leaving string 1. |
+| Two notes at once | 1 gap | One pick goes through both strings. The planner can use the middle finger or thumb. |
+| Two notes at once | 2–5 gaps | Thumb near, middle finger far. Bend the middle finger more on close pairs. |
+| Two notes at once | 6–9 gaps | Keep the same fingers and let the hand turn. At nine gaps, reduce the starting offsets to 1 mm for the thumb and 4 mm for the middle pick. |
+| Two notes at once | 10–12 gaps | Let the bare left index take the far string when available. |
+| Three right-hand picks | Thumb to index at most 5 gaps, index to middle at most 3 | Keep the fingers in that order from near to far. |
+| Alternating two strings | 1–3 gaps, then 4–9 | Index and middle with separate crossing poses for 1, 2 and 3 gaps. For wider intervals use thumb and middle. Beyond 9 follow the touches with a moving hand. |
+| Tremolo on one string | 1–4 free, 5–13 with optional support | Plant the little finger two strings farther away if it reaches. Otherwise use the larger free swing. |
+| Scrape | One string anywhere or a pair starting on 1–12 | The second string is the nearer neighbour. A scrape starting on 13 stays on 13. |
+
+A left-hand press, pull, harmonic, bare pluck or bridge move takes priority over a handoff. If there are still too many notes, the animation shows the playable subset. The notes and their sound never change. The nine-gap limit is a reach limit for the model. In particular, a hand travelling between opposite ends cannot keep up with a fast alternation.
+
+**Between notes.** The planner uses actual elapsed time at the chosen playback speed. Below 360 ms it can shorten a thumb stroke or prepare the next pick while the first plays. Preparation requires distinct fingers in order, 3–5 gaps for thumb and index, 3–9 for thumb and middle or 1–3 for index and middle. Both strings of a double stroke must fit. A thumb lifts to hand over to a finger. A sweep can continue directly only one string farther in the same direction with the same pick. Changing into or out of the turned grip for tremolo, close trills or scrapes reserves 190 ms. This includes switching between a three-gap trill and a four-gap one. Wrist travel time is added separately. The left hand can move lower between adjacent presses than when crossing the bridges.
+
+**New timing measurements.** On 25 December 2026 we tracked points in local video frames using optical flow. Each thumb trace covers six frames before to thirteen after the annotated onset. The curves are normalized median displacements. The second view of the duet supplies a check on the knuckle and is aligned by its peak. These measurements give timing in the camera projections. The existing fitted joints and the strings of the 3D instrument still determine position and reach.
+
+| Local recording ID | Sample | Result used by the animation |
+|---|---|---|
+| `TgMC-AKTXLQ` | 8 strokes from overhead and end views, 79–86 s | Quicker stroke. The pick peaks 4 frames after onset, the knuckle 5. |
+| `b8fw8vsMQxM` | 12 strokes in the slow single-view Sakura clip, 8–21 s | Rest stroke. The pick peaks after 5 frames, the knuckle 6. Both clips run at about 30 frames/s. |
+| `obF91hwo17g` | Overhead and end views, 423–425 s and 444–446 s | The two views agree on roughly 12 strokes/s supported and 13 free. Start at 84 or 77 ms per stroke, then follow the taps. |
+| `s7KPGm94ezg` | Front view of 6 press and release cycles, 686–739 s | Median 10–90% travel takes 83 ms down and 58 ms up. An explicit bend duration takes precedence. |
+
+To reproduce the measurements with the original local encodes, run `python calibration/fit_hands.py --write` with NumPy and OpenCV. Without `--write` it prints the module for comparison. [hand-fit.js](../docs/hand-fit.js) contains the resulting curves and times, [hand-motion.js](../docs/hand-motion.js) the rules, and [hands.js](../docs/hands.js) the planner and joint solver.
+
+Run `node docs/test/hand-motion.test.mjs` without any video files. On 26 December 2026, across all 78 isolated two-string combinations in hirajōshi, the largest waiting distance was 9.5 mm for the first hand and 8.5 mm for the large one. This measures the approach 50 ms before the note, including the deliberate offset beside the string. For neighbours the distance is to the first string of the sweep. A separate check follows both strings of every pair at 10 ms intervals. In all 156 trials both picks or fingertips started on the correct side and crossed their strings laterally within 190 ms of the touch. This check also covers a single pick going through two neighbours. It does not measure string contact force or guarantee a clean approach after a fast leap. Further tests cover each order of arrival for strings 1 and 13 and the case where the left hand is occupied.
+
 ## How it works
 
 1. **Shape.** One right hand with a short wrist, cut out of Meta's body model MHR: 2,637 corners, 5,246 triangles, 16 joints. The left hand is its mirror image. The wrist fades out. The picks are those of `docs/tsume.js`, brought to the size a real hand wears.
@@ -25,7 +62,7 @@ The hands are there by default since 23 December 2026. With `?hands=0` nothing o
 
 ## What was measured
 
-Everything was measured on this Mac, on lesson and concert videos we already had. No video, picture or crop is in the repository, only the resulting angles.
+Everything was measured on this Mac, on lesson and concert videos we already had. No video, picture or crop is in the repository, only the fitted poses, curves and timings.
 
 | What | From | Used for |
 |---|---|---|
@@ -155,12 +192,12 @@ The game's hand rests more than the real one. One reason: it always plucks 5.5 c
 
 **Two strings together.** In the lesson with three cameras, thumb and middle finger pluck strings about 3.5 and 5 apart. The hand points in the same direction for both (23°). For the nearer string the finger bends more: 22 instead of 14° at the knuckle, 31 instead of 16° at the middle joint. The hand leans 5° less per string, and the knuckles stay at the same height. These are 24 pictures of 12 strokes, none of them with strings only two apart.
 
-The game turned its hand to reach the second string. Now it keeps its direction and opens or closes the fingers. Only for more than six strings does it still turn. In three pairs, five, two and five strings apart:
+The game turned its hand to reach the second string. Now it keeps its direction and opens or closes the fingers. From six gaps on it can turn for a wider reach. The test uses three pairs, five, two and five gaps apart.
 
 | | Turned before | Turned now | Leaned before | Leans now |
 |---|---|---|---|---|
-| First hand | 16° | 8° | 22° | 8° |
-| Large hand | 13° | 7° | 21° | 5° |
+| First hand | 16° | 12° | 22° | 7° |
+| Large hand | 13° | 9° | 21° | 7° |
 
 A finger also no longer stretches for the next note early if there are more than 0.36 s to it. That had turned the hand in leaps.
 
@@ -175,7 +212,7 @@ A finger also no longer stretches for the next note early if there are more than
 - **Tremolo, corrected on 25 December 2026**: for one player alone the big screen dropped about 34 of 35 strokes, because it took everything announced more than 0.1 s ahead for a note of the koto itself. Now the phone says whose note it is, and every stroke reaches the hand (tried with a simulated phone: 16 of 16 and 19 of 19 on wrong strings, 27 of 27 on a green blossom). A tremolo just before a note on the same string, and one on two strings, were not shown either.
 - **Pull**: the five fingertips stand in a row along the string, the thumb nearest to the bridge. That row can be seen in two clips. Thumb and little finger press from the player's side and the three others from the far side, so that the string is held; then the hand pulls it 14 mm towards the bridge. It starts farther from the bridge than at first: no finger comes nearer than 14 mm to the middle of any bridge, its own or the next string's. Which finger presses from which side comes from the description: the clips are too small (320 × 240) to show it.
 - **Scrape** (*shu*): the plates stand across the string and look to the left end of the koto; ring and little finger are closed. On one string the side of the middle finger's pick rubs (at most 12° off square), on two the middle finger has the nearer and the index finger the farther string (at most 33° off). The first version had the arm turned the wrong way round. The hands were looked for by computer under these conditions and the limits of the wrist, for a far, a middle and a near string, not measured. In a lesson filmed by several cameras it is the other way round: the teacher puts the index finger on the 2nd and the middle finger on the 1st string. The player who advises us confirmed the middle finger on the nearer string, so the game keeps that. (Correction: an earlier version of this report took a clip of *surizume*, a slow rub on two strings, for this scrape.)
-- **Two strings together**: thumb and middle finger, whatever the distance. Two neighbouring strings are one stroke of one finger, as in the printed music.
+- **Two strings together** use thumb and middle finger at two to nine gaps. Two neighbouring strings are one stroke of one finger, as in the printed music.
 - **Bare fingers**: measured in a solo performance, 6 seconds with seven plucks of the left hand. The hand hangs from a wrist 10 to 11 cm above the fingertips and points down by about 20°. For the pluck the middle joint closes by about 30° and the end joint by about 15°, the knuckle by only 10°, and the hand springs up at once. The camera's angle was estimated, so directions are good to about 10°. In the game the fingertip hooks 5 mm behind the string and closes in the same way; in quick turn index and middle finger share the notes. The ring finger of the right hand (`bare: 'right'`) plucks with the same hand mirrored, the fingers with picks closed; that is a wish, not a measurement. No song uses bare plucks yet: they are on the test page.
 - **Vibrato** (yuri): looked at in a close clip of a player's left hand (bX328Un5prE). Nobody pushes there: thumb and fingertips hold the string right beside its bridge, as for a pull, and shake it. Followed from picture to picture, the thumb moves by about 2 mm along the string and the knuckles by 3 to 4, about three times a second. Before, our whole hand bobbed up and down by 14 mm, with the thumb pressing into the strings. A stronger vibrato, by pushing, exists too: one player in the recordings sways by 80 to 100 cents.
 - **The thumb in a push**: on the teacher with three cameras (Tyd89C1-5Hg) it is spread towards the bridges and lies lightly on the strings, while index and middle finger go down by 22 or 33 mm. Ours does the same now.
@@ -200,7 +237,7 @@ A finger also no longer stretches for the next note early if there are more than
 | Thumb | presses against the index finger's pick, its own plate along the string | beside it | the same, 4 to 17° off |
 | Little finger | stands on a string about two further away | in the air | on that string, from the 5th string on; where it does not reach, the hand is free |
 
-Both teachers say "almost square, with a corner". On the farther strings the hand follows the arch and turns back to the arm a little; that was not measured. Size and speed of the swing are as before; its direction is now a little along the string too, as in the lesson.
+Both teachers say "almost square, with a corner". On the farther strings the hand follows the arch and turns back to the arm a little; that was not measured. The swing goes a little along the string too, as in the lesson. The newer timings for supported and free strokes are above.
 
 **Tremolo.** From 22 s of the second lesson: about 5 swings, so 10 strokes a second. The wrist moves only about 2 mm to each side, the knuckles 5 to 7, the tip of the index finger 7 to 9 (up to 15 when loud). So the hand rocks about a nearly still wrist. Thumb and index finger hold the pick between them. The pose is the middle of about 570 pictures; the ring and little finger differ most between them. Both hands use it.
 
@@ -240,7 +277,7 @@ A good sign: the thumb pose, measured on another clip, lies within these limits 
 
 This is our reading, not legal advice. Before the game earns money, somebody should check two things: the SAM License for numbers read with the model, and measuring from videos of other people.
 
-## Numbers
+## Numbers from the earlier build
 
 MacBook Pro M1 Max, window of 1400 × 800 points at double sharpness, Chromium.
 
@@ -283,7 +320,7 @@ Two and four players at once were tried with simulated phones, all inside one pa
 - **Two strings together**: the forearm still swings visibly between the first and the second pair (by up to about 28°), because the hidden elbow finds another easy place.
 - With WebGL 1 there are no hands.
 - **Fingering** is calculated, not learned from players; a teacher would choose differently here and there.
-- The two hands do not know of each other: with harmonics on the shortest strings they could come very close.
+- The hands share the work on wide chords. They can still come very close during harmonics on the shortest strings.
 - Fingers do not touch each other correctly: in the tremolo the picks of thumb and index finger meet at their edges, not flat.
 - The first hand's picks follow the taught 45°; they were not measured on its own player.
 - No koto player has looked at this yet.
@@ -292,7 +329,7 @@ Two and four players at once were tried with simulated phones, all inside one pa
 
 1. The other lessons of the same series have the same three views. Slides, pulling and more of the left hand could be measured there the same way.
 2. A filmed session with a koto player who agrees to it: two or three cameras, short clips per technique, good light. That solves the directions, the tremolo and the question of rights at once.
-3. Several strokes per technique instead of one pose each, chosen by loudness and speed.
+3. Measure more strokes at different loudness levels, particularly the index and middle fingers.
 4. The hands drawn in the scene itself, with its light, and with depth against bridges and strings.
 5. A choice of skin colours and perhaps sleeves, which would also give the wrist a natural end.
 6. A decision whether hands belong to every song or only to a close view of one player, where they are large enough to be worth it.
