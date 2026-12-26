@@ -24,6 +24,18 @@ The automated pass includes every one of the 168 lesson IDs, all 95 videos cited
 
 **Recording check.** [The lesson check](../calibration/check_kororin.py) takes only the three labelled time ranges and the hirajōshi tuning family. It detects high-frequency attack energy at 24 kHz and fits the key across all examples. The animation matcher receives the inferred strings and times. It correctly groups all 18 detected attacks into 1 fast, 1 bouncing and 4 linked triples, including the three resets. This is a focused check with a tuning prior. The general 8 kHz scan of this same talking-and-playing video detected only one candidate triple. Keep the two results separate.
 
+**Other lessons (added 26 December 2026).** The limits were chosen from this one lesson, so we timed bouncing kororin in five other videos, reading strings from the sound and checking doubtful ones by hand. 12 of 15 clear examples fall inside the limits. A deliberately wrong example is left out.
+
+| Video | Inside | Gaps between attacks |
+|---|---:|---|
+| [*Rokudan* lesson](https://www.youtube.com/watch?v=ST3O_2sxy1Q) | 7 of 7 | 359–454 and 65–120 ms |
+| [Ono](https://www.youtube.com/watch?v=M0oWfFbSeNE) | 2 of 3 | 1,300–1,585 and 209–284 ms |
+| [Chūbu High](https://www.youtube.com/watch?v=GUbPTV3j6VQ) | 2 of 2 | 745–794 and 105–134 ms |
+| [Archive clip](https://www.youtube.com/watch?v=IxrK2VCYY6A) | 1 of 1 | 1,555 and 190 ms |
+| [Hitori-goto](https://www.youtube.com/watch?v=cd8R8VnaA1s), slow | 0 of 2 | 2,250–2,354 and 320–344 ms |
+
+The three misses are slow demonstrations whose second gap is over 250 ms. The fast and linked limits still rest on the first lesson alone.
+
 **Guardrails.** All three strings must be consecutive, near to far. Longer continuous runs keep their own gesture. A quick upward follow or reaching string 1 calls for a lift. An even slower triple needs a written indication, a slide or a linked pattern. These cutoffs are animation choices in elapsed seconds at playback speed. Teachers differ on loudness, so the recorded dynamics remain in charge.
 
 ## Other right-hand decisions
@@ -84,6 +96,8 @@ A table with one row per video file, `hand-gesture-audit.csv`, stays on the comp
 ### Candidate figures in the performance subset
 
 These counts refer to groups inferred from the audio over the full files. The spatial and motion checks above use individual attacks in much shorter windows. A linked kororin counts once per triple.
+
+**These counts cannot show how common a figure is.** The scan misses most figures even in the lessons that teach them. It finds kororin in 1 of 6 such lessons, tote-tote in 1 of 7, warizume in 0 of 8, kakezume in 0 of 4, hikiren in 0 of 4 and nagashizume in 1 of 4. A low count here means that the scan did not see the figure, not that players rarely use it.
 
 | Shape | Candidates |
 |---|---:|
